@@ -1,0 +1,15 @@
+/*
+Theme Name:   Bismika Allahuma
+Theme URI:    https://bismikaallahuma.org
+Description:  Child theme for Twenty Twenty-Five. Features a professional editorial platform with advanced customization options, modern web standards, and extensive accessibility features. Designed specifically for Islamic apologetics content with clean semantic templates.
+Author:       Bismika Allahuma
+Author URI:   https://bismikaallahuma.org
+Template:     twentytwentyfive
+Version:      2.0.3
+License:      GNU General Public License v2 or later
+License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  bismika
+Tags:         news, magazine, editorial, custom-colors, custom-menu, featured-images, threaded-comments, glossary, scholarly-article
+*/
+
+@import "assets/css/main.css";
