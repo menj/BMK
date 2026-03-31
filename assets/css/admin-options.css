@@ -1,0 +1,239 @@
+/**
+ * Bismika Allahuma — Theme Options Admin Stylesheet
+ * Adapted from UP6 theme (up6-2_6_21) with Bismika colour palette.
+ */
+
+:root {
+    --ba-deep:   #15274c;
+    --ba-mid:    #4267b2;
+    --ba-accent: #4267b2;
+    --ba-light:  #f0f3f9;
+    --ba-white:  #ffffff;
+    --ba-border: #dce3f1;
+    --ba-text:   #5d6983;
+    --ba-sans:   -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.ba-options-wrap {
+    max-width: 800px;
+    margin: 20px auto 40px;
+    font-family: var(--ba-sans);
+}
+
+/* Header */
+.ba-options-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 1.25rem;
+    border-bottom: 2px solid var(--ba-deep);
+    margin-bottom: 1.5rem;
+}
+.ba-options-brand { display: flex; align-items: center; gap: 0.625rem; }
+.ba-options-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--ba-accent);
+    flex-shrink: 0;
+}
+.ba-options-header h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ba-deep);
+    margin: 0; padding: 0; line-height: 1;
+}
+.ba-options-version {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ba-text);
+    letter-spacing: 0.04em;
+}
+
+/* Notice */
+.ba-notice {
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+.ba-notice p { margin: 0; }
+.ba-notice-success {
+    background: #edf7ed;
+    color: #2e6b2e;
+    border-left: 3px solid #4caf50;
+}
+
+/* Body card */
+.ba-options-body {
+    background: var(--ba-white);
+    border: 1px solid var(--ba-border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+/* Tabs */
+.ba-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--ba-border);
+    background: var(--ba-light);
+    padding: 0; margin: 0; gap: 0;
+    flex-wrap: wrap;
+}
+.ba-tab {
+    flex: 1;
+    padding: 0.9rem 0.5rem;
+    font-family: var(--ba-sans);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ba-text);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+    text-align: center;
+    white-space: nowrap;
+    min-width: 80px;
+}
+.ba-tab:hover { color: var(--ba-deep); }
+.ba-tab.is-active {
+    color: var(--ba-deep);
+    border-bottom-color: var(--ba-accent);
+    background: var(--ba-white);
+}
+
+/* Tab panels */
+.ba-tab-panel { display: none; padding: 1.75rem 2rem; }
+.ba-tab-panel.is-active { display: block; }
+
+/* Fields */
+.ba-field { margin-bottom: 1.25rem; }
+.ba-field:last-child { margin-bottom: 0; }
+.ba-field > label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ba-deep);
+    margin-bottom: 0.375rem;
+}
+.ba-field input[type="text"],
+.ba-field input[type="url"],
+.ba-field input[type="number"],
+.ba-field input[type="password"],
+.ba-field textarea,
+.ba-field select {
+    width: 100%;
+    padding: 0.5625rem 0.75rem;
+    font-family: var(--ba-sans);
+    font-size: 0.8125rem;
+    color: var(--ba-deep);
+    background: var(--ba-white);
+    border: 1px solid var(--ba-border);
+    border-radius: 0.375rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-sizing: border-box;
+}
+.ba-field input:focus,
+.ba-field textarea:focus,
+.ba-field select:focus {
+    border-color: var(--ba-mid);
+    box-shadow: 0 0 0 2px rgba(66,103,178,.12);
+}
+.ba-field input[type="number"] { width: 7rem; }
+.ba-field textarea { resize: vertical; line-height: 1.6; }
+.ba-field-hint {
+    font-size: 0.7rem;
+    color: #999;
+    margin: 0.375rem 0 0;
+    line-height: 1.45;
+}
+.ba-field-hint code {
+    font-size: 0.68rem;
+    background: var(--ba-light);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+/* Field row — side by side */
+.ba-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+.ba-field-row .ba-field { margin-bottom: 0; }
+@media (max-width: 600px) { .ba-field-row { grid-template-columns: 1fr; } }
+
+/* Checkbox */
+.ba-checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ba-deep);
+    cursor: pointer;
+    padding-top: 0.375rem;
+}
+.ba-checkbox-label input[type="checkbox"] {
+    width: 1rem; height: 1rem;
+    accent-color: var(--ba-accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Section dividers inside tabs */
+.ba-section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ba-text);
+    margin: 1.5rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--ba-border);
+}
+.ba-section-title:first-child { margin-top: 0; }
+
+/* Section grid for homepage toggles */
+.ba-section-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 2rem;
+    margin-bottom: 1rem;
+}
+@media (max-width: 600px) { .ba-section-grid { grid-template-columns: 1fr; } }
+
+/* Footer / save */
+.ba-options-footer {
+    padding: 1rem 2rem 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--ba-border);
+    margin-top: 0.5rem;
+}
+.ba-btn-save {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5625rem 1.75rem;
+    font-family: var(--ba-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ba-white);
+    background: var(--ba-deep);
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.ba-btn-save:hover { background: var(--ba-accent); }
