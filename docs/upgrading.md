@@ -12,317 +12,528 @@
 
 ---
 
-## From 2.0.2 → 2.0.3
+## Toward v3.0.0 — release gate
+
+> **Status:** the Mobile-First rebuild shipped across v2.7.0 through v2.10.0.
+> See `docs/changelog.md` for the per-release implementation notes. The work
+> below is the only outstanding gate before v3.0.0 can be cut.
+
+What remains is the verification work that requires the live site, physical
+hardware, or external tooling — none of which a source review can perform in
+isolation. Cutting v3.0.0 before this list closes would mean shipping without
+an after-baseline measurement against the 19 April 2026 numbers.
+
+### Live-site verification (requires v2.10.0+ deployed)
+
+1. **Lighthouse re-audit** on the same five pages used for the April 2026
+   baseline: homepage, a single post with Arabic content, a category archive,
+   the search page, and the glossary. Compare against the recorded baseline
+   (Mobile Performance 52 / LCP 5.0 s / TBT 920 ms; Desktop 92 / 1.2 s / 50 ms).
+2. **WebPageTest** on simulated Moto G4 over 4G — waterfall comparison
+   against the baseline capture to confirm font-loading, render-blocking, and
+   above-fold paint times have moved in the right direction.
+3. **Screen-reader manual test** — VoiceOver (iOS) and TalkBack (Android) on
+   primary nav, article headings, share bar, and comment form.
+
+### Physical-device test
+
+4. iPhone SE (375 px), mid-range Android (412 px), iPad (768 px) — visual
+   layout, touch targets, sticky-header behaviour during scroll.
+5. Arabic text rendering on Android Chrome and iOS Safari — verify Quranic
+   and hadith fonts load and bidirectional layout is correct.
+
+### Regression sweep
+
+6. Dark mode toggle, infinite scroll thresholds, glossary modal, share bar,
+   comment form, Theme Options save flow, footnotes (`[fn]` / `[footnotes]`),
+   and the opt-in glossary auto-linker added in v2.14.0.
+
+### Code-side carry-over
+
+7. **Bell MT and Adobe Arabic `.woff` → `.woff2`** font conversion. Flagged
+   in the in-admin performance notice (the `bismika_perf_notice_dismissed`
+   admin-notice action in `functions.php`) and listed in the changelog
+   since v2.7.0. Requires `fonttools` or an equivalent converter on a
+   development machine; the resulting `.woff2` files plus updated
+   `@font-face` declarations in `inc/assets.php` can ship from a normal
+   release. Expected savings: ~40% per font file.
+
+When this list closes, cut v3.0.0. The release narrative for the work
+already shipped lives in `docs/changelog.md` — do not re-paste it here.
+
+---
+
+## From 2.13.1 → 2.14.0
 
 1. Follow the general procedure above
-2. Clear browser cache after upgrade to ensure fresh CSS/JS assets
+2. No CSS or JS asset version changes — browser cache clearing is not required
+3. No database migration required
+
+**Security-related:** true (defence-in-depth)
+
+**What changed:**
+
+- New `inc/security-headers.php` emits `X-Content-Type-Options`,
+  `Referrer-Policy`, and `Permissions-Policy` on every front-end response,
+  but only if no server/CDN/plugin has already set the header.
+- New `[fn]` and `[footnotes]` shortcodes are available for editors.
+- New Gutenberg block-editor integrations: `bismika/footnotes` block
+  (renders the footnotes list at the end of a post), `bismika/footnote`
+  rich-text toolbar button (wraps the current selection in `[fn]…[/fn]`),
+  and a `core/pullquote` "Bismika" style variation.
+- New opt-in glossary auto-linker (Theme Options → Advanced → "Auto-link
+  glossary terms in post content"). Default is off.
+- MyWOT badge now supports an optional Subresource Integrity hash via the
+  `bismika_mywot_integrity` filter. Default is empty (no integrity emitted),
+  matching previous behaviour.
+- Theme Options saves now write a single audit line to the PHP error log
+  identifying the user and the changed option keys.
+
+**Manual verification after upgrade:**
+
+- `curl -I https://your-site/` shows the three new headers, OR shows the
+  upstream values if your server already sets them.
+- Open the post editor for a `post`. A "Glossary Linking" meta box appears
+  in the sidebar.
+- Theme Options → Advanced shows the new "Auto-link glossary terms" toggle.
+- Save Theme Options once and check the PHP error log — a line beginning
+  `[Bismika Audit] Theme Options changed by ...` should appear if any option
+  actually changed.
+- Open the post editor and confirm: the block inserter lists "Footnotes
+  List" under Text; selecting text in any rich-text field exposes a
+  "Wrap as footnote" toolbar button; a pullquote block's Styles panel
+  offers "Bismika" alongside the default options.
+
+**Compatibility notes:**
+
+- No public template, REST, or AJAX API changed.
+- No theme_mod values were removed or renamed.
+- New shortcodes do not collide with WordPress core or with the existing
+  `[quran]`, `[hadith]`, `[citation]`, `[pullquote]`, `[polemical]` set.
+
+**Developer notes:**
+
+- Filters: `bismika_security_headers`, `bismika_mywot_integrity`.
+- Post meta: `_bismika_disable_glossary_links`.
+- Theme mod: `bismika_glossary_autolink` (default `0`).
+- Shortcodes: `[fn]`, `[footnotes]`.
+- Block: `bismika/footnotes` (static, `save()` returns `[footnotes]`).
+- Format: `bismika/footnote` (rich-text toolbar button — wraps selection in `[fn]…[/fn]`).
+- Block style: `core/pullquote` `is-style-bismika`.
+
+**Rollback:**
+
+- Reverting to 2.13.1 is safe. New theme mods, post meta, and the cached
+  glossary transient are inert without the 2.14.0 code; the transient
+  expires within an hour.
+
+---
+
+## From 2.13.0 → 2.13.1
+
+1. Follow the general procedure above
+2. No CSS or JS changes - no browser cache clear required
+3. No database migration required
+
+**Security-related:** true
+
+**What changed:**
+
+- Feed redirects now preserve non-feed query variables such as search terms.
+- WordPress core post sitemaps are no longer disabled by the feed redirector.
+- Multisite malicious-plugin suppression now preserves the sitewide active plugin
+  option's associative array format.
+
+**Manual verification after upgrade:**
+
+- `/?s=example&feed=rss2` redirects to `/?s=example`, not the homepage.
+- `/wp-sitemap-posts-post-1.xml` or the equivalent core post sitemap remains
+  available when no SEO plugin is managing sitemaps.
+- On multisite, legitimate network-active plugins remain network active.
+
+**Compatibility notes:**
+
+- No public template, shortcode, block, REST, AJAX, or admin setting API changed.
+- Sites using Yoast SEO, RankMath, or AIOSEO remain unaffected for sitemap output.
+
+---
+
+## From 2.12.0 → 2.13.0
+
+1. Follow the general procedure above
+2. No CSS or JS changes — no browser cache clear required
+3. No database migration required
+
+**What changed (Feed Redirector):**
+
+A new module `inc/feed-redirector.php` suppresses all WordPress RSS/Atom feeds.
+This is a SEO and housekeeping change — feed URLs serve no purpose on an Islamic
+apologetics editorial site and create unnecessary crawl budget consumption.
+
+After upgrading, verify:
+
+- `yourdomain.com/feed/` redirects 301 to `yourdomain.com/`
+- `yourdomain.com/category/opinions/feed/` redirects 301 to `yourdomain.com/category/opinions/`
+- `yourdomain.com/author/name/feed/` redirects 301 to `yourdomain.com/author/name/`
+- `view-source:yourdomain.com` — no `<link rel="alternate" type="application/rss+xml">` in `<head>`
+- `yourdomain.com/robots.txt` — `Disallow: /feed/` rules are present
+
+**If a physical `robots.txt` file exists in the WordPress root:**
+WordPress cannot modify it dynamically. Add the following rules manually:
+
+```
+# Feed URLs disabled
+Disallow: /feed/
+Disallow: /*/feed/
+Disallow: /*/feed/rss/
+Disallow: /*/feed/rss2/
+Disallow: /*/feed/atom/
+Disallow: /*/feed/rdf/
+Disallow: /*?feed=
+Disallow: /*&feed=
+```
+
+**If Yoast SEO, RankMath, or AIOSEO is active:**
+The sitemap suppression hook is skipped automatically — the SEO plugin manages the
+sitemap. The redirect, noindex header, robots.txt, and feed link filters are
+unaffected by SEO plugin detection and run regardless.
+
+---
+
+## From 2.11.0 → 2.12.0
+
+1. Follow the general procedure above
+2. No browser cache clearing strictly needed (all new assets, no modified existing ones)
+3. No database migration required
+
+**What's new:**
+- Six new woff2 font files in `assets/fonts/`: `kfgqpc-hafs-uthmanic-script-regular.woff2` and `noto-naskh-arabic-{regular,medium,semibold,bold}.woff2`
+- New module: `inc/arabic-fonts.php` — registers `@font-face`, CSS classes, shortcodes, and Gutenberg blocks
+- New JS: `assets/js/blocks-arabic.js` — Gutenberg block editor UI (no build step required)
+- New CSS: `assets/css/blocks-arabic.css` — block styles for editor and front-end
+
+**Shortcodes available immediately:**
+```
+[quran ref="Al-Baqarah 2:255"]Arabic verse text here[/quran]
+[hadith source="Sahih al-Bukhari 1"]Arabic hadith text here[/hadith]
+[citation source="Ibn Kathir, Tafsir"]Arabic citation here[/citation]
+```
+
+**Gutenberg blocks** — look for "Arabic Content" category in the block inserter.
+
+**Note on Othmany fonts:** The Othmany font files provided use a pre-Unicode
+legacy encoding and cannot be used as web fonts. The end-of-ayah marker (U+06DD ۝)
+is served from KFGQPC, which contains the same Uthmanic calligraphic glyph in
+proper Unicode encoding. See `inc/arabic-fonts.php` for full explanation.
+
+---
+
+## From 2.10.0 → 2.11.0
+
+1. Follow the general procedure above
+2. **Clear browser cache** — `assets/css/main.css` updated
 3. No database migration required
 
 **What changed:**
-- **Branded placeholder** — New fallback image with site branding, blue primary with gold accents.
-- **RankMath compatibility** — Theme yields to RankMath for SEO features when active.
-- **All category labels** — Multi-category posts now display all category labels.
-- **Button hover fix** — Read more buttons now correct hover state (blue → outline).
-- **Topic alignment fix** — Featured topic items align properly with consistent heights.
+- `opacity: 0.85` removed from `.bismika-post-meta` — composited colour was 3.81:1 (FAIL); full-opacity `#5d6983` is 5.13:1 (PASS)
+- `opacity: 0.9` removed from `.bismika-date` — composited colour was 3.75:1 (FAIL); full-opacity `#6b7280` is 4.50:1 (PASS)
+- Category label links raised to `min-height: 24px` (were ~13px); container `max-height` raised from 20px to 26px
 
 ---
 
-## From 2.0.1 → 2.0.2
+## From 2.9.0 → 2.10.0
 
 1. Follow the general procedure above
-2. If using custom page templates (Glossary, Popular Topics), verify they load correctly
-3. Clear browser cache after upgrade to ensure fresh CSS/JS assets
+2. **Clear browser cache** — `main.css`, `assets/js/theme.js`, `inc/assets.php`, `header.php`, `front-page.php`, `template-parts/post-card-featured.php`, and `template-parts/footer-widgets.php` all updated
+3. No database migration required
 
 **What changed:**
-- **Version sync fix** — `BISMIKA_VERSION` and Stable Tag now match style.css. Prevents stale cache issues.
-- **Page template loading fix** — Custom templates with Template Name headers (page-glossary.php, page-popular-topics.php) now load correctly.
-- **Duplicate print CSS removed** — 49-line @media print block removed from main.css (print.css already handles this).
-- **Op-Ed section layout** — 3-column grid below hero reverted to simple list without card borders.
-- **THE LATEST section** — Card styling removed, now uses clean list layout.
-- **Topic columns** — Only the last post in each column shows a thumbnail (4:3 aspect ratio). Preceding posts are text-only.
-- **Print source metadata** — Added screen CSS styling (gray background, gold left border).
+- Sticky header now uses the `inert` attribute alongside `aria-hidden`, preventing Tab focus on hidden links (ARIA audit fix)
+- Footer copyright text contrast raised to WCAG AA on all three colour values
+- Front-page mini-card headings corrected from `h4` to `h3` (heading hierarchy)
+- "READ MORE" links now carry `aria-label="Read more: [title]"` (SEO + accessibility)
+- Footer logo `width="64"` added to prevent CLS
+- Script defer now uses native WP 6.3 `strategy` API — old `script_loader_tag` filter removed
+- Admin performance notice added (Dashboard / Themes / Theme Options only, dismissible)
 
-**No database migration required.**
+**Server-side actions recommended (see admin notice on Dashboard):**
+- Add `Cache-Control` / `Expires` headers via `.htaccess` or Nginx
+- Convert `Invasion.gif` to `<video>` in the media library
+- Convert Bell MT and Adobe Arabic fonts from `.woff` to `.woff2`
 
 ---
 
-## From 2.0.0 → 2.0.1
+## From 2.8.0 → 2.9.0
 
 1. Follow the general procedure above
-2. No manual steps required — print optimization loads automatically
+2. **Clear browser cache** — `mobile-fixes.css`, `single.css`, `main.css`, and `inc/assets.php` updated
+3. No database migration required
 
 **What changed:**
-- **Print optimization** — Articles now print beautifully with dedicated print.css stylesheet. Source attribution, clean typography, and page break controls included.
-- **Article icon in metabar** — Visual document icon added to single post metadata.
-
-**No database migration required.**
+- Adobe Arabic font now loads conditionally via `unicode-range` — saves 152KB on every page without Arabic content. The unconditional preload hint has been removed.
+- Two dark mode colour pairs corrected to pass WCAG AA contrast: blockquote cite and meta separator.
+- Final batch of touch targets raised to 44–48px: read-more buttons, branding link, footer logo link.
 
 ---
 
-## From 1.9.9 → 2.0.0
+## From 2.7.0 → 2.8.0
 
 1. Follow the general procedure above
-2. Create WordPress pages for "Popular Topics" and "Glossary" (assign respective templates)
-3. Add glossary terms via WP Admin → Glossary Terms
+2. **Clear browser cache** — `mobile-fixes.css`, `single.css`, `theme.js`, and `bismika-scroll.js` updated
+3. No database migration required
 
 **What changed:**
-- **Discover More footer section** — Replaced Contact with 4-item interactive grid: Random Article, Most Discussed, Popular Topics, Glossary
-- **Glossary system** — Custom Post Type for scholarly terms with A-Z navigation and modal popup
-- **Popular Topics template** — Shows categories sorted by post count
-- **Comprehensive Schema.org markup** — ScholarlyArticle, Organization, Breadcrumb, DefinedTermSet, Speakable
-- **Random Article feature** — `?random=1` redirects to random post
-- **Most Discussed sorting** — `?sort=most-commented` sorts by comment count
-- **Post schema type** — Changed from Article to ScholarlyArticle
-
-**No database migration required.**
+- Sticky header on mobile now contains a burger toggle — users who scroll past the main nav bar no longer lose access to navigation.
+- Card image `sizes` attribute corrected for the 3-column grid — browsers now select the right crop from the srcset on phones.
+- Infinite scroll threshold raised to 600px on mobile (was 400px on all viewports).
+- Reading progress bar height increased from 3px to 4px for mobile screen visibility.
 
 ---
 
-## From 1.9.2 → 1.9.9
+## From 2.6.2 → 2.7.0
 
 1. Follow the general procedure above
-2. Upload and activate. No manual steps required — a one-time migration automatically corrects the Polemics category assignment.
+2. **Clear browser cache** (CRITICAL) — `mobile-fixes.css` has been substantially extended with the Phase 2 block
+3. No database migration required
 
-**What changed (1.9.3–1.9.9):**
-- **Dark mode fully implemented** — 82 CSS rules added. The toggle button and JS existed since v1.8.0 but the CSS had zero dark mode rules. Now covers all page elements via CSS variable overrides and targeted selectors.
-- **Opinions section** — restored featured side-by-side layout (was plain 4-col grid).
-- **Polemics section** — restored split featured+sidebar layout; corrected category default from 12 to 25; one-time migration fixes the stored database value automatically.
-- **The Latest section** — fixed from non-existent `.bismika-grid--4col` to working `.bismika-grid--3col`.
-- **Header title font** — Bell MT bold (`bell-mt-grassetto.woff`) now correctly registered under `"Bell MT"` at `font-weight: 700`. Font declarations hardened with `!important` to prevent TT25 override.
-- **Footer branding** — site name uses Bell MT bold, tagline normal weight, both non-italic with `!important`.
-- **Footer column alignment** — Contact and Quick Links titles now aligned with About title (social icons moved below links grid).
-- **Tagline styling** — no longer italic; moved closer to site title.
-- **Version requirements** — WordPress 6.7+, PHP 7.4+, tested up to WP 6.9.
-
-**No manual database migration required.** The `bismika_migrated_193` flag auto-corrects the Polemics category on first admin page load.
+**What changed (Mobile-First Phase 2):**
+- iOS auto-zoom fixed on 7 form inputs (all raised to `font-size: 16px`)
+- Share bar `flex-wrap: wrap` added — no longer overflows at 375px
+- Back-to-top, modal close, share buttons, category labels raised to 44–48px
+- Burger menu now moves focus to first item on open and traps Tab/Shift+Tab within the open menu (WCAG 2.1)
+- Table of Contents collapsed by default on mobile, with accessible `aria-expanded` toggle
+- Header height at 375px reduced: tagline hidden below 480px, padding tightened, seasonal icon capped at 48px
+- Glossary modal width increased to 96%, max-height to 92vh on mobile
+- Three missing `prefers-reduced-motion` guards added (float, pulse, bounce animations)
 
 ---
 
-## From 1.9.1 → 1.9.2
+## From 2.6.1 → 2.6.2
 
 1. Follow the general procedure above
-2. After uploading, go to **Appearance → Theme Options → Homepage** and verify your post counts and category assignments are correct — previous values for section counts and title overrides may not have been saved due to the bug in 1.9.1.
+2. No CSS changes — no browser cache clear required
+3. No database migration required
+4. **After upgrading, inspect the server filesystem** — see security note below
+
+**What changed (Security: Malware Suppression):**
+
+A three-layer malware suppression system was added in `inc/security.php`, loaded
+as the **first** `require` in `functions.php` before any plugin code can run. It
+targets the `wp-perf-analytics` dropper and its rename variants.
+
+| Layer | Hook | What it does |
+|-------|------|--------------|
+| 1 | `option_active_plugins` priority 0 | Slug/path blocklist strips known dropper paths before WordPress `require()`s them |
+| 2 | `plugins_loaded` priority 0 | File content scan for XOR+atob+`new Function`+`wp_footer` obfuscation signature |
+| 3 | `wp_footer` ob_start buffer | Strips inline `<script>` blocks containing the known Polygon contract address |
+
+An admin notice transient fires whenever any layer triggers. All events are written
+to the PHP error log.
+
+**Required action if the dropper was present on your server:**
+
+The suppression layers prevent the malware from executing, but they do not delete
+the files. Physical removal is required for full remediation.
+
+1. Check `/wp-content/plugins/` for any of: `wp-perf-analytics/`, `wp-analytics-tool/`,
+   `performance-wp/`, or any plugin folder containing a PHP file with XOR-encoded content.
+2. Deactivate and delete via Plugins → Installed Plugins, or remove via FTP.
+3. Rotate all WordPress secret keys in `wp-config.php` (`AUTH_KEY`, `SECURE_AUTH_KEY`, etc.)
+   using the WordPress secret key generator at https://api.wordpress.org/secret-key/1.1/salt/
+4. Change the WordPress admin password and any other admin-level accounts.
+5. Check `wp_options` for any unexpected values in `active_plugins` or `siteurl`.
+
+---
+
+## From 2.6.0 → 2.6.1
+
+1. Follow the general procedure above
+2. No CSS changes — no browser cache clear required
+3. No database migration required
+
+**What changed (Customizer Rollback):**
+
+- The Header section (`Show top bar`, `Branding row background image`) and Footer section (`About text`, `Copyright text override`) that were added to the Customizer in 2.6.0 have been removed entirely.
+- The topbar renders unconditionally in `header.php` again.
+- The footer description reads from Theme Options → Footer → Description only.
+- The copyright line reads from Theme Options → Footer → Copyright only.
+- The Customizer is now restricted to Brand Colors and Typography — the two settings that benefit from live preview. Everything else belongs in Appearance → Theme Options.
+- **Security fix:** `wp_redirect()` replaced with `wp_safe_redirect()` in the random article handler.
+- **Fidelity fix:** `date.php` now includes `bismika_breadcrumbs()` (was the only archive template missing it).
+- **Fidelity fix:** `footer_categories` orphaned menu location removed from `register_nav_menus()` and from the auto-assign map.
+
+---
+
+## From 2.5.2 → 2.6.0
+
+1. Follow the general procedure above
+2. **Clear browser cache** — `assets/css/single.css` has new dark mode rules. `inc/assets.php` has preload changes.
+3. No database migration required
+
+**What changed (Desktop Enhancement Pass):**
+
+- **Canonical tags** — `<link rel="canonical">` now emitted on all page types when no SEO plugin is active.
+- **Open Graph image dimensions** — `og:image:width` and `og:image:height` added alongside `og:image`.
+- **GTM preconnect** — `<link rel="preconnect" href="https://www.googletagmanager.com">` added when analytics ID is configured.
+- **theme-color meta** — Two `<meta name="theme-color">` tags added for Android Chrome browser toolbar.
+- **Noindex paged archives** — When infinite scroll is active, `?paged=N` pages now receive `noindex, follow`.
+- **single.css dark mode** — Full `html[data-theme="dark"]` block added covering headings, blockquotes, pullquotes, comment form inputs, and the author box.
+- **JS i18n** — Back-to-top, Mastodon prompt, and glossary strings now pass through `wp_localize_script`.
+- **WordPress generator suppressed** — `<meta name="generator" content="WordPress X.X">` no longer output.
+- **GTM/GA4 preconnect** — Conditional preconnect to `googletagmanager.com` when analytics is configured.
+- **Arabic-aware reading time** — `str_word_count()` replaced with `preg_match_all('/\S+/u', ...)`.
+- **Category sidebar** — Duplicate query eliminated; main loop posts reused instead.
+- **Montserrat semibold preload removed** — One fewer font round-trip on every page.
+- **Social dns-prefetch removed** — `x.com`, `facebook.com`, `reddit.com` hints removed.
+- **Guest-author schema URL** — JSON-LD `author.url` now uses `get_permalink()` for guest-author posts.
+
+---
+
+## From 2.5.1 → 2.5.2
+
+1. Follow the general procedure above
+2. **Clear browser cache** (CRITICAL) — `main.css`, `mobile-fixes.css`, and `inc/assets.php` (inline CSS) have all been updated.
+3. No database migration required
+
+**What changed (Mobile Optimizer Pass):**
+
+- Logo scaling fixed — rigid desktop height override removed from inline critical CSS.
+- 5-column topic grid stacks to single column at <767px (was missing the rule).
+- All touch targets raised from 44px to 48px.
+- `overflow: hidden` guards that clipped touch-expanded sub-menus removed.
+- Critical CSS nav rules wrapped in `@media (min-width: 768px)` to prevent desktop styles bleeding into mobile.
+
+---
+
+## From 2.5.0 → 2.5.1
+
+1. Follow the general procedure above
+2. No CSS changes — no browser cache clear required
+3. No database migration required
+
+**What changed (Security & Fidelity Audit Pass 2):**
+
+- `get_search_query()` wrapped in `esc_html()` in archive header, breadcrumbs, and OG meta.
+- `get_the_title()` wrapped in `esc_html()` in both comment count `printf()` calls.
+- Mastodon share URL sanitized — instance stripped to valid hostname characters.
+- Related posts `ORDER BY RAND()` replaced with `RAND({post_id})` + 12-hour transient cache.
+- `save_post` hook added to invalidate related-post transients on publish/update.
+- Font-size values in `bismika_customizer_css()` clamped to their declared UI ranges.
+- `bismika_render_topic_row()` docblock updated to remove stale "Jesus" reference.
+
+---
+
+## From 2.4.9 → 2.5.0
+
+1. Follow the general procedure above
+2. No CSS changes — no browser cache clear required
+3. No database migration required
+
+**What changed (Security & Fidelity Audit Pass 1):**
+
+- `footer.php` — bare `echo $legal_text` replaced with `echo wp_kses_post(...)`.
+- `assets/js/theme.js` — glossary modal no longer uses `innerHTML` on fetched content; replaced with `document.importNode()`.
+- `inc/theme-options.php` — nine orphaned `bismika_cat_jesus`, `bismika_count_jesus`, `bismika_title_jesus` option entries removed.
+
+---
+
+## From 2.4.8 → 2.4.9
+
+1. Follow the general procedure above
+2. **Clear browser cache** (CRITICAL) — `mobile-fixes.css` is a new file; cache servers may not know about it.
+3. No database migration required
+
+**What changed (Google Search Console Mobile Fixes):**
+
+- New file `assets/css/mobile-fixes.css` added and enqueued after `main.css`.
+- Content-wider-than-screen: `overflow-x: hidden` on html/body, `flex-wrap` fix on primary menu.
+- Text-too-small: 12px font-size floor on 14 selectors at ≤767px.
+- Clickable-elements-too-close: 44–48px touch target minimums on all interactive elements.
+
+---
+
+## From 2.4.7 → 2.4.8
+
+1. Follow the general procedure above
+2. Clear browser cache — `header.php` and `template-parts/site-branding.php` updated
+3. No database migration required
 
 **What changed:**
-- **CRITICAL: Theme Options fields now save correctly** — 12+ fields had broken `name` attributes (`bismika_options[key]` instead of flat `key`). Affected: permanent section post counts, category section counts, title overrides, and seasonal icon.
-- **CRITICAL: Homepage layout restored** — missing `<main>` and `<div class="bismika-container">` opening tags caused all homepage content to render outside the layout container.
-- **Topic rows now render posts** — `bismika_opt()` now supports an optional second fallback argument. Missing count defaults for category sections (Islam, Christianity, etc.) added with default of 5.
-- **Opinions and Polemics category dropdowns** — now visible in Theme Options → Homepage → Category assignments.
-- **Polemics title override** — now editable in the title overrides section.
-- **Duplicate fields removed** — Support URL and Seasonal Icon no longer appear in both Header and Advanced tabs.
 
-**No database migration required.** Existing `theme_mod` values are preserved.
+- The duplicate "Donate / Support" button in the branding row was replaced by a single red Support button.
+- The topbar now contains only the navigation menu.
+- Support Button URL still configured in Appearance → Theme Options → Header.
 
 ---
 
-## From 1.9.0 → 1.9.1
+## From 2.4.6 → 2.4.7
 
 1. Follow the general procedure above
-2. No settings changes required
+2. Clear browser cache — `single.css` and `main.css` updated
+3. No database migration required
 
 **What changed:**
-- **PHP syntax error fixed** — footer description apostrophes escaped properly
-- **Section categories reorganized** — removed Polemics from row sections, added Allah (God) and Hadith
-- **Bible moved** — now in Row 1 next to History
-- **Rich text editors** — footer description, copyright, and legal notice now use TinyMCE
-- **Theme Options** — sections now organized by row position (Row 1/Row 2)
 
-**No database migration required.**
+- Polemical block style variation added. Quote block → Styles → **Polemical**.
 
 ---
 
-## From 1.8.7 → 1.8.8
+## From 2.4.5 (or earlier) → 2.4.6
+
+**CRITICAL UPGRADE.** Versions 2.4.3–2.4.5 contain a fatal `isset()` error in `inc/theme-options.php` that prevents the theme from loading on every page. Upgrade immediately.
 
 1. Follow the general procedure above
-2. No settings changes required — documentation-only update
-
-**What changed:**
-- **Stable Tag fixed** — was `1.8.4`, now `1.8.8` to match the actual theme version.
-- **Complete changelog restored** — versions 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6, 1.4.0–1.4.2, and 1.2.0–1.2.4 were missing from `docs/changelog.md`. All entries restored with full descriptions.
-- **Upgrade paths added** — `upgrading.md` now covers every version jump from 1.4.x through 1.8.8.
-- **readme.txt rewritten** — complete feature list, FAQ, and upgrade notices for all versions.
-
-**No database migration required.**
+2. No cache clear or database migration required
 
 ---
 
-## From 1.8.0–1.8.6 → 1.8.7
+## From 2.3.x → 2.4.x
 
 1. Follow the general procedure above
-2. No settings changes required
-
-**What changed:**
-- Newspaper-style featured post layout on category archive pages.
-- Full-screen search overlay with keyboard shortcut and backdrop blur (1.8.5).
-- Schema.org breadcrumbs on all templates (1.8.4).
-- Dark mode fixes (1.8.1, 1.8.2, 1.8.6).
-- Print style scoping fixes (1.8.2).
-- UTF-8 corruption fixes (1.8.4).
-
-**No database migration required.**
+2. Clear browser cache
+3. No database migration required
 
 ---
 
-## From 1.5.6 → 1.8.0
-
-This is the largest upgrade jump. v1.8.0 is a merge release combining v1.5.7 features with v1.7.0 structural changes.
+## From 2.2.x → 2.3.x
 
 1. Follow the general procedure above
-2. After activation, go to **Appearance → Theme Options**:
-   - A new **Header** tab exists — the Support Button URL has moved here from Advanced
-   - A new **Seasonal Icon** selector is available (Ramadan Lantern, Eid Ketupat, or None)
-3. Go to **Appearance → Menus** and verify your footer menu assignment — the footer is now 3-column
-4. Review the single post template — it now includes reading time, progress bar, social share buttons, and back-to-top
-
-**What changed:**
-- **Dark mode** — toggle-based with localStorage persistence. Covers all template elements.
-- **JSON-LD structured data** — `NewsArticle` schema on single posts.
-- **Open Graph & Twitter Card meta** — auto-skipped when SEO plugins active.
-- **Reading time indicator** — 200 WPM calculation shown in post meta.
-- **Reading progress bar** — gradient bar fills on scroll.
-- **Social share buttons** — X, Facebook, WhatsApp, Telegram, Copy link.
-- **Back-to-top button** — floating circle in bottom-right.
-- **Seasonal header icons** — Ramadan Lantern and Eid Ketupat images.
-- **Font preloading** — `<link rel="preload">` for bundled fonts.
-- **Hero image fetchpriority** — `fetchpriority="high"` on single post images.
-- **Footer redesigned** from 2-column to 3-column grid (Branding | About | Connect).
-- **Theme Options** — new Header tab; 6 tabs total (was 5).
-
-**No database migration required.** Existing theme_mods continue to work. New options use defaults until changed.
+2. **Clear browser cache** — `main.css` has been significantly restructured
+3. No database migration required
 
 ---
 
-## From 1.5.5 → 1.5.6
+## From 2.1.x → 2.2.x (Core Web Vitals release)
 
 1. Follow the general procedure above
-2. No settings changes required — CSS-only update
+2. **Clear all caches** — full-page cache, CDN cache, and browser cache
+3. No database migration required
 
-**What changed:**
-- **Islamic gold accent colour** (`--bm-gold: #c09a3e`) for decorative accents: section bars, borders, dividers, accent bars, blockquote borders. Blue retained for interactive elements.
-- **Header tagline resized** — `clamp(0.9rem, 1.6vw, 1.35rem)` with `2.5px` letter-spacing and italic Bell MT.
-- **Footer tagline resized** — `11px` italic Bell MT with matching letter-spacing.
-
-**No database migration required.**
+`main.css` was split into six modular files. If you have a CDN or full-page cache, ensure it can discover and cache `base.css`, `layout.css`, `components.css`, `archive.css`, `single.css`, and `footer.css` in addition to `main.css`.
 
 ---
 
-## From 1.5.4 → 1.5.5
+## From 2.0.x → 2.1.x (SEO & Schema release)
 
 1. Follow the general procedure above
-2. No settings changes required — CSS-only update
-
-**What changed:**
-- **Dropdown sub-menus fixed** — the CSS hover trigger was completely missing. All first-level dropdowns now work.
-- **Nav hover colours improved** — white text on solid blue background on hover.
-- **Sub-menu hover** — left accent bar on hover.
-
-**No database migration required.**
+2. **Create the Glossary page** if not already present:
+   - Pages → Add New
+   - Title: `Glossary`
+   - Template: `Glossary` (from the Template dropdown in the sidebar)
+   - Publish
+3. **Create the Popular Topics page** if not already present:
+   - Pages → Add New
+   - Title: `Popular Topics`
+   - Template: `Popular Topics`
+   - Publish
+4. Clear browser cache
 
 ---
 
-## From 1.5.3 → 1.5.4
+## From 1.x → 2.0.0 (Major release)
 
 1. Follow the general procedure above
-2. After activation, go to **Appearance → Theme Options → Homepage**:
-   - New **"Opinions | Editorial category"** dropdown — controls which category the Opinions section pulls from (default: ID 23).
-   - New **"Posts per topic column (2–10)"** field — controls category column post counts (default: 5).
-   - **"Excerpt length"** now actually works (was saved but ignored in prior versions).
-3. If you had a menu assigned to **"Footer Navigation (category links)"**, that location has been removed.
-
-**What changed:**
-- **Featured image fallback** — `bismika_image_fallback()` serves best available crop when originals are missing.
-- **CSS `content: ;` fix** — branding row gradient overlay now renders.
-- **Orphaned `footer_primary` removed** from menu registration.
-- **Excerpt length wired up** — reads from Theme Options instead of hardcoded 30.
-- **Topic row count configurable** — new `bismika_topic_row_count` option.
-- **Opinions category assignment** — new `bismika_cat_opinions` option.
-- **Hint text corrections** across Theme Options.
-
-**No database migration required.**
-
----
-
-## From 1.5.2 → 1.5.3
-
-1. Follow the general procedure above
-2. After activation, go to **Appearance → Menus**:
-   - The **"Footer Pages Nav"** location now renders as a horizontal bar above the copyright
-3. Review the footer — layout changed from 4 columns to 2 columns
-
-**What changed:**
-- **Montserrat font** — imported via Google Fonts for UI elements.
-- **Branding row gradient overlay** — `::before` pseudo-element.
-- **Single post title** — fluid `clamp()` sizing.
-- **Footer redesigned** to 2-column grid with pages nav bar.
-- **Copyright bar** — split left/right layout.
-
-**No database migration required.**
-
----
-
-## From 1.5.0/1.5.1 → 1.5.2
-
-1. Follow the general procedure above
-2. No settings changes required — CSS and PHP template corrections
-
-**What changed:**
-- **`display:flex` added** to `.bismika-featured-editorial`.
-- **Card image `aspect-ratio: 16/10`** for uniform height.
-- **"The Latest"** now shows excerpts.
-- **Polemics sidebar** shows author + date + category.
-- **Topic columns** increased to 5 posts with author/category/thumbnail.
-- **Mobile padding** fix for featured editorial.
-
-**No database migration required.**
-
----
-
-## From 1.4.x → 1.5.0
-
-1. Follow the general procedure above
-2. After activation, go to **Appearance → Theme Options → Homepage**:
-   - Verify **"Category assignments"** — each section maps to the correct category
-   - Defaults match original IDs (Polemics=25, Islam=15, Christianity=9, etc.)
-3. Verify **Social Media** tab — LinkedIn and Reddit URLs now visible
-4. Verify **Advanced** tab — Support Button URL now visible
-
-**What changed:**
-- Category IDs no longer hardcoded — all read from Theme Options.
-- LinkedIn, Reddit, Support URL fields now rendered in admin.
-- Nonce sanitization improved.
-
-**No database migration required.**
-
----
-
-## From 1.3.x → 1.4.0
-
-1. Follow the general procedure above
-2. Go to **Appearance → Menus** and assign footer menus
-3. Configure Social Media and Support URL in Theme Options
-
-**What changed:** 4-column footer with SVG social icons. Support button. Search in nav bar. Side-by-side Opinions layout. Nine WPCS fixes.
-
----
-
-## Rollback procedure
-
-1. Via FTP rename `/wp-content/themes/bismikaallahuma/` to `/bismikaallahuma-broken/`
-2. Upload the previous version zip and extract as `/wp-content/themes/bismikaallahuma/`
-3. WordPress continues using the active theme — no reactivation needed
-4. If menus disappear: `DELETE FROM wp_options WHERE option_name = 'bismika_menus_assigned';`
-
----
-
-## Planned Future Enhancements
-
-### v2.1.0 — Content Features
-- [ ] Table of contents for long articles
-- [ ] Footnotes/endnotes support
-- [ ] Citation formatter (Chicago/Turabian style)
-- [ ] Print stylesheet optimization
-
-### v2.2.0 — Community & Engagement
-- [ ] Newsletter signup widget
-- [ ] Related articles by tag intersection
-- [ ] Popular posts widget (view-count based)
+2. Create the Glossary page (Template: Glossary)
+3. Create the Popular Topics page (Template: Popular Topics)
+4. Go to Appearance → Theme Options → Homepage and reassign all category dropdowns
+5. Clear all caches

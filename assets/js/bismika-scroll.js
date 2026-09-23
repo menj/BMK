@@ -72,8 +72,10 @@
             history:   false,
             // Status elements managed manually below
             status:    false,
-            // Scroll threshold — load next page when 400px from bottom
-            scrollThreshold: 400,
+            // Scroll threshold — load next page when N px from bottom.
+            // Mobile connections are slower and the virtual keyboard can obscure
+            // the bottom of the screen, so we load earlier on narrow viewports.
+            scrollThreshold: window.innerWidth <= 767 ? 600 : 400,
         } );
 
         // ── After each page appends ──────────────────────────────────────

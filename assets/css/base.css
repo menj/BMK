@@ -1,0 +1,163 @@
+/*
+ * Bismika Allahuma - base.css
+ *
+ * Base styles, CSS variables, and reset.
+ * Loaded on all pages.
+ *
+ * @package Bismika_Allahuma
+ * @since   2.2.0
+ */
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+
+:root {
+    /* Spec token names */
+    --bismika-color-accent:  #4267b2;
+    --bismika-color-dark:    #15274c;
+    --bismika-color-light:   #f0f3f9;
+    --bismika-color-text:    #5d6983;
+    --bismika-color-white:   #ffffff;
+
+    --bismika-font-heading: "Bell MT", Georgia, serif;
+    --bismika-font-body:    Georgia, "Times New Roman", serif;
+    --bismika-font-arabic:  "Adobe Arabic Regular", serif;
+    --bismika-font-bold:    "Bell MT", Georgia, serif;
+    --bismika-font-sans:     "Montserrat", "DIN Next LT Arabic", Arial, sans-serif;
+
+    --bismika-container:    1200px;
+    --bismika-gap:          1.5rem;
+    --bismika-radius:       0;
+    --bismika-border:       1px solid rgba(21, 39, 76, 0.12);
+
+    /* --bm-* aliases (used throughout existing CSS rules) */
+    --bm-primary:   var(--bismika-color-accent);
+    --bm-dark:      var(--bismika-color-dark);
+    --bm-light-bg:  var(--bismika-color-light);
+    --bm-text:      var(--bismika-color-text);
+    --bm-white:     var(--bismika-color-white);
+    --bm-success:   #22c55e;
+    --bm-border:    #dce3f1;
+    --bm-border-2:  #dbe3f1;
+    --bm-border-3:  #e8e8e8;
+
+    --bm-font-primary: var(--bismika-font-body);
+    --bm-font-bold:    var(--bismika-font-bold);
+    --bm-font-meta:    var(--bismika-font-arabic);
+    --bm-font-sans:    var(--bismika-font-sans);
+
+    --bm-max-width:     var(--bismika-container);
+    --bm-content-width: 760px;
+
+    /* Colors present in AI design file */
+    --bm-red:       #be1622;
+    --bm-mid-blue:  #b3c2e0;
+    --bm-gold:      #4267b2;  /* Blue — decorative accents */
+    --bm-gold-light:#e6efff;  /* Light blue for subtle borders */
+    --bm-gold-accent:#c09a3e;  /* Gold — minimal use only */
+
+    /* Override WP/TT25 global styles font preset variables */
+    --wp--preset--font-family--body:    Georgia, "Times New Roman", serif;
+    --wp--preset--font-family--heading: "Bell MT", Georgia, serif;
+    --wp--preset--font-family--system:  Georgia, "Times New Roman", serif;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 16px;
+    color: var(--bm-text);
+    background: var(--bm-white);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--bm-primary); text-decoration: none; }
+a:hover { color: var(--bm-dark); }
+
+ul, ol { padding-left: 1.5em; }
+
+/* Neutralise TT25 block wrappers */
+.wp-site-blocks {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+.wp-site-blocks > .wp-block-group,
+.wp-site-blocks > .wp-block-post-content,
+.wp-site-blocks > .wp-block-template-part,
+.wp-site-blocks > header,
+.wp-site-blocks > footer {
+    display: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+/* Prevent TT25 from adding its own max-width/padding to post content */
+.wp-block-post-content {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+
+.bismika-container {
+    max-width: var(--bm-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.bismika-site { display: flex; flex-direction: column; min-height: 100vh; }
+.bismika-content-area { flex: 1; }
+.bismika-main { padding: 24px 0 40px; }
+
+/* ============================================================
+   READ MORE BUTTON
+   ============================================================ */
+
+.bismika-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-top: 12px;
+    font-family: var(--bm-font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #fff;
+    background: linear-gradient(180deg, var(--bm-primary) 0%, #365493 100%);
+    border: 1px solid var(--bm-primary);
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+.bismika-read-more::after {
+    content: '→';
+    font-size: 12px;
+    transition: transform .2s ease;
+}
+.bismika-read-more:hover { 
+    background: transparent;
+    border-color: var(--bm-border);
+    color: var(--bm-dark);
+}
+.bismika-read-more:hover::after {
+    transform: translateX(3px);
+}

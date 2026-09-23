@@ -1,0 +1,152 @@
+/**
+ * assets/css/blocks-arabic.css
+ *
+ * Styles for Bismika Arabic content blocks.
+ * Loaded in both the block editor and on the front end.
+ *
+ * Front-end base styles (font-family, line-height, direction)
+ * are declared in inc/arabic-fonts.php via wp_add_inline_style.
+ * This file handles block-specific structural and editor chrome styles.
+ *
+ * @package Bismika_Allahuma
+ * @since   2.12.0
+ */
+
+
+/* ================================================================
+   SHARED BLOCK WRAPPER STYLES
+   ================================================================ */
+
+.bismika-quran-verse,
+.bismika-hadith-text {
+    position:    relative;
+    margin:      1.5em 0;
+    padding:     1.2em 1.6em;
+    background:  var(--bm-card-bg, #f8f9fc);
+    border-radius: var(--bm-radius-md, 6px);
+    overflow:    hidden;
+
+    /* Remove default blockquote browser margins */
+    quotes:      none;
+}
+
+.bismika-quran-verse::before,
+.bismika-quran-verse::after,
+.bismika-hadith-text::before,
+.bismika-hadith-text::after {
+    content: none;
+}
+
+/* Right-side accent bar */
+.bismika-quran-verse {
+    border-inline-end: 4px solid var(--bm-primary, #4267b2);
+}
+
+.bismika-hadith-text {
+    border-inline-end: 4px solid var(--bm-gold-accent, #c09a3e);
+}
+
+
+/* ================================================================
+   QURAN VERSE BLOCK
+   ================================================================ */
+
+.bismika-quran-verse__text,
+.wp-block-bismika-quran-verse .bismika-quran-verse__text {
+    margin:      0 0 0.4em;
+    padding:     0;
+    font-size:   1.8em;  /* overridden inline when user adjusts slider */
+    line-height: 2.4;
+    direction:   rtl;
+    text-align:  right;
+    word-spacing: 0.1em; /* small breathing room between words for tajweed */
+}
+
+.bismika-quran-verse__ref,
+.wp-block-bismika-quran-verse .bismika-quran-verse__ref {
+    display:     block;
+    font-size:   0.85em;
+    line-height: 1.5;
+    direction:   rtl;
+    text-align:  right;
+    opacity:     0.7;
+    margin-top:  0.4em;
+    font-style:  normal;
+}
+
+
+/* ================================================================
+   HADITH / CITATION BLOCK
+   ================================================================ */
+
+.bismika-hadith-text__arabic,
+.wp-block-bismika-hadith-text .bismika-hadith-text__arabic {
+    margin:      0 0 0.4em;
+    padding:     0;
+    font-size:   1.3em;
+    line-height: 2.0;
+    direction:   rtl;
+    text-align:  right;
+}
+
+.bismika-hadith-text__source,
+.wp-block-bismika-hadith-text .bismika-hadith-text__source {
+    display:     block;
+    font-size:   0.85em;
+    line-height: 1.5;
+    direction:   ltr;
+    text-align:  left;
+    opacity:     0.7;
+    margin-top:  0.5em;
+    font-style:  italic;
+}
+
+
+/* ================================================================
+   EDITOR-SPECIFIC CHROME
+   ================================================================ */
+
+/* Placeholder text direction — without this the placeholder renders LTR */
+.editor-rich-text__tinymce[data-placeholder]::before,
+.block-editor-rich-text__editable[data-is-placeholder-visible="true"] {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Highlight the block in focus within the editor */
+.block-editor-block-list__block:focus-within .bismika-quran-verse {
+    box-shadow: 0 0 0 2px var(--bm-primary, #4267b2);
+}
+
+.block-editor-block-list__block:focus-within .bismika-hadith-text {
+    box-shadow: 0 0 0 2px var(--bm-gold-accent, #c09a3e);
+}
+
+
+/* ================================================================
+   DARK MODE
+   ================================================================ */
+
+html[data-theme="dark"] .bismika-quran-verse,
+html[data-theme="dark"] .bismika-hadith-text {
+    background: var(--bm-card-bg, #1e1e2e);
+}
+
+html[data-theme="dark"] .bismika-quran-verse__ref,
+html[data-theme="dark"] .bismika-hadith-text__source {
+    opacity: 0.6;
+}
+
+
+/* ================================================================
+   PRINT
+   ================================================================ */
+
+@media print {
+    .bismika-quran-verse,
+    .bismika-hadith-text {
+        border-inline-end-width: 2px;
+        background: transparent;
+        break-inside: avoid;
+    }
+}

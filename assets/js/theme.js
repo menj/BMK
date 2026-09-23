@@ -47,6 +47,11 @@
  *      - Copy article URL to clipboard
  *      - Visual feedback with success state
  *
+ *   9. SHARE BAR MASTODON SHARE HANDLER
+ *      - Prompt for Mastodon instance
+ *      - Opens share dialog with custom URL
+ *
+ *  10. GLOSSARY MODAL
  * @package Bismika_Allahuma
  * @since   1.0.0
  * @since   1.4.0 Added sticky header, mobile nav, search dropdown
@@ -61,6 +66,10 @@
 
   (function () {
       'use strict';
+
+  /* ── i18n helper — use PHP-localised strings when available ── */
+  var _i18n = (typeof bismikaI18n !== 'undefined') ? bismikaI18n : {};
+  function _t(key, fallback) { return _i18n[key] || fallback; }
 
       function bismikaInit() {
 
@@ -91,9 +100,11 @@
                 if (window.scrollY > headerHeight) {
                     stickyHeader.classList.add('is-sticky');
                     stickyHeader.removeAttribute('aria-hidden');
+                    stickyHeader.removeAttribute('inert');
                 } else {
                     stickyHeader.classList.remove('is-sticky');
                     stickyHeader.setAttribute('aria-hidden', 'true');
+                    stickyHeader.setAttribute('inert', '');
                 }
             }, { passive: true });
 
@@ -110,28 +121,65 @@
          * ───────────────────────────────────────────────────── */
         var toggle = document.querySelector('.bismika-menu-toggle');
         var menu   = document.getElementById('primary-menu');
+        // The sticky header has a second .bismika-menu-toggle — keep both in sync.
+        var allToggles = document.querySelectorAll('.bismika-menu-toggle');
+
+        function setMenuState( open ) {
+            allToggles.forEach(function(t) {
+                t.setAttribute('aria-expanded', String(open));
+            });
+            if (open) {
+                menu.classList.add('is-open');
+            } else {
+                menu.classList.remove('is-open');
+            }
+        }
 
         if (toggle && menu) {
-            toggle.addEventListener('click', function () {
-                var expanded = toggle.getAttribute('aria-expanded') === 'true';
-                toggle.setAttribute('aria-expanded', String(!expanded));
-                menu.classList.toggle('is-open');
+            allToggles.forEach(function(t) {
+                t.addEventListener('click', function () {
+                    var expanded = menu.classList.contains('is-open');
+                    var opening  = !expanded;
+                    setMenuState(opening);
+
+                    // WCAG 2.1 SC 2.1.1 — move focus to first menu item on open
+                    if (opening) {
+                        var firstLink = menu.querySelector('a, button');
+                        if (firstLink) { setTimeout(function() { firstLink.focus(); }, 50); }
+                    }
+                });
             });
 
             // Close mobile menu on outside click
             document.addEventListener('click', function (e) {
-                if (!toggle.contains(e.target) && !menu.contains(e.target)) {
-                    toggle.setAttribute('aria-expanded', 'false');
-                    menu.classList.remove('is-open');
+                var clickedToggle = Array.from(allToggles).some(function(t) { return t.contains(e.target); });
+                if (!clickedToggle && !menu.contains(e.target)) {
+                    setMenuState(false);
                 }
             });
 
             // Close mobile menu on Escape key (WCAG 2.1)
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape' && menu.classList.contains('is-open')) {
-                    toggle.setAttribute('aria-expanded', 'false');
-                    menu.classList.remove('is-open');
-                    toggle.focus();
+                    setMenuState(false);
+                    toggle.focus(); // Return focus to main (non-sticky) toggle
+                }
+            });
+
+            // Focus trap: keep Tab cycling within open menu on mobile
+            menu.addEventListener('keydown', function (e) {
+                if (e.key !== 'Tab' || !menu.classList.contains('is-open')) return;
+                var focusable = Array.from(menu.querySelectorAll('a, button, input, [tabindex="0"]'))
+                    .filter(function(el) { return !el.disabled && el.offsetParent !== null; });
+                if (!focusable.length) return;
+                var first = focusable[0];
+                var last  = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
                 }
             });
         }
@@ -262,7 +310,7 @@
          * ───────────────────────────────────────────────────── */
         var btt = document.createElement('button');
         btt.className = 'bismika-back-to-top';
-        btt.setAttribute('aria-label', 'Back to top');
+        btt.setAttribute('aria-label', _t('backToTop', 'Back to top'));
         btt.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>';
         document.body.appendChild(btt);
 
@@ -303,9 +351,13 @@
                 e.preventDefault();
                 var url = mastodonBtn.getAttribute('data-mastodon-share');
                 var title = mastodonBtn.getAttribute('data-mastodon-title');
-                var instance = prompt('Enter your Mastodon instance (e.g., mastodon.social):');
+                var instance = prompt(_t('mastodonPrompt', 'Enter your Mastodon instance (e.g., mastodon.social):'));
                 if (instance) {
-                    var shareUrl = 'https://' + instance + '/share?text=' + encodeURIComponent(title + ' ' + url);
+                    // Strip anything that is not a valid hostname character
+                    // (letters, digits, hyphens, dots) before constructing the URL.
+                    var safeInstance = instance.trim().replace(/[^a-zA-Z0-9.\-]/g, '');
+                    if (!safeInstance) return;
+                    var shareUrl = 'https://' + safeInstance + '/share?text=' + encodeURIComponent(title + ' ' + url);
                     window.open(shareUrl, '_blank', 'noopener,noreferrer');
                 }
             });
@@ -334,18 +386,46 @@
             function openGlossaryModal() {
                 glossaryModal.setAttribute('aria-hidden', 'false');
                 document.body.style.overflow = 'hidden';
-                if (modalBody.innerHTML === '') {
-                    modalBody.innerHTML = '<p class="loading">Loading glossary...</p>';
+                if (!modalBody.hasChildNodes()) {
+                    var loadingP = document.createElement('p');
+                    loadingP.className = 'loading';
+                    loadingP.textContent = 'Loading glossary\u2026';
+                    modalBody.appendChild(loadingP);
                     fetch(glossaryUrl + '?modal=1')
                         .then(function(response) { return response.text(); })
                         .then(function(html) {
                             var parser = new DOMParser();
                             var doc = parser.parseFromString(html, 'text/html');
-                            var content = doc.querySelector('.bismika-glossary-page');
-                            modalBody.innerHTML = content ? content.innerHTML : '<p>Error loading glossary.</p>';
+                            var source = doc.querySelector('.bismika-glossary-page');
+                            // Clear loading placeholder
+                            while (modalBody.firstChild) { modalBody.removeChild(modalBody.firstChild); }
+                            if (source) {
+                                // Selectively import only known safe child nodes —
+                                // avoids injecting arbitrary innerHTML from the fetched document.
+                                var allowed = source.querySelectorAll('h1,h2,h3,h4,p,ul,ol,li,dl,dt,dd,a,strong,em,abbr,blockquote,table,thead,tbody,tr,th,td,div,span,section,article');
+                                allowed.forEach(function(node) {
+                                    if (node.parentNode === source) {
+                                        modalBody.appendChild(document.importNode(node, true));
+                                    }
+                                });
+                                if (!modalBody.hasChildNodes()) {
+                                    modalBody.appendChild(document.importNode(source, true));
+                                }
+                            } else {
+                                var errP = document.createElement('p');
+                                errP.textContent = _t('errorGlossary', 'Error loading glossary.');
+                                modalBody.appendChild(errP);
+                            }
                         })
                         .catch(function() {
-                            modalBody.innerHTML = '<p>Error loading glossary. <a href="' + glossaryUrl + '">View full page</a></p>';
+                            while (modalBody.firstChild) { modalBody.removeChild(modalBody.firstChild); }
+                            var errP = document.createElement('p');
+                            errP.textContent = 'Error loading glossary. ';
+                            var link = document.createElement('a');
+                            link.href = glossaryUrl;
+                            link.textContent = _t('viewFullPage', 'View full page');
+                            errP.appendChild(link);
+                            modalBody.appendChild(errP);
                         });
                 }
             }
@@ -368,6 +448,48 @@
                     closeGlossaryModal();
                 }
             });
+        }
+
+        /* ─────────────────────────────────────────────────────
+         * 11. TOC MOBILE COLLAPSE
+         * On screens ≤767px, the Table of Contents can occupy
+         * 30-40% of the viewport on long articles. Mark it as
+         * collapsible and collapsed by default; tapping the title
+         * expands it. The CSS in mobile-fixes.css handles the
+         * visual state via .is-collapsible and .is-open classes.
+         * On desktop nothing changes — is-collapsible has no effect
+         * above the 767px breakpoint in CSS.
+         * ───────────────────────────────────────────────────── */
+        var toc = document.querySelector('.bismika-toc');
+        if (toc) {
+            var tocTitle = toc.querySelector('.bismika-toc-title');
+            var tocList  = toc.querySelector('.bismika-toc-list');
+
+            if (tocTitle && tocList && window.innerWidth <= 767) {
+                // Mark as collapsible and start collapsed
+                toc.classList.add('is-collapsible');
+
+                // Accessibility: wire up ARIA on the title
+                var tocId = 'bismika-toc-list';
+                tocList.id = tocId;
+                tocTitle.setAttribute('role', 'button');
+                tocTitle.setAttribute('tabindex', '0');
+                tocTitle.setAttribute('aria-expanded', 'false');
+                tocTitle.setAttribute('aria-controls', tocId);
+
+                function toggleToc() {
+                    var isOpen = toc.classList.toggle('is-open');
+                    tocTitle.setAttribute('aria-expanded', String(isOpen));
+                }
+
+                tocTitle.addEventListener('click', toggleToc);
+                tocTitle.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleToc();
+                    }
+                });
+            }
         }
 
       } // end bismikaInit

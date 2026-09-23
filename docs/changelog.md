@@ -6,6 +6,1226 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.14.0] — Hardening and editorial extensions — 2026-05-09
+
+### Added
+
+- **`inc/security-headers.php`** — conservative security header fallbacks
+  emitted on `send_headers` (front-end only). Three headers:
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
+  and a feature-policy `Permissions-Policy` that denies camera, microphone,
+  geolocation, payment, USB, magnetometer, gyroscope, and accelerometer.
+  Each header is skipped if a server, CDN, or security plugin has already set it.
+  The whole module is filterable via `bismika_security_headers` (return
+  `[]` to disable, set a value to `''` to skip a single header).
+  CSP, HSTS, and frame-ancestors are deliberately not emitted from a theme.
+
+- **`inc/footnotes.php`** — two shortcodes for editorial content:
+  `[fn]Note text[/fn]` inserts a numbered superscript anchor and `[footnotes]`
+  renders the accumulated list with back-reference arrows. Per-post counter
+  reset is wired to `the_content` priority 1.
+
+- **`inc/glossary-linker.php`** — opt-in auto-linking of glossary CPT terms in
+  post content. Disabled by default. Tokenises content to skip matches inside
+  existing `<a>` tags and `<h1>`–`<h6>` headings so it cannot create nested
+  links or perturb heading IDs. Term list cached as a transient and
+  invalidated on `save_post_glossary` and `deleted_post`. Per-post opt-out via
+  the new "Glossary Linking" sidebar meta box and the
+  `_bismika_disable_glossary_links` post meta key.
+
+- **`bismika_mywot_integrity` filter** — the MyWOT badge `<script>` tag now
+  emits `integrity=...` and `crossorigin="anonymous"` when this filter returns
+  a non-empty string. Default is empty, preserving existing behaviour.
+
+- **Theme Options audit log** — when the Theme Options form is saved, a
+  single line is written to the PHP error log recording the user, user ID,
+  and the list of changed option keys. Sensitive fields (`bismika_head_code`,
+  `bismika_analytics_id`) are recorded by name only, never by value.
+
+- **`SECURITY.md`** — public disclosure policy, scope statement, and a
+  runbook for the three-layer malware-suppression alerts in `inc/security.php`.
+
+- **Gutenberg block-editor integrations** (`inc/blocks-editorial.php`,
+  `assets/js/blocks-editorial.js`) — three additions so every editorial
+  shortcode now has a block-editor equivalent:
+  * `core/pullquote` "Bismika" block style variation. Front-end CSS
+    already styles every `.wp-block-pullquote` identically to the
+    `[pullquote]` shortcode output, so this is a UX marker for editors
+    rather than a visual change.
+  * `bismika/footnote` rich-text Format API toolbar button. Selecting
+    text in any rich-text field and clicking the button wraps the
+    selection in `[fn]…[/fn]` — the existing footnote shortcode handles
+    rendering. Selection-preserving (formatting inside the selection
+    survives).
+  * `bismika/footnotes` static block. `save()` returns the literal
+    `[footnotes]` string so the existing shortcode handler renders the
+    accumulated list at the correct priority (`do_blocks` runs at
+    `the_content` priority 9, `do_shortcode` at 11). Editor preview is a
+    dashed-border placeholder.
+
+- **`phpcs.xml.dist`** — PHP_CodeSniffer ruleset (WordPress + WordPress-Extra
+  + WordPress-Docs) targeting PHP 7.4 and WordPress 6.7+, with the theme's
+  `bismika` text domain pinned for the `WordPress.WP.I18n` rule.
+
+### Changed
+
+- **`functions.php`** — `BISMIKA_VERSION` bumped to `2.14.0`. Module load
+  order extended for the four new `inc/` files; `inc/security-headers.php`
+  loads immediately after `inc/security.php`. The MyWOT footer hook is
+  rewritten to support the optional integrity filter.
+
+- **`inc/theme-options.php`** — added `bismika_glossary_autolink` checkbox to
+  the Advanced tab (default off), added matching default and `absint`
+  sanitiser, and registered the audit-log emit at the end of the save loop.
+
+### Documentation
+
+- **`docs/upgrading.md`** — the full Mobile-First Implementation Plan was
+  removed (its phase narrative duplicated changelog entries v2.7.0 through
+  v2.10.0). Replaced with a focused "Toward v3.0.0 — release gate" section
+  listing only what is still pending (live-site Lighthouse re-audit,
+  WebPageTest, screen-reader / physical-device test, regression sweep, and
+  the carry-over `.woff` → `.woff2` font conversion).
+- **`docs/changelog.md`** — removed ~265 lines of ghost-pasted duplicate
+  content inside `[2.6.1]`, `[2.7.0]`, and `[2.8.0]` (each entry had
+  earlier release content re-pasted below it without a heading).
+
+### Compatibility
+
+- No database migration required.
+- No CSS or JavaScript asset changes; browser cache clearing is not required.
+- All new behaviour is opt-in or filterable. Existing sites that do not
+  enable glossary auto-linking, do not author `[fn]`/`[footnotes]`, and do
+  not provide a MyWOT integrity hash will see no behavioural change beyond
+  the three additional response headers.
+
+### Developer notes
+
+- New filter: `bismika_security_headers` (array of header-name => value).
+- New filter: `bismika_mywot_integrity` (string SRI hash).
+- New shortcodes: `[fn]`, `[footnotes]`.
+- New block: `bismika/footnotes` (static block; `save` returns `[footnotes]`).
+- New format: `bismika/footnote` (rich-text toolbar button; wraps selection in `[fn]…[/fn]`).
+- New block style: `core/pullquote` `is-style-bismika`.
+- New post meta key: `_bismika_disable_glossary_links` (`'1'` to disable per post).
+- New theme mod: `bismika_glossary_autolink` (`0`|`1`).
+
+---
+
+## [2.13.1] - Security Maintenance
+
+### Security
+
+- **Feed redirects** (`inc/feed-redirector.php`) - canonical feed redirects now
+  preserve non-feed query variables from the original request. Search/filter feed
+  URLs continue to redirect to their matching canonical page instead of collapsing
+  to the homepage.
+- **Multisite plugin suppression** (`inc/security.php`) - network-active malicious
+  plugin filtering now preserves the associative `plugin/path.php => timestamp`
+  shape used by WordPress multisite.
+
+### Fixed
+
+- **Core XML sitemap preservation** (`inc/feed-redirector.php`) - removed the
+  `wp_sitemaps_add_provider` hook that incorrectly disabled WordPress's `posts`
+  sitemap provider when no SEO plugin was active.
+- **Security admin alert reliability** (`inc/security.php`) - Layer 1 single-site
+  malware suppression now sets the admin alert at the point of blocking.
+
+### Compatibility
+
+- No database migration required.
+- No CSS or JavaScript asset changes; browser cache clearing is not required.
+- Sites using Yoast SEO, RankMath, or AIOSEO remain unaffected for sitemap output.
+
+---
+
+## [2.13.0] — Feed Redirector
+
+### Added
+
+- **`inc/feed-redirector.php`** — `Bismika_Feed_Redirector` singleton class that
+  comprehensively suppresses WordPress RSS/Atom feeds site-wide:
+
+  | Behaviour | Mechanism |
+  |-----------|-----------|
+  | Removes feed `<link>` autodiscovery tags from `<head>` | `remove_action` on `feed_links` and `feed_links_extra` |
+  | 301-redirects all feed URLs to their canonical page equivalent | `parse_query` hook on main query only |
+  | Sends `X-Robots-Tag: noindex, nofollow` on any feed response that gets through | `send_headers` hook |
+  | Preserves WordPress core post sitemaps while suppressing feed discovery elsewhere | No sitemap provider filter required |
+  | Appends `Disallow: /feed/` rules to `robots.txt` | `robots_txt` filter |
+  | Hides feed links output by themes and plugins | `the_feed_link`, `feed_links_show_posts_feed`, `feed_links_show_comments_feed` filters |
+
+  Redirect handling covers all feed URL formats: `/feed/`, `/feed/rss/`, `/feed/rss2/`,
+  `/feed/atom/`, `/feed/rdf/`, nested formats (`/category/news/feed/`), author feeds,
+  comment feeds, query-string variants (`?feed=rss2`, `?s=term&feed=rss2`), and custom
+  post type feeds. Includes redirect loop prevention (falls back to homepage if the
+  resolved canonical URL still contains `/feed/`).
+
+  Does not run in WP-CLI, cron, REST API, or admin contexts.
+
+  SEO plugin detection aligned with `functions.php`: Yoast SEO (`WPSEO_VERSION`),
+  RankMath (`class RankMath`), AIOSEO (`class AIOSEO\Plugin\AIOSEO`), plus
+  slug-based detection for The SEO Framework, Squirrly, and 10Web SEO.
+
+### Changed
+
+- **`functions.php`** — `feed-redirector.php` added to module load order after
+  `assets.php` and before `arabic-fonts.php`.
+- **`wp_redirect()` → `wp_safe_redirect()`** — the original class used bare
+  `wp_redirect()`. Corrected to `wp_safe_redirect()` per theme security conventions
+  (prevents open redirect vulnerabilities). This is the only code change from the
+  supplied source.
+
+### Technical notes
+
+- Class renamed from `FeedRedirector` to `Bismika_Feed_Redirector` to follow the
+  `Bismika_` class naming convention and avoid collision with any plugin defining the
+  same class name.
+- `robots.txt` integration is dynamic only — if a physical `robots.txt` file exists
+  in the WordPress root, WordPress cannot modify it and the filter will not apply.
+  In that case the `Disallow: /feed/` rules must be added manually.
+- v2.13.1 removed the earlier `wp_sitemaps_add_provider` hook. WordPress core does
+  not expose feeds as a separate sitemap provider, and disabling the `posts`
+  provider removes legitimate post URLs from the XML sitemap.
+
+---
+
+## [2.12.0] — Arabic Font System: Quranic, Hadith, Shortcodes, Gutenberg Blocks
+
+### Added
+
+**Arabic font system** (`inc/arabic-fonts.php`, `assets/fonts/`)
+Three dedicated web fonts for Arabic content, served as woff2 (65% smaller than
+the source TTFs), each scoped to its specific role via CSS `unicode-range`.
+
+| Font file | Family name | Role |
+|-----------|-------------|------|
+| `kfgqpc-hafs-uthmanic-script-regular.woff2` | BismikaQuran | Quranic verse text |
+| (same file, scoped) | BismikaAyahMarker | End-of-ayah marker U+06DD only |
+| `noto-naskh-arabic-regular.woff2` | BismikaHadith 400 | Hadith / citation Arabic |
+| `noto-naskh-arabic-medium.woff2` | BismikaHadith 500 | Hadith medium |
+| `noto-naskh-arabic-semibold.woff2` | BismikaHadith 600 | Hadith semibold |
+| `noto-naskh-arabic-bold.woff2` | BismikaHadith 700 | Hadith bold |
+
+**KFGQPC Hafs Uthmanic Script** — 1,572 glyphs, 255 Arabic Unicode codepoints,
+332 Arabic Presentation Forms, full tajweed diacritics. This is the authentic
+Uthmanic calligraphic style used by the King Fahd Qur'an Printing Complex.
+Loaded only when the page contains Arabic-script codepoints (via `unicode-range`).
+
+**End-of-ayah marker (U+06DD ۝)** — A separate `@font-face` named `BismikaAyahMarker`
+uses the same KFGQPC woff2 file but is scoped to `unicode-range: U+06DD` only.
+This ensures the Uthmanic calligraphic end-of-ayah marker renders correctly even when
+surrounded by Naskh or Latin fonts. Applied globally on `body` so any ۝ character
+in the site — including inside `.bismika-hadith` blocks — uses this glyph.
+
+Note on the Othmany fonts supplied: all 16 files (HQPB1-7, MSHQ, PageQ1-3,
+PageD1-2) use a pre-Unicode legacy PUA encoding (codepoints 0xF020+) designed
+for Arabic word processors circa 2003. None contain Unicode Arabic codepoints and
+none can be web-embedded in a standards-compliant way. The end-of-ayah glyph in
+KFGQPC is the correct Unicode-standard equivalent of the Uthmanic marker style.
+
+**Shortcodes** — three shortcodes for classic editor and raw HTML use:
+
+```
+[quran ref="Al-Baqarah 2:255"]بِسْمِ ٱللَّهِ الرَّحْمٰنِ الرَّحِيمِ[/quran]
+[hadith source="Sahih al-Bukhari 1"]...[/hadith]
+[citation source="Ibn Kathir, Tafsir al-Quran al-Azim"]...[/citation]
+```
+
+`[quran]` renders a `<blockquote class="bismika-quran-verse">` with KFGQPC font,
+RTL layout, and optional verse reference. `[hadith]` / `[citation]` render
+`<blockquote class="bismika-hadith-text">` with Noto Naskh Arabic and optional
+source/isnad line. Both output `dir="rtl" lang="ar"` for correct bidi and AT
+handling.
+
+**Gutenberg blocks** (`assets/js/blocks-arabic.js`, `assets/css/blocks-arabic.css`)
+Two server-side-rendered blocks with no build step required:
+
+- `bismika/quran-verse` — Quranic verse block. Inspector controls: verse reference
+  text field, font size slider (1.2em–3.0em). Live preview in editor uses the
+  actual BismikaQuran @font-face.
+- `bismika/hadith-text` — Hadith / citation block. Inspector controls: source/isnad
+  text field, font weight selector (Regular/Medium/SemiBold/Bold). Live preview
+  uses BismikaHadith @font-face.
+
+Both blocks appear in a new "Arabic Content" block category in the inserter,
+placed after the standard "Text" category.
+
+**CSS utility classes** (injected via `wp_add_inline_style` on `bismika-main`):
+```css
+.bismika-quran    /* KFGQPC, 1.8em, RTL */
+.bismika-hadith   /* Noto Naskh Arabic, 1.3em, RTL */
+.bismika-citation /* alias for .bismika-hadith */
+```
+These can be applied to any HTML element in post content or templates.
+
+### Technical notes
+
+- All `@font-face` declarations use `font-display: swap` and `unicode-range` so the
+  browser only downloads a font when it encounters a codepoint in its range.
+- The `BismikaAyahMarker` @font-face is applied at `body` level so ۝ is always
+  styled correctly throughout the site.
+- Blocks are registered with `api_version: 2` and `save: null` (server-side render).
+  Block output is regenerated server-side on each page load, ensuring font markup
+  is always current.
+- `blocks-arabic.js` depends only on WordPress core `wp.*` globals — no build
+  pipeline, no npm, no webpack.
+- Font files converted from TTF to woff2 using `libwoff2enc` (Brotli compression),
+  achieving 65% size reduction: KFGQPC 290KB → 104KB, Noto Naskh 194KB → 69–74KB.
+
+---
+
+## [2.11.0] — Accessibility: Meta Contrast, Cat-Label Touch Target
+
+Follow-up to the April 2026 Lighthouse audit. Resolves the remaining contrast
+failures and the touch-target shortfall that the initial 2.10.0 pass did not cover.
+
+### Fixed
+
+**Contrast — post meta opacity compositing** (`assets/css/main.css`)
+`.bismika-post-meta` carried `opacity: 0.85` and `.bismika-date` carried `opacity: 0.9`.
+CSS `opacity` applies to the rendered colour, not the declared value, so Lighthouse
+evaluates the composited result: `#5d6983` at 85% opacity over the card gradient
+(`#f5f7fa`) renders as `#737e94` — only 3.81:1 (WCAG AA fail). Similarly,
+`#6b7280` at 90% composites to `#787f8c` at 3.75:1 (fail).
+Both `opacity` declarations have been removed. The base colours without opacity are:
+`#5d6983` → 5.13:1 ✓ and `#6b7280` → 4.50:1 ✓ on the card background.
+The visual result is virtually identical — the opacity values were adding ~0.5 stops
+of perceived lightness that is not needed for the design intent.
+
+**Touch target — category label links** (`assets/css/main.css`)
+`.bismika-cat-label a` rendered at approximately 13px height (9px text + 2px
+top padding + 2px bottom padding + 2px border). Lighthouse's Best Practices audit
+flags touch targets smaller than 24×24px with fewer than 24px spacing.
+Changed `display: inline-block` to `display: inline-flex; align-items: center` and
+added `min-height: 24px`. The parent `.bismika-cat-labels` `max-height` raised from
+20px to 26px to avoid clipping the taller links.
+
+---
+
+## [2.10.0] — Lighthouse Audit Fixes: ARIA, Contrast, SEO, Script Strategy
+
+Phase 1 Lighthouse baseline taken on the live site (v2.5.2) on 19 April 2026.
+Desktop: Performance 92 / Accessibility 85 / Best Practices 100 / SEO 92.
+Mobile:  Performance 52 / Accessibility 88 / Best Practices 100 / SEO 92.
+This release addresses every source-fixable issue from the audit report.
+
+### Fixed
+
+**ARIA — sticky header focusable descendants** (`header.php`, `assets/js/theme.js`)
+Lighthouse ARIA audit: `[aria-hidden="true"] elements contain focusable descendants`.
+The sticky header `#bismika-sticky-header` carried `aria-hidden="true"` in its initial
+HTML but also contained a fully focusable anchor (`bismika-sticky-logo`) and a burger
+button. `aria-hidden` removes an element from the accessibility tree but does **not**
+prevent keyboard focus — Tab can still reach the hidden children, which are then
+announced with no accessible context. Fix: added `inert` attribute to the initial HTML
+and toggled it in `theme.js` alongside `aria-hidden` on every scroll event. The `inert`
+attribute prevents focus, pointer events, and find-in-page on the hidden header.
+
+**Contrast — footer copyright text** (`assets/css/main.css`)
+Two colour values in the footer copyright bar failed WCAG AA on the `#0e1d3a` background:
+- `.bismika-footer-copyright__legal` — `rgba(255,255,255,.35)` → 3.16:1 (FAIL).
+  Raised to `rgba(255,255,255,.65)` → 7.61:1 (PASS).
+- `.bismika-footer-copyright p` — `rgba(255,255,255,.45)` → 4.33:1 (FAIL).
+  Raised to `rgba(255,255,255,.62)` → ~6.3:1 (PASS). Fixed in both the primary rule
+  and the duplicate override at line 3505.
+- `.bismika-footer-copyright a` — raised from `.55` to `.75` for safe margin.
+
+**Heading hierarchy** (`front-page.php`)
+Lighthouse Navigation audit: `Heading elements are not in a sequentially-descending order`.
+The mini-card sidebar in the Polemics split section used `<h4>` directly under the
+`<h2>` section title, skipping `<h3>`. Changed to `<h3 class="bismika-card-title">`.
+
+**SEO — non-descriptive "READ MORE" link text** (`front-page.php`, `template-parts/post-card-featured.php`)
+Lighthouse SEO audit: `Links do not have descriptive text — 2 links found`.
+Both "READ MORE" anchors used bare text with no context. Added
+`aria-label="Read more: [post title]"` via `sprintf()` + `get_the_title()`, making
+each link unique and descriptive for both SEO crawlers and screen readers.
+
+**CLS — footer logo missing `width` attribute** (`template-parts/footer-widgets.php`)
+Lighthouse CLS audit: `Image elements do not have explicit width and height`.
+The footer logo `<img>` had `height="64"` but no `width` attribute. Added `width="64"`.
+Without both dimensions the browser cannot reserve layout space before the image
+downloads, causing a layout shift.
+
+**Script loading — native WP 6.3 `strategy` API** (`inc/assets.php`)
+Replaced the `script_loader_tag` filter hack (which injected a literal `defer` string
+into the `<script>` tag) with the native `strategy: 'defer'` argument introduced in
+WordPress 6.3. Applied to `bismika-theme`, `bismika-imagesloaded`,
+`bismika-infinitescroll`, and `bismika-scroll`. The old filter is removed.
+This is cleaner, respects WP's dependency resolution, and avoids double-defer.
+
+### Added
+
+**Admin performance notice** (`functions.php`)
+Dismissible `admin_notices` action targeting Dashboard, Themes, and Theme Options
+screens. Lists the three server-level optimisations identified in the Lighthouse audit
+that the theme cannot apply itself:
+1. Cache-Control headers (all assets currently serve `Cache-Control: no-store`)
+2. `Invasion.gif` → `<video>` conversion (saves 382 KiB per front-page load)
+3. Bell MT and Adobe Arabic `.woff` → `.woff2` font conversion (~40% size reduction)
+Notice is dismissed for 30 days via a nonce-verified `admin-post` action.
+
+### Known server-level items (not in theme scope)
+
+The mobile Performance score of 52 is driven by factors outside the theme:
+- **TBT 920ms** — jQuery (30 KiB) + GTM + the `optimization-detective → build/web-vitals
+  → image-prioritizer` plugin chain creates a 9,948ms critical dependency path.
+  These are WordPress core / plugin scripts; the theme cannot defer or remove them.
+- **Cache-Control headers** — all 2,177 KiB of first-party assets have no cache TTL.
+  Configure `mod_expires` in `.htaccess` or equivalent Nginx `expires` directives.
+- **CSS/JS minification** — `main.css` (23.8 KiB) and `theme.js` (5.1 KiB) are
+  unminified. Potential saving ~13 KiB. Use a caching plugin (LiteSpeed, W3TC, etc.).
+- **HSTS** — `Strict-Transport-Security` header absent. Configure at server level.
+- **CSP** — no `Content-Security-Policy` header. Would require careful policy design
+  to avoid breaking GTM, inline styles, and the glossary fetch.
+
+---
+
+## [2.9.0] — Mobile-First Phase 4 & 7: Dark Mode Contrast, Arabic Font, Final Touch Targets
+
+Completes the source-auditable portion of the Mobile-First roadmap. The remaining
+items (Lighthouse baseline, .woff → .woff2 font conversion, live device testing)
+require access to the deployed site and are tracked in the Phase 8 release (3.0.0).
+
+### Fixed
+
+**Adobe Arabic font — conditional loading via unicode-range** (`inc/assets.php`)
+Adobe Arabic Regular was 152KB and loaded unconditionally on every page. The
+`@font-face` declaration now includes a `unicode-range` descriptor covering all
+Arabic script blocks (U+0600–06FF, U+0750–077F, U+08A0–08FF, U+FB50–FDFF,
+U+FE70–FEFF, U+200C–200F, U+25CC). The browser will download the file only when
+it encounters a codepoint in these ranges — saving the entire 152KB on every page
+that contains no Arabic characters. The unconditional `<link rel="preload">` for
+`adobe-arabic-regular.woff` has been removed simultaneously, since preloading
+defeats the unicode-range mechanism by forcing the download regardless.
+
+**Dark mode contrast — two failing colour pairs** (`assets/css/single.css`, `assets/css/main.css`)
+Two colour pairs failed WCAG AA contrast at mobile font sizes in dark mode:
+- `.bismika-single-content blockquote cite` — `#718096` on `#1e1e2e` was 4.08:1
+  (AA requires 4.5:1 for normal text). Raised to `#838c9a` → 4.83:1. ✓
+- `.bismika-meta-sep` — `#4a5568` on `#121318` was 2.46:1. The separator is
+  decorative (WCAG exempt) but at 12px it was nearly invisible. Raised to
+  `#728090` → 4.60:1. ✓
+
+All other dark mode pairs were already passing. Confirmed passing pairs:
+body text 15.4:1, meta dates 8.2:1, TOC links 11.5:1, author bio 7.5:1,
+caption text 4.6:1, comment labels 11.0:1, search hint (rgba composite) 5.1:1.
+
+**Final touch targets** (`assets/css/mobile-fixes.css`)
+Completed the 48px touch target sweep. Last three elements below threshold:
+- `.bismika-read-more` — ~34px (8px padding × 2) → `min-height: 44px`, `padding: 10px 18px`
+- `.bismika-branding-link` — no min-height → `min-height: 44px` via inline-flex
+- `.bismika-footer-logo-link` — no min-height → `min-height: 48px`
+
+### Changed
+
+**Pull-quote mobile** — already had correct float-clear and `margin: 2em 0` at
+≤767px from an earlier pass. No change needed.
+
+**Comment form stacking** — already stacks to single column via `width: 100%` on
+all inputs and `bismika_form select`. No change needed.
+
+**Arabic lang/dir attributes** — post content containing Arabic is authored in the
+WordPress editor. Adding `lang="ar" dir="rtl"` requires either an editor plugin or
+author discipline; it cannot be injected automatically by the theme without parsing
+post content. Documented as a content authoring recommendation rather than a
+theme-level fix.
+
+---
+
+---
+
+## [2.8.0] — Mobile-First Phases 3, 5 & 6
+
+Continues the Mobile-First roadmap. Covers sticky header navigation gap on mobile,
+image srcset accuracy for card grids, mobile-aware infinite scroll threshold, and
+reading progress bar visibility.
+
+### Fixed
+
+**Sticky header navigation gap on mobile** (`header.php`, `assets/js/theme.js`, `assets/css/mobile-fixes.css`)
+When a user scrolled past the main navigation bar on mobile, the sticky header
+showed only the site name — there was no way to access the menu without scrolling
+back to the top. A `.bismika-sticky-burger` button has been added to the sticky
+header, hidden on desktop via CSS, visible only at ≤767px. It controls the same
+`#primary-menu` as the main nav burger. The JS was refactored to use
+`querySelectorAll('.bismika-menu-toggle')` so all toggle buttons stay in sync on
+`aria-expanded` state, focus management, and Escape handling.
+
+**Card image `sizes` attribute for grid layout** (`inc/template-tags.php`)
+WordPress was generating `sizes="(max-width: 600px) 100vw, 600px"` for the
+`bismika-card` image size. This is wrong for the 3-column archive grid — on mobile
+the grid stacks to 1 column (full viewport width) and on tablet to 2 columns. The
+browser was always downloading the 600px crop even when a smaller one would do.
+`bismika_thumbnail_filter` now injects a corrected `sizes` attribute:
+- `bismika-card`: `(max-width: 479px) calc(100vw - 40px), (max-width: 767px) calc(50vw - 32px), 600px`
+- `bismika-thumb`: `(max-width: 767px) calc(100vw - 40px), 300px`
+This allows the browser to select an appropriately-sized crop from the auto-generated
+srcset rather than always loading the largest available crop.
+
+**Infinite scroll threshold mobile-aware** (`assets/js/bismika-scroll.js`)
+The `scrollThreshold` was hardcoded at 400px. On a slow mobile connection this is
+too low — users can reach the end of loaded content before the next page loads.
+Changed to `window.innerWidth <= 767 ? 600 : 400` so mobile connections begin
+loading the next page 200ms earlier in the scroll sequence.
+
+**Reading progress bar height** (`assets/css/single.css`)
+The progress bar was 3px high. On high-DPI mobile screens (2×–3× pixel ratio)
+3px renders below the minimum perceptible stroke width. Increased to 4px.
+z-index confirmed at 1001: above sticky header (1000), below search overlay and
+modal (9999).
+
+---
+
+## [2.7.0] — Mobile-First Phase 2
+
+Code-side mobile audit applied. All fixes derived from source analysis against
+real phone viewport constraints (375px, 390px, 412px). Phase 1 (live Lighthouse
+baseline) should be run against the deployed site to confirm LCP/CLS/INP targets.
+
+### Fixed
+
+**iOS auto-zoom prevention — 7 inputs** (`assets/css/mobile-fixes.css`)
+Any `<input>` or `<textarea>` with `font-size < 16px` triggers iOS Safari to
+zoom the viewport on focus. Seven elements were below threshold. All raised to
+`16px !important` at ≤767px via the Phase 2 block in `mobile-fixes.css`:
+- `.bismika-mobile-search-field` — 14px → 16px
+- `.bismika-header-search-field` — 13px → 16px
+- `.search-field` — 15px → 16px
+- `.search-submit` — 14px → 16px
+- `.comment-form` inputs and textarea — 15px → 16px
+- `.bismika-comment-form` inputs and textarea — 15px → 16px
+- `.bismika-form` inputs, textarea, select — 15px → 16px
+
+**Share bar horizontal overflow** (`assets/css/mobile-fixes.css`)
+9 share buttons × 36px + 8 gaps × 8px = 388px required; 335px available at 375px.
+The share bar overflowed horizontally on every phone. Fixed with `flex-wrap: wrap`
+on `.bismika-share-bar` at ≤767px. The share label now sits on its own line.
+Each button also raised from 36px to 48px (touch target, see below).
+
+**Touch targets — remaining elements** (`assets/css/mobile-fixes.css`)
+Three interactive elements were still below 48px after the 2.5.2/2.6.x passes:
+- `.bismika-back-to-top` — 36×36px → 48×48px
+- `.bismika-modal__close` — 40×40px → 48×48px
+- `.bismika-share-btn` — 36×36px → 48×48px (all 9 share buttons)
+- `.bismika-cat-label a` and `.bismika-glossary-trigger` — 44px min-height added
+
+**Burger menu focus management** (`assets/js/theme.js`)
+Two WCAG 2.1 issues fixed:
+1. Focus trap: Tab and Shift+Tab now cycle within the open menu; focus cannot
+   escape to page content while the menu is open.
+2. Focus placement on open: focus moves to the first menu item when the burger
+   is tapped, so keyboard and switch-access users land inside the menu immediately.
+   (Escape-to-close returning focus to the toggle was already correct.)
+
+**TOC collapsed by default on mobile** (`assets/css/mobile-fixes.css`, `assets/js/theme.js`, `inc/helpers.php`)
+On long articles the Table of Contents can occupy 30–40% of the screen before
+any content. At ≤767px the TOC is now collapsed by default. The `bismika-toc-title`
+heading becomes a tappable toggle with `aria-expanded`, `aria-controls`, `role="button"`,
+and `tabindex="0"`. The CSS chevron rotates to indicate state. On desktop (>767px)
+the TOC is unaffected — `is-collapsible` has no CSS effect above the breakpoint.
+
+**Header height at 375px** (`assets/css/mobile-fixes.css`)
+Below 480px:
+- Branding row padding reduced from 12px to 8px each side
+- Tagline hidden (site name alone identifies the site at phone size)
+- Logo-to-text gap tightened from 20px to 12px
+Below 768px: seasonal icon capped at 48px height (was 64px) so it doesn't
+dominate the branding row and push total header height above 80px.
+
+**Glossary modal mobile** (`assets/css/mobile-fixes.css`)
+Modal width increased to 96% and `max-height` to 92vh at ≤767px (was 90%/85vh).
+Body padding reduced from `60px 40px` to `60px 16px 20px` to reclaim horizontal
+space. `-webkit-overflow-scrolling: touch` added for smooth momentum scroll
+on iOS within the modal body.
+
+**`prefers-reduced-motion` — 3 missing guards** (`assets/css/mobile-fixes.css`)
+Three animations were applying unconditionally despite the user's motion preference:
+- `bismika-float` (seasonal icon) — now `animation: none`
+- `bismika-pulse` (infinite scroll loading dots) — now `animation: none`, opacity 0.6
+- `bismika-bounce` (archive loading) — now `animation: none`
+`bismika-heartbeat` on the donate button was already correctly guarded.
+
+### Changed
+
+**`inc/helpers.php`** — TOC `<h2>` now has `aria-label="Table of Contents — tap to expand"`
+so VoiceOver/TalkBack users understand the element is interactive on mobile.
+
+---
+
+## [2.6.2] — Security: Malware Suppression
+
+Adds a three-layer defence against the `wp-perf-analytics` dropper and its
+rename variants. The payload was analysed in full before this was written:
+the dropper fetches a redirect URL at runtime from a Polygon blockchain smart
+contract (address `0x08207B087F61d7e95E441E15fd6d40BEfd6eD308`), then injects
+a z-index:2147483647 full-screen iframe over the page for every desktop
+logged-out visitor. The blockchain indirection means the attacker can change
+the destination without touching the server.
+
+### Added
+
+**`inc/security.php`** — new module, loaded as the first `require` in `functions.php`.
+
+**Layer 1 — `option_active_plugins` filter (priority 0)**
+- Intercepts the plugin list before WordPress `require()`s any plugin file.
+- Strips entries matching a slug-pattern blocklist: `wp-perf-analytics` and eight common rename variants.
+- Covers re-installs of the same payload under the same or similar name.
+- Fires on both `option_active_plugins` (single-site) and `site_option_active_sitewide_plugins` (multisite).
+
+**Layer 2 — Content-based file scan (`plugins_loaded`, priority 0)**
+- After slug filtering, reads the first 64 KB of each remaining active plugin file.
+- Three signature sets: primary (`atob` + `charCodeAt` + `new Function` + `wp_footer`), secondary (XOR loop variant), tertiary (blockchain RPC variant).
+- All signatures in a set must be present to trigger — minimises false positives.
+- On match: removes the plugin from the `active_plugins` option in the DB so it does not load on subsequent requests.
+
+**Layer 3 — `wp_footer` output buffer (priority 0 / PHP_INT_MAX)**
+- Wraps the entire `wp_footer` output in `ob_start`.
+- Strips any inline `<script>` block containing the known contract address, function selector, `eth_call`, or the dropper's cookie names.
+- Replaces matched blocks with `<!-- [security: blocked script] -->`.
+- Last resort if layers 1 and 2 are somehow bypassed.
+
+**Admin notice transient**
+- When any layer fires, a transient is set and displayed as a red admin notice to `manage_options` users on the next admin page load, prompting a file audit.
+
+### Changed
+
+**`functions.php`** — `inc/security.php` added as the first `require`, before `inc/theme-options.php`.
+
+---
+
+## [2.6.1] — Customizer Rollback & Final Audit
+
+Corrects a mistake introduced in 2.6.0 where three content settings were
+incorrectly wired to the Customizer instead of Theme Options where they belong.
+Also includes security and fidelity fixes from the final audit pass.
+
+### Reverted
+
+- **`header.php`** — topbar renders unconditionally again. The `get_theme_mod('bismika_show_topbar')` conditional added in 2.6.0 has been removed.
+- **`template-parts/footer-widgets.php`** — footer description reads from `bismika_opt('bismika_footer_description')` only. The `get_theme_mod('bismika_footer_about')` priority chain has been removed.
+- **`footer.php`** — copyright line reads from `bismika_opt('bismika_copyright')` only. The `get_theme_mod('bismika_copyright_text')` priority chain has been removed.
+
+### Changed
+
+- **`inc/customizer.php`** — stripped to Brand Colors and Typography only. Header section (`bismika_show_topbar`, `bismika_branding_bg_image`) and Footer section (`bismika_footer_about`, `bismika_copyright_text`) removed entirely.
+- **`assets/js/customizer-preview.js`** — `bismika_show_topbar` binding removed.
+
+### Security
+
+- **`functions.php`** — `wp_redirect()` replaced with `wp_safe_redirect()` in the `?random=1` handler.
+
+### Fidelity
+
+- **`date.php`** — `bismika_breadcrumbs()` added. Date archives were the only archive template missing breadcrumbs.
+- **`inc/setup.php`** — `footer_categories` orphaned menu location removed from `register_nav_menus()` and the auto-assign map.
+
+### Documentation
+
+- **`docs/readme.md`** — Updated to v2.6.1: navigation menu locations table, image sizes table, widget areas table, security section, i18n section added.
+- **`docs/upgrading.md`** — Comprehensive Mobile-First Implementation Plan (8-phase roadmap to v3.0.0) added.
+- **`readme.txt`** — Stable Tag updated; upgrade notices and Customizer FAQ entry added.
+
+---
+
+## [2.6.0] — Desktop Enhancement Pass
+
+Full desktop code-quality and SEO enhancement pass identified during theme review.
+
+### Added
+
+**Canonical URL tag** (`functions.php`)
+- Emits `<link rel="canonical">` on all singular, category, tag, author, front-page, blog-index, and search pages when no SEO plugin is active.
+- Paginated archives point to the paginated URL (not page 1), so `?paged=2` has a clean canonical rather than being consolidated into the root page.
+
+**Open Graph image dimensions** (`functions.php`)
+- Added `og:image:width` and `og:image:height` meta tags alongside `og:image`.
+- For single posts with a featured image, dimensions are resolved via `wp_get_attachment_image_src()`. Falls back to the bundled logo dimensions (600×200) on all other pages.
+- Facebook, LinkedIn, and Telegram crawlers now pre-size the image without downloading it.
+
+**GTM / GA4 preconnect** (`functions.php`)
+- Adds `<link rel="preconnect">` to `googletagmanager.com` and `google-analytics.com` when an analytics ID is configured in Theme Options → Advanced. Saves 100–300ms on the analytics script's TCP+TLS handshake.
+
+**theme-color meta tags** (`functions.php`)
+- Emits two `<meta name="theme-color">` tags (one per `prefers-color-scheme`) so Android Chrome colours its browser toolbar to match the active header colour (#4267b2 light / #151515 dark).
+
+**Noindex for infinite-scroll paged archives** (`inc/assets.php`)
+- When infinite scroll is enabled, `?paged=N` (N > 1) archive and search pages now receive `<meta name="robots" content="noindex, follow">`. Prevents Google from indexing thin paginated subsets while keeping link equity flowing.
+
+**Dark mode rules for `single.css`** (`assets/css/single.css`)
+- `single.css` previously had zero `html[data-theme="dark"]` overrides, causing single-post elements (pullquotes, blockquotes, comment form inputs, author box) to render with light-mode colours in dark mode depending on CSS load order. Added a dedicated dark-mode block at the end of `single.css` covering all affected selectors.
+
+**JS i18n via `wp_localize_script`** (`inc/assets.php`, `assets/js/theme.js`)
+- Back-to-top button `aria-label`, Mastodon instance `prompt()`, glossary close/loading/error strings are now passed from PHP through `wp_localize_script('bismika-theme', 'bismikaI18n', [...])`.
+- `theme.js` reads from the `bismikaI18n` object with English fallbacks, so the strings are available to translation plugins and `.po` files.
+
+### Changed
+
+**Topbar visibility wired to Customizer** (`header.php`)
+- `get_theme_mod('bismika_show_topbar', true)` now wraps the topbar HTML. Previously the Customizer setting only worked in the live-preview JS; a page reload always showed the topbar regardless.
+
+**Footer Customizer settings wired to templates** (`template-parts/footer-widgets.php`, `footer.php`)
+- `bismika_footer_about` (Customizer) now takes priority over `bismika_footer_description` (Theme Options) for the footer description column.
+- `bismika_copyright_text` (Customizer) now takes priority over `bismika_copyright` (Theme Options) for the copyright line.
+
+**`reading_time()` fixed for Arabic/mixed content** (`inc/template-tags.php`)
+- Replaced `str_word_count()` — which counts only Latin words and returns 0 for Arabic text — with `preg_match_all('/\S+/u', ...)`, which counts any whitespace-separated token regardless of script. Posts with Arabic citations or mixed Arabic-English content now show accurate reading times.
+
+**Category sidebar duplicate query eliminated** (`category.php`)
+- The auto-generated category sidebar was running `new WP_Query(['cat' => ...])`, firing a second DB query identical to the already-executed main loop. It now slices `$wp_query->posts` directly, reducing category page queries by one.
+
+**`generator` meta tag suppressed** (`functions.php`)
+- Added `remove_action('wp_head', 'wp_generator')` to prevent WordPress from advertising its version number in page source.
+
+**Montserrat semibold preload removed** (`inc/assets.php`)
+- `montserrat-semibold.woff2` was preloaded unconditionally on every page. Semibold (weight 600) is used only in a handful of UI selectors; regular and bold are sufficient for the critical path. Removing the preload saves one font round-trip.
+
+**Social dns-prefetch removed** (`inc/assets.php`)
+- `dns-prefetch` for `x.com`, `facebook.com`, and `reddit.com` removed. These are navigation destinations for share buttons, not loaded resources. Pre-resolving them has no measurable benefit and was adding three unnecessary DNS lookups to every page load.
+
+**Guest-author schema URL corrected** (`single.php`)
+- The ScholarlyArticle JSON-LD `author.url` previously always pointed to `get_author_posts_url()`. For posts with a `guest-author` meta field, the WP user's archive URL is mismatched against the displayed byline name. It now falls back to `get_permalink()` (the post URL) when a guest-author field is present, which is a valid Schema.org `Person.url` value.
+
+**Intentional `ORDER BY RAND()` documented** (`functions.php`)
+- The `?random=1` redirect handler uses unseeded `ORDER BY RAND()`. Added an inline comment explaining this is intentional (one-off redirect, not a repeated page render) to distinguish it from the performance issue fixed in `single.php` in v2.5.1.
+
+---
+
+---
+
+## [2.5.2] — 2026-04-14
+
+Mobile-First Usability & Google Search Console Optimization.
+
+### Fixed
+
+- **Logo "Above the Fold" Sizing (LCP/CLS)** — Removed a rigid 110px height override from the inline critical CSS in `inc/assets.php`. This previously forced the desktop-sized logo onto mobile viewports, pushing actual content off-screen and failing LCP audits. The logo now correctly scales to `56px` on mobile and `72px` on tablets per `main.css`.
+- **Horizontal Grid Bleed (Content Wider than Screen)** — Added a single-column fallback for the 5-column topic grid (`.bismika-topic-grid--5col`) in the `<767px` media query. This prevents text from becoming illegibly squashed into tiny vertical slivers on small phone screens and eliminates horizontal scrolling issues.
+- **Clipped Dropdown Menus** — Removed `overflow: hidden` from `.bismika-primary-nav` and `.bismika-primary-menu` across all mobile viewports. These legacy scroll guards were clipping absolutely-positioned sub-menus, making them invisible and non-interactive on touch devices.
+
+### Changed
+
+- **Touch Target Density (WCAG 2.1 / Google)** — Increased all primary touch target sizes from 44px to **48px** across the `mobile-fixes.css` stylesheet. Affected elements include:
+  - Mobile burger menu toggle
+  - Search overlay toggle
+  - Dark mode theme toggle
+  - Primary and sub-menu navigation links
+  - "Read more" and "Support" buttons
+  - Pagination links and post-navigation chevrons
+- **Critical CSS Deconfliction** — Wrapped navigation flex rules in `inc/assets.php` with a `@media (min-width: 768px)` guard to prevent desktop styles from leaking into and breaking the mobile hamburger menu state.
+
+---
+
+## [2.5.1] — Security & Fidelity Audit Pass 2
+
+Second full audit pass across all PHP templates, JavaScript files, and the Customizer.
+
+### Security
+
+**S4 — `get_search_query()` unescaped in 3 locations (medium)**
+- `inc/helpers.php` — archive page `<h1>` title and breadcrumb `<span>` both now wrap the output with `esc_html( get_search_query() )`.
+- `functions.php` — Open Graph `<meta name="description">` for search result pages now uses `esc_html( get_search_query() )`.
+- WordPress's `get_search_query()` internally calls `esc_attr()` by default which converts `<` and `>`, making the original code safe in practice — but `esc_attr()` is semantically incorrect in HTML text contexts, and the protection disappears silently if `get_search_query(false)` is ever called. Corrected throughout.
+
+**S5 — `comments.php` — `get_the_title()` unescaped in both `printf()` calls (medium)**
+- The comment count heading (`"One comment on …"` / `"%1$s comments on …"`) embedded the post title as `'<span>' . get_the_title() . '</span>'`. Post titles pass through the `the_title` filter without a guaranteed HTML-stripping step, making a crafted title a stored-XSS vector in the comments section. Both instances now use `esc_html( get_the_title() )`.
+
+**S6 — `assets/js/theme.js` — Mastodon instance from `prompt()` used raw in URL (low)**
+- The value from `prompt('Enter your Mastodon instance...')` was concatenated directly into `'https://' + instance + '/share?...'`. While the `noopener,noreferrer` flag prevents opener access and the attacker can only affect their own navigation, an instance like `evil.com/redirect?to=` could construct an unexpected URL.
+- `instance` is now sanitised with `.trim().replace(/[^a-zA-Z0-9.\-]/g, '')` before use. If the result is empty after stripping, the handler returns early.
+
+### Performance
+
+**F6 — `single.php` — `orderby: rand` replaced with seeded `RAND()` + transient cache (medium)**
+- `ORDER BY RAND()` causes MySQL to assign a random value to every row in the posts table and then sort the entire result set on every single-post page load. On a site with thousands of posts this is a measurable query bottleneck.
+- Replaced with `'orderby' => 'RAND(' . $current_id . ')'`, which seeds the random number generator with the post ID. This produces a different but stable selection for each post, eliminating repeated full-table scans while still varying the displayed articles.
+- Results are cached in a transient keyed `bismika_related_{post_id}_{count}` for 12 hours (`HOUR_IN_SECONDS * 12`). The cache is invalidated automatically by a new `save_post` hook in `functions.php` whenever the post is updated, so newly published articles appear in related sections promptly.
+
+### Fidelity
+
+**F7 — `inc/customizer.php` — Font sizes clamped before CSS injection (low)**
+- `$body_fs` and `$post_fs` were sanitised only with `absint()`, which allows values of `0` or `1` to be stored directly in `theme_mods` by bypassing the Customizer UI controls (which have min/max `input_attrs` but no server-side enforcement). A stored value of `0` would produce `font-size: 0px` making all body text or post content invisible.
+- Both values are now clamped to their UI-declared ranges: `body_font_size` clamped to `[12, 24]`, `single_font_size` clamped to `[14, 22]`, matching the `input_attrs` on their respective controls.
+
+**F8 — `inc/queries.php` — Stale docblock updated (cosmetic)**
+- The `bismika_render_topic_row()` docblock listed `"Muhammad / Jesus / Qur'an / Bible rows"` — a reference to the Jesus section removed in v2.5.0. Updated to accurately describe the current two-row layout.
+
+---
+
+
+
+Full audit pass resolving all security and fidelity issues identified in code review.
+
+### Security
+
+**S1 — `footer.php` — Bare `echo` of `$legal_text` removed (medium)**
+- Replaced the intermediate `$legal_text` variable and its bare `echo` (suppressed with `phpcs:ignore`) with a single inline expression using `wp_kses_post()` directly. The suppression was masking a variable whose safety depended entirely on the assignment above it; the new pattern is unambiguous regardless of future edits.
+
+**S3 — `assets/js/theme.js` — Glossary modal no longer uses `innerHTML` on fetched content (medium)**
+- The glossary modal previously parsed the fetched page with `DOMParser` then assigned `content.innerHTML` directly to `modalBody.innerHTML`, injecting arbitrary markup from the remote response.
+- Replaced with selective `document.importNode()` of known-safe child elements (`h1`–`h4`, `p`, `ul`, `ol`, `dl`, `a`, `table`, `div`, `section`, etc.). Only nodes that are direct children of `.bismika-glossary-page` and match the allowlist selector are imported; no raw HTML string is ever assigned.
+- The `.catch()` error fallback was also rewritten to build the error paragraph and link via `createElement` / `textContent` instead of an `innerHTML` string that embedded the glossary URL.
+
+### Fidelity
+
+**F1 — `inc/theme-options.php` — Removed 9 orphaned "Jesus" option entries (high)**
+- Three option keys (`bismika_cat_jesus`, `bismika_count_jesus`, `bismika_title_jesus`) existed in the defaults map, the sanitizers map, and the checkbox/clamp logic, but had no corresponding entry in `front-page.php` and were never rendered in the options-page UI (`$category_sections` and `$section_defaults` both omit `jesus`).
+- These keys were being silently written to and read from the database on every save with no effect on the front end.
+- All nine references (3 keys × defaults + sanitizers + save handler) removed. The stored `theme_mod` values for these keys will remain inert in the database and can be cleared with `remove_theme_mod()` if needed.
+
+---
+
+### Security
+
+**S1 — `footer.php` — bare `echo` of `$legal_text` (medium)**
+Replaced the intermediate `$legal_text` variable and its bare `echo` with a single
+`echo $legal ? wp_kses_post( $legal ) : esc_html__(…)` expression so the output
+escaping is unconditional and visible at the call site. The intermediate variable
+existed to satisfy `phpcs:ignore`, which has been removed.
+
+**S2 — Theme Options → Advanced → Custom `<head>` code (info)**
+Added an amber warning banner to the field explaining that raw HTML entered here
+executes for all visitors, and that only trusted code should be pasted. Clarified
+the hint text to enumerate the permitted tag types (`<script>`, `<style>`, `<meta>`,
+`<link>`).
+
+**S3 — `assets/js/theme.js` — glossary modal injected fetched `innerHTML` (medium)**
+The glossary modal previously set `modalBody.innerHTML = content.innerHTML` where
+`content` was a node from a `DOMParser`-parsed fetch response. Replaced with
+selective `document.importNode()` of only known safe direct child nodes, using
+`querySelector` on expected tag names. The loading placeholder and error message
+were also converted from `innerHTML` string assignment to `createElement` /
+`textContent` / `appendChild`. The modal scaffold on line 332 (hardcoded static
+SVG/HTML string) was left as-is — no user data involved.
+
+### Fidelity
+
+**F1 — Orphaned `bismika_cat_jesus` / `bismika_count_jesus` / `bismika_title_jesus`
+option keys**
+These three keys had defaults, sanitizers, and save-handler wiring in
+`inc/theme-options.php` but no corresponding entry in `front-page.php`,
+`$category_sections`, or `$section_defaults`. The options were never surfaced in
+the admin UI and the values were never read at render time.
+- Removed all three keys from `bismika_option_defaults()`.
+- Removed all three keys from the `$sanitizers` map in the save handler.
+- Added a note to `front-page.php`'s doc comment explaining that the Jesus
+  section was removed and that category ID 17 still exists in the database.
+
+**F2 — `front-page.php` doc comment was stale**
+Updated to reference the removed Jesus section and point to v2.5.0 for context.
+
+**F3 — `?updated=true` success notice replayable from URL**
+Replaced the `wp_safe_redirect(…, 'updated' => 'true')` pattern with a
+30-second user-scoped transient (`bismika_options_saved_{user_id}`). The render
+function now reads and immediately deletes the transient, so the "Settings saved"
+notice appears exactly once after a save and never again from a bookmarked URL.
+The `phpcs:ignore WordPress.Security.NonceVerification.Recommended` suppression
+on the `$_GET['updated']` line has been removed along with the line itself.
+
+**F5 — `single.php` — undocumented `phpcs:ignore` on `echo $rendered_content`**
+Extended the inline comment to explain that `$rendered_content` is the buffered
+output of `the_content()`, which is already processed through the WP core content
+pipeline (`wp_kses_post`, `wpautop`, shortcode expansion, etc.), making the bare
+echo safe.
+
+---
+
+
+
+Resolves the three Mobile Usability issues reported by Google Search Console.
+
+### Added
+- `assets/css/mobile-fixes.css` — new dedicated stylesheet enqueued after `main.css` on all pages. Contains all mobile usability remediation rules in one auditable location.
+
+### Fixed
+
+**Issue 1 — Content wider than screen**
+- Added `overflow-x: hidden` to `html` and `body` as a global guard against any element accidentally causing a horizontal scrollbar.
+- Added `overflow: hidden` to `.bismika-branding-inner` to prevent the logo + branding-text row from overflowing at very narrow tablet widths.
+- Added `overflow: hidden` to `.bismika-primary-nav` at ≤1018 px.
+- Overrode `flex-wrap: nowrap !important` on `.bismika-primary-menu` to `flex-wrap: wrap` at ≤1018 px (tablet range), preventing the full-width nav bar from overflowing before the burger menu activates at 767 px.
+- Constrained `.bismika-sticky-logo` to `max-width: 60vw` with `text-overflow: ellipsis` on mobile so a long site name cannot push the sticky header wider than the viewport.
+
+**Issue 2 — Text too small to read**
+- Raised all sub-12 px font sizes to a 12 px floor inside `@media (max-width: 767px)`. Affected selectors and their pre-fix sizes:
+  - `.bismika-cat-label a` — 9 px → 12 px
+  - `.bismika-read-more` — 11 px → 12 px
+  - `.bismika-support-btn` — 11 px → 12 px
+  - `.bismika-post-meta` — 11 px → 12 px
+  - `.bismika-date` — 11 px → 12 px
+  - `.bismika-topic-item .bismika-post-meta`, `.bismika-meta-date`, `.bismika-meta-reading-time` — 11 px → 12 px
+  - `.bismika-menu .sub-menu a` — 11 px → 12 px
+  - `.bismika-related .bismika-post-meta` — 11 px → 12 px
+  - `.bismika-footer-copyright p` — 11 px → 12 px
+  - `.bismika-footer-site-tagline` — `clamp(0.6rem…)` ≈ 9–10 px → `clamp(0.75rem, 2vw, 0.875rem)`
+  - `.post-navigation .nav-subtitle` — 11 px → 12 px
+  - `.bismika-comment-date a` — 10 px → 12 px
+  - `.bismika-single-cat-pill` — 10 px → 12 px
+
+**Issue 3 — Clickable elements too close together**
+- Set `min-width: 44px; min-height: 44px` on `.bismika-menu-toggle` (burger), `.bismika-nav-search-toggle`, and `.bismika-theme-toggle` at ≤767 px, satisfying the WCAG 2.5.5 / Google 48 px touch-target guideline.
+- Added `margin-left: 4px` between the search and theme-toggle buttons so adjacent targets have ≥ 8 px separation.
+- Set `min-height: 48px` on `.bismika-menu > li > a` when the burger menu is open, giving each mobile nav item a full-height tap zone.
+- Set `min-height: 44px; padding: 12px 16px` on `.bismika-menu .sub-menu a` for sub-menu items rendered statically inside the open burger menu.
+- Set `min-height: 44px` on `.bismika-read-more`, `.bismika-donate-btn`, `.bismika-support-btn`, `.page-numbers a`, and `.post-navigation a`.
+
+---
+
+## [2.4.8] — 2026-04-11
+
+### Changed
+
+- **Support button moved from topbar to branding row** (`header.php`,
+  `template-parts/site-branding.php`) — the Support button no longer appears in the topbar
+  navigation strip, where CTA buttons do not belong. It now sits right-aligned in the branding
+  row alongside the logo and site name, matching the position the Donate/Support button
+  previously occupied. Styling is unchanged: red pill, globe icon, uppercase "SUPPORT" text.
+
+### Removed
+
+- **"Donate / Support" button** (`template-parts/site-branding.php`) — replaced by the
+  consolidated Support button above. The blue heart button with "Donate / Support" label and
+  heartbeat animation is gone. `.bismika-donate-btn` CSS rules in `main.css` are retained for
+  backwards compatibility but are no longer referenced by any template.
+
+---
+
+## [2.4.7] — 2026-04-11
+
+### Added
+
+- **Polemical block style variation** (`assets/js/editor.js`, `assets/css/editor.css`) — Registers
+  a "Polemical" style on the core Quote block. Editors can now apply the polemical treatment with
+  a single click in the block sidebar (select a Quote block → Styles panel → **Polemical**) instead
+  of manually typing `blockquote-polemical` into the Additional CSS Class field.
+
+  All three methods now produce identical front-end output:
+
+  | Method | How to use |
+  |---|---|
+  | **Block style** *(new, preferred)* | Quote block → sidebar → Styles → Polemical |
+  | **Additional CSS Class** *(legacy)* | Quote block → Advanced → type `blockquote-polemical` |
+  | **Shortcode** | `[polemical cite="…" source="…"]Text[/polemical]` |
+
+  The shortcode remains the only method that supports `cite` and `source` caption attributes.
+
+- **`assets/js/editor.js`** — New file. Block editor JavaScript, loaded exclusively via
+  `enqueue_block_editor_assets`. Currently registers the Polemical style variation; all future
+  editor-only JS enhancements go here.
+
+- **`assets/css/editor.css`** — New file. Block editor CSS, scoped to `.editor-styles-wrapper`
+  so styles do not bleed into the editor chrome. Mirrors the front-end polemical rules so the
+  in-editor preview matches the published output exactly.
+
+### Changed
+
+- **`assets/css/single.css`** — `is-style-polemical` added as an additional selector alongside
+  `blockquote-polemical` on all three polemical rules (base, `p`, `p:last-child`). Both class
+  names produce identical styling. Existing posts using `blockquote-polemical` are unaffected.
+
+- **`assets/css/main.css`** — `is-style-polemical` added to the dark-mode polemical rule.
+
+- **`inc/assets.php`** — New `enqueue_block_editor_assets` hook calls
+  `bismika_enqueue_editor_assets()`, which loads `editor.js` (deps: `wp-blocks`, `wp-dom-ready`)
+  and `editor.css` (dep: `wp-edit-blocks`).
+
+- **Theme version** — bumped to 2.4.7
+
+---
+
+## [2.4.6] — 2026-04-11
+
+### Fixed
+
+- **Fatal error on every page load** (`inc/theme-options.php` line 378) — `isset()` was incorrectly
+  wrapping a `sanitize_text_field( wp_unslash( ... ) )` call, which PHP does not permit: `isset()` only
+  accepts variables, not function-call expressions. This caused a parse-time fatal error that prevented
+  `theme-options.php` from compiling, which in turn prevented `functions.php` from loading, killing
+  every page on the site. The fix moves the sanitization to the comparison operand where it belongs:
+
+  ```php
+  // Before (fatal)
+  if ( isset( sanitize_text_field( wp_unslash( $_GET['updated'] ) ) ) && ...
+
+  // After (correct)
+  if ( isset( $_GET['updated'] ) && 'true' === sanitize_text_field( wp_unslash( $_GET['updated'] ) ) ) :
+  ```
+
+  The bug was introduced in v2.4.3 during a WPCS sanitization pass and persisted through v2.4.5.
+  Versions 2.4.1 and 2.4.2 are unaffected.
+
+---
+
+## [2.4.5] — 2026-04-10
+
+  ### Added
+  - **Donate / Support button in branding row** (`template-parts/site-branding.php`) — gold CTA button
+    right-aligned in the header branding row, hidden on mobile (<768 px). URL pulled from the existing
+    `bismika_support_url` Theme Option (Appearance → Theme Options → Header); hidden if unset.
+  - **Heartbeat pulse animation** (`assets/css/main.css`) — `@keyframes bismika-heartbeat` fires two
+    gentle scale beats every 15 seconds. Animation pauses on hover/focus. Disabled automatically when
+    `prefers-reduced-motion: reduce` is set.
+
+  ### Removed
+  - **Dead `.bismika-header-search` branding-row CSS** (`assets/css/main.css`) — the branding-row search
+    form was removed in v1.8.2 but its primary CSS block survived through v2.4.3. Cleaned up.
+
+  ### Fixed
+  - **`style.css` version mismatch** — was stuck at 2.4.2 while `functions.php` had advanced to 2.4.3.
+    Both files now read 2.4.5.
+
+  ---
+
+  ## [2.4.2] — 2026-04-09
+
+### Added
+
+- **`[polemical]` shortcode** — Renders adversarial or disputed citations with the same visual treatment as the Gutenberg `blockquote-polemical` CSS class: monospace font, red left border, warm background. Supports two optional attributes:
+  - `cite="Author, Title (Year)"` — attribution shown in a styled caption below the blockquote
+  - `source="https://..."` — wraps the cite text in a link to the original source; if `cite` is omitted, the URL itself is displayed as the label
+- **`[blockquote-polemical]` alias** — identical to `[polemical]`, registered for editors who prefer the longer descriptive tag
+- **Shortcode figcaption** — `.bismika-polemical-cite` styled with red left border, "Source:" prefix, uppercase sans-serif, and link colour matching `--bm-red`
+
+### Changed
+
+- **`single.css` polemical selectors broadened** — rule now targets both `.bismika-single-content blockquote.blockquote-polemical` (Gutenberg) and `.bismika-polemical blockquote.blockquote-polemical` (shortcode), ensuring identical rendering regardless of insertion method. Added explicit `padding`, `margin: 0`, and `border-radius` to the block selector that were previously missing.
+- **`main.css` dark mode extended** — dark mode rules now cover `.bismika-polemical blockquote.blockquote-polemical` and the new `.bismika-polemical-cite` element
+- **Theme version** — bumped to 2.4.2
+
+---
+
+## [2.3.7] — 2026-04-08
+
+
+
+### Changed
+
+- **Middle dots (·) coloured gold** — post card author separator, meta pipe separators, and comment meta separator now use `var(--bm-gold-accent)` (#c09a3e). Opacity increased from 0.4/0.6 to 1 so the gold reads clearly.
+
+
+
+---
+
+## [2.3.6] — 2026-04-08
+
+
+
+### Fixed
+
+- **Dots between meta icons and text** (`single.css`) — removed `content: "•"` pseudo-element that was inserting bullets before date fields.
+
+- **Meta text too far from icons** (`single.css`) — reduced `.bismika-single-meta` gap from `16px` to `4px 6px`.
+
+- **Author name ugly and small** (`main.css`) — `.bismika-single-byline` changed to `text-transform: uppercase`, `font-weight: 600`, `letter-spacing: .6px`. Author name set to `font-weight: 700`, `font-size: 14px` — slightly larger than the meta text, bold, all caps.
+
+
+
+---
+
+## [2.3.5] — 2026-04-08
+
+
+
+### Changed
+
+- **Gold accent (#c09a3e) used minimally** — added `--bm-gold-accent` variable used on only 2 elements: section title accent bar (the small underline) and meta pipe separators (`|`). All other decorative elements remain blue (`--bm-gold: #4267b2`). Blue is the primary accent; gold is tertiary.
+
+
+
+---
+
+## [2.3.4] — 2026-04-08
+
+
+
+### Fixed
+
+- **Accent colour restored to blue (#4267b2)** — `--bm-gold` and `--bm-gold-light` reverted to their intended blue values. The gold (#c09a3e) was a suggestion that was incorrectly persisted across multiple versions.
+
+
+
+---
+
+## [2.3.3] — 2026-04-08
+
+### Fixed
+- **Single post pages stuck at 760px narrow centered layout** (`single.css`) — `.bismika-single-wrap` had `max-width: var(--bm-content-width)` (760px) with `margin-left: auto; margin-right: auto`, overriding `main.css` which correctly had no max-width. The single.css rule loaded last and won, constraining all single post content (title, featured image, body, related articles, comments) to a narrow centered column. Removed the constraint — single posts now render full container width (~1200px) matching the base design.
+
+### Changed
+- **Version bumped** to 2.3.3.
+
+---
+
+## [2.3.2] — 2026-04-08
+
+
+
+### Merged from v2.3.1
+
+- **`theme.json`** — new file. Sets TT25 `contentSize` and `wideSize` to `100%` for full-width layout.
+
+- **Full-width layout CSS overrides** (`functions.php`) — 7 lines of `!important` rules disabling TT25 content-size constraints (`.is-layout-constrained`, `.has-global-padding`, `--wp--style--global--content-size`).
+
+- **Comment card styling** (`main.css`) — individual comment cards with background, border, shadow, hover states. Author/admin comments with distinct left-border accent and gradient background.
+
+- **Section title refinements** (`main.css`) — updated font-size, padding, letter-spacing.
+
+
+
+### Preserved (not reverted)
+
+- **`--bm-gold: #c09a3e`** — Islamic gold accent colour retained. v2.3.1 had reverted it to `#4267b2` (blue) again.
+
+- **`--bm-gold-light: #e8d5a8`** — light gold retained.
+
+- **UTF-8 clean CSS** — v2.3.1 had re-introduced 58 lines of mojibake. Re-cleaned.
+
+- **Section title accent** — `var(--bm-gold)` in both `main.css` and `components.css`.
+
+
+
+### Changed
+
+- **Version bumped** to 2.3.2.
+
+
+
+---
+
+
+
+## [2.3.1] — 2026-04-08
+
+
+
+### Added
+
+- **`theme.json`** — TT25 layout override for full-width content.
+
+- **Full-width layout CSS** in functions.php inline block.
+
+- **Comment card styling** — individual card containers with hover states.
+
+
+
+## [2.3.0] — 2026-04-08
+
+### Fixed (recurring issues)
+- **58 lines of corrupted UTF-8 in `main.css`** — mojibake characters (em dashes, section markers, arrows, dots, math symbols) repaired. This issue recurs when CSS is edited in Windows or certain AI tools that double-encode UTF-8.
+- **`--bm-gold` variable hijacked to `#4267b2` (blue)** in both `main.css` and `base.css` — restored to `#c09a3e` (Islamic gold). `--bm-gold-light` restored to `#e8d5a8`. Redundant `--bm-gold-accent` merged into `--bm-gold`.
+- **Section title accent bar hardcoded to `#4267b2`** — restored to `var(--bm-gold)` in `main.css`.
+- **`docs/readme.md` version stale at 2.2.2** — updated to 2.3.0.
+
+### Changed
+- **Version bumped** to 2.3.0 across all files.
+
+---
+
+## [2.2.9] — 2026-04-08
+
+### Changed
+- **Op-Ed grid refactored** — custom `.bismika-oped-*` classes replaced with standard `.bismika-grid--3col` + `bismika_post_card()` for consistency with archive layouts.
+- **The Latest refactored** — custom `.bismika-latest-*` classes replaced with standard `.bismika-grid--3col` + `bismika_post_card()`.
+- **Section spacer removed** — gap handled by grid spacing.
+
+---
+
+## [2.2.2] — 2026-04-07
+
+### Critical CSS Fix
+
+#### Fixed
+- **Incomplete modular CSS split** (CRITICAL) — The v2.2.0 split of `main.css` into six modular files ported only 335 of 781 selectors. The remaining 446 selectors — including `.bismika-breadcrumbs`, `.bismika-back-to-top`, `.bismika-burger`, `.bismika-accent-bar`, `.bismika-archive-layout`, `.bismika-author`, all comment styles, the 404 page, and dozens of component variants — were simply absent from the modular files, causing widespread styling failures across every page type.
+
+#### Changed
+- **CSS loading strategy restored** — `main.css` re-introduced as the primary stylesheet loaded on all pages. The incomplete modular files (`base.css`, `layout.css`, `components.css`, `footer.css`) are no longer loaded as standalone stylesheets. `archive.css` and `single.css` are retained as conditional supplements that load on top of `main.css` for archive/search pages and single posts respectively, providing refined overrides for those page types.
+- **Google Fonts import removed from `main.css`** — The `@import url("https://fonts.googleapis.com/css2?family=Montserrat...")` line removed. Montserrat is now self-hosted via the `@font-face` declarations in `inc/assets.php` (introduced in v2.2.1).
+- **All v2.2.1 performance improvements preserved** — Self-hosted Montserrat (woff2), font preloading, script defer, critical CSS inline, `fetchpriority="high"` on LCP image, and image lazy loading all remain active.
+- **Theme version** — Bumped to 2.2.2 across all files.
+
+---
+
+## [2.2.1] — 2026-04-07
+
+### Security & Housekeeping Patch
+
+#### Fixed
+- **Share button XSS hardening** — All 8 share anchor `href` attributes in `single.php` now wrap the full constructed URL in `esc_url()`. Previously the URL-encoded variables were echoed raw inside the attribute, which was non-compliant with WordPress coding standards and could break with single quotes in post titles.
+- **Post title output escaping** — `the_title()` in the single post `<h1>` replaced with `echo esc_html( get_the_title() )`. Prevents any HTML in a post title from rendering in the browser.
+- **Breadcrumb title escaping** — `get_the_title()` in the singular breadcrumb `<span>` in `inc/helpers.php` wrapped with `esc_html()`.
+
+#### Added
+- **Montserrat self-hosted** — Font previously loaded from Google Fonts is now bundled in `assets/fonts/` as three woff2 files (Regular 400, SemiBold 600, Bold 700), Latin-subsetted to ~26KB each. No external font request is made. `@font-face` declarations and `<link rel="preload">` tags added in `inc/assets.php` alongside Bell MT and Adobe Arabic.
+
+#### Removed
+- **`assets/css/main.css`** — Legacy 127KB file was no longer enqueued since v2.2.0 (replaced by modular CSS split). Removed from package to reduce download size and eliminate confusion.
+
+#### Changed
+- **`readme.txt` font documentation** — Updated feature list bullet and FAQ answer to reflect Montserrat self-hosting and woff2 format.
+- **`readme.txt` Tested up to** — Corrected from `6.9` (non-existent) to `6.8`.
+- **Theme version** — Bumped to 2.2.1 across all files (`functions.php`, `style.css`, `readme.txt`).
+
+---
+
+## [2.2.0] — 2026-04-07
+
+### Core Web Vitals Optimization Release
+
+#### Added
+- **CSS file splitting** — Single 124KB `main.css` replaced with 6 modular files (base, layout, components, archive, single, footer). Reduces initial load by ~60% on archive/single pages.
+- **Conditional CSS loading** — `archive.css` only loads on archive/home/search pages; `single.css` only loads on singular pages.
+- **Font preloading** — Preloads Bell MT and Adobe Arabic fonts to cut 200-400ms from first text paint.
+- **Resource hints** — DNS-prefetch for social platforms (x.com, facebook.com, reddit.com).
+- **Script defer** — All JavaScript files now load with `defer` for non-blocking parse.
+- **Image lazy loading** — Automatic `loading="lazy"` added to content images via `the_content` filter. First image gets `fetchpriority="high"` for LCP optimization.
+- **Critical CSS inline** — Above-the-fold header styles inlined to prevent render-blocking.
+- **Explicit image dimensions** — All placeholder images have `width`/`height` attributes to prevent CLS (Cumulative Layout Shift).
+- **Social share buttons** — 10 platforms with SVG icons: X, Facebook, WhatsApp, Telegram, Reddit, Pinterest, Threads, Mastodon, Truth Social, Copy Link. Includes Mastodon instance prompt and copy feedback.
+
+#### Changed
+- **Theme version** — Bumped to 2.2.0 across all files (`functions.php`, `style.css`).
+- **Asset loading** — `inc/assets.php` now uses conditional loading with separate handles for each CSS file.
+
+---
+
+## [2.1.0] — 2026-04-07
+
+### SEO & AEO Amplifier Release
+
+#### Added
+- **`<meta name="description">` tag** — Standard meta description output for all page types. Previously the theme only output `og:description`.
+- **Context-aware OG descriptions** — Each page type now gets a unique description instead of the site tagline: categories use their description, authors use their bio, search uses the query.
+- **`WebSite` schema with `SearchAction`** — Enables sitelinks searchbox in Google results.
+- **`CollectionPage` schema on front page** — Homepage previously had zero schema markup.
+- **`ProfilePage` + `Person` schema on author archives** — Critical for E-E-A-T signals on a scholarly site.
+- **Auto-generated Table of Contents** — Long-form articles with 3+ headings automatically get a TOC nav. New `bismika_generate_toc()` function in `inc/helpers.php`.
+- **Heading ID injection** — `the_content` filter adds unique anchor IDs to all h2/h3 headings for deep linking and passage indexing.
+- **`bismika_get_social_urls()` helper** — Reads all 11 social URL fields from Theme Options, returns array for Schema.org `sameAs`.
+- **TOC CSS with dark mode** — Styled blue-accent bordered box matching the editorial aesthetic.
+- **Scroll offset for anchored headings** — `scroll-margin-top: 80px` accounts for sticky header.
+- **Breadcrumbs on 404 page** — Consistent breadcrumb navigation across all templates.
+
+#### Changed
+- **Organization schema enriched** — Added `foundingDate: "2003"`, `knowsAbout` array (5 scholarly topics), dynamic `sameAs` from all Theme Options social URLs (was hardcoded to one broken Twitter URL key).
+- **ScholarlyArticle schema enriched** — Added `abstract`, `wordCount`, `inLanguage`, `isAccessibleForFree`, `genre`, `keywords` (from post tags). `articleSection` now includes all categories (was only first).
+- **Breadcrumb strategy unified** — Microdata breadcrumbs from `bismika_breadcrumbs()` are the single source; all duplicate JSON-LD `BreadcrumbList` blocks removed from `single.php`, `category.php`, `page.php`, `archive.php`, `page-glossary.php`.
+
+#### Fixed
+- **Duplicate schema conflict** (CRITICAL) — `functions.php` output `NewsArticle` while `single.php` output `ScholarlyArticle`. Removed `NewsArticle`; kept enriched `ScholarlyArticle`.
+- **`archive.php` fatal error** (CRITICAL) — `get_archive_link()` was called before being declared. Replaced with inline URL resolution handling all archive types (tag, author, year, month, day, post type).
+- **`$_SERVER['REQUEST_URI']` unsanitized** — Replaced with proper WordPress canonical URL functions per page type.
+- **Schema output after `</html>`** — `page-glossary.php` and `page-popular-topics.php` output JSON-LD after `get_footer()`. Moved before footer for valid HTML.
+- **Organization `sameAs` wrong key** — Was reading `bismika_social_twitter_url` but Theme Options stores `bismika_social_twitter`. Now uses correct keys via `bismika_get_social_urls()`.
+
+#### Removed
+- `NewsArticle` schema from `functions.php` (consolidated into `ScholarlyArticle` in `single.php`).
+- `get_archive_link()` function from `archive.php` (replaced with inline resolution).
+- Duplicate JSON-LD `BreadcrumbList` blocks from 5 templates.
+
+---
+
 ## [2.0.3] — 2026-04-01
 
 ### Added

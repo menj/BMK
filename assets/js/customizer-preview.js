@@ -35,11 +35,4 @@
         } );
     } );
 
-    wp.customize( 'bismika_show_topbar', function( value ) {
-        value.bind( function( show ) {
-            var topbar = document.querySelector( '.bismika-topbar' );
-            if ( topbar ) topbar.style.display = show ? '' : 'none';
-        } );
-    } );
-
 } )( jQuery );

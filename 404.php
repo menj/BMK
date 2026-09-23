@@ -7,6 +7,7 @@
 get_header();
 ?>
 
+<?php bismika_breadcrumbs(); ?>
 <main id="primary" class="bismika-main bismika-404">
 <div class="bismika-container bismika-404-inner">
 

@@ -1,0 +1,733 @@
+/*
+ * Bismika Allahuma - single.css
+ *
+ * Single post layout, article content, comments, related articles.
+ * Loaded on: is_singular() - single posts and pages
+ *
+ * @package Bismika_Allahuma
+ * @since   2.2.0
+ */
+
+/* ============================================================
+   SINGLE POST
+   ============================================================ */
+
+.bismika-single-wrap {
+    margin: 0;
+    padding: 24px 0 40px;
+}
+
+/* Single post header */
+.bismika-single-header {
+    margin-bottom: 32px;
+}
+.bismika-single-title {
+    font-family: "Bell MT", Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--bm-dark);
+    margin: 0 0 16px;
+}
+.bismika-single-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    align-items: center;
+    font-family: var(--bm-font-sans);
+    font-size: 13px;
+    color: var(--bm-text);
+}
+.bismika-single-meta .bismika-meta-author {
+    font-weight: 600;
+    color: var(--bm-dark);
+}
+
+/* Featured image */
+.bismika-single-image {
+    margin-bottom: 32px;
+}
+.bismika-single-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+.bismika-single-caption {
+    font-family: var(--bm-font-sans);
+    font-size: 13px;
+    color: var(--bm-text);
+    text-align: center;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+/* Article content */
+.bismika-single-content {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--bm-dark);
+}
+.bismika-single-content > * {
+    margin-bottom: 1.5em;
+}
+.bismika-single-content > *:last-child {
+    margin-bottom: 0;
+}
+.bismika-single-content h2,
+.bismika-single-content h3,
+.bismika-single-content h4 {
+    font-family: "Bell MT", Georgia, serif;
+    font-weight: 700;
+    color: var(--bm-dark);
+    line-height: 1.3;
+    margin-top: 1.5em;
+    margin-bottom: 0.75em;
+}
+.bismika-single-content h2 { font-size: 28px; }
+.bismika-single-content h3 { font-size: 24px; }
+.bismika-single-content h4 { font-size: 20px; }
+.bismika-single-content p {
+    margin-bottom: 1.5em;
+}
+.bismika-single-content a {
+    color: var(--bm-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.bismika-single-content a:hover {
+    color: var(--bm-dark);
+}
+.bismika-single-content ul,
+.bismika-single-content ol {
+    margin-bottom: 1.5em;
+    padding-left: 1.5em;
+}
+.bismika-single-content li {
+    margin-bottom: 0.5em;
+}
+.bismika-single-content blockquote {
+    margin: 2em 0;
+    padding: 24px 32px;
+    background: var(--bm-light-bg);
+    border-left: 4px solid var(--bm-primary);
+    font-style: italic;
+}
+.bismika-single-content blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Polemical quote — for adversarial/disputed citations.
+ *
+ * TWO WAYS TO USE:
+ *   1. Gutenberg block: native Quote block → Block → Advanced →
+ *      Additional CSS Class → type "blockquote-polemical"
+ *   2. Shortcode: [polemical cite="Author, Title (Year)" source="https://..."]
+ *      Text[/polemical]  (alias: [blockquote-polemical])
+ *
+ * Both produce the same visual output. */
+
+/* Gutenberg: blockquote with the class applied directly (legacy CSS class method) */
+.bismika-single-content blockquote.blockquote-polemical,
+/* Gutenberg: block style variation — is-style-polemical (2.4.7+, preferred) */
+.bismika-single-content blockquote.is-style-polemical,
+/* Shortcode: blockquote nested inside the figure wrapper */
+.bismika-polemical blockquote.blockquote-polemical {
+    font-family: "Courier New", Courier, monospace;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: -.2px;
+    border-left: 4px solid var(--bm-red);
+    background: linear-gradient(135deg, #fdf5f5 0%, #faf0f0 100%);
+    padding: 18px 24px;
+    margin: 0;
+    border-radius: 0 4px 4px 0;
+}
+.bismika-single-content blockquote.blockquote-polemical p,
+.bismika-single-content blockquote.is-style-polemical p,
+.bismika-polemical blockquote.blockquote-polemical p {
+    font-family: inherit;
+    font-style: normal;
+    margin: 0 0 10px;
+}
+.bismika-single-content blockquote.blockquote-polemical p:last-child,
+.bismika-single-content blockquote.is-style-polemical p:last-child,
+.bismika-polemical blockquote.blockquote-polemical p:last-child {
+    margin-bottom: 0;
+}
+
+/* Shortcode figure wrapper — provides spacing and groups quote + cite */
+.bismika-polemical {
+    margin: 1.8em 0;
+    padding: 0;
+    border: none;
+}
+
+/* Citation line: "Author, Title (Year)" with optional source link */
+.bismika-polemical-cite {
+    display: block;
+    font-family: var(--bm-font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--bm-text);
+    background: rgba(190, 22, 34, 0.06);
+    border-left: 4px solid var(--bm-red);
+    padding: 8px 24px;
+    border-radius: 0 0 4px 0;
+    margin: 0;
+}
+.bismika-polemical-cite::before {
+    content: "Source: ";
+    opacity: .6;
+}
+.bismika-polemical-cite a {
+    color: var(--bm-red);
+    text-decoration: none;
+}
+.bismika-polemical-cite a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   PULLQUOTES — Gutenberg block + [pullquote] shortcode
+   Visually prominent inline quotes pulled from the article.
+   Gold top/bottom borders, Bell MT heading font, centered.
+   ============================================================ */
+
+/* Gutenberg Pullquote block */
+.bismika-single-content .wp-block-pullquote,
+.bismika-pullquote {
+    margin: 2.5em 0;
+    padding: 28px 40px;
+    border: none;
+    border-top: 3px solid var(--bm-gold-accent);
+    border-bottom: 3px solid var(--bm-gold-accent);
+    text-align: center;
+    background: transparent;
+}
+.bismika-single-content .wp-block-pullquote blockquote,
+.bismika-pullquote blockquote {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+.bismika-single-content .wp-block-pullquote p,
+.bismika-single-content .wp-block-pullquote blockquote p,
+.bismika-pullquote p {
+    font-family: var(--bismika-font-heading);
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.5;
+    color: var(--bm-dark);
+    margin: 0;
+}
+.bismika-single-content .wp-block-pullquote cite,
+.bismika-single-content .wp-block-pullquote figcaption,
+.bismika-pullquote figcaption {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--bm-font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--bm-text);
+    font-style: normal;
+}
+.bismika-single-content .wp-block-pullquote cite::before,
+.bismika-pullquote figcaption::before {
+    content: "— ";
+}
+
+/* Gutenberg solid-color variation */
+.bismika-single-content .wp-block-pullquote.is-style-solid-color {
+    background: var(--bm-light-bg);
+    border-radius: 4px;
+}
+
+/* Shortcode: float left/right */
+.bismika-pullquote--left {
+    float: left;
+    width: 40%;
+    margin: 0.5em 2em 1em 0;
+    text-align: left;
+}
+.bismika-pullquote--right {
+    float: right;
+    width: 40%;
+    margin: 0.5em 0 1em 2em;
+    text-align: right;
+}
+@media (max-width: 767px) {
+    .bismika-pullquote--left,
+    .bismika-pullquote--right {
+        float: none;
+        width: 100%;
+        margin: 2em 0;
+        text-align: center;
+    }
+}
+
+.bismika-single-content code {
+    font-family: "SF Mono", Monaco, monospace;
+    font-size: 14px;
+    background: var(--bm-light-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+.bismika-single-content pre {
+    background: var(--bm-dark);
+    color: var(--bm-white);
+    padding: 24px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.bismika-single-content pre code {
+    background: transparent;
+    padding: 0;
+}
+.bismika-single-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5em;
+}
+.bismika-single-content th,
+.bismika-single-content td {
+    padding: 12px;
+    border: 1px solid var(--bm-border);
+    text-align: left;
+}
+.bismika-single-content th {
+    background: var(--bm-light-bg);
+    font-weight: 600;
+}
+.bismika-single-content img {
+    border-radius: 4px;
+    height: auto;
+}
+.bismika-single-content .wp-caption {
+    max-width: 100%;
+    margin-bottom: 1.5em;
+}
+.bismika-single-content .wp-caption-text {
+    font-family: var(--bm-font-sans);
+    font-size: 13px;
+    color: var(--bm-text);
+    text-align: center;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* Print source metadata */
+.bismika-print-source {
+    margin: 24px 0;
+    padding: 16px 20px;
+    background: var(--bm-light-bg);
+    border-left: 3px solid var(--bm-primary);
+    font-family: var(--bm-font-sans);
+    font-size: 13px;
+}
+.bismika-print-source-title {
+    font-weight: 700;
+    color: var(--bm-dark);
+    margin-bottom: 4px;
+}
+
+/* Single post footer */
+.bismika-single-footer {
+    margin: 40px 0 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--bm-border);
+}
+.bismika-tags-label {
+    display: inline;
+    font-family: var(--bm-font-meta);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--bm-text);
+    margin-right: 8px;
+}
+.bismika-single-tags {
+    display: inline;
+}
+.bismika-single-tags a {
+    display: inline-block;
+    margin: 4px;
+    padding: 4px 12px;
+    font-family: var(--bm-font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    color: var(--bm-primary);
+    background: var(--bm-light-bg);
+    border: 1px solid var(--bm-border);
+    border-radius: 3px;
+}
+.bismika-single-tags a:hover {
+    background: var(--bm-primary);
+    border-color: var(--bm-primary);
+    color: #fff;
+}
+
+/* Reading progress bar */
+.bismika-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px; /* 3px was invisible on mobile — 4px is the minimum perceptible thickness */
+    background: var(--bm-primary);
+    z-index: 1001; /* Above sticky header (1000), below search overlay (9999) */
+    transition: width 0.1s linear;
+}
+
+/* ============================================================
+   POST NAVIGATION (Prev/Next)
+   ============================================================ */
+
+.bismika-post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 40px 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--bm-border);
+    border-bottom: 1px solid var(--bm-border);
+}
+.bismika-post-nav-link {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background: var(--bm-light-bg);
+    border: 1px solid var(--bm-border);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+.bismika-post-nav-link:hover {
+    background: var(--bm-white);
+    border-color: var(--bm-primary);
+}
+.bismika-post-nav-label {
+    font-family: var(--bm-font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--bm-text);
+    margin-bottom: 8px;
+}
+.bismika-post-nav-title {
+    font-family: var(--bismika-font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--bm-dark);
+}
+.nav-previous { align-items: flex-start; }
+.nav-next { align-items: flex-end; text-align: right; }
+
+/* ============================================================
+   RELATED ARTICLES
+   ============================================================ */
+
+.bismika-related {
+    margin: 40px 0;
+    padding: 24px 0;
+}
+.bismika-related-title {
+    font-family: "Bell MT", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--bm-dark);
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--bm-border);
+}
+.bismika-related .bismika-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+.bismika-related .bismika-post-card {
+    border: none;
+    background: transparent;
+}
+.bismika-related .bismika-card-image {
+    aspect-ratio: 16 / 9;
+}
+.bismika-related .bismika-card-body {
+    padding: 12px 0;
+}
+.bismika-related .bismika-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* ============================================================
+   COMMENTS
+   ============================================================ */
+
+.bismika-comments-area {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--bm-border);
+}
+.bismika-comments-title {
+    font-family: "Bell MT", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--bm-dark);
+    margin: 0 0 24px;
+}
+
+/* Comment list */
+.bismika-comment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.bismika-comment {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--bm-border);
+}
+.bismika-comment:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+.bismika-comment-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.bismika-comment-author {
+    font-family: var(--bismika-font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bm-dark);
+}
+.bismika-comment-author a { color: inherit; }
+.bismika-comment-author a:hover { color: var(--bm-primary); }
+.bismika-comment-date {
+    font-family: var(--bm-font-sans);
+    font-size: 12px;
+    color: var(--bm-text);
+}
+.bismika-comment-content {
+    font-family: var(--bm-font-primary);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--bm-dark);
+}
+.bismika-comment-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Comment form */
+.bismika-comment-form {
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--bm-light-bg);
+    border-radius: 4px;
+}
+.bismika-comment-form-title {
+    font-family: "Bell MT", Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--bm-dark);
+    margin: 0 0 16px;
+}
+.bismika-comment-notes {
+    font-family: var(--bm-font-sans);
+    font-size: 13px;
+    color: var(--bm-text);
+    margin-bottom: 16px;
+}
+.bismika-comment-form input[type="text"],
+.bismika-comment-form input[type="email"],
+.bismika-comment-form input[type="url"],
+.bismika-comment-form textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: var(--bm-font-primary);
+    font-size: 15px;
+    color: var(--bm-dark);
+    background: var(--bm-white);
+    border: 1px solid var(--bm-border);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.bismika-comment-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+.bismika-comment-form input:focus,
+.bismika-comment-form textarea:focus {
+    border-color: var(--bm-primary);
+    box-shadow: 0 0 0 3px rgba(66, 103, 178, 0.1);
+}
+.bismika-comment-form .form-submit {
+    margin-top: 16px;
+}
+.bismika-comment-form .submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--bm-font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #fff;
+    background: linear-gradient(180deg, var(--bm-primary) 0%, #365493 100%);
+    border: 1px solid var(--bm-primary);
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+.bismika-comment-form .submit:hover {
+    background: transparent;
+    color: var(--bm-primary);
+}
+
+/* ============================================================
+   AUTHOR BOX
+   ============================================================ */
+
+.bismika-author-box {
+    display: flex;
+    gap: 20px;
+    margin: 40px 0;
+    padding: 24px;
+    background: var(--bm-light-bg);
+    border: 1px solid var(--bm-border);
+    border-radius: 4px;
+}
+.bismika-author-avatar {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.bismika-author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.bismika-author-info {
+    flex: 1;
+}
+.bismika-author-name {
+    font-family: "Bell MT", Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--bm-dark);
+    margin: 0 0 8px;
+}
+.bismika-author-name a { color: inherit; }
+.bismika-author-name a:hover { color: var(--bm-primary); }
+.bismika-author-bio {
+    font-family: var(--bm-font-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--bm-text);
+    margin: 0;
+}
+
+/* ============================================================
+   DARK MODE — single.css overrides
+   Rules here mirror the element definitions in this file.
+   Global single-post dark mode (toc, share, pullquote, etc.)
+   lives in main.css; this block covers elements whose light-mode
+   base rules are defined here and need explicit dark overrides.
+   @since 2.6.0
+   ============================================================ */
+
+html[data-theme="dark"] .bismika-single-content h2,
+html[data-theme="dark"] .bismika-single-content h3,
+html[data-theme="dark"] .bismika-single-content h4 {
+    color: #e8eaed;
+}
+
+html[data-theme="dark"] .bismika-single-content p,
+html[data-theme="dark"] .bismika-single-content li,
+html[data-theme="dark"] .bismika-single-content dt,
+html[data-theme="dark"] .bismika-single-content dd {
+    color: #c8ccd4;
+}
+
+html[data-theme="dark"] .bismika-single-content blockquote {
+    background: #1e1e2e;
+    border-left-color: var(--bm-primary);
+    color: #a0aec0;
+}
+
+html[data-theme="dark"] .bismika-single-content blockquote cite {
+    color: #838c9a; /* Raised from #718096 (4.08:1 fail) → 4.83:1 AA pass on #1e1e2e bg */
+}
+
+html[data-theme="dark"] .bismika-pullquote {
+    border-color: var(--bm-primary);
+    background: #1a1d2e;
+}
+
+html[data-theme="dark"] .bismika-pullquote blockquote p {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .bismika-pullquote figcaption {
+    color: #8ab4f8;
+}
+
+html[data-theme="dark"] .bismika-single-image figcaption,
+html[data-theme="dark"] .bismika-image-caption {
+    color: #718096;
+    background: #12141a;
+}
+
+html[data-theme="dark"] .bismika-comment-form label {
+    color: #cbd5e0;
+}
+
+html[data-theme="dark"] .bismika-comment-form input[type="text"],
+html[data-theme="dark"] .bismika-comment-form input[type="email"],
+html[data-theme="dark"] .bismika-comment-form input[type="url"],
+html[data-theme="dark"] .bismika-comment-form textarea {
+    background: #1e1e2e;
+    border-color: #2d3748;
+    color: #e8eaed;
+}
+
+html[data-theme="dark"] .bismika-comment-form input:focus,
+html[data-theme="dark"] .bismika-comment-form textarea:focus {
+    border-color: var(--bm-primary);
+}
+
+html[data-theme="dark"] .bismika-author-box {
+    background: #1a1d26;
+    border-color: #2d3748;
+}
+
+html[data-theme="dark"] .bismika-author-name,
+html[data-theme="dark"] .bismika-author-name a {
+    color: #e8eaed;
+}
+
+html[data-theme="dark"] .bismika-author-bio {
+    color: #a0aec0;
+}

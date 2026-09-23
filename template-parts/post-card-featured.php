@@ -24,7 +24,7 @@ $cats = get_the_category();
     <h2 class="bismika-card-title bismika-card-title--large">
         <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
     </h2>
-    <p class="bismika-card-excerpt"><?php echo wp_trim_words( get_the_excerpt(), 25 ); ?></p>
+    <p class="bismika-card-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 25 ) ); ?></p>
     <?php bismika_post_meta( [ 'show_cat' => false ] ); ?>
-    <a class="bismika-read-more" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read more', 'bismika' ); ?></a>
+    <a class="bismika-read-more" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: post title */ __( 'Read more: %s', 'bismika' ), get_the_title() ) ); ?>"><?php esc_html_e( 'Read more', 'bismika' ); ?></a>
 </article>

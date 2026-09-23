@@ -1,0 +1,73 @@
+<?php
+/**
+ * inc/security-headers.php — Conservative security header fallbacks.
+ *
+ * Emits a minimal set of well-supported security headers from the theme
+ * for sites without a server/CDN/security-plugin layer setting them.
+ * If a header is already present (set by Apache/Nginx/CDN/plugin) this
+ * module leaves it alone — it never overrides upstream policy.
+ *
+ * Headers emitted (front-end only, never wp-admin or REST):
+ *   - X-Content-Type-Options: nosniff
+ *   - Referrer-Policy: strict-origin-when-cross-origin
+ *   - Permissions-Policy: a small deny-list of features the theme does not use
+ *
+ * Deliberately NOT emitted from a theme (too site-specific, too easy to break):
+ *   - Content-Security-Policy
+ *   - Strict-Transport-Security (must be set on the HTTPS response anyway)
+ *   - X-Frame-Options / frame-ancestors (set per-page; conflicts with embeds)
+ *
+ * Each emission can be filtered or disabled:
+ *   add_filter( 'bismika_security_headers', '__return_empty_array' );
+ *
+ * @package Bismika_Allahuma
+ * @since   2.14.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+add_action( 'send_headers', 'bismika_send_security_headers' );
+
+function bismika_send_security_headers() {
+	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return;
+	}
+	if ( headers_sent() ) {
+		return;
+	}
+
+	$defaults = [
+		'X-Content-Type-Options' => 'nosniff',
+		'Referrer-Policy'        => 'strict-origin-when-cross-origin',
+		'Permissions-Policy'     => 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()',
+	];
+
+	/**
+	 * Filter the headers emitted by the theme.
+	 * Return an empty array to disable. Set a value to '' to skip a single header.
+	 */
+	$headers = apply_filters( 'bismika_security_headers', $defaults );
+
+	$already_set = array_change_key_case(
+		array_fill_keys(
+			array_map(
+				static function ( $h ) {
+					return trim( strtolower( strtok( $h, ':' ) ) );
+				},
+				headers_list()
+			),
+			true
+		),
+		CASE_LOWER
+	);
+
+	foreach ( $headers as $name => $value ) {
+		if ( '' === $value ) {
+			continue;
+		}
+		if ( isset( $already_set[ strtolower( $name ) ] ) ) {
+			continue; // Upstream already set it; do not override.
+		}
+		header( $name . ': ' . $value, true );
+	}
+}

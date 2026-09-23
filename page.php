@@ -51,45 +51,25 @@ get_header();
 </main>
 
 <?php
-// WebPage and Breadcrumb Schema for SEO
+// WebPage Schema for SEO (breadcrumbs handled by bismika_breadcrumbs() Microdata)
 $webpage_schema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'WebPage',
-    'name' => get_the_title(),
-    'description' => get_the_excerpt() ?: wp_trim_words( get_the_content(), 30 ),
-    'url' => get_permalink(),
+    '@context'      => 'https://schema.org',
+    '@type'         => 'WebPage',
+    'name'          => get_the_title(),
+    'description'   => get_the_excerpt() ?: wp_trim_words( get_the_content(), 30 ),
+    'url'           => get_permalink(),
     'datePublished' => get_the_date( 'c' ),
-    'dateModified' => get_the_modified_date( 'c' ),
-    'publisher' => [
+    'dateModified'  => get_the_modified_date( 'c' ),
+    'publisher'     => [
         '@type' => 'Organization',
-        'name' => get_bloginfo( 'name' ),
+        'name'  => get_bloginfo( 'name' ),
     ],
 ];
-
-$breadcrumb_schema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-        [
-            '@type' => 'ListItem',
-            'position' => 1,
-            'name' => 'Home',
-            'item' => home_url( '/' ),
-        ],
-        [
-            '@type' => 'ListItem',
-            'position' => 2,
-            'name' => get_the_title(),
-            'item' => get_permalink(),
-        ],
-    ],
-];
+if ( bismika_should_output_schema() ) :
 ?>
 <script type="application/ld+json">
-<?php echo wp_json_encode( $webpage_schema, JSON_PRETTY_PRINT ); ?>
+<?php echo wp_json_encode( $webpage_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ); ?>
 </script>
-<script type="application/ld+json">
-<?php echo wp_json_encode( $breadcrumb_schema, JSON_PRETTY_PRINT ); ?>
-</script>
+<?php endif; ?>
 
 <?php get_footer(); ?>

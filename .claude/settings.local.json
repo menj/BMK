@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -l \"C:\\\\Users\\\\lordj\\\\OneDrive\\\\Desktop\\\\Git\\\\bismikaallahuma\\\\inc\\\\security-headers.php\")",
+      "Bash(php -l \"C:\\\\Users\\\\lordj\\\\OneDrive\\\\Desktop\\\\Git\\\\bismikaallahuma\\\\inc\\\\footnotes.php\")",
+      "Bash(php -l \"C:\\\\Users\\\\lordj\\\\OneDrive\\\\Desktop\\\\Git\\\\bismikaallahuma\\\\inc\\\\glossary-linker.php\")",
+      "Bash(php -l \"C:\\\\Users\\\\lordj\\\\OneDrive\\\\Desktop\\\\Git\\\\bismikaallahuma\\\\functions.php\")",
+      "Bash(php -l \"C:\\\\Users\\\\lordj\\\\OneDrive\\\\Desktop\\\\Git\\\\bismikaallahuma\\\\inc\\\\theme-options.php\")",
+      "Bash(awk 'NR==447 || NR==448 || NR==600 || NR==601 || NR==602 || NR==676 || NR==677 || NR==753 || NR==754 || NR==755 || NR==828 || NR==829 || NR==864 || NR==865 || NR==866 {printf \"%d: %s\\\\n\", NR, $0}' \"C:\\\\Users\\\\lordj\\\\OneDrive\\\\Desktop\\\\Git\\\\bismikaallahuma\\\\docs\\\\changelog.md\")"
+    ]
+  }
+}

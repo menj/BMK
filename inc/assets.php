@@ -36,7 +36,26 @@ function bismika_preload_fonts() {
     $f = BISMIKA_URI . '/assets/fonts';
     echo '<link rel="preload" href="' . esc_url( $f . '/bell-mt.woff' ) . '" as="font" type="font/woff" crossorigin>' . "\n";
     echo '<link rel="preload" href="' . esc_url( $f . '/bell-mt-grassetto.woff' ) . '" as="font" type="font/woff" crossorigin>' . "\n";
-    echo '<link rel="preload" href="' . esc_url( $f . '/adobe-arabic-regular.woff' ) . '" as="font" type="font/woff" crossorigin>' . "\n";
+    // Adobe Arabic preload intentionally omitted — the @font-face unicode-range descriptor
+    // (U+0600-06FF etc.) tells the browser to download this 152KB font only when a page
+    // contains Arabic characters. An unconditional preload would force the download on
+    // every page regardless, completely defeating the purpose of unicode-range.
+    // Montserrat — self-hosted, Latin subset, weights 400/700
+    echo '<link rel="preload" href="' . esc_url( $f . '/montserrat-regular.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+    echo '<link rel="preload" href="' . esc_url( $f . '/montserrat-bold.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+}
+
+/*
+ * Resource hints — preconnect to external domains for faster third-party requests
+ * Improves LCP by establishing connections early
+ */
+add_action( 'wp_head', 'bismika_resource_hints', 2 );
+function bismika_resource_hints() {
+    // dns-prefetch for WordPress.org update checks (admin-only benefit, minimal cost).
+    echo '<link rel="dns-prefetch" href="//wordpress.org">' . "\n";
+    // Note: social share domains (x.com, facebook.com, reddit.com) removed — dns-prefetch
+    // on navigation link targets has no measurable benefit and adds three unnecessary DNS
+    // lookups to every page load regardless of whether the user shares anything.
 }
 
 add_action( 'wp_enqueue_scripts', 'bismika_enqueue_assets' );
@@ -59,13 +78,66 @@ function bismika_enqueue_assets() {
         wp_get_theme( 'twentytwentyfive' )->get( 'Version' )
     );
 
-    /* ── Child theme main stylesheet ──────────────────────────── */
+    /* ── Main theme stylesheet ────────────────────────────────
+     * Full theme CSS — all selectors, variables, and dark mode rules.
+     * The modular split introduced in v2.2.0 was incomplete (446 selectors
+     * never ported), causing widespread styling failures. Restored in v2.2.2.
+     * Core Web Vitals gains are preserved via: critical CSS inline, font
+     * preloading, script defer, and conditional page-specific supplements.
+     * @since 1.0.0
+     * @since 2.2.2 Restored after incomplete modular split in 2.2.0
+     */
     wp_enqueue_style(
-        'bismika-style',
+        'bismika-main',
         BISMIKA_URI . '/assets/css/main.css',
         [ 'twentytwentyfive-style' ],
         BISMIKA_VERSION
     );
+
+    /* ── Mobile usability fixes (v2.4.9) ─────────────────────
+     * Resolves three Google Search Console Mobile Usability issues:
+     *   1. Content wider than screen   — overflow-x guards, flex-wrap fix
+     *   2. Text too small to read      — 12 px floor for sub-12 px selectors
+     *   3. Clickable elements too close — 44–48 px touch-target minimums
+     * Loaded after main.css on every page so overrides apply site-wide.
+     * @since 2.4.9
+     */
+    wp_enqueue_style(
+        'bismika-mobile-fixes',
+        BISMIKA_URI . '/assets/css/mobile-fixes.css',
+        [ 'bismika-main' ],
+        BISMIKA_VERSION
+    );
+
+    /* ── Page-specific CSS supplements ───────────────────────
+     * These files contain refined/updated rules that override or
+     * extend specific sections of main.css. Loaded conditionally
+     * so only relevant pages pay the cost.
+     */
+
+    /* Archive supplement — refined grid and archive layouts */
+    if ( is_archive() || is_home() || is_front_page() || is_search() ) {
+        wp_enqueue_style(
+            'bismika-archive',
+            BISMIKA_URI . '/assets/css/archive.css',
+            [ 'bismika-main' ],
+            BISMIKA_VERSION
+        );
+    }
+
+    /* Single post supplement — refined article, share bar, TOC, comments */
+    if ( is_singular() ) {
+        wp_enqueue_style(
+            'bismika-single',
+            BISMIKA_URI . '/assets/css/single.css',
+            [ 'bismika-main' ],
+            BISMIKA_VERSION
+        );
+    }
+
+    /* Main stylesheet handle for inline styles compatibility */
+    wp_register_style( 'bismika-style', false, [ 'bismika-main' ], BISMIKA_VERSION );
+    wp_enqueue_style( 'bismika-style' );
 
     /* ── Inline: Logo transparency overrides ──────────────────
      * TT25/WP Core sometimes adds white backgrounds to logo wrappers.
@@ -74,9 +146,28 @@ function bismika_enqueue_assets() {
     wp_add_inline_style( 'bismika-style',
         '.bismika-logo,.bismika-logo *,.bismika-footer-logo,.bismika-footer-logo img{' .
         'background:transparent!important;background-color:transparent!important;' .
-        'border:none!important;box-shadow:none!important;}' .
-        '.bismika-logo-img{height:110px;width:auto;object-fit:contain;display:block;}'
+        'border:none!important;box-shadow:none!important;}'
     );
+
+    /* ── Inline: Critical Above-the-Fold CSS ─────────────────
+     * Core Web Vitals optimization: Inline critical styles for header,
+     * branding, and primary navigation to prevent render-blocking.
+     * This improves LCP by ~100-300ms on slow connections.
+     */
+    $critical_css = '
+        /* Critical: Header and navigation layout */
+        .bismika-header{position:relative;background:#fff;border-bottom:1px solid #e5e7eb;}
+        .bismika-site-name{font-family:"Bell MT",serif;font-size:28px;font-weight:700;color:#15274c;text-decoration:none;}
+        @media (min-width: 768px) {
+            .bismika-primary-nav{display:flex;align-items:center;}
+            .bismika-menu{display:flex;list-style:none;margin:0;padding:0;gap:8px;}
+            .bismika-menu a{display:block;padding:12px 16px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:#15274c;text-decoration:none;}
+        }
+        /* Critical: Prevent layout shifts */
+        img{max-width:100%;height:auto;}
+        .bismika-seasonal-icon{width:64px;height:64px;display:inline-block;vertical-align:middle;margin-left:8px;}
+    ';
+    wp_add_inline_style( 'bismika-style', $critical_css );
 
     /* ── Inline: @font-face declarations ──────────────────────
      * Injected inline so URLs resolve via get_stylesheet_directory_uri().
@@ -87,15 +178,35 @@ function bismika_enqueue_assets() {
     wp_add_inline_style( 'bismika-style',
         "@font-face{font-family:\"Bell MT\";src:url(\"{$f}/bell-mt.woff\")format(\"woff\");font-weight:400;font-style:normal;font-display:swap;}" .
         "@font-face{font-family:\"Bell MT\";src:url(\"{$f}/bell-mt-grassetto.woff\")format(\"woff\");font-weight:700;font-style:normal;font-display:swap;}" .
-        "@font-face{font-family:\"Adobe Arabic Regular\";src:url(\"{$f}/adobe-arabic-regular.woff\")format(\"woff\");font-weight:400;font-style:normal;font-display:swap;}"
+        // unicode-range restricts this 152KB font to pages containing Arabic characters.
+        // The browser will download it only when it encounters a codepoint in these ranges,
+        // saving the full download on every page that has no Arabic content.
+        "@font-face{font-family:\"Adobe Arabic Regular\";src:url(\"{$f}/adobe-arabic-regular.woff\")format(\"woff\");font-weight:400;font-style:normal;font-display:swap;" .
+        "unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+25CC;}" .
+        // Montserrat — self-hosted Latin subset (converted from OFL-licensed TTF, SIL OFL 1.1)
+        "@font-face{font-family:\"Montserrat\";src:url(\"{$f}/montserrat-regular.woff2\")format(\"woff2\");font-weight:400;font-style:normal;font-display:swap;}" .
+        "@font-face{font-family:\"Montserrat\";src:url(\"{$f}/montserrat-semibold.woff2\")format(\"woff2\");font-weight:600;font-style:normal;font-display:swap;}" .
+        "@font-face{font-family:\"Montserrat\";src:url(\"{$f}/montserrat-bold.woff2\")format(\"woff2\");font-weight:700;font-style:normal;font-display:swap;}"
     );
 
     /* ── Main theme JavaScript ────────────────────────────────
      * Handles: sticky header, mobile nav toggle, outside-click
      * handlers, category-into-meta-row DOM transform.
-     * Loaded in footer (last param = true).
+     * Loaded in footer (last param = true) with defer for non-blocking parse.
      */
-    wp_enqueue_script( 'bismika-theme', BISMIKA_URI . '/assets/js/theme.js', [], BISMIKA_VERSION, true );
+    wp_enqueue_script( 'bismika-theme', BISMIKA_URI . '/assets/js/theme.js', [], BISMIKA_VERSION, [
+        'in_footer' => true,
+        'strategy'  => 'defer',  // WP 6.3+ native defer — no render-blocking
+    ] );
+    // Pass translatable UI strings so JS-injected elements are translation-ready.
+    wp_localize_script( 'bismika-theme', 'bismikaI18n', [
+        'backToTop'       => __( 'Back to top', 'bismika' ),
+        'mastodonPrompt'  => __( 'Enter your Mastodon instance (e.g., mastodon.social):', 'bismika' ),
+        'closeGlossary'   => __( 'Close glossary', 'bismika' ),
+        'loadingGlossary' => __( 'Loading glossary\u2026', 'bismika' ),
+        'errorGlossary'   => __( 'Error loading glossary.', 'bismika' ),
+        'viewFullPage'    => __( 'View full page', 'bismika' ),
+    ] );
 
     /* ── Print stylesheet ─────────────────────────────────────
      * Optimized for scholarly article printing.
@@ -114,6 +225,7 @@ function bismika_enqueue_assets() {
      *   1. Infinite scroll is enabled in Theme Options
      *   2. Current page is an archive, search, front page, or posts index
      * Both libraries are bundled (no CDN dependency).
+     * All scripts deferred for non-blocking parse.
      */
     if ( bismika_opt( 'bismika_infinite_scroll' ) && ( is_archive() || is_search() || is_front_page() || is_home() ) ) {
         wp_enqueue_script(
@@ -121,21 +233,21 @@ function bismika_enqueue_assets() {
             BISMIKA_URI . '/assets/js/imagesloaded.min.js',
             [],
             '5.0.0',
-            true
+            [ 'in_footer' => true, 'strategy' => 'defer' ]
         );
         wp_enqueue_script(
             'bismika-infinitescroll',
             BISMIKA_URI . '/assets/js/infinite-scroll.min.js',
             [],
             '5.0.0',
-            true
+            [ 'in_footer' => true, 'strategy' => 'defer' ]
         );
         wp_enqueue_script(
             'bismika-scroll',
             BISMIKA_URI . '/assets/js/bismika-scroll.js',
             [ 'bismika-imagesloaded', 'bismika-infinitescroll' ],
             BISMIKA_VERSION,
-            true
+            [ 'in_footer' => true, 'strategy' => 'defer' ]
         );
     }
 
@@ -148,10 +260,85 @@ function bismika_enqueue_assets() {
     }
 }
 
-/* ── Editor styles ─────────────────────────────────────────────
- * Load main.css in the block editor so content styling matches
- * the front-end appearance while editing posts/pages.
+/*
+ * Enhancement: Noindex paginated archive pages when infinite scroll is enabled.
+ * When infinite scroll is active, ?paged=N URLs still exist but show thin
+ * subsets of content — Google may index these as low-quality pages.
+ * Emitting noindex on paged > 1 prevents them from appearing in search results
+ * while keeping them crawlable for link equity flow.
+ * Only applies when infinite scroll is actually enabled in Theme Options.
+ * @since 2.6.0
  */
-add_action( 'enqueue_block_editor_assets', function() {
-    wp_enqueue_style( 'bismika-editor', BISMIKA_URI . '/assets/css/main.css', [], BISMIKA_VERSION );
+add_action( 'wp_head', function() {
+    if ( ! bismika_opt( 'bismika_infinite_scroll' ) ) {
+        return;
+    }
+    $paged = get_query_var( 'paged' );
+    if ( $paged > 1 && ( is_archive() || is_home() || is_search() ) ) {
+        echo '<meta name="robots" content="noindex, follow">' . "\n";
+    }
+}, 1 );
+
+/*
+ * Block editor assets — JS and CSS loaded only inside the Gutenberg editor.
+ *
+ * editor.js  — registers block style variations (e.g. Polemical quote)
+ * editor.css — mirrors front-end styles so previews match published output
+ *
+ * @since 2.4.7
+ */
+add_action( 'enqueue_block_editor_assets', 'bismika_enqueue_editor_assets' );
+function bismika_enqueue_editor_assets() {
+    wp_enqueue_script(
+        'bismika-editor',
+        BISMIKA_URI . '/assets/js/editor.js',
+        [ 'wp-blocks', 'wp-dom-ready' ],
+        BISMIKA_VERSION,
+        true
+    );
+    wp_enqueue_style(
+        'bismika-editor',
+        BISMIKA_URI . '/assets/css/editor.css',
+        [ 'wp-edit-blocks' ],
+        BISMIKA_VERSION
+    );
+}
+
+/**
+ * Add loading="lazy" to images in post content (below the fold optimization)
+ * Core Web Vitals: Improves LCP by deferring offscreen images
+ *
+ * @since 2.2.0 Added for Core Web Vitals optimization
+ */
+add_filter( 'the_content', 'bismika_lazy_load_images', 20 );
+function bismika_lazy_load_images( $content ) {
+    if ( is_admin() || empty( $content ) ) {
+        return $content;
+    }
+    // Add loading="lazy" to images that don't already have it
+    $content = preg_replace_callback(
+        '/<img([^>]+)>/i',
+        function( $matches ) {
+            $img = $matches[0];
+            // Skip if already has loading attribute
+            if ( preg_match( '/loading=["\']/', $img ) ) {
+                return $img;
+            }
+            // Skip if it's the first image (likely LCP - add fetchpriority instead)
+            if ( ! isset( $GLOBALS['bismika_first_img_done'] ) ) {
+                $GLOBALS['bismika_first_img_done'] = true;
+                return str_replace( '<img', '<img fetchpriority="high"', $img );
+            }
+            return str_replace( '<img', '<img loading="lazy"', $img );
+        },
+        $content
+    );
+    return $content;
+}
+
+/**
+ * Reset first image flag at the start of each post
+ */
+add_action( 'loop_start', function() {
+    unset( $GLOBALS['bismika_first_img_done'] );
 } );

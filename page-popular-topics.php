@@ -66,9 +66,7 @@ get_header();
 </main>
 
 <?php
-get_footer();
-
-// Breadcrumb Schema for SEO
+// Breadcrumb Schema for SEO (output before footer to stay inside <body>)
 $breadcrumb_schema = [
     '@context' => 'https://schema.org',
     '@type' => 'BreadcrumbList',
@@ -87,7 +85,11 @@ $breadcrumb_schema = [
         ],
     ],
 ];
+if ( bismika_should_output_schema() ) :
 ?>
 <script type="application/ld+json">
-<?php echo wp_json_encode( $breadcrumb_schema, JSON_PRETTY_PRINT ); ?>
+<?php echo wp_json_encode( $breadcrumb_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ); ?>
 </script>
+<?php endif; ?>
+
+<?php get_footer(); ?>

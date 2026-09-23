@@ -1,7 +1,10 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap");
+/*
+ * Montserrat is self-hosted via @font-face in inc/assets.php (v2.2.1+).
+ * The Google Fonts import previously here has been removed.
+ */
 
 /*
- * Bismika Allahuma ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â main.css
+ * Bismika Allahuma — main.css
  *
  * Main stylesheet for the Bismika Allahuma child theme of Twenty Twenty-Five.
  * This CSS implements the complete editorial layout with responsive design,
@@ -63,7 +66,7 @@
 
 /* ============================================================
    CSS CUSTOM PROPERTIES
-   Spec: css_tokens_and_variables.md ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â --bismika-* names
+   Spec: css_tokens_and_variables.md — --bismika-* names
    --bm-* aliases kept for backward compatibility with existing rules
    ============================================================ */
 
@@ -83,8 +86,18 @@
 
     --bismika-container:    1200px;
     --bismika-gap:          1.5rem;
-    --bismika-radius:       0;
     --bismika-border:       1px solid rgba(21, 39, 76, 0.12);
+
+    /* Rounded corners — design system tokens */
+    --bm-radius-sm:   6px;    /* inputs, small buttons, nav items */
+    --bm-radius-md:   10px;   /* cards, thumbnails, containers */
+    --bm-radius-lg:   14px;   /* featured sections, modals */
+    --bm-radius-pill: 24px;   /* tags, pills, CTA buttons */
+
+    /* Card depth — subtle gradients and shadows */
+    --bm-card-bg:          linear-gradient(135deg, #fafbfc 0%, #f0f3f7 100%);
+    --bm-card-shadow:      0 1px 4px rgba(21,39,76,0.06);
+    --bm-card-shadow-hover: 0 6px 20px rgba(21,39,76,0.10);
 
     /* --bm-* aliases (used throughout existing CSS rules) */
     --bm-primary:   var(--bismika-color-accent);
@@ -92,6 +105,7 @@
     --bm-light-bg:  var(--bismika-color-light);
     --bm-text:      var(--bismika-color-text);
     --bm-white:     var(--bismika-color-white);
+    --bm-success:   #22c55e;
     --bm-border:    #dce3f1;
     --bm-border-2:  #dbe3f1;
     --bm-border-3:  #e8e8e8;
@@ -104,12 +118,12 @@
     --bm-max-width:     var(--bismika-container);
     --bm-content-width: 760px;
 
-    /* Colors present in AI design file ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â not in original DB extract */
+    /* Colors present in AI design file — not in original DB extract */
     --bm-red:       #be1622;  /* OP-ED label, category accent badges */
     --bm-mid-blue:  #b3c2e0;  /* secondary dividers, section separators */
-    --bm-gold:      #4267b2;  /* Blue as secondary color */
+    --bm-gold:      #4267b2;  /* Blue — decorative accents */
     --bm-gold-light:#e6efff;  /* Light blue for subtle borders */
-    --bm-gold-accent:#c09a3e;  /* Gold for tertiary elements: chevrons, separators, | */
+    --bm-gold-accent:#c09a3e;  /* Gold — minimal use: section bars, meta separators */
 
     /* Override WP/TT25 global styles font preset variables so their
        font-family declarations resolve to our fonts instead of TT25 defaults */
@@ -118,7 +132,7 @@
     --wp--preset--font-family--system:  Georgia, "Times New Roman", serif;
 }
 
-/* Force body font ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â TT25 global styles inject font-family with !important
+/* Force body font — TT25 global styles inject font-family with !important
    via --wp--preset--font-family vars. We must match specificity. */
 body,
 .wp-site-blocks,
@@ -142,7 +156,7 @@ body,
     background: linear-gradient(180deg, var(--bm-primary) 0%, #365493 100%);
     border: 1px solid var(--bm-primary);
     padding: 8px 16px;
-    border-radius: 4px;
+    border-radius: var(--bm-radius-pill);
     text-decoration: none;
     transition: all .2s ease;
 }
@@ -185,7 +199,7 @@ a:hover { color: var(--bm-dark); }
 
 ul, ol { padding-left: 1.5em; }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Neutralise TT25 block wrappers that may appear outside our PHP ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* [comment cleaned] */
 .wp-site-blocks {
     padding-top: 0 !important;
     padding-bottom: 0 !important;
@@ -207,6 +221,30 @@ ul, ol { padding-left: 1.5em; }
     padding: 0 !important;
     margin: 0 !important;
 }
+/* Override WordPress core layout system that constrains content width.
+ * TT25's theme.json sets --wp--style--global--content-size to ~650px
+ * which gets applied via .is-layout-constrained on inner pages. */
+.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+    max-width: none !important;
+}
+.is-layout-constrained > .alignwide {
+    max-width: none !important;
+}
+.is-layout-flow > * {
+    max-width: none !important;
+}
+.has-global-padding {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+/* Nuke all WP-generated container width constraints */
+[class*="wp-container-"] {
+    max-width: none !important;
+}
+:root {
+    --wp--style--global--content-size: 100% !important;
+    --wp--style--global--wide-size: 100% !important;
+}
 
 /* ============================================================
    LAYOUT HELPERS
@@ -223,10 +261,10 @@ ul, ol { padding-left: 1.5em; }
 .bismika-main { padding: 24px 0 40px; }
 
 /* ============================================================
-   HEADER ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â tdb_template_5078
+   HEADER — tdb_template_5078
    ============================================================ */
 
-/* Row 1: Topbar ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â #4267b2 */
+/* Row 1: Topbar — #4267b2 */
 .bismika-topbar {
     background: var(--bm-primary);
     padding: 6px 0;
@@ -244,7 +282,7 @@ ul, ol { padding-left: 1.5em; }
 }
 
 
-/* Support button ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â red pill, top-right of topbar (BMK_2025.ai) */
+/* Support button — red pill, top-right of topbar (BMK_2025.ai) */
 .bismika-support-btn {
     display: inline-flex;
     align-items: center;
@@ -257,7 +295,7 @@ ul, ol { padding-left: 1.5em; }
     text-transform: uppercase;
     letter-spacing: .5px;
     padding: 5px 14px;
-    border-radius: 4px;
+    border-radius: var(--bm-radius-sm);
     text-decoration: none;
     transition: all .2s ease;
     white-space: nowrap;
@@ -271,18 +309,19 @@ ul, ol { padding-left: 1.5em; }
 }
 .bismika-support-btn svg { flex-shrink: 0; }
 
-/* Row 2: Branding ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â bg-site.avif pattern injected via inline style in header.php
-   AI design: gradient overlay (#4267b2 ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ #15274c) applied on top of the tile pattern */
+/* Row 2: Branding — bg-site.avif pattern injected via inline style in header.php
+/* [comment cleaned] */
 .bismika-branding-row {
     background-color: #dce8f5; /* fallback color while bg-site.avif loads */
     background-repeat: repeat;
     background-size: auto;
+    background-attachment: fixed; /* Parallax scrolling effect */
     padding: 18px 0;
     border-bottom: 3px solid var(--bm-gold);
     position: relative;
     isolation: isolate;
 }
-/* Gradient overlay ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â applied as a pseudo-element so the bg-site.avif pattern
+/* Gradient overlay — applied as a pseudo-element so the bg-site.avif pattern
    shows through subtly from below, matching the BMK_2025.ai branding row appearance */
 .bismika-branding-row::before {
     content: "";
@@ -302,55 +341,64 @@ ul, ol { padding-left: 1.5em; }
     padding: 0 20px;
 }
 
-/* Header search ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â pushed to far right */
-.bismika-header-search {
-    margin-left: auto;
-    flex-shrink: 0;
-}
-.bismika-header-search-wrap {
-    display: flex;
-    align-items: center;
-    background: rgba(255,255,255,0.9);
-    border: 1px solid var(--bm-border);
-    border-radius: 6px;
-    overflow: hidden;
-    transition: box-shadow 0.2s ease;
-}
-.bismika-header-search-wrap:focus-within {
-    box-shadow: 0 2px 8px rgba(66, 103, 178, 0.15);
-}
-.bismika-header-search-field {
-    border: none;
-    background: transparent;
-    padding: 7px 12px;
-    font-family: var(--bm-font-meta);
-    font-size: 13px;
-    color: var(--bm-dark);
-    width: 220px;
-    outline: none;
-    line-height: 1;
-}
-.bismika-header-search-field::placeholder { color: var(--bm-text); opacity: .7; }
-.bismika-header-search-field:focus { background: #fff; }
-.bismika-header-search-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bm-primary);
-    border: none;
-    padding: 0 12px;
-    height: 34px;
-    color: #fff;
-    cursor: pointer;
-    transition: background .15s;
-    flex-shrink: 0;
-}
-.bismika-header-search-btn:hover { background: var(--bm-dark); }
-@media (max-width: 767px) {
-    .bismika-header-search { display: none; }
-}
+/* ── Branding-row Donate / Support button ── */
+  /* Heartbeat: two gentle scale pulses every 15 s.
+     Freezes on hover. Off when prefers-reduced-motion is set. */
+  @keyframes bismika-heartbeat {
+      0%   { transform: scale(1);    box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+      3%   { transform: scale(1.10); box-shadow: 0 5px 20px rgba(192,154,62,.55); }
+      5%   { transform: scale(1);    box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+      7%   { transform: scale(1.06); box-shadow: 0 4px 15px rgba(192,154,62,.40); }
+      9%   { transform: scale(1);    box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+      100% { transform: scale(1);    box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  }
+  .bismika-branding-donate {
+      margin-left: auto;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+  }
+  .bismika-donate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bm-gold, #c09a3e);
+      color: #1a1200;
+      text-decoration: none;
+      font-family: var(--bm-font-sans, sans-serif);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      padding: 10px 22px;
+      border-radius: var(--bm-radius-sm, 4px);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+      animation: bismika-heartbeat 15s ease-in-out infinite;
+      transform-origin: center;
+      will-change: transform, box-shadow;
+      transition: background .18s;
+  }
+  .bismika-donate-btn:hover,
+  .bismika-donate-btn:focus-visible {
+      background: #d4aa4f;
+      color: #1a1200;
+      text-decoration: none;
+      animation-play-state: paused;
+      box-shadow: 0 4px 14px rgba(0,0,0,.32);
+      outline: 2px solid var(--bm-gold, #c09a3e);
+      outline-offset: 2px;
+  }
+  .bismika-donate-btn svg { flex-shrink: 0; }
+  @media (max-width: 767px) {
+      .bismika-branding-donate { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+      .bismika-donate-btn { animation: none; }
+  }
 
-/* Logo ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â height fixed, width auto so rectangular logo renders correctly */
+/* Logo — height fixed, width auto so rectangular logo renders correctly */
 .bismika-logo-img {
     display: block;
     height: 110px;
@@ -394,7 +442,7 @@ ul, ol { padding-left: 1.5em; }
 .bismika-logo a,
 .bismika-logo a:hover { text-decoration: none; }
 
-/* Branding text ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â high specificity overrides TT25 global colour rules */
+/* Branding text — high specificity overrides TT25 global colour rules */
 .bismika-header .bismika-branding-text,
 .bismika-branding-text {
     display: flex;
@@ -523,7 +571,6 @@ ul, ol { padding-left: 1.5em; }
     height: 0;
     border-left: 4px solid transparent;
     border-right: 4px solid transparent;
-    border-top: 5px solid var(--bm-gold-accent);
     opacity: .6;
     margin-left: 2px;
     flex-shrink: 0;
@@ -564,7 +611,7 @@ ul, ol { padding-left: 1.5em; }
     padding: 6px 0;
     margin: 0;
     box-shadow: 0 8px 24px rgba(21,39,76,.15);
-    border-radius: 0 0 4px 4px;
+    border-radius: 0 0 var(--bm-radius-md) var(--bm-radius-md);
     transition: opacity 0.15s ease, visibility 0.15s ease;
 }
 /* Invisible hover bridge to prevent gap between menu item and dropdown */
@@ -593,14 +640,24 @@ ul, ol { padding-left: 1.5em; }
 .bismika-menu .sub-menu .sub-menu {
     top: -6px;
     left: 100%;
-    border-radius: 4px;
+    border-radius: var(--bm-radius-sm);
     border-top: 1px solid var(--bm-border);
     border-left: 3px solid var(--bm-gold);
+    min-width: 200px; /* Ensure nested menus have adequate width */
+    z-index: 100000; /* Higher than parent submenu */
+    /* Ensure nested menu is visible when shown */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
 }
 /* FIXED v1.5.6: First-level dropdown trigger was MISSING — sub-menus never appeared.
  * This is the critical rule that shows the dropdown when hovering a parent item. */
 .bismika-menu > li:hover > .sub-menu { display: block; }
-.bismika-menu .sub-menu li:hover > .sub-menu { display: block; }
+.bismika-menu .sub-menu li:hover > .sub-menu { 
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
 .bismika-menu li.is-submenu-open > .sub-menu { display: block; }
 .bismika-menu .sub-menu li { position: relative; }
 .bismika-menu .sub-menu a {
@@ -637,13 +694,12 @@ ul, ol { padding-left: 1.5em; }
     height: 0;
     border-top: 4px solid transparent;
     border-bottom: 4px solid transparent;
-    border-left: 5px solid var(--bm-gold-accent);
     opacity: .6;
     margin-left: auto;
 }
 
 
-/* Search toggle in nav bar (BMK_2025.ai ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â magnifying glass after last nav item) */
+/* Search toggle in nav bar (BMK_2025.ai — magnifying glass after last nav item) */
 .bismika-nav-search-toggle {
     display: flex;
     align-items: center;
@@ -658,7 +714,7 @@ ul, ol { padding-left: 1.5em; }
 }
 .bismika-nav-search-toggle:hover { color: var(--bm-primary); }
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Dark/light mode toggle button ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* [comment cleaned] */
   .bismika-theme-toggle {
       display: flex;
       align-items: center;
@@ -668,7 +724,7 @@ ul, ol { padding-left: 1.5em; }
       cursor: pointer;
       padding: 6px;
       color: inherit;
-      border-radius: 4px;
+      border-radius: var(--bm-radius-sm);
       transition: background 0.2s, color 0.2s;
       line-height: 1;
       flex-shrink: 0;
@@ -772,7 +828,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
 }
 
 /* ============================================================
-   STICKY HEADER ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â dark #151515, separate zone
+   STICKY HEADER — dark #151515, separate zone
    ============================================================ */
 
 .bismika-sticky-header {
@@ -832,6 +888,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     bottom: 0; left: 0; right: 0;
     height: 1px;
     background: var(--bm-gold-light);
+    --bm-gold-accent:#c09a3e;  /* Gold — minimal use: section bars, meta separators */
 }
 .bismika-section-title::after {
     content: "";
@@ -839,9 +896,12 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     bottom: 0; left: 0;
     width: 150px;
     height: 4px;
-    background: var(--bm-gold);
+    background: var(--bm-gold-accent);
 }
 .bismika-section-title--sm { font-size: 18px; }
+
+/* Meta pipe separators — gold accent */
+.bismika-meta-sep { color: var(--bm-gold-accent); }
 
 /* ============================================================
    POST CARDS
@@ -852,19 +912,20 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     flex-direction: column;
     gap: 6px;
     margin-bottom: 20px;
-    background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+    background: var(--bm-card-bg);
     border: 1px solid var(--bm-border);
-    border-radius: 6px;
+    border-radius: var(--bm-radius-md);
     padding: 12px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--bm-card-shadow);
 }
 .bismika-post-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(21,39,76,0.08);
+    transform: translateY(-3px);
+    box-shadow: var(--bm-card-shadow-hover);
 }
 
-.bismika-card-image { display: block; overflow: hidden; }
-/* FIXED v1.5.2: consistent aspect ratio for card thumbnails in grids - EDITORIAL: standardized 4:3 for visual consistency */
+.bismika-card-image { display: block; overflow: hidden; border-radius: var(--bm-radius-sm); }
+/* FIXED v1.5.2: consistent aspect ratio for card thumbnails in grids */
 .bismika-grid .bismika-card-image { aspect-ratio: 4 / 3; background: var(--bm-light-bg); position: relative; }
 .bismika-grid .bismika-card-image::after {
     content: '';
@@ -884,36 +945,45 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
 .bismika-card-body {
     display: flex;
     flex-direction: column;
-    padding: 14px 0 0;
+    padding: 10px 0 0;
     flex: 1;
     min-width: 0;
-    gap: 6px;
+    gap: 4px;
 }
 .bismika-card-body .bismika-post-meta {
-    margin-top: auto;
-    padding-top: 6px;
+    margin-top: 4px;
+    padding-top: 0;
 }
 
 /* EDITORIAL: Category chips - flatter, more refined, reduced weight */
 .bismika-cat-labels {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 6px;
+    flex-wrap: nowrap; /* Prevent wrapping to save space */
+    gap: 4px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    max-height: 26px; /* Raised from 20px to match 24px min-height touch target on child links */
+}
+.bismika-cat-label {
+    flex-shrink: 0;
+}
+.bismika-cat-label:nth-child(n+3) {
+    display: none; /* Show only first 2 categories */
 }
 .bismika-cat-label a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px; /* Lighthouse touch-target threshold — was ~13px (9px text + 4px padding) */
     font-family: var(--bm-font-sans);
     font-size: 9px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: .8px;
+    letter-spacing: .4px;
     color: var(--bm-primary);
     background: transparent;
     border: 1px solid var(--bm-border);
-    padding: 3px 10px;
-    margin-bottom: 6px;
-    border-radius: 4px;
+    border-radius: var(--bm-radius-pill);
+    padding: 2px 6px;
     text-decoration: none;
     transition: all .2s ease;
 }
@@ -930,6 +1000,14 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     line-height: 1.2;
     margin: 0;
     color: #000;
+    /* Limit title height to prevent uneven card heights */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 61px;
 }
 .bismika-card-title a { color: inherit; }
 .bismika-card-title a:hover { color: var(--bm-dark); }
@@ -948,56 +1026,51 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
 .bismika-post-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px 8px;
     align-items: center;
     font-family: var(--bm-font-sans);
-    font-size: 10px;
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: .6px;
+    letter-spacing: 0.5px;
     color: var(--bm-text);
-    opacity: 0.85;
+    /* opacity removed — #5d6983 at opacity:0.85 composites to #737e94 which is
+       only 3.81:1 on the card gradient background (WCAG AA fail). At full
+       opacity #5d6983 is 5.13:1 — same visual result, contrast-safe. */
 }
-.bismika-date { color: var(--bm-primary); opacity: 0.9; }
+.bismika-date {
+    color: #6b7280;
+    /* opacity:0.9 removed — composited colour was 3.75:1 (FAIL). #6b7280 at
+       full opacity is exactly 4.50:1 on the card background (AA pass). */
+    font-size: 11px;
+    text-transform: uppercase;
+}
 .bismika-author { color: var(--bm-text); font-weight: 500; }
-.bismika-author::before { content: "·"; margin-right: 6px; opacity: 0.6; }
+.bismika-author::before { content: "·"; margin-right: 6px; color: var(--bm-gold-accent); opacity: 1; }
 
-/* Featured card: side-by-side image-left + content-right layout.
- * EDITORIAL: Refined background, added overlay, improved padding */
+/* Featured card: side-by-side image-left + content-right layout. */
 .bismika-featured-editorial,
 .bismika-post-card--archive-featured {
     display: flex;
     flex-direction: row;
-    gap: 0;
-    margin-bottom: 40px;
-    padding: 0;
-    background: linear-gradient(135deg, #f8f9fa 0%, #eef1f5 100%);
-    border: 1px solid var(--bm-border);
-    border-radius: 8px;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 0 0 20px;
+    border-bottom: 1px solid var(--bm-border-3);
+    background: var(--bm-card-bg);
+    border-radius: var(--bm-radius-lg);
     overflow: hidden;
-    box-shadow: 0 2px 12px rgba(21,39,76,0.06);
+    box-shadow: var(--bm-card-shadow);
 }
 .bismika-featured-editorial .bismika-card-image--left,
 .bismika-post-card--archive-featured .bismika-card-image--left {
     flex: 0 0 55%;
     max-width: 55%;
-    position: relative;
-}
-.bismika-featured-editorial .bismika-card-image--left::after,
-.bismika-post-card--archive-featured .bismika-card-image--left::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(20,28,43,0.20) 0%, rgba(20,28,43,0.08) 45%, rgba(20,28,43,0.00) 100%);
-    pointer-events: none;
-    transition: background 0.25s ease;
-}
-.bismika-featured-editorial:hover .bismika-card-image--left::after,
-.bismika-post-card--archive-featured:hover .bismika-card-image--left::after {
-    background: linear-gradient(90deg, rgba(20,28,43,0.28) 0%, rgba(20,28,43,0.12) 45%, rgba(20,28,43,0.00) 100%);
+    border-radius: var(--bm-radius-lg) 0 0 var(--bm-radius-lg);
+    overflow: hidden;
 }
 .bismika-featured-body { 
     flex: 1; 
-    padding: 32px 36px;
+    padding: 20px 20px 0 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1043,7 +1116,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     background: linear-gradient(135deg, #e8eef5 0%, #dce4ef 100%);
     position: relative;
     overflow: hidden;
-    border-radius: 6px 6px 0 0;
+    border-radius: var(--bm-radius-sm) var(--bm-radius-sm) 0 0;
     margin: 12px 12px 0 12px;
     display: flex;
     align-items: center;
@@ -1091,7 +1164,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
 .bismika-split { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 16px; }
 
 /* 4-col topic grid */
-.bismika-topic-grid { display: grid; gap: 16px; margin-bottom: 12px; }
+.bismika-topic-grid { display: grid; gap: 16px; margin-bottom: 12px; align-items: start; }
 .bismika-topic-grid--4col { grid-template-columns: repeat(4, 1fr); }
 .bismika-topic-grid--5col { grid-template-columns: repeat(5, 1fr); }
 
@@ -1110,36 +1183,27 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     border-bottom: none; 
 }
 
-/* Featured topic item with larger 4:3 thumbnail - FIXED: aligned thumbnails */
+/* Featured topic item with thumbnail — natural flow layout */
 .bismika-topic-item--featured {
-    position: relative;
     padding-bottom: 0;
     border-bottom: none;
-    height: 340px; /* Fixed height for consistent alignment */
-    overflow: hidden;
 }
 
 .bismika-topic-item--featured h5 {
-    margin: 0 0 6px;
-    max-height: 72px;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
+    margin: 0 0 4px;
 }
 
 .bismika-topic-item--featured .bismika-post-meta {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .bismika-topic-item--featured .bismika-topic-thumb--large {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 190px;
-    margin: 0;
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: var(--bm-light-bg);
     overflow: hidden;
+    border-radius: var(--bm-radius-sm);
+    margin-top: 8px;
 }
 
 .bismika-topic-item--featured .bismika-topic-thumb--large img,
@@ -1147,9 +1211,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     width: 100%;
     height: 100%;
     object-fit: cover;
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: block;
 }
 
 .bismika-topic-item h5 {
@@ -1163,7 +1225,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
 .bismika-topic-item h5 a { color: inherit; }
 .bismika-topic-item h5 a:hover { color: var(--bm-primary); }
 .bismika-topic-item .bismika-date { font-size: 12px; }
-/* FIXED v1.5.2: Topic item meta ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â show author + date + category per AI mockup */
+/* FIXED v1.5.2: Topic item meta — show author + date + category per AI mockup */
 .bismika-topic-item .bismika-post-meta {
     font-size: 11px;
     line-height: 1.4;
@@ -1191,7 +1253,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     background: var(--bm-light-bg);
     overflow: hidden;
     margin-bottom: 6px;
-    border-radius: 4px;
+    border-radius: var(--bm-radius-sm);
 }
 .bismika-topic-thumb img {
     width: 100%;
@@ -1199,136 +1261,11 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     object-fit: cover;
 }
 
-/* Featured topic item with larger 4:3 thumbnail */
-.bismika-topic-item--featured {
-    padding-bottom: 0;
-    border-bottom: none;
-}
+/* Topic thumbnail large — cover image */
 .bismika-topic-thumb--large img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-/* ============================================================
-   OP-ED SECTION - Simple list layout (no card borders)
-   ============================================================ */
-.bismika-oped-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-.bismika-oped-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.bismika-oped-thumb {
-    display: block;
-    aspect-ratio: 16 / 10;
-    background: var(--bm-light-bg);
-    overflow: hidden;
-    border-radius: 4px;
-}
-
-.bismika-oped-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.bismika-oped-title {
-    font-family: var(--bismika-font-heading);
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin: 0;
-    color: #000;
-}
-
-.bismika-oped-title a { color: inherit; }
-.bismika-oped-title a:hover { color: var(--bm-primary); }
-
-.bismika-oped-excerpt {
-    font-family: var(--bm-font-primary);
-    font-size: 14px;
-    color: var(--bm-text);
-    line-height: 1.5;
-    margin: 0;
-}
-
-/* Section spacer between Op-Ed and Polemics */
-.bismika-section-spacer {
-    height: 32px;
-}
-
-@media (max-width: 1018px) {
-    .bismika-oped-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 767px) {
-    .bismika-oped-grid { grid-template-columns: 1fr; }
-}
-
-/* ============================================================
-   THE LATEST - List layout (no card styling)
-   ============================================================ */
-.bismika-latest-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-.bismika-latest-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.bismika-latest-thumb {
-    display: block;
-    aspect-ratio: 16 / 10;
-    background: var(--bm-light-bg);
-    overflow: hidden;
-    border-radius: 4px;
-}
-
-.bismika-latest-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.bismika-latest-title {
-    font-family: var(--bismika-font-heading);
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin: 0;
-    color: #000;
-}
-
-.bismika-latest-title a { color: inherit; }
-.bismika-latest-title a:hover { color: var(--bm-primary); }
-
-.bismika-latest-excerpt {
-    font-family: var(--bm-font-primary);
-    font-size: 14px;
-    color: var(--bm-text);
-    line-height: 1.5;
-    margin: 0;
-}
-
-@media (max-width: 1018px) {
-    .bismika-latest-list { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 767px) {
-    .bismika-latest-list { grid-template-columns: 1fr; }
 }
 
 /* ============================================================
@@ -1382,7 +1319,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     font-weight: 700;
     color: var(--bm-dark);
     border: 1px solid var(--bm-border);
-    border-radius: 6px;
+    border-radius: var(--bm-radius-sm);
     transition: all .15s ease;
 }
 .page-numbers a:hover { 
@@ -1407,7 +1344,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     margin-bottom: 28px; 
     background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
     border: 1px solid var(--bm-border);
-    border-radius: 6px;
+    border-radius: var(--bm-radius-md);
     padding: 16px;
 }
 
@@ -1479,11 +1416,11 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
 }
 
 /* ============================================================
-   SINGLE POST ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â tdb_template_5089
+   SINGLE POST — tdb_template_5089
    ============================================================ */
 
 /* ============================================================
-   SINGLE POST ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â tdb_template_5089
+   SINGLE POST — tdb_template_5089
    AI spec: 52pt title, 18pt meta, full-width image, 17px body
    ============================================================ */
 
@@ -1492,13 +1429,13 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     min-width: 0;
 }
 
-/* Single post ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â full container width */
+/* Single post — full container width */
 .bismika-single-wrap {
     margin: 0;
     padding: 24px 0 40px;
 }
 
-/* Title ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AI: 52pt black (52pt ÃƒÂ¢Ã¢â‚¬Â°Ã‹â€  69px at 96dpi; using 58px for proportional fit at 1200px max-width) */
+/* [comment cleaned] */
 .bismika-single-title {
     font-family: var(--bismika-font-heading);
     font-size: clamp(30px, 4.2vw, 58px);
@@ -1515,7 +1452,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     margin-bottom: 16px;
 }
 
-/* Meta row ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AI: 18pt #15274c uppercase, date | category */
+/* Meta row — AI: 18pt #15274c uppercase, date | category */
 .bismika-single-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1529,7 +1466,6 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     color: #15274c;
     margin-bottom: 6px;
 }
-.bismika-meta-sep { color: var(--bm-gold-accent); }
 .bismika-meta-cat a { color: var(--bm-primary); text-decoration: none; }
 .bismika-meta-cat a:hover { color: var(--bm-dark); }
 .bismika-meta-date { color: #15274c; }
@@ -1559,7 +1495,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     margin: 0 0 8px;
 }
 
-/* Accent bar ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â decorative gold line below post header */
+/* Accent bar — decorative gold line below post header */
 .bismika-accent-bar {
     height: 4px;
     width: 22%;
@@ -1567,7 +1503,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     margin: 0 0 16px;
 }
 
-/* Category pill ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â overlaid top-right of image, AI: colored badge */
+/* Category pill — overlaid top-right of image, AI: colored badge */
 .bismika-single-cat-pill-wrap {
     display: flex;
     justify-content: flex-start;
@@ -1592,18 +1528,16 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
 /* Category pill overlay on featured image (BMK_2025.ai) */
 .bismika-single-image {
     position: relative;
+    width: 100%;
+    margin: 0 0 20px;
+    border-radius: var(--bm-radius-md);
+    overflow: hidden;
 }
 .bismika-single-image .bismika-single-cat-pill {
     position: absolute;
     top: 12px;
     right: 12px;
     z-index: 2;
-}
-
-/* Featured image ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â full width, no decorative border */
-.bismika-single-image {
-    width: 100%;
-    margin: 0 0 20px;
 }
 .bismika-single-image img { width: 100%; display: block; }
 .bismika-image-caption {
@@ -1614,7 +1548,58 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     font-style: italic;
 }
 
-/* Post content ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AI: body text, justified */
+/* Table of Contents — auto-generated for long-form articles (3+ headings) */
+.bismika-toc {
+    background: var(--bm-light-bg);
+    border: 1px solid var(--bm-border);
+    border-left: 4px solid var(--bm-primary);
+    border-radius: 0 var(--bm-radius-md) var(--bm-radius-md) 0;
+    padding: 20px 24px;
+    margin: 0 0 32px;
+}
+.bismika-toc-title {
+    font-family: var(--bm-font-sans) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--bm-dark);
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+.bismika-toc-list {
+    list-style: decimal;
+    margin: 0;
+    padding-left: 1.2em;
+    counter-reset: toc-counter;
+}
+.bismika-toc-list li {
+    font-family: var(--bm-font-sans);
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 3px 0;
+    color: var(--bm-text);
+}
+.bismika-toc-list li a {
+    color: var(--bm-dark);
+    text-decoration: none;
+    transition: color .15s;
+}
+.bismika-toc-list li a:hover {
+    color: var(--bm-primary);
+}
+.bismika-toc-sub {
+    padding-left: 1em !important;
+    font-size: 12px !important;
+}
+/* Scroll offset for anchored headings — accounts for sticky header */
+.bismika-single-content h2[id],
+.bismika-single-content h3[id] {
+    scroll-margin-top: 80px;
+}
+
+/* Post content — AI: body text, justified */
 .bismika-single-content {
     font-family: Georgia, "Times New Roman", serif !important;
     font-size: 17px;
@@ -1623,7 +1608,7 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     margin: 0 0 24px;
 }
 
-/* In-content headings ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â blue underline from original CSS */
+/* In-content headings — blue underline from original CSS */
 .bismika-single-content h2,
 .bismika-single-content h3,
 .bismika-single-content h4 {
@@ -1649,14 +1634,15 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
     padding: 0;
 }
 .bismika-single-content blockquote p {
-    border-left: 4px solid var(--bm-gold);
-    padding-left: 16px;
     font-style: italic;
     color: var(--bm-text);
-    margin: 0;
+    margin: 0 0 12px;
+}
+.bismika-single-content blockquote p:last-child {
+    margin-bottom: 0;
 }
 
-/* Divider ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AI: 5pt blue accent line at end of content */
+/* Divider — AI: 5pt blue accent line at end of content */
 .bismika-content-divider {
     border: none;
     border-top: 4px solid var(--bm-gold);
@@ -1667,35 +1653,57 @@ html[data-theme="dark"] .bismika-search-input { color: #fff; }
 /* Tags footer */
 .bismika-single-footer { margin-bottom: 32px; }
 .bismika-tags-label {
-    display: inline;
-    font-family: var(--bm-font-meta);
-    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--bm-font-sans);
+    font-size: 13px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: .5px;
-    color: var(--bm-text);
-    margin-right: 8px;
+    letter-spacing: .8px;
+    color: var(--bm-dark);
+    margin-right: 12px;
+}
+.bismika-tags-label::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2315274c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z'/%3E%3Cline x1='7' y1='7' x2='7.01' y2='7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 .bismika-tags-list {
-    display: inline;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
     list-style: none;
     padding: 0;
     margin: 0;
 }
 .bismika-tags-list li {
-    display: inline;
-    font-family: var(--bm-font-meta);
-    font-size: 12px;
+    display: inline-flex;
 }
 .bismika-tags-list li a {
+    display: inline-block;
+    font-family: var(--bm-font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3px;
     color: var(--bm-primary);
-    text-transform: lowercase;
     text-decoration: none;
+    background: #eef2f9;
+    padding: 5px 14px;
+    border-radius: var(--bm-radius-pill);
+    border: 1px solid #d5dff0;
+    transition: all .2s ease;
 }
-.bismika-tags-list li a:hover { color: var(--bm-dark); }
-.bismika-tags-list li:not(:first-child)::before {
-    content: " | ";
-    color: var(--bm-border);
+.bismika-tags-list li a:hover {
+    background: var(--bm-primary);
+    color: #fff;
+    border-color: var(--bm-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(66,103,178,0.25);
 }
 
 
@@ -1822,7 +1830,7 @@ html[data-theme="dark"] .bismika-print-source strong {
     background: var(--bm-light-bg);
     color: var(--bm-primary);
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: var(--bm-radius-sm);
     border: 1px solid var(--bm-border);
 }
 
@@ -1833,7 +1841,7 @@ html[data-theme="dark"] .bismika-print-source strong {
     line-height: 1.7;
     background: var(--bm-light-bg);
     border-left: 4px solid var(--bm-primary);
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 var(--bm-radius-sm) var(--bm-radius-sm) 0;
     padding: 16px 20px;
     margin: 1.5em 0;
     overflow-x: auto;
@@ -1991,7 +1999,7 @@ html[data-theme="dark"] .bismika-print-source strong {
     background: #f8f9fa;
     border: 1px solid var(--bm-border);
     border-bottom-width: 2px;
-    border-radius: 3px;
+    border-radius: var(--bm-radius-sm);
     padding: 2px 6px;
     color: var(--bm-dark);
 }
@@ -2002,7 +2010,7 @@ html[data-theme="dark"] .bismika-print-source strong {
     font-size: 0.9em;
     background: var(--bm-light-bg);
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: var(--bm-radius-sm);
     color: var(--bm-primary);
 }
 
@@ -2068,6 +2076,20 @@ html[data-theme="dark"] .bismika-single-content .polemical-claim,
 html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     background: rgba(190, 22, 34, 0.15);
 }
+html[data-theme="dark"] .bismika-toc {
+    background: rgba(21, 39, 76, 0.3);
+    border-color: rgba(255, 255, 255, 0.1);
+    border-left-color: var(--bm-primary);
+}
+html[data-theme="dark"] .bismika-toc-title {
+    color: #e0e6f0;
+}
+html[data-theme="dark"] .bismika-toc-list li a {
+    color: #c0c8d8;
+}
+html[data-theme="dark"] .bismika-toc-list li a:hover {
+    color: #7aa8ff;
+}
 
 /* ============================================================
    POST NAVIGATION (prev/next)
@@ -2123,7 +2145,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 }
 
 /* ============================================================
-   RELATED ARTICLES ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â adapted from UP6 related-news pattern
+   RELATED ARTICLES — adapted from UP6 related-news pattern
    ============================================================ */
 
 .bismika-related {
@@ -2132,7 +2154,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     border-top: 3px solid var(--bm-gold);
 }
 
-/* Section header ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â dot + title, matches UP6 section-header pattern */
+/* Section header — dot + title, matches UP6 section-header pattern */
 .bismika-related .bismika-section-title {
     display: flex;
     align-items: center;
@@ -2157,10 +2179,10 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     gap: 20px;
 }
 
-/* Related post cards ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â UP6 card style with rounded corners + subtle shadow */
+/* Related post cards — UP6 card style with rounded corners + subtle shadow */
 .bismika-related .bismika-post-card {
     background: var(--bm-white);
-    border-radius: 8px;
+    border-radius: var(--bm-radius-md);
     overflow: hidden;
     border: 1px solid var(--bm-border);
     flex-direction: column;
@@ -2173,7 +2195,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     border-color: var(--bm-mid-blue);
 }
 
-/* Thumbnail ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 16:9 with cover fit */
+/* Thumbnail — 16:9 with cover fit */
 .bismika-related .bismika-card-image {
     aspect-ratio: 16/9;
     overflow: hidden;
@@ -2318,7 +2340,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     text-transform: uppercase;
     letter-spacing: .3px;
     padding: 10px 28px;
-    border-radius: 50px;
+    border-radius: var(--bm-radius-pill);
     cursor: pointer;
     transition: background .15s, color .15s;
     text-decoration: none;
@@ -2339,7 +2361,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 }
 
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Nav single-line fix (v1.8.2) ÃƒÂ¢Ã¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* [comment cleaned] */
 .bismika-primary-nav {
     flex-wrap: nowrap !important;
     overflow: visible;
@@ -2641,7 +2663,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     text-decoration: underline;
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Pages nav bar (above legal) ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* [comment cleaned] */
 .bismika-footer-pages-nav {
     background: #1a2f5e;
     border-top: 1px solid rgba(255,255,255,.10);
@@ -2695,7 +2717,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     opacity: .7;
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Copyright bar ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* [comment cleaned] */
 .bismika-footer-copyright {
     background: #0e1d3a;
     padding: 14px 0 18px;
@@ -2710,7 +2732,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 .bismika-footer-copyright p {
     font-family: var(--bm-font-primary);
     font-size: 11px;
-    color: rgba(255,255,255,.45);
+    color: rgba(255,255,255,.62); /* Raised from .45 (4.33:1 FAIL) → .62 (~6.3:1 AA PASS) on #0e1d3a */
     margin: 0;
     line-height: 1.6;
     font-style: normal;
@@ -2721,12 +2743,12 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: .4px;
-    color: rgba(255,255,255,.35) !important;
+    color: rgba(255,255,255,.65) !important; /* Raised from .35 (3.16:1 FAIL) → .65 (7.61:1 AA PASS) on #0e1d3a */
     white-space: nowrap;
     font-style: normal;
 }
-.bismika-footer-copyright a { color: rgba(255,255,255,.55); }
-.bismika-footer-copyright a:hover { color: rgba(255,255,255,.8); }
+.bismika-footer-copyright a { color: rgba(255,255,255,.75); } /* Raised from .55 for WCAG AA on #0e1d3a */
+.bismika-footer-copyright a:hover { color: rgba(255,255,255,.95); }
 
 
 /* ============================================================
@@ -2738,7 +2760,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     .bismika-topic-grid--5col { grid-template-columns: repeat(3, 1fr); }
     .bismika-footer-grid { grid-template-columns: 1fr 1fr; }
     .bismika-grid--3col { grid-template-columns: repeat(2, 1fr); }
-    .bismika-branding-row { padding: 12px 0; }
+    .bismika-branding-row { padding: 12px 0; background-attachment: scroll; }
     .bismika-site-name { font-size: 2.6rem; }
     .bismika-logo-img { height: 72px; width: auto; }
 }
@@ -2760,6 +2782,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 
     .bismika-grid--3col { grid-template-columns: 1fr; }
     .bismika-topic-grid--4col { grid-template-columns: 1fr; }
+    .bismika-topic-grid--5col { grid-template-columns: 1fr; }
     .bismika-topic-col { border-right: none; border-bottom: 1px solid var(--bm-gold-light); padding-right: 0; padding-bottom: 12px; }
     .bismika-topic-col:last-child { border-bottom: none; }
 
@@ -2796,27 +2819,28 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 .bismika-comments-area {
     display: block;
     margin-top: 48px;
-    padding-top: 0;
-    border-top: none;
+    padding-top: 32px;
+    border-top: 3px solid var(--bm-gold);
 }
 
 /* Heading block - composed unit with accent rule */
 .bismika-comments-title {
-    font-family: var(--bm-font-sans);
-    font-size: 18px;
+    font-family: var(--bismika-font-heading);
+    font-size: clamp(20px, 2.5vw, 26px);
     font-weight: 700;
     color: var(--bm-dark);
     position: relative;
-    padding-bottom: 12px;
-    margin: 0 0 20px;
-    letter-spacing: .3px;
+    padding-bottom: 14px;
+    margin: 0 0 28px;
+    letter-spacing: -.3px;
 }
 .bismika-comments-title::after {
     content: "";
     position: absolute;
     bottom: 0; left: 0;
-    width: 60px; height: 2px;
+    width: 60px; height: 3px;
     background: var(--bm-primary);
+    border-radius: 2px;
 }
 
 /* Comment list structure */
@@ -2825,50 +2849,66 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     padding: 0; margin: 0;
 }
 
-/* Individual comment block - refined with zebra striping and left accent */
+/* Individual comment — card container */
 .bismika-comment {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--bm-border);
-    transition: background .15s ease;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    background: var(--bm-card-bg);
+    border: 1px solid var(--bm-border);
+    border-radius: var(--bm-radius-md);
+    box-shadow: var(--bm-card-shadow);
+    transition: box-shadow .2s ease, border-color .2s ease;
     border-left: 3px solid transparent;
 }
 .bismika-comment:first-child {
-    padding-top: 0;
-}
-.bismika-comment:nth-child(even) {
-    background: var(--bm-light-bg);
+    margin-top: 0;
 }
 .bismika-comment:hover {
-    background: rgba(66, 103, 178, 0.03);
-    border-left-color: var(--bm-gold);
+    box-shadow: var(--bm-card-shadow-hover);
+    border-left-color: var(--bm-primary);
 }
 
-/* Comment body - flex layout for better grouping */
+/* Author/admin comments — distinct treatment */
+.bismika-comment.bypostauthor {
+    background: linear-gradient(135deg, #eef2f9 0%, #e4ebf5 100%);
+    border-left: 4px solid var(--bm-primary);
+    border-color: rgba(66,103,178,0.2);
+}
+.bismika-comment.bypostauthor > .bismika-comment-body > .bismika-comment-content {
+    font-weight: 600;
+    color: var(--bm-dark);
+}
+
+/* Comment body - flex layout */
 .bismika-comment-body {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
 }
 
-/* Comment meta - compact header block with avatar and inline actions */
+/* Comment meta - header with avatar and info */
 .bismika-comment-meta {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     position: relative;
 }
 .bismika-comment-avatar img {
     border-radius: 50%;
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border: 2px solid var(--bm-primary);
-    padding: 2px;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--bm-border);
     background: var(--bm-white);
+    box-shadow: 0 2px 8px rgba(21,39,76,0.08);
+    transition: border-color .2s ease;
+}
+.bismika-comment:hover .bismika-comment-avatar img {
+    border-color: var(--bm-primary);
 }
 .bismika-comment-avatar--author img {
-    border-color: var(--bm-gold);
-    box-shadow: 0 0 0 2px var(--bm-gold-light);
+    border-color: var(--bm-primary);
+    box-shadow: 0 0 0 3px rgba(66,103,178,0.15), 0 2px 8px rgba(21,39,76,0.08);
 }
 
 /* Comment info - author, timestamp, badge inline */
@@ -2876,13 +2916,13 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 6px;
+    gap: 0 8px;
     flex: 1;
 }
 .bismika-comment-author {
     font-family: var(--bm-font-sans);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--bm-dark);
 }
 .bismika-comment-author a {
@@ -2893,9 +2933,9 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     color: var(--bm-primary);
 }
 .bismika-comment-meta-sep {
-    color: var(--bm-text);
+    color: var(--bm-gold-accent);
     font-size: 12px;
-    opacity: .5;
+    opacity: 1;
 }
 .bismika-comment-date {
     font-family: var(--bm-font-sans);
@@ -2919,11 +2959,12 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .5px;
-    color: var(--bm-dark);
-    background: var(--bm-gold);
-    padding: 3px 10px;
-    border-radius: 12px;
-    margin-left: 4px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--bm-primary) 0%, #365493 100%);
+    padding: 3px 12px;
+    border-radius: var(--bm-radius-pill);
+    margin-left: 2px;
+    box-shadow: 0 2px 4px rgba(66,103,178,0.25);
 }
 .bismika-comment-author-badge svg {
     width: 10px;
@@ -2933,38 +2974,51 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 .bismika-comment-awaiting {
     display: inline-flex;
     align-items: center;
+    font-family: var(--bm-font-sans);
     font-size: 11px;
-    color: var(--bm-text);
-    background: var(--bm-light-bg);
-    padding: 2px 8px;
-    border-radius: 3px;
-    border-left: 2px solid var(--bm-gold);
-    margin-left: 8px;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 3px 10px;
+    border-radius: var(--bm-radius-pill);
+    border: 1px solid #fcd34d;
+    margin-left: 6px;
 }
 
-/* Comment content - refined typography with better paragraph spacing */
+/* Comment content */
 .bismika-comment-content {
     font-family: var(--bm-font-primary);
-    font-size: 15.5px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.75;
     color: var(--bm-text);
-    padding-left: 56px; /* Align with author text after 44px avatar + gap */
+    padding-left: 62px; /* Align with author text after 48px avatar + gap */
 }
 .bismika-comment-content p {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
 }
 .bismika-comment-content p:last-child {
     margin-bottom: 0;
+}
+.bismika-comment-content a {
+    color: var(--bm-primary);
+}
+.bismika-comment-content blockquote {
+    border-left: 3px solid var(--bm-gold);
+    padding: 8px 16px;
+    margin: 12px 0;
+    background: rgba(66,103,178,0.03);
+    border-radius: 0 var(--bm-radius-sm) var(--bm-radius-sm) 0;
+    font-style: italic;
+    color: var(--bm-text);
 }
 
 /* Comment actions - inline icon buttons, show on hover */
 .bismika-comment-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-left: auto;
     opacity: 0;
-    transition: opacity .15s ease;
+    transition: opacity .2s ease;
 }
 .bismika-comment:hover .bismika-comment-actions {
     opacity: 1;
@@ -2973,15 +3027,15 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--bm-radius-sm);
     color: var(--bm-text);
     text-decoration: none;
     transition: all .15s ease;
 }
 .bismika-comment-action-btn:hover {
-    background: var(--bm-light-bg);
+    background: rgba(66,103,178,0.08);
     color: var(--bm-primary);
 }
 .bismika-comment-action-btn svg {
@@ -2990,63 +3044,75 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     stroke-width: 2;
 }
 
-/* Nested comments - increased indentation with visible connecting line */
+/* Nested comments — indented with connecting line */
 .children {
     list-style: none;
-    padding-left: 40px;
-    margin: 12px 0 0 0;
-    border-left: 3px solid var(--bm-gold-light);
+    padding-left: 32px;
+    margin: 4px 0 0 24px;
+    border-left: 2px solid var(--bm-border);
     position: relative;
 }
 .children::before {
     content: '';
     position: absolute;
-    top: 12px;
-    left: -3px;
-    width: 24px;
-    height: 3px;
-    background: var(--bm-gold-light);
+    top: 20px;
+    left: -2px;
+    width: 20px;
+    height: 2px;
+    background: var(--bm-border);
 }
 .children .bismika-comment {
-    padding: 16px 0;
-    border-bottom: none;
+    padding: 16px 20px;
+    border-left: 3px solid rgba(66,103,178,0.15);
     background: rgba(66, 103, 178, 0.02);
+    margin-bottom: 10px;
 }
-.children .bismika-comment:first-child {
-    padding-top: 0;
+.children .bismika-comment:hover {
+    border-left-color: var(--bm-primary);
+}
+.children .bismika-comment-content {
+    padding-left: 62px;
+}
+.children .bismika-comment-avatar img {
+    width: 40px;
+    height: 40px;
 }
 
 /* Comment reply title */
 .bismika-comment-reply-title {
-    font-family: var(--bm-font-sans);
-    font-size: 16px;
+    font-family: var(--bismika-font-heading);
+    font-size: 20px;
     font-weight: 700;
     color: var(--bm-dark);
-    margin: 28px 0 16px;
-    letter-spacing: .2px;
+    margin: 36px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--bm-border);
+    letter-spacing: -.2px;
 }
 
-/* Comments closed / no comments message - styled notice */
+/* Comments closed / no comments — styled notice card */
 .bismika-no-comments {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-family: var(--bm-font-sans);
     font-size: 13px;
     font-weight: 500;
     color: var(--bm-text);
-    background: var(--bm-light-bg);
-    border-left: 3px solid var(--bm-primary);
-    padding: 12px 16px;
+    background: var(--bm-card-bg);
+    border: 1px solid var(--bm-border);
+    border-left: 4px solid var(--bm-primary);
+    padding: 14px 20px;
     margin: 24px 0 0;
-    font-style: normal;
+    border-radius: 0 var(--bm-radius-sm) var(--bm-radius-sm) 0;
+    box-shadow: var(--bm-card-shadow);
 }
 .bismika-no-comments::before {
     content: '';
     display: inline-block;
-    width: 16px;
-    height: 16px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234267b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E");
+    width: 18px;
+    height: 18px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%234267b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -3059,10 +3125,10 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     font-family: var(--bm-font-sans);
     font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: .4px;
-    color: var(--bm-text);
-    margin-bottom: 4px;
-    font-weight: 600;
+    letter-spacing: .5px;
+    color: var(--bm-dark);
+    margin-bottom: 6px;
+    font-weight: 700;
 }
 .comment-form input[type="text"],
 .comment-form input[type="email"],
@@ -3072,62 +3138,66 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     padding: 12px 16px;
     font-family: var(--bm-font-primary);
     font-size: 15px;
-    color: var(--bm-text);
+    color: var(--bm-dark);
     border: 1px solid var(--bm-border);
-    background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+    background: var(--bm-card-bg);
     outline: none;
     transition: all .2s ease;
     margin-bottom: 16px;
-    border-radius: 6px;
+    border-radius: var(--bm-radius-sm);
+    box-shadow: inset 0 1px 3px rgba(21,39,76,0.04);
 }
 .comment-form input:focus,
 .comment-form textarea:focus { 
     border-color: var(--bm-primary); 
-    box-shadow: 0 0 0 3px rgba(66, 103, 178, 0.1);
+    box-shadow: 0 0 0 3px rgba(66, 103, 178, 0.12), inset 0 1px 3px rgba(21,39,76,0.04);
 }
-.comment-form textarea { min-height: 140px; resize: vertical; }
-.comment-form .form-submit { margin-top: 4px; }
+.comment-form textarea { min-height: 160px; resize: vertical; }
+.comment-form .form-submit { margin-top: 8px; }
 
+/* Comment pagination */
 .bismika-comments-area .nav-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    margin: 24px 0 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--bm-border);
+    gap: 8px;
+    margin: 28px 0 0;
+    padding-top: 20px;
+    border-top: 2px solid var(--bm-border);
 }
 .bismika-comments-area .nav-links a,
 .bismika-comments-area .nav-links span {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 32px;
-    height: 32px;
-    padding: 0 10px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 12px;
     font-family: var(--bm-font-sans);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--bm-primary);
     text-decoration: none;
     border: 1px solid var(--bm-border);
-    border-radius: 6px;
-    transition: all .15s ease;
+    border-radius: var(--bm-radius-sm);
+    transition: all .2s ease;
 }
 .bismika-comments-area .nav-links a:hover {
     background: linear-gradient(180deg, var(--bm-primary) 0%, #365493 100%);
-    color: var(--bm-white);
+    color: #fff;
     border-color: var(--bm-primary);
     transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(66,103,178,0.2);
 }
 .bismika-comments-area .nav-links .current {
     background: linear-gradient(180deg, var(--bm-primary) 0%, #365493 100%);
-    color: var(--bm-white);
+    color: #fff;
     border-color: var(--bm-primary);
+    box-shadow: 0 2px 6px rgba(66,103,178,0.2);
 }
 .bismika-comments-area .nav-links .prev,
 .bismika-comments-area .nav-links .next {
-    padding: 0 14px;
+    padding: 0 16px;
     gap: 6px;
 }
 .bismika-comments-area .nav-links .dots {
@@ -3138,6 +3208,28 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     background: transparent;
     color: var(--bm-text);
     border-color: transparent;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
+    .bismika-comment {
+        padding: 16px;
+    }
+    .bismika-comment-content {
+        padding-left: 0;
+    }
+    .children {
+        padding-left: 16px;
+        margin-left: 12px;
+    }
+    .children .bismika-comment-content {
+        padding-left: 0;
+    }
+    .bismika-comment-actions {
+        opacity: 1; /* Always visible on mobile */
+    }
 }
 
 /* ============================================================
@@ -3215,9 +3307,10 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     height: 100%;
     object-fit: cover;
     display: block;
-    /* Subtle visual cue that this is a placeholder, not real art */
-    opacity: .85;
-    filter: grayscale(10%);
+    /* Make placeholders subtle so they don't dominate when many posts lack images */
+    opacity: .35;
+    filter: grayscale(60%);
+    background: linear-gradient(135deg, #e8ecf4 0%, #d4dbe8 100%);
 }
 
 .bismika-post-card .bismika-card-image .bismika-placeholder {
@@ -3234,7 +3327,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 
 
 /* ============================================================
-   INFINITE SCROLL ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â loading indicator + end of results
+   INFINITE SCROLL — loading indicator + end of results
    ============================================================ */
 
 /* Three-dot pulse loader */
@@ -3280,7 +3373,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 /* ============================================================
    MOBILE SEARCH BAR (v1.4.2)
    Full-width search form inside the burger menu.
-   Hidden on desktop; visible on mobile (ÃƒÂ¢Ã¢â‚¬Â°Ã‚Â¤767px).
+   Hidden on desktop; visible on mobile (≤767px).
    ============================================================ */
 
 /* Desktop: hide the mobile search bar */
@@ -3324,11 +3417,11 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 }
 
 /* ============================================================
-   MOBILE OVERRIDES (ÃƒÂ¢Ã¢â‚¬Â°Ã‚Â¤767px) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â v1.4.2 fixes
+   MOBILE OVERRIDES (≤767px) — v1.4.2 fixes
    ============================================================ */
 
 @media (max-width: 767px) {
-    /* Hide desktop nav search dropdown on mobile ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â use full-width bar instead */
+    /* Hide desktop nav search dropdown on mobile — use full-width bar instead */
     .bismika-search-overlay {
         background: rgba(14, 16, 23, 0.95);
     }
@@ -3341,7 +3434,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
         display: none;
     }
 
-    /* Hide sticky header nav on mobile ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â it breaks layout */
+    /* Hide sticky header nav on mobile — it breaks layout */
     .bismika-sticky-header .bismika-menu--sticky {
         display: none !important;
     }
@@ -3357,11 +3450,11 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 
 
 /* ============================================================
-   AI DESIGN ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ADDITIONAL REFINEMENTS (v1.5.3-dev)
+   AI DESIGN — ADDITIONAL REFINEMENTS (v1.5.3-dev)
    Matching BMK_2025.ai more closely
    ============================================================ */
 
-/* Topbar nav links ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Montserrat per AI design */
+/* Topbar nav links — Montserrat per AI design */
 .bismika-topbar-menu,
 .bismika-topbar-menu a {
     font-family: var(--bm-font-sans);
@@ -3376,7 +3469,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 .bismika-topbar-menu li { display: inline-block; margin-right: 16px; }
 .bismika-topbar-menu li:last-child { margin-right: 0; }
 
-/* Section title accent ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â thicker, higher contrast per AI */
+/* Section title accent — thicker, higher contrast per AI */
 .bismika-section-title {
     border-bottom: none;
     padding-bottom: 12px;
@@ -3384,36 +3477,37 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 .bismika-section-title::before {
     height: 1px;
     background: var(--bm-gold-light);
+    --bm-gold-accent:#c09a3e;  /* Gold — minimal use: section bars, meta separators */
 }
 
-/* Card title hover effect ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â fade to primary like AI hover state */
+/* Card title hover effect — fade to primary like AI hover state */
 .bismika-card-title a:hover { color: var(--bm-primary) !important; }
 
-/* Branding row border ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â slightly thicker per AI design */
+/* Branding row border — slightly thicker per AI design */
 .bismika-branding-row {
     border-bottom-width: 4px;
 }
 
-/* Nav row ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â subtle shadow to lift off branding area */
+/* Nav row — subtle shadow to lift off branding area */
 .bismika-nav-row {
     box-shadow: 0 2px 8px rgba(21,39,76,.07);
 }
 
-/* Sticky header ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Montserrat for nav items */
+/* Sticky header — Montserrat for nav items */
 .bismika-sticky-nav .bismika-menu--sticky > li > a {
     font-family: var(--bm-font-sans);
     font-size: 12px;
     letter-spacing: .5px;
 }
 
-/* Footer ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â about column text size */
+/* Footer — about column text size */
 .bismika-footer-col--about p {
     font-size: 14px;
     line-height: 1.7;
 }
 
-/* Footer copyright ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â split bar, lower-contrast text */
-.bismika-footer-copyright p { color: rgba(255,255,255,.50); }
+/* Footer copyright — split bar, lower-contrast text */
+.bismika-footer-copyright p { color: rgba(255,255,255,.62); }
 
 /* Single post byline area layout - editorial "By [Author]" format */
 .bismika-single-byline {
@@ -3423,8 +3517,9 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     margin-bottom: 8px;
     font-family: var(--bm-font-sans);
     font-size: 13px;
-    font-weight: 500;
-    letter-spacing: .2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .6px;
     color: #15274c;
 }
 .bismika-byline-prefix {
@@ -3433,13 +3528,13 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
 }
 .bismika-byline-author {
     color: #15274c;
-    font-weight: 600;
-    text-transform: capitalize;
+    font-weight: 700;
+    font-size: 14px;
 }
 .bismika-single-byline a { color: var(--bm-primary); text-decoration: none; }
 .bismika-single-byline a:hover { color: #15274c; }
 
-/* Single post ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â accent bar width per AI (22% of content width ÃƒÂ¢Ã¢â‚¬Â°Ã‹â€  167px at 760px) */
+/* [comment cleaned] */
 .bismika-accent-bar {
     width: 180px;
     max-width: 22%;
@@ -3451,24 +3546,24 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     .bismika-accent-bar { width: 80px; }
 }
 
-/* Featured card image overlay ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â category pill should pop more */
+/* Featured card image overlay — category pill should pop more */
 .bismika-single-cat-pill {
     box-shadow: 0 2px 6px rgba(0,0,0,.25);
     letter-spacing: .6px;
 }
 
-/* Grid card hover effect ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â match AI card hover state */
+/* Grid card hover effect — match AI card hover state */
 .bismika-grid .bismika-post-card:hover .bismika-card-title a {
     color: var(--bm-primary) !important;
 }
 
-/* Post card body spacing ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â tighter per AI editorial layout */
+/* Post card body spacing — tighter per AI editorial layout */
 .bismika-card-body { padding-top: 8px; gap: 4px; }
 
-/* Section divider line ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â gold accent between topic row sections */
+/* Section divider line — gold accent between topic row sections */
 .bismika-section-divider { border-top-color: var(--bm-gold-light); opacity: .8; }
 
-/* Archive title ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â gold accent underline */
+/* Archive title — gold accent underline */
 .bismika-archive-title {
     font-size: 22px;
     border-bottom: 4px solid var(--bm-gold);
@@ -3477,7 +3572,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     letter-spacing: .3px;
 }
 
-/* Pagination ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Montserrat */
+/* Pagination — Montserrat */
 .page-numbers a,
 .page-numbers span {
     font-family: var(--bm-font-sans);
@@ -3485,7 +3580,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     letter-spacing: .3px;
 }
 
-/* Search field ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Montserrat */
+/* Search field — Montserrat */
 .bismika-header-search-field,
 .bismika-nav-search-field {
     font-family: var(--bm-font-sans);
@@ -3501,7 +3596,7 @@ html[data-theme="dark"] .bismika-single-content pre.polemical-claim {
     right: 20px;
     width: 36px;
     height: 36px;
-    border-radius: 4px;
+    border-radius: var(--bm-radius-md);
     background: rgba(21, 39, 76, .4);
     color: rgba(255,255,255,.5);
     border: 1px solid rgba(255,255,255,.08);
@@ -3575,7 +3670,11 @@ html[data-theme="dark"] {
     --bm-border-2:  #2d3748;
     --bm-border-3:  #2d3748;
     --bm-gold-light:#2d3748;
+    --bm-gold-accent:#c09a3e;  /* Gold — minimal use: section bars, meta separators */
     --bm-mid-blue:  #2d3748;
+    --bm-card-bg:          linear-gradient(135deg, #1e1e2e 0%, #1a1a28 100%);
+    --bm-card-shadow:      0 1px 4px rgba(0,0,0,0.2);
+    --bm-card-shadow-hover: 0 6px 20px rgba(0,0,0,0.35);
     color-scheme: dark;
 }
 
@@ -3673,12 +3772,12 @@ html[data-theme="dark"] .bismika-read-more:hover {
     color: #fff;
 }
 html[data-theme="dark"] .bismika-grid .bismika-card-image {
-    background: #1e1e2e;
+    background: linear-gradient(135deg, #1e1e2e 0%, #1a1a28 100%);
 }
 
 /* ── Featured editorial (Opinions side-by-side) ─────────────── */
 html[data-theme="dark"] .bismika-featured-editorial {
-    background: #1e1e2e;
+    background: linear-gradient(135deg, #1e1e2e 0%, #1a1a28 100%);
     border-bottom-color: #2d3748;
 }
 html[data-theme="dark"] .bismika-featured-body {
@@ -3727,6 +3826,32 @@ html[data-theme="dark"] .bismika-single-wrap blockquote {
     background: #1e1e2e;
     color: #a0aec0;
 }
+html[data-theme="dark"] .bismika-single-wrap blockquote.blockquote-polemical,
+html[data-theme="dark"] .bismika-single-wrap blockquote.is-style-polemical,
+html[data-theme="dark"] .bismika-polemical blockquote.blockquote-polemical {
+    border-left-color: var(--bm-red);
+    background: #2a1a1a;
+}
+html[data-theme="dark"] .bismika-polemical-cite {
+    background: rgba(190, 22, 34, 0.12);
+    border-left-color: var(--bm-red);
+    color: #a0aec0;
+}
+html[data-theme="dark"] .bismika-polemical-cite a {
+    color: #f87171;
+}
+html[data-theme="dark"] .wp-block-pullquote,
+html[data-theme="dark"] .bismika-pullquote {
+    border-top-color: var(--bm-gold-accent);
+    border-bottom-color: var(--bm-gold-accent);
+}
+html[data-theme="dark"] .wp-block-pullquote p,
+html[data-theme="dark"] .bismika-pullquote p {
+    color: #e8eaed;
+}
+html[data-theme="dark"] .wp-block-pullquote.is-style-solid-color {
+    background: #1e1e2e;
+}
 html[data-theme="dark"] .bismika-single-wrap h1,
 html[data-theme="dark"] .bismika-single-wrap h2,
 html[data-theme="dark"] .bismika-single-wrap h3,
@@ -3767,98 +3892,84 @@ html[data-theme="dark"] .bismika-post-nav a:hover {
 }
 
 /* ── Comments ───────────────────────────────────────────────── */
+/* ── Comments (dark mode) ───────────────────────────────────── */
 html[data-theme="dark"] .bismika-comments-area {
     color: #cbd5e0;
+    border-top-color: #4267b2;
 }
 html[data-theme="dark"] .bismika-comments-title {
     color: #e8eaed;
 }
-html[data-theme="dark"] .comment-body {
+html[data-theme="dark"] .bismika-comment {
+    background: var(--bm-card-bg);
     border-color: #2d3748;
-}
-html[data-theme="dark"] .comment-author {
-    color: #e8eaed;
-}
-html[data-theme="dark"] .comment-content {
-    color: #a0aec0;
-}
-html[data-theme="dark"] .comment-content a {
-    color: #8ab4f8;
-}
-html[data-theme="dark"] .comment-respond input,
-html[data-theme="dark"] .comment-respond textarea {
-    background: #1e1e2e;
-    border-color: #2d3748;
-    color: #e8eaed;
-}
-html[data-theme="dark"] .bismika-comments-area .nav-links a {
-    color: #8ab4f8;
-    border-color: #2d3748;
-}
-html[data-theme="dark"] .bismika-comments-area .nav-links a:hover {
-    background: #2d3748;
-    color: #fff;
-    border-color: #2d3748;
-}
-html[data-theme="dark"] .bismika-comments-area .nav-links .current {
-    background: #4267b2;
-    color: #fff;
-    border-color: #4267b2;
-}
-html[data-theme="dark"] .bismika-comments-area .nav-links .dots {
-    color: #718096;
-}
-
-/* Dark mode - comment refinements */
-html[data-theme="dark"] .bismika-comment:nth-child(even) {
-    background: rgba(30, 30, 46, 0.5);
+    border-left-color: transparent;
 }
 html[data-theme="dark"] .bismika-comment:hover {
-    background: rgba(66, 103, 178, 0.08);
-    border-left-color: #c09a3e;
+    border-left-color: #8ab4f8;
 }
-html[data-theme="dark"] .bismika-comment-avatar img,
-html[data-theme="dark"] .bismika-comment-avatar .avatar {
-    border-color: #4267b2;
+html[data-theme="dark"] .bismika-comment.bypostauthor {
+    background: linear-gradient(135deg, #1a2340 0%, #1e2848 100%);
+    border-left-color: #4267b2;
+    border-color: rgba(66,103,178,0.3);
+}
+html[data-theme="dark"] .bismika-comment.bypostauthor > .bismika-comment-body > .bismika-comment-content {
+    color: #cbd5e0;
+}
+html[data-theme="dark"] .bismika-comment-avatar img {
+    border-color: #2d3748;
     background: #1a1a2e;
 }
-html[data-theme="dark"] .bismika-comment-avatar .avatar[src*="placeholder"],
-html[data-theme="dark"] .bismika-comment-avatar .avatar[src*="default"] {
-    background: linear-gradient(135deg, #1e1e2e 0%, #2d3748 100%);
-    border-color: #2d3748;
+html[data-theme="dark"] .bismika-comment:hover .bismika-comment-avatar img {
+    border-color: #8ab4f8;
 }
-html[data-theme="dark"] .bismika-comment-avatar--author img,
-html[data-theme="dark"] .bismika-comment-avatar--author .avatar {
-    border-color: #c09a3e;
-    box-shadow: 0 0 0 2px rgba(192, 154, 62, 0.3);
+html[data-theme="dark"] .bismika-comment-avatar--author img {
+    border-color: #4267b2;
+    box-shadow: 0 0 0 3px rgba(66,103,178,0.2);
 }
 html[data-theme="dark"] .bismika-comment-author {
     color: #e8eaed;
 }
-html[data-theme="dark"] .bismika-comment-date {
+html[data-theme="dark"] .bismika-comment-author a {
     color: #e8eaed;
-    opacity: 0.6;
+}
+html[data-theme="dark"] .bismika-comment-author a:hover {
+    color: #8ab4f8;
+}
+html[data-theme="dark"] .bismika-comment-date {
+    color: #718096;
 }
 html[data-theme="dark"] .bismika-comment-date a {
-    color: #e8eaed;
+    color: #718096;
+}
+html[data-theme="dark"] .bismika-comment-date a:hover {
+    color: #8ab4f8;
 }
 html[data-theme="dark"] .bismika-comment-author-badge {
-    background: #c09a3e;
-    color: #15274c;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, #4267b2 0%, #365493 100%);
+    color: #fff;
 }
 html[data-theme="dark"] .bismika-comment-awaiting {
-    background: #1e1e2e;
-    border-left-color: #c09a3e;
+    background: #332b00;
+    border-color: #664d00;
+    color: #fcd34d;
 }
 html[data-theme="dark"] .bismika-comment-content {
     color: #a0aec0;
 }
-html[data-theme="dark"] .bismika-comment-action-btn {
+html[data-theme="dark"] .bismika-comment-content a {
+    color: #8ab4f8;
+}
+html[data-theme="dark"] .bismika-comment-content blockquote {
+    background: rgba(66,103,178,0.06);
+    border-left-color: #4267b2;
     color: #718096;
 }
+html[data-theme="dark"] .bismika-comment-action-btn {
+    color: #4a5568;
+}
 html[data-theme="dark"] .bismika-comment-action-btn:hover {
-    background: #2d3748;
+    background: rgba(66,103,178,0.1);
     color: #8ab4f8;
 }
 html[data-theme="dark"] .children {
@@ -3868,27 +3979,42 @@ html[data-theme="dark"] .children::before {
     background: #2d3748;
 }
 html[data-theme="dark"] .children .bismika-comment {
-    background: rgba(30, 30, 46, 0.4);
-    border-left-color: transparent;
+    background: rgba(30, 30, 46, 0.3);
+    border-left-color: rgba(66,103,178,0.1);
 }
 html[data-theme="dark"] .children .bismika-comment:hover {
-    border-left-color: #c09a3e;
-    background: rgba(66, 103, 178, 0.08);
+    border-left-color: #8ab4f8;
 }
-html[data-theme="dark"] .children .bismika-comment:has(.bismika-comment-avatar--author) {
-    background: rgba(192, 154, 62, 0.06);
+html[data-theme="dark"] .bismika-comment-reply-title {
+    color: #e8eaed;
+    border-bottom-color: #2d3748;
 }
-
-/* Dark mode - no comments notice */
 html[data-theme="dark"] .bismika-no-comments {
+    background: var(--bm-card-bg);
     border-color: #2d3748;
+    border-left-color: #4267b2;
     color: #718096;
 }
-html[data-theme="dark"] .bismika-no-comments::before {
-    opacity: 0.4;
+html[data-theme="dark"] .comment-form label {
+    color: #cbd5e0;
 }
-
-/* Dark mode - comments pagination */
+html[data-theme="dark"] .comment-form input[type="text"],
+html[data-theme="dark"] .comment-form input[type="email"],
+html[data-theme="dark"] .comment-form input[type="url"],
+html[data-theme="dark"] .comment-form textarea {
+    background: linear-gradient(135deg, #1e1e2e 0%, #1a1a28 100%);
+    border-color: #2d3748;
+    color: #e8eaed;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+html[data-theme="dark"] .comment-form input:focus,
+html[data-theme="dark"] .comment-form textarea:focus {
+    border-color: #4267b2;
+    box-shadow: 0 0 0 3px rgba(66,103,178,0.15), inset 0 1px 3px rgba(0,0,0,0.2);
+}
+html[data-theme="dark"] .bismika-comments-area .nav-links {
+    border-top-color: #2d3748;
+}
 html[data-theme="dark"] .bismika-comments-area .nav-links a,
 html[data-theme="dark"] .bismika-comments-area .nav-links span {
     background: #1a1a2e;
@@ -3899,12 +4025,15 @@ html[data-theme="dark"] .bismika-comments-area .nav-links a:hover {
     background: #4267b2;
     border-color: #4267b2;
     color: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 6px rgba(66,103,178,0.3);
 }
 html[data-theme="dark"] .bismika-comments-area .nav-links .current {
     background: #4267b2;
     border-color: #4267b2;
     color: #fff;
+}
+html[data-theme="dark"] .bismika-comments-area .nav-links .dots {
+    color: #4a5568;
 }
 
 /* ── Search overlay ─────────────────────────────────────────── */
@@ -3940,10 +4069,82 @@ html[data-theme="dark"] .bismika-cat-label a:hover {
 }
 
 /* ── Share bar ──────────────────────────────────────────────── */
+.bismika-share-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 0;
+    border-top: 1px solid var(--bm-border);
+    border-bottom: 1px solid var(--bm-border);
+    margin: 24px 0;
+}
+
+.bismika-share-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bm-text-secondary);
+    margin-right: 8px;
+}
+
+.bismika-share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--bm-radius-md);
+    background: var(--bm-bg-secondary);
+    border: 1px solid var(--bm-border);
+    color: var(--bm-text-secondary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.bismika-share-btn:hover {
+    background: var(--bm-primary);
+    border-color: var(--bm-primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.bismika-share-btn--x:hover { background: #000; }
+.bismika-share-btn--fb:hover { background: #1877f2; }
+.bismika-share-btn--wa:hover { background: #25d366; }
+.bismika-share-btn--tg:hover { background: #0088cc; }
+.bismika-share-btn--reddit:hover { background: #ff4500; }
+.bismika-share-btn--pinterest:hover { background: #e60023; }
+.bismika-share-btn--threads:hover { background: #000; }
+.bismika-share-btn--mastodon:hover { background: #6364ff; }
+.bismika-share-btn--truth:hover { background: #5448ee; }
+
+.bismika-share-btn--copy.is-copied {
+    background: var(--bm-success);
+    border-color: var(--bm-success);
+    color: #fff;
+}
+
 html[data-theme="dark"] .bismika-share-bar {
     background: #1a1a2e;
     border-top-color: #2d3748;
     border-bottom-color: #2d3748;
+}
+
+/* ── Tags (dark mode) ───────────────────────────────────────── */
+html[data-theme="dark"] .bismika-tags-label {
+    color: #e8eaed;
+}
+html[data-theme="dark"] .bismika-tags-label::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e8eaed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z'/%3E%3Cline x1='7' y1='7' x2='7.01' y2='7'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] .bismika-tags-list li a {
+    background: #1e1e2e;
+    border-color: #2d3748;
+    color: #8ab4f8;
+}
+html[data-theme="dark"] .bismika-tags-list li a:hover {
+    background: #4267b2;
+    color: #fff;
+    border-color: #4267b2;
 }
 
 /* ── Reading progress bar (keep visible) ────────────────────── */
@@ -3988,7 +4189,7 @@ html[data-theme="dark"] .bismika-no-results {
    ============================================================ */
 
 /* ============================================================
-   SCREEN-ONLY STYLES ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Ensure navigation elements remain visible
+   SCREEN-ONLY STYLES — Ensure navigation elements remain visible
    Prevents print styles from leaking into screen display
    ============================================================ */
 
@@ -4085,7 +4286,7 @@ html[data-theme="dark"] .bismika-breadcrumb-current {
     padding: 16px 12px;
     background: rgba(66, 103, 178, 0.08);
     border: 1px solid rgba(66, 103, 178, 0.2);
-    border-radius: 8px;
+    border-radius: var(--bm-radius-md);
     text-decoration: none;
     transition: all 0.2s ease;
     cursor: pointer;
@@ -4168,7 +4369,7 @@ html[data-theme="dark"] .discover-label {
     max-width: 800px;
     max-height: 85vh;
     background: #fff;
-    border-radius: 12px;
+    border-radius: var(--bm-radius-lg);
     overflow: hidden;
     transform: scale(0.95);
     transition: transform 0.3s ease;
@@ -4223,6 +4424,143 @@ html[data-theme="dark"] .bismika-modal__close {
 
 html[data-theme="dark"] .bismika-modal__close:hover {
     background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Missing dark mode overrides — comprehensive pass ─────── */
+
+/* Single post meta, byline, dates */
+html[data-theme="dark"] .bismika-single-meta {
+    color: #8ab4f8;
+}
+html[data-theme="dark"] .bismika-meta-date,
+html[data-theme="dark"] .bismika-meta-reading-time {
+    color: #a0aec0;
+}
+html[data-theme="dark"] .bismika-meta-sep {
+    color: #728090; /* Raised from #4a5568 (2.46:1) → 4.60:1; separator is decorative but readable contrast is good practice */
+}
+html[data-theme="dark"] .bismika-single-byline {
+    color: #cbd5e0;
+}
+html[data-theme="dark"] .bismika-single-byline a {
+    color: #8ab4f8;
+}
+html[data-theme="dark"] .bismika-byline-author {
+    color: #e8eaed;
+}
+
+/* Accent bar and content dividers */
+html[data-theme="dark"] .bismika-accent-bar {
+    background: #4267b2;
+}
+html[data-theme="dark"] .bismika-content-divider {
+    border-color: #2d3748;
+}
+
+/* Image caption */
+html[data-theme="dark"] .bismika-image-caption {
+    color: #718096;
+}
+
+/* Author bio box */
+html[data-theme="dark"] .bismika-author-bio {
+    background: #1e1e2e;
+    border-color: #2d3748;
+    color: #a0aec0;
+}
+html[data-theme="dark"] .bismika-author-bio-name {
+    color: #e8eaed;
+}
+
+/* Tags footer container */
+html[data-theme="dark"] .bismika-single-footer {
+    border-color: #2d3748;
+}
+
+/* Card body text */
+html[data-theme="dark"] .bismika-card-body {
+    color: #a0aec0;
+}
+
+/* Category label pills */
+html[data-theme="dark"] .bismika-cat-labels .bismika-cat-label a {
+    background: #2d3748;
+    color: #8ab4f8;
+    border-color: #4a5568;
+}
+html[data-theme="dark"] .bismika-cat-labels .bismika-cat-label a:hover {
+    background: #4267b2;
+    color: #fff;
+}
+
+/* Single post category pill */
+html[data-theme="dark"] .bismika-single-cat-pill {
+    background: rgba(66,103,178,0.9);
+    color: #fff;
+}
+
+/* Footer pages nav bar */
+html[data-theme="dark"] .bismika-footer-pages-nav {
+    background: #0d0f14;
+    border-color: #2d3748;
+}
+html[data-theme="dark"] .bismika-footer-pages-nav a {
+    color: #a0aec0;
+}
+html[data-theme="dark"] .bismika-footer-pages-nav a:hover {
+    color: #fff;
+}
+
+/* Header search bar */
+html[data-theme="dark"] .bismika-header-search-wrap {
+    background: rgba(30,30,46,0.85);
+    border-color: #2d3748;
+}
+html[data-theme="dark"] .bismika-header-search-field {
+    color: #e8eaed;
+}
+html[data-theme="dark"] .bismika-header-search-field::placeholder {
+    color: #718096;
+}
+
+/* Mobile search bar */
+html[data-theme="dark"] .bismika-mobile-search {
+    background: #1a1a2e;
+}
+html[data-theme="dark"] .bismika-mobile-search-field {
+    background: #1e1e2e;
+    border-color: #2d3748;
+    color: #e8eaed;
+}
+
+/* Comment form labels */
+html[data-theme="dark"] .comment-form label {
+    color: #cbd5e0;
+}
+
+/* Sidebar list links */
+html[data-theme="dark"] .bismika-sidebar-list li a {
+    color: #cbd5e0;
+}
+html[data-theme="dark"] .bismika-sidebar-list li a:hover {
+    color: #8ab4f8;
+}
+
+/* ToC in dark mode */
+html[data-theme="dark"] .bismika-toc {
+    background: #1e1e2e;
+    border-color: #2d3748;
+}
+html[data-theme="dark"] .bismika-toc-title {
+    color: #e8eaed;
+}
+html[data-theme="dark"] .bismika-toc a {
+    color: #8ab4f8;
+}
+
+/* Grid card image gradient placeholder */
+html[data-theme="dark"] .bismika-grid .bismika-card-image::after {
+    background: linear-gradient(0deg, rgba(26,26,46,0.15) 0%, transparent 100%);
 }
 
 @media (max-width: 767px) {

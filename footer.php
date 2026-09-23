@@ -55,9 +55,8 @@
             </p>
             <?php
             $legal = bismika_opt( 'bismika_legal_notice' );
-            $legal_text = $legal ? wp_kses_post( $legal ) : esc_html__( 'Independent &amp; Non-Sponsored', 'bismika' );
             ?>
-            <p class="bismika-footer-copyright__legal"><?php echo $legal_text; // phpcs:ignore ?></p>
+            <p class="bismika-footer-copyright__legal"><?php echo $legal ? wp_kses_post( $legal ) : esc_html__( 'Independent &amp; Non-Sponsored', 'bismika' ); ?></p>
         </div>
     </div>
 

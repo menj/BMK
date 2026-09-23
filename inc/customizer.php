@@ -2,10 +2,16 @@
 /**
  * Bismika Allahuma — Customizer
  *
- * Exposes the key brand variables from td_011 as live-preview Customizer
- * controls so the client can tweak colors without editing CSS.
+ * Intentionally minimal. The Customizer is limited to two things that
+ * genuinely benefit from live preview — brand colours and font sizes.
+ * All other theme settings live in Theme Options (Appearance → Theme Options).
  *
  * Loaded via functions.php: require BISMIKA_DIR . '/inc/customizer.php';
+ *
+ * @package Bismika_Allahuma
+ * @since   1.0.0
+ * @since   2.6.1 Stripped Header and Footer sections — those settings belong
+ *                in Theme Options, not the Customizer.
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -19,7 +25,9 @@ function bismika_customizer_register( WP_Customize_Manager $wp_customize ) {
         'priority' => 130,
     ] );
 
-    // ── Section: Colors ────────────────────────────────────
+    // ── Section: Brand Colors ──────────────────────────────
+    // Live-preview via postMessage — CSS variables are updated
+    // instantly in customizer-preview.js without a page reload.
     $wp_customize->add_section( 'bismika_colors', [
         'title'    => __( 'Brand Colors', 'bismika' ),
         'panel'    => 'bismika_panel',
@@ -46,72 +54,12 @@ function bismika_customizer_register( WP_Customize_Manager $wp_customize ) {
         ] ) );
     }
 
-    // ── Section: Header ────────────────────────────────────
-    $wp_customize->add_section( 'bismika_header', [
-        'title'    => __( 'Header', 'bismika' ),
-        'panel'    => 'bismika_panel',
-        'priority' => 20,
-    ] );
-
-    $wp_customize->add_setting( 'bismika_show_topbar', [
-        'default'           => true,
-        'sanitize_callback' => 'rest_sanitize_boolean',
-        'transport'         => 'postMessage',
-    ] );
-    $wp_customize->add_control( 'bismika_show_topbar', [
-        'type'    => 'checkbox',
-        'label'   => __( 'Show top bar', 'bismika' ),
-        'section' => 'bismika_header',
-    ] );
-
-    $wp_customize->add_setting( 'bismika_branding_bg_image', [
-        'default'           => '',
-        'sanitize_callback' => 'esc_url_raw',
-        'transport'         => 'refresh',
-    ] );
-    $wp_customize->add_control( 'bismika_branding_bg_image', [
-        'type'        => 'url',
-        'label'       => __( 'Branding row background image URL', 'bismika' ),
-        'description' => __( 'Leave blank for solid dark navy. Original: bg-site.avif', 'bismika' ),
-        'section'     => 'bismika_header',
-    ] );
-
-    // ── Section: Footer ────────────────────────────────────
-    $wp_customize->add_section( 'bismika_footer', [
-        'title'    => __( 'Footer', 'bismika' ),
-        'panel'    => 'bismika_panel',
-        'priority' => 30,
-    ] );
-
-    $wp_customize->add_setting( 'bismika_footer_about', [
-        'default'           => '',
-        'sanitize_callback' => 'wp_kses_post',
-        'transport'         => 'postMessage',
-    ] );
-    $wp_customize->add_control( 'bismika_footer_about', [
-        'type'        => 'textarea',
-        'label'       => __( 'About text (footer column 2)', 'bismika' ),
-        'description' => __( 'Overrides the default about paragraph. HTML allowed.', 'bismika' ),
-        'section'     => 'bismika_footer',
-    ] );
-
-    $wp_customize->add_setting( 'bismika_copyright_text', [
-        'default'           => '',
-        'sanitize_callback' => 'wp_kses_post',
-        'transport'         => 'postMessage',
-    ] );
-    $wp_customize->add_control( 'bismika_copyright_text', [
-        'type'        => 'textarea',
-        'label'       => __( 'Copyright text override', 'bismika' ),
-        'description' => __( 'Leave blank to use the auto-generated copyright line.', 'bismika' ),
-        'section'     => 'bismika_footer',
-    ] );
-
     // ── Section: Typography ────────────────────────────────
+    // Live-preview via postMessage — font sizes update instantly.
     $wp_customize->add_section( 'bismika_typography', [
         'title'    => __( 'Typography', 'bismika' ),
         'panel'    => 'bismika_panel',
-        'priority' => 40,
+        'priority' => 20,
     ] );
 
     $wp_customize->add_setting( 'bismika_body_font_size', [
@@ -159,10 +107,8 @@ function bismika_customizer_css() {
     $light_bg = get_theme_mod( 'bismika_color_light_bg', '#f0f3f9' );
     $text     = get_theme_mod( 'bismika_color_text',     '#5d6983' );
     $border   = get_theme_mod( 'bismika_color_border',   '#dce3f1' );
-    $body_fs  = absint( get_theme_mod( 'bismika_body_font_size',   '16' ) );
-    $post_fs  = absint( get_theme_mod( 'bismika_single_font_size', '17' ) );
-    $bg_img   = esc_url( get_theme_mod( 'bismika_branding_bg_image',
-        get_stylesheet_directory_uri() . '/assets/images/bg-site.avif' ) );
+    $body_fs  = max( 12, min( 24, absint( get_theme_mod( 'bismika_body_font_size',   '16' ) ) ) );
+    $post_fs  = max( 14, min( 22, absint( get_theme_mod( 'bismika_single_font_size', '17' ) ) ) );
 
     echo '<style id="bismika-customizer-css">
 :root {
@@ -174,6 +120,5 @@ function bismika_customizer_css() {
 }
 body { font-size: ' . $body_fs . 'px; }
 .bismika-single-content { font-size: ' . $post_fs . 'px; }
-' . ( $bg_img ? '.bismika-branding-row { background-image: url("' . $bg_img . '"); }' : '' ) . '
 </style>' . "\n";
 }

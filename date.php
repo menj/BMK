@@ -1,6 +1,7 @@
 <?php
 get_header();
 ?>
+<?php bismika_breadcrumbs(); ?>
 <main id="primary" class="bismika-main">
 <div class="bismika-container">
     <?php bismika_archive_header(); ?>

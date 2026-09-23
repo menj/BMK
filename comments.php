@@ -23,14 +23,14 @@ if ( post_password_required() ) {
             printf(
                 /* translators: %s: post title */
                 esc_html__( 'One comment on &ldquo;%s&rdquo;', 'bismika' ),
-                '<span>' . get_the_title() . '</span>'
+                '<span>' . esc_html( get_the_title() ) . '</span>'
             );
         } else {
             printf(
                 /* translators: 1: number of comments, 2: post title */
                 esc_html__( '%1$s comments on &ldquo;%2$s&rdquo;', 'bismika' ),
                 number_format_i18n( $count ),
-                '<span>' . get_the_title() . '</span>'
+                '<span>' . esc_html( get_the_title() ) . '</span>'
             );
         }
         ?>

@@ -168,7 +168,7 @@ function bismika_get_thumbnail( $size = 'bismika-card', $attr = [] ) {
     // No featured image — return placeholder directly
     $alt = esc_attr( wp_strip_all_tags( get_the_title() ) );
     $cls = 'attachment-' . $size . ' size-' . $size . ' bismika-placeholder';
-    return '<img src="' . esc_url( BISMIKA_PLACEHOLDER ) . '" alt="' . $alt . '" class="' . esc_attr( $cls ) . '" loading="lazy">';
+    return '<img src="' . esc_url( BISMIKA_PLACEHOLDER ) . '" alt="' . $alt . '" class="' . esc_attr( $cls ) . '" loading="lazy" width="600" height="400">';
 }
 
 /**
@@ -190,12 +190,46 @@ function bismika_thumbnail_filter( $html, $post_id, $post_thumbnail_id, $size, $
             fn( $m ) => 'alt="' . esc_attr( wp_strip_all_tags( html_entity_decode( $m[1] ) ) ) . '"',
             $html
         );
-        return str_replace( '<img ', '<img onerror="' . $onerror . '" ', $html );
+        $html = str_replace( '<img ', '<img onerror="' . $onerror . '" ', $html );
+
+        /*
+         * Phase 6 — Correct `sizes` attribute for card image grids.
+         *
+         * WordPress infers sizes='(max-width: 600px) 100vw, 600px' for bismika-card
+         * which tells the browser every card is 600px wide or full-width, even on a
+         * 375px phone where the grid stacks to 1 column. This is already correct for
+         * mobile (1-col = full-width = 100vw), but the intermediate tablet breakpoint
+         * is wrong (2-col grid at 480–767px).
+         *
+         * The bismiaka-thumb size (300×200) is used in sidebar contexts where the
+         * container is always narrower — a more accurate sizes string avoids
+         * loading a 300px crop when 120px is sufficient.
+         *
+         * The bismika-featured-large size is used for hero images that genuinely
+         * need to be full-width on any screen, so no override is needed.
+         */
+        $sizes_map = [
+            // 3-col grid: mobile = 1-col (full vw), tablet = 2-col, desktop = 3-col
+            'bismika-card'  => '(max-width: 479px) calc(100vw - 40px), (max-width: 767px) calc(50vw - 32px), 600px',
+            // Sidebar thumb: always narrow (sidebar is ~280px on desktop, full-width stacked on mobile)
+            'bismika-thumb' => '(max-width: 767px) calc(100vw - 40px), 300px',
+        ];
+
+        if ( is_string( $size ) && isset( $sizes_map[ $size ] ) ) {
+            // Replace any existing sizes attribute, or inject one
+            if ( strpos( $html, ' sizes=' ) !== false ) {
+                $html = preg_replace( '/sizes=["\'][^"\']*["\']/', 'sizes="' . esc_attr( $sizes_map[ $size ] ) . '"', $html );
+            } else {
+                $html = str_replace( '<img ', '<img sizes="' . esc_attr( $sizes_map[ $size ] ) . '" ', $html );
+            }
+        }
+
+        return $html;
     }
 
     // Empty thumbnail HTML — return placeholder
     $cls = 'attachment-' . ( is_string( $size ) ? $size : 'thumbnail' ) . ' bismika-placeholder';
-    return '<img src="' . esc_url( BISMIKA_PLACEHOLDER ) . '" alt="' . esc_attr( wp_strip_all_tags( get_the_title( $post_id ) ) ) . '" class="' . esc_attr( $cls ) . '" loading="lazy">';
+    return '<img src="' . esc_url( BISMIKA_PLACEHOLDER ) . '" alt="' . esc_attr( wp_strip_all_tags( get_the_title( $post_id ) ) ) . '" class="' . esc_attr( $cls ) . '" loading="lazy" width="600" height="400">';
 }
 
 /**
@@ -228,6 +262,7 @@ function bismika_section_title( $title, $tag = 'h2', $extra_class = '' ) {
 function bismika_get_author_name_front_page( $post_id = null ) {
     $post_id = $post_id ?: get_the_ID();
     $guest = get_post_meta( $post_id, 'guest-author', true );
+    // NOTE: Return value is NOT escaped — callers MUST apply esc_html() before output.
     return $guest ? $guest : get_the_author_meta( 'display_name', get_post_field( 'post_author', $post_id ) );
 }
 
@@ -281,7 +316,7 @@ function bismika_post_meta( $args = [] ) {
     $author_func = $args['use_front_page_author'] ? 'bismika_get_author_name_front_page' : 'bismika_get_author_name';
     ?>
     <div class="bismika-post-meta">
-        <?php if ( $args['show_cat'] && $cats ) : ?>
+        <?php if ( $args['show_cat'] && ! empty( $cats ) ) : ?>
         <span class="bismika-meta-cat">
             <a href="<?php echo esc_url( get_category_link( $cats[0]->term_id ) ); ?>">
                 <?php echo esc_html( $cats[0]->name ); ?>
@@ -292,7 +327,7 @@ function bismika_post_meta( $args = [] ) {
         <span class="bismika-meta-author"><?php echo esc_html( call_user_func( $author_func ) ); ?></span>
         <?php endif; ?>
         <?php if ( $args['show_date'] ) : ?>
-        <time class="bismika-meta-date" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo get_the_date(); ?></time>
+        <time class="bismika-meta-date" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
         <?php endif; ?>
     </div>
     <?php
@@ -346,7 +381,7 @@ function bismika_post_card( $post_id = null, $args = [] ) {
             <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
         </<?php echo esc_attr( $args['title_tag'] ); ?>>
         <?php if ( $args['show_excerpt'] ) : ?>
-        <p class="bismika-card-excerpt"><?php echo wp_trim_words( get_the_excerpt(), 20 ); ?></p>
+        <p class="bismika-card-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
         <?php endif; ?>
         <?php bismika_post_meta( [ 
             'show_author'           => $args['show_author'],
@@ -375,7 +410,7 @@ function bismika_sidebar_latest( $count = 10 ) {
         <?php while ( $q->have_posts() ) : $q->the_post(); ?>
             <li>
                 <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-                <span class="bismika-sidebar-date"><?php echo get_the_date(); ?></span>
+                <span class="bismika-sidebar-date"><?php echo esc_html( get_the_date() ); ?></span>
             </li>
         <?php endwhile; wp_reset_postdata(); ?>
         </ul>
@@ -395,7 +430,10 @@ function bismika_sidebar_latest( $count = 10 ) {
  */
 function bismika_reading_time( $post_id = null ) {
     $content = get_post_field( 'post_content', $post_id ?: get_the_ID() );
-    $words   = str_word_count( wp_strip_all_tags( $content ) );
+    $text    = wp_strip_all_tags( $content );
+    // str_word_count() only counts Latin words — it returns 0 for Arabic text.
+    // preg_match_all on any whitespace-separated token works across all scripts.
+    $words   = preg_match_all( '/\S+/u', $text, $m ) ? count( $m[0] ) : 0;
     $minutes = max( 1, (int) ceil( $words / 200 ) );
     /* translators: %d: number of minutes */
     return sprintf( _n( '%d min read', '%d min read', $minutes, 'bismika' ), $minutes );
@@ -420,7 +458,7 @@ function bismika_comment_callback( $comment, $args, $depth ) {
     $is_author = $comment->user_id && user_can( $comment->user_id, 'edit_posts' );
     $avatar_class = $is_author ? 'bismika-comment-avatar bismika-comment-avatar--author' : 'bismika-comment-avatar';
     ?>
-    <<?php echo $tag; ?> id="comment-<?php comment_ID(); ?>" <?php comment_class( 'bismika-comment', $comment ); ?> itemscope itemtype="https://schema.org/Comment">
+    <<?php echo esc_attr( $tag ); ?> id="comment-<?php comment_ID(); ?>" <?php comment_class( 'bismika-comment', $comment ); ?> itemscope itemtype="https://schema.org/Comment">
 
         <article class="bismika-comment-body">
             <header class="bismika-comment-meta">

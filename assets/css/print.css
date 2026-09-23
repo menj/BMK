@@ -333,3 +333,37 @@ body {
 .bismika-print-source strong {
     font-weight: bold;
 }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Footnotes (@since 2.14.0)
+   Inline CSS sets margin:2.5em 0 1em which is generous on screen but
+   produces wasteful whitespace at the top of a printed footnote block.
+   Also keep each footnote item from breaking across pages mid-line.
+   ────────────────────────────────────────────────────────────────────────── */
+.bismika-footnotes {
+    margin: 1cm 0 0.5cm;
+    padding-top: 0.5cm;
+    border-top: 1pt solid #ccc;
+    font-size: 9pt;
+    page-break-before: auto;
+}
+.bismika-footnotes__title {
+    font-size: 11pt;
+    margin: 0 0 0.4em;
+}
+.bismika-footnotes__item {
+    page-break-inside: avoid;
+    margin-bottom: 0.3em;
+}
+.bismika-fn a,
+.bismika-fn-back {
+    color: #000;
+    text-decoration: none;
+}
+
+/* Glossary auto-links print as plain inline text — the dotted underline is
+   a screen-only affordance and serves no purpose on paper. */
+.bismika-glossary-link {
+    border-bottom: none;
+    color: inherit;
+}

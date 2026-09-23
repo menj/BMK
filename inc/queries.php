@@ -99,8 +99,8 @@ function bismika_render_section( $title, $cat_id = 0, $count = 4, $grid_cols = 3
 /**
  * Render a compact 4-column topic section (no featured post — just title + links).
  *
- * Used for the Islam / Christianity / History / Polemics /
- * Muhammad / Jesus / Qur'an / Bible rows on the homepage.
+ * Used for the homepage topic rows (Row 1: Islam / Christianity / History / Bible;
+ * Row 2: Allah (God) / Muhammad / Qur'an / Hadith).
  * Each column shows a section title and a list of post titles with dates.
  *
  * @param array $sections Array of [ 'title' => string, 'cat_id' => int, 'count' => int ]

@@ -63,7 +63,6 @@ function bismika_setup() {
         'topbar'           => __( 'Top Bar',                  'bismika' ),
         'sticky'           => __( 'Sticky Header Navigation', 'bismika' ),
         'footer_secondary' => __( 'Footer Pages Nav (About, Policies, etc.)', 'bismika' ),
-        'footer_categories'=> __( 'Footer Categories (Left Column)', 'bismika' ),
         'footer_pages'     => __( 'Footer Pages (Right Column)', 'bismika' ),
     ] );
 
@@ -110,7 +109,6 @@ function bismika_auto_assign_menus() {
         'primary'           => [ 'id' => 479,  'slug' => 'primary-menu'    ],
         'sticky'            => [ 'id' => 1261, 'slug' => 'sticky-menu'     ],
         'footer_secondary'  => [ 'id' => 477,  'slug' => 'footer-menu-2'   ],
-        'footer_categories' => [ 'id' => 0,    'slug' => 'categories'      ],
         'footer_pages'      => [ 'id' => 0,    'slug' => 'pages'           ],
     ];
     $locations = (array) get_theme_mod( 'nav_menu_locations', [] );

@@ -28,53 +28,43 @@ get_header();
 </main>
 
 <?php
-// CollectionPage and Breadcrumb Schema for SEO
-$archive_title = get_the_archive_title();
+// CollectionPage Schema for SEO (breadcrumbs handled by bismika_breadcrumbs() Microdata)
+$archive_title = wp_strip_all_tags( get_the_archive_title() );
 $archive_description = get_the_archive_description();
 
-$collection_schema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'CollectionPage',
-    'name' => wp_strip_all_tags( $archive_title ),
-    'description' => $archive_description ?: 'Archive of articles',
-    'url' => get_archive_link(),
-    'publisher' => [
-        '@type' => 'Organization',
-        'name' => get_bloginfo( 'name' ),
-    ],
-];
-
-$breadcrumb_schema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-        [
-            '@type' => 'ListItem',
-            'position' => 1,
-            'name' => 'Home',
-            'item' => home_url( '/' ),
-        ],
-        [
-            '@type' => 'ListItem',
-            'position' => 2,
-            'name' => wp_strip_all_tags( $archive_title ),
-            'item' => get_archive_link(),
-        ],
-    ],
-];
-
-function get_archive_link() {
-    if ( is_date() ) {
-        return get_year_link( get_query_var( 'year' ) );
-    }
-    return home_url( '/' );
+// Resolve archive URL for all archive types
+if ( is_tag() ) {
+    $archive_url = get_tag_link( get_queried_object_id() );
+} elseif ( is_author() ) {
+    $archive_url = get_author_posts_url( get_queried_object_id() );
+} elseif ( is_year() ) {
+    $archive_url = get_year_link( get_query_var( 'year' ) );
+} elseif ( is_month() ) {
+    $archive_url = get_month_link( get_query_var( 'year' ), get_query_var( 'monthnum' ) );
+} elseif ( is_day() ) {
+    $archive_url = get_day_link( get_query_var( 'year' ), get_query_var( 'monthnum' ), get_query_var( 'day' ) );
+} elseif ( is_post_type_archive() ) {
+    $archive_url = get_post_type_archive_link( get_query_var( 'post_type' ) );
+} else {
+    $archive_url = home_url( add_query_arg( [] ) );
 }
+
+$collection_schema = [
+    '@context'    => 'https://schema.org',
+    '@type'       => 'CollectionPage',
+    'name'        => $archive_title,
+    'description' => $archive_description ?: 'Archive of articles',
+    'url'         => $archive_url,
+    'publisher'   => [
+        '@type' => 'Organization',
+        'name'  => get_bloginfo( 'name' ),
+    ],
+];
+if ( bismika_should_output_schema() ) :
 ?>
-<script type="application/ld+json">
-<?php echo wp_json_encode( $collection_schema, JSON_PRETTY_PRINT ); ?>
-</script>
-<script type="application/ld+json">
-<?php echo wp_json_encode( $breadcrumb_schema, JSON_PRETTY_PRINT ); ?>
-</script>
+    <script type="application/ld+json">
+    <?php echo wp_json_encode( $collection_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ); ?>
+    </script>
+    <?php endif; ?>
 
 <?php get_footer(); ?>

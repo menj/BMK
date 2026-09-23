@@ -1,0 +1,64 @@
+/**
+ * editor.css — Block editor styles for Bismika Allahuma.
+ *
+ * Loaded only inside the Gutenberg editor via enqueue_block_editor_assets.
+ * Mirrors the front-end polemical CSS in single.css / main.css so that
+ * the style preview in the Styles panel and the live editor view both
+ * look identical to the published output.
+ *
+ * Selectors use the .editor-styles-wrapper prefix that WordPress wraps
+ * around all editor content, ensuring these rules are scoped to the
+ * canvas and do not bleed into the editor chrome.
+ *
+ * @package Bismika_Allahuma
+ * @since   2.4.7
+ */
+
+/* ── Polemical quote — editor canvas preview ──────────────────────────────
+ *
+ * Targets:
+ *   .is-style-polemical   — applied by the block style variation (2.4.7+)
+ *
+ * Mirrors single.css → .bismika-single-content blockquote.blockquote-polemical
+ * ──────────────────────────────────────────────────────────────────────── */
+
+.editor-styles-wrapper .wp-block-quote.is-style-polemical {
+    font-family: "Courier New", Courier, monospace;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: -.2px;
+    border-left: 4px solid #be1622; /* --bm-red */
+    background: linear-gradient(135deg, #fdf5f5 0%, #faf0f0 100%);
+    padding: 18px 24px;
+    margin: 0 0 1.5em;
+    border-radius: 0 4px 4px 0;
+}
+
+.editor-styles-wrapper .wp-block-quote.is-style-polemical p {
+    font-family: "Courier New", Courier, monospace;
+    font-style: normal;
+    margin: 0 0 10px;
+}
+
+.editor-styles-wrapper .wp-block-quote.is-style-polemical p:last-child {
+    margin-bottom: 0;
+}
+
+/* Citation line — the <cite> element inside a Quote block */
+.editor-styles-wrapper .wp-block-quote.is-style-polemical cite,
+.editor-styles-wrapper .wp-block-quote.is-style-polemical footer {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #1a1a2e;
+    background: rgba(190, 22, 34, 0.06);
+    border-left: 4px solid #be1622;
+    padding: 8px 24px;
+    border-radius: 0 0 4px 0;
+    margin: 0 -24px -18px; /* bleed to edges of the quote padding */
+}

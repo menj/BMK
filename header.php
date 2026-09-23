@@ -70,20 +70,44 @@ document.addEventListener('click', function(e) {
 </script>
 <?php wp_head(); ?>
 
-<!-- Organization Schema for SEO -->
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>",
-    "url": "<?php echo esc_url( home_url( '/' ) ); ?>",
-    "logo": "<?php echo esc_url( BISMIKA_LOGO_URL ); ?>",
-    "description": "<?php echo esc_attr( get_bloginfo( 'description' ) ); ?>",
-    "sameAs": [
-        "<?php echo esc_url( bismika_opt( 'bismika_social_twitter_url', 'https://twitter.com/bismika' ) ); ?>"
-    ]
-}
-</script>
+<!-- Organization + WebSite Schema for SEO -->
+<?php
+if ( bismika_should_output_schema() ) :
+    $social_urls = bismika_get_social_urls();
+    $org_schema = [
+        '@context'     => 'https://schema.org',
+        '@type'        => 'Organization',
+        'name'         => get_bloginfo( 'name' ),
+        'url'          => home_url( '/' ),
+        'logo'         => BISMIKA_LOGO_URL,
+        'description'  => get_bloginfo( 'description' ),
+        'foundingDate' => '2003',
+        'knowsAbout'   => [ 'Muslim Apologetics', 'Comparative Religion', 'Muslim-Christian Dialogue', 'Biblical Studies', 'Quranic Studies' ],
+    ];
+    if ( ! empty( $social_urls ) ) {
+        $org_schema['sameAs'] = $social_urls;
+    }
+    $website_schema = [
+        '@context'        => 'https://schema.org',
+        '@type'           => 'WebSite',
+        'name'            => get_bloginfo( 'name' ),
+        'url'             => home_url( '/' ),
+        'potentialAction' => [
+            '@type'       => 'SearchAction',
+            'target'      => home_url( '/?s={search_term_string}' ),
+            'query-input' => 'required name=search_term_string',
+        ],
+    ];
+    ?>
+    <script type="application/ld+json">
+    <?php echo wp_json_encode( $org_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ); ?>
+    
+    </script>
+    <script type="application/ld+json">
+    <?php echo wp_json_encode( $website_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ); ?>
+    
+    </script>
+<?php endif; ?>
 
 </head>
 <body <?php body_class(); ?>>
@@ -97,19 +121,12 @@ document.addEventListener('click', function(e) {
 <header id="masthead" class="bismika-header">
 
     <!-- ── Row 1: Topbar strip (#4267b2) ───────────────────────
-         Left: topbar menu (theme_location = 'topbar')
-         Right: optional Support button (URL from Theme Options) -->
+         Left: topbar menu (theme_location = 'topbar') -->
     <div class="bismika-topbar">
         <div class="bismika-container bismika-topbar-inner">
             <span class="bismika-topbar-left">
                 <?php wp_nav_menu( [ 'theme_location' => 'topbar', 'menu_class' => 'bismika-topbar-menu', 'container' => false, 'depth' => 1, 'fallback_cb' => false ] ); ?>
             </span>
-            <?php $support_url = bismika_opt( 'bismika_support_url' ); if ( $support_url ) : ?>
-            <a class="bismika-support-btn" href="<?php echo esc_url( $support_url ); ?>" target="_blank" rel="noopener noreferrer">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                <?php esc_html_e( 'Support', 'bismika' ); ?>
-            </a>
-            <?php endif; ?>
         </div>
     </div>
 
@@ -117,7 +134,7 @@ document.addEventListener('click', function(e) {
          Background: bg-site.avif bundled in assets/images/
          Content: logo (site-branding.php), site name, header search -->
     <?php $bg = esc_url( BISMIKA_HEADER_BG ); ?>
-    <div class="bismika-branding-row" style="background-image:url('<?php echo $bg; ?>');background-repeat:repeat;">
+    <div class="bismika-branding-row" style="background-image:url('<?php echo esc_url( $bg ); ?>');background-repeat:repeat;">
         <div class="bismika-container">
             <?php get_template_part( 'template-parts/site-branding' ); ?>
         </div>
@@ -136,12 +153,22 @@ document.addEventListener('click', function(e) {
 <!-- ── Sticky header (#151515 dark, appears on scroll) ──────────
      Uses the 'sticky' menu location (original menu ID 1261).
      Visibility controlled by theme.js: adds .is-sticky class on scroll. -->
-<div id="bismika-sticky-header" class="bismika-sticky-header" aria-hidden="true">
+<div id="bismika-sticky-header" class="bismika-sticky-header" aria-hidden="true" inert>
     <div class="bismika-container bismika-sticky-inner">
         <a class="bismika-sticky-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
         <nav class="bismika-sticky-nav">
             <?php wp_nav_menu( [ 'theme_location' => 'sticky', 'menu_class' => 'bismika-menu bismika-menu--sticky', 'container' => false, 'fallback_cb' => false ] ); ?>
         </nav>
+        <?php /* Mobile-only burger toggle in sticky header — gives scrolled users
+                 access to navigation. Hidden on desktop via CSS. */ ?>
+        <button class="bismika-sticky-burger bismika-menu-toggle"
+                aria-controls="primary-menu"
+                aria-expanded="false"
+                aria-label="<?php esc_attr_e( 'Toggle navigation', 'bismika' ); ?>">
+            <span class="bismika-burger-bar"></span>
+            <span class="bismika-burger-bar"></span>
+            <span class="bismika-burger-bar"></span>
+        </button>
     </div>
 </div>
 

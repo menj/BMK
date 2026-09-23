@@ -1,145 +1,286 @@
 === Bismika Allahuma ===
 Contributors: bismikaallahuma
-Tags: news, magazine, editorial, custom-colors, custom-menu, featured-images, Islamic, apologetics
+Tags: news, magazine, editorial, custom-colors, custom-menu, featured-images, rtl-language-support, dark-mode, islamic, apologetics, arabic, scholarly
 Requires at least: 6.7
-Tested up to: 6.9
+Tested up to: 6.8
 Requires PHP: 7.4
-Stable Tag: 2.0.3
+Stable tag: 2.14.0
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A sophisticated editorial child theme of Twenty Twenty-Five, built for the Bismika Allahuma Islamic apologetics portal.
+A classical PHP child theme of Twenty Twenty-Five built for the Bismika Allahuma Islamic apologetics portal at bismikaallahuma.org.
+
 
 == Description ==
 
-Bismika Allahuma is a custom WordPress child theme designed for bismikaallahuma.org — a long-running Muslim apologetics website dedicated to scholarly responses to anti-Islam polemics.
+Bismika Allahuma is a custom WordPress child theme for bismikaallahuma.org, a long-running scholarly site dedicated to Muslim responses to anti-Islam polemics.
 
-The theme provides a professional editorial platform with a classic news-magazine layout. Built as a high-performance child theme of Twenty Twenty-Five, it uses a block suppression strategy to replace block templates with responsive, custom-coded PHP components while maintaining parent theme stability.
+The theme uses the standard WordPress template hierarchy, WP_Query, and standard template tags. It does not depend on page builders, block plugins, or external APIs or CDNs. All fonts are self-hosted.
 
-All fonts, logos, and background images are bundled inside the theme — the site works out of the box without external dependencies.
+The parent theme's block template system is suppressed on the front end so that classical PHP templates handle all page routing. The block editor is used for content authoring only.
 
-Key features:
+Key capabilities:
 
-* Print optimized articles — Beautiful printing with source attribution and clean typography
-* Discover More footer section with Random Article, Most Discussed, Popular Topics, and Glossary
-* Glossary system with Custom Post Type and modal popup
-* Popular Topics page template
-* Comprehensive Schema.org markup (ScholarlyArticle, Organization, Breadcrumb, DefinedTermSet, Speakable)
-* Portal-style homepage with editorial sections (Opinions, Polemics, The Latest) plus two rows of category topic columns (Islam, Christianity, History, Bible, Allah, Muhammad, Qur'an, Hadith)
-* Opinions section with side-by-side featured layout and excerpt cards below
-* Bell MT, Adobe Arabic Regular, and Montserrat fonts — Bell MT and Adobe Arabic self-hosted, Montserrat via Google Fonts
-* Dark mode with manual toggle and localStorage persistence
-* JSON-LD structured data (NewsArticle schema) on single posts
-* Open Graph and Twitter Card meta tags (auto-skipped when Yoast/RankMath/AIOSEO active)
-* Reading time indicator and reading progress bar on single posts
-* Social share buttons (X, Facebook, WhatsApp, Telegram, Copy link)
-* Schema.org compliant breadcrumbs on all archive and post templates
-* Back-to-top floating button and sticky navigation header
-* Seasonal header icons (Ramadan Lantern, Eid Ketupat) configurable via Theme Options
-* Newspaper-style featured post layout on category archive pages
-* Full-screen search overlay with keyboard shortcut (/) and backdrop blur
-* Three-column footer with site identity, SVG social icons, and pages nav bar
-* Red "Support" button in header (configurable URL via Theme Options)
-* Theme Options admin page with six tabs — no code editing needed
-* Category assignments configurable via Theme Options — no hardcoded category IDs
-* Automatic featured image fallback — serves best available crop when originals are missing
-* Infinite scroll on archive and category pages (optional)
-* Local font preloading and hero image fetchpriority optimization
-* Copy protection for non-admin visitors (optional)
-* Google Analytics / GTM injection via Theme Options
-* Islamic gold accent colour (#c09a3e) for decorative UI elements
-* No page builder required — pure PHP templates
+* Portal-style homepage with configurable editorial sections (Opinions, Polemics, The Latest) and two rows of topic columns
+* Arabic content system — dedicated Quranic (KFGQPC Hafs Uthmanic Script) and hadith (Noto Naskh Arabic) fonts with shortcodes and Gutenberg blocks
+* End-of-ayah marker (U+06DD) rendered site-wide in Uthmanic calligraphic style via a scoped @font-face
+* Comprehensive JSON-LD schema: ScholarlyArticle, Organization, WebSite, CollectionPage, ProfilePage, DefinedTermSet
+* Dark mode with localStorage persistence and manual toggle
+* Malware suppression — three-layer defence in inc/security.php loaded before any plugin code
+* Three-column footer with SVG social icons (11 platforms), site description, and pages navigation
+* Glossary custom post type with A-Z navigation and modal popup
+* Social share bar with 10 platforms on single posts
+* Reading progress bar and reading time estimate on single posts
+* Related articles with transient caching on single posts
+* Sticky header with mobile burger toggle (WCAG 2.1 focus trap and focus management)
+* Full-screen search overlay
+* Six-tab Theme Options admin page — no code editing required
+* Intentionally minimal Customizer — brand colours and font sizes only
+
 
 == Installation ==
 
-1. Make sure the Twenty Twenty-Five theme is installed (Appearance > Themes > Add New).
-2. Download the bismikaallahuma.zip file.
+1. Install the Twenty Twenty-Five parent theme (Appearance > Themes > Add New if not already present).
+2. Download bismikaallahuma.zip.
 3. Go to Appearance > Themes > Add New > Upload Theme.
-4. Choose the zip file and click Install Now.
-5. Click Activate.
-6. Navigation menus assign themselves automatically on first page load.
-7. Go to Appearance > Theme Options to configure all settings.
+4. Upload the zip and click Install Now, then Activate.
+5. Navigation menus auto-assign on the first front-end page load. If they do not appear, go to Appearance > Menus and assign manually to the Primary, Topbar, Sticky, Footer Pages Nav, and Footer Pages locations.
+6. Go to Appearance > Theme Options to configure all site settings.
+
+Manual installation via FTP:
+1. Extract bismikaallahuma.zip to obtain the bismikaallahuma/ folder.
+2. Upload bismikaallahuma/ to /wp-content/themes/ via FTP.
+3. Activate from Appearance > Themes.
+
+
+== Configuration ==
+
+Appearance > Theme Options covers:
+- Footer: description, copyright text, legal notice
+- Social Media: YouTube, Facebook, X, Telegram, WhatsApp, LinkedIn, Reddit, Pinterest, Threads, Mastodon, Truth Social
+- Header: support button URL, seasonal icon (Ramadan, Eid al-Fitr, Islamic New Year)
+- Homepage: category assignments for each section, post counts, title overrides
+- Single Posts: related articles toggle and count, post navigation toggle
+- Advanced: infinite scroll, MyWOT badge, Google Analytics/GTM ID, custom head code, copy protection
+
+Appearance > Customize covers (intentionally limited):
+- Brand Colors: primary blue, dark navy, light background, body text, borders
+- Typography: body font size (12-24px), single post content font size (14-22px)
+
+All other settings belong in Theme Options, not the Customizer.
+
+
+== Arabic Content ==
+
+Three shortcodes are available immediately for all editors:
+
+  [quran ref="Al-Baqarah 2:255"]Arabic verse here[/quran]
+  [hadith source="Sahih al-Bukhari 1"]Arabic hadith here[/hadith]
+  [citation source="Ibn Kathir, Tafsir"]Arabic citation here[/citation]
+
+Two Gutenberg blocks are available in the "Arabic Content" block inserter category:
+- Quranic Verse (bismika/quran-verse) -- KFGQPC Hafs Uthmanic Script, with verse reference control
+- Hadith / Arabic Citation (bismika/hadith-text) -- Noto Naskh Arabic, with source/isnad control
+
+Both blocks output dir="rtl" lang="ar" automatically. CSS utility classes .bismika-quran,
+.bismika-hadith, and .bismika-citation are also available for direct use in templates.
+
+The end-of-ayah marker character (U+06DD) is rendered site-wide in the Uthmanic
+calligraphic style from KFGQPC via a dedicated @font-face scoped to that single
+codepoint. No special markup is needed -- any occurrence of this character in post
+content will use the correct glyph automatically.
+
 
 == Frequently Asked Questions ==
 
-= Do I need the Newspaper theme installed? =
+= Do I need the Newspaper (tagDiv) theme? =
 
-No. This theme is a child of Twenty Twenty-Five only.
+No. This theme is a child of Twenty Twenty-Five only. The Newspaper theme is not
+installed, used, or required in any way.
 
-= My navigation menus are not showing. =
+= My navigation menus are not showing after activation. =
 
-Load any page on the front end once after activating. The menus assign themselves automatically. If they still do not appear, go to Appearance > Menus and assign manually to the Primary, Sticky, and Footer Pages Nav locations.
+Load any front-end page once. Menus auto-assign on first load via the
+bismika_auto_assign_menus() function. If they still do not appear, go to
+Appearance > Menus and assign manually to: Primary, Topbar, Sticky, Footer
+Pages Nav, and Footer Pages.
 
-= Some featured images are not showing up. =
+= Some featured images are not displaying. =
 
-This happens with posts migrated from the old Newspaper theme where full-size originals are missing but cropped thumbnails survive. The theme automatically detects this and serves the best available crop. If an image still does not appear, check that at least one version exists in wp-content/uploads/.
+This occurs with posts migrated from the previous Newspaper/tagDiv installation where
+full-size originals are missing but cropped thumbnails survive in wp-content/uploads/.
+The theme automatically detects this and serves the best available crop. If an image
+still does not appear, check that at least one size exists for that post in the
+uploads directory.
 
-= How do I change which category each homepage section pulls from? =
+= How do I change which category feeds each homepage section? =
 
-Go to Appearance > Theme Options > Homepage > Category assignments. Each section has a dropdown. "The Latest" pulls from all categories and cannot be reassigned.
+Go to Appearance > Theme Options > Homepage. Each editorial section and topic column
+has a category selector dropdown. "The Latest" section pulls from all categories and
+cannot be reassigned.
 
-= How do I enable dark mode? =
+= How do I activate the seasonal header icon? =
 
-Click the toggle icon in the navigation bar. The preference is saved in localStorage.
+Go to Appearance > Theme Options > Header > Seasonal Icon. Options: Ramadan Lantern,
+Eid Ketupat, Hijri New Year, None.
 
-= How do I set up seasonal icons? =
+= Why is the Customizer so limited? =
 
-Go to Appearance > Theme Options > Header and select Ramadan Lantern or Eid Ketupat. Select "None" to hide.
+By design. Appearance > Customize is restricted to brand colours and font sizes --
+the only settings that benefit from live preview. All content and layout configuration
+belongs in Appearance > Theme Options.
 
-= The fonts look different. =
+= The fonts look wrong or are not loading. =
 
-Bell MT and Adobe Arabic are self-hosted in assets/fonts/. Montserrat is loaded via Google Fonts. Check your server's MIME type for font/woff if fonts fail to load.
+All fonts are self-hosted in assets/fonts/. Ensure your server serves .woff and
+.woff2 files with the correct MIME types (font/woff and font/woff2). Most current
+web servers handle this automatically. The Arabic fonts (KFGQPC and Noto Naskh)
+only download on pages that contain Arabic-script characters -- this is intentional.
 
-== Change Log ==
+= Is there an active security threat I should know about? =
 
-See docs/changelog.md for the full version history.
+Inc/security.php provides three-layer suppression of the wp-perf-analytics malware
+dropper and its rename variants. If this dropper is present on the server, remove it
+from disk immediately. The theme suppresses it from loading but physical removal from
+the filesystem is required for full remediation.
+
 
 == Upgrade Notice ==
 
-= 2.0.3 =
-Branded placeholder.svg with site title/tagline, blue primary colors with gold accents. Fixed read more button hover states (blue default, outline on hover). All category labels now show on posts. Removed template_specs.md references. Fixed featured topic item alignment. Added RankMath detection for SEO conflicts. Code evaluation complete - no issues found.
+= 2.14.0 =
+Hardening + editorial extensions. Adds conservative security headers (skipped if your server already sets them), [fn]/[footnotes] shortcodes, opt-in glossary auto-linker, MyWOT Subresource Integrity filter, Theme Options audit log, SECURITY.md, and a phpcs ruleset. No database migration or cache clear required.
 
-= 2.0.2 =
-Version numbers synced across all files. Op-Ed and The Latest sections reverted to list layout (removed card borders). Topic columns now show thumbnail only on last post. Custom page templates (Glossary, Popular Topics) now load correctly.
+= 2.13.1 =
+Security maintenance release. Preserves core post sitemaps, hardens feed canonical redirects, and fixes multisite-safe malicious plugin suppression. No database migration required.
 
-= 2.0.1 =
-Print optimization added. Articles now print beautifully with source URLs, clean typography, and page break controls.
+= 2.13.0 =
+Feed Redirector. All WordPress feed URLs now 301-redirect to their canonical page equivalents. Feed autodiscovery links removed from <head>. Disallow rules added to robots.txt. No database migration or browser cache clear required.
 
-= 2.0.0 =
-Major release: Discover More footer section replaces Contact. New Glossary system with Custom Post Type. Popular Topics template. Comprehensive Schema.org markup (ScholarlyArticle, Breadcrumb, DefinedTermSet, Speakable). Random Article and Most Discussed features. Create pages for Popular Topics and Glossary after upgrading.
+= 2.12.0 =
+Arabic font system. Six new woff2 font files added. Three new shortcodes: [quran],
+[hadith], [citation]. Two new Gutenberg blocks in the Arabic Content inserter category.
+No database migration required.
 
-= 1.9.14 =
-Dark mode fully implemented (82 CSS rules — toggle existed but CSS was missing). Footer columns aligned. Bell MT bold font fixed for header and footer. Opinions/Polemics/Latest section layouts restored. Polemics category auto-migration. Tagline styling refined.
+= 2.11.0 =
+Accessibility follow-up. Clear browser cache after upgrading. Removes opacity from
+post meta and date colour rules (composited values failed WCAG AA at 3.81:1 and
+3.75:1). Raises category chip touch targets to 24px minimum height.
 
-= 1.8.8 =
-Documentation update. Restored complete version history (1.5.1-1.5.6 entries were missing). Fixed Stable Tag mismatch. Updated upgrade paths.
+= 2.10.0 =
+Lighthouse audit fixes. Clear browser cache after upgrading. Fixes sticky header ARIA
+violation, footer copyright contrast failures, heading hierarchy skip, non-descriptive
+READ MORE links, footer logo missing width attribute. Migrates script defer to native
+WP 6.3 strategy API. Adds dismissible admin performance notice.
 
-= 1.8.7 =
-Newspaper-style category archives. Search overlay scroll locking. Fixed dark mode/search toggles on single posts.
+= 2.9.0 =
+Mobile-First Phases 4 and 7. Clear browser cache. Adobe Arabic now loads via
+unicode-range only, saving 152KB on non-Arabic pages. Dark mode contrast fixes.
+Final touch targets completed (read-more, branding link, footer logo).
 
-= 1.8.4 =
-Schema.org breadcrumbs. Fixed corrupted UTF-8 and stray CSS brace.
+= 2.8.0 =
+Mobile-First Phases 3, 5, and 6. Clear browser cache. Sticky header now has a mobile
+burger toggle. Card image sizes attribute corrected. Infinite scroll threshold is
+viewport-aware. Reading progress bar raised to 4px.
 
-= 1.8.0 =
-Major merge. Dark mode, JSON-LD, OG meta, reading time, progress bar, share buttons, back-to-top, seasonal icons, font preloading, 3-column footer, Header tab.
+= 2.7.0 =
+Mobile-First Phase 2. Clear browser cache -- mobile-fixes.css has been substantially
+extended. Fixes iOS input auto-zoom, share bar overflow, touch targets, burger menu
+focus trap and focus placement, TOC collapsed on mobile, reduced-motion guards.
 
-= 1.5.6 =
-Islamic gold accent colour. Tagline resize for consistent branding.
+= 2.6.2 =
+Security release. Three-layer malware suppression added in inc/security.php. If
+wp-perf-analytics or any rename variant is present on the server, remove it from disk
+immediately after upgrading.
 
-= 1.5.5 =
-Fixed broken dropdown sub-menus. Improved nav hover colours.
+= 2.6.1 =
+Customizer rollback. Header and Footer sections removed from the Customizer --
+these settings belong exclusively in Appearance > Theme Options. No migration needed.
 
-= 1.5.4 =
-Fixed broken featured images. Excerpt length wired up. Opinions category assignment. Topic row count option. CSS content fix. Removed orphaned footer_primary.
+= 2.4.6 =
+Critical fix. Versions 2.4.3 through 2.4.5 had a fatal isset() error preventing all
+pages from loading on PHP 8. Upgrade immediately if running those versions.
 
-= 1.5.3 =
-Montserrat font. Branding gradient overlay. Footer redesigned to 2 columns. Fluid single post title.
 
-= 1.5.2 =
-Fixed display:flex on editorial. Card aspect ratios. Excerpts on The Latest. Topic columns expanded.
+== Changelog ==
 
-= 1.5.0 =
-Category assignment dropdowns in Theme Options.
+See docs/changelog.md for the full version history.
 
-= 1.4.0 =
-4-column footer with SVG social icons. Support button. Search in nav bar.
+= 2.14.0 =
+* Added: inc/security-headers.php -- conservative security header fallbacks (X-Content-Type-Options, Referrer-Policy, Permissions-Policy). Skipped if upstream already sets the header.
+* Added: inc/footnotes.php -- [fn]...[/fn] inline footnote shortcode and [footnotes] list shortcode with back-references.
+* Added: inc/blocks-editorial.php and assets/js/blocks-editorial.js -- Gutenberg block-editor integrations: bismika/footnotes block, bismika/footnote rich-text format, and core/pullquote "Bismika" style variation.
+* Added: inc/glossary-linker.php -- opt-in auto-linking of glossary terms in post content. Per-post opt-out in the editor sidebar.
+* Added: bismika_mywot_integrity filter so the MyWOT badge can be pinned with Subresource Integrity.
+* Added: audit log line in the PHP error log when Theme Options are saved (records user and changed keys).
+* Added: SECURITY.md disclosure policy and runbook for security.php alerts.
+* Added: phpcs.xml.dist for WordPress coding-standards linting.
+
+= 2.13.1 =
+* Security: Fixed feed redirect canonicalization so non-feed query variables are preserved during RSS/Atom feed redirects.
+* Security: Fixed multisite network-active plugin filtering so the sitewide active plugins option keeps its associative structure.
+* Fixed: Stopped removing the WordPress core posts sitemap provider when no SEO plugin is active.
+
+= 2.13.0 =
+* Added: inc/feed-redirector.php -- Bismika_Feed_Redirector singleton class
+* Added: 301 redirect all feed URLs to canonical page equivalents
+* Added: X-Robots-Tag: noindex, nofollow on any feed response
+* Added: Disallow: /feed/ rules appended to dynamic robots.txt
+* Added: feed autodiscovery links removed from <head>
+* Added: feed link and robots.txt suppression while preserving WordPress core post sitemaps
+* Changed: wp_redirect() corrected to wp_safe_redirect() per theme security conventions
+
+= 2.12.0 =
+* Added: KFGQPC Hafs Uthmanic Script woff2 font for Quranic text
+* Added: Noto Naskh Arabic woff2 font (Regular/Medium/SemiBold/Bold) for hadith and citations
+* Added: BismikaAyahMarker @font-face scoped to U+06DD, applied at body level site-wide
+* Added: inc/arabic-fonts.php -- @font-face declarations, CSS classes, shortcodes, Gutenberg blocks
+* Added: [quran ref=""], [hadith source=""], [citation source=""] shortcodes
+* Added: bismika/quran-verse and bismika/hadith-text Gutenberg blocks (server-side rendered)
+* Added: "Arabic Content" block category in the Gutenberg block inserter
+* Added: assets/js/blocks-arabic.js and assets/css/blocks-arabic.css
+
+= 2.11.0 =
+* Fixed: opacity:0.85 on .bismika-post-meta composited to 3.81:1 contrast (WCAG AA fail)
+* Fixed: opacity:0.9 on .bismika-date composited to 3.75:1 contrast (WCAG AA fail)
+* Fixed: .bismika-cat-label a rendered at ~13px; raised to min-height:24px
+
+= 2.10.0 =
+* Fixed: sticky header aria-hidden with focusable descendants -- inert attribute added
+* Fixed: footer copyright rgba(.35) at 3.16:1 and rgba(.45) at 4.33:1 on dark bg
+* Fixed: front-page mini-card h4 under h2 section title -- corrected to h3
+* Fixed: READ MORE links had no descriptive text -- aria-label="Read more: [title]" added
+* Fixed: footer logo img missing width="64" attribute
+* Changed: script defer migrated from script_loader_tag filter to WP 6.3 strategy API
+* Added: dismissible admin notice for server-level performance actions
+
+
+== Licence ==
+
+Bismika Allahuma is licensed under the GNU General Public Licence v2 or later.
+
+Bundled resources:
+
+KFGQPC Hafs Uthmanic Script
+  Licence:   SIL Open Font Licence 1.1 (per KFGQPC distribution terms)
+  Source:    King Fahd Qur'an Printing Complex, Madinah
+  Usage:     Quranic verse text; end-of-ayah marker (U+06DD)
+
+Noto Naskh Arabic
+  Licence:   SIL Open Font Licence 1.1
+  Source:    https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic
+  Copyright: Copyright 2022 The Noto Project Authors
+  Usage:     Hadith and Arabic citation text
+
+Montserrat
+  Licence:   SIL Open Font Licence 1.1
+  Source:    https://fonts.google.com/specimen/Montserrat
+  Copyright: Copyright 2011 The Montserrat Project Authors
+  Usage:     UI and meta text (Latin subset, self-hosted, woff2)
+
+imagesLoaded v5.0.0
+  Licence:   MIT
+  Source:    https://imagesloaded.desandro.com
+
+Infinite Scroll v5.0.0
+  Licence:   GPL-3.0
+  Source:    https://infinite-scroll.com

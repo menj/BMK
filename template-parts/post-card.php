@@ -24,6 +24,6 @@ $cats = get_the_category();
         <h3 class="bismika-card-title">
             <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
         </h3>
-        <?php bismika_post_meta(); ?>
+        <?php bismika_post_meta( [ 'show_cat' => false ] ); ?>
     </div>
 </article>

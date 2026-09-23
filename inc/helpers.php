@@ -19,6 +19,17 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /**
+ * Check whether the theme should output its custom schema markup.
+ * Returns false if a major SEO plugin (RankMath, Yoast, AIOSEO) is active.
+ *
+ * @since 2.1.0
+ * @return bool True if theme should handle schema, false otherwise.
+ */
+function bismika_should_output_schema() {
+    return ! ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) );
+}
+
+/**
  * Print archive pagination links.
  *
  * Uses WordPress's the_posts_pagination() with mid_size=2 for compact display.
@@ -44,18 +55,18 @@ function bismika_archive_header() {
         <h1 class="bismika-archive-title">
             <?php
             if ( is_search() ) {
-                printf( __( 'Search: %s', 'bismika' ), '<span>' . get_search_query() . '</span>' );
+                printf( __( 'Search: %s', 'bismika' ), '<span>' . esc_html( get_search_query() ) . '</span>' );
             } elseif ( is_tag() ) {
                 single_tag_title( __( 'Tag: ', 'bismika' ) );
             } elseif ( is_author() ) {
                 $author = get_queried_object();
                 echo esc_html( $author->display_name );
             } elseif ( is_day() ) {
-                echo get_the_date();
+                echo esc_html( get_the_date() );
             } elseif ( is_month() ) {
-                echo get_the_date( 'F Y' );
+                echo esc_html( get_the_date( 'F Y' ) );
             } elseif ( is_year() ) {
-                echo get_the_date( 'Y' );
+                echo esc_html( get_the_date( 'Y' ) );
             } else {
                 the_archive_title();
             }
@@ -130,7 +141,7 @@ function bismika_breadcrumbs() {
     echo '<span itemprop="name">' . esc_html( $home ) . '</span></a>';
     echo '<meta itemprop="position" content="1" /></li>';
 
-    echo $sep;
+    echo wp_kses_post( $sep );
 
     $pos = 2;
 
@@ -142,14 +153,14 @@ function bismika_breadcrumbs() {
             echo '<a itemprop="item" href="' . esc_url( get_category_link( $cat->term_id ) ) . '">';
             echo '<span itemprop="name">' . esc_html( $cat->name ) . '</span></a>';
             echo '<meta itemprop="position" content="' . $pos . '" /></li>';
-            echo $sep;
+            echo wp_kses_post( $sep );
             $pos++;
         }
     }
 
     if ( is_singular() ) {
         echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
-        echo '<span itemprop="name" class="bismika-breadcrumb-current">' . get_the_title() . '</span>';
+        echo '<span itemprop="name" class="bismika-breadcrumb-current">' . esc_html( get_the_title() ) . '</span>';
         echo '<meta itemprop="position" content="' . $pos . '" /></li>';
     } elseif ( is_tag() ) {
         echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
@@ -166,11 +177,78 @@ function bismika_breadcrumbs() {
         echo '<meta itemprop="position" content="' . $pos . '" /></li>';
     } elseif ( is_search() ) {
         echo '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">';
-        echo '<span itemprop="name" class="bismika-breadcrumb-current">' . sprintf( __( 'Search: %s', 'bismika' ), get_search_query() ) . '</span>';
+        echo '<span itemprop="name" class="bismika-breadcrumb-current">' . sprintf( __( 'Search: %s', 'bismika' ), esc_html( get_search_query() ) ) . '</span>';
         echo '<meta itemprop="position" content="' . $pos . '" /></li>';
     }
 
     echo '</ul>';
     echo '</div>';
     echo '</nav>';
+}
+
+/**
+ * Get populated social profile URLs for Schema.org sameAs.
+ *
+ * Reads all social URL fields from Theme Options and returns
+ * an array of non-empty URLs for Organization schema.
+ *
+ * @since 2.1.0
+ * @return array List of social profile URLs.
+ */
+function bismika_get_social_urls() {
+    $keys = [
+        'bismika_social_youtube',
+        'bismika_social_facebook',
+        'bismika_social_twitter',
+        'bismika_social_telegram',
+        'bismika_social_whatsapp',
+        'bismika_social_linkedin',
+        'bismika_social_reddit',
+        'bismika_social_pinterest',
+        'bismika_social_threads',
+        'bismika_social_mastodon',
+        'bismika_social_truth',
+    ];
+    $urls = [];
+    foreach ( $keys as $key ) {
+        $url = bismika_opt( $key );
+        if ( $url ) {
+            $urls[] = $url;
+        }
+    }
+    return $urls;
+}
+
+/**
+ * Generate a Table of Contents from h2/h3 headings in post content.
+ *
+ * Extracts headings that have IDs (injected by the heading ID filter
+ * in functions.php) and builds a nested HTML list for in-page navigation.
+ * Returns empty string if fewer than 3 headings found.
+ *
+ * @since 2.1.0
+ * @param string $content The post content (after filters).
+ * @return string HTML table of contents, or empty string.
+ */
+function bismika_generate_toc( $content ) {
+    preg_match_all( '/<(h[23])[^>]*id=["\']([^"\']+)["\'][^>]*>(.*?)<\/\1>/is', $content, $matches, PREG_SET_ORDER );
+
+    if ( count( $matches ) < 3 ) {
+        return '';
+    }
+
+    $toc  = '<nav class="bismika-toc" aria-label="' . esc_attr__( 'Table of Contents', 'bismika' ) . '">';
+    $toc .= '<h2 class="bismika-toc-title" aria-label="' . esc_attr__( 'Table of Contents — tap to expand', 'bismika' ) . '">' . esc_html__( 'Table of Contents', 'bismika' ) . '</h2>';
+    $toc .= '<ol class="bismika-toc-list">';
+
+    foreach ( $matches as $match ) {
+        $tag   = $match[1];
+        $id    = $match[2];
+        $text  = wp_strip_all_tags( $match[3] );
+        $class = ( $tag === 'h3' ) ? ' class="bismika-toc-sub"' : '';
+        $toc  .= '<li' . $class . '><a href="#' . esc_attr( $id ) . '">' . esc_html( $text ) . '</a></li>';
+    }
+
+    $toc .= '</ol></nav>';
+    return $toc;
 }

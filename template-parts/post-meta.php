@@ -15,5 +15,5 @@ $cats = get_the_category();
     </span>
     <?php endif; ?>
     <span class="bismika-meta-author"><?php echo esc_html( bismika_get_author_name_front_page() ); ?></span>
-    <span class="bismika-meta-date"><?php echo get_the_date(); ?></span>
+    <span class="bismika-meta-date"><?php echo esc_html( get_the_date() ); ?></span>
 </div>

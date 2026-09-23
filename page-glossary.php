@@ -66,7 +66,7 @@ get_header();
         <!-- Glossary Terms by Letter -->
         <div class="glossary-terms-container" itemscope itemtype="https://schema.org/DefinedTermSet">
             <meta itemprop="name" content="<?php echo esc_attr( get_the_title() ); ?>" />
-            <meta itemprop="description" content="A glossary of technical and scholarly terms used in Islamic apologetics articles." />
+            <meta itemprop="description" content="A glossary of technical and scholarly terms used in Muslim apologetics articles." />
             <?php foreach ( $terms_by_letter as $letter => $terms ) : ?>
             <section id="letter-<?php echo esc_attr( $letter ); ?>" class="glossary-section">
                 <h2 class="section-letter"><?php echo esc_html( $letter ); ?></h2>
@@ -92,57 +92,35 @@ get_header();
 </main>
 
 <?php
-get_footer();
-
-// Output JSON-LD structured data for SEO
+// Output DefinedTermSet JSON-LD before footer (must be inside <body>)
 if ( $glossary_query->have_posts() ) :
     $structured_data = [
-        '@context' => 'https://schema.org',
-        '@type' => 'DefinedTermSet',
-        'name' => get_the_title(),
-        'description' => 'A glossary of technical and scholarly terms used in Islamic apologetics articles.',
-        'inLanguage' => get_bloginfo( 'language' ),
-        'hasDefinedTerm' => [],
+        '@context'        => 'https://schema.org',
+        '@type'           => 'DefinedTermSet',
+        'name'            => get_the_title(),
+        'description'     => 'A glossary of technical and scholarly terms used in Muslim apologetics articles.',
+        'inLanguage'      => get_bloginfo( 'language' ),
+        'hasDefinedTerm'  => [],
     ];
-    
+
     $glossary_query->rewind_posts();
     while ( $glossary_query->have_posts() ) : $glossary_query->the_post();
         $structured_data['hasDefinedTerm'][] = [
-            '@type' => 'DefinedTerm',
-            'name' => get_the_title(),
-            'description' => wp_strip_all_tags( get_the_content() ),
-            'url' => get_permalink(),
+            '@type'            => 'DefinedTerm',
+            'name'             => get_the_title(),
+            'description'      => wp_strip_all_tags( get_the_content() ),
+            'url'              => get_permalink(),
             'inDefinedTermSet' => get_permalink( get_the_ID() ),
         ];
     endwhile;
     wp_reset_postdata();
+    if ( bismika_should_output_schema() ) :
     ?>
 <script type="application/ld+json">
-<?php echo wp_json_encode( $structured_data, JSON_PRETTY_PRINT ); ?>
+<?php echo wp_json_encode( $structured_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?>
 </script>
-<?php endif; ?>
+<?php 
+    endif;
+endif; ?>
 
-<?php
-// Breadcrumb Schema for SEO
-$breadcrumb_schema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-        [
-            '@type' => 'ListItem',
-            'position' => 1,
-            'name' => 'Home',
-            'item' => home_url( '/' ),
-        ],
-        [
-            '@type' => 'ListItem',
-            'position' => 2,
-            'name' => get_the_title(),
-            'item' => get_permalink(),
-        ],
-    ],
-];
-?>
-<script type="application/ld+json">
-<?php echo wp_json_encode( $breadcrumb_schema, JSON_PRETTY_PRINT ); ?>
-</script>
+<?php get_footer(); ?>

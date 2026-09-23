@@ -12,6 +12,10 @@
  *   4. Row 1: Islam, Christianity, History, Bible — Category topic columns
  *   5. Row 2: Allah (God), Muhammad, Qur'an, Hadith — Category topic columns
  *
+ * Note: A "Jesus" category section was present in earlier builds. It was
+ * removed from the homepage layout and its orphaned option keys were cleaned
+ * up in v2.5.0. The category itself (ID 17) still exists in the database.
+ *
  * Configuration via Theme Options → Homepage:
  *   - Category assignments per section
  *   - Per-section post counts
@@ -59,36 +63,24 @@ if ( $cat_opinions > 0 ) :
             <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
         </h2>
         <?php bismika_post_meta( [ 'show_cat' => false, 'use_front_page_author' => true ] ); ?>
-        <p class="bismika-card-excerpt"><?php echo wp_trim_words( get_the_excerpt(), 30 ); ?></p>
-        <a class="bismika-read-more" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read more', 'bismika' ); ?></a>
+        <p class="bismika-card-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 30 ) ); ?></p>
+        <a class="bismika-read-more" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: post title */ __( 'Read more: %s', 'bismika' ), get_the_title() ) ); ?>"><?php esc_html_e( 'Read more', 'bismika' ); ?></a>
     </div>
 </div>
 <?php
-    // Remaining posts: 3-col simple list without card borders.
+    // Remaining posts: 3-col grid with excerpts.
     $grid_items = [];
     while ( $q_opinions->have_posts() ) : $q_opinions->the_post();
         ob_start();
-?>
-<article class="bismika-oped-item">
-    <a class="bismika-oped-thumb" href="<?php the_permalink(); ?>">
-        <?php echo bismika_get_thumbnail( 'bismika-thumb' ); ?>
-    </a>
-    <div class="bismika-oped-body">
-        <h4 class="bismika-oped-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
-        <?php bismika_post_meta( [ 'show_cat' => true, 'use_front_page_author' => true ] ); ?>
-        <p class="bismika-oped-excerpt"><?php echo wp_trim_words( get_the_excerpt(), 25 ); ?></p>
-    </div>
-</article>
-<?php
+        bismika_post_card( null, [ 'show_excerpt' => true ] );
         $grid_items[] = ob_get_clean();
     endwhile;
     wp_reset_postdata();
     if ( ! empty( $grid_items ) ) :
 ?>
-<div class="bismika-oped-grid">
+<div class="bismika-grid bismika-grid--3col">
     <?php echo implode( '', $grid_items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 </div>
-<div class="bismika-section-spacer"></div>
 <?php endif; endif; endif; ?>
 
 <?php
@@ -119,7 +111,7 @@ if ( $cat_polemics > 0 ) : ?>
                 <?php echo bismika_get_thumbnail( 'bismika-thumb' ); ?>
             </a>
             <div class="bismika-mini-body">
-                <h4 class="bismika-card-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
+                <h3 class="bismika-card-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
                 <?php bismika_post_meta( [ 'use_front_page_author' => true ] ); ?>
             </div>
         </article>
@@ -140,18 +132,9 @@ bismika_section_title( bismika_section_label( 'latest', __( 'The Latest', 'bismi
 $q_latest = new WP_Query( [ 'posts_per_page' => $per + 2, 'post_status' => 'publish', 'no_found_rows' => true, 'ignore_sticky_posts' => true ] );
 if ( $q_latest->have_posts() ) :
 ?>
-<div class="bismika-latest-list">
+<div class="bismika-grid bismika-grid--3col">
 <?php while ( $q_latest->have_posts() ) : $q_latest->the_post(); ?>
-    <article class="bismika-latest-item">
-        <a class="bismika-latest-thumb" href="<?php the_permalink(); ?>">
-            <?php echo bismika_get_thumbnail( 'bismika-thumb' ); ?>
-        </a>
-        <div class="bismika-latest-body">
-            <h4 class="bismika-latest-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
-            <?php bismika_post_meta( [ 'show_cat' => true, 'use_front_page_author' => true ] ); ?>
-            <p class="bismika-latest-excerpt"><?php echo wp_trim_words( get_the_excerpt(), 20 ); ?></p>
-        </div>
-    </article>
+    <?php bismika_post_card( null, [ 'show_excerpt' => true ] ); ?>
 <?php endwhile; wp_reset_postdata(); ?>
 </div>
 <?php endif; ?>
@@ -250,5 +233,30 @@ if ( ! empty( $row2 ) ) :
 
 </div><!-- .bismika-container -->
 </main>
+
+<?php
+// CollectionPage Schema for the homepage
+$homepage_schema = [
+    '@context'    => 'https://schema.org',
+    '@type'       => 'CollectionPage',
+    'name'        => get_bloginfo( 'name' ),
+    'description' => get_bloginfo( 'description' ),
+    'url'         => home_url( '/' ),
+    'publisher'   => [
+        '@type' => 'Organization',
+        'name'  => get_bloginfo( 'name' ),
+    ],
+    'mainEntity'  => [
+        '@type' => 'ItemList',
+        'name'  => 'Editorial Sections',
+        'numberOfItems' => 10,
+    ],
+];
+if ( bismika_should_output_schema() ) :
+?>
+<script type="application/ld+json">
+<?php echo wp_json_encode( $homepage_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ); ?>
+</script>
+<?php endif; ?>
 
 <?php get_footer(); ?>

@@ -69,12 +69,18 @@ $current_cat = get_queried_object();
                 <div class="bismika-sidebar-widget">
                     <h3 class="bismika-sidebar-title"><?php printf( __( 'In: %s', 'bismika' ), esc_html( $current_cat->name ) ); ?></h3>
                     <?php
-                    $q_in = new WP_Query( [ 'cat' => $current_cat->term_id, 'posts_per_page' => 8, 'no_found_rows' => true ] );
-                    if ( $q_in->have_posts() ) : ?>
+                    // Reuse the already-executed main query posts instead of running
+                    // a second WP_Query for the same category — eliminates a duplicate DB hit.
+                    global $wp_query;
+                    $sidebar_posts = $wp_query->posts;
+                    if ( ! empty( $sidebar_posts ) ) : ?>
                     <ul class="bismika-sidebar-list">
-                        <?php while ( $q_in->have_posts() ) : $q_in->the_post(); ?>
-                        <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a><span class="bismika-sidebar-date"><?php echo get_the_date(); ?></span></li>
-                        <?php endwhile; wp_reset_postdata(); ?>
+                        <?php foreach ( array_slice( $sidebar_posts, 0, 8 ) as $sp ) : ?>
+                        <li>
+                            <a href="<?php echo esc_url( get_permalink( $sp->ID ) ); ?>"><?php echo esc_html( $sp->post_title ); ?></a>
+                            <span class="bismika-sidebar-date"><?php echo esc_html( get_the_date( '', $sp->ID ) ); ?></span>
+                        </li>
+                        <?php endforeach; ?>
                     </ul>
                     <?php endif; ?>
                 </div>
@@ -88,43 +94,23 @@ $current_cat = get_queried_object();
 </main>
 
 <?php
-// CollectionPage and Breadcrumb Schema for SEO
+// CollectionPage Schema for SEO (breadcrumbs handled by bismika_breadcrumbs() Microdata)
 $collection_schema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'CollectionPage',
-    'name' => $current_cat->name,
-    'description' => $current_cat->description ?: 'Category archive',
-    'url' => get_category_link( $current_cat->term_id ),
-    'publisher' => [
+    '@context'    => 'https://schema.org',
+    '@type'       => 'CollectionPage',
+    'name'        => $current_cat->name,
+    'description' => $current_cat->description ?: sprintf( 'Articles about %s', $current_cat->name ),
+    'url'         => get_category_link( $current_cat->term_id ),
+    'publisher'   => [
         '@type' => 'Organization',
-        'name' => get_bloginfo( 'name' ),
+        'name'  => get_bloginfo( 'name' ),
     ],
 ];
-
-$breadcrumb_schema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-        [
-            '@type' => 'ListItem',
-            'position' => 1,
-            'name' => 'Home',
-            'item' => home_url( '/' ),
-        ],
-        [
-            '@type' => 'ListItem',
-            'position' => 2,
-            'name' => $current_cat->name,
-            'item' => get_category_link( $current_cat->term_id ),
-        ],
-    ],
-];
+if ( bismika_should_output_schema() ) :
 ?>
 <script type="application/ld+json">
-<?php echo wp_json_encode( $collection_schema, JSON_PRETTY_PRINT ); ?>
+<?php echo wp_json_encode( $collection_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ); ?>
 </script>
-<script type="application/ld+json">
-<?php echo wp_json_encode( $breadcrumb_schema, JSON_PRETTY_PRINT ); ?>
-</script>
+<?php endif; ?>
 
 <?php get_footer(); ?>

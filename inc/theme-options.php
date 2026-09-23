@@ -57,7 +57,6 @@ function bismika_option_defaults() {
         'bismika_count_bible'        => 5,
         'bismika_count_allah'        => 5,
         'bismika_count_muhammad'     => 5,
-        'bismika_count_jesus'        => 5,
         'bismika_count_quran'        => 5,
         'bismika_count_hadith'       => 5,
 
@@ -69,7 +68,6 @@ function bismika_option_defaults() {
         'bismika_cat_history'      => 13,
         'bismika_cat_allah'        => 14,
         'bismika_cat_muhammad'     => 21,
-        'bismika_cat_jesus'        => 17,
         'bismika_cat_quran'        => 57,
         'bismika_cat_hadith'       => 16,
         'bismika_cat_bible'        => 4,
@@ -83,7 +81,6 @@ function bismika_option_defaults() {
         'bismika_title_history'      => '',
         'bismika_title_allah'        => '',
         'bismika_title_muhammad'     => '',
-        'bismika_title_jesus'        => '',
         'bismika_title_quran'        => '',
         'bismika_title_hadith'       => '',
         'bismika_title_bible'        => '',
@@ -105,6 +102,9 @@ function bismika_option_defaults() {
         'bismika_analytics_id'    => '',
         'bismika_head_code'       => '',
         'bismika_copy_protect'    => 0,
+
+        // Glossary auto-linking (opt-in, default off — see inc/glossary-linker.php)
+        'bismika_glossary_autolink' => 0,
 
         // Seasonal icon (none, ramadan, eid-fitri, hijri)
         'bismika_seasonal_icon'   => '',
@@ -233,7 +233,6 @@ add_action( 'admin_init', function () {
         'bismika_count_history'      => 'absint',
         'bismika_count_allah'        => 'absint',
         'bismika_count_muhammad'     => 'absint',
-        'bismika_count_jesus'        => 'absint',
         'bismika_count_quran'        => 'absint',
         'bismika_count_hadith'       => 'absint',
         'bismika_count_bible'        => 'absint',
@@ -246,7 +245,6 @@ add_action( 'admin_init', function () {
         'bismika_cat_history'      => 'absint',
         'bismika_cat_allah'        => 'absint',
         'bismika_cat_muhammad'     => 'absint',
-        'bismika_cat_jesus'        => 'absint',
         'bismika_cat_quran'        => 'absint',
         'bismika_cat_hadith'       => 'absint',
         'bismika_cat_bible'        => 'absint',
@@ -260,7 +258,6 @@ add_action( 'admin_init', function () {
         'bismika_title_history'      => 'sanitize_text_field',
         'bismika_title_allah'        => 'sanitize_text_field',
         'bismika_title_muhammad'     => 'sanitize_text_field',
-        'bismika_title_jesus'        => 'sanitize_text_field',
         'bismika_title_quran'        => 'sanitize_text_field',
         'bismika_title_hadith'       => 'sanitize_text_field',
         'bismika_title_bible'        => 'sanitize_text_field',
@@ -279,6 +276,7 @@ add_action( 'admin_init', function () {
         'bismika_analytics_id'    => 'sanitize_text_field',
         'bismika_head_code'       => 'bismika_sanitize_head_code',
         'bismika_copy_protect'    => 'absint',
+        'bismika_glossary_autolink' => 'absint',
         'bismika_seasonal_icon'   => 'sanitize_text_field',
     ];
 
@@ -286,11 +284,21 @@ add_action( 'admin_init', function () {
     $checkboxes = [
         'bismika_show_related', 'bismika_show_post_nav',
         'bismika_infinite_scroll', 'bismika_show_mywot', 'bismika_copy_protect',
+        'bismika_glossary_autolink',
     ];
+
+    /*
+     * Track changes for the audit log (@since 2.14.0). Sensitive fields
+     * are recorded as "changed" without their values; everything else is
+     * not logged at all unless changed. The log line is a single
+     * error_log() entry summarising who changed which keys.
+     */
+    $sensitive_keys = [ 'bismika_head_code', 'bismika_analytics_id' ];
+    $changed_keys   = [];
 
     foreach ( $sanitizers as $key => $callback ) {
         if ( in_array( $key, $checkboxes, true ) ) {
-            $value = isset( $_POST[ $key ] ) ? 1 : 0;
+            $value = isset( $_POST[ $key ] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
         } else {
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitized via $callback.
             $value = isset( $_POST[ $key ] ) ? call_user_func( $callback, wp_unslash( $_POST[ $key ] ) ) : ( $defaults[ $key ] ?? '' );
@@ -310,14 +318,32 @@ add_action( 'admin_init', function () {
             $value = max( 2, min( 6, (int) $value ) );
         }
 
+        $previous = get_theme_mod( $key, $defaults[ $key ] ?? '' );
+        if ( $previous !== $value ) {
+            $changed_keys[] = $key;
+        }
+
         set_theme_mod( $key, $value );
     }
 
+    if ( ! empty( $changed_keys ) ) {
+        $user      = wp_get_current_user();
+        $user_desc = $user && $user->ID ? ( $user->user_login . ' (id=' . $user->ID . ')' ) : 'unknown';
+        $sensitive = array_values( array_intersect( $changed_keys, $sensitive_keys ) );
+        $regular   = array_values( array_diff( $changed_keys, $sensitive_keys ) );
+        $summary   = '[Bismika Audit] Theme Options changed by ' . $user_desc
+            . '; keys=' . implode( ',', $regular );
+        if ( ! empty( $sensitive ) ) {
+            $summary .= '; sensitive=' . implode( ',', $sensitive );
+        }
+        error_log( $summary );
+    }
+
     $tab = isset( $_POST['ba_active_tab'] ) ? sanitize_key( wp_unslash( $_POST['ba_active_tab'] ) ) : 'footer';
+    set_transient( 'bismika_options_saved_' . get_current_user_id(), 1, 30 );
     wp_safe_redirect( add_query_arg( [
-        'page'    => 'bismika-theme-options',
-        'tab'     => $tab,
-        'updated' => 'true',
+        'page' => 'bismika-theme-options',
+        'tab'  => $tab,
     ], admin_url( 'themes.php' ) ) );
     exit;
 } );
@@ -326,7 +352,7 @@ add_action( 'admin_init', function () {
    RENDER PAGE
    ============================================================= */
 function bismika_render_options_page() {
-    $active_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'footer'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    $active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'footer'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $tabs = [
         'footer'   => __( 'Footer',       'bismika' ),
         'social'   => __( 'Social Media', 'bismika' ),
@@ -375,16 +401,22 @@ function bismika_render_options_page() {
             <span class="ba-options-version">v<?php echo esc_html( BISMIKA_VERSION ); ?></span>
         </div>
 
-        <?php if ( isset( $_GET['updated'] ) && 'true' === $_GET['updated'] ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+        <?php
+        $saved = get_transient( 'bismika_options_saved_' . get_current_user_id() );
+        if ( $saved ) {
+            delete_transient( 'bismika_options_saved_' . get_current_user_id() );
+            ?>
         <div class="ba-notice ba-notice-success"><p><?php esc_html_e( 'Settings saved.', 'bismika' ); ?></p></div>
-        <?php endif; ?>
+            <?php
+        }
+        ?>
 
         <div class="ba-options-body">
 
             <nav class="ba-tabs" role="tablist">
                 <?php foreach ( $tabs as $slug => $label ) : ?>
                 <button type="button"
-                        class="ba-tab<?php echo $slug === $active_tab ? ' is-active' : ''; ?>"
+                        class="ba-tab<?php echo esc_attr( $slug === $active_tab ? ' is-active' : '' ); ?>"
                         role="tab"
                         aria-selected="<?php echo esc_attr( $slug === $active_tab ? 'true' : 'false' ); ?>"
                         data-tab="<?php echo esc_attr( $slug ); ?>">
@@ -398,7 +430,7 @@ function bismika_render_options_page() {
                 <input type="hidden" name="ba_active_tab" id="ba_active_tab" value="<?php echo esc_attr( $active_tab ); ?>">
 
                 <!-- ═══ TAB: FOOTER ═══ -->
-                <div class="ba-tab-panel<?php echo 'footer' === $active_tab ? ' is-active' : ''; ?>" id="tab-footer" role="tabpanel">
+                <div class="ba-tab-panel<?php echo ( 'footer' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-footer" role="tabpanel">
 
                     <div class="ba-field">
                         <label for="bismika_footer_description"><?php esc_html_e( 'Footer Description', 'bismika' ); ?></label>
@@ -421,7 +453,7 @@ function bismika_render_options_page() {
                 </div>
 
                 <!-- ═══ TAB: SOCIAL MEDIA ═══ -->
-                <div class="ba-tab-panel<?php echo 'social' === $active_tab ? ' is-active' : ''; ?>" id="tab-social" role="tabpanel">
+                <div class="ba-tab-panel<?php echo ( 'social' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-social" role="tabpanel">
 
                     <p class="ba-field-hint" style="margin-bottom:1.5rem;"><?php esc_html_e( 'Social icons appear in the footer only when a URL is provided. Leave blank to hide.', 'bismika' ); ?></p>
 
@@ -490,7 +522,7 @@ function bismika_render_options_page() {
 
 
                 <!-- ═══ TAB: HEADER ═══ -->
-                <div class="ba-tab-panel<?php echo 'header' === $active_tab ? ' is-active' : ''; ?>" id="tab-header" role="tabpanel">
+                <div class="ba-tab-panel<?php echo ( 'header' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-header" role="tabpanel">
 
                     <div class="ba-field">
                         <label for="bismika_support_url"><?php esc_html_e( 'Support Button URL', 'bismika' ); ?></label>
@@ -512,7 +544,7 @@ function bismika_render_options_page() {
                 </div>
 
                 <!-- ═══ TAB: HOMEPAGE ═══ -->
-                <div class="ba-tab-panel<?php echo 'homepage' === $active_tab ? ' is-active' : ''; ?>" id="tab-homepage" role="tabpanel">
+                <div class="ba-tab-panel<?php echo ( 'homepage' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-homepage" role="tabpanel">
 
                     <div class="ba-section-title"><?php esc_html_e( 'Post counts', 'bismika' ); ?></div>
 
@@ -601,7 +633,7 @@ function bismika_render_options_page() {
                 </div>
 
                 <!-- ═══ TAB: SINGLE POSTS ═══ -->
-                <div class="ba-tab-panel<?php echo 'single' === $active_tab ? ' is-active' : ''; ?>" id="tab-single" role="tabpanel">
+                <div class="ba-tab-panel<?php echo ( 'single' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-single" role="tabpanel">
 
                     <div class="ba-field">
                         <label class="ba-checkbox-label">
@@ -625,7 +657,7 @@ function bismika_render_options_page() {
                 </div>
 
                 <!-- ═══ TAB: ADVANCED ═══ -->
-                <div class="ba-tab-panel<?php echo 'advanced' === $active_tab ? ' is-active' : ''; ?>" id="tab-advanced" role="tabpanel">
+                <div class="ba-tab-panel<?php echo ( 'advanced' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-advanced" role="tabpanel">
 
                     <div class="ba-section-title"><?php esc_html_e( 'Features', 'bismika' ); ?></div>
 
@@ -653,6 +685,14 @@ function bismika_render_options_page() {
                         <p class="ba-field-hint"><?php esc_html_e( 'Disables right-click, text selection, and copy shortcuts for non-admin visitors. Does not affect logged-in editors or administrators. This is a deterrent only — it cannot prevent determined copying.', 'bismika' ); ?></p>
                     </div>
 
+                    <div class="ba-field">
+                        <label class="ba-checkbox-label">
+                            <input type="checkbox" name="bismika_glossary_autolink" value="1" <?php checked( bismika_opt( 'bismika_glossary_autolink' ), 1 ); ?>>
+                            <?php esc_html_e( 'Auto-link glossary terms in post content', 'bismika' ); ?>
+                        </label>
+                        <p class="ba-field-hint"><?php esc_html_e( 'When enabled, the first occurrence of each glossary term in a post body is automatically linked to its glossary entry. Skips matches inside existing links and headings. Per-post opt-out is available in the post editor sidebar.', 'bismika' ); ?></p>
+                    </div>
+
                     <div class="ba-section-title"><?php esc_html_e( 'Analytics & tracking', 'bismika' ); ?></div>
 
                     <div class="ba-field">
@@ -661,12 +701,16 @@ function bismika_render_options_page() {
                         <p class="ba-field-hint"><?php esc_html_e( 'Enter a GA4 Measurement ID (G-...) or a GTM Container ID (GTM-...). The appropriate tracking snippet is injected into <head> automatically. Leave blank to disable.', 'bismika' ); ?></p>
                     </div>
 
-                    <div class="ba-section-title"><?php esc_html_e( 'Custom <head> code', 'bismika' ); ?></div>
+                    <div class="ba-section-title"><?php esc_html_e( 'Custom &lt;head&gt; code', 'bismika' ); ?></div>
 
                     <div class="ba-field">
-                        <label for="bismika_head_code"><?php esc_html_e( 'Additional <head> code', 'bismika' ); ?></label>
+                        <label for="bismika_head_code"><?php esc_html_e( 'Additional &lt;head&gt; code', 'bismika' ); ?></label>
+                        <div class="ba-field-warning" style="display:flex;align-items:flex-start;gap:8px;background:#fff8e1;border:1px solid #f9a825;border-radius:3px;padding:10px 12px;margin-bottom:10px;font-size:0.8rem;color:#5d4037;">
+                            <span style="flex-shrink:0;font-size:1rem;" aria-hidden="true">⚠️</span>
+                            <span><?php esc_html_e( 'This field injects raw HTML directly into every page. Only administrators with the edit_theme_options capability can save here. Do not paste code from untrusted sources — malicious scripts entered here will execute for all visitors.', 'bismika' ); ?></span>
+                        </div>
                         <textarea id="bismika_head_code" name="bismika_head_code" rows="5" style="font-family:monospace;font-size:0.75rem;"><?php echo esc_textarea( bismika_opt( 'bismika_head_code' ) ); ?></textarea>
-                        <p class="ba-field-hint"><?php esc_html_e( 'Raw HTML injected inside <head> on every page. Use for site verification tags, custom meta tags, or third-party scripts. Leave blank if not needed.', 'bismika' ); ?></p>
+                        <p class="ba-field-hint"><?php esc_html_e( 'Accepts &lt;script&gt;, &lt;style&gt;, &lt;meta&gt;, and &lt;link&gt; tags. Use for site verification tags, custom meta tags, or third-party snippets. Leave blank if not needed.', 'bismika' ); ?></p>
                     </div>
 
                     <div class="ba-section-title"><?php esc_html_e( 'Reset', 'bismika' ); ?></div>

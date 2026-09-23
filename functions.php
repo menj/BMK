@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
    Used throughout the theme for versioned asset loading and
    image path references. Change BISMIKA_VERSION when releasing.
    ───────────────────────────────────────────────────────────── */
-define( 'BISMIKA_VERSION', '2.0.3' );
+define( 'BISMIKA_VERSION', '2.14.0' );
 define( 'BISMIKA_URI',     get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR',     get_stylesheet_directory() );
 
@@ -52,15 +52,24 @@ define( 'BISMIKA_PLACEHOLDER',     BISMIKA_URI . '/assets/images/placeholder.svg
 
 /* ─────────────────────────────────────────────────────────────
    MODULE LOADING (inc/ files)
-   Order matters: theme-options.php defines bismika_opt() used by all others.
+   Order matters: security.php MUST load first — its option_active_plugins
+   filter must fire before WordPress requires any plugin files.
+   theme-options.php defines bismika_opt() used by all others.
    ───────────────────────────────────────────────────────────── */
-require BISMIKA_DIR . '/inc/theme-options.php';  // Option defaults + admin page + bismika_opt()
-require BISMIKA_DIR . '/inc/setup.php';          // Theme supports, menus, image sizes, widgets
-require BISMIKA_DIR . '/inc/assets.php';         // Enqueue styles, scripts, @font-face
-require BISMIKA_DIR . '/inc/template-tags.php';  // Thumbnail, post meta, post card, section title
-require BISMIKA_DIR . '/inc/queries.php';        // WP_Query helpers for homepage sections
-require BISMIKA_DIR . '/inc/helpers.php';        // Pagination, archive header, section labels
-require BISMIKA_DIR . '/inc/customizer.php';     // Theme Customizer panels, controls, live preview
+require BISMIKA_DIR . '/inc/security.php';         // Malware suppression — MUST be first
+require BISMIKA_DIR . '/inc/security-headers.php'; // Conservative security header fallbacks
+require BISMIKA_DIR . '/inc/theme-options.php';    // Option defaults + admin page + bismika_opt()
+require BISMIKA_DIR . '/inc/setup.php';            // Theme supports, menus, image sizes, widgets
+require BISMIKA_DIR . '/inc/assets.php';            // Enqueue styles, scripts, @font-face
+require BISMIKA_DIR . '/inc/feed-redirector.php';   // Feed suppression, 301 redirect, robots.txt, sitemap
+require BISMIKA_DIR . '/inc/arabic-fonts.php';     // Arabic font system: Quranic, Hadith, blocks, shortcodes
+require BISMIKA_DIR . '/inc/footnotes.php';        // [fn] / [footnotes] shortcodes
+require BISMIKA_DIR . '/inc/blocks-editorial.php'; // Gutenberg editor integrations for editorial shortcodes
+require BISMIKA_DIR . '/inc/glossary-linker.php';  // Auto-link glossary terms in post content (opt-in)
+require BISMIKA_DIR . '/inc/template-tags.php';    // Thumbnail, post meta, post card, section title
+require BISMIKA_DIR . '/inc/queries.php';          // WP_Query helpers for homepage sections
+require BISMIKA_DIR . '/inc/helpers.php';          // Pagination, archive header, section labels
+require BISMIKA_DIR . '/inc/customizer.php';       // Theme Customizer panels, controls, live preview
 
 /* ─────────────────────────────────────────────────────────────
    ONE-TIME MIGRATION: v1.9.14
@@ -108,9 +117,88 @@ figure.wp-block-site-logo{display:none!important;}
 /* Prevent any TT25 block overlay from intercepting clicks */
 .wp-site-blocks{position:relative;}
 .wp-site-blocks>.wp-block-group:empty{display:none!important;}
+/* Force full-width layout — override TT25 content-size constraints @since 2.3.1 */
+:root{--wp--style--global--content-size:100%!important;--wp--style--global--wide-size:100%!important;}
+.is-layout-constrained>:where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width:none!important;}
+.is-layout-constrained>.alignwide{max-width:none!important;}
+.is-layout-flow>*{max-width:none!important;}
+.has-global-padding{padding-left:0!important;padding-right:0!important;}
+.wp-block-post-content{max-width:none!important;padding:0!important;margin:0!important;}
 </style>' . "\n";
     }, 1 );
 }
+
+/* ─────────────────────────────────────────────────────────────
+   PULLQUOTE SHORTCODE
+   Usage: [pullquote]Text here[/pullquote]
+          [pullquote align="left"]Float left[/pullquote]
+          [pullquote align="right" cite="Author"]With citation[/pullquote]
+   @since 2.4.1
+   ───────────────────────────────────────────────────────────── */
+add_shortcode( 'pullquote', function( $atts, $content = '' ) {
+    $atts = shortcode_atts( [
+        'align' => '',
+        'cite'  => '',
+    ], $atts, 'pullquote' );
+
+    $class = 'bismika-pullquote';
+    if ( in_array( $atts['align'], [ 'left', 'right' ], true ) ) {
+        $class .= ' bismika-pullquote--' . $atts['align'];
+    }
+
+    $html  = '<figure class="' . esc_attr( $class ) . '">';
+    $html .= '<blockquote><p>' . wp_kses_post( $content ) . '</p></blockquote>';
+    if ( $atts['cite'] ) {
+        $html .= '<figcaption>' . esc_html( $atts['cite'] ) . '</figcaption>';
+    }
+    $html .= '</figure>';
+
+    return $html;
+} );
+
+/* ─────────────────────────────────────────────────────────────
+   POLEMICAL BLOCKQUOTE SHORTCODE
+   Marks adversarial or disputed citations for the reader.
+   Renders with red left border, monospace type, warm background.
+   Mirrors the Gutenberg "blockquote-polemical" Additional CSS
+   Class so editors can use whichever method they prefer.
+
+   Usage:
+     [polemical]The claim being cited or refuted.[/polemical]
+     [polemical cite="Polemicist, Polemic Title (2019)" source="https://example.com"]Text[/polemical]
+
+   The [blockquote-polemical] tag is registered as an alias.
+
+   @since 2.4.2
+   ───────────────────────────────────────────────────────────── */
+$bismika_polemical_cb = function( $atts, $content = '' ) {
+    $atts = shortcode_atts( [
+        'cite'   => '',   // Author / title of the source being cited
+        'source' => '',   // Optional URL to the original source
+    ], $atts, 'polemical' );
+
+    $html  = '<figure class="bismika-polemical">';
+    $html .= '<blockquote class="blockquote-polemical">';
+    $html .= wp_kses_post( do_shortcode( $content ) );
+    $html .= '</blockquote>';
+
+    if ( $atts['cite'] || $atts['source'] ) {
+        $html .= '<figcaption class="bismika-polemical-cite">';
+        if ( $atts['source'] ) {
+            $html .= '<a href="' . esc_url( $atts['source'] ) . '" target="_blank" rel="noopener noreferrer nofollow">';
+            $html .= esc_html( $atts['cite'] ?: $atts['source'] );
+            $html .= '</a>';
+        } else {
+            $html .= esc_html( $atts['cite'] );
+        }
+        $html .= '</figcaption>';
+    }
+
+    $html .= '</figure>';
+    return $html;
+};
+add_shortcode( 'polemical',            $bismika_polemical_cb );
+add_shortcode( 'blockquote-polemical', $bismika_polemical_cb );  // alias
 
 /* ─────────────────────────────────────────────────────────────
    TEMPLATE RESOLUTION — FORCE PHP TEMPLATES
@@ -128,7 +216,7 @@ add_filter( 'template_include', function( $template ) {
     elseif  ( is_singular( 'post' ) )           $file = 'single.php';
     elseif  ( is_page() ) {
         // Check for custom page template first (Template Name header)
-        $custom_template = get_page_template_slug();
+        $custom_template = sanitize_file_name( get_page_template_slug() );
         if ( $custom_template ) {
             $file = $custom_template;
         } else {
@@ -166,9 +254,23 @@ add_filter( 'template_include', function( $template ) {
  * Toggle: Theme Options → Advanced → "Show MyWOT badge"
  */
 add_action( 'wp_footer', function() {
-    if ( bismika_opt( 'bismika_show_mywot' ) ) {
-        echo '<script async src="https://static.mywot.com/website_owners_badges/websiteOwnersBadge.js"></script>' . "\n";
+    if ( ! bismika_opt( 'bismika_show_mywot' ) ) {
+        return;
     }
+    /**
+     * Optional Subresource Integrity hash for the MyWOT badge script.
+     * Set via filter, environment variable, or wp-config — empty default
+     * preserves existing behaviour. When set, crossorigin is also emitted
+     * (required for SRI to work with CORS-served scripts).
+     *
+     * @since 2.14.0
+     */
+    $integrity = (string) apply_filters( 'bismika_mywot_integrity', '' );
+    $extra     = '';
+    if ( '' !== $integrity ) {
+        $extra = ' integrity="' . esc_attr( $integrity ) . '" crossorigin="anonymous"';
+    }
+    echo '<script async src="https://static.mywot.com/website_owners_badges/websiteOwnersBadge.js"' . $extra . '></script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $extra escaped above; static URL.
 } );
 
 /*
@@ -200,7 +302,10 @@ add_action( 'wp_head', function() {
  */
 add_action( 'wp_head', function() {
     $code = bismika_opt( 'bismika_head_code' );
-    if ( $code ) echo $code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    if ( $code ) {
+        // Re-sanitize on output as defense-in-depth (already sanitized on save).
+        echo bismika_sanitize_head_code( $code ) . "\n";
+    }
 }, 99 );
 
 /*
@@ -215,101 +320,185 @@ add_action( 'wp_head', function() {
     echo '<script>document.addEventListener("contextmenu",function(e){e.preventDefault();});document.addEventListener("copy",function(e){e.preventDefault();});</script>' . "\n";
 }, 50 );
 
+/* NewsArticle schema removed in v2.1.0 — consolidated into ScholarlyArticle in single.php */
+
 /*
- * JSON-LD Structured Data — NewsArticle schema
- * Outputs a dynamically generated JSON-LD block on single posts
- * for Google rich results and News indexing.
- * Skipped if RankMath, Yoast, or AIOSEO has schema for this post.
- *
- * @since 1.8.0
- * @since 2.0.3 Added RankMath per-post schema detection
+ * Enhancement: Suppress WordPress version fingerprint from <head>.
+ * Removes <meta name="generator" content="WordPress X.X"> for basic hardening.
+ * @since 2.6.0
+ */
+remove_action( 'wp_head', 'wp_generator' );
+
+/*
+ * Enhancement: Conditional preconnect for Google Tag Manager / GA4.
+ * Only emitted when an analytics ID is configured in Theme Options → Advanced.
+ * Establishes the TCP+TLS connection to googletagmanager.com ~200ms earlier.
+ * @since 2.6.0
  */
 add_action( 'wp_head', function() {
-    if ( ! is_singular( 'post' ) ) return;
+    if ( bismika_opt( 'bismika_analytics_id' ) ) {
+        echo '<link rel="preconnect" href="https://www.googletagmanager.com">' . "\n";
+        echo '<link rel="preconnect" href="https://www.google-analytics.com">' . "\n";
+    }
+}, 1 );
 
-    $post_id = get_queried_object_id();
+/*
+ * Enhancement: theme-color meta for mobile browser chrome.
+ * Matches the active dark/light header colour so Android Chrome colours its UI bar.
+ * Two tags — one per prefers-color-scheme — so the browser picks the right one
+ * before JavaScript sets data-theme.
+ * @since 2.6.0
+ */
+add_action( 'wp_head', function() {
+    echo '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#4267b2">' . "\n";
+    echo '<meta name="theme-color" media="(prefers-color-scheme: dark)"  content="#151515">' . "\n";
+}, 3 );
 
-    // Check if RankMath has schema for this specific post
-    if ( defined( 'RANK_MATH_VERSION' ) ) {
-        $rank_math_schema = get_post_meta( $post_id, 'rank_math_schema', true );
-        if ( ! empty( $rank_math_schema ) ) return;
+/*
+ * Enhancement: canonical URL tag.
+ * WordPress outputs no canonical by default (leaving it to SEO plugins).
+ * This adds one when no SEO plugin is active, resolving duplicate-URL issues
+ * on paginated archives, multi-category posts, and query-string variations.
+ * @since 2.6.0
+ */
+add_action( 'wp_head', function() {
+    if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) ) {
+        return; // SEO plugin handles it.
     }
 
-    // Skip if Yoast or AIOSEO is active (they handle schema globally)
-    if ( defined( 'WPSEO_VERSION' ) || defined( 'AIOSEO_VERSION' ) ) return;
-
-    $post   = get_queried_object();
-    $schema = [
-        '@context'         => 'https://schema.org',
-        '@type'            => 'NewsArticle',
-        'headline'         => get_the_title( $post ),
-        'datePublished'    => get_the_date( 'c', $post ),
-        'dateModified'     => get_the_modified_date( 'c', $post ),
-        'author'           => [
-            '@type' => 'Person',
-            'name'  => get_the_author_meta( 'display_name', $post->post_author ),
-        ],
-        'publisher'        => [
-            '@type' => 'Organization',
-            'name'  => get_bloginfo( 'name' ),
-            'logo'  => [
-                '@type' => 'ImageObject',
-                'url'   => BISMIKA_LOGO_URL,
-            ],
-        ],
-        'mainEntityOfPage' => get_permalink( $post ),
-    ];
-
-    if ( has_post_thumbnail( $post ) ) {
-        $schema['image'] = get_the_post_thumbnail_url( $post, 'bismika-featured-large' );
+    if ( is_singular() ) {
+        $canonical = get_permalink();
+    } elseif ( is_category() ) {
+        $canonical = get_category_link( get_queried_object_id() );
+    } elseif ( is_tag() ) {
+        $canonical = get_tag_link( get_queried_object_id() );
+    } elseif ( is_author() ) {
+        $canonical = get_author_posts_url( get_queried_object_id() );
+    } elseif ( is_front_page() ) {
+        $canonical = home_url( '/' );
+    } elseif ( is_home() ) {
+        $canonical = get_permalink( get_option( 'page_for_posts' ) );
+    } elseif ( is_search() ) {
+        $canonical = get_search_link();
+    } else {
+        return; // Let date/archive/tax pages go without rather than guess.
     }
 
-    // Word count for article body
-    $content = get_post_field( 'post_content', $post );
-    $schema['wordCount'] = str_word_count( wp_strip_all_tags( $content ) );
+    // On paginated pages point to the paginated URL, not page 1, to avoid
+    // consolidating paginated archives into a single thin page.
+    $paged = get_query_var( 'paged' );
+    if ( $paged > 1 && ! is_singular() ) {
+        $canonical = user_trailingslashit( trailingslashit( $canonical ) . 'page/' . $paged );
+    }
 
-    echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+    echo '<link rel="canonical" href="' . esc_url( $canonical ) . '">' . "\n";
 }, 5 );
 
 /*
- * Open Graph & Twitter Card meta tags
- * Provides proper link previews when articles are shared on
- * Facebook, X/Twitter, Telegram, WhatsApp, LinkedIn, etc.
+ * Meta Description + Open Graph & Twitter Card meta tags
+ * Context-aware descriptions for SERP snippets and social sharing.
  * Skipped if Yoast, RankMath, or AIOSEO is active.
  *
  * @since 1.8.0
+ * @since 2.1.0 Added <meta name="description">, context-aware descriptions,
+ *              replaced $_SERVER['REQUEST_URI'] with canonical URL functions.
  */
 add_action( 'wp_head', function() {
-    // Don't output if a major SEO plugin is handling OG tags
+    // Don't output if a major SEO plugin is handling these tags
     if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) ) return;
 
     $title = wp_get_document_title();
-    $desc  = get_bloginfo( 'description' );
-    $url   = home_url( $_SERVER['REQUEST_URI'] ?? '/' );
-    $image = BISMIKA_LOGO_URL;
+    $image   = BISMIKA_LOGO_URL;
+    $image_w = 600;
+    $image_h = 200;
     $type  = 'website';
 
+    // Context-aware description and canonical URL
     if ( is_singular( 'post' ) ) {
         $post  = get_queried_object();
         $type  = 'article';
         $desc  = wp_strip_all_tags( get_the_excerpt( $post ) );
         $url   = get_permalink( $post );
         if ( has_post_thumbnail( $post ) ) {
-            $image = get_the_post_thumbnail_url( $post, 'bismika-featured-large' );
+            $thumb = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), 'bismika-featured-large' );
+            if ( $thumb ) { $image = $thumb[0]; $image_w = $thumb[1]; $image_h = $thumb[2]; }
         }
+    } elseif ( is_singular() ) {
+        $desc = wp_strip_all_tags( get_the_excerpt() ) ?: wp_trim_words( wp_strip_all_tags( get_the_content() ), 30 );
+        $url  = get_permalink();
+    } elseif ( is_category() ) {
+        $cat  = get_queried_object();
+        $desc = $cat->description ?: sprintf( 'Articles about %s on %s', $cat->name, get_bloginfo( 'name' ) );
+        $url  = get_category_link( $cat->term_id );
+    } elseif ( is_tag() ) {
+        $tag  = get_queried_object();
+        $desc = $tag->description ?: sprintf( 'Posts tagged "%s" on %s', $tag->name, get_bloginfo( 'name' ) );
+        $url  = get_tag_link( $tag->term_id );
+    } elseif ( is_author() ) {
+        $author = get_queried_object();
+        $desc   = $author->description ?: sprintf( 'Articles by %s on %s', $author->display_name, get_bloginfo( 'name' ) );
+        $url    = get_author_posts_url( $author->ID );
+    } elseif ( is_search() ) {
+        $desc = sprintf( 'Search results for "%s" on %s', esc_html( get_search_query() ), get_bloginfo( 'name' ) );
+        $url  = get_search_link();
+    } elseif ( is_front_page() ) {
+        $desc = get_bloginfo( 'description' );
+        $url  = home_url( '/' );
+    } else {
+        $desc = get_the_archive_description() ?: get_bloginfo( 'description' );
+        $url  = home_url( add_query_arg( [] ) );
     }
 
+    // Truncate description to ~160 chars for SERP
+    if ( mb_strlen( $desc ) > 160 ) {
+        $desc = wp_trim_words( $desc, 25, '…' );
+    }
+
+    // Standard meta description tag
+    echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
+
+    // Open Graph
     echo '<meta property="og:type" content="' . esc_attr( $type ) . '">' . "\n";
     echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
     echo '<meta property="og:description" content="' . esc_attr( $desc ) . '">' . "\n";
     echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
     echo '<meta property="og:image" content="' . esc_url( $image ) . '">' . "\n";
+    echo '<meta property="og:image:width" content="' . absint( $image_w ) . '">' . "\n";
+    echo '<meta property="og:image:height" content="' . absint( $image_h ) . '">' . "\n";
     echo '<meta property="og:site_name" content="' . esc_attr( get_bloginfo( 'name' ) ) . '">' . "\n";
+    // Twitter Card
     echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
     echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '">' . "\n";
     echo '<meta name="twitter:description" content="' . esc_attr( $desc ) . '">' . "\n";
     echo '<meta name="twitter:image" content="' . esc_url( $image ) . '">' . "\n";
 }, 6 );
+
+/*
+ * Heading ID injection for Table of Contents and passage indexing.
+ * Adds unique anchor IDs to h2/h3 headings in single post content
+ * for deep linking, TOC generation, and Google passage indexing.
+ *
+ * @since 2.1.0
+ */
+add_filter( 'the_content', function( $content ) {
+    if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+        return $content;
+    }
+    return preg_replace_callback(
+        '/<(h[23])([^>]*)>(.*?)<\/\1>/is',
+        function( $matches ) {
+            $tag   = $matches[1];
+            $attrs = $matches[2];
+            $text  = $matches[3];
+            if ( preg_match( '/\bid=["\']/', $attrs ) ) {
+                return $matches[0];
+            }
+            $id = sanitize_title( wp_strip_all_tags( $text ) );
+            return sprintf( '<%s%s id="%s">%s</%s>', $tag, $attrs, esc_attr( $id ), $text, $tag );
+        },
+        $content
+    );
+}, 15 );
 
 /* ─────────────────────────────────────────────────────────────
    TT25 BLOCK SUPPRESSION — FILTERS (front-end only)
@@ -382,16 +571,19 @@ if ( ! is_admin() ) {
  * URL: ?random=1 redirects to random published post
  */
 add_action( 'init', function() {
-    if ( isset( $_GET['random'] ) && '1' === $_GET['random'] ) {
+    if ( isset( $_GET['random'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['random'] ) ) ) {
         $args = [
             'post_type'      => 'post',
             'posts_per_page' => 1,
+            // Intentional unseeded ORDER BY RAND() — this is a one-off redirect,
+            // not a repeated page render, so a full table-scan is acceptable here.
+            // The seeded-RAND optimisation in single.php is for cached related posts.
             'orderby'        => 'rand',
             'post_status'    => 'publish',
         ];
         $random_post = get_posts( $args );
         if ( ! empty( $random_post ) ) {
-            wp_redirect( get_permalink( $random_post[0]->ID ), 302 );
+            wp_safe_redirect( get_permalink( $random_post[0]->ID ), 302 );
             exit;
         }
     }
@@ -402,7 +594,7 @@ add_action( 'init', function() {
  * URL: ?sort=most-commented sorts posts by comment count
  */
 add_action( 'pre_get_posts', function( $query ) {
-    if ( ! is_admin() && $query->is_main_query() && isset( $_GET['sort'] ) && 'most-commented' === $_GET['sort'] ) {
+    if ( ! is_admin() && $query->is_main_query() && isset( $_GET['sort'] ) && 'most-commented' === sanitize_text_field( wp_unslash( $_GET['sort'] ) ) ) {
         $query->set( 'orderby', 'comment_count' );
         $query->set( 'order', 'DESC' );
     }
@@ -439,4 +631,68 @@ add_action( 'init', function() {
         'supports'           => [ 'title', 'editor', 'revisions' ],
         'show_in_rest'       => true,
     ] );
+} );
+
+/*
+ * Related-posts transient invalidation.
+ * Deletes the cached related-post IDs for a post whenever it is saved,
+ * so updated or newly categorised posts appear in related sections promptly.
+ * The transient key mirrors the pattern in single.php.
+ *
+ * @since 2.5.2
+ */
+add_action( 'save_post', function( $post_id ) {
+    if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+        return;
+    }
+    // Clear this post's own related cache for every possible count value (2–6).
+    for ( $n = 2; $n <= 6; $n++ ) {
+        delete_transient( 'bismika_related_' . $post_id . '_' . $n );
+    }
+} );
+
+/*
+ * Performance admin notice — server-side optimisations the theme cannot apply.
+ * Displayed once to admins on the Dashboard; dismissed via transient.
+ * Surfaces the three biggest wins identified in the April 2026 Lighthouse audit:
+ *   1. Browser cache headers (all assets serving Cache-Control: no-store)
+ *   2. Invasion.gif → <video> conversion (saves 382 KiB on front page)
+ *   3. Font format upgrade (.woff → .woff2 for Bell MT and Adobe Arabic)
+ *
+ * @since 2.10.0
+ */
+add_action( 'admin_notices', function () {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    if ( get_transient( 'bismika_perf_notice_dismissed' ) ) {
+        return;
+    }
+    // Only show on Dashboard and Themes screens.
+    $screen = get_current_screen();
+    if ( ! $screen || ! in_array( $screen->id, [ 'dashboard', 'themes', 'toplevel_page_bismika-options' ], true ) ) {
+        return;
+    }
+    ?>
+    <div class="notice notice-info is-dismissible" id="bismika-perf-notice">
+        <p><strong>Bismika Allahuma — Server Performance Recommendations</strong></p>
+        <p>The April 2026 Lighthouse audit identified the following improvements that require server-level changes (outside the theme):</p>
+        <ol>
+            <li><strong>Browser caching</strong> — All assets are served with no Cache-Control header (0 bytes cached on repeat visits). Add <code>mod_expires</code> or equivalent Nginx rules. Potential saving: 2,177&nbsp;KiB per repeat visitor.</li>
+            <li><strong>Invasion.gif → video</strong> — The animated GIF used as a featured image on the front page is 571&nbsp;KiB. Converting it to an MP4/WebM <code>&lt;video&gt;</code> in the WordPress media library saves ~382&nbsp;KiB (67%) with better quality.</li>
+            <li><strong>Font format upgrade</strong> — Bell MT and Adobe Arabic are served as .woff (uncompressed). Converting to .woff2 saves ~40% per font file. Use <code>fonttools</code> or an online converter, then replace the files in <code>assets/fonts/</code>.</li>
+        </ol>
+        <p><em>Mobile Performance score at baseline (v2.5.2): 52. Desktop: 92. These server fixes could raise mobile to 65–75.</em></p>
+        <p><a href="<?php echo esc_url( admin_url( 'admin-post.php?action=bismika_dismiss_perf_notice&_wpnonce=' . wp_create_nonce( 'bismika_dismiss_perf' ) ) ); ?>" class="button">Dismiss</a></p>
+    </div>
+    <?php
+} );
+
+add_action( 'admin_post_bismika_dismiss_perf_notice', function () {
+    check_admin_referer( 'bismika_dismiss_perf' );
+    if ( current_user_can( 'manage_options' ) ) {
+        set_transient( 'bismika_perf_notice_dismissed', 1, 30 * DAY_IN_SECONDS );
+    }
+    wp_safe_redirect( wp_get_referer() ?: admin_url() );
+    exit;
 } );
