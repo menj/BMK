@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
    Used throughout the theme for versioned asset loading and
    image path references. Change BISMIKA_VERSION when releasing.
    ───────────────────────────────────────────────────────────── */
-define( 'BISMIKA_VERSION', '2.14.0' );
+define( 'BISMIKA_VERSION', '2.14.1' );
 define( 'BISMIKA_URI',     get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR',     get_stylesheet_directory() );
 

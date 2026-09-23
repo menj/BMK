@@ -249,10 +249,9 @@ body {
 
     /* Post pagination links */
     .bismika-comments-area .nav-links a,
-    .page-numbers,
-    .page-numbers a {
-        min-width: 48px;
-        min-height: 48px;
+    .bismika-pagination .page-numbers {
+        min-width: 44px;
+        min-height: 44px;
         display: inline-flex;
         align-items: center;
         justify-content: center;

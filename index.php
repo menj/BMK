@@ -16,11 +16,7 @@
         <?php get_template_part( 'template-parts/post-card' ); ?>
     <?php endwhile; ?>
     </div>
-    <?php the_posts_pagination( [
-        'mid_size'  => 2,
-        'prev_text' => '&larr; ' . __( 'Previous', 'bismika' ),
-        'next_text' => __( 'Next', 'bismika' ) . ' &rarr;',
-    ] ); ?>
+    <?php bismika_pagination(); ?>
 <?php else : ?>
     <p><?php esc_html_e( 'No posts found.', 'bismika' ); ?></p>
 <?php endif; ?>

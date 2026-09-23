@@ -33,10 +33,12 @@ function bismika_should_output_schema() {
  * Print archive pagination links.
  *
  * Uses WordPress's the_posts_pagination() with mid_size=2 for compact display.
- * Styled by main.css .page-numbers rules.
+ * Output: <nav class="navigation bismika-pagination"><div class="nav-links">
+ * with each link/span carrying .page-numbers. Styled in main.css (PAGINATION).
  */
 function bismika_pagination() {
     the_posts_pagination( [
+        'class'     => 'bismika-pagination',
         'mid_size'  => 2,
         'prev_text' => '&larr; ' . __( 'Previous', 'bismika' ),
         'next_text' => __( 'Next', 'bismika' ) . ' &rarr;',

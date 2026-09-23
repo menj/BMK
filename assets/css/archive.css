@@ -236,53 +236,6 @@
 }
 
 /* ============================================================
-   PAGINATION
-   ============================================================ */
-
-.bismika-pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 40px;
-    padding-top: 24px;
-    border-top: 1px solid var(--bm-border);
-}
-.bismika-pagination a,
-.bismika-pagination span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 40px;
-    height: 40px;
-    font-family: var(--bm-font-sans);
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid var(--bm-border);
-    border-radius: 4px;
-    transition: all .2s ease;
-}
-.bismika-pagination a {
-    color: var(--bm-dark);
-    background: var(--bm-white);
-}
-.bismika-pagination a:hover {
-    background: var(--bm-primary);
-    border-color: var(--bm-primary);
-    color: #fff;
-}
-.bismika-pagination span.current {
-    background: var(--bm-primary);
-    border-color: var(--bm-primary);
-    color: #fff;
-}
-.bismika-pagination span.dots {
-    border-color: transparent;
-    color: var(--bm-text);
-}
-
-/* ============================================================
    INFINITE SCROLL
    ============================================================ */
 

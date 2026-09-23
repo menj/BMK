@@ -7,7 +7,7 @@
  * Selectors match the theme's PHP output:
  *   Container:  .bismika-grid, .bismika-archive-main
  *   Items:      .bismika-post-card
- *   Next link:  .page-numbers .next  (rendered by bismika_pagination())
+ *   Next link:  .bismika-pagination .next  (rendered by bismika_pagination())
  *
  * imagesLoaded fires after each page append to prevent grid layout
  * jumping before images have sized themselves.
@@ -58,14 +58,14 @@
         // Require InfiniteScroll and a visible "next page" link
         if ( typeof InfiniteScroll === 'undefined' ) return;
 
-        var nextLink = document.querySelector( '.page-numbers .next' );
+        var nextLink = document.querySelector( '.bismika-pagination .next' );
         if ( ! nextLink ) return;   // single-page result — nothing to scroll
 
         showLoader( grid );
 
         var infScroll = new InfiniteScroll( grid, {
             // Path: href of the pagination "next" link
-            path:      '.page-numbers .next',
+            path:      '.bismika-pagination .next',
             // Selector for the items to append from each loaded page
             append:    '.bismika-post-card',
             // Don't use InfiniteScroll's built-in history (keeps URL clean)
@@ -117,7 +117,7 @@
         } );
 
         // Hide the static pagination once InfiniteScroll is active
-        var pagination = document.querySelector( '.page-numbers' );
+        var pagination = document.querySelector( '.bismika-pagination' );
         if ( pagination ) pagination.style.display = 'none';
     }
 

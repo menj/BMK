@@ -6,6 +6,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.14.1] — Pagination fix — 2026-09-24
+
+### Fixed
+
+- **Archive pagination rendered as a vertical list of bare links.** CSS treated
+  `.page-numbers` as a wrapper, but WordPress puts that class on each item, so
+  every link became its own flex block with 20px top padding. Rules now target
+  `nav.bismika-pagination > .nav-links` (flex row) and `.page-numbers` items
+  (boxed, 38px, `--bm-primary` for current/hover, visible focus ring).
+- **`bismika_pagination()`** now passes `class => 'bismika-pagination'`;
+  `index.php` uses the helper instead of a duplicate call.
+- **Infinite scroll** (`bismika-scroll.js`) looked for `.page-numbers .next`,
+  which never matches; now `.bismika-pagination .next`, and it hides the whole
+  nav rather than only the first number.
+- Removed the dead `.bismika-pagination` block from `archive.css` and the stray
+  font override in `main.css`; dark-mode and mobile touch-target rules retargeted.
+
+---
+
 ## [2.14.0] — Hardening and editorial extensions — 2026-05-09
 
 ### Added
