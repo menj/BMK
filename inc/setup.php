@@ -29,8 +29,9 @@ function bismika_setup() {
     load_theme_textdomain( 'bismika', BISMIKA_DIR . '/languages' );
 
     /* ── CRITICAL: Disable block/FSE templates from parent TT25 ──
-     * Without this, TT25 renders its own header/footer/tagline
-     * via the block template system alongside our PHP templates. */
+     * WordPress then resolves this theme's PHP templates through the normal
+     * template hierarchy, and a template saved in the Site Editor can never
+     * shadow them. TT25's theme.json settings (presets, layout) still apply. */
     remove_theme_support( 'block-templates' );
 
     /* ── Standard WordPress theme supports ──────────────────── */
@@ -66,14 +67,9 @@ function bismika_setup() {
         'footer_pages'     => __( 'Footer Pages (Right Column)', 'bismika' ),
     ] );
 
-    /* ── Editor color palette ───────────────────────────────── */
-    add_theme_support( 'editor-color-palette', [
-        [ 'name' => 'Accent blue', 'slug' => 'bismika-accent', 'color' => '#4267b2' ],
-        [ 'name' => 'Dark navy',   'slug' => 'bismika-dark',   'color' => '#15274c' ],
-        [ 'name' => 'Light',       'slug' => 'bismika-light',  'color' => '#f0f3f9' ],
-        [ 'name' => 'Body text',   'slug' => 'bismika-text',   'color' => '#5d6983' ],
-        [ 'name' => 'White',       'slug' => 'bismika-white',  'color' => '#ffffff' ],
-    ] );
+    /* Editor colour palette, font families and root styles live in theme.json
+     * (a parent theme.json overrides add_theme_support( 'editor-color-palette' )).
+     * Customizer brand colours are synced into it — see inc/customizer.php. */
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -176,3 +172,41 @@ add_filter( 'body_class', function( $c ) {
     if ( is_front_page() ) $c[] = 'bismika-home';
     return $c;
 } );
+
+/* ─────────────────────────────────────────────────────────────
+   SITE EDITOR SCOPE
+   TT25 makes WordPress treat this as a block theme, so Appearance → Editor
+   offers TT25's templates and template parts. None of them render here (the
+   PHP templates are authoritative and block-templates support is removed),
+   and the header/footer parts 404. Point the menu at the part that does
+   apply — synced patterns — and route other Site Editor screens there.
+   Return false from 'bismika_limit_site_editor' to restore the full editor.
+   @since 2.15.0
+   ───────────────────────────────────────────────────────────── */
+add_action( 'admin_menu', 'bismika_site_editor_menu', 99 );
+function bismika_site_editor_menu() {
+    global $submenu;
+    if ( ! apply_filters( 'bismika_limit_site_editor', true ) || empty( $submenu['themes.php'] ) ) {
+        return;
+    }
+    foreach ( $submenu['themes.php'] as $i => $item ) {
+        if ( isset( $item[2] ) && 'site-editor.php' === $item[2] ) {
+            $submenu['themes.php'][ $i ][0] = _x( 'Patterns', 'patterns menu item' );
+            $submenu['themes.php'][ $i ][2] = 'site-editor.php?p=/pattern';
+        }
+    }
+}
+
+add_action( 'load-site-editor.php', 'bismika_site_editor_redirect' );
+function bismika_site_editor_redirect() {
+    if ( ! apply_filters( 'bismika_limit_site_editor', true ) ) {
+        return;
+    }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing.
+    $path = isset( $_GET['p'] ) ? sanitize_text_field( wp_unslash( $_GET['p'] ) ) : '';
+    if ( 0 === strpos( $path, '/pattern' ) || 0 === strpos( $path, '/wp_block' ) ) {
+        return;
+    }
+    wp_safe_redirect( admin_url( 'site-editor.php?p=/pattern' ) );
+    exit;
+}

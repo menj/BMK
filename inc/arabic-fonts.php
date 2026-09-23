@@ -373,7 +373,7 @@ function bismika_register_arabic_blocks() {
 
     /* ── Quran Verse block ───────────────────────────────────── */
     register_block_type( 'bismika/quran-verse', [
-        'api_version'     => 2,
+        'api_version'     => 3,
         'title'           => __( 'Quranic Verse', 'bismika' ),
         'description'     => __( 'A Quranic verse in the KFGQPC Hafs Uthmanic Script font, with optional verse reference.', 'bismika' ),
         'category'        => 'bismika-arabic',
@@ -406,7 +406,7 @@ function bismika_register_arabic_blocks() {
 
     /* ── Hadith / Citation block ─────────────────────────────── */
     register_block_type( 'bismika/hadith-text', [
-        'api_version'     => 2,
+        'api_version'     => 3,
         'title'           => __( 'Hadith / Arabic Citation', 'bismika' ),
         'description'     => __( 'A hadith or scholarly Arabic citation in Noto Naskh Arabic, with optional source reference.', 'bismika' ),
         'category'        => 'bismika-arabic',
@@ -516,7 +516,7 @@ function bismika_enqueue_arabic_block_assets() {
     wp_enqueue_script(
         'bismika-blocks-arabic',
         BISMIKA_URI . '/assets/js/blocks-arabic.js',
-        [ 'wp-blocks', 'wp-element', 'wp-editor', 'wp-components', 'wp-i18n', 'wp-block-editor' ],
+        [ 'wp-blocks', 'wp-element', 'wp-components', 'wp-i18n', 'wp-block-editor' ],
         BISMIKA_VERSION,
         true
     );
@@ -536,18 +536,26 @@ function bismika_enqueue_arabic_block_assets() {
             'fontWeightLabel'   => __( 'Font weight', 'bismika' ),
         ],
     ] );
+}
 
+/*
+ * Arabic block styles + fonts inside the (iframed) editor canvas.
+ * Previously enqueued on enqueue_block_editor_assets with a dependency on
+ * the front-end-only 'bismika-main' handle, so it silently never loaded.
+ * @since 2.15.0
+ */
+add_action( 'enqueue_block_assets', 'bismika_enqueue_arabic_editor_canvas_styles' );
+function bismika_enqueue_arabic_editor_canvas_styles() {
+    if ( ! is_admin() ) {
+        return;
+    }
     wp_enqueue_style(
         'bismika-blocks-arabic-editor',
         BISMIKA_URI . '/assets/css/blocks-arabic.css',
-        [ 'bismika-main' ],
+        [],
         BISMIKA_VERSION
     );
-
-    // Also inject @font-face into the editor iframe so live preview works
-    wp_add_inline_style( 'bismika-blocks-arabic-editor',
-        bismika_arabic_font_face_css()
-    );
+    wp_add_inline_style( 'bismika-blocks-arabic-editor', bismika_arabic_font_face_css() );
 }
 
 add_action( 'wp_enqueue_scripts', 'bismika_register_arabic_block_style' );

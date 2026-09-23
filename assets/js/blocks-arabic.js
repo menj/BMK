@@ -40,6 +40,7 @@
        BLOCK 1 — bismika/quran-verse
        ================================================================ */
     blocks.registerBlockType( 'bismika/quran-verse', {
+        apiVersion: 3,
         title:       __( 'Quranic Verse', 'bismika' ),
         description: __( 'A Quranic verse in the KFGQPC Hafs Uthmanic Script font.', 'bismika' ),
         category:    'bismika-arabic',
@@ -122,6 +123,7 @@
        BLOCK 2 — bismika/hadith-text
        ================================================================ */
     blocks.registerBlockType( 'bismika/hadith-text', {
+        apiVersion: 3,
         title:       __( 'Hadith / Arabic Citation', 'bismika' ),
         description: __( 'A hadith or scholarly Arabic citation in Noto Naskh Arabic.', 'bismika' ),
         category:    'bismika-arabic',

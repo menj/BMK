@@ -9,9 +9,8 @@
  * This file performs the following:
  *   1. Defines theme constants (version, URIs, image paths)
  *   2. Loads all inc/ modules in dependency order
- *   3. Suppresses TT25 block output on the front-end (3 layers)
- *   4. Forces PHP template resolution via template_include filter
- *   5. Registers runtime hooks (analytics, copy protection, head code, MyWOT)
+ *   3. Keeps the front page on home.php when it lists latest posts
+ *   4. Registers runtime hooks (analytics, copy protection, head code, MyWOT)
  *
  * IMPORTANT: theme-options.php MUST load first because it defines
  * bismika_opt() which is used by assets.php, queries.php, and hooks below.
@@ -22,6 +21,8 @@
  * @since   1.5.0 Category assignments via Theme Options
  * @since   1.5.1 Full code annotation pass; applied v1.4.1/v1.4.2 fixes
  * @since   1.8.0 JSON-LD, OG meta, font preloading, dark mode, share bar, progress bar
+ * @since   2.15.0 Removed TT25 suppression CSS and forced template router;
+ *                 parent integration now lives in theme.json + inc/assets.php
  */
 
 /* Security: prevent direct file access */
@@ -32,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
    Used throughout the theme for versioned asset loading and
    image path references. Change BISMIKA_VERSION when releasing.
    ───────────────────────────────────────────────────────────── */
-define( 'BISMIKA_VERSION', '2.14.1' );
+define( 'BISMIKA_VERSION', '2.15.0' );
 define( 'BISMIKA_URI',     get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR',     get_stylesheet_directory() );
 
@@ -88,45 +89,6 @@ add_action( 'admin_init', function () {
     }
     update_option( 'bismika_migrated_193', true );
 }, 5 );
-
-/* ─────────────────────────────────────────────────────────────
-   TT25 BLOCK OUTPUT SUPPRESSION — NUCLEAR CSS
-   Hides any block output (logo, title, tagline, header, footer)
-   that TT25 might inject alongside our PHP templates.
-   Front-end only — never inject in wp-admin.
-   ───────────────────────────────────────────────────────────── */
-if ( ! is_admin() ) {
-    add_action( 'wp_head', function() {
-        echo '<style>
-/* Nuclear hide: TT25 block elements that leak through to front-end */
-.wp-block-site-logo{display:none!important;}
-figure.wp-block-site-logo{display:none!important;}
-.wp-site-blocks .wp-block-site-logo{display:none!important;}
-.wp-site-blocks .wp-block-site-title{display:none!important;}
-.wp-site-blocks .wp-block-site-tagline{display:none!important;}
-.wp-site-blocks > .wp-block-template-part{display:none!important;}
-/* Hide TT25 block header/footer but NOT our PHP header/footer */
-.wp-site-blocks > header:not(.bismika-header){display:none!important;}
-.wp-site-blocks > footer:not(.bismika-footer){display:none!important;}
-.wp-block-template-part header:not(.bismika-header){display:none!important;}
-.wp-block-template-part footer:not(.bismika-footer){display:none!important;}
-/* Ensure our header is never hidden and always clickable */
-.bismika-header{display:block!important;visibility:visible!important;position:relative;z-index:100;}
-.bismika-primary-nav{position:relative;z-index:101;}
-.bismika-footer{display:block!important;visibility:visible!important;}
-/* Prevent any TT25 block overlay from intercepting clicks */
-.wp-site-blocks{position:relative;}
-.wp-site-blocks>.wp-block-group:empty{display:none!important;}
-/* Force full-width layout — override TT25 content-size constraints @since 2.3.1 */
-:root{--wp--style--global--content-size:100%!important;--wp--style--global--wide-size:100%!important;}
-.is-layout-constrained>:where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width:none!important;}
-.is-layout-constrained>.alignwide{max-width:none!important;}
-.is-layout-flow>*{max-width:none!important;}
-.has-global-padding{padding-left:0!important;padding-right:0!important;}
-.wp-block-post-content{max-width:none!important;padding:0!important;margin:0!important;}
-</style>' . "\n";
-    }, 1 );
-}
 
 /* ─────────────────────────────────────────────────────────────
    PULLQUOTE SHORTCODE
@@ -201,47 +163,18 @@ add_shortcode( 'polemical',            $bismika_polemical_cb );
 add_shortcode( 'blockquote-polemical', $bismika_polemical_cb );  // alias
 
 /* ─────────────────────────────────────────────────────────────
-   TEMPLATE RESOLUTION — FORCE PHP TEMPLATES
-   template_include fires after ALL template hierarchy resolution.
-   At priority 99, this guarantees our PHP files win regardless
-   of block_template_hierarchy or any other TT25 interference.
+   TEMPLATE RESOLUTION
+   With 'block-templates' support removed (inc/setup.php), WordPress's own
+   template hierarchy resolves this theme's PHP templates — including
+   category-{slug}.php-style overrides, plugin template_include filters and
+   custom post types. The one intentional deviation kept from earlier
+   versions: front-page.php (the portal) is used only when a static front
+   page is set; a "latest posts" front page uses home.php.
+   @since 2.15.0 Replaces the priority-99 template_include router.
    ───────────────────────────────────────────────────────────── */
-add_filter( 'template_include', function( $template ) {
-    $dir = BISMIKA_DIR;
-
-    // Map WordPress template conditions to our PHP template files.
-    // Order matters: is_front_page() must come before is_home().
-    if      ( is_front_page() && ! is_home() )  $file = 'front-page.php';
-    elseif  ( is_home() )                       $file = 'home.php';
-    elseif  ( is_singular( 'post' ) )           $file = 'single.php';
-    elseif  ( is_page() ) {
-        // Check for custom page template first (Template Name header)
-        $custom_template = sanitize_file_name( get_page_template_slug() );
-        if ( $custom_template ) {
-            $file = $custom_template;
-        } else {
-            // Try page-{slug}.php convention
-            $page = get_queried_object();
-            $slug_template = 'page-' . $page->post_name . '.php';
-            if ( file_exists( $dir . '/' . $slug_template ) ) {
-                $file = $slug_template;
-            } else {
-                $file = 'page.php';
-            }
-        }
-    }
-    elseif  ( is_category() )                   $file = 'category.php';
-    elseif  ( is_tag() )                        $file = 'tag.php';
-    elseif  ( is_author() )                     $file = 'author.php';
-    elseif  ( is_date() )                       $file = 'date.php';
-    elseif  ( is_search() )                     $file = 'search.php';
-    elseif  ( is_404() )                        $file = '404.php';
-    elseif  ( is_archive() )                    $file = 'archive.php';
-    else                                        $file = 'index.php';
-
-    $path = $dir . '/' . $file;
-    return file_exists( $path ) ? $path : $template;
-}, 99 );
+add_filter( 'frontpage_template', function ( $template ) {
+    return is_home() ? '' : $template;
+} );
 
 /* ─────────────────────────────────────────────────────────────
    RUNTIME HOOKS — Features controlled by Theme Options

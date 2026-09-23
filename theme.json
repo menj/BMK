@@ -1,10 +1,46 @@
 {
-    "$schema": "https://schemas.wp.org/trunk/theme.json",
+    "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
     "version": 3,
     "settings": {
+        "useRootPaddingAwareAlignments": false,
         "layout": {
             "contentSize": "100%",
             "wideSize": "100%"
+        },
+        "color": {
+            "palette": [
+                { "slug": "bismika-accent", "name": "Accent blue", "color": "#4267b2" },
+                { "slug": "bismika-dark",   "name": "Dark navy",   "color": "#15274c" },
+                { "slug": "bismika-light",  "name": "Light",       "color": "#f0f3f9" },
+                { "slug": "bismika-text",   "name": "Body text",   "color": "#5d6983" },
+                { "slug": "bismika-white",  "name": "White",       "color": "#ffffff" },
+                { "slug": "bismika-red",    "name": "Polemic red", "color": "#be1622" }
+            ]
+        },
+        "typography": {
+            "fontFamilies": [
+                { "slug": "body",    "name": "Georgia (body)",        "fontFamily": "Georgia, \"Times New Roman\", serif" },
+                { "slug": "heading", "name": "Bell MT (headings)",    "fontFamily": "\"Bell MT\", Georgia, serif" },
+                { "slug": "sans",    "name": "Montserrat (interface)", "fontFamily": "Montserrat, Arial, sans-serif" },
+                { "slug": "arabic",  "name": "Noto Naskh Arabic",     "fontFamily": "\"Noto Naskh Arabic\", \"Adobe Arabic Regular\", serif" }
+            ]
+        }
+    },
+    "styles": {
+        "color": {
+            "background": "var:preset|color|bismika-white",
+            "text": "var:preset|color|bismika-text"
+        },
+        "spacing": {
+            "blockGap": "1.5rem",
+            "padding": { "top": "0px", "right": "0px", "bottom": "0px", "left": "0px" }
+        },
+        "typography": {
+            "fontFamily": "var:preset|font-family|body",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "lineHeight": "1.7"
         }
     }
 }

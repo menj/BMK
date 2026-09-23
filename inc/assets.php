@@ -3,8 +3,8 @@
  * inc/assets.php — Enqueue styles, scripts, and inject @font-face declarations.
  *
  * This file handles all front-end asset loading:
- *   1. Parent (TT25) stylesheet
- *   2. Child theme main.css
+ *   1. TT25 integration (global styles filter, late block-style hoisting)
+ *   2. Child theme main.css (after the parent's own stylesheet)
  *   3. @font-face declarations for bundled fonts (Bell MT, Adobe Arabic)
  *   4. Logo transparency inline styles (prevents TT25 white bg)
  *   5. Theme JavaScript (sticky header, mobile nav, etc.)
@@ -19,6 +19,7 @@
  * @since   1.0.0
  * @since   1.4.1 Added wp_dequeue_style for TT25 global styles
  * @since   1.5.1 Full annotation pass
+ * @since   2.15.0 Plays with TT25 instead of dequeuing its global styles
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -58,39 +59,71 @@ function bismika_resource_hints() {
     // lookups to every page load regardless of whether the user shares anything.
 }
 
+/*
+ * ── Twenty Twenty-Five integration ───────────────────────────
+ * This is a classic (PHP-template) child of a block parent. Rather than
+ * dequeuing the parent's global styles wholesale — which also dropped the
+ * block-editor presets (colours, font sizes), core layout rules
+ * (.is-layout-flex etc.), Customizer "Additional CSS" (merged into
+ * global-styles for block-parent themes) and anything plugins attach to the
+ * `global-styles` handle — we keep WordPress's pipeline intact and only
+ * remove the parent's *visual* element/block styling. Root-level values are
+ * set to the brand in theme.json.
+ *
+ * @since 2.15.0
+ */
+add_filter( 'wp_theme_json_get_style_nodes', 'bismika_filter_parent_style_nodes' );
+function bismika_filter_parent_style_nodes( $nodes ) {
+    // Keep the root node: it carries layout rules, block gap and the brand
+    // root values from theme.json. Drop element (h1, link, button…) and
+    // block nodes, which would otherwise impose TT25's typography.
+    return array_values( array_filter( $nodes, static function ( $node ) {
+        return isset( $node['selector'] ) && 'body' === $node['selector'];
+    } ) );
+}
+
+/*
+ * Late block styles → <head>.
+ * Our templates are PHP, so blocks render after wp_head and WordPress prints
+ * their CSS mid-body (a flash of unstyled content). WordPress 6.9+ solves this
+ * for classic themes by buffering the template and hoisting those styles into
+ * <head>; because TT25 makes WordPress treat this theme as a block theme, that
+ * mechanism is not switched on automatically, so opt in with core's own hooks.
+ *
+ * @since 2.15.0
+ */
+add_action( 'after_setup_theme', 'bismika_hoist_block_styles' );
+function bismika_hoist_block_styles() {
+    if ( is_admin() || ! function_exists( 'wp_hoist_late_printed_styles' ) ) {
+        return;
+    }
+    add_filter( 'wp_should_output_buffer_template_for_enhancement', '__return_true', 0 );
+    add_action( 'wp_template_enhancement_output_buffer_started', 'wp_hoist_late_printed_styles' );
+}
+
 add_action( 'wp_enqueue_scripts', 'bismika_enqueue_assets' );
 function bismika_enqueue_assets() {
 
-    /* ── Dequeue TT25 global styles ─────────────────────────────
-     * TT25 injects wp-global-styles and global-styles which override
-     * our CSS variables and font declarations. Removing them ensures
-     * our main.css has full control over the front-end appearance.
-     * Added in v1.4.1 to fix style leakage issues.
+    /* ── Parent stylesheet ───────────────────────────────────
+     * TT25 enqueues its own style (minified, inlined, via the pluggable
+     * twentytwentyfive_enqueue_styles()). Let it do so first rather than
+     * re-registering its handle with different arguments, then load after it.
+     * No hard dependency is declared if the parent's handle is absent, so a
+     * site that unplugs the parent function never loses main.css.
      */
-    wp_dequeue_style( 'wp-global-styles' );
-    wp_dequeue_style( 'global-styles' );
-
-    /* ── Parent theme stylesheet ──────────────────────────────── */
-    wp_enqueue_style(
-        'twentytwentyfive-style',
-        get_template_directory_uri() . '/style.css',
-        [],
-        wp_get_theme( 'twentytwentyfive' )->get( 'Version' )
-    );
+    if ( function_exists( 'twentytwentyfive_enqueue_styles' ) && ! wp_style_is( 'twentytwentyfive-style', 'registered' ) ) {
+        twentytwentyfive_enqueue_styles();
+    }
+    $parent = wp_style_is( 'twentytwentyfive-style', 'registered' ) ? [ 'twentytwentyfive-style' ] : [];
 
     /* ── Main theme stylesheet ────────────────────────────────
-     * Full theme CSS — all selectors, variables, and dark mode rules.
-     * The modular split introduced in v2.2.0 was incomplete (446 selectors
-     * never ported), causing widespread styling failures. Restored in v2.2.2.
-     * Core Web Vitals gains are preserved via: critical CSS inline, font
-     * preloading, script defer, and conditional page-specific supplements.
      * @since 1.0.0
      * @since 2.2.2 Restored after incomplete modular split in 2.2.0
      */
     wp_enqueue_style(
         'bismika-main',
         BISMIKA_URI . '/assets/css/main.css',
-        [ 'twentytwentyfive-style' ],
+        $parent,
         BISMIKA_VERSION
     );
 
@@ -296,10 +329,24 @@ function bismika_enqueue_editor_assets() {
         BISMIKA_VERSION,
         true
     );
+}
+
+/*
+ * Editor canvas CSS. The post editor renders content in an iframe; styles
+ * enqueued on enqueue_block_editor_assets only reach the outer admin frame,
+ * so canvas styles belong on enqueue_block_assets (admin side only here —
+ * the front end already has main.css/single.css).
+ * @since 2.15.0
+ */
+add_action( 'enqueue_block_assets', 'bismika_enqueue_editor_canvas_styles' );
+function bismika_enqueue_editor_canvas_styles() {
+    if ( ! is_admin() ) {
+        return;
+    }
     wp_enqueue_style(
         'bismika-editor',
         BISMIKA_URI . '/assets/css/editor.css',
-        [ 'wp-edit-blocks' ],
+        [],
         BISMIKA_VERSION
     );
 }

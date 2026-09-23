@@ -4,7 +4,7 @@ Tags: news, magazine, editorial, custom-colors, custom-menu, featured-images, rt
 Requires at least: 6.7
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.14.1
+Stable tag: 2.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -147,6 +147,9 @@ the filesystem is required for full remediation.
 
 == Upgrade Notice ==
 
+= 2.15.0 =
+Twenty Twenty-Five integration. Fixes the "bismika-blocks-arabic-editor ... dependencies that are not registered" notice (WordPress 6.9.1+) and the "wp-editor" notice on the Widgets screen. Customizer Additional CSS and block-editor colours/font sizes now reach the front end. Appearance → Editor becomes Appearance → Patterns. No database migration required; clear any page cache after updating.
+
 = 2.14.0 =
 Hardening + editorial extensions. Adds conservative security headers (skipped if your server already sets them), [fn]/[footnotes] shortcodes, opt-in glossary auto-linker, MyWOT Subresource Integrity filter, Theme Options audit log, SECURITY.md, and a phpcs ruleset. No database migration or cache clear required.
 
@@ -204,6 +207,14 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 2.15.0 =
+* Fixed: "bismika-blocks-arabic-editor was enqueued with dependencies that are not registered: bismika-main" notice; the Arabic block styles now actually load in the editor.
+* Fixed: "wp-editor script should not be enqueued together with the new widgets editor" notice.
+* Fixed: Customizer Additional CSS and block-editor presets (palette colours, font sizes, Buttons/Columns layout) were dropped on the front end.
+* Changed: parent theme integration via theme.json and WordPress's own hooks instead of dequeuing global styles, override CSS and a forced template router.
+* Changed: block CSS is output in <head> (WordPress 6.9+), editor styles load inside the editor canvas, custom blocks use block API v3.
+* Changed: Appearance → Editor now opens Patterns (filter bismika_limit_site_editor to restore).
 
 = 2.14.0 =
 * Added: inc/security-headers.php -- conservative security header fallbacks (X-Content-Type-Options, Referrer-Policy, Permissions-Policy). Skipped if upstream already sets the header.

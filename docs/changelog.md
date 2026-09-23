@@ -6,6 +6,58 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.15.0] — Twenty Twenty-Five integration — 2026-09-24
+
+### Fixed
+
+- **Admin notice** (WordPress 6.9.1+): *"The style with the handle
+  bismika-blocks-arabic-editor was enqueued with dependencies that are not
+  registered: bismika-main."* The editor stylesheet depended on the
+  front-end-only `bismika-main` handle, so it never loaded. It now has no
+  dependency and loads inside the editor canvas via `enqueue_block_assets`.
+- **Admin notice** on Widgets/Customizer: *"wp-editor script should not be
+  enqueued together with the new widgets editor."* Removed the unused
+  `wp-editor` dependency from `bismika-blocks-arabic`.
+- **Customizer Additional CSS never reached the front end.** For a block-theme
+  parent WordPress merges it into `global-styles`, which the theme dequeued.
+- **Block-editor presets missing on the front end** — palette colours, font
+  sizes and core layout (`.is-layout-flex` etc.), so Buttons/Columns rendered
+  unstyled. Anything plugins attach to `global-styles` was dropped as well.
+- `editor.css` was enqueued on `enqueue_block_editor_assets`, which does not
+  reach the iframed editor canvas.
+
+### Changed
+
+- **Parent integration** (`inc/assets.php`, `theme.json`): global styles are
+  kept; the parent's element/block typography is removed with the
+  `wp_theme_json_get_style_nodes` filter, and `theme.json` sets brand root
+  values, palette (synced with Customizer Brand Colors) and font families.
+- TT25 enqueues its own stylesheet; the child no longer re-registers the
+  parent handle with different arguments and loads after it.
+- Removed the inline "nuclear" TT25-suppression CSS and the priority-99
+  `template_include` router. WordPress's template hierarchy resolves the PHP
+  templates (block-templates support stays removed); `frontpage_template`
+  keeps a latest-posts front page on `home.php`.
+- Late block styles are hoisted into `<head>` using core's
+  `wp_hoist_late_printed_styles()` (WordPress 6.9+; skipped on older).
+- Custom blocks (`bismika/quran-verse`, `bismika/hadith-text`,
+  `bismika/footnotes`) use block API v3; the footnotes block now uses
+  `useBlockProps()`.
+- Appearance → Editor opens Patterns only (TT25 templates/parts do not render
+  in this theme and its header/footer parts 404). Filter
+  `bismika_limit_site_editor` → `false` restores the full Site Editor.
+- `add_theme_support( 'editor-color-palette' )` removed; theme.json is the
+  palette source (the parent's theme.json always overrode it).
+
+### Visible changes
+
+- Content built with blocks (colours, font sizes, Buttons, Columns, Groups)
+  now renders as it looks in the editor.
+- Block widgets (e.g. Latest Posts in the sidebar) get WordPress's standard
+  block spacing between items.
+
+---
+
 ## [2.14.1] — Pagination fix — 2026-09-24
 
 ### Fixed

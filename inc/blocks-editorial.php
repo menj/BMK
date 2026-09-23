@@ -63,7 +63,7 @@ function bismika_register_footnotes_block() {
 		return;
 	}
 	register_block_type( 'bismika/footnotes', [
-		'api_version' => 2,
+		'api_version' => 3,
 		'editor_script' => 'bismika-blocks-editorial',
 	] );
 }

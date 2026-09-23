@@ -122,3 +122,32 @@ body { font-size: ' . $body_fs . 'px; }
 .bismika-single-content { font-size: ' . $post_fs . 'px; }
 </style>' . "\n";
 }
+
+/*
+ * Sync Customizer brand colours into the theme.json palette, so the block
+ * editor's colour picker and the front-end preset classes
+ * (.has-bismika-accent-color etc.) follow whatever is set under
+ * Appearance → Customize → Bismika Theme → Brand Colors.
+ * @since 2.15.0
+ */
+add_filter( 'wp_theme_json_data_theme', 'bismika_sync_palette_with_customizer' );
+function bismika_sync_palette_with_customizer( $theme_json ) {
+    $map = [
+        'bismika-accent' => [ 'bismika_color_primary',  '#4267b2', __( 'Accent blue', 'bismika' ) ],
+        'bismika-dark'   => [ 'bismika_color_dark',     '#15274c', __( 'Dark navy', 'bismika' ) ],
+        'bismika-light'  => [ 'bismika_color_light_bg', '#f0f3f9', __( 'Light', 'bismika' ) ],
+        'bismika-text'   => [ 'bismika_color_text',     '#5d6983', __( 'Body text', 'bismika' ) ],
+    ];
+    $palette = [];
+    foreach ( $map as $slug => [ $mod, $default, $name ] ) {
+        $color     = sanitize_hex_color( get_theme_mod( $mod, $default ) ) ?: $default;
+        $palette[] = [ 'slug' => $slug, 'name' => $name, 'color' => $color ];
+    }
+    $palette[] = [ 'slug' => 'bismika-white', 'name' => __( 'White', 'bismika' ),       'color' => '#ffffff' ];
+    $palette[] = [ 'slug' => 'bismika-red',   'name' => __( 'Polemic red', 'bismika' ), 'color' => '#be1622' ];
+
+    return $theme_json->update_with( [
+        'version'  => 3,
+        'settings' => [ 'color' => [ 'palette' => $palette ] ],
+    ] );
+}

@@ -512,8 +512,12 @@ ul, ol { padding-left: 1.5em; }
     z-index: 100;
 }
 
+/* Stacking: dropdowns and the search overlay trigger sit above page content */
+.bismika-header { position: relative; z-index: 100; }
+
 .bismika-primary-nav {
     position: relative;
+    z-index: 101;
     display: flex;
     align-items: center;
     overflow: visible;

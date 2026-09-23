@@ -104,7 +104,7 @@
 	/* ── 3. bismika/footnotes block ────────────────────────────────────── */
 	if ( blocks && typeof blocks.registerBlockType === 'function' && element ) {
 		blocks.registerBlockType( 'bismika/footnotes', {
-			apiVersion:  2,
+			apiVersion:  3,
 			title:       __( 'Footnotes List', 'bismika' ),
 			description: __( 'Renders the accumulated [fn] footnotes for this post. Place once near the end of the article.', 'bismika' ),
 			category:    'text',
@@ -116,9 +116,8 @@
 				reusable: false
 			},
 			edit: function () {
-				return element.createElement(
-					'div',
-					{
+				// API v3 (iframed editor) requires block wrapper props on the root element.
+				var wrapperProps = {
 						className: 'bismika-footnotes-placeholder',
 						style: {
 							padding:      '14px 16px',
@@ -129,7 +128,13 @@
 							textAlign:    'center',
 							borderRadius: '3px'
 						}
-					},
+				};
+				if ( blockEditor && typeof blockEditor.useBlockProps === 'function' ) {
+					wrapperProps = blockEditor.useBlockProps( wrapperProps );
+				}
+				return element.createElement(
+					'div',
+					wrapperProps,
 					__( 'Footnotes will appear here on the published post.', 'bismika' )
 				);
 			},
