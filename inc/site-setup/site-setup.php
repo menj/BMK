@@ -1,0 +1,149 @@
+<?php
+/**
+ * inc/site-setup/site-setup.php: runs the site reorganisation once, on the
+ * first admin dashboard visit after the theme is activated, and offers the
+ * report and an Undo at Appearance, Site Setup.
+ *
+ * The run happens for an administrator only (never on a visitor's
+ * request), behind a ten-minute lock so two tabs cannot run it twice.
+ * After an Undo it does not run again until "Run setup again" is pressed.
+ * Raise BISMIKA_SETUP_VERSION in a later release to run new steps once.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.0
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const BISMIKA_SETUP_VERSION = '1';
+
+require __DIR__ . '/data.php';
+require __DIR__ . '/class-bismika-journal.php';
+require __DIR__ . '/class-bismika-setup.php';
+
+add_filter( 'cron_schedules', function ( $schedules ) {
+	$schedules['bismika_minute'] = array( 'interval' => 60, 'display' => __( 'Every minute', 'bismika' ) );
+	return $schedules;
+} );
+add_action( 'bismika_setup_images', array( 'Bismika_Setup', 'import_images' ) );
+
+/** Run the setup if it has not run for this version. */
+add_action( 'admin_init', 'bismika_setup_maybe_run', 20 );
+function bismika_setup_maybe_run() {
+	if ( wp_doing_ajax() || wp_doing_cron() || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$state = get_option( 'bismika_setup_state', '' );
+	if ( BISMIKA_SETUP_VERSION === $state || 'undone' === $state ) {
+		return;
+	}
+	$lock = (int) get_option( 'bismika_setup_lock', 0 );
+	if ( $lock && time() - $lock < 10 * MINUTE_IN_SECONDS ) {
+		return;
+	}
+	update_option( 'bismika_setup_lock', time(), false );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	Bismika_Setup::run();
+	update_option( 'bismika_setup_state', BISMIKA_SETUP_VERSION, false );
+	update_option( 'bismika_setup_seen', 0, false );
+	delete_option( 'bismika_setup_lock' );
+}
+
+/* Screen */
+add_action( 'admin_menu', function () {
+	add_theme_page( __( 'Site Setup', 'bismika' ), __( 'Site Setup', 'bismika' ), 'manage_options', 'bismika-site-setup', 'bismika_setup_screen' );
+} );
+
+/* Undo and Run again */
+add_action( 'admin_init', function () {
+	if ( empty( $_POST['bismika_setup_action'] ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	check_admin_referer( 'bismika_setup' );
+	$action = sanitize_key( wp_unslash( $_POST['bismika_setup_action'] ) );
+	if ( 'undo' === $action ) {
+		$n = Bismika_Setup::undo();
+		update_option( 'bismika_setup_state', 'undone', false );
+		update_option( Bismika_Setup::REPORT, array( 'time' => time(), 'rows' => array( array( 'Undo', __( 'Site Setup', 'bismika' ), sprintf( '%d changes reversed', $n ) ) ) ), false );
+	} elseif ( 'run' === $action ) {
+		delete_option( 'bismika_setup_state' );
+		delete_option( 'bismika_setup_lock' );
+		bismika_setup_maybe_run();
+	}
+	wp_safe_redirect( admin_url( 'themes.php?page=bismika-site-setup&done=' . $action ) );
+	exit;
+}, 5 );
+
+function bismika_setup_screen() {
+	$report = (array) get_option( Bismika_Setup::REPORT, array() );
+	$state  = get_option( 'bismika_setup_state', '' );
+	$queue  = count( (array) get_option( Bismika_Setup::QUEUE, array() ) );
+	$failed = (int) get_option( Bismika_Setup::FAILED, 0 );
+	update_option( 'bismika_setup_seen', 1, false );
+	?>
+	<div class="wrap ba-options-wrap">
+		<div class="ba-options-header">
+			<div class="ba-options-brand">
+				<img src="<?php echo esc_url( BISMIKA_LOGO_URL ); ?>" alt="" width="40" height="40">
+				<div><h1><?php esc_html_e( 'Site Setup', 'bismika' ); ?></h1><p><?php esc_html_e( 'What the theme changed on its first visit, and how to undo it.', 'bismika' ); ?></p></div>
+			</div>
+			<span class="ba-options-version">v<?php echo esc_html( BISMIKA_VERSION ); ?></span>
+		</div>
+		<hr class="wp-header-end">
+		<div class="ba-options-body ba-setup">
+			<?php if ( 'undone' === $state ) : ?>
+				<div class="ba-status ba-status--warning"><p><?php esc_html_e( 'The setup has been undone. The site is as it was before the theme reorganised it.', 'bismika' ); ?></p></div>
+			<?php elseif ( $state ) : ?>
+				<div class="ba-status ba-status--ok"><p>
+					<?php
+					/* translators: %s: date */
+					echo esc_html( sprintf( __( 'Setup ran on %s.', 'bismika' ), isset( $report['time'] ) ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $report['time'] ) : '' ) );
+					if ( $queue ) {
+						/* translators: %d: images */
+						echo ' ' . esc_html( sprintf( __( '%d featured images are still being imported in the background.', 'bismika' ), $queue ) );
+					}
+					if ( $failed ) {
+						/* translators: %d: images */
+						echo ' ' . esc_html( sprintf( __( '%d images could not be fetched.', 'bismika' ), $failed ) );
+					}
+					?>
+				</p></div>
+			<?php endif; ?>
+			<?php if ( ! empty( $report['rows'] ) ) : ?>
+				<table class="ba-report">
+					<thead><tr><th><?php esc_html_e( 'Step', 'bismika' ); ?></th><th><?php esc_html_e( 'Item', 'bismika' ); ?></th><th><?php esc_html_e( 'Result', 'bismika' ); ?></th></tr></thead>
+					<tbody>
+					<?php foreach ( $report['rows'] as $row ) : ?>
+						<tr class="<?php echo 0 === strpos( (string) $row[2], 'ACTION NEEDED' ) || 0 === strpos( (string) $row[2], 'error' ) ? 'is-attention' : ''; ?>"><td><?php echo esc_html( $row[0] ); ?></td><td><?php echo esc_html( $row[1] ); ?></td><td><?php echo esc_html( $row[2] ); ?></td></tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+			<?php endif; ?>
+			<form method="post" class="ba-setup__actions">
+				<?php wp_nonce_field( 'bismika_setup' ); ?>
+				<?php if ( 'undone' === $state || '' === $state ) : ?>
+					<input type="hidden" name="bismika_setup_action" value="run">
+					<button type="submit" class="ba-btn-save"><?php esc_html_e( 'Run setup again', 'bismika' ); ?></button>
+				<?php else : ?>
+					<input type="hidden" name="bismika_setup_action" value="undo">
+					<button type="submit" class="ba-btn-danger" onclick="return confirm('<?php echo esc_js( __( 'Undo every change the setup made? Pages, menus, tags and categories go back to how they were.', 'bismika' ) ); ?>');"><?php esc_html_e( 'Undo setup', 'bismika' ); ?></button>
+				<?php endif; ?>
+			</form>
+		</div>
+	</div>
+	<?php
+}
+
+/* One-time notice after the setup ran. */
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'manage_options' ) || get_option( 'bismika_setup_seen' ) || BISMIKA_SETUP_VERSION !== get_option( 'bismika_setup_state' ) ) {
+		return;
+	}
+	$screen = get_current_screen();
+	if ( $screen && 'appearance_page_bismika-site-setup' === $screen->id ) {
+		return;
+	}
+	echo '<div class="notice notice-success"><p>' . esc_html__( 'Bismika Allahuma 3.0 has reorganised the site: reader guides, menus, categories and articles.', 'bismika' ) . ' <a href="' . esc_url( admin_url( 'themes.php?page=bismika-site-setup' ) ) . '">' . esc_html__( 'See what changed, or undo it', 'bismika' ) . '</a></p></div>';
+} );

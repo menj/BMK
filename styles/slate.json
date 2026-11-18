@@ -1,0 +1,71 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Slate",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "bismika-accent",
+					"name": "Accent",
+					"color": "#3d5a80"
+				},
+				{
+					"slug": "bismika-dark",
+					"name": "Navy",
+					"color": "#1b263b"
+				},
+				{
+					"slug": "bismika-light",
+					"name": "Light band",
+					"color": "#f1f4f8"
+				},
+				{
+					"slug": "bismika-surface",
+					"name": "Pale surface",
+					"color": "#e6eaee"
+				},
+				{
+					"slug": "bismika-border",
+					"name": "Border",
+					"color": "#dce1e8"
+				},
+				{
+					"slug": "bismika-ink",
+					"name": "Ink",
+					"color": "#1d2840"
+				},
+				{
+					"slug": "bismika-text",
+					"name": "Muted text",
+					"color": "#4d5566"
+				},
+				{
+					"slug": "bismika-meta",
+					"name": "Meta text",
+					"color": "#686e7d"
+				},
+				{
+					"slug": "bismika-link",
+					"name": "Link and kicker",
+					"color": "#2e4361"
+				},
+				{
+					"slug": "bismika-footer",
+					"name": "Footer band",
+					"color": "#344d6f"
+				},
+				{
+					"slug": "bismika-red",
+					"name": "Donate red",
+					"color": "#c62828"
+				},
+				{
+					"slug": "bismika-white",
+					"name": "White",
+					"color": "#ffffff"
+				}
+			]
+		}
+	}
+}

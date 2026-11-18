@@ -1,212 +1,162 @@
 <?php
 /**
- * inc/setup.php — Theme setup: supports, menus, image sizes, widgets.
+ * inc/setup.php: theme supports, image sizes, glossary post type,
+ * excerpt length, body classes and two small reader conveniences.
  *
- * This file configures the WordPress environment for the Bismika theme:
- *   1. after_setup_theme — registers theme supports, nav menus, image sizes
- *   2. widgets_init — registers sidebar and footer widget areas
- *   3. Auto-assign menus — maps legacy menu IDs on first activation
- *   4. Theme switch cleanup — removes stale custom_logo on reactivation
- *   5. Misc filters — excerpt length, excerpt "more" link, title separator, body classes
- *
- * CRITICAL: remove_theme_support('block-templates') is the canonical way to
- * make a classical PHP child theme of an FSE/block parent like TT25.
+ * 3.0.0 is a block theme: templates, template parts and menus live in
+ * templates/, parts/ and wp_navigation posts. The classic sidebars, menu
+ * locations and Site Editor redirect of 2.x are gone.
  *
  * @package Bismika_Allahuma
  * @since   1.0.0
- * @since   1.5.1 Full annotation pass
+ * @since   3.0.0 Block theme supports; classic menus and sidebars removed.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit;
+defined( 'ABSPATH' ) || exit;
 
-/* ─────────────────────────────────────────────────────────────
-   THEME SETUP — after_setup_theme hook
-   ───────────────────────────────────────────────────────────── */
 add_action( 'after_setup_theme', 'bismika_setup' );
 function bismika_setup() {
+	load_theme_textdomain( 'bismika', BISMIKA_DIR . '/languages' );
 
-    /* Load text domain for translations (not currently used but future-proof) */
-    load_theme_textdomain( 'bismika', BISMIKA_DIR . '/languages' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'editor-styles' );
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 
-    /* ── CRITICAL: Disable block/FSE templates from parent TT25 ──
-     * WordPress then resolves this theme's PHP templates through the normal
-     * template hierarchy, and a template saved in the Site Editor can never
-     * shadow them. TT25's theme.json settings (presets, layout) still apply. */
-    remove_theme_support( 'block-templates' );
+	/* Patterns ship with the theme; remote core patterns add noise to the inserter. */
+	remove_theme_support( 'core-block-patterns' );
 
-    /* ── Standard WordPress theme supports ──────────────────── */
-    add_theme_support( 'title-tag' );         // <title> managed by WP
-    add_theme_support( 'post-thumbnails' );   // Featured images
-    add_theme_support( 'automatic-feed-links' );
-    add_theme_support( 'align-wide' );        // Block editor wide/full alignment
-    add_theme_support( 'responsive-embeds' ); // Responsive oEmbed
-    add_theme_support( 'html5', [
-        'search-form', 'comment-form', 'comment-list',
-        'gallery', 'caption', 'style', 'script',
-    ] );
+	add_image_size( 'bismika-featured-large', 1920, 0, false );
+	add_image_size( 'bismika-card', 800, 450, true );
+	add_image_size( 'bismika-thumb', 300, 200, true );
 
-    /*
-     * NOTE: custom-logo support intentionally NOT registered.
-     * All logos are bundled in assets/images/ and referenced via BISMIKA_LOGO_URL.
-     * Registering custom-logo causes WordPress to use the DB-stored attachment
-     * URL (Bismika-Allahuma-New-Logo.jpg) instead of the bundled files.
-     */
-
-    /* ── Custom image sizes ─────────────────────────────────── */
-    add_image_size( 'bismika-featured-large', 1920, 0,   false ); // Full-width featured (proportional)
-    add_image_size( 'bismika-card',            600,  400, true  ); // Card grid thumbnails (hard crop)
-    add_image_size( 'bismika-thumb',           300,  200, true  ); // Mini sidebar thumbs (hard crop)
-    add_image_size( 'bismika-square',          200,  200, true  ); // Square avatars/icons (hard crop)
-
-    /* ── Navigation menu locations ──────────────────────────── */
-    register_nav_menus( [
-        'primary'          => __( 'Primary Navigation',       'bismika' ),
-        'topbar'           => __( 'Top Bar',                  'bismika' ),
-        'sticky'           => __( 'Sticky Header Navigation', 'bismika' ),
-        'footer_secondary' => __( 'Footer Pages Nav (About, Policies, etc.)', 'bismika' ),
-        'footer_pages'     => __( 'Footer Pages (Right Column)', 'bismika' ),
-    ] );
-
-    /* Editor colour palette, font families and root styles live in theme.json
-     * (a parent theme.json overrides add_theme_support( 'editor-color-palette' )).
-     * Customizer brand colours are synced into it — see inc/customizer.php. */
+	add_editor_style( 'assets/css/editor.css' );
 }
 
-/* ─────────────────────────────────────────────────────────────
-   WIDGET AREAS — used in sidebar.php and footer-widgets.php
-   ───────────────────────────────────────────────────────────── */
-add_action( 'widgets_init', 'bismika_widgets_init' );
-function bismika_widgets_init() {
-    $cfg = [
-        'before_widget' => '<section id="%1$s" class="widget %2$s">',
-        'after_widget'  => '</section>',
-        'before_title'  => '<h3 class="widget-title">',
-        'after_title'   => '</h3>',
-    ];
-    register_sidebar( $cfg + [ 'name' => __( 'Main Sidebar',      'bismika' ), 'id' => 'sidebar-main'     ] );
-    register_sidebar( $cfg + [ 'name' => __( 'Category Sidebar',  'bismika' ), 'id' => 'sidebar-category' ] );
-    register_sidebar( $cfg + [ 'name' => __( 'Footer Column 1',   'bismika' ), 'id' => 'footer-1' ] );
-    register_sidebar( $cfg + [ 'name' => __( 'Footer Column 2',   'bismika' ), 'id' => 'footer-2' ] );
-    register_sidebar( $cfg + [ 'name' => __( 'Footer Column 3',   'bismika' ), 'id' => 'footer-3' ] );
-    register_sidebar( $cfg + [ 'name' => __( 'Footer Column 4',   'bismika' ), 'id' => 'footer-4' ] );
-}
+/* The parent's own patterns describe a different site; keep the inserter to ours. */
+add_action( 'init', function () {
+	/* Read the parent's pattern headers only: asking the registry for every
+	 * pattern would run each PHP pattern file (ours included) during init,
+	 * before the page's query exists. */
+	$registry = WP_Block_Patterns_Registry::get_instance();
+	$parent   = wp_get_theme( get_template() );
+	if ( ! method_exists( $parent, 'get_block_patterns' ) ) {
+		return;
+	}
+	foreach ( (array) $parent->get_block_patterns() as $pattern ) {
+		if ( ! empty( $pattern['slug'] ) && $registry->is_registered( $pattern['slug'] ) ) {
+			unregister_block_pattern( $pattern['slug'] );
+		}
+	}
+}, 20 );
 
-/* ─────────────────────────────────────────────────────────────
-   AUTO-ASSIGN MENUS — runs once on first page load after activation
-   Maps legacy theme menu IDs to our menu locations.
-   Stores a flag in wp_options so it only runs once.
-   ───────────────────────────────────────────────────────────── */
-add_action( 'init', 'bismika_auto_assign_menus' );
-function bismika_auto_assign_menus() {
-    if ( get_option( 'bismika_menus_assigned' ) ) return;
-
-    // Legacy menu IDs from the database export
-    $map = [
-        'primary'           => [ 'id' => 479,  'slug' => 'primary-menu'    ],
-        'sticky'            => [ 'id' => 1261, 'slug' => 'sticky-menu'     ],
-        'footer_secondary'  => [ 'id' => 477,  'slug' => 'footer-menu-2'   ],
-        'footer_pages'      => [ 'id' => 0,    'slug' => 'pages'           ],
-    ];
-    $locations = (array) get_theme_mod( 'nav_menu_locations', [] );
-    $assigned  = 0;
-
-    foreach ( $map as $location => $meta ) {
-        if ( ! empty( $locations[ $location ] ) ) { $assigned++; continue; }
-        $menu = wp_get_nav_menu_object( $meta['id'] ) ?: wp_get_nav_menu_object( $meta['slug'] );
-        // Fallback: use the first available menu for primary
-        if ( ! $menu && $location === 'primary' ) {
-            $all = wp_get_nav_menus();
-            if ( ! empty( $all ) ) $menu = $all[0];
-        }
-        if ( $menu ) { $locations[ $location ] = $menu->term_id; $assigned++; }
-    }
-
-    if ( $assigned > 0 ) set_theme_mod( 'nav_menu_locations', $locations );
-    if ( $assigned === count( $map ) ) update_option( 'bismika_menus_assigned', 1 );
-}
-
-/* ── Theme switch cleanup ──────────────────────────────────────
- * When switching away and back to this theme, clear stale logo
- * theme_mods so the bundled logos are used instead of old uploads. */
-add_action( 'after_switch_theme', function() {
-    delete_option( 'bismika_menus_assigned' );
-    remove_theme_mod( 'custom_logo' );
-    remove_theme_mod( 'header_image' );
-    remove_theme_mod( 'header_image_data' );
+/* Pattern category for the theme's sections. */
+add_action( 'init', function () {
+	register_block_pattern_category( 'bismika', array( 'label' => __( 'Bismika Allahuma', 'bismika' ) ) );
 } );
 
-/* ── One-time logo cleanup ─────────────────────────────────────
- * The DB may still have the old attachment URL from the legacy theme.
- * This runs once and then sets a flag so it never runs again. */
-add_action( 'init', function() {
-    if ( get_option( 'bismika_logo_cleaned' ) ) return;
-    remove_theme_mod( 'custom_logo' );
-    remove_theme_mod( 'header_image' );
-    remove_theme_mod( 'header_image_data' );
-    update_option( 'bismika_logo_cleaned', 1 );
-}, 1 );
-
-/* ─────────────────────────────────────────────────────────────
-   MISCELLANEOUS FILTERS
-   ───────────────────────────────────────────────────────────── */
-
-/* Excerpt length: reads from Theme Options (default 25, range 10–80).
- * FIXED v1.5.5: Was hardcoded to 30, ignoring the bismika_excerpt_length
- * theme_mod that users configure in Appearance → Theme Options → Homepage. */
-add_filter( 'excerpt_length', function() {
-    return max( 10, min( 80, (int) bismika_opt( 'bismika_excerpt_length' ) ) );
+/* Excerpt length, from Theme Options (10 to 80 words). */
+add_filter( 'excerpt_length', function () {
+	return max( 10, min( 80, (int) bismika_opt( 'bismika_excerpt_length' ) ) );
 }, 999 );
 
-/* Excerpt "more" link: &hellip; Read more */
-add_filter( 'excerpt_more', function() {
-    return '&hellip; <a class="read-more" href="' . esc_url( get_permalink() ) . '">' . __( 'Read more', 'bismika' ) . '</a>';
+/* A plain ellipsis: every card links its title, so a second link is noise. */
+add_filter( 'excerpt_more', function () {
+	return '&hellip;';
 } );
 
-/* Title separator: middle dot instead of default dash */
-add_filter( 'document_title_separator', fn() => '·' );
-
-/* Body classes: add context-specific classes for CSS targeting */
-add_filter( 'body_class', function( $c ) {
-    if ( is_singular( 'post' ) ) $c[] = 'bismika-single';
-    if ( is_archive() || is_home() ) $c[] = 'bismika-archive';
-    if ( is_front_page() ) $c[] = 'bismika-home';
-    return $c;
+add_filter( 'document_title_separator', function () {
+	return '·';
 } );
 
-/* ─────────────────────────────────────────────────────────────
-   SITE EDITOR SCOPE
-   TT25 makes WordPress treat this as a block theme, so Appearance → Editor
-   offers TT25's templates and template parts. None of them render here (the
-   PHP templates are authoritative and block-templates support is removed),
-   and the header/footer parts 404. Point the menu at the part that does
-   apply — synced patterns — and route other Site Editor screens there.
-   Return false from 'bismika_limit_site_editor' to restore the full editor.
-   @since 2.15.0
-   ───────────────────────────────────────────────────────────── */
-add_action( 'admin_menu', 'bismika_site_editor_menu', 99 );
-function bismika_site_editor_menu() {
-    global $submenu;
-    if ( ! apply_filters( 'bismika_limit_site_editor', true ) || empty( $submenu['themes.php'] ) ) {
-        return;
-    }
-    foreach ( $submenu['themes.php'] as $i => $item ) {
-        if ( isset( $item[2] ) && 'site-editor.php' === $item[2] ) {
-            $submenu['themes.php'][ $i ][0] = _x( 'Patterns', 'patterns menu item' );
-            $submenu['themes.php'][ $i ][2] = 'site-editor.php?p=/pattern';
-        }
-    }
-}
+add_filter( 'body_class', function ( $classes ) {
+	if ( is_singular( 'post' ) ) {
+		$classes[] = 'bismika-is-single';
+	}
+	if ( is_archive() || is_home() || is_search() ) {
+		$classes[] = 'bismika-is-archive';
+	}
+	if ( is_front_page() ) {
+		$classes[] = 'bismika-is-home';
+	}
+	return $classes;
+} );
 
-add_action( 'load-site-editor.php', 'bismika_site_editor_redirect' );
-function bismika_site_editor_redirect() {
-    if ( ! apply_filters( 'bismika_limit_site_editor', true ) ) {
-        return;
-    }
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing.
-    $path = isset( $_GET['p'] ) ? sanitize_text_field( wp_unslash( $_GET['p'] ) ) : '';
-    if ( 0 === strpos( $path, '/pattern' ) || 0 === strpos( $path, '/wp_block' ) ) {
-        return;
-    }
-    wp_safe_redirect( admin_url( 'site-editor.php?p=/pattern' ) );
-    exit;
-}
+/* Glossary terms, used by inc/glossary-linker.php. */
+add_action( 'init', function () {
+	register_post_type( 'glossary', array(
+		'labels'       => array(
+			'name'          => __( 'Glossary Terms', 'bismika' ),
+			'singular_name' => __( 'Glossary Term', 'bismika' ),
+			'add_new_item'  => __( 'Add New Term', 'bismika' ),
+			'edit_item'     => __( 'Edit Term', 'bismika' ),
+		),
+		'public'       => true,
+		'rewrite'      => array( 'slug' => 'glossary', 'with_front' => false ),
+		'has_archive'  => true,
+		'menu_icon'    => 'dashicons-book-alt',
+		'supports'     => array( 'title', 'editor', 'revisions' ),
+		'show_in_rest' => true,
+	) );
+} );
+
+/* ?random=1 sends the reader to a random published article. */
+add_action( 'template_redirect', function () {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect.
+	if ( ! isset( $_GET['random'] ) || '1' !== sanitize_text_field( wp_unslash( $_GET['random'] ) ) ) {
+		return;
+	}
+	$posts = get_posts( array( 'post_type' => 'post', 'posts_per_page' => 1, 'orderby' => 'rand', 'fields' => 'ids' ) );
+	if ( $posts ) {
+		wp_safe_redirect( get_permalink( $posts[0] ), 302 );
+		exit;
+	}
+} );
+
+/* ?sort=most-commented orders an archive by discussion. */
+add_action( 'pre_get_posts', function ( $query ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only sort.
+	if ( ! is_admin() && $query->is_main_query() && isset( $_GET['sort'] ) && 'most-commented' === sanitize_text_field( wp_unslash( $_GET['sort'] ) ) ) {
+		$query->set( 'orderby', 'comment_count' );
+		$query->set( 'order', 'DESC' );
+	}
+} );
+
+/* Archive pages carry twelve cards: four rows of three. */
+add_action( 'pre_get_posts', function ( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && ( $query->is_archive() || $query->is_search() || $query->is_home() ) ) {
+		$query->set( 'posts_per_page', 13 );
+	}
+} );
+
+/*
+ * One-time move of 2.x settings to the 3.0.0 layout. Counts that still hold
+ * the old defaults take the new ones (the home page sections changed shape),
+ * and in-article ads repeat in long articles. Values someone chose keep.
+ * @since 3.0.0
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'bismika_migrated_300' ) ) {
+		return;
+	}
+	$moves = array(
+		'bismika_count_opinions'       => array( 4, 3 ),
+		'bismika_count_polemics'       => array( 4, 7 ),
+		'bismika_count_latest'         => array( 4, 6 ),
+		'bismika_topic_row_count'      => array( 5, 3 ),
+		'bismika_ads_incontent_repeat' => array( 0, 8 ),
+		'bismika_ads_archive_after'    => array( 4, 6 ),
+	);
+	foreach ( $moves as $key => $pair ) {
+		$current = get_theme_mod( $key, null );
+		if ( null !== $current && (int) $current === $pair[0] ) {
+			set_theme_mod( $key, $pair[1] );
+		}
+	}
+	if ( '' === (string) get_theme_mod( 'bismika_support_url', '' ) && null !== get_theme_mod( 'bismika_support_url', null ) ) {
+		remove_theme_mod( 'bismika_support_url' ); // Empty in 2.x meant "not set": use the PayPal default.
+	}
+	update_option( 'bismika_migrated_300', 1, false );
+}, 6 );

@@ -1,367 +1,123 @@
-/*
- * Bismika Allahuma - footer.css
+/**
+ * Bismika Allahuma: footer.css
  *
- * Footer layout, widgets, 404 page, glossary, and auxiliary pages.
- * Loaded on all pages.
+ * The original footer: blue main band (logo, social, DONATE; About; two
+ * columns of subjects), the page bar with the back-to-top button, and the
+ * navy copyright line.
  *
  * @package Bismika_Allahuma
- * @since   2.2.0
+ * @since   3.0.0
  */
 
-/* ============================================================
-   FOOTER - 4-column grid layout
-   ============================================================ */
+.bismika-site-footer { margin: 0; }
+.bismika-footer { background: var(--bm-accent); color: #fff; }
+.bismika-footer > * { margin: 0 !important; }
+.bismika-footer a { color: #fff; }
 
-.bismika-footer {
-    background: var(--bm-dark);
-    color: rgba(255,255,255,0.85);
-    padding: 48px 0 0;
-    margin-top: auto;
+.bismika-footer__main {
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 48px;
+	max-width: 1360px;
+	margin: 0 auto !important;
+	padding: 44px clamp(16px, 2.8vw, 40px);
+	box-sizing: content-box;
 }
-.bismika-footer-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
-    max-width: var(--bm-max-width);
-    margin: 0 auto;
-    padding: 0 20px 40px;
-}
+.bismika-footer__main > * { margin: 0 !important; }
 
-/* Footer widget areas */
-.bismika-footer-widget {
-    min-width: 0;
-}
-.bismika-footer-widget-title {
-    font-family: "Bell MT", Georgia, serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--bm-white);
-    margin: 0 0 16px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid rgba(255,255,255,0.2);
-}
-.bismika-footer-widget ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-.bismika-footer-widget li {
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-.bismika-footer-widget li:last-child { border-bottom: none; }
-.bismika-footer-widget a {
-    font-family: var(--bm-font-sans);
-    font-size: 13px;
-    color: rgba(255,255,255,0.85);
-    transition: color .2s ease;
-}
-.bismika-footer-widget a:hover { color: var(--bm-white); }
+.bismika-footer__brand { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.bismika-footer__brand > * { margin: 0 !important; }
+.bismika-footer__logo img { display: block; width: 104px; height: 104px; }
+.bismika-footer__follow { font-size: 19px; letter-spacing: .06em; text-transform: uppercase; }
+.bismika-footer__social { gap: 12px !important; justify-content: center; flex-wrap: nowrap !important; }
+.bismika-footer__social .wp-social-link { color: #fff; }
+.bismika-footer__social .wp-social-link svg { width: 26px; height: 26px; }
+.bismika-footer__social .wp-social-link:hover { transform: translateY(-2px); }
 
-/* Footer logo */
-.bismika-footer-logo {
-    max-width: 200px;
-    margin-bottom: 16px;
+.bismika-footer__heading {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 12px !important;
+	color: #fff;
+	font-size: 19px;
+	font-weight: 400;
+	letter-spacing: .05em;
+	text-transform: uppercase;
 }
-.bismika-footer-logo img {
-    width: 100%;
-    height: auto;
+.bismika-footer__heading span { padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .7); }
+.bismika-footer__text {
+	margin: 0;
+	font-size: 15.5px;
+	line-height: 1.55;
+	text-align: justify;
+	hyphens: auto;
 }
 
-/* Footer description */
-.bismika-footer-desc {
-    font-family: var(--bm-font-primary);
-    font-size: 14px;
-    line-height: 1.6;
-    color: rgba(255,255,255,0.7);
-    margin: 0 0 16px;
+.bismika-footer__sections .wp-block-navigation__container {
+	display: block !important;
+	column-count: 2;
+	column-gap: 28px;
+	column-rule: 1px solid rgba(255, 255, 255, .8);
+}
+.bismika-footer__sections .wp-block-navigation-item { break-inside: avoid; display: block; }
+.bismika-footer__sections .wp-block-navigation-item__content {
+	display: block;
+	padding: 3px 0;
+	color: #fff;
+	font-family: var(--bm-serif);
+	font-size: 17px;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	white-space: nowrap;
 }
 
-/* Social links */
-.bismika-footer-social {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+.bismika-footer__bar {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	padding: 10px max(clamp(16px, 2.8vw, 40px), calc((100% - 1360px) / 2));
+	background: var(--bm-footer);
 }
-.bismika-footer-social a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 50%;
-    transition: all .2s ease;
+.bismika-footer__bar > * { margin: 0 !important; }
+.bismika-footer__pages { flex: 1 1 auto; }
+.bismika-footer__pages .wp-block-navigation__container { width: 100%; justify-content: space-between; gap: 8px 24px; }
+.bismika-footer__pages .wp-block-navigation-item__content {
+	color: #fff;
+	font-family: var(--bm-serif);
+	font-size: 17px;
+	letter-spacing: .04em;
+	text-transform: uppercase;
 }
-.bismika-footer-social a:hover {
-    background: var(--bm-primary);
-    transform: translateY(-2px);
+.bismika-totop {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border: 1px solid rgba(255, 255, 255, .8);
+	border-radius: 50%;
+	color: #fff;
+	transition: background-color .15s, color .15s;
 }
-.bismika-footer-social svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
+.bismika-totop:hover { background: #fff; color: var(--bm-navy); }
+
+.bismika-footer__legal { padding: 16px clamp(16px, 2.8vw, 40px); background: var(--bm-navy); }
+.bismika-footer__legal p { margin: 0; font-size: 15px; }
+
+@media (max-width: 1099px) {
+	.bismika-footer__main { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+	.bismika-footer__sections { grid-column: 1 / -1; }
+	.bismika-footer__sections .wp-block-navigation__container { column-count: 3; }
 }
 
-/* Footer bottom bar */
-.bismika-footer-bottom {
-    background: rgba(0,0,0,0.2);
-    padding: 20px 0;
-}
-.bismika-footer-bottom-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: var(--bm-max-width);
-    margin: 0 auto;
-    padding: 0 20px;
-}
-.bismika-footer-copyright {
-    font-family: var(--bm-font-sans);
-    font-size: 12px;
-    color: rgba(255,255,255,0.6);
-}
-.bismika-footer-copyright a {
-    color: rgba(255,255,255,0.8);
-}
-.bismika-footer-copyright a:hover {
-    color: rgba(255,255,255,1);
-}
-
-/* Footer legal links */
-.bismika-footer-legal {
-    display: flex;
-    gap: 24px;
-}
-.bismika-footer-legal a {
-    font-family: var(--bm-font-sans);
-    font-size: 12px;
-    color: rgba(255,255,255,0.6);
-    transition: color .2s ease;
-}
-.bismika-footer-legal a:hover {
-    color: rgba(255,255,255,0.9);
-}
-
-/* ============================================================
-   404 PAGE
-   ============================================================ */
-
-.bismika-404 {
-    text-align: center;
-    padding: 80px 20px;
-}
-.bismika-404-title {
-    font-family: "Bell MT", Georgia, serif;
-    font-size: 120px;
-    font-weight: 700;
-    color: var(--bm-primary);
-    line-height: 1;
-    margin: 0 0 16px;
-}
-.bismika-404-subtitle {
-    font-family: var(--bismika-font-heading);
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--bm-dark);
-    margin: 0 0 16px;
-}
-.bismika-404-text {
-    font-family: var(--bm-font-primary);
-    font-size: 16px;
-    color: var(--bm-text);
-    margin: 0 0 32px;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-}
-.bismika-404 .search-form {
-    max-width: 500px;
-    margin: 0 auto 24px;
-}
-.bismika-404-btn {
-    display: inline-block;
-    margin-bottom: 32px;
-}
-
-/* ============================================================
-   GLOSSARY PAGE
-   ============================================================ */
-
-.bismika-glossary-page {
-    max-width: var(--bm-content-width);
-    margin: 0 auto;
-}
-.bismika-glossary-alpha-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 32px;
-    padding: 16px;
-    background: var(--bm-light-bg);
-    border-radius: 4px;
-}
-.bismika-glossary-alpha-nav a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 36px;
-    height: 36px;
-    font-family: var(--bm-font-sans);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--bm-dark);
-    background: var(--bm-white);
-    border: 1px solid var(--bm-border);
-    border-radius: 4px;
-    transition: all .2s ease;
-}
-.bismika-glossary-alpha-nav a:hover,
-.bismika-glossary-alpha-nav a.active {
-    background: var(--bm-primary);
-    border-color: var(--bm-primary);
-    color: #fff;
-}
-.bismika-glossary-section {
-    margin-bottom: 40px;
-}
-.bismika-glossary-section-title {
-    font-family: "Bell MT", Georgia, serif;
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--bm-primary);
-    margin: 0 0 20px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--bm-border);
-}
-.bismika-glossary-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-.bismika-glossary-item {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--bm-border);
-}
-.bismika-glossary-term {
-    font-family: var(--bismika-font-heading);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--bm-dark);
-    margin: 0 0 8px;
-}
-.bismika-glossary-def {
-    font-family: var(--bm-font-primary);
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--bm-text);
-    margin: 0;
-}
-
-/* ============================================================
-   POPULAR TOPICS PAGE
-   ============================================================ */
-
-.bismika-topics-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-.bismika-topic-card {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    background: var(--bm-white);
-    border: 1px solid var(--bm-border);
-    border-radius: 4px;
-    transition: all .2s ease;
-}
-.bismika-topic-card:hover {
-    box-shadow: 0 4px 16px rgba(21, 39, 76, 0.08);
-    transform: translateY(-2px);
-}
-.bismika-topic-icon {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 16px;
-    color: var(--bm-primary);
-}
-.bismika-topic-title {
-    font-family: var(--bismika-font-heading);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--bm-dark);
-    margin: 0 0 8px;
-}
-.bismika-topic-count {
-    font-family: var(--bm-font-sans);
-    font-size: 12px;
-    color: var(--bm-text);
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    margin-top: auto;
-}
-
-/* ============================================================
-   MODAL (Glossary & Search)
-   ============================================================ */
-
-.bismika-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .3s ease, visibility .3s ease;
-}
-.bismika-modal[aria-hidden="false"] {
-    opacity: 1;
-    visibility: visible;
-}
-.bismika-modal__overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(21, 39, 76, 0.95);
-    backdrop-filter: blur(4px);
-}
-.bismika-modal__content {
-    position: relative;
-    width: 90%;
-    max-width: 800px;
-    max-height: 80vh;
-    background: var(--bm-white);
-    border-radius: 4px;
-    overflow: hidden;
-    transform: translateY(20px);
-    transition: transform .3s ease;
-}
-.bismika-modal[aria-hidden="false"] .bismika-modal__content {
-    transform: translateY(0);
-}
-.bismika-modal__close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: transparent;
-    border: none;
-    color: var(--bm-dark);
-    cursor: pointer;
-    z-index: 10;
-    transition: color .2s ease;
-}
-.bismika-modal__close:hover {
-    color: var(--bm-primary);
-}
-.bismika-modal__body {
-    padding: 40px;
-    overflow-y: auto;
-    max-height: 80vh;
+@media (max-width: 699px) {
+	.bismika-footer__main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 32px; padding-bottom: 32px; }
+	.bismika-footer__text { text-align: left; }
+	.bismika-footer__sections .wp-block-navigation__container { column-count: 2; }
+	.bismika-footer__bar { flex-wrap: wrap; justify-content: center; }
+	.bismika-footer__pages .wp-block-navigation__container { justify-content: center; gap: 6px 18px; }
+	.bismika-footer__pages .wp-block-navigation-item__content { font-size: 15px; }
 }

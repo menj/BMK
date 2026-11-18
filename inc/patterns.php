@@ -1,0 +1,225 @@
+<?php
+/**
+ * inc/patterns.php: builders for the block markup that the PHP patterns in
+ * patterns/ share (section heads, article cards, query wrappers).
+ *
+ * Patterns run when they render, so the markup they return always reflects
+ * the current categories, Theme Options and published posts.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.0
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Escape text for block markup (HTML context). */
+function bismika_t( $text ) {
+	return esc_html( $text );
+}
+
+/**
+ * Section head: small number, caps title, descriptor and a "view all" pill.
+ *
+ * @param string $num   Two-digit number, or '' for none.
+ * @param string $title Section title.
+ * @param string $desc  One-line descriptor, or ''.
+ * @param string $label Pill label, or '' for no pill.
+ * @param string $url   Pill URL.
+ * @param int    $level Heading level.
+ * @return string
+ */
+function bismika_p_head( $num, $title, $desc = '', $label = '', $url = '', $level = 2 ) {
+	$h   = 'h' . (int) $level;
+	$out = '<!-- wp:group {"className":"bismika-head","layout":{"type":"default"}} --><div class="wp-block-group bismika-head">';
+	$num_html = '' !== $num ? '<span class="bismika-head__num">' . bismika_t( $num ) . '</span> ' : '';
+	$out .= '<!-- wp:heading {"level":' . (int) $level . ',"className":"bismika-head__title"} --><' . $h . ' class="wp-block-heading bismika-head__title">' . $num_html . bismika_t( $title ) . '</' . $h . '><!-- /wp:heading -->';
+	if ( '' !== $desc || '' !== $label ) {
+		$out .= '<!-- wp:group {"className":"bismika-head__aside","layout":{"type":"default"}} --><div class="wp-block-group bismika-head__aside">';
+		if ( '' !== $desc ) {
+			$out .= '<!-- wp:paragraph {"className":"bismika-head__desc"} --><p class="bismika-head__desc">' . bismika_t( $desc ) . '</p><!-- /wp:paragraph -->';
+		}
+		if ( '' !== $label ) {
+			$out .= bismika_p_button( $label, $url, 'is-style-view-all' );
+		}
+		$out .= '</div><!-- /wp:group -->';
+	}
+	$out .= '</div><!-- /wp:group -->';
+	return $out;
+}
+
+/**
+ * A single button inside a Buttons block.
+ *
+ * @param string $label Text.
+ * @param string $url   Link.
+ * @param string $class Extra class on the button (style variation etc.).
+ * @return string
+ */
+function bismika_p_button( $label, $url, $class = '' ) {
+	$attrs = $class ? '{"className":"' . esc_attr( $class ) . '"}' : '';
+	return '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button ' . $attrs . ' --><div class="wp-block-button ' . esc_attr( $class ) . '"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '">' . bismika_t( $label ) . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
+}
+
+/** Several buttons in one Buttons block. Each item: [label, url, class]. */
+function bismika_p_buttons( array $items, $class = '' ) {
+	$out = '<!-- wp:buttons {"className":"' . esc_attr( $class ) . '"} --><div class="wp-block-buttons ' . esc_attr( $class ) . '">';
+	foreach ( $items as $item ) {
+		list( $label, $url, $cls ) = array_pad( $item, 3, '' );
+		if ( '' === (string) $url ) {
+			continue;
+		}
+		$attrs = $cls ? '{"className":"' . esc_attr( $cls ) . '"}' : '';
+		$out  .= '<!-- wp:button ' . $attrs . ' --><div class="wp-block-button ' . esc_attr( $cls ) . '"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '">' . $label . '</a></div><!-- /wp:button -->';
+	}
+	return $out . '</div><!-- /wp:buttons -->';
+}
+
+/**
+ * Query Loop with a Post Template.
+ *
+ * @param array  $query          Query attribute overrides (taxQuery, perPage...).
+ * @param string $inner          Markup inside each post.
+ * @param string $template_class Class on the post template (layout is CSS).
+ * @param string $query_class    Class on the query wrapper.
+ * @param string $after          Markup after the post template (pagination, no-results).
+ * @return string
+ */
+function bismika_p_query( array $query, $inner, $template_class, $query_class = '', $after = '' ) {
+	$extra = $query_class ? array( 'className' => $query_class ) : array();
+	return bismika_query_open( $query, $extra )
+		. '<div class="wp-block-query ' . esc_attr( $query_class ) . '">'
+		. '<!-- wp:post-template {"className":"' . esc_attr( $template_class ) . '","layout":{"type":"default"}} -->'
+		. $inner
+		. '<!-- /wp:post-template -->'
+		. $after
+		. '</div><!-- /wp:query -->';
+}
+
+/** Category taxQuery for a section key, or [] when it has no category. */
+function bismika_p_tax( $key ) {
+	$id = bismika_section_id( $key );
+	return $id ? array( 'taxQuery' => array( 'category' => array( $id ) ) ) : array();
+}
+
+/** Primary category pill. */
+function bismika_p_pill( $class = '' ) {
+	$cls = trim( 'is-style-primary ' . $class );
+	return '<!-- wp:post-terms {"term":"category","className":"' . esc_attr( $cls ) . '"} /-->';
+}
+
+/** Featured image with the logo fallback. */
+function bismika_p_image( $ratio = '16/10', $class = 'bismika-card__img', $size = 'bismika-card' ) {
+	return '<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"' . esc_attr( $ratio ) . '","sizeSlug":"' . esc_attr( $size ) . '","className":"' . esc_attr( $class . ' has-fallback' ) . '"} /-->';
+}
+
+/** Post title. */
+function bismika_p_title( $level = 3, $class = 'bismika-card__title' ) {
+	return '<!-- wp:post-title {"level":' . (int) $level . ',"isLink":true,"className":"' . esc_attr( $class ) . '"} /-->';
+}
+
+/** Excerpt. */
+function bismika_p_excerpt( $words = 26, $class = 'bismika-card__excerpt' ) {
+	return '<!-- wp:post-excerpt {"excerptLength":' . (int) $words . ',"className":"' . esc_attr( $class ) . '"} /-->';
+}
+
+/** Reading time paragraph bound to bismika/post. */
+function bismika_p_reading( $class = 'bismika-meta-time' ) {
+	return '<!-- wp:paragraph {"className":"' . esc_attr( $class ) . '","metadata":{"bindings":{"content":{"source":"bismika/post","args":{"key":"reading_time"}}}}} --><p class="' . esc_attr( $class ) . '"></p><!-- /wp:paragraph -->';
+}
+
+/**
+ * "Author, Date" or "Author, N min read" meta line.
+ *
+ * @param string $second date | reading | both | date-reading.
+ * @return string
+ */
+function bismika_p_byline( $second = 'date', $class = 'bismika-byline' ) {
+	$out = '<!-- wp:group {"className":"' . esc_attr( $class ) . '","layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group ' . esc_attr( $class ) . '">';
+	if ( 'date-reading' !== $second ) {
+		$out .= '<!-- wp:post-author-name {"className":"bismika-byline__author"} /-->';
+	}
+	if ( in_array( $second, array( 'date', 'both', 'date-reading' ), true ) ) {
+		$out .= '<!-- wp:post-date {"className":"bismika-byline__date"} /-->';
+	}
+	if ( in_array( $second, array( 'reading', 'both', 'date-reading' ), true ) ) {
+		$out .= bismika_p_reading( 'bismika-byline__time' );
+	}
+	return $out . '</div><!-- /wp:group -->';
+}
+
+/**
+ * Standard article card (The Latest, archives, guides, related).
+ *
+ * @param string $meta 'icons' (pen and clock row) or 'byline' (Author, N min read).
+ * @return string
+ */
+function bismika_p_card( $meta = 'icons', $words = 26 ) {
+	$out  = '<!-- wp:group {"tagName":"article","className":"bismika-card","layout":{"type":"default"}} --><article class="wp-block-group bismika-card">';
+	$out .= bismika_p_pill( 'bismika-card__pill' );
+	$out .= bismika_p_image();
+	$out .= bismika_p_title();
+	$out .= bismika_p_excerpt( $words );
+	if ( 'icons' === $meta ) {
+		$out .= '<!-- wp:group {"className":"bismika-card__meta","layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group bismika-card__meta">'
+			. '<!-- wp:post-author-name {"className":"bismika-meta-author"} /-->'
+			. bismika_p_reading( 'bismika-meta-time' )
+			. '</div><!-- /wp:group -->';
+	} else {
+		$out .= bismika_p_byline( 'reading', 'bismika-byline bismika-card__byline' );
+	}
+	return $out . '</article><!-- /wp:group -->';
+}
+
+/** Archive card: a card whose first instance the grid shows as the wide lead. */
+function bismika_p_archive_card() {
+	$out  = '<!-- wp:group {"tagName":"article","className":"bismika-card bismika-card--archive","layout":{"type":"default"}} --><article class="wp-block-group bismika-card bismika-card--archive">';
+	$out .= bismika_p_image( '16/10', 'bismika-card__img', 'bismika-featured-large' );
+	$out .= '<!-- wp:group {"className":"bismika-card__body","layout":{"type":"default"}} --><div class="wp-block-group bismika-card__body">';
+	$out .= bismika_p_pill( 'bismika-card__pill' );
+	$out .= '<!-- wp:paragraph {"className":"bismika-kicker bismika-card__lead-kicker"} --><p class="bismika-kicker bismika-card__lead-kicker">' . esc_html__( 'Newest here', 'bismika' ) . '</p><!-- /wp:paragraph -->';
+	$out .= bismika_p_title();
+	$out .= bismika_p_excerpt( 30 );
+	$out .= bismika_p_byline( 'reading', 'bismika-byline bismika-card__byline' );
+	$out .= '</div><!-- /wp:group -->';
+	return $out . '</article><!-- /wp:group -->';
+}
+
+/** No-results message for a query. */
+function bismika_p_no_results( $text ) {
+	return '<!-- wp:query-no-results --><!-- wp:paragraph {"className":"bismika-empty"} --><p class="bismika-empty">' . bismika_t( $text ) . '</p><!-- /wp:paragraph --><!-- /wp:query-no-results -->';
+}
+
+/** Page link by path, or ''. */
+function bismika_page_url( $path ) {
+	$page = get_page_by_path( $path );
+	return ( $page && 'publish' === $page->post_status ) ? get_permalink( $page ) : '';
+}
+
+/** Contact URL: Theme Options, else the Contact page, else the home page. */
+function bismika_contact_url() {
+	$url = (string) bismika_opt( 'bismika_contact_url' );
+	if ( '' === $url ) {
+		$url = bismika_page_url( 'contact' );
+	}
+	return '' !== $url ? $url : home_url( '/' );
+}
+
+/** Inline SVG icons used by patterns. */
+function bismika_icon( $name, $size = 20 ) {
+	$paths = array(
+		'arrow-ne' => '<path d="M7 17 17 7M9 7h8v8"/>',
+		'arrow-r'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'search'   => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/>',
+		'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
+		'up'       => '<path d="m6 15 6-6 6 6"/>',
+		'donate'   => '<circle cx="15" cy="7.5" r="4.5"/><path d="M15 5.6v3.8M13.6 6.6h2.1a.9.9 0 0 1 0 1.8h-1.4a.9.9 0 0 0 0 1.8H16.4"/><path d="M2 15.5h3l3.5-1.5h4a1.5 1.5 0 0 1 0 3H9.5"/><path d="M5 20.5l2-1.5h6l6-4a1.4 1.4 0 0 0-1.8-2.1L13 15.5"/>',
+		'about'    => '<circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 9-5.2"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.5v.01M17.5 17.5v2"/>',
+		'telegram' => '<path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>',
+		'youtube'  => '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+		'whatsapp' => '<path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>',
+	);
+	if ( ! isset( $paths[ $name ] ) ) {
+		return '';
+	}
+	return '<svg class="bismika-icon bismika-icon--' . esc_attr( $name ) . '" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
+}

@@ -1,0 +1,66 @@
+/**
+ * Ad slots (inc/ads.php, assets/js/ads.js)
+ *
+ * Each slot reserves its height before the ad loads so content does not
+ * jump (CLS). Slots AdSense cannot fill collapse via data-ad-status.
+ * Colours follow the theme tokens, including dark mode.
+ *
+ * @since 2.16.0
+ */
+.bismika-ad {
+    --bismika-ad-space: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--bismika-ad-space);
+    margin: 2rem 0;
+    text-align: center;
+    clear: both;
+}
+
+.bismika-ad__label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--bm-font-sans, Montserrat, Arial, sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--bm-text, #5d6983);
+    opacity: .75;
+}
+
+.bismika-ad ins.adsbygoogle {
+    display: block;
+    width: 100%;
+}
+
+/* Slot-specific space and spacing */
+.bismika-ad--sidebar {
+    --bismika-ad-space: 250px;
+    margin: 0 0 28px;
+}
+.bismika-ad--archive {
+    --bismika-ad-space: 250px;
+    grid-column: 1 / -1;           /* full row inside card grids */
+    margin: 4px 0;
+}
+.bismika-ad--home {
+    --bismika-ad-space: 250px;
+}
+.bismika-ad--after-content {
+    margin: 2.5rem 0 1.5rem;
+}
+
+/* AdSense marks slots it could not fill — give the space back. */
+.bismika-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+    display: none;
+}
+
+html[data-theme="dark"] .bismika-ad__label {
+    color: #a0aec0;
+}
+
+@media print {
+    .bismika-ad { display: none !important; }
+}

@@ -165,7 +165,7 @@ body {
 }
 ';
 
-    wp_add_inline_style( 'bismika-main', $css );
+    wp_add_inline_style( 'bismika-base', $css );
 }
 
 
@@ -276,7 +276,7 @@ html[data-theme="dark"] .bismika-hadith-text__arabic {
 }
 ';
 
-    wp_add_inline_style( 'bismika-main', $css );
+    wp_add_inline_style( 'bismika-base', $css );
 }
 
 
@@ -541,7 +541,7 @@ function bismika_enqueue_arabic_block_assets() {
 /*
  * Arabic block styles + fonts inside the (iframed) editor canvas.
  * Previously enqueued on enqueue_block_editor_assets with a dependency on
- * the front-end-only 'bismika-main' handle, so it silently never loaded.
+ * the front-end-only 'bismika-base' handle, so it silently never loaded.
  * @since 2.15.0
  */
 add_action( 'enqueue_block_assets', 'bismika_enqueue_arabic_editor_canvas_styles' );
@@ -564,7 +564,7 @@ function bismika_register_arabic_block_style() {
     wp_register_style(
         'bismika-blocks-arabic-style',
         false,
-        [ 'bismika-main' ],
+        [ 'bismika-base' ],
         BISMIKA_VERSION
     );
 }

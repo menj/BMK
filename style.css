@@ -1,29 +1,21 @@
 /*
 Theme Name:   Bismika Allahuma
 Theme URI:    https://bismikaallahuma.org
-Description:  Child theme for Twenty Twenty-Five. Features a professional editorial platform with advanced customization options, modern web standards, and extensive accessibility features. Designed specifically for Muslim apologetics content with clean semantic templates.
-Author:       Bismika Allahuma
+Description:  Block child theme of Twenty Twenty-Five for Bismika Allahuma: Muslim Responses to Anti-Islam Polemics. Original masthead and footer, rounded panels and cards, an Opinions hero, reader guides for Muslims, Christians and researchers, fixed AdSense slots that keep away from scripture, colour schemes, and a first-visit Site Setup with Undo. Built from core blocks.
+Author:       Mohd Elfie Nieshaem Juferi
 Author URI:   https://bismikaallahuma.org
 Template:     twentytwentyfive
-Version:      2.15.0
-Requires at least: 6.7
+Version:      3.0.0
+Requires at least: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
 License:      GNU General Public License v2 or later
 License URI:  http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain:  bismika
-Tags:         news, magazine, editorial, custom-colors, custom-menu, featured-images, threaded-comments, glossary, scholarly-article
+Tags:         blog, news, full-site-editing, block-patterns, custom-colors, editor-style, featured-images, threaded-comments, wide-blocks
 */
 
 /*
- * CSS is now loaded conditionally via inc/assets.php for Core Web Vitals optimization.
- * Files are split into modular components:
- *   - base.css: Variables, reset, base styles (~15KB)
- *   - layout.css: Header, navigation, sticky header (~25KB)
- *   - components.css: Cards, buttons, forms (~20KB)
- *   - archive.css: Grids, archive layouts (~20KB) - loaded on archive pages only
- *   - single.css: Single post, comments (~25KB) - loaded on single posts only
- *   - footer.css: Footer, 404, glossary (~15KB)
- *   - print.css: Print styles
- *
- * Total reduction: ~60% smaller initial CSS load on most pages.
+ * Styles live in assets/css/ and load per page type (inc/assets.php).
+ * This file carries the theme header only.
  */

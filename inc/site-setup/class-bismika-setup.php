@@ -1,0 +1,404 @@
+<?php
+/**
+ * inc/site-setup/class-bismika-setup.php: the first-visit reorganisation.
+ *
+ * Steps, in order:
+ *   start_here        starter tags, reader guides, old /for-muslims/ renamed
+ *   pages             orphaned page templates reset, Sitemap page, privacy page
+ *   menus             wp_navigation menus for the masthead and footer
+ *   settings          threaded comments, site icon, Editor's Picks
+ *   stored_templates  Site Editor copies of this theme's templates set to draft
+ *   categories        empty "Featured" removed, three moves, descriptions
+ *   tags              unused tags removed
+ *   posts             one primary category each, featured images, old meta
+ *
+ * Every change goes through Bismika_Journal, so Undo puts it all back.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.0
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+class Bismika_Setup {
+
+	const JOURNAL = 'bismika_setup_journal';
+	const REPORT  = 'bismika_setup_report';
+	const NAVS    = 'bismika_nav_refs';
+	const QUEUE   = 'bismika_setup_image_queue';
+	const FAILED  = 'bismika_setup_image_failed';
+
+	/** @var Bismika_Journal */
+	private static $journal;
+
+	/** @var array[] */
+	private static $report = array();
+
+	/**
+	 * Run every step.
+	 *
+	 * @return array Report rows.
+	 */
+	public static function run() {
+		self::$journal = new Bismika_Journal( (array) get_option( self::JOURNAL, array() ) );
+		self::$report  = array();
+
+		foreach ( array( 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'posts' ) as $step ) {
+			try {
+				self::$step();
+			} catch ( Throwable $e ) {
+				self::row( 'Error', $step, $e->getMessage() );
+			}
+		}
+
+		update_option( self::JOURNAL, self::$journal->entries(), false );
+		update_option( self::REPORT, array( 'time' => time(), 'rows' => self::$report ), false );
+		delete_transient( 'bismika_stats' );
+		flush_rewrite_rules( false );
+		return self::$report;
+	}
+
+	private static function row( $step, $item, $result ) {
+		self::$report[] = array( $step, html_entity_decode( (string) $item, ENT_QUOTES, 'UTF-8' ), $result );
+	}
+
+	/* ---------------------------------------------------------------- */
+
+	private static function start_here() {
+		foreach ( Bismika_Start_Here::run( array( 'apply' => true ), self::$journal ) as $row ) {
+			self::row( $row[0], $row[1], $row[2] );
+		}
+	}
+
+	/** Slugs of the page templates this theme provides. */
+	private static function theme_page_templates() {
+		$slugs = array();
+		foreach ( get_block_templates( array( 'post_type' => 'page' ) ) as $t ) {
+			$slugs[] = $t->slug;
+		}
+		return array_merge( $slugs, array_keys( wp_get_theme()->get_page_templates() ) );
+	}
+
+	private static function pages() {
+		$valid = self::theme_page_templates();
+		$pages = get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'posts_per_page' => -1, 'meta_key' => '_wp_page_template' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+		$reset = 0;
+		foreach ( $pages as $page ) {
+			$tpl = (string) get_post_meta( $page->ID, '_wp_page_template', true );
+			if ( '' === $tpl || 'default' === $tpl || in_array( $tpl, $valid, true ) ) {
+				continue;
+			}
+			self::$journal->record_meta( $page->ID, '_wp_page_template' );
+			update_post_meta( $page->ID, '_wp_page_template', 'default' );
+			$reset++;
+		}
+		if ( $reset ) {
+			self::row( 'Pages', __( 'Old page templates', 'bismika' ), sprintf( '%d pages moved to the default page template', $reset ) );
+		}
+
+		$sitemap = get_page_by_path( 'sitemap' );
+		if ( ! $sitemap || 'publish' !== $sitemap->post_status ) {
+			$id = wp_insert_post( wp_slash( array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => 'Sitemap',
+				'post_name'    => 'sitemap',
+				'post_content' => bismika_setup_sitemap_content(),
+				'post_author'  => get_current_user_id(),
+			) ), true );
+			if ( ! is_wp_error( $id ) ) {
+				self::$journal->created_post( $id );
+				self::row( 'Pages', 'Sitemap', 'created at ' . wp_make_link_relative( get_permalink( $id ) ) );
+			}
+		}
+
+		$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
+		if ( ! $privacy_id ) {
+			$found = get_page_by_path( 'privacy-policy' );
+			if ( $found ) {
+				self::$journal->record_option( 'wp_page_for_privacy_policy' );
+				update_option( 'wp_page_for_privacy_policy', $found->ID );
+				$privacy_id = $found->ID;
+				self::row( 'Pages', 'Privacy Policy', 'linked as the privacy page' );
+			}
+		}
+		if ( $privacy_id && 'publish' !== get_post_status( $privacy_id ) ) {
+			self::row( 'Pages', 'Privacy Policy', 'ACTION NEEDED: the page is not published, so the footer leaves it out' );
+		}
+	}
+
+	private static function menus() {
+		$refs  = (array) get_option( self::NAVS, array() );
+		$names = array(
+			'primary'  => __( 'Masthead sections', 'bismika' ),
+			'sections' => __( 'Footer subjects', 'bismika' ),
+			'pages'    => __( 'Footer pages', 'bismika' ),
+		);
+		self::$journal->record_option( self::NAVS );
+		foreach ( bismika_nav_definitions() as $slot => $items ) {
+			if ( ! empty( $refs[ $slot ] ) && 'publish' === get_post_status( (int) $refs[ $slot ] ) ) {
+				self::row( 'Menus', $names[ $slot ], 'already set up' );
+				continue;
+			}
+			$id = wp_insert_post( wp_slash( array(
+				'post_type'    => 'wp_navigation',
+				'post_status'  => 'publish',
+				'post_title'   => $names[ $slot ],
+				'post_content' => bismika_nav_markup( $items ),
+			) ), true );
+			if ( is_wp_error( $id ) ) {
+				self::row( 'Menus', $names[ $slot ], 'error: ' . $id->get_error_message() );
+				continue;
+			}
+			self::$journal->created_post( $id );
+			$refs[ $slot ] = $id;
+			self::row( 'Menus', $names[ $slot ], 'created (edit it in Appearance, Editor, Navigation)' );
+		}
+		update_option( self::NAVS, $refs );
+	}
+
+	private static function settings() {
+		$set = array(
+			'thread_comments'       => 1,
+			'thread_comments_depth' => 5,
+			'page_comments'         => 1,
+			'comments_per_page'     => 50,
+			'default_comments_page' => 'newest',
+			'comment_order'         => 'asc',
+		);
+		foreach ( $set as $name => $value ) {
+			if ( (string) get_option( $name ) !== (string) $value ) {
+				self::$journal->record_option( $name );
+				update_option( $name, $value );
+			}
+		}
+		self::row( 'Settings', __( 'Comments', 'bismika' ), 'threaded replies five deep, fifty per page, oldest first' );
+
+		if ( ! (int) get_option( 'site_icon' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+			$tmp = wp_tempnam( 'bismika-site-icon.png' );
+			if ( $tmp && copy( BISMIKA_DIR . '/assets/images/site-icon.png', $tmp ) ) {
+				$att = media_handle_sideload( array( 'name' => 'bismika-site-icon.png', 'tmp_name' => $tmp ), 0, 'Bismika Allahuma' );
+				if ( ! is_wp_error( $att ) ) {
+					self::$journal->created_post( $att );
+					self::$journal->record_option( 'site_icon' );
+					update_option( 'site_icon', $att );
+					self::row( 'Settings', __( 'Site icon', 'bismika' ), 'set to the circle logo' );
+				}
+			}
+		}
+
+		$sticky = (array) get_option( 'sticky_posts', array() );
+		$added  = 0;
+		foreach ( bismika_setup_editors_picks() as $slug ) {
+			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			if ( $post && ! in_array( $post->ID, $sticky, true ) ) {
+				$sticky[] = $post->ID;
+				$added++;
+			}
+		}
+		if ( $added ) {
+			self::$journal->record_option( 'sticky_posts' );
+			update_option( 'sticky_posts', array_values( array_unique( array_map( 'intval', $sticky ) ) ) );
+			self::row( 'Settings', __( 'Editor’s Picks', 'bismika' ), sprintf( '%d articles made sticky', $added ) );
+		}
+	}
+
+	private static function stored_templates() {
+		$stored = get_posts( array(
+			'post_type'      => array( 'wp_template', 'wp_template_part' ),
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'tax_query'      => array( array( 'taxonomy' => 'wp_theme', 'field' => 'name', 'terms' => get_stylesheet() ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_tax_query
+		) );
+		foreach ( $stored as $tpl ) {
+			self::$journal->record_post( $tpl->ID );
+			wp_update_post( array( 'ID' => $tpl->ID, 'post_status' => 'draft' ) );
+			self::row( 'Templates', $tpl->post_title, 'Site Editor copy set to draft, so the theme file applies' );
+		}
+	}
+
+	private static function categories() {
+		$featured = get_term_by( 'slug', 'featured', 'category' );
+		if ( $featured && 0 === (int) $featured->count && ! get_objects_in_term( $featured->term_id, 'category' ) ) {
+			self::$journal->deleted_term( $featured, array() );
+			wp_delete_term( $featured->term_id, 'category' );
+			self::row( 'Categories', 'Featured', 'removed (it held no articles)' );
+		}
+
+		foreach ( bismika_setup_category_moves() as $slug => $parent_slug ) {
+			$term   = get_term_by( 'slug', $slug, 'category' );
+			$parent = get_term_by( 'slug', $parent_slug, 'category' );
+			if ( ! $term || ! $parent || (int) $term->parent === (int) $parent->term_id ) {
+				continue;
+			}
+			self::$journal->record_term( $term->term_id, 'category' );
+			wp_update_term( $term->term_id, 'category', array( 'parent' => $parent->term_id ) );
+			self::row( 'Categories', $term->name, 'moved under ' . html_entity_decode( $parent->name, ENT_QUOTES, 'UTF-8' ) );
+		}
+
+		$written = 0;
+		foreach ( bismika_setup_category_descriptions() as $slug => $text ) {
+			$term = get_term_by( 'slug', $slug, 'category' );
+			if ( ! $term ) {
+				continue;
+			}
+			$now = trim( wp_strip_all_tags( $term->description ) );
+			if ( '' !== $now && strlen( $now ) >= 35 && 0 !== strcasecmp( $now, $term->name ) && false === stripos( $now, 'blssed' ) ) {
+				continue;
+			}
+			self::$journal->record_term( $term->term_id, 'category' );
+			wp_update_term( $term->term_id, 'category', array( 'description' => $text ) );
+			$written++;
+		}
+		if ( $written ) {
+			self::row( 'Categories', __( 'Descriptions', 'bismika' ), sprintf( '%d written', $written ) );
+		}
+	}
+
+	private static function tags() {
+		$empty = get_terms( array( 'taxonomy' => 'post_tag', 'hide_empty' => false, 'count' => false, 'fields' => 'all' ) );
+		$gone  = 0;
+		foreach ( (array) $empty as $tag ) {
+			if ( 0 !== (int) $tag->count || isset( bismika_sh_tags()[ $tag->slug ] ) ) {
+				continue;
+			}
+			// A tag on a draft or private post counts zero but is still in use: keep it.
+			if ( get_objects_in_term( $tag->term_id, 'post_tag' ) ) {
+				continue;
+			}
+			self::$journal->deleted_term( $tag, array() );
+			wp_delete_term( $tag->term_id, 'post_tag' );
+			$gone++;
+		}
+		if ( $gone ) {
+			self::row( 'Tags', __( 'Unused tags', 'bismika' ), sprintf( '%d removed', $gone ) );
+		}
+	}
+
+	private static function posts() {
+		$ids     = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => -1, 'fields' => 'ids' ) );
+		$primary = 0;
+		$images  = 0;
+		$queue   = (array) get_option( self::QUEUE, array() );
+		$cleaned = 0;
+
+		foreach ( $ids as $id ) {
+			/* Primary category for articles filed under several subjects. */
+			$cats = get_the_category( $id );
+			$tops = array();
+			foreach ( $cats as $cat ) {
+				$anc    = get_ancestors( $cat->term_id, 'category' );
+				$tops[] = $anc ? end( $anc ) : $cat->term_id;
+			}
+			if ( count( array_unique( $tops ) ) > 1 && ! get_post_meta( $id, 'rank_math_primary_category', true ) ) {
+				$best = bismika_primary_category( $id );
+				if ( $best ) {
+					self::$journal->record_meta( $id, 'rank_math_primary_category' );
+					update_post_meta( $id, 'rank_math_primary_category', $best->term_id );
+					$primary++;
+				}
+			}
+
+			/* Featured image from the first image in the article. */
+			if ( ! has_post_thumbnail( $id ) ) {
+				$content = (string) get_post_field( 'post_content', $id );
+				if ( preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $content, $m ) ) {
+					$src = html_entity_decode( $m[1] );
+					$att = attachment_url_to_postid( preg_replace( '/-\d+x\d+(?=\.[a-z]+$)/i', '', $src ) );
+					if ( $att ) {
+						self::$journal->record_meta( $id, '_thumbnail_id' );
+						set_post_thumbnail( $id, $att );
+						$images++;
+					} elseif ( wp_http_validate_url( $src ) || 0 === strpos( $src, '/' ) ) {
+						$queue[ $id ] = 0 === strpos( $src, '/' ) ? home_url( $src ) : $src;
+					}
+				}
+			}
+
+			/* Leftovers from the Newspaper theme. */
+			foreach ( array( 'td_post_theme_settings', 'td_page', 'td_homepage_loop' ) as $key ) {
+				if ( metadata_exists( 'post', $id, $key ) ) {
+					self::$journal->record_meta( $id, $key );
+					delete_post_meta( $id, $key );
+					$cleaned++;
+				}
+			}
+		}
+
+		if ( $primary ) {
+			self::row( 'Articles', __( 'Primary category', 'bismika' ), sprintf( '%d articles filed under several subjects now name one as primary', $primary ) );
+		}
+		if ( $images ) {
+			self::row( 'Articles', __( 'Featured images', 'bismika' ), sprintf( '%d set from the first image already in the media library', $images ) );
+		}
+		if ( $queue ) {
+			self::$journal->record_option( self::QUEUE );
+			update_option( self::QUEUE, $queue, false );
+			if ( ! wp_next_scheduled( 'bismika_setup_images' ) ) {
+				wp_schedule_event( time() + 60, 'bismika_minute', 'bismika_setup_images' );
+			}
+			self::row( 'Articles', __( 'Featured images', 'bismika' ), sprintf( '%d more will be imported in the background, eight a minute', count( $queue ) ) );
+		}
+		if ( $cleaned ) {
+			self::row( 'Articles', __( 'Old theme data', 'bismika' ), sprintf( '%d Newspaper theme fields removed', $cleaned ) );
+		}
+	}
+
+	/**
+	 * Background import of featured images: eight per run.
+	 */
+	public static function import_images() {
+		$queue = (array) get_option( self::QUEUE, array() );
+		if ( ! $queue ) {
+			wp_clear_scheduled_hook( 'bismika_setup_images' );
+			return;
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$journal = new Bismika_Journal( (array) get_option( self::JOURNAL, array() ) );
+		$failed  = (int) get_option( self::FAILED, 0 );
+		$batch   = array_slice( $queue, 0, 8, true );
+		foreach ( $batch as $post_id => $url ) {
+			unset( $queue[ $post_id ] );
+			if ( has_post_thumbnail( $post_id ) ) {
+				continue;
+			}
+			$att = media_sideload_image( $url, $post_id, null, 'id' );
+			if ( is_wp_error( $att ) ) {
+				$failed++;
+				continue;
+			}
+			$journal->created_post( $att );
+			$journal->record_meta( $post_id, '_thumbnail_id' );
+			set_post_thumbnail( $post_id, $att );
+		}
+		update_option( self::QUEUE, $queue, false );
+		update_option( self::FAILED, $failed, false );
+		update_option( self::JOURNAL, $journal->entries(), false );
+		if ( ! $queue ) {
+			wp_clear_scheduled_hook( 'bismika_setup_images' );
+		}
+	}
+
+	/**
+	 * Undo everything the setup recorded.
+	 *
+	 * @return int Entries reversed.
+	 */
+	public static function undo() {
+		wp_clear_scheduled_hook( 'bismika_setup_images' );
+		$journal = new Bismika_Journal( (array) get_option( self::JOURNAL, array() ) );
+		$count   = $journal->undo();
+		delete_option( self::JOURNAL );
+		delete_option( self::QUEUE );
+		delete_option( self::FAILED );
+		delete_transient( 'bismika_stats' );
+		flush_rewrite_rules( false );
+		return $count;
+	}
+}

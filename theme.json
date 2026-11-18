@@ -1,46 +1,164 @@
 {
-    "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
-    "version": 3,
-    "settings": {
-        "useRootPaddingAwareAlignments": false,
-        "layout": {
-            "contentSize": "100%",
-            "wideSize": "100%"
-        },
-        "color": {
-            "palette": [
-                { "slug": "bismika-accent", "name": "Accent blue", "color": "#4267b2" },
-                { "slug": "bismika-dark",   "name": "Dark navy",   "color": "#15274c" },
-                { "slug": "bismika-light",  "name": "Light",       "color": "#f0f3f9" },
-                { "slug": "bismika-text",   "name": "Body text",   "color": "#5d6983" },
-                { "slug": "bismika-white",  "name": "White",       "color": "#ffffff" },
-                { "slug": "bismika-red",    "name": "Polemic red", "color": "#be1622" }
-            ]
-        },
-        "typography": {
-            "fontFamilies": [
-                { "slug": "body",    "name": "Georgia (body)",        "fontFamily": "Georgia, \"Times New Roman\", serif" },
-                { "slug": "heading", "name": "Bell MT (headings)",    "fontFamily": "\"Bell MT\", Georgia, serif" },
-                { "slug": "sans",    "name": "Montserrat (interface)", "fontFamily": "Montserrat, Arial, sans-serif" },
-                { "slug": "arabic",  "name": "Noto Naskh Arabic",     "fontFamily": "\"Noto Naskh Arabic\", \"Adobe Arabic Regular\", serif" }
-            ]
-        }
-    },
-    "styles": {
-        "color": {
-            "background": "var:preset|color|bismika-white",
-            "text": "var:preset|color|bismika-text"
-        },
-        "spacing": {
-            "blockGap": "1.5rem",
-            "padding": { "top": "0px", "right": "0px", "bottom": "0px", "left": "0px" }
-        },
-        "typography": {
-            "fontFamily": "var:preset|font-family|body",
-            "fontSize": "16px",
-            "fontWeight": "400",
-            "letterSpacing": "normal",
-            "lineHeight": "1.7"
-        }
-    }
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Bismika Allahuma",
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "1360px",
+			"wideSize": "1360px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "bismika-accent", "name": "Accent blue", "color": "#4267b2" },
+				{ "slug": "bismika-dark", "name": "Navy", "color": "#15274c" },
+				{ "slug": "bismika-light", "name": "Light band", "color": "#f0f3f9" },
+				{ "slug": "bismika-surface", "name": "Pale blue surface", "color": "#e6efff" },
+				{ "slug": "bismika-border", "name": "Border", "color": "#dce3f1" },
+				{ "slug": "bismika-ink", "name": "Ink", "color": "#1f2a44" },
+				{ "slug": "bismika-text", "name": "Muted text", "color": "#4a5570" },
+				{ "slug": "bismika-meta", "name": "Meta text", "color": "#5d6983" },
+				{ "slug": "bismika-link", "name": "Link and kicker", "color": "#2c4a8a" },
+				{ "slug": "bismika-footer", "name": "Footer band", "color": "#34569e" },
+				{ "slug": "bismika-red", "name": "Donate red", "color": "#c62828" },
+				{ "slug": "bismika-white", "name": "White", "color": "#ffffff" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "em", "rem", "%", "vw" ],
+			"spacingSizes": [
+				{ "slug": "10", "name": "XS", "size": "8px" },
+				{ "slug": "20", "name": "S", "size": "14px" },
+				{ "slug": "30", "name": "M", "size": "clamp(18px, 2vw, 24px)" },
+				{ "slug": "40", "name": "L", "size": "clamp(24px, 3vw, 40px)" },
+				{ "slug": "50", "name": "XL", "size": "clamp(32px, 4vw, 56px)" },
+				{ "slug": "60", "name": "XXL", "size": "clamp(40px, 5vw, 72px)" }
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"defaultFontSizes": false,
+			"fontSizes": [
+				{ "slug": "x-small", "name": "Extra small", "size": "12px", "fluid": false },
+				{ "slug": "small", "name": "Small", "size": "15px", "fluid": false },
+				{ "slug": "medium", "name": "Medium", "size": "18px", "fluid": false },
+				{ "slug": "large", "name": "Large", "size": "24px", "fluid": { "min": "20px", "max": "24px" } },
+				{ "slug": "x-large", "name": "Extra large", "size": "34px", "fluid": { "min": "26px", "max": "34px" } },
+				{ "slug": "xx-large", "name": "Section heading", "size": "52px", "fluid": { "min": "34px", "max": "52px" } },
+				{ "slug": "huge", "name": "Article title", "size": "58px", "fluid": { "min": "34px", "max": "58px" } }
+			],
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Bell MT",
+					"fontFamily": "\"Bell MT\", Georgia, \"Times New Roman\", serif",
+					"fontFace": [
+						{ "fontFamily": "Bell MT", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bell-mt.woff" ] },
+						{ "fontFamily": "Bell MT", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bell-mt-grassetto.woff" ] }
+					]
+				},
+				{
+					"slug": "heading",
+					"name": "Bell MT (headings)",
+					"fontFamily": "\"Bell MT\", Georgia, \"Times New Roman\", serif"
+				},
+				{
+					"slug": "sans",
+					"name": "Montserrat",
+					"fontFamily": "Montserrat, Arial, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Montserrat", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-regular.woff2" ] },
+						{ "fontFamily": "Montserrat", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-semibold.woff2" ] },
+						{ "fontFamily": "Montserrat", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-bold.woff2" ] }
+					]
+				},
+				{
+					"slug": "quran",
+					"name": "KFGQPC Hafs Uthmanic",
+					"fontFamily": "\"KFGQPC Hafs Uthmanic\", \"Noto Naskh Arabic\", serif",
+					"fontFace": [
+						{ "fontFamily": "KFGQPC Hafs Uthmanic", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "unicodeRange": "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF", "src": [ "file:./assets/fonts/kfgqpc-hafs-uthmanic-script-regular.woff2" ] }
+					]
+				},
+				{
+					"slug": "arabic",
+					"name": "Noto Naskh Arabic",
+					"fontFamily": "\"Noto Naskh Arabic\", \"Adobe Arabic Regular\", serif",
+					"fontFace": [
+						{ "fontFamily": "Noto Naskh Arabic", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "unicodeRange": "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF", "src": [ "file:./assets/fonts/noto-naskh-arabic-regular.woff2" ] },
+						{ "fontFamily": "Noto Naskh Arabic", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "unicodeRange": "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF", "src": [ "file:./assets/fonts/noto-naskh-arabic-bold.woff2" ] }
+					]
+				}
+			]
+		},
+		"custom": {
+			"radius": { "panel": "16px", "card": "12px", "pill": "999px" },
+			"shadow": { "card": "0 2px 5px rgba(0,0,0,.2)", "lift": "0 14px 34px rgba(21,39,76,.24)" }
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|bismika-white",
+			"text": "var:preset|color|bismika-ink"
+		},
+		"spacing": {
+			"blockGap": "24px",
+			"padding": {
+				"top": "0px",
+				"bottom": "0px",
+				"left": "clamp(16px, 2.8vw, 40px)",
+				"right": "clamp(16px, 2.8vw, 40px)"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|body",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|bismika-link" },
+				"typography": { "textDecoration": "none" },
+				":hover": { "color": { "text": "var:preset|color|bismika-dark" }, "typography": { "textDecoration": "underline" } }
+			},
+			"heading": {
+				"color": { "text": "var:preset|color|bismika-dark" },
+				"typography": { "fontFamily": "var:preset|font-family|heading", "fontWeight": "700", "lineHeight": "1.15" }
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|huge", "lineHeight": "1.1" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|large" } },
+			"h4": { "typography": { "fontSize": "20px" } },
+			"button": {
+				"color": { "background": "var:preset|color|bismika-accent", "text": "var:preset|color|bismika-white" },
+				"border": { "radius": "999px" },
+				"typography": { "fontFamily": "var:preset|font-family|sans", "fontSize": "13px", "fontWeight": "700", "letterSpacing": "0.06em", "textTransform": "uppercase" },
+				"spacing": { "padding": { "top": "12px", "bottom": "12px", "left": "24px", "right": "24px" } },
+				":hover": { "color": { "background": "var:preset|color|bismika-dark", "text": "var:preset|color|bismika-white" } }
+			},
+			"caption": {
+				"color": { "text": "var:preset|color|bismika-meta" },
+				"typography": { "fontFamily": "var:preset|font-family|sans", "fontSize": "13px" }
+			}
+		},
+		"blocks": {
+			"core/post-title": { "typography": { "fontWeight": "700" } },
+			"core/navigation": { "typography": { "fontFamily": "var:preset|font-family|heading" } },
+			"core/post-date": { "color": { "text": "var:preset|color|bismika-meta" }, "typography": { "fontFamily": "var:preset|font-family|sans", "fontSize": "13px" } },
+			"core/separator": { "color": { "background": "var:preset|color|bismika-dark", "text": "var:preset|color|bismika-dark" }, "border": { "width": "0" } }
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header (masthead)", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "post-card", "title": "Article card", "area": "uncategorized" }
+	],
+	"customTemplates": [
+		{ "name": "page-guide", "title": "Reader guide", "postTypes": [ "page" ] },
+		{ "name": "page-wide", "title": "Wide page", "postTypes": [ "page" ] }
+	]
 }

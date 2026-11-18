@@ -225,5 +225,5 @@ function bismika_glossary_inline_style() {
 	border-bottom-style:solid;
 	color:var(--bm-primary,#4267b2);
 }';
-	wp_add_inline_style( 'bismika-main', $css );
+	wp_add_inline_style( 'bismika-base', $css );
 }

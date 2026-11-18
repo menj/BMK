@@ -6,6 +6,119 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.0] - Block theme rebuild - 2026-11-16
+
+A new front end built from core blocks, the redesign approved on the
+"Bismika Allahuma 2030" canvas, and a first-visit Site Setup with Undo.
+
+### Added
+
+- **Block templates** in `templates/` (front page, single, page, Reader
+  guide, Wide page, archive, category, tag, search, index, 404) and
+  template parts in `parts/` (header, footer).
+- **PHP patterns** in `patterns/`: masthead, footer, search overlay,
+  trending topics, the nine home sections, article header, Latest
+  Articles, Discussion, archive header and grid, reader guide header.
+  Patterns run when the page renders, so every section follows the
+  current categories, Theme Options and published articles.
+- **Home page**: Opinions | Editorial hero (newest opinion piece as a
+  full-bleed cover) with three cards beside it; New Here? Start Here.
+  with three reader paths and the editor's card; Polemics panel with a
+  numbered list; The Latest (skips articles shown above); Editor's Picks
+  (sticky posts) on a navy band; Topic Index of eight subjects; Never Miss
+  a Response; the search panel beside the book panel.
+- **Article page**: breadcrumbs, primary category pill, title, written
+  summary, metadata bar (Written by, Published, Updated, Reading time; no
+  author avatar), 21:9 featured image, drop cap, quotation, scripture and
+  pull-quote panels, tag pills, "Next in {subject}" panel, Latest
+  Articles, and a Discussion with comment cards, initials avatars, an
+  AUTHOR badge and the comment form in its own panel.
+- **Archive pages**: subject panel with sub-subject chips and the article
+  count, a wide lead card, a three-column grid and page numbers.
+- **Reader guides** (For Muslims, For Christians, For Researchers) with a
+  navy header and archive figures. Built by `inc/start-here/`, which
+  replaces the `bismika-start-here` plugin.
+- **Site Setup** (`inc/site-setup/`): runs once on the first admin
+  visit after activation. Builds the guides and starter tags, renames the
+  old /for-muslims/ page to "Contribute and Donate", creates the Sitemap
+  page and three Navigation menus, sets threaded comments, the site icon
+  and Editor's Picks, sets Site Editor copies of theme templates to
+  draft, removes the empty Featured category, moves three categories,
+  writes 29 category descriptions, removes unused tags, names a primary
+  category for articles filed under several subjects, sets featured
+  images (the rest import in the background, eight a minute) and removes
+  Newspaper theme fields. Appearance, Site Setup shows the report and
+  offers Undo, which restores every recorded change.
+- **Search overlay**: opens from the masthead button or the "/" key,
+  closes with Esc; focus moves to the field and stays inside the dialog.
+- **Colour schemes**: Bismika blue, Emerald, Burgundy, Slate or Custom,
+  in Theme Options (Colours & Type) and as style variations. The chosen
+  colours are written into the theme.json palette.
+- **Block styles**: Primary category pill, Next article panel, Polemical
+  and Scripture quotes, Rounded panel, Card, Outline pill.
+- **Block Bindings** sources `bismika/post` (reading time, comment count,
+  primary category) and `bismika/option` (Theme Options values).
+- WP-CLI: `wp bismika start-here [--apply] [--rebuild]`.
+
+### Changed
+
+- **Theme Options** rebuilt from one field schema, in seven tabs
+  (General, Homepage, Colours & Type, Social, Articles, Ads, Advanced),
+  with switches, scheme cards and a header that follows the scheme.
+  2.x keys carry over; counts still at their 2.x defaults move to the new
+  ones once.
+- **Ads**: in-article ads go only between two plain paragraphs, never
+  beside a verse, hadith or quoted critic, and repeat in long articles.
+  The after-article slot shows only when the article was too short for
+  an in-article ad. Home slots sit after The Latest and after Editor's
+  Picks. The archive slot sits after card six. The sidebar slot is gone.
+- Fonts are declared in theme.json (`fontFace`).
+- Category sections resolve by slug unless Theme Options names a
+  category, so an imported copy of the site works without new IDs.
+
+### Removed
+
+- Classic PHP templates, `template-parts/`, `sidebar.php`, widget areas,
+  classic menu locations, the Customizer panels, infinite scroll, the
+  Site Editor redirect, `inc/template-tags.php`, `inc/queries.php`,
+  `inc/helpers.php` (2.x), `inc/customizer.php`, `inc/footnotes.php`,
+  `inc/blocks-editorial.php` and its footnote block. Footnotes come from
+  the footnote plugins; the theme styles their output.
+- Twenty Twenty-Five's patterns and style variations are hidden.
+
+---
+
+## [2.16.0] — Fixed ad slots — 2026-09-24
+
+### Added
+
+- **`inc/ads.php`** — fixed-position AdSense units replacing Auto ads.
+  Slots: `in_content` (after top-level paragraph N; optional repeat and
+  per-post maximum; never inside quotes, lists, tables or columns; always
+  leaves two paragraphs after the last ad), `after_content`, `sidebar`
+  (`sidebar.php` and the category sidebar), `archive` (full-width row after
+  card N in every archive grid, and once per infinite-scroll page), `home`
+  (after "The Latest"). Formats: display (responsive) or in-article (fluid).
+- **Site Kit integration** — reads `googlesitekit_adsense_settings` for the
+  publisher ID and mirrors Site Kit's tag guards: never prints a second
+  AdSense script when Site Kit places it, and honours its "Exclude from Ads"
+  (logged-in users / content creators). Prints the script itself only when
+  Site Kit is absent or its "place code" setting is off.
+- **`assets/js/ads.js`** — fills slots only when the AdSense script is live
+  on the page (removes them otherwise, e.g. Site Kit's 404, environment or
+  consent guards), skips zero-width slots, exposes `bismikaAds.fill()`;
+  `bismika-scroll.js` calls it after each infinite-scroll append.
+- **`assets/css/ads.css`** — reserved slot height (no layout shift), subtle
+  "Advertisement" label, collapse on `data-ad-status="unfilled"`, dark mode,
+  hidden in print.
+- **Theme Options → Ads** tab: master switch, publisher ID (auto from Site
+  Kit), label and editor-visibility options, per-slot enable / unit ID /
+  type / position, and a status line showing who loads the script.
+- **Per-post opt-out**: "Hide ads on this post" (`_bismika_hide_ads`).
+- Filters: `bismika_ads_active`, `bismika_ad_html`.
+
+---
+
 ## [2.15.0] — Twenty Twenty-Five integration — 2026-09-24
 
 ### Fixed

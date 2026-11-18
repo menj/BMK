@@ -1,151 +1,101 @@
 === Bismika Allahuma ===
 Contributors: bismikaallahuma
-Tags: news, magazine, editorial, custom-colors, custom-menu, featured-images, rtl-language-support, dark-mode, islamic, apologetics, arabic, scholarly
-Requires at least: 6.7
-Tested up to: 6.8
+Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style, featured-images, threaded-comments, wide-blocks
+Requires at least: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.0
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A classical PHP child theme of Twenty Twenty-Five built for the Bismika Allahuma Islamic apologetics portal at bismikaallahuma.org.
+Block child theme of Twenty Twenty-Five for Bismika Allahuma: Muslim Responses to Anti-Islam Polemics (bismikaallahuma.org).
 
 
 == Description ==
 
-Bismika Allahuma is a custom WordPress child theme for bismikaallahuma.org, a long-running scholarly site dedicated to Muslim responses to anti-Islam polemics.
+Bismika Allahuma answers the claims made against Islam. The theme presents
+more than twenty years of responses for English-speaking readers: Muslims
+with questions, Christians and the curious, and researchers.
 
-The theme uses the standard WordPress template hierarchy, WP_Query, and standard template tags. It does not depend on page builders, block plugins, or external APIs or CDNs. All fonts are self-hosted.
+Every page is built from core blocks:
 
-The parent theme's block template system is suppressed on the front end so that classical PHP templates handle all page routing. The block editor is used for content authoring only.
-
-Key capabilities:
-
-* Portal-style homepage with configurable editorial sections (Opinions, Polemics, The Latest) and two rows of topic columns
-* Arabic content system — dedicated Quranic (KFGQPC Hafs Uthmanic Script) and hadith (Noto Naskh Arabic) fonts with shortcodes and Gutenberg blocks
-* End-of-ayah marker (U+06DD) rendered site-wide in Uthmanic calligraphic style via a scoped @font-face
-* Comprehensive JSON-LD schema: ScholarlyArticle, Organization, WebSite, CollectionPage, ProfilePage, DefinedTermSet
-* Dark mode with localStorage persistence and manual toggle
-* Malware suppression — three-layer defence in inc/security.php loaded before any plugin code
-* Three-column footer with SVG social icons (11 platforms), site description, and pages navigation
-* Glossary custom post type with A-Z navigation and modal popup
-* Social share bar with 10 platforms on single posts
-* Reading progress bar and reading time estimate on single posts
-* Related articles with transient caching on single posts
-* Sticky header with mobile burger toggle (WCAG 2.1 focus trap and focus management)
-* Full-screen search overlay
-* Six-tab Theme Options admin page — no code editing required
-* Intentionally minimal Customizer — brand colours and font sizes only
-
+* The original masthead and footer, with DONATE and the section menu.
+* A home page that updates itself as articles are published: Opinions |
+  Editorial hero, New Here? Start Here., Polemics, The Latest, Editor's
+  Picks, Topic Index, Never Miss a Response, and the search and book
+  panels.
+* An article page with a clear metadata bar, scripture and quotation
+  panels, a "Next in" panel, Latest Articles and a Discussion.
+* Subject, topic and search pages with a lead card and a card grid.
+* Three reader guides: For Muslims, For Christians, For Researchers.
+* A full-screen search overlay (press / on any page).
+* Fixed AdSense slots that never sit beside a verse, hadith or quotation.
+* Colour schemes in Theme Options and as style variations.
+* Site Setup: a one-time reorganisation on the first admin visit, with a
+  report and a full Undo.
 
 == Installation ==
 
-1. Install the Twenty Twenty-Five parent theme (Appearance > Themes > Add New if not already present).
-2. Download bismikaallahuma.zip.
-3. Go to Appearance > Themes > Add New > Upload Theme.
-4. Upload the zip and click Install Now, then Activate.
-5. Navigation menus auto-assign on the first front-end page load. If they do not appear, go to Appearance > Menus and assign manually to the Primary, Topbar, Sticky, Footer Pages Nav, and Footer Pages locations.
-6. Go to Appearance > Theme Options to configure all site settings.
+1. Install and keep Twenty Twenty-Five (the parent theme).
+2. Upload BMK-3.0.0.zip in Appearance, Themes, Add New, and activate it.
+   When replacing 2.x, choose "Replace current with uploaded".
+3. Visit the Dashboard as an administrator. Site Setup runs once.
+4. Review Appearance, Site Setup and Appearance, Theme Options.
 
-Manual installation via FTP:
-1. Extract bismikaallahuma.zip to obtain the bismikaallahuma/ folder.
-2. Upload bismikaallahuma/ to /wp-content/themes/ via FTP.
-3. Activate from Appearance > Themes.
-
+See docs/upgrading.md before upgrading from 2.x.
 
 == Configuration ==
 
-Appearance > Theme Options covers:
-- Footer: description, copyright text, legal notice
-- Social Media: YouTube, Facebook, X, Telegram, WhatsApp, LinkedIn, Reddit, Pinterest, Threads, Mastodon, Truth Social
-- Header: support button URL, seasonal icon (Ramadan, Eid al-Fitr, Islamic New Year)
-- Homepage: category assignments for each section, post counts, title overrides
-- Single Posts: related articles toggle and count, post navigation toggle
-- Advanced: infinite scroll, MyWOT badge, Google Analytics/GTM ID, custom head code, copy protection
+Appearance, Theme Options:
 
-Appearance > Customize covers (intentionally limited):
-- Brand Colors: primary blue, dark navy, light background, body text, borders
-- Typography: body font size (12-24px), single post content font size (14-22px)
+* General: DONATE link, seasonal icon, footer About text, copyright,
+  the editor's card.
+* Homepage: article counts, subject categories, section titles and
+  descriptions, the book panel.
+* Colours & Type: colour scheme, custom colours, text sizes.
+* Social: profile links (footer icons and the Never Miss a Response band).
+* Articles: Latest Articles, the "Next in" panel, comment policy and note.
+* Ads: master switch, publisher ID, one ad unit per slot.
+* Advanced: MyWOT badge, copy protection, glossary links, analytics,
+  head code, and a link to Site Setup.
 
-All other settings belong in Theme Options, not the Customizer.
-
+Menus: Appearance, Editor, Navigation. Templates: Appearance, Editor.
+Editor's Picks: make a post sticky.
 
 == Arabic Content ==
 
-Three shortcodes are available immediately for all editors:
-
-  [quran ref="Al-Baqarah 2:255"]Arabic verse here[/quran]
-  [hadith source="Sahih al-Bukhari 1"]Arabic hadith here[/hadith]
-  [citation source="Ibn Kathir, Tafsir"]Arabic citation here[/citation]
-
-Two Gutenberg blocks are available in the "Arabic Content" block inserter category:
-- Quranic Verse (bismika/quran-verse) -- KFGQPC Hafs Uthmanic Script, with verse reference control
-- Hadith / Arabic Citation (bismika/hadith-text) -- Noto Naskh Arabic, with source/isnad control
-
-Both blocks output dir="rtl" lang="ar" automatically. CSS utility classes .bismika-quran,
-.bismika-hadith, and .bismika-citation are also available for direct use in templates.
-
-The end-of-ayah marker character (U+06DD) is rendered site-wide in the Uthmanic
-calligraphic style from KFGQPC via a dedicated @font-face scoped to that single
-codepoint. No special markup is needed -- any occurrence of this character in post
-content will use the correct glyph automatically.
-
+Qur'an verses use KFGQPC Hafs Uthmanic; hadith and other Arabic use Noto
+Naskh Arabic. Both download only on pages that contain Arabic script. The
+Qur'an Verse and Hadith Text blocks and the [quran], [hadith] and
+[citation] shortcodes remain available.
 
 == Frequently Asked Questions ==
 
-= Do I need the Newspaper (tagDiv) theme? =
+= Where did the sidebar go? =
+3.0.0 has no sidebar. Each page uses the full width for its own panels.
 
-No. This theme is a child of Twenty Twenty-Five only. The Newspaper theme is not
-installed, used, or required in any way.
+= How do I undo the reorganisation? =
+Appearance, Site Setup, Undo setup.
 
-= My navigation menus are not showing after activation. =
+= How do I add an article to Editor's Picks? =
+Make it sticky (Quick Edit, "Make this post sticky").
 
-Load any front-end page once. Menus auto-assign on first load via the
-bismika_auto_assign_menus() function. If they still do not appear, go to
-Appearance > Menus and assign manually to: Primary, Topbar, Sticky, Footer
-Pages Nav, and Footer Pages.
+= How do I add an article to a reader guide? =
+Add the tag "Start here: Muslims" or "Start here: Christians".
 
-= Some featured images are not displaying. =
+= Footnotes? =
+Footnotes come from the footnote plugin in use. The theme styles its output.
 
-This occurs with posts migrated from the previous Newspaper/tagDiv installation where
-full-size originals are missing but cropped thumbnails survive in wp-content/uploads/.
-The theme automatically detects this and serves the best available crop. If an image
-still does not appear, check that at least one size exists for that post in the
-uploads directory.
-
-= How do I change which category feeds each homepage section? =
-
-Go to Appearance > Theme Options > Homepage. Each editorial section and topic column
-has a category selector dropdown. "The Latest" section pulls from all categories and
-cannot be reassigned.
-
-= How do I activate the seasonal header icon? =
-
-Go to Appearance > Theme Options > Header > Seasonal Icon. Options: Ramadan Lantern,
-Eid Ketupat, Hijri New Year, None.
-
-= Why is the Customizer so limited? =
-
-By design. Appearance > Customize is restricted to brand colours and font sizes --
-the only settings that benefit from live preview. All content and layout configuration
-belongs in Appearance > Theme Options.
-
-= The fonts look wrong or are not loading. =
-
-All fonts are self-hosted in assets/fonts/. Ensure your server serves .woff and
-.woff2 files with the correct MIME types (font/woff and font/woff2). Most current
-web servers handle this automatically. The Arabic fonts (KFGQPC and Noto Naskh)
-only download on pages that contain Arabic-script characters -- this is intentional.
-
-= Is there an active security threat I should know about? =
-
-Inc/security.php provides three-layer suppression of the wp-perf-analytics malware
-dropper and its rename variants. If this dropper is present on the server, remove it
-from disk immediately. The theme suppresses it from loading but physical removal from
-the filesystem is required for full remediation.
-
+= How do I change the colours? =
+Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Block theme rebuild. Back up first and keep the folder name BMK. Site Setup runs once on the first admin visit and can be undone in Appearance, Site Setup. See docs/upgrading.md.
+
+= 2.16.0 =
+Fixed-position AdSense slots (Appearance → Theme Options → Ads). Off until you switch them on. Works with Site Kit's AdSense script. Turn off Auto ads in AdSense before enabling slots. No database migration required.
 
 = 2.15.0 =
 Twenty Twenty-Five integration. Fixes the "bismika-blocks-arabic-editor ... dependencies that are not registered" notice (WordPress 6.9.1+) and the "wp-editor" notice on the Widgets screen. Customizer Additional CSS and block-editor colours/font sizes now reach the front end. Appearance → Editor becomes Appearance → Patterns. No database migration required; clear any page cache after updating.
@@ -207,6 +157,20 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.0 =
+* Rebuilt as a block theme: templates, template parts and PHP patterns from core blocks.
+* New home page, article page, archive pages, reader guides and search overlay.
+* Site Setup on the first admin visit, with a report and Undo.
+* Colour schemes in Theme Options and as style variations.
+* Ads keep away from verses, hadith and quotations; after-article slot only on short articles.
+* Theme Options rebuilt in seven tabs; 2.x settings carry over.
+
+= 2.16.0 =
+* Added: fixed AdSense slots — inside the article (after paragraph N, optional repeat), after the article, sidebar, archive/blog grids (also on infinite-scroll pages) and the homepage. Theme Options → Ads.
+* Added: uses Site Kit's publisher ID and script; loads the script itself only when Site Kit does not. Honours Site Kit's "Exclude from Ads" settings.
+* Added: reserved ad space to prevent layout shift; unfilled or unloadable slots collapse.
+* Added: "Hide ads on this post" option in the post editor; option to hide ads from logged-in editors.
 
 = 2.15.0 =
 * Fixed: "bismika-blocks-arabic-editor was enqueued with dependencies that are not registered: bismika-main" notice; the Arabic block styles now actually load in the editor.

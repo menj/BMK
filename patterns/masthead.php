@@ -1,0 +1,47 @@
+<?php
+/**
+ * Title: Masthead
+ * Slug: bismika/masthead
+ * Categories: bismika, header
+ * Block Types: core/template-part/header
+ * Description: Original masthead: blue strip, tiled band with logo, title and tagline, DONATE, and the section menu.
+ * Inserter: no
+ */
+defined( 'ABSPATH' ) || exit;
+
+$donate   = (string) bismika_opt( 'bismika_support_url' );
+$seasonal = (string) bismika_opt( 'bismika_seasonal_icon' );
+?>
+<!-- wp:group {"tagName":"div","className":"bismika-masthead","layout":{"type":"default"}} -->
+<div class="wp-block-group bismika-masthead">
+<!-- wp:group {"className":"bismika-masthead__band","layout":{"type":"default"}} -->
+<div class="wp-block-group bismika-masthead__band">
+<!-- wp:group {"className":"bismika-masthead__brand","layout":{"type":"default"}} -->
+<div class="wp-block-group bismika-masthead__brand">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bismika-masthead__logo"} --><figure class="wp-block-image size-full bismika-masthead__logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( BISMIKA_LOGO_URL ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"/></a></figure><!-- /wp:image -->
+<!-- wp:group {"className":"bismika-masthead__titles","layout":{"type":"default"}} -->
+<div class="wp-block-group bismika-masthead__titles">
+<!-- wp:site-title {"level":0,"className":"bismika-masthead__title"} /-->
+<!-- wp:site-tagline {"className":"bismika-masthead__tagline"} /-->
+</div>
+<!-- /wp:group -->
+<?php if ( $seasonal && file_exists( BISMIKA_DIR . '/assets/images/seasonal/' . sanitize_file_name( $seasonal ) . '.png' ) ) : ?>
+<!-- wp:image {"sizeSlug":"full","className":"bismika-masthead__seasonal"} --><figure class="wp-block-image size-full bismika-masthead__seasonal"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/seasonal/' . sanitize_file_name( $seasonal ) . '.png' ) ); ?>" alt=""/></figure><!-- /wp:image -->
+<?php endif; ?>
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"nav","className":"bismika-navband","ariaLabel":"<?php esc_attr_e( 'Sections', 'bismika' ); ?>","layout":{"type":"default"}} -->
+<nav class="wp-block-group bismika-navband" aria-label="<?php esc_attr_e( 'Sections', 'bismika' ); ?>">
+<!-- wp:navigation <?php echo bismika_nav_attrs( 'primary', array( 'className' => 'bismika-nav-primary', 'overlayMenu' => 'mobile', 'overlayBackgroundColor' => 'bismika-dark', 'overlayTextColor' => 'bismika-white', 'hasIcon' => true, 'icon' => 'menu', 'layout' => array( 'type' => 'flex', 'justifyContent' => 'center', 'flexWrap' => 'nowrap' ), 'ariaLabel' => __( 'Sections', 'bismika' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> /-->
+<?php if ( $donate ) : ?>
+<!-- wp:buttons {"className":"bismika-donate-wrap"} --><div class="wp-block-buttons bismika-donate-wrap"><!-- wp:button {"className":"bismika-donate"} --><div class="wp-block-button bismika-donate"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $donate ); ?>" rel="noopener"><?php esc_html_e( 'Donate', 'bismika' ); ?><?php echo bismika_icon( 'donate', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></div><!-- /wp:button --></div><!-- /wp:buttons -->
+<?php endif; ?>
+<!-- wp:html -->
+<a class="bismika-search-toggle" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" aria-controls="bismika-search" aria-expanded="false"><span class="screen-reader-text"><?php esc_html_e( 'Search', 'bismika' ); ?></span><?php echo bismika_icon( 'search', 24 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+<!-- /wp:html -->
+</nav>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

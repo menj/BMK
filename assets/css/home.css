@@ -1,0 +1,496 @@
+/**
+ * Bismika Allahuma: home.css
+ *
+ * Home page sections, top to bottom: trending topics, Opinions | Editorial
+ * hero, Start Here paths and the editor card, Polemics panel and numbered
+ * list, The Latest, Editor's Picks band, Topic Index, Never Miss a
+ * Response, and the closing search and book pair.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.0
+ */
+
+/* ---------------------------------------------------------------
+   Trending topics
+   --------------------------------------------------------------- */
+.bismika-trending {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--bm-border);
+}
+.bismika-trending > * { margin: 0 !important; }
+.bismika-trending__label {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--bm-sans);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--bm-navy);
+}
+.bismika-trending__label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--bm-red); }
+.bismika-trending__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.bismika-trending__tags a {
+	display: inline-flex;
+	align-items: center;
+	margin: 0 !important;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: var(--bm-light);
+	color: var(--bm-navy);
+	font-size: 15px !important;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color .15s, color .15s;
+}
+.bismika-trending__tags a::before { content: "#"; margin-right: 2px; color: var(--bm-accent); }
+.bismika-trending__tags a:hover { background: var(--bm-accent); color: #fff; }
+.bismika-trending__tags a:hover::before { color: #fff; }
+.bismika-trending + .bismika-section { margin-block-start: 26px !important; padding-top: 0; border-top: 0; }
+
+/* ---------------------------------------------------------------
+   01 Opinions | Editorial
+   --------------------------------------------------------------- */
+.bismika-oped__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	gap: var(--bm-gap);
+}
+.bismika-oped__grid > * { margin: 0 !important; }
+.bismika-oped__lead,
+.bismika-oped__lead > li { height: 100%; }
+
+.bismika-hero {
+	position: relative;
+	height: 100%;
+	min-height: 560px !important;
+	margin: 0;
+	padding: 40px !important;
+	overflow: hidden;
+	border-radius: var(--bm-r-panel);
+	background: var(--bm-navy);
+	box-shadow: var(--bm-shadow);
+	box-sizing: border-box;
+}
+.bismika-hero .wp-block-cover__image-background { transition: transform .8s ease; }
+.bismika-hero:hover .wp-block-cover__image-background { transform: scale(1.03); }
+.bismika-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+	background: linear-gradient(195deg, color-mix(in srgb, var(--bm-navy) 10%, transparent) 15%, color-mix(in srgb, var(--bm-navy) 72%, transparent) 52%, color-mix(in srgb, var(--bm-navy) 96%, transparent) 82%);
+	pointer-events: none;
+}
+.wp-block-cover.bismika-hero .wp-block-cover__inner-container {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	width: 100%;
+	max-width: 760px;
+	color: #fff;
+}
+.bismika-hero .wp-block-cover__inner-container > * { margin: 0 !important; }
+.bismika-hero__pill a { background: #fff !important; color: var(--bm-navy) !important; }
+.bismika-hero__title { color: #fff; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; }
+.bismika-hero__title a:hover { color: #fff; }
+.bismika-hero__excerpt p { margin: 0; max-width: 620px; color: rgba(255, 255, 255, .9); font-size: 19px; line-height: 1.5; }
+.bismika-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.bismika-hero__actions > * { margin: 0 !important; }
+.bismika-hero__read { background: var(--bm-accent); }
+.bismika-hero__read:hover { background: #fff; color: var(--bm-navy); }
+.bismika-hero__more .wp-block-button__link { border-color: #fff; color: #fff; }
+.bismika-hero__more .wp-block-button__link:hover { background: #fff; color: var(--bm-navy); }
+.bismika-hero .bismika-byline.bismika-hero__meta { color: rgba(255, 255, 255, .8); }
+
+.bismika-oped__side { display: flex; flex-direction: column; gap: 16px; height: 100%; }
+.bismika-oped__side > li { display: flex; flex: 1 1 0; }
+
+.bismika-row {
+	display: grid;
+	grid-template-columns: 136px minmax(0, 1fr);
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+	margin: 0;
+	padding: 12px;
+	border-radius: var(--bm-r-card);
+	background: #fff;
+	box-shadow: var(--bm-shadow);
+	box-sizing: border-box;
+	transition: box-shadow .2s;
+}
+.bismika-row:hover { box-shadow: var(--bm-shadow-lift); }
+.bismika-row > * { margin: 0 !important; }
+.bismika-row__img { align-self: stretch; }
+.bismika-row__img.is-fallback img { width: 56%; }
+.bismika-row__body { display: flex; flex-direction: column; gap: 6px; }
+.bismika-row__body > * { margin: 0 !important; }
+.bismika-row__title { font-size: 20px; line-height: 1.18; color: var(--bm-navy); }
+.bismika-row__excerpt p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--bm-text); }
+
+/* ---------------------------------------------------------------
+   New here? Start here.
+   --------------------------------------------------------------- */
+.bismika-start__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--bm-gap);
+}
+.bismika-start__grid > * { margin: 0 !important; }
+.bismika-path,
+.bismika-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 22px;
+	border-radius: var(--bm-r-card);
+	box-shadow: var(--bm-shadow);
+	box-sizing: border-box;
+}
+.bismika-path { background: var(--bm-light); }
+.bismika-path > *,
+.bismika-editor > * { margin: 0 !important; }
+.bismika-path__title { font-size: 23px; line-height: 1.05; text-transform: uppercase; color: var(--bm-navy); }
+.bismika-path__text { font-size: 15.5px; line-height: 1.5; color: var(--bm-text); }
+.bismika-path__list { flex: 1 1 auto; }
+.bismika-path__list,
+.bismika-path__list.wp-block-list { margin: 0; padding: 0; list-style: none; }
+.bismika-path__list li { padding: 10px 0; border-top: 1px solid var(--bm-border); }
+.bismika-path__list li:last-child { border-bottom: 1px solid var(--bm-border); }
+.bismika-path__link,
+.bismika-path__static a { font-size: 15.5px; font-weight: 400; line-height: 1.35; color: var(--bm-ink); }
+.bismika-path__static a { text-decoration: none; }
+.bismika-path__static a:hover { color: var(--bm-accent); text-decoration: underline; }
+.bismika-path__cta { margin-top: auto !important; }
+.bismika-path__cta a {
+	font-family: var(--bm-sans);
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--bm-accent);
+	text-decoration: none;
+}
+.bismika-path__cta a:hover { color: var(--bm-navy); text-decoration: underline; }
+
+.bismika-editor { background: var(--bm-navy); color: #fff; }
+.bismika-editor__id { display: flex; align-items: center; gap: 14px; }
+.bismika-editor__id > * { margin: 0 !important; }
+.bismika-editor__photo { flex: 0 0 64px; }
+.bismika-editor__photo img { width: 64px !important; height: 64px !important; border: 2px solid #fff; border-radius: 50%; object-fit: cover; }
+.bismika-editor__who > * { margin: 0 !important; }
+.bismika-editor .bismika-kicker { color: rgba(255, 255, 255, .75); }
+.bismika-editor__name { font-size: 20px; font-weight: 700; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; }
+.bismika-editor__text { flex: 1 1 auto; font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, .92); }
+
+/* ---------------------------------------------------------------
+   02 Polemics
+   --------------------------------------------------------------- */
+.bismika-polemics {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	gap: 40px;
+	align-items: start;
+}
+.bismika-polemics > * { margin: 0 !important; }
+.bismika-polemics__panel {
+	padding: 26px;
+	border-radius: var(--bm-r-panel);
+	background: var(--bm-light);
+	box-shadow: var(--bm-shadow);
+}
+.bismika-polemics__panel > * { margin: 0 !important; }
+.bismika-polemics__panel .bismika-head { margin-bottom: 20px !important; }
+.bismika-lead { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.bismika-lead > * { margin: 0 !important; }
+.bismika-lead__img { border: 1px solid var(--bm-border); }
+.bismika-lead__title { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.12; color: var(--bm-navy); }
+.bismika-lead__excerpt p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--bm-text); }
+
+.bismika-polemics__list > * { margin: 0 !important; }
+.bismika-numbered { counter-reset: bm-n; border-top: 2px solid var(--bm-navy); }
+.bismika-numbered > li {
+	counter-increment: bm-n;
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr);
+	padding: 14px 0;
+	border-bottom: 1px solid var(--bm-border);
+}
+.bismika-numbered > li::before {
+	content: counter(bm-n, decimal-leading-zero);
+	font-family: var(--bm-serif);
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--bm-accent);
+}
+.bismika-numbered__item { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.bismika-numbered__item > * { margin: 0 !important; }
+.bismika-numbered__title { font-size: 19px; line-height: 1.22; color: var(--bm-navy); }
+.bismika-polemics__list .wp-block-buttons { margin-top: 18px !important; }
+
+/* ---------------------------------------------------------------
+   04 Editor's Picks
+   --------------------------------------------------------------- */
+.bismika-picks { padding-top: 0; border-top: 0; }
+.bismika-picks__band {
+	position: relative;
+	padding: 40px;
+	overflow: hidden;
+	border-radius: var(--bm-r-panel);
+	background: var(--bm-navy);
+	box-shadow: var(--bm-shadow);
+	color: #fff;
+}
+.bismika-picks__band::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("../images/bg-site.avif") repeat;
+	background-size: 140px auto;
+	opacity: .06;
+	pointer-events: none;
+}
+.bismika-picks__band > * { position: relative; margin: 0 !important; }
+.bismika-picks .bismika-head { margin-bottom: 24px !important; }
+.bismika-picks .bismika-head__title { color: #fff; }
+.bismika-picks .bismika-head__num { color: #8aa3d4; }
+.bismika-picks .bismika-head__desc { color: rgba(255, 255, 255, .8); }
+.bismika-picks .is-style-view-all .wp-block-button__link { border-color: rgba(255, 255, 255, .3); }
+.bismika-picks .is-style-view-all .wp-block-button__link::after { background-color: var(--bm-accent); }
+
+.bismika-picks__grid { counter-reset: bm-pick; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bismika-picks__grid > li { counter-increment: bm-pick; display: flex; }
+.bismika-pick {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	min-height: 112px;
+	margin: 0;
+	padding: 18px 18px 18px 86px;
+	border: 1px solid rgba(255, 255, 255, .14);
+	border-radius: var(--bm-r-card);
+	background: rgba(255, 255, 255, .06);
+	box-sizing: border-box;
+	transition: background-color .2s, border-color .2s;
+}
+.bismika-pick:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
+.bismika-pick::before {
+	content: counter(bm-pick);
+	position: absolute;
+	left: 18px;
+	top: 10px;
+	font-family: var(--bm-serif);
+	font-size: 64px;
+	line-height: 1;
+	color: transparent;
+	-webkit-text-stroke: 1.5px #8aa3d4;
+}
+.bismika-pick > * { margin: 0 !important; }
+.bismika-pick__title { color: #fff; font-size: 20px; line-height: 1.18; }
+.bismika-pick__title a:hover { color: #fff; }
+.bismika-pick .bismika-byline.is-layout-flex { color: rgba(255, 255, 255, .72); }
+
+/* ---------------------------------------------------------------
+   05 Topic Index
+   --------------------------------------------------------------- */
+.bismika-topics__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--bm-gap); }
+.bismika-topics__grid > * { margin: 0 !important; }
+.bismika-topic {
+	display: flex;
+	flex-direction: column;
+	padding: 20px 22px;
+	border-radius: var(--bm-r-card);
+	background: var(--bm-light);
+	transition: box-shadow .2s;
+}
+.bismika-topic:hover { box-shadow: var(--bm-shadow); }
+.bismika-topic > * { margin: 0 !important; }
+.bismika-topic__head { align-items: baseline !important; padding-bottom: 10px; border-bottom: 1px solid var(--bm-border); }
+.bismika-topic__head > * { margin: 0 !important; }
+.bismika-topic__name { font-size: 24px; text-transform: uppercase; }
+.bismika-topic__name a { color: var(--bm-navy); text-decoration: none; }
+.bismika-topic__name a:hover { color: var(--bm-accent); }
+.bismika-topic__all a { font-family: var(--bm-sans); font-size: 12px; color: var(--bm-meta); white-space: nowrap; text-decoration: none; }
+.bismika-topic__all a:hover { color: var(--bm-accent); text-decoration: underline; }
+.bismika-topic__list > li { padding: 10px 0; border-bottom: 1px solid var(--bm-border); }
+.bismika-topic__list > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.bismika-topic__link { font-size: 16px; font-weight: 400; line-height: 1.38; color: var(--bm-ink); }
+
+/* ---------------------------------------------------------------
+   Never miss a response
+   --------------------------------------------------------------- */
+.bismika-follow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 48px;
+	padding: 44px !important;
+	border-top: 0;
+	border-radius: var(--bm-r-panel);
+	background: var(--bm-surface);
+	box-shadow: var(--bm-shadow);
+}
+.bismika-follow > * { margin: 0 !important; }
+.bismika-follow__intro > * { margin: 0 !important; }
+.bismika-follow__intro .bismika-kicker { margin-bottom: 14px !important; }
+.bismika-follow__title {
+	margin-bottom: 22px !important;
+	font-size: clamp(40px, 4.6vw, 66px);
+	line-height: .9;
+	text-transform: uppercase;
+}
+.bismika-follow__buttons .wp-block-button__link { gap: 10px; }
+.bismika-follow__list { counter-reset: bm-f; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--bm-border); }
+.bismika-follow__list li {
+	counter-increment: bm-f;
+	position: relative;
+	padding: 18px 0 18px 42px;
+	border-bottom: 1px solid var(--bm-border);
+	font-size: 16px;
+	line-height: 1.45;
+	color: var(--bm-text);
+}
+.bismika-follow__list li::before {
+	content: counter(bm-f, decimal-leading-zero);
+	position: absolute;
+	left: 0;
+	top: 22px;
+	font-family: var(--bm-sans);
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--bm-accent);
+}
+.bismika-follow__list strong {
+	display: block;
+	margin-bottom: 2px;
+	color: var(--bm-navy);
+	font-size: 20px;
+	letter-spacing: .02em;
+	text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------
+   Closing pair: search and book on a navy band
+   --------------------------------------------------------------- */
+.bismika-closing { margin: 0; padding: 24px clamp(16px, 2.8vw, 40px); background: var(--bm-navy); }
+.bismika-closing__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+	gap: var(--bm-gap);
+	max-width: 1360px;
+	margin: 0 auto !important;
+}
+.bismika-closing.is-search-only .bismika-closing__inner { grid-template-columns: minmax(0, 1fr); }
+.bismika-closing__inner > * { margin: 0 !important; }
+
+.bismika-searchpanel {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 22px;
+	padding: 48px;
+	border-radius: var(--bm-r-panel);
+	background: var(--bm-accent);
+	color: #fff;
+}
+.bismika-searchpanel > * { margin: 0 !important; }
+.bismika-searchpanel__title { color: #fff; font-size: clamp(40px, 4.4vw, 64px); line-height: .9; text-transform: uppercase; }
+.bismika-searchpanel .wp-block-search__inside-wrapper { border: 0; }
+.bismika-searchpanel__hint { font-size: 16.5px; color: rgba(255, 255, 255, .9); }
+
+.bismika-book {
+	display: grid;
+	grid-template-columns: 150px minmax(0, 1fr);
+	align-items: center;
+	gap: 36px;
+	padding: 34px 40px;
+	border: 1px solid rgba(255, 255, 255, .1);
+	border-radius: var(--bm-r-panel);
+	background: rgba(255, 255, 255, .04);
+	color: #fff;
+}
+.bismika-book > * { margin: 0 !important; }
+.bismika-book__cover img {
+	display: block;
+	width: 150px;
+	border-radius: 4px;
+	box-shadow: 0 18px 34px rgba(0, 0, 0, .45);
+	transform: rotate(-4deg);
+	transition: transform .3s;
+}
+.bismika-book__cover a:hover img { transform: rotate(0); }
+.bismika-book__body { display: flex; flex-direction: column; gap: 8px; }
+.bismika-book__body > * { margin: 0 !important; }
+.bismika-book .bismika-kicker { color: rgba(255, 255, 255, .75); }
+.bismika-book__title { color: #fff; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; text-transform: uppercase; }
+.bismika-book__subtitle { font-size: 18px; color: rgba(255, 255, 255, .92); }
+.bismika-book__details { font-family: var(--bm-sans); font-size: 12.5px; line-height: 1.55; color: rgba(255, 255, 255, .72); }
+.bismika-book__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 6px !important; }
+.bismika-book__buy > * { margin: 0 !important; }
+.bismika-book__price { font-size: 28px; font-weight: 700; }
+.bismika-book .is-style-pill-outline .wp-block-button__link { border-color: #fff; color: #fff; }
+.bismika-book .is-style-pill-outline .wp-block-button__link:hover { background: #fff; color: var(--bm-navy); }
+
+/* ---------------------------------------------------------------
+   Tablet
+   --------------------------------------------------------------- */
+@media (max-width: 1099px) {
+	.bismika-oped__grid { grid-template-columns: minmax(0, 1fr); }
+	.bismika-hero { min-height: 480px !important; }
+	.bismika-oped__side { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+	.bismika-oped__side .bismika-row { grid-template-columns: minmax(0, 1fr); align-items: start; }
+	.bismika-oped__side .bismika-row__img { aspect-ratio: 16 / 10 !important; }
+	.bismika-oped__side .bismika-row__img img { aspect-ratio: 16 / 10 !important; }
+
+	.bismika-start__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.bismika-polemics { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+	.bismika-picks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.bismika-topics__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.bismika-follow { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px !important; }
+	.bismika-closing__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------
+   Phones
+   --------------------------------------------------------------- */
+@media (max-width: 699px) {
+	.bismika-trending { flex-direction: column; align-items: flex-start; gap: 10px; }
+	.bismika-trending__tags { flex-wrap: nowrap; width: calc(100% + 16px); padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; }
+	.bismika-trending__tags::-webkit-scrollbar { display: none; }
+	.bismika-trending__tags a { flex: 0 0 auto; white-space: nowrap; }
+
+	.bismika-hero { min-height: 460px !important; padding: 22px !important; }
+	.bismika-hero__excerpt p { font-size: 16.5px; }
+	.bismika-oped__side { grid-template-columns: minmax(0, 1fr); }
+	.bismika-oped__side .bismika-row { grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
+	.bismika-oped__side .bismika-row__img,
+	.bismika-oped__side .bismika-row__img img { aspect-ratio: 1 !important; }
+	.bismika-row__excerpt { display: none; }
+	.bismika-row__title { font-size: 18px; }
+
+	.bismika-start__grid { grid-template-columns: minmax(0, 1fr); }
+	.bismika-latest .bismika-grid > li:nth-child(n+5) { display: none; }
+	.bismika-topic__list > li:nth-child(n+3) { display: none; }
+	.bismika-topic__list > li:nth-child(2) { border-bottom: 0; padding-bottom: 0; }
+	.bismika-polemics__panel { padding: 18px; }
+	.bismika-numbered > li:nth-child(n+6) { display: none; }
+	.bismika-picks__band { padding: 26px 18px; }
+	.bismika-picks__grid { grid-template-columns: minmax(0, 1fr); }
+	.bismika-topics__grid { grid-template-columns: minmax(0, 1fr); }
+	.bismika-follow { padding: 26px 20px !important; }
+	.bismika-searchpanel { padding: 28px 20px; }
+	.bismika-book { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding: 24px 20px; }
+	.bismika-book__cover img { width: 96px; }
+}

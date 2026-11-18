@@ -1,0 +1,21 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"bismika-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"main","className":"bismika-main bismika-article","layout":{"type":"constrained"}} -->
+<main id="main" class="wp-block-group bismika-main bismika-article">
+<!-- wp:pattern {"slug":"bismika/article-head"} /-->
+<!-- wp:post-featured-image {"aspectRatio":"21/9","sizeSlug":"bismika-featured-large","className":"bismika-article__image"} /-->
+<!-- wp:post-content {"className":"bismika-prose","layout":{"type":"default"}} /-->
+<!-- wp:group {"className":"bismika-tags","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group bismika-tags"><!-- wp:post-terms {"term":"post_tag","prefix":"Tags","separator":" ","className":"bismika-tags__list"} /--></div>
+<!-- /wp:group -->
+<!-- wp:shortcode -->[bismika_ad slot="after_content"]<!-- /wp:shortcode -->
+<!-- wp:post-navigation-link {"type":"previous","className":"is-style-panel"} /-->
+<!-- wp:pattern {"slug":"bismika/related"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"bismika-discussion-band","layout":{"type":"constrained"}} -->
+<section class="wp-block-group bismika-discussion-band"><!-- wp:pattern {"slug":"bismika/comments"} /--></section>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"bismika-site-footer"} /-->

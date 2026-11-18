@@ -1,0 +1,43 @@
+<?php
+/**
+ * Title: Home: Never miss a response
+ * Slug: bismika/home-follow
+ * Categories: bismika
+ * Description: Channel buttons (from Theme Options, Social) and three promises.
+ * Inserter: no
+ */
+defined( 'ABSPATH' ) || exit;
+
+$buttons = array(
+	array( bismika_icon( 'telegram', 18 ) . esc_html__( 'Join on Telegram', 'bismika' ), bismika_opt( 'bismika_social_telegram' ), 'is-style-pill-navy' ),
+	array( bismika_icon( 'youtube', 18 ) . esc_html__( 'Watch on YouTube', 'bismika' ), bismika_opt( 'bismika_social_youtube' ), 'is-style-pill-red' ),
+	array( bismika_icon( 'whatsapp', 18 ) . esc_html__( 'Follow on WhatsApp', 'bismika' ), bismika_opt( 'bismika_social_whatsapp' ), '' ),
+);
+$has = array_filter( wp_list_pluck( $buttons, 1 ) );
+if ( ! $has ) {
+	return;
+}
+$promises = array(
+	array( __( 'New Responses As They Appear', 'bismika' ), __( 'Each new article reaches the channels on the day it is published.', 'bismika' ) ),
+	array( __( 'Answers to the Claims in Circulation', 'bismika' ), __( 'When a polemic spreads, the response follows it to the same places.', 'bismika' ) ),
+	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ) ),
+);
+?>
+<!-- wp:group {"tagName":"section","className":"bismika-section bismika-follow","layout":{"type":"default"}} -->
+<section class="wp-block-group bismika-section bismika-follow">
+<!-- wp:group {"className":"bismika-follow__intro","layout":{"type":"default"}} -->
+<div class="wp-block-group bismika-follow__intro">
+<!-- wp:paragraph {"className":"bismika-kicker"} --><p class="bismika-kicker"><?php esc_html_e( 'Stay with the archive', 'bismika' ); ?></p><!-- /wp:paragraph -->
+<!-- wp:heading {"className":"bismika-follow__title"} --><h2 class="wp-block-heading bismika-follow__title"><?php esc_html_e( 'Never Miss a Response.', 'bismika' ); ?></h2><!-- /wp:heading -->
+<?php echo bismika_p_buttons( $buttons, 'bismika-follow__buttons' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+</div>
+<!-- /wp:group -->
+<!-- wp:list {"ordered":true,"className":"bismika-follow__list"} -->
+<ol class="wp-block-list bismika-follow__list">
+<?php foreach ( $promises as $p ) : ?>
+<!-- wp:list-item --><li><strong><?php echo esc_html( $p[0] ); ?></strong> <?php echo esc_html( $p[1] ); ?></li><!-- /wp:list-item -->
+<?php endforeach; ?>
+</ol>
+<!-- /wp:list -->
+</section>
+<!-- /wp:group -->

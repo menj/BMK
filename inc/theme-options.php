@@ -1,730 +1,450 @@
 <?php
 /**
- * Bismika Allahuma — Theme Options (admin page)
+ * inc/theme-options.php: Appearance, Theme Options.
  *
- * Tabbed admin page under Appearance → Theme Options.
- * All settings stored as theme_mods so they travel with the theme on export.
+ * One schema (bismika_option_fields()) drives the defaults, the sanitizing
+ * save handler and the tabbed screen, so a new option is one array entry.
+ * Values are theme mods, read with bismika_opt(). Keys from 2.x are kept,
+ * so settings carry over when 3.0.0 replaces 2.16.0 in the same folder.
  *
- * Tabs:
- *   1. Footer       — description, copyright, legal notice
- *   2. Social Media — YouTube, Facebook, X (Twitter), Telegram, WhatsApp, LinkedIn, Reddit
- *   3. Header       — support button URL
- *   4. Homepage     — post counts (permanent + category sections), category assignments, title overrides
- *   5. Single Posts — related posts, post navigation
- *   6. Advanced     — infinite scroll, MyWOT, copy protection, analytics, custom head code
+ * Tabs: General, Homepage, Colours and Type, Social, Articles, Ads, Advanced.
+ * Site Setup (first-visit reorganisation and Undo) has its own screen.
  *
- * @since 1.3.0
- * @since 1.4.0  Added LinkedIn, Reddit, Support URL fields; design alignment fixes.
- * @since 1.5.0  Added category assignment dropdowns; completed missing social/advanced fields.
- * @since 1.5.5 Fixed excerpt length not consumed; added topic row count; updated hint text.
- * @since 2.0.3  Added RankMath detection and fixed alignment issues.
+ * @package Bismika_Allahuma
+ * @since   1.0.0
+ * @since   3.0.0 Schema-driven; Colours and Type tab replaces the Customizer.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/* =============================================================
-   DEFAULTS
-   ============================================================= */
+/** Tabs, in order. */
+function bismika_option_tabs() {
+	return array(
+		'general'  => __( 'General', 'bismika' ),
+		'homepage' => __( 'Homepage', 'bismika' ),
+		'colours'  => __( 'Colours & Type', 'bismika' ),
+		'social'   => __( 'Social', 'bismika' ),
+		'single'   => __( 'Articles', 'bismika' ),
+		'ads'      => __( 'Ads', 'bismika' ),
+		'advanced' => __( 'Advanced', 'bismika' ),
+	);
+}
+
+/**
+ * Every option: key => [ tab, group, type, label, default, hint, args ].
+ * Types: text, url, html, textarea, number, checkbox, select, color, category, code.
+ *
+ * @return array<string, array>
+ */
+function bismika_option_fields() {
+	static $fields = null;
+	if ( null !== $fields ) {
+		return $fields;
+	}
+	$f = array();
+
+	/* General */
+	$f['bismika_support_url']        = array( 'general', __( 'Masthead and footer', 'bismika' ), 'url', __( 'DONATE button link', 'bismika' ), 'https://www.paypal.com/paypalme/menj', __( 'Leave empty to hide the DONATE buttons.', 'bismika' ) );
+	$f['bismika_seasonal_icon']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'select', __( 'Seasonal icon beside the site name', 'bismika' ), '', '', array( '' => __( 'None', 'bismika' ), 'ramadan' => __( 'Ramadan lantern', 'bismika' ), 'eid-fitri' => __( 'Eid al-Fitr', 'bismika' ), 'hijri' => __( 'Hijri New Year', 'bismika' ) ) );
+	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses To Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi and Robert Spencer, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
+	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; 2003&ndash;' . gmdate( 'Y' ) . ' Muslim Responses To Anti-Islam Polemics, all rights reserved.', '' );
+	$f['bismika_editor_name']        = array( 'general', __( 'The editor', 'bismika' ), 'text', __( 'Editor’s name', 'bismika' ), 'Mohd Elfie Nieshaem Juferi', __( 'Shown on the home page editor card.', 'bismika' ) );
+	$f['bismika_editor_text']        = array( 'general', __( 'The editor', 'bismika' ), 'textarea', __( 'Editor card text', 'bismika' ), 'Every response on this site passes through my desk. If you have met a claim we have not yet answered, write to me.', '' );
+	$f['bismika_contact_url']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( '“Write to the Editor” link', 'bismika' ), '', __( 'Leave empty to use the Contact page.', 'bismika' ) );
+	$f['bismika_founded_year']       = array( 'general', __( 'The editor', 'bismika' ), 'number', __( 'Year of the first response', 'bismika' ), 2003, __( 'Used in the guide headers and the search panel.', 'bismika' ), array( 1990, 2100 ) );
+
+	/* Homepage */
+	$f['bismika_count_opinions']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Opinions: cards beside the hero', 'bismika' ), 3, '', array( 1, 6 ) );
+	$f['bismika_count_polemics']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Polemics: numbered list', 'bismika' ), 7, '', array( 3, 10 ) );
+	$f['bismika_count_latest']     = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'The Latest: cards', 'bismika' ), 6, __( 'Use a multiple of three for full rows.', 'bismika' ), array( 3, 12 ) );
+	$f['bismika_count_picks']      = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Editor’s Picks: sticky posts shown', 'bismika' ), 6, __( 'Stick a post (Quick Edit, “Make this post sticky”) to add it to the picks.', 'bismika' ), array( 3, 9 ) );
+	$f['bismika_topic_row_count']  = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Topic Index: headlines per subject', 'bismika' ), 3, '', array( 2, 6 ) );
+	$f['bismika_trending_count']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Trending topics: tags shown', 'bismika' ), 13, '', array( 5, 30 ) );
+	$f['bismika_excerpt_length']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Excerpt length (words)', 'bismika' ), 25, '', array( 10, 80 ) );
+	foreach ( bismika_sections() as $key => $section ) {
+		$f[ 'bismika_cat_' . $key ] = array( 'homepage', __( 'Subjects', 'bismika' ), 'category', $section[1], 0, '' );
+	}
+	foreach ( array( 'opinions', 'polemics', 'latest', 'picks', 'topics', 'islam', 'christianity', 'history', 'bible', 'muhammad', 'quran', 'hadith', 'jesus' ) as $key ) {
+		$f[ 'bismika_title_' . $key ] = array( 'homepage', __( 'Section titles', 'bismika' ), 'text', bismika_section_title_default( $key ), '', '' );
+	}
+	$f['bismika_desc_opinions'] = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'text', __( 'Opinions | Editorial', 'bismika' ), 'Commentary on the news and on what is said about Islam and Muslims.', '' );
+	$f['bismika_desc_latest']   = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'text', __( 'The Latest', 'bismika' ), 'Every new response, newest first, across all eight subjects.', '' );
+	$f['bismika_desc_picks']    = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'text', __( 'Editor’s Picks', 'bismika' ), 'Chosen by the editor: the responses every new reader should know.', '' );
+	$f['bismika_picks_url']     = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'url', __( '“About the picks” link', 'bismika' ), '', __( 'Leave empty to hide the pill.', 'bismika' ) );
+	$f['bismika_book_on']       = array( 'homepage', __( 'Book panel', 'bismika' ), 'checkbox', __( 'Show the book panel beside the search panel', 'bismika' ), 1, '' );
+	$f['bismika_book_title']    = array( 'homepage', __( 'Book panel', 'bismika' ), 'text', __( 'Title', 'bismika' ), 'Paulus: Perosak Risalah al-Masih', '' );
+	$f['bismika_book_subtitle'] = array( 'homepage', __( 'Book panel', 'bismika' ), 'text', __( 'Subtitle', 'bismika' ), 'Sejarah Bagaimana Ajaran Kristian Dicipta Sepenuhnya', '' );
+	$f['bismika_book_details']  = array( 'homepage', __( 'Book panel', 'bismika' ), 'text', __( 'Details', 'bismika' ), 'Paperback, xxvi + 195 pages. Langgam Fikir, second printing, October 2025. ISBN 978-629-96135-0-3.', '' );
+	$f['bismika_book_price']    = array( 'homepage', __( 'Book panel', 'bismika' ), 'text', __( 'Price', 'bismika' ), 'RM 45.00', '' );
+	$f['bismika_book_url']      = array( 'homepage', __( 'Book panel', 'bismika' ), 'url', __( '“Order the Book” link', 'bismika' ), 'https://langgamfikir.my/publications/paulus-perosak-risalah-al-masih/', '' );
+	$f['bismika_book_link2_label'] = array( 'homepage', __( 'Book panel', 'bismika' ), 'text', __( 'Second button label', 'bismika' ), 'Apostle of Doom', '' );
+	$f['bismika_book_link2_url']   = array( 'homepage', __( 'Book panel', 'bismika' ), 'url', __( 'Second button link', 'bismika' ), 'https://apostleofdoom.org', __( 'Leave empty to hide the second button.', 'bismika' ) );
+	$f['bismika_book_cover']       = array( 'homepage', __( 'Book panel', 'bismika' ), 'url', __( 'Cover image URL', 'bismika' ), '', __( 'Leave empty to use the cover bundled with the theme.', 'bismika' ) );
+
+	/* Colours and type */
+	$schemes = array();
+	foreach ( bismika_colour_schemes() as $slug => $scheme ) {
+		$schemes[ $slug ] = $scheme['label'];
+	}
+	$f['bismika_color_scheme']      = array( 'colours', __( 'Colour scheme', 'bismika' ), 'scheme', __( 'Scheme', 'bismika' ), 'classic', __( 'Every block, panel and button follows the scheme. Choose Custom to set the colours yourself.', 'bismika' ), $schemes );
+	$f['bismika_color_primary']     = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'Accent', 'bismika' ), '#4267b2', '' );
+	$f['bismika_color_dark']        = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'Navy (headings, dark panels)', 'bismika' ), '#15274c', '' );
+	$f['bismika_color_light_bg']    = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'Light band', 'bismika' ), '#f0f3f9', '' );
+	$f['bismika_color_text']        = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'Muted text', 'bismika' ), '#4a5570', '' );
+	$f['bismika_color_donate']      = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'DONATE button', 'bismika' ), '#c62828', '' );
+	$f['bismika_body_font_size']    = array( 'colours', __( 'Type', 'bismika' ), 'number', __( 'Body text size (px)', 'bismika' ), 18, '', array( 15, 22 ) );
+	$f['bismika_article_font_size'] = array( 'colours', __( 'Type', 'bismika' ), 'number', __( 'Article text size (px)', 'bismika' ), 20, '', array( 16, 24 ) );
+
+	/* Social */
+	$networks = array(
+		'youtube'   => 'YouTube',
+		'telegram'  => 'Telegram',
+		'whatsapp'  => 'WhatsApp',
+		'reddit'    => 'Reddit',
+		'linkedin'  => 'LinkedIn',
+		'facebook'  => 'Facebook',
+		'twitter'   => 'X (Twitter)',
+		'threads'   => 'Threads',
+		'mastodon'  => 'Mastodon',
+		'pinterest' => 'Pinterest',
+	);
+	foreach ( $networks as $key => $label ) {
+		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, '', '' );
+	}
+
+	/* Articles */
+	$f['bismika_show_related']       = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Show Latest Articles after each article', 'bismika' ), 1, '' );
+	$f['bismika_related_count']      = array( 'single', __( 'After the article', 'bismika' ), 'number', __( 'Latest Articles: how many', 'bismika' ), 3, '', array( 2, 6 ) );
+	$f['bismika_show_post_nav']      = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Show the “Next in {subject}” panel', 'bismika' ), 1, '' );
+	$f['bismika_comment_policy_url'] = array( 'single', __( 'Discussion', 'bismika' ), 'url', __( 'Comment policy link', 'bismika' ), '', __( 'Leave empty to hide the link.', 'bismika' ) );
+	$f['bismika_comment_note']       = array( 'single', __( 'Discussion', 'bismika' ), 'textarea', __( '“Before you comment” note', 'bismika' ), 'Keep to the argument of the article and cite your sources where you can. Comments that contain links wait for approval, and abusive comments are not published.', '' );
+
+	/* Ads */
+	$f['bismika_ads_enabled']      = array( 'ads', __( 'General', 'bismika' ), 'checkbox', __( 'Show ads in the slots switched on below', 'bismika' ), 0, __( 'Master switch. Turning it off removes every slot and keeps the settings.', 'bismika' ) );
+	$f['bismika_ads_client']       = array( 'ads', __( 'General', 'bismika' ), 'adclient', __( 'AdSense publisher ID', 'bismika' ), '', __( 'Leave empty to use the ID from Site Kit.', 'bismika' ) );
+	$f['bismika_ads_label']        = array( 'ads', __( 'General', 'bismika' ), 'checkbox', __( 'Show an “Advertisement” label above each ad', 'bismika' ), 1, '' );
+	$f['bismika_ads_hide_editors'] = array( 'ads', __( 'General', 'bismika' ), 'checkbox', __( 'Hide ads from logged-in editors and administrators', 'bismika' ), 1, '' );
+	$slot_hints = array(
+		'in_content'    => __( 'Inside the article, only between two plain paragraphs, never beside a verse, hadith or quotation. Repeats in long articles.', 'bismika' ),
+		'after_content' => __( 'After the tags, only on articles too short to carry an in-article ad.', 'bismika' ),
+		'archive'       => __( 'A full-width row inside subject, tag, search and archive grids.', 'bismika' ),
+		'home'          => __( 'Home page: after The Latest and after Editor’s Picks.', 'bismika' ),
+	);
+	foreach ( bismika_ad_slots_schema() as $slot => $slot_def ) {
+		$k     = $slot_def['key'];
+		$group = $slot_def['label'];
+		$f[ $k . '_on' ]   = array( 'ads', $group, 'checkbox', __( 'Enable this slot', 'bismika' ), 0, $slot_hints[ $slot ] ?? '' );
+		$f[ $k . '_slot' ] = array( 'ads', $group, 'adslot', __( 'Ad unit ID', 'bismika' ), '', '' );
+		if ( count( $slot_def['formats'] ) > 1 ) {
+			$f[ $k . '_format' ] = array( 'ads', $group, 'select', __( 'Ad unit type', 'bismika' ), $slot_def['formats'][0], '', array( 'in-article' => __( 'In-article (fluid)', 'bismika' ), 'display' => __( 'Display (responsive)', 'bismika' ) ) );
+		}
+	}
+	$in = __( 'Inside the article', 'bismika' );
+	$f['bismika_ads_incontent_after']  = array( 'ads', $in, 'number', __( 'First ad after paragraph', 'bismika' ), 3, '', array( 1, 20 ) );
+	$f['bismika_ads_incontent_repeat'] = array( 'ads', $in, 'number', __( 'Repeat every (paragraphs, 0 = once)', 'bismika' ), 8, '', array( 0, 30 ) );
+	$f['bismika_ads_incontent_max']    = array( 'ads', $in, 'number', __( 'Most ads per article', 'bismika' ), 3, '', array( 1, 5 ) );
+	$f['bismika_ads_archive_after']    = array( 'ads', __( 'Archive grids', 'bismika' ), 'number', __( 'Show after card number', 'bismika' ), 6, '', array( 1, 12 ) );
+
+	/* Advanced */
+	$f['bismika_show_mywot']        = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Show the MyWOT trust badge', 'bismika' ), 1, '' );
+	$f['bismika_copy_protect']      = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Discourage copying (visitors only)', 'bismika' ), 0, __( 'Disables right-click and selection for visitors. A deterrent only.', 'bismika' ) );
+	$f['bismika_glossary_autolink'] = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Link glossary terms in articles', 'bismika' ), 0, __( 'Links the first use of each glossary term to its entry.', 'bismika' ) );
+	$f['bismika_analytics_id']      = array( 'advanced', __( 'Analytics and head code', 'bismika' ), 'text', __( 'Google Analytics 4 or GTM ID', 'bismika' ), '', __( 'G-XXXXXXXXXX or GTM-XXXXXXX. Leave empty to disable.', 'bismika' ) );
+	$f['bismika_head_code']         = array( 'advanced', __( 'Analytics and head code', 'bismika' ), 'code', __( 'Additional <head> code', 'bismika' ), '', __( 'Accepts script, style, meta and link tags. Only paste code you trust: it runs on every page.', 'bismika' ) );
+
+	$fields = $f;
+	return $fields;
+}
+
+/** Default labels for section title overrides. */
+function bismika_section_title_default( $key ) {
+	$labels = array(
+		'latest' => __( 'The Latest', 'bismika' ),
+		'picks'  => __( 'Editor’s Picks', 'bismika' ),
+		'topics' => __( 'Topic Index', 'bismika' ),
+	);
+	if ( isset( $labels[ $key ] ) ) {
+		return $labels[ $key ];
+	}
+	$sections = bismika_sections();
+	return isset( $sections[ $key ] ) ? $sections[ $key ][1] : $key;
+}
+
+/** Ad slot schema without loading inc/ads.php first. */
+function bismika_ad_slots_schema() {
+	return array(
+		'in_content'    => array( 'key' => 'bismika_ads_incontent', 'label' => __( 'Inside the article', 'bismika' ), 'formats' => array( 'in-article', 'display' ) ),
+		'after_content' => array( 'key' => 'bismika_ads_aftercontent', 'label' => __( 'After the article', 'bismika' ), 'formats' => array( 'display', 'in-article' ) ),
+		'archive'       => array( 'key' => 'bismika_ads_archive', 'label' => __( 'Archive grids', 'bismika' ), 'formats' => array( 'display' ) ),
+		'home'          => array( 'key' => 'bismika_ads_home', 'label' => __( 'Home page', 'bismika' ), 'formats' => array( 'display' ) ),
+	);
+}
+
+/** Defaults derived from the schema. */
 function bismika_option_defaults() {
-    return [
-        // Footer
-        'bismika_footer_description' => 'Enter your site description in Theme Options.',
-        'bismika_copyright'          => '&copy; 2003&ndash;' . gmdate( 'Y' ) . ' Bismika Allahuma: Muslim Responses to Anti-Islam Polemics. All rights reserved.',
-        'bismika_legal_notice'       => 'Independent and non-sponsored.',
-
-        // Social
-        'bismika_social_youtube'   => '',
-        'bismika_social_facebook'  => '',
-        'bismika_social_twitter'   => '',
-        'bismika_social_telegram'  => '',
-        'bismika_social_whatsapp'  => '',
-        'bismika_social_linkedin'  => '',
-        'bismika_social_reddit'    => '',
-        'bismika_social_pinterest'  => '',
-        'bismika_social_threads'   => '',
-        'bismika_social_mastodon'  => '',
-        'bismika_social_truth'    => '',
-
-        // Homepage — permanent sections post counts
-        'bismika_count_opinions'     => 4,
-        'bismika_count_polemics'     => 4,
-        'bismika_count_latest'       => 4,
-
-        // Homepage — category section post counts
-        'bismika_count_islam'        => 5,
-        'bismika_count_christianity' => 5,
-        'bismika_count_history'      => 5,
-        'bismika_count_bible'        => 5,
-        'bismika_count_allah'        => 5,
-        'bismika_count_muhammad'     => 5,
-        'bismika_count_quran'        => 5,
-        'bismika_count_hadith'       => 5,
-
-        // Homepage — category assignments (term IDs)
-        'bismika_cat_opinions'     => 23,
-        'bismika_cat_polemics'     => 25,
-        'bismika_cat_islam'        => 15,
-        'bismika_cat_christianity' => 9,
-        'bismika_cat_history'      => 13,
-        'bismika_cat_allah'        => 14,
-        'bismika_cat_muhammad'     => 21,
-        'bismika_cat_quran'        => 57,
-        'bismika_cat_hadith'       => 16,
-        'bismika_cat_bible'        => 4,
-
-        // Homepage — section title overrides (empty = use default)
-        'bismika_title_opinions'     => '',
-        'bismika_title_polemics'     => '',
-        'bismika_title_latest'       => '',
-        'bismika_title_islam'        => '',
-        'bismika_title_christianity' => '',
-        'bismika_title_history'      => '',
-        'bismika_title_allah'        => '',
-        'bismika_title_muhammad'     => '',
-        'bismika_title_quran'        => '',
-        'bismika_title_hadith'       => '',
-        'bismika_title_bible'        => '',
-
-        // Homepage — counts
-        'bismika_posts_per_section' => 4,
-        'bismika_topic_row_count'   => 5,
-        'bismika_excerpt_length'    => 25,
-
-        // Single posts
-        'bismika_show_related'   => 1,
-        'bismika_related_count'  => 3,
-        'bismika_show_post_nav'  => 1,
-
-        // Advanced
-        'bismika_support_url'     => '',
-        'bismika_infinite_scroll' => 1,
-        'bismika_show_mywot'      => 1,
-        'bismika_analytics_id'    => '',
-        'bismika_head_code'       => '',
-        'bismika_copy_protect'    => 0,
-
-        // Glossary auto-linking (opt-in, default off — see inc/glossary-linker.php)
-        'bismika_glossary_autolink' => 0,
-
-        // Seasonal icon (none, ramadan, eid-fitri, hijri)
-        'bismika_seasonal_icon'   => '',
-    ];
+	static $defaults = null;
+	if ( null === $defaults ) {
+		$defaults = array();
+		foreach ( bismika_option_fields() as $key => $field ) {
+			$defaults[ $key ] = $field[4];
+		}
+	}
+	return $defaults;
 }
 
-/* =============================================================
-   HELPER: get option with default fallback
-   ============================================================= */
+/**
+ * Read an option (theme mod) with its schema default.
+ *
+ * @param string $key      Option key.
+ * @param mixed  $fallback Used when the key has no default.
+ * @return mixed
+ */
 function bismika_opt( $key, $fallback = null ) {
-    $defaults = bismika_option_defaults();
-    $default  = isset( $defaults[ $key ] ) ? $defaults[ $key ] : ( $fallback !== null ? $fallback : '' );
-    return get_theme_mod( $key, $default );
+	$defaults = bismika_option_defaults();
+	$default  = array_key_exists( $key, $defaults ) ? $defaults[ $key ] : ( null !== $fallback ? $fallback : '' );
+	return get_theme_mod( $key, $default );
 }
 
-/* =============================================================
-   HELPER: sanitize custom head code
-   ============================================================= */
+/* Sanitizers */
+function bismika_sanitize_ad_client( $value ) {
+	$value = strtolower( trim( (string) $value ) );
+	return preg_match( '/^(?:ca-)?pub-(\d{10,20})$/', $value, $m ) ? 'ca-pub-' . $m[1] : '';
+}
+function bismika_sanitize_ad_slot( $value ) {
+	return preg_replace( '/\D/', '', (string) $value );
+}
 function bismika_sanitize_head_code( $code ) {
-    $allowed = array_merge( wp_kses_allowed_html( 'post' ), [
-        'script'   => [ 'type' => true, 'src' => true, 'async' => true, 'defer' => true, 'id' => true ],
-        'style'    => [ 'type' => true, 'id' => true ],
-        'meta'     => [ 'name' => true, 'content' => true, 'property' => true, 'charset' => true, 'http-equiv' => true ],
-        'link'     => [ 'rel' => true, 'href' => true, 'type' => true, 'media' => true ],
-        'noscript' => [],
-    ] );
-    return wp_kses( $code, $allowed );
+	$allowed = array_merge( wp_kses_allowed_html( 'post' ), array(
+		'script'   => array( 'type' => true, 'src' => true, 'async' => true, 'defer' => true, 'id' => true ),
+		'style'    => array( 'type' => true, 'id' => true ),
+		'meta'     => array( 'name' => true, 'content' => true, 'property' => true, 'charset' => true, 'http-equiv' => true ),
+		'link'     => array( 'rel' => true, 'href' => true, 'type' => true, 'media' => true ),
+		'noscript' => array(),
+	) );
+	return wp_kses( $code, $allowed );
 }
 
-/* =============================================================
-   HELPER: render a category <select> dropdown
-   ============================================================= */
-function bismika_category_dropdown( $field_name, $selected_id ) {
-    $cats = get_categories( [
-        'hide_empty' => false,
-        'orderby'    => 'name',
-        'order'      => 'ASC',
-    ] );
-    ?>
-    <select id="<?php echo esc_attr( $field_name ); ?>" name="<?php echo esc_attr( $field_name ); ?>">
-        <option value="0"><?php esc_html_e( '— None (disable) —', 'bismika' ); ?></option>
-        <?php foreach ( $cats as $cat ) : ?>
-        <option value="<?php echo esc_attr( $cat->term_id ); ?>" <?php selected( $selected_id, $cat->term_id ); ?>>
-            <?php echo esc_html( $cat->name ); ?> (<?php echo esc_html( $cat->count ); ?>)
-        </option>
-        <?php endforeach; ?>
-    </select>
-    <?php
+/**
+ * Sanitize one submitted value according to its field type.
+ *
+ * @param array $field Schema row.
+ * @param mixed $raw   Unslashed submitted value (null when absent).
+ * @return mixed
+ */
+function bismika_sanitize_field( array $field, $raw ) {
+	$type = $field[2];
+	switch ( $type ) {
+		case 'checkbox':
+			return null === $raw ? 0 : 1;
+		case 'url':
+			return esc_url_raw( (string) $raw );
+		case 'html':
+			return wp_kses_post( (string) $raw );
+		case 'textarea':
+			return sanitize_textarea_field( (string) $raw );
+		case 'number':
+			$range = isset( $field[6] ) ? $field[6] : array( 0, 9999 );
+			return max( $range[0], min( $range[1], (int) $raw ) );
+		case 'category':
+			return absint( $raw );
+		case 'color':
+			return sanitize_hex_color( (string) $raw ) ?: $field[4];
+		case 'select':
+		case 'scheme':
+			return array_key_exists( (string) $raw, (array) $field[6] ) ? (string) $raw : $field[4];
+		case 'adclient':
+			return bismika_sanitize_ad_client( $raw );
+		case 'adslot':
+			return bismika_sanitize_ad_slot( $raw );
+		case 'code':
+			return bismika_sanitize_head_code( (string) $raw );
+		default:
+			return sanitize_text_field( (string) $raw );
+	}
 }
 
-/* =============================================================
-   REGISTER ADMIN PAGE
-   ============================================================= */
+/* Screen */
 add_action( 'admin_menu', function () {
-    add_theme_page(
-        __( 'Theme Options', 'bismika' ),
-        __( 'Theme Options', 'bismika' ),
-        'edit_theme_options',
-        'bismika-theme-options',
-        'bismika_render_options_page'
-    );
+	add_theme_page( __( 'Theme Options', 'bismika' ), __( 'Theme Options', 'bismika' ), 'edit_theme_options', 'bismika-theme-options', 'bismika_render_options_page' );
 } );
 
-/* =============================================================
-   ENQUEUE ADMIN ASSETS (this page only)
-   ============================================================= */
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
-    if ( 'appearance_page_bismika-theme-options' !== $hook ) {
-        return;
-    }
-
-    wp_enqueue_style(
-        'bismika-admin-options',
-        BISMIKA_URI . '/assets/css/admin-options.css',
-        [],
-        BISMIKA_VERSION
-    );
-    wp_enqueue_script(
-        'bismika-admin-options',
-        BISMIKA_URI . '/assets/js/admin-options.js',
-        [],
-        BISMIKA_VERSION,
-        true
-    );
+	if ( ! in_array( $hook, array( 'appearance_page_bismika-theme-options', 'appearance_page_bismika-site-setup' ), true ) ) {
+		return;
+	}
+	wp_enqueue_style( 'bismika-admin-options', BISMIKA_URI . '/assets/css/admin-options.css', array(), BISMIKA_VERSION );
+	$c = bismika_colours();
+	wp_add_inline_style( 'bismika-admin-options', sprintf( '.ba-options-wrap{--ba-deep:%1$s;--ba-accent:%2$s;--ba-light:%3$s;--ba-text:%4$s}', $c['dark'], $c['accent'], $c['light'], $c['text'] ) );
+	wp_enqueue_script( 'bismika-admin-options', BISMIKA_URI . '/assets/js/admin-options.js', array(), BISMIKA_VERSION, true );
+	wp_add_inline_script( 'bismika-admin-options', 'window.bismikaSchemes=' . wp_json_encode( bismika_colour_schemes() ) . ';', 'before' );
 } );
 
-/* =============================================================
-   SAVE HANDLER
-   ============================================================= */
+/* Save */
 add_action( 'admin_init', function () {
-    if ( ! isset( $_POST['bismika_options_nonce'] ) ) {
-        return;
-    }
-    if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bismika_options_nonce'] ) ), 'bismika_save_options' ) ) {
-        return;
-    }
-    if ( ! current_user_can( 'edit_theme_options' ) ) {
-        return;
-    }
-
-    $defaults   = bismika_option_defaults();
-    $sanitizers = [
-        // Footer
-        'bismika_footer_description' => 'wp_kses_post',
-        'bismika_copyright'          => 'wp_kses_post',
-        'bismika_legal_notice'       => 'wp_kses_post',
-        // Social
-        'bismika_social_youtube'   => 'esc_url_raw',
-        'bismika_social_facebook'  => 'esc_url_raw',
-        'bismika_social_twitter'   => 'esc_url_raw',
-        'bismika_social_telegram'  => 'esc_url_raw',
-        'bismika_social_whatsapp'  => 'esc_url_raw',
-        'bismika_social_linkedin'  => 'esc_url_raw',
-        'bismika_social_reddit'    => 'esc_url_raw',
-        'bismika_social_pinterest'  => 'esc_url_raw',
-        'bismika_social_threads'   => 'esc_url_raw',
-        'bismika_social_mastodon'  => 'esc_url_raw',
-        'bismika_social_truth'    => 'esc_url_raw',
-
-        // Section post counts
-        'bismika_count_opinions'     => 'absint',
-        'bismika_count_polemics'     => 'absint',
-        'bismika_count_latest'       => 'absint',
-        'bismika_count_islam'        => 'absint',
-        'bismika_count_christianity' => 'absint',
-        'bismika_count_history'      => 'absint',
-        'bismika_count_allah'        => 'absint',
-        'bismika_count_muhammad'     => 'absint',
-        'bismika_count_quran'        => 'absint',
-        'bismika_count_hadith'       => 'absint',
-        'bismika_count_bible'        => 'absint',
-
-        // Category assignments
-        'bismika_cat_opinions'     => 'absint',
-        'bismika_cat_polemics'     => 'absint',
-        'bismika_cat_islam'        => 'absint',
-        'bismika_cat_christianity' => 'absint',
-        'bismika_cat_history'      => 'absint',
-        'bismika_cat_allah'        => 'absint',
-        'bismika_cat_muhammad'     => 'absint',
-        'bismika_cat_quran'        => 'absint',
-        'bismika_cat_hadith'       => 'absint',
-        'bismika_cat_bible'        => 'absint',
-
-        // Section title overrides
-        'bismika_title_opinions'     => 'sanitize_text_field',
-        'bismika_title_polemics'     => 'sanitize_text_field',
-        'bismika_title_latest'       => 'sanitize_text_field',
-        'bismika_title_islam'        => 'sanitize_text_field',
-        'bismika_title_christianity' => 'sanitize_text_field',
-        'bismika_title_history'      => 'sanitize_text_field',
-        'bismika_title_allah'        => 'sanitize_text_field',
-        'bismika_title_muhammad'     => 'sanitize_text_field',
-        'bismika_title_quran'        => 'sanitize_text_field',
-        'bismika_title_hadith'       => 'sanitize_text_field',
-        'bismika_title_bible'        => 'sanitize_text_field',
-        // Counts
-        'bismika_posts_per_section' => 'absint',
-        'bismika_topic_row_count'   => 'absint',
-        'bismika_excerpt_length'    => 'absint',
-        // Single posts
-        'bismika_show_related'  => 'absint',
-        'bismika_related_count' => 'absint',
-        'bismika_show_post_nav' => 'absint',
-        // Advanced
-        'bismika_support_url'     => 'esc_url_raw',
-        'bismika_infinite_scroll' => 'absint',
-        'bismika_show_mywot'      => 'absint',
-        'bismika_analytics_id'    => 'sanitize_text_field',
-        'bismika_head_code'       => 'bismika_sanitize_head_code',
-        'bismika_copy_protect'    => 'absint',
-        'bismika_glossary_autolink' => 'absint',
-        'bismika_seasonal_icon'   => 'sanitize_text_field',
-    ];
-
-    // Checkbox keys — absent from POST means unchecked (0).
-    $checkboxes = [
-        'bismika_show_related', 'bismika_show_post_nav',
-        'bismika_infinite_scroll', 'bismika_show_mywot', 'bismika_copy_protect',
-        'bismika_glossary_autolink',
-    ];
-
-    /*
-     * Track changes for the audit log (@since 2.14.0). Sensitive fields
-     * are recorded as "changed" without their values; everything else is
-     * not logged at all unless changed. The log line is a single
-     * error_log() entry summarising who changed which keys.
-     */
-    $sensitive_keys = [ 'bismika_head_code', 'bismika_analytics_id' ];
-    $changed_keys   = [];
-
-    foreach ( $sanitizers as $key => $callback ) {
-        if ( in_array( $key, $checkboxes, true ) ) {
-            $value = isset( $_POST[ $key ] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
-        } else {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitized via $callback.
-            $value = isset( $_POST[ $key ] ) ? call_user_func( $callback, wp_unslash( $_POST[ $key ] ) ) : ( $defaults[ $key ] ?? '' );
-        }
-
-        // Clamp numeric fields.
-        if ( 'bismika_posts_per_section' === $key ) {
-            $value = max( 2, min( 8, (int) $value ) );
-        }
-        if ( 'bismika_topic_row_count' === $key ) {
-            $value = max( 2, min( 10, (int) $value ) );
-        }
-        if ( 'bismika_excerpt_length' === $key ) {
-            $value = max( 10, min( 80, (int) $value ) );
-        }
-        if ( 'bismika_related_count' === $key ) {
-            $value = max( 2, min( 6, (int) $value ) );
-        }
-
-        $previous = get_theme_mod( $key, $defaults[ $key ] ?? '' );
-        if ( $previous !== $value ) {
-            $changed_keys[] = $key;
-        }
-
-        set_theme_mod( $key, $value );
-    }
-
-    if ( ! empty( $changed_keys ) ) {
-        $user      = wp_get_current_user();
-        $user_desc = $user && $user->ID ? ( $user->user_login . ' (id=' . $user->ID . ')' ) : 'unknown';
-        $sensitive = array_values( array_intersect( $changed_keys, $sensitive_keys ) );
-        $regular   = array_values( array_diff( $changed_keys, $sensitive_keys ) );
-        $summary   = '[Bismika Audit] Theme Options changed by ' . $user_desc
-            . '; keys=' . implode( ',', $regular );
-        if ( ! empty( $sensitive ) ) {
-            $summary .= '; sensitive=' . implode( ',', $sensitive );
-        }
-        error_log( $summary );
-    }
-
-    $tab = isset( $_POST['ba_active_tab'] ) ? sanitize_key( wp_unslash( $_POST['ba_active_tab'] ) ) : 'footer';
-    set_transient( 'bismika_options_saved_' . get_current_user_id(), 1, 30 );
-    wp_safe_redirect( add_query_arg( [
-        'page' => 'bismika-theme-options',
-        'tab'  => $tab,
-    ], admin_url( 'themes.php' ) ) );
-    exit;
+	if ( ! isset( $_POST['bismika_options_nonce'] ) ) {
+		return;
+	}
+	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bismika_options_nonce'] ) ), 'bismika_save_options' ) || ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+	$tab     = isset( $_POST['ba_active_tab'] ) ? sanitize_key( wp_unslash( $_POST['ba_active_tab'] ) ) : 'general';
+	$changed = array();
+	foreach ( bismika_option_fields() as $key => $field ) {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by type below.
+		$raw   = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : null;
+		$value = bismika_sanitize_field( $field, $raw );
+		if ( get_theme_mod( $key, $field[4] ) !== $value ) {
+			$changed[] = $key;
+		}
+		set_theme_mod( $key, $value );
+	}
+	if ( $changed ) {
+		$user = wp_get_current_user();
+		$keys = array_diff( $changed, array( 'bismika_head_code', 'bismika_analytics_id' ) );
+		error_log( '[Bismika Audit] Theme Options changed by ' . ( $user->ID ? $user->user_login . ' (id=' . $user->ID . ')' : 'unknown' ) . '; keys=' . implode( ',', $keys ) . ( count( $keys ) !== count( $changed ) ? '; sensitive=changed' : '' ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+		delete_transient( 'bismika_stats' );
+		do_action( 'bismika_options_saved', $changed );
+	}
+	set_transient( 'bismika_options_saved_' . get_current_user_id(), 1, 30 );
+	wp_safe_redirect( add_query_arg( array( 'page' => 'bismika-theme-options', 'tab' => $tab ), admin_url( 'themes.php' ) ) );
+	exit;
 } );
 
-/* =============================================================
-   RENDER PAGE
-   ============================================================= */
+/**
+ * Render one field.
+ *
+ * @param string $key   Option key.
+ * @param array  $field Schema row.
+ */
+function bismika_render_field( $key, array $field ) {
+	list( , , $type, $label, $default, $hint ) = $field;
+	$args  = isset( $field[6] ) ? $field[6] : array();
+	$value = bismika_opt( $key );
+	$id    = esc_attr( $key );
+	$wide  = in_array( $type, array( 'html', 'textarea', 'code', 'scheme' ), true ) ? ' ba-field--wide' : '';
+	echo '<div class="ba-field ba-field--' . esc_attr( $type ) . $wide . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
+	switch ( $type ) {
+		case 'checkbox':
+			echo '<label class="ba-switch"><input type="checkbox" id="' . $id . '" name="' . $id . '" value="1" ' . checked( (int) $value, 1, false ) . '><span class="ba-switch__track" aria-hidden="true"></span><span>' . esc_html( $label ) . '</span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			break;
+		case 'html':
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			wp_editor( (string) $value, $key, array( 'textarea_name' => $key, 'textarea_rows' => 4, 'teeny' => true, 'media_buttons' => false ) );
+			break;
+		case 'textarea':
+		case 'code':
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><textarea id="' . $id . '" name="' . $id . '" rows="' . ( 'code' === $type ? 6 : 3 ) . '"' . ( 'code' === $type ? ' class="ba-code" spellcheck="false"' : '' ) . '>' . esc_textarea( (string) $value ) . '</textarea>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			break;
+		case 'number':
+			$range = $args ? $args : array( 0, 9999 );
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><input type="number" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $value ) . '" min="' . (int) $range[0] . '" max="' . (int) $range[1] . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
+			break;
+		case 'select':
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><select id="' . $id . '" name="' . $id . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
+			foreach ( $args as $opt => $opt_label ) {
+				echo '<option value="' . esc_attr( $opt ) . '" ' . selected( (string) $value, (string) $opt, false ) . '>' . esc_html( $opt_label ) . '</option>';
+			}
+			echo '</select>';
+			break;
+		case 'scheme':
+			echo '<span class="ba-label">' . esc_html( $label ) . '</span><div class="ba-schemes" role="radiogroup">';
+			foreach ( bismika_colour_schemes() as $slug => $scheme ) {
+				$swatch = isset( $scheme['accent'] ) ? '<span class="ba-scheme__sw" style="background:' . esc_attr( $scheme['dark'] ) . '"></span><span class="ba-scheme__sw" style="background:' . esc_attr( $scheme['accent'] ) . '"></span><span class="ba-scheme__sw" style="background:' . esc_attr( $scheme['light'] ) . '"></span>' : '<span class="ba-scheme__sw ba-scheme__sw--custom"></span>';
+				echo '<label class="ba-scheme"><input type="radio" name="' . $id . '" value="' . esc_attr( $slug ) . '" ' . checked( (string) $value, $slug, false ) . '><span class="ba-scheme__card">' . $swatch . '<span class="ba-scheme__name">' . esc_html( $scheme['label'] ) . '</span></span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			}
+			echo '</div>';
+			break;
+		case 'color':
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><span class="ba-color"><input type="color" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $value ) . '"><code>' . esc_html( (string) $value ) . '</code></span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			break;
+		case 'category':
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			$term = bismika_section_term( substr( $key, strlen( 'bismika_cat_' ) ) );
+			wp_dropdown_categories( array(
+				'name'              => $key,
+				'id'                => $key,
+				'selected'          => (int) $value,
+				'hide_empty'        => false,
+				'hierarchical'      => true,
+				'show_count'        => true,
+				'show_option_none'  => $term ? sprintf( /* translators: %s: category */ __( 'Automatic (%s)', 'bismika' ), html_entity_decode( $term->name ) ) : __( 'Automatic', 'bismika' ),
+				'option_none_value' => 0,
+			) );
+			break;
+		case 'adclient':
+			$sk = function_exists( 'bismika_ads_sitekit_settings' ) ? bismika_ads_sitekit_settings() : null;
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><input type="text" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $value ) . '" placeholder="' . esc_attr( $sk && ! empty( $sk['clientID'] ) ? $sk['clientID'] : 'ca-pub-0000000000000000' ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
+			break;
+		case 'url':
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><input type="url" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $value ) . '" placeholder="https://">'; // phpcs:ignore WordPress.Security.EscapeOutput
+			break;
+		default:
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><input type="text" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $value ) . '"' . ( 'adslot' === $type ? ' inputmode="numeric" placeholder="1234567890"' : '' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+	if ( $hint ) {
+		echo '<p class="ba-field-hint">' . esc_html( $hint ) . '</p>';
+	}
+	echo '</div>';
+}
+
 function bismika_render_options_page() {
-    $active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'footer'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-    $tabs = [
-        'footer'   => __( 'Footer',       'bismika' ),
-        'social'   => __( 'Social Media', 'bismika' ),
-        'header'   => __( 'Header',       'bismika' ),
-        'homepage' => __( 'Homepage',     'bismika' ),
-        'single'   => __( 'Single Posts', 'bismika' ),
-        'advanced' => __( 'Advanced',     'bismika' ),
-    ];
+	$tabs   = bismika_option_tabs();
+	$active = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$active = isset( $tabs[ $active ] ) ? $active : 'general';
 
-    // Default section labels.
-    $section_defaults = [
-        'opinions'     => __( 'Opinions | Editorial', 'bismika' ),
-        'polemics'     => __( 'Polemics',              'bismika' ),
-        'latest'       => __( 'The Latest',            'bismika' ),
-        'islam'        => __( 'Islam (Row 1)',         'bismika' ),
-        'christianity' => __( 'Christianity (Row 1)',  'bismika' ),
-        'history'      => __( 'History (Row 1)',       'bismika' ),
-        'bible'        => __( 'Bible (Row 1)',         'bismika' ),
-        'allah'        => __( 'Allah (God) (Row 2)',   'bismika' ),
-        'muhammad'     => __( 'Muhammad (Row 2)',      'bismika' ),
-        'quran'        => __( "Qur'an (Row 2)",        'bismika' ),
-        'hadith'       => __( 'Hadith (Row 2)',        'bismika' ),
-    ];
-
-    // Category sections for assignment dropdowns
-    $category_sections = [
-        'opinions'     => __( 'Opinions | Editorial', 'bismika' ),
-        'polemics'     => __( 'Polemics', 'bismika' ),
-        'islam'        => __( 'Islam', 'bismika' ),
-        'christianity' => __( 'Christianity', 'bismika' ),
-        'history'      => __( 'History', 'bismika' ),
-        'bible'        => __( 'Bible', 'bismika' ),
-        'allah'        => __( 'Allah (God)', 'bismika' ),
-        'muhammad'     => __( 'Muhammad', 'bismika' ),
-        'quran'        => __( "Qur'an", 'bismika' ),
-        'hadith'       => __( 'Hadith', 'bismika' ),
-    ];
-    ?>
-    <div class="wrap ba-options-wrap">
-
-        <div class="ba-options-header">
-            <div class="ba-options-brand">
-                <span class="ba-options-dot"></span>
-                <h1><?php echo esc_html( get_bloginfo( 'name' ) ); ?> &mdash; <?php esc_html_e( 'Theme Options', 'bismika' ); ?></h1>
-            </div>
-            <span class="ba-options-version">v<?php echo esc_html( BISMIKA_VERSION ); ?></span>
-        </div>
-
-        <?php
-        $saved = get_transient( 'bismika_options_saved_' . get_current_user_id() );
-        if ( $saved ) {
-            delete_transient( 'bismika_options_saved_' . get_current_user_id() );
-            ?>
-        <div class="ba-notice ba-notice-success"><p><?php esc_html_e( 'Settings saved.', 'bismika' ); ?></p></div>
-            <?php
-        }
-        ?>
-
-        <div class="ba-options-body">
-
-            <nav class="ba-tabs" role="tablist">
-                <?php foreach ( $tabs as $slug => $label ) : ?>
-                <button type="button"
-                        class="ba-tab<?php echo esc_attr( $slug === $active_tab ? ' is-active' : '' ); ?>"
-                        role="tab"
-                        aria-selected="<?php echo esc_attr( $slug === $active_tab ? 'true' : 'false' ); ?>"
-                        data-tab="<?php echo esc_attr( $slug ); ?>">
-                    <?php echo esc_html( $label ); ?>
-                </button>
-                <?php endforeach; ?>
-            </nav>
-
-            <form method="post" action="">
-                <?php wp_nonce_field( 'bismika_save_options', 'bismika_options_nonce' ); ?>
-                <input type="hidden" name="ba_active_tab" id="ba_active_tab" value="<?php echo esc_attr( $active_tab ); ?>">
-
-                <!-- ═══ TAB: FOOTER ═══ -->
-                <div class="ba-tab-panel<?php echo ( 'footer' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-footer" role="tabpanel">
-
-                    <div class="ba-field">
-                        <label for="bismika_footer_description"><?php esc_html_e( 'Footer Description', 'bismika' ); ?></label>
-                        <?php wp_editor( bismika_opt( 'bismika_footer_description' ), 'bismika_footer_description', [ 'textarea_name' => 'bismika_footer_description', 'textarea_rows' => 6, 'teeny' => true, 'quicktags' => true ] ); ?>
-                        <p class="ba-field-hint"><?php esc_html_e( 'Shown in the "About" column in the footer. Use the toolbar to format text and add links.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-field">
-                        <label for="bismika_copyright"><?php esc_html_e( 'Copyright Line', 'bismika' ); ?></label>
-                        <?php wp_editor( bismika_opt( 'bismika_copyright' ), 'bismika_copyright', [ 'textarea_name' => 'bismika_copyright', 'textarea_rows' => 3, 'teeny' => true, 'quicktags' => true ] ); ?>
-                        <p class="ba-field-hint"><?php esc_html_e( 'Shown in the dark footer bar. Use the toolbar to format text.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-field">
-                        <label for="bismika_legal_notice"><?php esc_html_e( 'Legal / Ownership Notice', 'bismika' ); ?></label>
-                        <?php wp_editor( bismika_opt( 'bismika_legal_notice' ), 'bismika_legal_notice', [ 'textarea_name' => 'bismika_legal_notice', 'textarea_rows' => 3, 'teeny' => true, 'quicktags' => true ] ); ?>
-                        <p class="ba-field-hint"><?php esc_html_e( 'Short notice shown on the right side of the copyright bar.', 'bismika' ); ?></p>
-                    </div>
-
-                </div>
-
-                <!-- ═══ TAB: SOCIAL MEDIA ═══ -->
-                <div class="ba-tab-panel<?php echo ( 'social' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-social" role="tabpanel">
-
-                    <p class="ba-field-hint" style="margin-bottom:1.5rem;"><?php esc_html_e( 'Social icons appear in the footer only when a URL is provided. Leave blank to hide.', 'bismika' ); ?></p>
-
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_social_youtube"><?php esc_html_e( 'YouTube URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_youtube" name="bismika_social_youtube" value="<?php echo esc_attr( bismika_opt( 'bismika_social_youtube' ) ); ?>" placeholder="https://youtube.com/...">
-                        </div>
-                        <div class="ba-field">
-                            <label for="bismika_social_facebook"><?php esc_html_e( 'Facebook URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_facebook" name="bismika_social_facebook" value="<?php echo esc_attr( bismika_opt( 'bismika_social_facebook' ) ); ?>" placeholder="https://facebook.com/...">
-                        </div>
-                    </div>
-
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_social_twitter"><?php esc_html_e( 'X (Twitter) URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_twitter" name="bismika_social_twitter" value="<?php echo esc_attr( bismika_opt( 'bismika_social_twitter' ) ); ?>" placeholder="https://x.com/...">
-                        </div>
-                        <div class="ba-field">
-                            <label for="bismika_social_telegram"><?php esc_html_e( 'Telegram URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_telegram" name="bismika_social_telegram" value="<?php echo esc_attr( bismika_opt( 'bismika_social_telegram' ) ); ?>" placeholder="https://t.me/...">
-                        </div>
-                    </div>
-
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_social_whatsapp"><?php esc_html_e( 'WhatsApp URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_whatsapp" name="bismika_social_whatsapp" value="<?php echo esc_attr( bismika_opt( 'bismika_social_whatsapp' ) ); ?>" placeholder="https://wa.me/...">
-                        </div>
-                        <div class="ba-field">
-                            <label for="bismika_social_linkedin"><?php esc_html_e( 'LinkedIn URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_linkedin" name="bismika_social_linkedin" value="<?php echo esc_attr( bismika_opt( 'bismika_social_linkedin' ) ); ?>" placeholder="https://linkedin.com/...">
-                        </div>
-                    </div>
-
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_social_reddit"><?php esc_html_e( 'Reddit URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_reddit" name="bismika_social_reddit" value="<?php echo esc_attr( bismika_opt( 'bismika_social_reddit' ) ); ?>" placeholder="https://reddit.com/r/...">
-                        </div>
-                        <div class="ba-field">
-                            <label for="bismika_social_pinterest"><?php esc_html_e( 'Pinterest URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_pinterest" name="bismika_social_pinterest" value="<?php echo esc_attr( bismika_opt( 'bismika_social_pinterest' ) ); ?>" placeholder="https://pinterest.com/...">
-                        </div>
-                    </div>
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_social_threads"><?php esc_html_e( 'Threads URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_threads" name="bismika_social_threads" value="<?php echo esc_attr( bismika_opt( 'bismika_social_threads' ) ); ?>" placeholder="https://threads.net/...">
-                        </div>
-                        <div class="ba-field">
-                            <label for="bismika_social_mastodon"><?php esc_html_e( 'Mastodon URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_mastodon" name="bismika_social_mastodon" value="<?php echo esc_attr( bismika_opt( 'bismika_social_mastodon' ) ); ?>" placeholder="https://mastodon.social/...">
-                        </div>
-                    </div>
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_social_truth"><?php esc_html_e( 'Truth Social URL', 'bismika' ); ?></label>
-                            <input type="url" id="bismika_social_truth" name="bismika_social_truth" value="<?php echo esc_attr( bismika_opt( 'bismika_social_truth' ) ); ?>" placeholder="https://truthsocial.com/...">
-                        </div>
-                        <div class="ba-field">&nbsp;</div>
-                    </div>
-
-                </div>
-
-
-                <!-- ═══ TAB: HEADER ═══ -->
-                <div class="ba-tab-panel<?php echo ( 'header' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-header" role="tabpanel">
-
-                    <div class="ba-field">
-                        <label for="bismika_support_url"><?php esc_html_e( 'Support Button URL', 'bismika' ); ?></label>
-                        <input type="url" id="bismika_support_url" name="bismika_support_url" value="<?php echo esc_url( bismika_opt( 'bismika_support_url' ) ); ?>" class="widefat">
-                        <p class="ba-field-hint"><?php esc_html_e( 'URL for the red "Support" button in the header topbar. Leave empty to hide the button.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-field">
-                        <label for="bismika_seasonal_icon"><?php esc_html_e( 'Seasonal Header Icon', 'bismika' ); ?></label>
-                        <select id="bismika_seasonal_icon" name="bismika_seasonal_icon">
-                            <option value="" <?php selected( bismika_opt( 'bismika_seasonal_icon' ), '' ); ?>><?php esc_html_e( 'None', 'bismika' ); ?></option>
-                            <option value="ramadan" <?php selected( bismika_opt( 'bismika_seasonal_icon' ), 'ramadan' ); ?>><?php esc_html_e( 'Ramadan Lantern', 'bismika' ); ?></option>
-                            <option value="eid-fitri" <?php selected( bismika_opt( 'bismika_seasonal_icon' ), 'eid-fitri' ); ?>><?php esc_html_e( 'Eid Fitri', 'bismika' ); ?></option>
-                            <option value="hijri" <?php selected( bismika_opt( 'bismika_seasonal_icon' ), 'hijri' ); ?>><?php esc_html_e( 'Hijri New Year', 'bismika' ); ?></option>
-                        </select>
-                        <p class="ba-field-hint"><?php esc_html_e( 'Display a seasonal icon next to the site name (like a Google Doodle for Islamic occasions).', 'bismika' ); ?></p>
-                    </div>
-
-                </div>
-
-                <!-- ═══ TAB: HOMEPAGE ═══ -->
-                <div class="ba-tab-panel<?php echo ( 'homepage' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-homepage" role="tabpanel">
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Post counts', 'bismika' ); ?></div>
-
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_posts_per_section"><?php esc_html_e( 'Posts per section grid (2–8)', 'bismika' ); ?></label>
-                            <input type="number" id="bismika_posts_per_section" name="bismika_posts_per_section" value="<?php echo esc_attr( bismika_opt( 'bismika_posts_per_section' ) ); ?>" min="2" max="8">
-                            <p class="ba-field-hint"><?php esc_html_e( 'Grid card count for the Opinions | Editorial and The Latest sections. The first post is always featured; the rest appear as cards.', 'bismika' ); ?></p>
-                        </div>
-                        <div class="ba-field">
-                            <label for="bismika_topic_row_count"><?php esc_html_e( 'Posts per topic column (2–10)', 'bismika' ); ?></label>
-                            <input type="number" id="bismika_topic_row_count" name="bismika_topic_row_count" value="<?php echo esc_attr( bismika_opt( 'bismika_topic_row_count' ) ); ?>" min="2" max="10">
-                            <p class="ba-field-hint"><?php esc_html_e( 'Number of posts in each category column (Islam, Christianity, History, etc.). Only the LAST post in each column shows a thumbnail.', 'bismika' ); ?></p>
-                        </div>
-                    </div>
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_excerpt_length"><?php esc_html_e( 'Excerpt length (words, 10–80)', 'bismika' ); ?></label>
-                            <input type="number" id="bismika_excerpt_length" name="bismika_excerpt_length" value="<?php echo esc_attr( bismika_opt( 'bismika_excerpt_length' ) ); ?>" min="10" max="80">
-                            <p class="ba-field-hint"><?php esc_html_e( 'Words shown in featured post excerpts on the homepage.', 'bismika' ); ?></p>
-                        </div>
-                        <div class="ba-field">&nbsp;</div>
-                    </div>
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Permanent Sections (Always Visible)', 'bismika' ); ?></div>
-                    <p class="ba-field-hint" style="margin-bottom:1rem;"><?php esc_html_e( 'These sections always appear on the homepage. Control the number of posts displayed in each.', 'bismika' ); ?></p>
-
-                    <div class="ba-field-row">
-                        <div class="ba-field">
-                            <label for="bismika_count_opinions"><?php esc_html_e( 'Opinions | Editorial - Number of posts', 'bismika' ); ?></label>
-                            <input type="number" id="bismika_count_opinions" name="bismika_count_opinions" value="<?php echo esc_attr( bismika_opt( 'bismika_count_opinions' ) ); ?>" min="1" max="12" class="small-text">
-                        </div>
-                        <div class="ba-field">
-                            <label for="bismika_count_polemics"><?php esc_html_e( 'Polemics - Number of posts', 'bismika' ); ?></label>
-                            <input type="number" id="bismika_count_polemics" name="bismika_count_polemics" value="<?php echo esc_attr( bismika_opt( 'bismika_count_polemics' ) ); ?>" min="1" max="12" class="small-text">
-                        </div>
-                        <div class="ba-field">
-                            <label for="bismika_count_latest"><?php esc_html_e( 'The Latest - Number of posts', 'bismika' ); ?></label>
-                            <input type="number" id="bismika_count_latest" name="bismika_count_latest" value="<?php echo esc_attr( bismika_opt( 'bismika_count_latest' ) ); ?>" min="1" max="12" class="small-text">
-                        </div>
-                    </div>
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Category assignments', 'bismika' ); ?></div>
-                    <p class="ba-field-hint" style="margin-bottom:1rem;"><?php esc_html_e( 'Assign a WordPress category to each homepage section. "The Latest" pulls from all categories (most recent posts) and cannot be reassigned.', 'bismika' ); ?></p>
-
-                    <div class="ba-field-row">
-                        <?php foreach ( $category_sections as $key => $label ) :
-                            $opt_key = 'bismika_cat_' . $key;
-                        ?>
-                        <div class="ba-field">
-                            <label for="<?php echo esc_attr( $opt_key ); ?>"><?php echo esc_html( $label ); ?></label>
-                            <?php bismika_category_dropdown( $opt_key, (int) bismika_opt( $opt_key ) ); ?>
-                        </div>
-                        <?php endforeach; ?>
-                    </div>
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Post Counts per Category Section', 'bismika' ); ?></div>
-                    <p class="ba-field-hint" style="margin-bottom:1rem;"><?php esc_html_e( 'Control how many posts appear in each category section.', 'bismika' ); ?></p>
-
-                    <div class="ba-field-row">
-                        <?php foreach ( $category_sections as $key => $label ) :
-                            $count_key = 'bismika_count_' . $key;
-                            if ( in_array( $key, [ 'opinions', 'polemics', 'latest' ], true ) ) continue; // Already above
-                        ?>
-                        <div class="ba-field">
-                            <label for="<?php echo esc_attr( $count_key ); ?>"><?php echo esc_html( $label ); ?> - <?php esc_html_e( 'Posts', 'bismika' ); ?></label>
-                            <input type="number" id="<?php echo esc_attr( $count_key ); ?>" name="<?php echo esc_attr( $count_key ); ?>" value="<?php echo esc_attr( bismika_opt( $count_key ) ); ?>" min="1" max="12" class="small-text">
-                        </div>
-                        <?php endforeach; ?>
-                    </div>
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Section title overrides', 'bismika' ); ?></div>
-                    <p class="ba-field-hint" style="margin-bottom:1rem;"><?php esc_html_e( 'Leave blank to use the default title shown above. Fill in to rename a section.', 'bismika' ); ?></p>
-
-                    <div class="ba-field-row">
-                        <?php foreach ( $section_defaults as $key => $default_label ) :
-                            $opt_key = 'bismika_title_' . $key;
-                        ?>
-                        <div class="ba-field">
-                            <label for="<?php echo esc_attr( $opt_key ); ?>"><?php echo esc_html( $default_label ); ?></label>
-                            <input type="text" id="<?php echo esc_attr( $opt_key ); ?>" name="<?php echo esc_attr( $opt_key ); ?>" value="<?php echo esc_attr( bismika_opt( $opt_key ) ); ?>" placeholder="<?php echo esc_attr( $default_label ); ?>">
-                        </div>
-                        <?php endforeach; ?>
-                    </div>
-
-                </div>
-
-                <!-- ═══ TAB: SINGLE POSTS ═══ -->
-                <div class="ba-tab-panel<?php echo ( 'single' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-single" role="tabpanel">
-
-                    <div class="ba-field">
-                        <label class="ba-checkbox-label">
-                            <input type="checkbox" name="bismika_show_related" value="1" <?php checked( bismika_opt( 'bismika_show_related' ), 1 ); ?>>
-                            <?php esc_html_e( 'Show related posts section at the bottom of each post', 'bismika' ); ?>
-                        </label>
-                    </div>
-
-                    <div class="ba-field">
-                        <label for="bismika_related_count"><?php esc_html_e( 'Number of related posts (2–6)', 'bismika' ); ?></label>
-                        <input type="number" id="bismika_related_count" name="bismika_related_count" value="<?php echo esc_attr( bismika_opt( 'bismika_related_count' ) ); ?>" min="2" max="6">
-                    </div>
-
-                    <div class="ba-field">
-                        <label class="ba-checkbox-label">
-                            <input type="checkbox" name="bismika_show_post_nav" value="1" <?php checked( bismika_opt( 'bismika_show_post_nav' ), 1 ); ?>>
-                            <?php esc_html_e( 'Show previous / next post navigation at the bottom of each post', 'bismika' ); ?>
-                        </label>
-                    </div>
-
-                </div>
-
-                <!-- ═══ TAB: ADVANCED ═══ -->
-                <div class="ba-tab-panel<?php echo ( 'advanced' === $active_tab ) ? ' is-active' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string ?>" id="tab-advanced" role="tabpanel">
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Features', 'bismika' ); ?></div>
-
-                    <div class="ba-field">
-                        <label class="ba-checkbox-label">
-                            <input type="checkbox" name="bismika_infinite_scroll" value="1" <?php checked( bismika_opt( 'bismika_infinite_scroll' ), 1 ); ?>>
-                            <?php esc_html_e( 'Enable infinite scroll on archive, category, tag, author, and search pages', 'bismika' ); ?>
-                        </label>
-                        <p class="ba-field-hint"><?php esc_html_e( 'When disabled, traditional numbered pagination is shown instead.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-field">
-                        <label class="ba-checkbox-label">
-                            <input type="checkbox" name="bismika_show_mywot" value="1" <?php checked( bismika_opt( 'bismika_show_mywot' ), 1 ); ?>>
-                            <?php esc_html_e( 'Show MyWOT website trust badge', 'bismika' ); ?>
-                        </label>
-                        <p class="ba-field-hint"><?php esc_html_e( 'Loads the MyWOT badge script in the footer on every page.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-field">
-                        <label class="ba-checkbox-label">
-                            <input type="checkbox" name="bismika_copy_protect" value="1" <?php checked( bismika_opt( 'bismika_copy_protect' ), 1 ); ?>>
-                            <?php esc_html_e( 'Enable content copy protection', 'bismika' ); ?>
-                        </label>
-                        <p class="ba-field-hint"><?php esc_html_e( 'Disables right-click, text selection, and copy shortcuts for non-admin visitors. Does not affect logged-in editors or administrators. This is a deterrent only — it cannot prevent determined copying.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-field">
-                        <label class="ba-checkbox-label">
-                            <input type="checkbox" name="bismika_glossary_autolink" value="1" <?php checked( bismika_opt( 'bismika_glossary_autolink' ), 1 ); ?>>
-                            <?php esc_html_e( 'Auto-link glossary terms in post content', 'bismika' ); ?>
-                        </label>
-                        <p class="ba-field-hint"><?php esc_html_e( 'When enabled, the first occurrence of each glossary term in a post body is automatically linked to its glossary entry. Skips matches inside existing links and headings. Per-post opt-out is available in the post editor sidebar.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Analytics & tracking', 'bismika' ); ?></div>
-
-                    <div class="ba-field">
-                        <label for="bismika_analytics_id"><?php esc_html_e( 'Google Analytics 4 / GTM ID', 'bismika' ); ?></label>
-                        <input type="text" id="bismika_analytics_id" name="bismika_analytics_id" value="<?php echo esc_attr( bismika_opt( 'bismika_analytics_id' ) ); ?>" placeholder="G-XXXXXXXXXX or GTM-XXXXXXX" style="max-width:340px;">
-                        <p class="ba-field-hint"><?php esc_html_e( 'Enter a GA4 Measurement ID (G-...) or a GTM Container ID (GTM-...). The appropriate tracking snippet is injected into <head> automatically. Leave blank to disable.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Custom &lt;head&gt; code', 'bismika' ); ?></div>
-
-                    <div class="ba-field">
-                        <label for="bismika_head_code"><?php esc_html_e( 'Additional &lt;head&gt; code', 'bismika' ); ?></label>
-                        <div class="ba-field-warning" style="display:flex;align-items:flex-start;gap:8px;background:#fff8e1;border:1px solid #f9a825;border-radius:3px;padding:10px 12px;margin-bottom:10px;font-size:0.8rem;color:#5d4037;">
-                            <span style="flex-shrink:0;font-size:1rem;" aria-hidden="true">⚠️</span>
-                            <span><?php esc_html_e( 'This field injects raw HTML directly into every page. Only administrators with the edit_theme_options capability can save here. Do not paste code from untrusted sources — malicious scripts entered here will execute for all visitors.', 'bismika' ); ?></span>
-                        </div>
-                        <textarea id="bismika_head_code" name="bismika_head_code" rows="5" style="font-family:monospace;font-size:0.75rem;"><?php echo esc_textarea( bismika_opt( 'bismika_head_code' ) ); ?></textarea>
-                        <p class="ba-field-hint"><?php esc_html_e( 'Accepts &lt;script&gt;, &lt;style&gt;, &lt;meta&gt;, and &lt;link&gt; tags. Use for site verification tags, custom meta tags, or third-party snippets. Leave blank if not needed.', 'bismika' ); ?></p>
-                    </div>
-
-                    <div class="ba-section-title"><?php esc_html_e( 'Reset', 'bismika' ); ?></div>
-                    <p class="ba-field-hint"><?php esc_html_e( 'To reset all settings to their defaults, go to Appearance → Customize → click the gear icon → "Reset" in the Customizer. Theme mods are stored per-theme, so switching themes and back will also reset them.', 'bismika' ); ?></p>
-
-                </div>
-
-                <div class="ba-options-footer">
-                    <button type="submit" class="ba-btn-save"><?php esc_html_e( 'Save Changes', 'bismika' ); ?></button>
-                </div>
-
-            </form>
-
-        </div><!-- .ba-options-body -->
-    </div><!-- .ba-options-wrap -->
-    <?php
+	$grouped = array();
+	foreach ( bismika_option_fields() as $key => $field ) {
+		$grouped[ $field[0] ][ $field[1] ][ $key ] = $field;
+	}
+	?>
+	<div class="wrap ba-options-wrap">
+		<div class="ba-options-header">
+			<div class="ba-options-brand">
+				<img src="<?php echo esc_url( BISMIKA_LOGO_URL ); ?>" alt="" width="40" height="40">
+				<div>
+					<h1><?php esc_html_e( 'Theme Options', 'bismika' ); ?></h1>
+					<p><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
+				</div>
+			</div>
+			<span class="ba-options-version">v<?php echo esc_html( BISMIKA_VERSION ); ?></span>
+		</div>
+		<hr class="wp-header-end">
+		<?php if ( get_transient( 'bismika_options_saved_' . get_current_user_id() ) ) : delete_transient( 'bismika_options_saved_' . get_current_user_id() ); ?>
+			<div class="ba-notice ba-notice-success" role="status"><p><?php esc_html_e( 'Settings saved.', 'bismika' ); ?></p></div>
+		<?php endif; ?>
+		<div class="ba-options-body">
+			<nav class="ba-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Option groups', 'bismika' ); ?>">
+				<?php foreach ( $tabs as $slug => $label ) : ?>
+					<button type="button" class="ba-tab<?php echo $slug === $active ? ' is-active' : ''; ?>" role="tab" id="ba-tab-<?php echo esc_attr( $slug ); ?>" aria-controls="tab-<?php echo esc_attr( $slug ); ?>" aria-selected="<?php echo $slug === $active ? 'true' : 'false'; ?>" data-tab="<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $label ); ?></button>
+				<?php endforeach; ?>
+			</nav>
+			<form method="post" action="">
+				<?php wp_nonce_field( 'bismika_save_options', 'bismika_options_nonce' ); ?>
+				<input type="hidden" name="ba_active_tab" id="ba_active_tab" value="<?php echo esc_attr( $active ); ?>">
+				<?php foreach ( $tabs as $slug => $label ) : ?>
+					<div class="ba-tab-panel<?php echo $slug === $active ? ' is-active' : ''; ?>" id="tab-<?php echo esc_attr( $slug ); ?>" role="tabpanel" aria-labelledby="ba-tab-<?php echo esc_attr( $slug ); ?>">
+						<?php if ( 'ads' === $slug && function_exists( 'bismika_ads_status' ) ) : $status = bismika_ads_status(); ?>
+							<div class="ba-status ba-status--<?php echo esc_attr( $status['type'] ); ?>"><p><?php echo esc_html( $status['message'] ); ?></p></div>
+							<p class="ba-field-hint"><?php esc_html_e( 'Create one ad unit per slot in AdSense (Ads, By ad unit) and paste its ID below. For the mobile anchor, keep Auto ads on with every format off except Anchor ads.', 'bismika' ); ?></p>
+						<?php endif; ?>
+						<?php if ( 'advanced' === $slug ) : ?>
+							<div class="ba-card-link"><div><strong><?php esc_html_e( 'Site Setup', 'bismika' ); ?></strong><p><?php esc_html_e( 'See what the first-visit setup changed, or undo it.', 'bismika' ); ?></p></div><a class="ba-btn-ghost" href="<?php echo esc_url( admin_url( 'themes.php?page=bismika-site-setup' ) ); ?>"><?php esc_html_e( 'Open Site Setup', 'bismika' ); ?></a></div>
+						<?php endif; ?>
+						<?php foreach ( $grouped[ $slug ] ?? array() as $group => $fields ) : ?>
+							<fieldset class="ba-group">
+								<legend class="ba-section-title"><?php echo esc_html( $group ); ?></legend>
+								<div class="ba-grid">
+									<?php foreach ( $fields as $key => $field ) { bismika_render_field( $key, $field ); } ?>
+								</div>
+							</fieldset>
+						<?php endforeach; ?>
+					</div>
+				<?php endforeach; ?>
+				<div class="ba-options-footer">
+					<button type="submit" class="ba-btn-save"><?php esc_html_e( 'Save Changes', 'bismika' ); ?></button>
+				</div>
+			</form>
+		</div>
+	</div>
+	<?php
 }

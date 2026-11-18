@@ -1,0 +1,451 @@
+<?php
+/**
+ * inc/blocks.php: small extensions to core blocks.
+ *
+ * Everything on the front end is a core block. These filters add the few
+ * behaviours core does not offer:
+ *
+ *   1. Query Loop: optional de-duplication between home page sections
+ *      (query attributes bismikaCollect and bismikaExclude).
+ *   2. Post Terms: the "Primary category" style shows one category only.
+ *   3. Navigation: blocks with class bismika-nav-{slot} use the menu the
+ *      site setup created, or a built-in menu until setup has run.
+ *   4. Post Template: the archive grid carries the archive ad after card N.
+ *   5. Post Navigation Link: the "Next panel" style renders a rich panel.
+ *   6. Avatars in comments: initials instead of remote Gravatar images.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.0
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/* -------------------------------------------------------------
+ * Block styles shown in the editor
+ * ----------------------------------------------------------- */
+add_action( 'init', function () {
+	register_block_style( 'core/post-terms', array( 'name' => 'primary', 'label' => __( 'Primary category pill', 'bismika' ) ) );
+	register_block_style( 'core/post-navigation-link', array( 'name' => 'panel', 'label' => __( 'Next article panel', 'bismika' ) ) );
+	register_block_style( 'core/quote', array( 'name' => 'polemical', 'label' => __( 'Polemical (cited claim)', 'bismika' ) ) );
+	register_block_style( 'core/quote', array( 'name' => 'scripture', 'label' => __( 'Scripture panel', 'bismika' ) ) );
+	register_block_style( 'core/group', array( 'name' => 'panel', 'label' => __( 'Rounded panel', 'bismika' ) ) );
+	register_block_style( 'core/group', array( 'name' => 'card', 'label' => __( 'Card', 'bismika' ) ) );
+	register_block_style( 'core/button', array( 'name' => 'pill-outline', 'label' => __( 'Outline pill', 'bismika' ) ) );
+} );
+
+/* -------------------------------------------------------------
+ * 1. Query Loop de-duplication
+ * ----------------------------------------------------------- */
+
+/** IDs already shown by sections that collect. */
+function bismika_shown_ids( $add = null ) {
+	static $ids = array();
+	if ( is_array( $add ) ) {
+		$ids = array_values( array_unique( array_merge( $ids, array_map( 'intval', $add ) ) ) );
+	}
+	return $ids;
+}
+
+add_filter( 'query_loop_block_query_vars', function ( $query, $block ) {
+	$ctx = isset( $block->context['query'] ) && is_array( $block->context['query'] ) ? $block->context['query'] : array();
+
+	/* Sticky posts belong to Editor's Picks only; elsewhere keep date order. */
+	if ( empty( $ctx['inherit'] ) && 'only' !== ( $ctx['sticky'] ?? '' ) ) {
+		$query['ignore_sticky_posts'] = true;
+	}
+
+	if ( ! empty( $ctx['bismikaExclude'] ) && bismika_shown_ids() ) {
+		$not_in                 = isset( $query['post__not_in'] ) ? (array) $query['post__not_in'] : array();
+		$query['post__not_in']  = array_values( array_unique( array_merge( $not_in, bismika_shown_ids() ) ) );
+	}
+	if ( ! empty( $ctx['bismikaExcludeCurrent'] ) && is_singular() ) {
+		$not_in                = isset( $query['post__not_in'] ) ? (array) $query['post__not_in'] : array();
+		$not_in[]              = get_queried_object_id();
+		$query['post__not_in'] = array_values( array_unique( array_map( 'intval', $not_in ) ) );
+	}
+	if ( ! empty( $ctx['bismikaTagSlug'] ) ) {
+		$query['tag'] = sanitize_title( $ctx['bismikaTagSlug'] );
+	}
+	if ( ! empty( $ctx['bismikaCollect'] ) ) {
+		$peek = get_posts( array_merge( $query, array( 'fields' => 'ids', 'no_found_rows' => true, 'suppress_filters' => false ) ) );
+		bismika_shown_ids( $peek );
+	}
+	return $query;
+}, 10, 2 );
+
+/* -------------------------------------------------------------
+ * 1b. Trending topics: leave the Start Here tags out of the tag cloud
+ * ----------------------------------------------------------- */
+add_filter( 'render_block_data', function ( $parsed ) {
+	if ( 'core/tag-cloud' === $parsed['blockName'] && false !== strpos( (string) ( $parsed['attrs']['className'] ?? '' ), 'bismika-trending__tags' ) ) {
+		add_filter( 'get_terms_args', 'bismika_trending_exclude', 10, 2 );
+	}
+	return $parsed;
+} );
+add_filter( 'render_block_core/tag-cloud', function ( $html ) {
+	remove_filter( 'get_terms_args', 'bismika_trending_exclude', 10 );
+	return $html;
+} );
+function bismika_trending_exclude( $args, $taxonomies ) {
+	if ( in_array( 'post_tag', (array) $taxonomies, true ) && function_exists( 'bismika_sh_tags' ) ) {
+		remove_filter( 'get_terms_args', 'bismika_trending_exclude', 10 ); // get_term_by() below runs get_terms() too.
+		$ids = array();
+		foreach ( array_keys( bismika_sh_tags() ) as $slug ) {
+			$t = get_term_by( 'slug', $slug, 'post_tag' );
+			if ( $t ) {
+				$ids[] = (int) $t->term_id;
+			}
+		}
+		if ( $ids ) {
+			$args['exclude'] = array_merge( (array) ( $args['exclude'] ?? array() ), $ids );
+		}
+	}
+	return $args;
+}
+
+/* -------------------------------------------------------------
+ * 2. Primary category pill
+ * ----------------------------------------------------------- */
+add_filter( 'render_block_core/post-terms', function ( $html, $block, $instance ) {
+	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+	if ( false === strpos( $class, 'is-style-primary' ) ) {
+		return $html;
+	}
+	$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : get_the_ID();
+	$term    = $post_id ? bismika_primary_category( $post_id ) : null;
+	if ( ! $term ) {
+		return '';
+	}
+	return sprintf(
+		'<div class="wp-block-post-terms taxonomy-category %1$s"><a href="%2$s" rel="tag">%3$s</a></div>',
+		esc_attr( $class ),
+		esc_url( get_term_link( $term ) ),
+		esc_html( html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ) )
+	);
+}, 10, 3 );
+
+/* -------------------------------------------------------------
+ * 3. Navigation menus
+ * ----------------------------------------------------------- */
+
+/**
+ * The theme's menus. Each item is [ label, kind, slug or URL, children ].
+ * kind: category, page, custom.
+ *
+ * @return array<string, array>
+ */
+function bismika_nav_definitions() {
+	return array(
+		'primary'  => array(
+			array( 'Op-Ed', 'category', 'op-ed' ),
+			array( 'Islam', 'category', 'islam', array(
+				array( 'Introducing Islam', 'category', 'introducing-islam' ),
+				array( 'Women in Islam', 'category', 'women-in-islam' ),
+				array( 'Allah (God)', 'category', 'allah-god' ),
+			) ),
+			array( 'Muhammad', 'category', 'muhammad' ),
+			array( 'Qur’an', 'category', 'quran', array(
+				array( 'Textual Integrity', 'category', 'quran-textual-integrity', array(
+					array( 'Qur’anic Studies', 'category', 'quran-studies' ),
+					array( 'Qur’an Manuscripts', 'category', 'quran-manuscripts' ),
+				) ),
+				array( 'Miraculous Features', 'category', 'miraculous-features' ),
+				array( 'Refutation of Qur’an Contradictions', 'category', 'quran-contradictions', array(
+					array( 'Internal “Errors”', 'category', 'quran-internal-errors' ),
+					array( 'External “Errors”', 'category', 'quran-external-errors' ),
+				) ),
+				array( 'Sources of the Qur’an', 'category', 'quran-sources' ),
+				array( 'Qur’anic Commentary', 'category', 'quran-commentary' ),
+				array( 'Hadith', 'category', 'hadith' ),
+			) ),
+			array( 'Christianity', 'category', 'christianity', array(
+				array( 'Paul of Tarsus', 'category', 'paul-of-tarsus' ),
+				array( 'Christian Doctrines', 'category', 'christian-doctrines' ),
+			) ),
+			array( 'Jesus', 'category', 'jesus' ),
+			array( 'Bible', 'category', 'bible', array(
+				array( 'Textual Integrity', 'category', 'bible-textual-integrity' ),
+				array( 'Contradictions in the Bible', 'category', 'bible-contradictions', array(
+					array( 'Internal Contradictions of the Bible', 'category', 'bible-internal-errors' ),
+					array( 'External Contradictions of the Bible', 'category', 'bible-external-errors' ),
+				) ),
+				array( 'Sources of the Bible', 'category', 'sources-of-the-bible' ),
+				array( 'Biblical Commentary', 'category', 'bible-commentary' ),
+			) ),
+			array( 'Polemics', 'category', 'polemical-rebuttals', array(
+				array( 'Christian Deception', 'category', 'christian-deception' ),
+				array( 'Book Reviews', 'category', 'book-reviews' ),
+			) ),
+			array( 'History', 'category', 'history', array(
+				array( 'Makkah', 'category', 'makkah' ),
+				array( 'Jerusalem', 'category', 'jerusalem' ),
+				array( 'Jews of Arabia', 'category', 'jews-of-arabia' ),
+			) ),
+		),
+		'sections' => array(
+			array( 'Op-Ed', 'category', 'op-ed' ),
+			array( 'Islam', 'category', 'islam' ),
+			array( 'Muhammad', 'category', 'muhammad' ),
+			array( 'Qur’an', 'category', 'quran' ),
+			array( 'Christianity', 'category', 'christianity' ),
+			array( 'Jesus', 'category', 'jesus' ),
+			array( 'Bible', 'category', 'bible' ),
+			array( 'Polemics', 'category', 'polemical-rebuttals' ),
+			array( 'History', 'category', 'history' ),
+		),
+		'pages'    => array(
+			array( 'About Us', 'page', 'about-bismikaallahuma' ),
+			array( 'For Muslims', 'page', 'for-muslims' ),
+			array( 'Privacy Policy', 'page', 'privacy-policy' ),
+			array( 'Sitemap', 'page', 'sitemap' ),
+			array( 'Links', 'page', 'external-links' ),
+			array( 'Contact Us', 'page', 'contact' ),
+		),
+	);
+}
+
+/**
+ * Resolve one definition item to navigation-link attributes, or null when
+ * its category or page does not exist on this site.
+ *
+ * @param array $item Definition item.
+ * @return array|null
+ */
+function bismika_nav_item_attrs( array $item ) {
+	list( $label, $kind, $target ) = $item;
+	if ( 'category' === $kind ) {
+		$term = get_term_by( 'slug', $target, 'category' );
+		if ( ! $term ) {
+			return null;
+		}
+		return array( 'label' => $label, 'type' => 'category', 'kind' => 'taxonomy', 'id' => (int) $term->term_id, 'url' => get_term_link( $term ) );
+	}
+	if ( 'page' === $kind ) {
+		$page = get_page_by_path( $target );
+		if ( ! $page || 'publish' !== $page->post_status ) {
+			if ( 'privacy-policy' === $target && (int) get_option( 'wp_page_for_privacy_policy' ) ) {
+				$page = get_post( (int) get_option( 'wp_page_for_privacy_policy' ) );
+			}
+			if ( ! $page || 'publish' !== $page->post_status ) {
+				return null;
+			}
+		}
+		return array( 'label' => $label, 'type' => 'page', 'kind' => 'post-type', 'id' => (int) $page->ID, 'url' => get_permalink( $page ) );
+	}
+	return array( 'label' => $label, 'url' => $target, 'kind' => 'custom' );
+}
+
+/**
+ * Serialized block markup for a menu definition (used by site setup to
+ * create wp_navigation posts).
+ *
+ * @param array $items Definition items.
+ * @return string
+ */
+function bismika_nav_markup( array $items ) {
+	$out = '';
+	foreach ( $items as $item ) {
+		$attrs = bismika_nav_item_attrs( $item );
+		if ( ! $attrs ) {
+			continue;
+		}
+		$children = isset( $item[3] ) ? bismika_nav_markup( $item[3] ) : '';
+		if ( '' !== $children ) {
+			$out .= '<!-- wp:navigation-submenu ' . bismika_block_json( $attrs ) . ' -->' . $children . '<!-- /wp:navigation-submenu -->';
+		} else {
+			$out .= '<!-- wp:navigation-link ' . bismika_block_json( $attrs ) . ' /-->';
+		}
+	}
+	return $out;
+}
+
+/**
+ * The wp_navigation post Site Setup made for a slot, or 0.
+ *
+ * @param string $slot primary, sections or pages.
+ * @return int
+ */
+function bismika_nav_ref( $slot ) {
+	$refs = (array) get_option( 'bismika_nav_refs', array() );
+	$ref  = isset( $refs[ $slot ] ) ? (int) $refs[ $slot ] : 0;
+	return ( $ref && 'publish' === get_post_status( $ref ) ) ? $ref : 0;
+}
+
+/** Navigation block attributes JSON with the slot's menu, when there is one. */
+function bismika_nav_attrs( $slot, array $attrs ) {
+	$ref = bismika_nav_ref( $slot );
+	if ( $ref ) {
+		$attrs = array( 'ref' => $ref ) + $attrs;
+	}
+	return bismika_block_json( $attrs );
+}
+
+/**
+ * Point theme navigation blocks at their menus. Before the site setup has
+ * created the wp_navigation posts, use the built-in definition so core's
+ * fallback never creates a menu on a visitor's request.
+ */
+add_filter( 'render_block_data', function ( $parsed ) {
+	if ( 'core/navigation' !== $parsed['blockName'] || ! empty( $parsed['attrs']['ref'] ) ) {
+		return $parsed;
+	}
+	$class = isset( $parsed['attrs']['className'] ) ? (string) $parsed['attrs']['className'] : '';
+	if ( ! preg_match( '/\bbismika-nav-([a-z]+)\b/', $class, $m ) ) {
+		return $parsed;
+	}
+	$refs = (array) get_option( 'bismika_nav_refs', array() );
+	if ( ! empty( $refs[ $m[1] ] ) && 'publish' === get_post_status( (int) $refs[ $m[1] ] ) ) {
+		$parsed['attrs']['ref'] = (int) $refs[ $m[1] ];
+		return $parsed;
+	}
+	if ( empty( $parsed['innerBlocks'] ) ) {
+		$defs = bismika_nav_definitions();
+		if ( isset( $defs[ $m[1] ] ) ) {
+			$parsed['innerBlocks'] = parse_blocks( bismika_nav_markup( $defs[ $m[1] ] ) );
+			$parsed['innerContent'] = array_fill( 0, count( $parsed['innerBlocks'] ), null );
+		}
+	}
+	return $parsed;
+} );
+
+/* -------------------------------------------------------------
+ * 4. Archive ad inside the card grid
+ * ----------------------------------------------------------- */
+add_filter( 'render_block_core/post-template', function ( $html, $block ) {
+	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+	if ( false === strpos( $class, 'bismika-archive-grid' ) || ! function_exists( 'bismika_get_ad' ) ) {
+		return $html;
+	}
+	$ad = bismika_get_ad( 'archive' );
+	if ( '' === $ad ) {
+		return $html;
+	}
+	$after = max( 1, (int) bismika_opt( 'bismika_ads_archive_after' ) ) + 1; // The lead card does not count.
+	if ( ! preg_match_all( '/<li class="wp-block-post\b/', $html, $m, PREG_OFFSET_CAPTURE ) || count( $m[0] ) <= $after ) {
+		return $html;
+	}
+	$offset = $m[0][ $after ][1];
+	return substr_replace( $html, '<li class="bismika-ad-row">' . $ad . '</li>', $offset, 0 );
+}, 10, 2 );
+
+/* -------------------------------------------------------------
+ * 5. "Next in {category}" panel
+ * ----------------------------------------------------------- */
+add_filter( 'render_block_core/post-navigation-link', function ( $html, $block ) {
+	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+	if ( false === strpos( $class, 'is-style-panel' ) || ! is_singular( 'post' ) ) {
+		return $html;
+	}
+	if ( ! bismika_opt( 'bismika_show_post_nav' ) ) {
+		return '';
+	}
+	$post    = get_queried_object();
+	$primary = bismika_primary_category( $post->ID );
+	$next    = null;
+	if ( $primary ) {
+		$older = get_posts( array(
+			'post_type'      => 'post',
+			'posts_per_page' => 1,
+			'cat'            => $primary->term_id,
+			'date_query'     => array( array( 'before' => $post->post_date_gmt, 'column' => 'post_date_gmt' ) ),
+			'post__not_in'   => array( $post->ID ),
+			'no_found_rows'  => true,
+		) );
+		$next = $older ? $older[0] : null;
+		if ( ! $next ) {
+			$newest = get_posts( array( 'post_type' => 'post', 'posts_per_page' => 1, 'cat' => $primary->term_id, 'post__not_in' => array( $post->ID ), 'no_found_rows' => true ) );
+			$next   = $newest ? $newest[0] : null;
+		}
+	}
+	if ( ! $next ) {
+		return '';
+	}
+	$image = get_the_post_thumbnail( $next, 'bismika-card', array( 'class' => 'bismika-next__img', 'loading' => 'lazy', 'alt' => '' ) );
+	return sprintf(
+		'<a class="bismika-next %1$s" href="%2$s"><span class="bismika-next__body"><span class="bismika-kicker">%3$s</span><span class="bismika-next__title">%4$s</span><span class="bismika-next__meta">%5$s</span></span>%6$s</a>',
+		esc_attr( $class ),
+		esc_url( get_permalink( $next ) ),
+		/* translators: %s: category name */
+		esc_html( sprintf( __( 'Next in %s', 'bismika' ), html_entity_decode( $primary->name, ENT_QUOTES, 'UTF-8' ) ) ),
+		esc_html( get_the_title( $next ) ),
+		/* translators: %d: minutes */
+		esc_html( sprintf( __( '%d min read', 'bismika' ), bismika_reading_minutes( $next->ID ) ) ),
+		$image ? '<span class="bismika-next__media">' . $image . '</span>' : ''
+	);
+}, 10, 2 );
+
+/* -------------------------------------------------------------
+ * 5b. Featured image fallback: the circle logo on a pale panel
+ * ----------------------------------------------------------- */
+add_filter( 'render_block_core/post-featured-image', function ( $html, $block, $instance ) {
+	if ( '' !== trim( $html ) ) {
+		return $html;
+	}
+	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+	if ( false === strpos( $class, 'has-fallback' ) ) {
+		return $html;
+	}
+	$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : 0;
+	$ratio   = isset( $block['attrs']['aspectRatio'] ) ? (string) $block['attrs']['aspectRatio'] : '16/10';
+	$img     = '<img src="' . esc_url( BISMIKA_LOGO_NAVY_URL ) . '" alt="" loading="lazy" decoding="async"/>';
+	if ( ! empty( $block['attrs']['isLink'] ) && $post_id ) {
+		$img = '<a href="' . esc_url( get_permalink( $post_id ) ) . '" tabindex="-1" aria-hidden="true">' . $img . '</a>';
+	}
+	return '<figure class="wp-block-post-featured-image is-fallback ' . esc_attr( $class ) . '" style="aspect-ratio:' . esc_attr( $ratio ) . '">' . $img . '</figure>';
+}, 10, 3 );
+
+/* -------------------------------------------------------------
+ * 5c. Article header: "Updated" falls back to the published date,
+ *     and the summary shows only a written excerpt (an automatic one
+ *     would repeat the opening paragraph just below it).
+ * ----------------------------------------------------------- */
+add_filter( 'render_block_core/post-date', function ( $html, $block, $instance ) {
+	if ( '' !== trim( $html ) || 'modified' !== ( $block['attrs']['displayType'] ?? '' ) ) {
+		return $html;
+	}
+	$block['attrs']['displayType'] = 'date';
+	unset( $block['attrs']['metadata'] );
+	return ( new WP_Block( $block, $instance->context ) )->render();
+}, 10, 3 );
+
+add_filter( 'render_block_core/post-excerpt', function ( $html, $block, $instance ) {
+	$class = (string) ( $block['attrs']['className'] ?? '' );
+	if ( false === strpos( $class, 'bismika-article__dek' ) && false === strpos( $class, 'bismika-guide-head__intro' ) ) {
+		return $html;
+	}
+	$post_id = (int) ( $instance->context['postId'] ?? 0 );
+	return ( $post_id && has_excerpt( $post_id ) ) ? $html : '';
+}, 10, 3 );
+
+/* -------------------------------------------------------------
+ * 6. Initials avatars for comments (no requests to Gravatar)
+ * ----------------------------------------------------------- */
+add_filter( 'pre_get_avatar', function ( $avatar, $id_or_email, $args ) {
+	if ( is_admin() || ! ( $id_or_email instanceof WP_Comment ) ) {
+		return $avatar;
+	}
+	$name     = trim( (string) $id_or_email->comment_author );
+	$parts    = preg_split( '/\s+/', $name );
+	$initials = '';
+	foreach ( array_slice( (array) $parts, 0, 2 ) as $p ) {
+		$initials .= function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( $p, 0, 1 ) ) : strtoupper( substr( $p, 0, 1 ) );
+	}
+	$is_author = $id_or_email->user_id && (int) get_post_field( 'post_author', $id_or_email->comment_post_ID ) === (int) $id_or_email->user_id;
+	$size      = isset( $args['size'] ) ? (int) $args['size'] : 48;
+	return sprintf(
+		'<span class="bismika-initials%1$s" style="width:%2$dpx;height:%2$dpx" aria-hidden="true">%3$s</span>',
+		$is_author ? ' is-author' : '',
+		$size,
+		esc_html( '' !== $initials ? $initials : '?' )
+	);
+}, 10, 3 );
+
+/* Mark the article author's comments for the AUTHOR badge. */
+add_filter( 'render_block_core/comment-author-name', function ( $html, $block, $instance ) {
+	$comment_id = isset( $instance->context['commentId'] ) ? (int) $instance->context['commentId'] : 0;
+	$comment    = $comment_id ? get_comment( $comment_id ) : null;
+	if ( $comment && $comment->user_id && (int) get_post_field( 'post_author', $comment->comment_post_ID ) === (int) $comment->user_id ) {
+		$html = preg_replace( '/<\/div>\s*$/', ' <span class="bismika-badge">' . esc_html__( 'Author', 'bismika' ) . '</span></div>', $html, 1 );
+	}
+	return $html;
+}, 10, 3 );

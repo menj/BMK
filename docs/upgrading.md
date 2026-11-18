@@ -1,16 +1,102 @@
-# Bismika Allahuma — Upgrade Guide
+# Bismika Allahuma: Upgrade Guide
+
+---
+
+## Upgrading from 2.16.0 to 3.0.0
+
+3.0.0 replaces the classic PHP templates with block templates, adds the
+reader guides and runs a one-time Site Setup. Plan ten minutes.
+
+### Before you upload
+
+1. Take a full backup of the database and of `wp-content/themes/BMK/`.
+   Undo reverses the Site Setup, and a backup covers everything else.
+2. Keep the folder name `BMK`. Theme Options live in `theme_mods_BMK`, so
+   the same folder name keeps every setting you made in 2.x.
+3. Note any edits you made to 2.x PHP templates. Those files no longer
+   exist; their equivalents are the files in `templates/`, `parts/` and
+   `patterns/`.
+4. Install the footnote plugin you use (the theme no longer registers the
+   `[fn]` shortcode or its own footnote block; the content never used them).
+
+### Upload and activate
+
+1. Upload `BMK-3.0.0.zip` in Appearance, Themes, Add New, and choose
+   "Replace current with uploaded".
+2. Open the Dashboard as an administrator. Site Setup runs once on this
+   visit and takes a few seconds. A notice links to its report.
+3. Read the report in Appearance, Site Setup. Rows marked ACTION NEEDED
+   ask for something only you can do (for example, publishing the privacy
+   policy page so the footer can link it).
+
+### What Site Setup changes
+
+- Creates the tags "Start here: Muslims" and "Start here: Christians" and
+  puts them on 23 named articles.
+- Renames the page at /for-muslims/ to "Contribute and Donate" (address
+  /contribute-and-donate/), then creates the For Muslims, For Christians
+  and For Researchers guides with the Reader guide template. Menu items
+  that pointed at the old page now point at the new guide.
+- Moves pages that named a 2.x page template to the default template.
+- Creates the Sitemap page and three Navigation menus (Masthead sections,
+  Footer subjects, Footer pages). Edit them in Appearance, Editor,
+  Navigation.
+- Turns on threaded comments (five deep, fifty per page, oldest first),
+  sets the site icon if none is set, and makes the six Editor's Picks
+  sticky.
+- Sets any Site Editor copy of this theme's templates to draft, so the
+  theme files apply.
+- Removes the empty Featured category, moves Qur'anic Commentary under
+  The Qur'an and Book Reviews and Christian Deception under Polemical
+  Rebuttals, and writes descriptions for 29 categories whose description
+  was missing or a placeholder.
+- Removes tags that no article uses.
+- For articles filed under more than one top-level subject, records one
+  primary category (the Rank Math field), so cards show one pill.
+- Sets featured images from the first image in each article. Images
+  already in the media library apply at once; the rest import in the
+  background, eight a minute.
+- Removes leftover Newspaper theme fields.
+
+### Undo
+
+Appearance, Site Setup, Undo setup. Undo restores pages, menus, tags,
+categories, options and article fields to their state before the setup,
+and deletes what the setup created. The setup then waits until you press
+"Run setup again".
+
+### Settings that move once
+
+Counts still at their 2.x defaults take the 3.0.0 defaults on the first
+admin visit: Opinions cards 4 to 3, Polemics list 4 to 7, The Latest 4 to
+6, Topic Index headlines 5 to 3, archive ad after card 4 to 6, and
+in-article ads repeat every 8 paragraphs instead of once. Values you
+changed yourself stay as they are.
+
+### Ads after upgrading
+
+The sidebar slot no longer exists. For the mobile anchor ad, keep Auto
+ads on in AdSense with every format off except Anchor ads; the theme
+slots handle the rest.
+
+### Rolling back to 2.16.0
+
+Run Undo first, then upload 2.16.0 with "Replace current with uploaded".
 
 ---
 
 ## General procedure
 
-1. Back up `wp-content/themes/bismikaallahuma/` before any upgrade
-2. Note any direct edits to PHP template files — they will be overwritten
-3. Custom CSS via Appearance → Customize → Additional CSS is stored in the DB and survives upgrades
-4. Theme Options settings are stored as `theme_mods` in the DB — they survive upgrades
-5. The `bismika_menus_assigned` and `bismika_logo_cleaned` options in `wp_options` reset automatically on theme switch
+1. Back up the database and `wp-content/themes/BMK/` before any upgrade.
+2. Edits to theme files are overwritten by an upgrade. Use the Site
+   Editor for template changes (saved in the database) and Theme Options
+   for settings.
+3. Theme Options settings are theme mods in the database and survive
+   upgrades.
 
 ---
+
+## Earlier releases
 
 ## Toward v3.0.0 — release gate
 
