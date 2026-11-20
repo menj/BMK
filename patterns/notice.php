@@ -24,8 +24,15 @@ $live   = '404' === $code && ! bismika_notice_capturing();
 		</div>
 		<div class="bismika-notice__body">
 			<p class="bismika-kicker bismika-notice__kicker"><?php echo esc_html( $notice['kicker'] ); ?></p>
-			<h1 id="bismika-notice-title" class="bismika-notice__title"><?php echo esc_html( $notice['title'] ); ?></h1>
-			<p class="bismika-notice__text"><?php echo esc_html( $notice['text'] ); ?></p>
+			<?php
+			$pick = bismika_notice_capturing() ? 0 : wp_rand( 0, count( $notice['quips'] ) - 1 );
+			foreach ( $notice['quips'] as $i => $quip ) :
+				?>
+				<div class="bismika-notice__quip" data-quip<?php echo $i === $pick ? '' : ' hidden'; ?>>
+					<<?php echo $i === $pick ? 'h1 id="bismika-notice-title"' : 'h2'; ?> class="bismika-notice__title"><?php echo esc_html( $quip[0] ); ?></<?php echo $i === $pick ? 'h1' : 'h2'; ?>>
+					<p class="bismika-notice__text"><?php echo esc_html( $quip[1] ); ?></p>
+				</div>
+			<?php endforeach; ?>
 			<?php if ( '' !== $notice['when'] ) : ?>
 				<p class="bismika-notice__when"><?php echo esc_html( $notice['when'] ); ?></p>
 			<?php endif; ?>

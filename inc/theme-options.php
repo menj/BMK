@@ -234,16 +234,16 @@ function bismika_option_fields() {
 	$f['bismika_notice_htaccess'] = array( 'notices', $np, 'checkbox', __( 'Use them for errors the web server answers itself (400, 401, 403, 500, 502, 503)', 'bismika' ), 1, __( 'Adds ErrorDocument lines to .htaccess, between “Bismika notice pages” markers. Apache and LiteSpeed only.', 'bismika' ) );
 	$mm = __( 'Maintenance mode', 'bismika' );
 	$f['bismika_maint_on']    = array( 'notices', $mm, 'checkbox', __( 'Show visitors the maintenance page', 'bismika' ), 0, __( 'Signed-in editors keep seeing the site. Search engines receive 503 with Retry-After, so rankings hold. WordPress shows the same page during its own updates.', 'bismika' ) );
-	$f['bismika_maint_title'] = array( 'notices', $mm, 'text', __( 'Heading', 'bismika' ), 'We are restoring the archive', '' );
-	$f['bismika_maint_text']  = array( 'notices', $mm, 'textarea', __( 'Message', 'bismika' ), 'Bismika Allahuma is closed for scheduled work on the site. Every response will be back where you left it.', '' );
+	$f['bismika_maint_title'] = array( 'notices', $mm, 'text', __( 'Heading', 'bismika' ), 'Back after three days, at most', '' );
+	$f['bismika_maint_text']  = array( 'notices', $mm, 'textarea', __( 'Message', 'bismika' ), 'Bismika Allahuma is closed for scheduled work. We hear three days is the traditional interval for a comeback, and we intend to beat it. Every response will be back where you left it, with its footnotes intact.', '' );
 	$f['bismika_maint_when']  = array( 'notices', $mm, 'text', __( 'Expected return', 'bismika' ), 'We expect to reopen within the hour.', __( 'Leave empty to hide.', 'bismika' ) );
 	$nw = __( 'Wording', 'bismika' );
-	$f['bismika_notice_404_title'] = array( 'notices', $nw, 'text', __( '404: heading', 'bismika' ), 'Page Not Found', '' );
-	$f['bismika_notice_404_text']  = array( 'notices', $nw, 'textarea', __( '404: message', 'bismika' ), 'The page you asked for has moved or no longer exists. Search the archive, or start from one of the newest responses below.', '' );
-	$f['bismika_notice_500_title'] = array( 'notices', $nw, 'text', __( '500: heading', 'bismika' ), 'Something failed on our side', '' );
-	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page stopped while it was being built. The fault is ours and it has been recorded under the reference below. Try again in a moment.', '' );
+	$f['bismika_notice_404_title'] = array( 'notices', $nw, 'text', __( '404: heading', 'bismika' ), 'Lost, like the original Gospels', '' );
+	$f['bismika_notice_404_text']  = array( 'notices', $nw, 'textarea', __( '404: message', 'bismika' ), 'No original manuscript of any Gospel survives, and neither does this page. Unlike the Gospels, our archive has an index: search it, or start from the newest responses below.', '' );
+	$f['bismika_notice_500_title'] = array( 'notices', $nw, 'text', __( '500: heading', 'bismika' ), 'An error, and we admit it', '' );
+	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page broke while it was being built. Unlike David Wood, we own our mistakes the moment they happen: this one is recorded under the reference below. Try again in a moment.', '' );
 	$f['bismika_notice_db_title']  = array( 'notices', $nw, 'text', __( 'Database outage: heading', 'bismika' ), 'The archive is out of reach', '' );
-	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. Nothing has been lost. Please try again in a few minutes.', '' );
+	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. The sources are missing for now, which makes this page read like a Jihad Watch article, except that ours will be back. Please try again in a few minutes.', '' );
 
 	/* Advanced */
 	$f['bismika_show_mywot']        = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Show the MyWOT trust badge', 'bismika' ), 1, '' );

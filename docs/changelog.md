@@ -47,7 +47,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   itself. Drop-ins written by another plugin are left alone; switching
   themes removes everything. A maintenance mode switch shows visitors the 503
   page while editors keep the site. The pages are saved again whenever the
-  colours, menus or wording change.
+  colours, menus or wording change. Each page carries a pool of lines aimed
+  at Christian doctrine and at the polemicists the site answers (David Wood,
+  Sam Shamoun, Robert Spencer, Ali Sina, Answering Islam, Jihad Watch, Nabeel
+  Qureshi's public claims); `assets/js/notice.js` picks one at random on
+  every visit, and PHP picks one for the live 404 when scripts are off. The
+  wording set in Theme Options joins the pool; filter `bismika_notice_quips`
+  adds more.
 - **Site Health checks drawn from the site's own logs**: `session.gc_divisor`
   set to 0 (3,060 warnings in one month), a PHP memory limit below 256 MB
   (21 out-of-memory fatals at 128 MB on 19 October), and whether the notice

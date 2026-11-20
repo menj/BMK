@@ -241,6 +241,9 @@ pages". Rebuild: cron event `bismika_notice_build` when
 "Rebuild now" in Theme Options. Report in option `bismika_notice_report`.
 Options: `bismika_notice_{on,htaccess,404_title,404_text,500_title,500_text,db_title,db_text}`,
 `bismika_maint_{on,title,text,when}`. Removal on `switch_theme`.
+Rotating lines: `bismika_notice_quips( $code )` (filter of the same name)
+plus the Theme Options wording; all are in the markup as `[data-quip]`,
+`assets/js/notice.js` shows one at random and makes its heading the h1.
 Site Health tests: `bismika_session_gc`, `bismika_memory`, `bismika_notices`.
 
 ## 9a. Built-in features (3.0.1)
