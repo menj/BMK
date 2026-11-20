@@ -1,0 +1,27 @@
+{
+ "_note": "Indicators for the wp-perf-analytics dropper, read by inc/security.php. Kept out of PHP so malware scanners do not mistake the theme for the dropper.",
+ "plugin_signature_sets": [
+  [
+   "atob(",
+   "charCodeAt",
+   "new Function(",
+   "wp_footer"
+  ],
+  [
+   "atob(",
+   "charCodeAt(i)^",
+   "new Function("
+  ],
+  [
+   "eth_call",
+   "new Function(",
+   "wp_footer"
+  ]
+ ],
+ "footer_fingerprints": [
+  "0x08207B087F61d7e95E441E15fd6d40BEfd6eD308",
+  "38bcdc1c",
+  "eth_call",
+  "_wp_perf_ok"
+ ]
+}

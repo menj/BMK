@@ -288,6 +288,7 @@ function bismika_notice_build() {
 	}
 	delete_option( 'bismika_notice_key' );
 
+	bismika_notice_record_hashes();
 	$report['dropins']  = bismika_notice_write_dropins();
 	$report['htaccess'] = bismika_notice_write_htaccess();
 	update_option( 'bismika_notice_report', $report, false );
@@ -338,38 +339,127 @@ function bismika_notice_dropin_is_ours( $path ) {
 	return false !== strpos( $head, BISMIKA_NOTICE_MARK );
 }
 
+/**
+ * The exact PHP a drop-in carries. Deterministic, so the theme can later prove
+ * a drop-in is still the one it wrote (bismika_notice_tampered) and vouch for
+ * it to WP Perf Shield by hash (bismika_notice_vouchers).
+ */
+function bismika_notice_dropin_code( $name ) {
+	$all = bismika_notice_dropins();
+	if ( ! isset( $all[ $name ] ) ) {
+		return '';
+	}
+	$d = $all[ $name ];
+	$status = array( 500 => 'Internal Server Error', 503 => 'Service Unavailable' );
+	$code   = "<?php\n"
+		. '/* ' . BISMIKA_NOTICE_MARK . ": written by the Bismika Allahuma theme (BMK). Switching to another theme removes this file. */\n"
+		. "defined( 'ABSPATH' ) || exit;\n"
+		. '$bismika_file = __DIR__ . ' . var_export( '/bismika-notices/' . $d[0], true ) . ";\n"
+		. ( $d[3] ? "\$bismika_ref = strtoupper( bin2hex( random_bytes( 4 ) ) );\n" : '' )
+		. ( 'php-error.php' === $name ? "if ( isset( \$error ) && is_array( \$error ) ) {\n\terror_log( sprintf( '[Bismika notice] ref %s: %s in %s on line %d', \$bismika_ref, isset( \$error['message'] ) ? \$error['message'] : '', isset( \$error['file'] ) ? \$error['file'] : '', isset( \$error['line'] ) ? (int) \$error['line'] : 0 ) );\n}\n" : '' )
+		. ( 'db-error.php' === $name ? "error_log( '[Bismika notice] ref ' . \$bismika_ref . ': database connection failed' );\n" : '' )
+		. "if ( ! headers_sent() ) {\n"
+		. "\theader( ( isset( \$_SERVER['SERVER_PROTOCOL'] ) ? \$_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.1' ) . ' " . $d[1] . ' ' . $status[ $d[1] ] . "', true, " . $d[1] . " );\n"
+		. "\theader( 'Content-Type: text/html; charset=utf-8' );\n"
+		. "\theader( 'Cache-Control: no-store, max-age=0' );\n"
+		. ( $d[2] ? "\theader( 'Retry-After: " . $d[2] . "' );\n" : '' )
+		. "}\n"
+		. "if ( is_readable( \$bismika_file ) ) {\n"
+		. ( $d[3] ? "\techo str_replace( '{{BISMIKA_REF}}', \$bismika_ref, file_get_contents( \$bismika_file ) );\n" : "\treadfile( \$bismika_file );\n" )
+		. "} else {\n"
+		. "\techo '<!doctype html><meta charset=\"utf-8\"><title>Bismika Allahuma</title><p style=\"font:18px Georgia,serif;margin:4em auto;max-width:34em\">The site is unavailable for a moment. Please try again shortly.</p>';\n"
+		. "}\n";
+	return $code;
+}
+
 /** Write the three drop-ins, skipping any that belong to someone else. */
 function bismika_notice_write_dropins() {
 	$out = array();
-	foreach ( bismika_notice_dropins() as $name => $d ) {
+	foreach ( array_keys( bismika_notice_dropins() ) as $name ) {
 		$path = trailingslashit( WP_CONTENT_DIR ) . $name;
 		if ( ! bismika_notice_dropin_is_ours( $path ) ) {
 			$out[ $name ] = 'foreign';
 			continue;
 		}
-		$status = array( 500 => 'Internal Server Error', 503 => 'Service Unavailable' );
-		$code   = "<?php\n"
-			. '/* ' . BISMIKA_NOTICE_MARK . ": written by the Bismika Allahuma theme (BMK). Switching to another theme removes this file. */\n"
-			. "defined( 'ABSPATH' ) || exit;\n"
-			. '$bismika_file = __DIR__ . ' . var_export( '/bismika-notices/' . $d[0], true ) . ";\n"
-			. ( $d[3] ? "\$bismika_ref = strtoupper( bin2hex( random_bytes( 4 ) ) );\n" : '' )
-			. ( 'php-error.php' === $name ? "if ( isset( \$error ) && is_array( \$error ) ) {\n\terror_log( sprintf( '[Bismika notice] ref %s: %s in %s on line %d', \$bismika_ref, isset( \$error['message'] ) ? \$error['message'] : '', isset( \$error['file'] ) ? \$error['file'] : '', isset( \$error['line'] ) ? (int) \$error['line'] : 0 ) );\n}\n" : '' )
-			. ( 'db-error.php' === $name ? "error_log( '[Bismika notice] ref ' . \$bismika_ref . ': database connection failed' );\n" : '' )
-			. "if ( ! headers_sent() ) {\n"
-			. "\theader( ( isset( \$_SERVER['SERVER_PROTOCOL'] ) ? \$_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.1' ) . ' " . $d[1] . ' ' . $status[ $d[1] ] . "', true, " . $d[1] . " );\n"
-			. "\theader( 'Content-Type: text/html; charset=utf-8' );\n"
-			. "\theader( 'Cache-Control: no-store, max-age=0' );\n"
-			. ( $d[2] ? "\theader( 'Retry-After: " . $d[2] . "' );\n" : '' )
-			. "}\n"
-			. "if ( is_readable( \$bismika_file ) ) {\n"
-			. ( $d[3] ? "\techo str_replace( '{{BISMIKA_REF}}', \$bismika_ref, file_get_contents( \$bismika_file ) );\n" : "\treadfile( \$bismika_file );\n" )
-			. "} else {\n"
-			. "\techo '<!doctype html><meta charset=\"utf-8\"><title>Bismika Allahuma</title><p style=\"font:18px Georgia,serif;margin:4em auto;max-width:34em\">The site is unavailable for a moment. Please try again shortly.</p>';\n"
-			. "}\n";
-		$out[ $name ] = false !== file_put_contents( $path, $code ) ? 'written' : 'failed'; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$out[ $name ] = false !== file_put_contents( $path, bismika_notice_dropin_code( $name ) ) ? 'written' : 'failed'; // phpcs:ignore WordPress.WP.AlternativeFunctions
 	}
 	return $out;
 }
+
+/** sha256 of every saved page, recorded at build time. */
+function bismika_notice_record_hashes() {
+	$dir    = bismika_notice_dir();
+	$hashes = array();
+	foreach ( (array) glob( $dir . '/*.html' ) as $f ) {
+		$hashes[ basename( $f ) ] = hash_file( 'sha256', $f );
+	}
+	update_option( 'bismika_notice_hashes', $hashes, false );
+	return $hashes;
+}
+
+/**
+ * Notice files that are no longer what the theme wrote: a drop-in carrying
+ * our marker with different code, or a saved page whose hash moved.
+ *
+ * @return array<string,string> absolute path => reason
+ */
+function bismika_notice_tampered() {
+	$out = array();
+	if ( ! bismika_opt( 'bismika_notice_on' ) || ! get_option( 'bismika_notice_built' ) ) {
+		return $out;
+	}
+	foreach ( array_keys( bismika_notice_dropins() ) as $name ) {
+		$path = trailingslashit( WP_CONTENT_DIR ) . $name;
+		if ( file_exists( $path ) && bismika_notice_dropin_is_ours( $path ) && (string) file_get_contents( $path ) !== bismika_notice_dropin_code( $name ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$out[ $path ] = __( 'Notice drop-in carries the theme marker but its code has been changed', 'bismika' );
+		}
+	}
+	$dir = bismika_notice_dir();
+	foreach ( (array) get_option( 'bismika_notice_hashes', array() ) as $file => $hash ) {
+		$path = $dir . '/' . basename( $file );
+		if ( file_exists( $path ) && ! hash_equals( (string) $hash, (string) hash_file( 'sha256', $path ) ) ) {
+			$out[ $path ] = __( 'Saved notice page changed after the theme built it; rebuild the notice pages', 'bismika' );
+		}
+	}
+	foreach ( (array) glob( $dir . '/*' ) as $f ) {
+		if ( 'index.php' !== basename( $f ) && ! preg_match( '/\.html$/', $f ) ) {
+			$out[ $f ] = __( 'Unexpected file in the notice folder', 'bismika' );
+		}
+	}
+	return $out;
+}
+
+/**
+ * What WP Perf Shield needs to accept the drop-ins as this theme's: the hash of
+ * each drop-in's code and of the page it reads. Only drop-ins that are present,
+ * ours and unchanged are vouched for.
+ *
+ * @return array<string,array{sha256:string,source:string,reads:array<string,string>}>
+ */
+function bismika_notice_vouchers() {
+	$out = array();
+	if ( ! bismika_opt( 'bismika_notice_on' ) ) {
+		return $out;
+	}
+	$hashes = (array) get_option( 'bismika_notice_hashes', array() );
+	$dir    = bismika_notice_dir();
+	foreach ( bismika_notice_dropins() as $name => $d ) {
+		$path = trailingslashit( WP_CONTENT_DIR ) . $name;
+		$code = bismika_notice_dropin_code( $name );
+		if ( ! file_exists( $path ) || ! bismika_notice_dropin_is_ours( $path ) || ! isset( $hashes[ $d[0] ] ) ) {
+			continue;
+		}
+		$out[ $name ] = array(
+			'sha256' => hash( 'sha256', $code ),
+			'source' => 'BMK theme',
+			'reads'  => array( $dir . '/' . $d[0] => (string) $hashes[ $d[0] ] ),
+		);
+	}
+	return $out;
+}
+add_filter( 'wps_vouched_drop_ins', function ( $list ) {
+	return array_merge( is_array( $list ) ? $list : array(), bismika_notice_vouchers() );
+} );
 
 /** Add or remove the ErrorDocument block in .htaccess. */
 function bismika_notice_write_htaccess( $remove = false ) {
@@ -410,6 +500,7 @@ function bismika_notice_remove() {
 		@rmdir( $dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions
 	}
 	delete_option( 'bismika_notice_built' );
+	delete_option( 'bismika_notice_hashes' );
 }
 
 /** What the saved pages depend on: theme version, colours, wording, menus. */

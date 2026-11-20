@@ -72,6 +72,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   itself are checked by file name only. Alerts: a red banner on every admin
   screen, a "Malware: N" item in the admin toolbar, a critical Site Health
   result and an email to the site address when the findings change.
+- **WP Perf Shield link** (`inc/integrity.php`, `inc/notices/notices.php`).
+  With WP Perf Shield 1.4.165 or later active, the theme's findings join
+  its scan list through the `wps_external_findings` filter (decoy folders
+  with a "Delete this path" button that goes through its quarantine), new
+  findings go to its tamper-evident event log, alerts go out through its
+  mailer, and the banner, toolbar count and Site Health result add its own
+  critical and high findings. The theme vouches for its three notice
+  drop-ins by sha256 through `wps_vouched_drop_ins`, so they are not listed
+  as unknown drop-ins. The theme's scan also checks those drop-ins and the
+  saved notice pages against what it wrote and reports any change.
+- **Indicators out of PHP** (`inc/data/dropper-iocs.json`). The dropper
+  contract address, selector, RPC call and cookie name that
+  `inc/security.php` blocks now load from a data file. As literals in PHP
+  they made malware scanners read the theme as the dropper: on a test copy
+  WP Perf Shield 1.4.163 quarantined the whole theme (fixed on its side in
+  1.4.164). Keep WP Perf Shield at 1.4.164 or later on any site running
+  this theme.
 - **Infection check** (part of the scan above). Read-only.
   The live database of 20 November 2026 holds the attacker's own map
   (option `_track_a764e5`) and timer (`_sched_b5ee73`): an include line in
@@ -941,7 +958,7 @@ so VoiceOver/TalkBack users understand the element is interactive on mobile.
 Adds a three-layer defence against the `wp-perf-analytics` dropper and its
 rename variants. The payload was analysed in full before this was written:
 the dropper fetches a redirect URL at runtime from a Polygon blockchain smart
-contract (address `0x08207B087F61d7e95E441E15fd6d40BEfd6eD308`), then injects
+contract (address listed in `inc/data/dropper-iocs.json`), then injects
 a z-index:2147483647 full-screen iframe over the page for every desktop
 logged-out visitor. The blockchain indirection means the attacker can change
 the destination without touching the server.

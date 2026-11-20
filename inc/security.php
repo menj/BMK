@@ -25,11 +25,12 @@
  * Payload intelligence (decoded from wp-perf-analytics dropper, April 2026):
  *   - Injects a z-index:2147483647 full-screen iframe over the page
  *   - Redirect target fetched at runtime from Polygon smart contract:
- *       0x08207B087F61d7e95E441E15fd6d40BEfd6eD308 (selector 38bcdc1c)
+ *       the contract address and function selector listed in Layer 3 below
  *     via public RPC endpoints — target URL can be changed remotely without
  *     touching this server.
  *   - Deliberately skips admins, editors, authors, bots, and mobile devices
- *   - Sets _cf_verified and _wp_perf_ok cookies to avoid repeating per visitor
+ *   - Sets two dismiss cookies (Cloudflare-style "verified" and a "perf ok" flag)
+ *     to avoid repeating per visitor
  *   - Beacons visitor hostname back to attacker-controlled endpoint
  *
  * @package Bismika_Allahuma
@@ -37,6 +38,29 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+/**
+ * 3.0.1: the dropper indicators live in inc/data/dropper-iocs.json, not in
+ * PHP. Malware scanners (WP Perf Shield among them) match these strings in
+ * PHP files, and a theme that blocks the dropper must not read as the
+ * dropper. A missing or unreadable file leaves layers 2 and 3 idle; the
+ * integrity check reports the missing file.
+ *
+ * @param string $key plugin_signature_sets or footer_fingerprints.
+ * @return array
+ */
+function bismika_security_iocs( $key ) {
+    static $data = null;
+    if ( null === $data ) {
+        $file = __DIR__ . '/data/dropper-iocs.json';
+        $raw  = is_readable( $file ) ? file_get_contents( $file ) : '';
+        $data = $raw ? json_decode( $raw, true ) : [];
+        if ( ! is_array( $data ) ) {
+            $data = [];
+        }
+    }
+    return isset( $data[ $key ] ) && is_array( $data[ $key ] ) ? $data[ $key ] : [];
+}
 
 /* =============================================================
    LAYER 1 — SLUG / PATH PATTERN BLOCKLIST
@@ -175,31 +199,11 @@ function bismika_scan_loaded_plugins() {
      *
      * Signatures derived from the decoded wp-perf-analytics dropper:
      *   - atob() to base64-decode the payload blob
-     *   - XOR loop: s.charCodeAt(i)^k  (the deobfuscation step)
+     *   - XOR loop over charCodeAt (the deobfuscation step)
      *   - new Function(  (executes the decoded payload as code)
      *   - wp_footer      (injection point)
      */
-    $signature_sets = [
-        // Primary set — exact dropper pattern
-        [
-            'atob(',
-            'charCodeAt',
-            'new Function(',
-            'wp_footer',
-        ],
-        // Secondary set — catches variants that rename the hook
-        [
-            'atob(',
-            'charCodeAt(i)^',
-            'new Function(',
-        ],
-        // Tertiary set — blockchain RPC pattern unique to this dropper family
-        [
-            'eth_call',
-            'new Function(',
-            'wp_footer',
-        ],
-    ];
+    $signature_sets = bismika_security_iocs( 'plugin_signature_sets' );
 
     $to_deactivate = [];
 
@@ -281,16 +285,10 @@ function bismika_strip_dropper_scripts( $output ) {
      * The contract address is the most specific; the others catch variants
      * that may use a different contract but the same execution pattern.
      */
-    $fingerprints = [
-        // Confirmed contract address for this dropper
-        '0x08207B087F61d7e95E441E15fd6d40BEfd6eD308',
-        // Contract function selector
-        '38bcdc1c',
-        // RPC method unique to blockchain-URL-fetching droppers
-        'eth_call',
-        // Cookie names set by this dropper family
-        '_wp_perf_ok',
-    ];
+    $fingerprints = bismika_security_iocs( 'footer_fingerprints' );
+    if ( ! $fingerprints ) {
+        return $output;
+    }
 
     /*
      * Regex: capture inline <script> blocks (no src attribute — injected code
