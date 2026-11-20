@@ -22,6 +22,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   yet in the uploads folder (checked hourly), then deletes the seed folder
   and sets `bismika_seed_done` so it never runs twice. Seeded content
   stays when Undo runs. On a fresh site the import took 17 seconds.
+- **Site Setup step "spam"**: casino and betting spam posts planted in
+  2026 (in any state, the trash included) and the page-speed records
+  (`od_url_metrics`) kept for their addresses are deleted for good. The
+  live database held 47 such records; the earlier export held four
+  trashed spam posts. Only posts dated August 2026 or later are judged,
+  so the site's own writing on gambling in Islam stays.
 - **The Masjid Kapitan Keling as the design source** (`assets/css/kapitan.css`,
   `assets/images/motifs/`). The mosque in George Town gives the theme its
   ornament, laid over the approved layout:

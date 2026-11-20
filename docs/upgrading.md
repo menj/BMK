@@ -11,6 +11,9 @@ and the text of the six pages that went blank in October 2026. Image
 records wait until their files are in the uploads folder. The folder is
 deleted afterwards and the step never runs again.
 
+The second new step, "spam", deletes the casino and betting spam posts
+planted in 2026 and the page-speed records kept for their addresses.
+
 1. Back up the database.
 2. Upload `BMK-3.0.1.zip` with "Replace current with uploaded".
 3. Open the Dashboard as an administrator. Site Setup runs the new step

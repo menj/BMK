@@ -201,7 +201,7 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_image_failed`, `bismika_setup_seen`. Cron hook
 `bismika_setup_images` on the `bismika_minute` schedule.
 
-Steps: seed, absorbed, closing_marks, start_here, pages, menus, settings, stored_templates, categories,
+Steps: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings, stored_templates, categories,
 tags, links, posts (details in `docs/upgrading.md`). Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 

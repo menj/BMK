@@ -4,6 +4,7 @@
  *
  * Steps, in order:
  *   seed              content from the theme's seed/ folder, only what the site lacks
+ *   spam              casino and betting spam posts, and the page-speed records of their addresses, deleted
  *   absorbed          settings of add-ons the theme now replaces, then the add-ons off
  *   closing_marks     hand-placed tombstone images become the theme's closing mark
  *   links             broken images, old internal addresses and dead outside links repaired
@@ -38,7 +39,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'seed', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'posts' );
+	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'posts' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -75,6 +76,40 @@ class Bismika_Setup {
 	}
 
 	/* ---------------------------------------------------------------- */
+
+	/**
+	 * Casino and betting spam planted on the site in 2026: the posts (in any
+	 * state, the trash included) and the page-speed records kept for their
+	 * addresses. Deleted for good; Undo does not bring spam back. Articles
+	 * before August 2026 are never touched, so the site's own writing on
+	 * gambling in Islam stays.
+	 */
+	private static function spam() {
+		global $wpdb;
+		$re   = '/\\b(casino|casinos|kazino|betting|aams|slots?|jackpot|spins?|bonus(es)?|gambl\\w*|bookmakers?|vavada|roulette|poker|blackjack|bet365|rofus)\\b/i';
+		$rows = $wpdb->get_results( "SELECT ID, post_type, post_title, post_name, post_date FROM {$wpdb->posts} WHERE post_type IN ('post','page','od_url_metrics') AND post_status <> 'inherit'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$posts = 0;
+		$metrics = 0;
+		foreach ( $rows as $r ) {
+			$text = str_replace( '-', ' ', $r->post_title . ' ' . $r->post_name );
+			if ( ! preg_match( $re, $text ) ) {
+				continue;
+			}
+			if ( 'od_url_metrics' === $r->post_type ) {
+				wp_delete_post( (int) $r->ID, true );
+				$metrics++;
+			} elseif ( $r->post_date >= '2026-08-01' ) {
+				wp_delete_post( (int) $r->ID, true );
+				$posts++;
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Spam', 'Casino and betting posts', sprintf( '%d deleted for good', $posts ) );
+		}
+		if ( $metrics ) {
+			self::row( 'Spam', 'Page-speed records of spam addresses', sprintf( '%d deleted', $metrics ) );
+		}
+	}
 
 	/** Content from the seed folder: only what the site lacks. Not undone. */
 	private static function seed() {
