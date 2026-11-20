@@ -284,6 +284,15 @@ it reads. `bismika_wps_record()` writes new findings to `WPS_Event_Log`
 `WPS_Logger::notify_admin`; `bismika_wps_findings()` adds WPS critical
 and high findings (minus BMK's own) to the banner, toolbar and Site Health.
 
+Plugin layers: `bismika_security_enforce()` on `after_setup_theme`
+priority 0 (a theme cannot act earlier: plugins load first). Name check
+every request; content check (`bismika_plugin_matches_dropper()`) only
+when option `bismika_security_plugin_sig` (md5 of path, size and mtime of
+each active main file) changes. Matches are removed from `active_plugins`
+and `active_sitewide_plugins` with `update_option` / `update_site_option`.
+Do not reintroduce an `option_active_plugins` filter: from a theme it
+hides the plugin without stopping it.
+
 Dropper indicators for `inc/security.php` live in
 `inc/data/dropper-iocs.json` (`plugin_signature_sets`,
 `footer_fingerprints`), read by `bismika_security_iocs()`. Never put them
