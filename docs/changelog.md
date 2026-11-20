@@ -11,10 +11,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Added
 
 - **Content seed** (`seed/*.json`, `inc/site-setup/class-bismika-seed.php`).
-  Built from the live database of 20 November 2026 plus three January 2026
-  articles held only in the earlier site export: 355 articles (the newest,
+  Built from the live database of 20 November 2026, plus three January
+  2026 articles held only in the earlier site export and one 2008 article
+  ("Christian Origins and Islam in Malaysia", with its five comments) held
+  only in the old 2005-2009 database: 356 articles (the newest,
   "Did al-Zuṭṭ Ride Muhammad?", 21 January 2026), 6 pages, 38 categories,
-  862 tags, 213 image records, 1,268 approved comments and 3 menus. No
+  862 tags, 213 image records, 1,273 approved comments and 3 menus. No
   users, passwords, email or IP addresses; email and IP addresses typed
   inside comments read "[email removed]" and "[address removed]". Site
   Setup's first step imports only what the site lacks, gives pages that

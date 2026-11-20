@@ -1,14 +1,14 @@
 {
  "format": 1,
- "source": "bismikaallahuma.org database of 2026-11-20, with three articles from January 2026 held only in the earlier site export",
+ "source": "bismikaallahuma.org database of 2026-11-20; three January 2026 articles held only in the earlier site export; one 2008 article held only in the old 2005-2009 database",
  "generated": "2026-11-20T10:30:35Z",
  "latest_article": "2026-01-21 12:34:47",
  "counts": {
   "terms": 900,
-  "posts": 355,
+  "posts": 356,
   "pages": 6,
   "media": 213,
-  "comments": 1268,
+  "comments": 1273,
   "menus": 3
  },
  "files": [
