@@ -24,8 +24,10 @@ function bismika_option_tabs() {
 		'homepage' => __( 'Homepage', 'bismika' ),
 		'colours'  => __( 'Colours & Type', 'bismika' ),
 		'social'   => __( 'Social', 'bismika' ),
-		'single'   => __( 'Articles', 'bismika' ),
-		'ads'      => __( 'Ads', 'bismika' ),
+		'single'    => __( 'Articles', 'bismika' ),
+		'citations' => __( 'Citations', 'bismika' ),
+		'ads'       => __( 'Ads', 'bismika' ),
+		'notices'   => __( 'Notice Pages', 'bismika' ),
 		'advanced' => __( 'Advanced', 'bismika' ),
 	);
 }
@@ -36,6 +38,22 @@ function bismika_option_tabs() {
  *
  * @return array<string, array>
  */
+/** Signs offered for the closing mark (Articles tab). @since 3.0.1 */
+function bismika_mark_symbols() {
+	return array(
+		'∎' => __( '∎ Solid square (tombstone)', 'bismika' ),
+		'■' => __( '■ Black square', 'bismika' ),
+		'◆' => __( '◆ Black diamond', 'bismika' ),
+		'●' => __( '● Black circle', 'bismika' ),
+		'۞' => __( '۞ Rub el Hizb', 'bismika' ),
+		'❧' => __( '❧ Floral heart', 'bismika' ),
+		'☙' => __( '☙ Reversed floral heart', 'bismika' ),
+		'✦' => __( '✦ Four-pointed star', 'bismika' ),
+		'§'  => __( '§ Section sign', 'bismika' ),
+		'custom' => __( 'My own sign (below)', 'bismika' ),
+	);
+}
+
 function bismika_option_fields() {
 	static $fields = null;
 	if ( null !== $fields ) {
@@ -109,7 +127,7 @@ function bismika_option_fields() {
 		'pinterest' => 'Pinterest',
 	);
 	foreach ( $networks as $key => $label ) {
-		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, '', '' );
+		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, 'youtube' === $key ? 'https://themuslimapologist.online' : '', '' );
 	}
 
 	/* Articles */
@@ -118,6 +136,71 @@ function bismika_option_fields() {
 	$f['bismika_show_post_nav']      = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Show the “Next in {subject}” panel', 'bismika' ), 1, '' );
 	$f['bismika_comment_policy_url'] = array( 'single', __( 'Discussion', 'bismika' ), 'url', __( 'Comment policy link', 'bismika' ), '', __( 'Leave empty to hide the link.', 'bismika' ) );
 	$f['bismika_comment_note']       = array( 'single', __( 'Discussion', 'bismika' ), 'textarea', __( '“Before you comment” note', 'bismika' ), 'Keep to the argument of the article and cite your sources where you can. Comments that contain links wait for approval, and abusive comments are not published.', '' );
+
+	/* Articles: text alignment */
+	$ta = __( 'Text alignment', 'bismika' );
+	$f['bismika_justify_on']           = array( 'single', $ta, 'checkbox', __( 'Justify article text', 'bismika' ), 1, __( 'Paragraphs and list items line up on both edges; the last line of each paragraph stays ragged. Quotations, captions, tables and Arabic keep their own alignment.', 'bismika' ) );
+	$f['bismika_justify_scope']        = array( 'single', $ta, 'select', __( 'Where', 'bismika' ), 'articles', '', array( 'articles' => __( 'Articles only', 'bismika' ), 'site' => __( 'Articles and pages', 'bismika' ) ) );
+	$f['bismika_justify_hyphens']      = array( 'single', $ta, 'checkbox', __( 'Hyphenate long words', 'bismika' ), 1, __( 'Keeps the spacing between words even.', 'bismika' ) );
+	$f['bismika_justify_desktop_only'] = array( 'single', $ta, 'checkbox', __( 'Justify on tablets and desktops only', 'bismika' ), 0, __( 'Narrow phone columns stay left-aligned.', 'bismika' ) );
+	$f['bismika_justify_broad']        = array( 'single', $ta, 'checkbox', __( 'Also justify text in other article layouts', 'bismika' ), 0, __( 'For content built outside the block editor.', 'bismika' ) );
+	$f['bismika_justify_exclude']      = array( 'single', $ta, 'selectors', __( 'Leave these alone (CSS selectors)', 'bismika' ), '', __( 'Comma-separated, for example .my-notice, .wp-block-verse', 'bismika' ) );
+
+	/* Articles: closing mark */
+	$cm = __( 'Closing mark', 'bismika' );
+	$f['bismika_mark_on']            = array( 'single', $cm, 'checkbox', __( 'Close each article with a mark', 'bismika' ), 1, __( 'A small sign after the last word, as printed journals do. It sits ahead of the notes and stays out of lists, tables and quotations.', 'bismika' ) );
+	$f['bismika_mark_post_types']    = array( 'single', $cm, 'posttypes', __( 'Content that gets the mark', 'bismika' ), array( 'post' ), '' );
+	$f['bismika_mark_type']          = array( 'single', $cm, 'select', __( 'Mark', 'bismika' ), 'seal', __( 'The Bismika seal is drawn for this site: the B tile of the old tombstone, lettered like the emblem and held in its crescent.', 'bismika' ), array( 'seal' => __( 'The Bismika seal', 'bismika' ), 'symbol' => __( 'A sign', 'bismika' ), 'logo' => __( 'The site emblem', 'bismika' ), 'image' => __( 'An image of my own', 'bismika' ) ) );
+	$f['bismika_mark_symbol']        = array( 'single', $cm, 'select', __( 'Sign', 'bismika' ), '∎', __( 'Used when Mark is "A sign".', 'bismika' ), bismika_mark_symbols() );
+	$f['bismika_mark_custom']        = array( 'single', $cm, 'text', __( 'My own sign', 'bismika' ), '', __( 'One or two characters. Used when Sign is "My own sign".', 'bismika' ) );
+	$f['bismika_mark_image']         = array( 'single', $cm, 'url', __( 'Image address', 'bismika' ), '', __( 'Used when Mark is "An image of my own". Copy the address from the Media Library.', 'bismika' ) );
+	$f['bismika_mark_size']          = array( 'single', $cm, 'number', __( 'Image size (pixels)', 'bismika' ), 16, '', array( 8, 64 ) );
+	$f['bismika_mark_colour']        = array( 'single', $cm, 'select', __( 'Colour', 'bismika' ), 'accent', __( 'Follows the colour scheme.', 'bismika' ), array( 'accent' => __( 'Accent', 'bismika' ), 'navy' => __( 'Deep', 'bismika' ), 'text' => __( 'Same as the text', 'bismika' ) ) );
+	$f['bismika_mark_gap']           = array( 'single', $cm, 'text', __( 'Space before the mark', 'bismika' ), '.3em', __( 'In em, rem or px, for example .3em', 'bismika' ) );
+	$f['bismika_mark_placement']     = array( 'single', $cm, 'select', __( 'Placement', 'bismika' ), 'last_paragraph', '', array( 'last_paragraph' => __( 'End of the last paragraph', 'bismika' ), 'before_notes' => __( 'Just before the notes', 'bismika' ), 'append' => __( 'After everything, notes included', 'bismika' ), 'selector' => __( 'Before an element I name', 'bismika' ) ) );
+	$f['bismika_mark_selector']      = array( 'single', $cm, 'text', __( 'Element (one class or ID)', 'bismika' ), '', __( 'For example .article-end or #closing', 'bismika' ) );
+	$f['bismika_mark_min_words']     = array( 'single', $cm, 'number', __( 'Only on articles longer than (words)', 'bismika' ), 0, __( '0 marks every article.', 'bismika' ), array( 0, 10000 ) );
+	$f['bismika_mark_exclude_cats']  = array( 'single', $cm, 'idlist', __( 'Leave out these category IDs', 'bismika' ), '', '' );
+	$f['bismika_mark_exclude_tags']  = array( 'single', $cm, 'idlist', __( 'Leave out these tag IDs', 'bismika' ), '', '' );
+	$f['bismika_mark_excluded']      = array( 'single', $cm, 'idlist', __( 'Leave out these post IDs', 'bismika' ), '', __( 'Each article also has "Hide the closing mark" in the editor sidebar.', 'bismika' ) );
+	$f['bismika_mark_hide_mobile']   = array( 'single', $cm, 'checkbox', __( 'Hide on phones', 'bismika' ), 0, '' );
+	$f['bismika_mark_schema']        = array( 'single', $cm, 'checkbox', __( 'Describe the mark in structured data', 'bismika' ), 0, __( 'Rarely needed. Rank Math already describes the article.', 'bismika' ) );
+	$f['bismika_mark_schema_type']   = array( 'single', $cm, 'select', __( 'Structured data type', 'bismika' ), 'WebPageElement', '', array( 'WebPageElement' => 'WebPageElement', 'CreativeWork' => 'CreativeWork' ) );
+
+	/* Citations */
+	$box = __( 'Citation box', 'bismika' );
+	$f['bismika_cite_auto']       = array( 'citations', $box, 'checkbox', __( 'Add a citation box to every article automatically', 'bismika' ), 0, __( 'Off: the box appears only where an article has the [cite] shortcode or the Citation block.', 'bismika' ) );
+	$f['bismika_cite_position']   = array( 'citations', $box, 'select', __( 'Position of the automatic box', 'bismika' ), 'bottom', '', array( 'bottom' => __( 'After the article', 'bismika' ), 'top' => __( 'Before the article', 'bismika' ) ) );
+	$f['bismika_cite_toggle']     = array( 'citations', $box, 'checkbox', __( 'Let readers fold the box away', 'bismika' ), 1, '' );
+	$f['bismika_cite_post_types'] = array( 'citations', $box, 'posttypes', __( 'Content that gets the automatic box', 'bismika' ), array( 'post' ), '' );
+	$f['bismika_cite_excluded']   = array( 'citations', $box, 'idlist', __( 'Leave out these post IDs', 'bismika' ), '', __( 'Comma-separated, for example 12, 48, 305', 'bismika' ) );
+
+	$fmt    = __( 'Styles and files', 'bismika' );
+	$styles = array();
+	$m      = function_exists( 'bismika_cite_get_format_metadata' ) ? bismika_cite_get_format_metadata() : array();
+	foreach ( bismika_cite_style_keys() as $key ) {
+		$styles[ $key ] = isset( $m[ $key ] ) ? $m[ $key ]['name'] . ' · ' . $m[ $key ]['full_name'] : strtoupper( $key );
+	}
+	$f['bismika_cite_formats']  = array( 'citations', $fmt, 'multicheck', __( 'Citation styles offered to readers', 'bismika' ), bismika_cite_style_keys(), __( 'At least one stays on: APA if every box is cleared.', 'bismika' ), $styles );
+	$f['bismika_cite_switcher'] = array( 'citations', $fmt, 'select', __( 'How readers switch styles', 'bismika' ), 'dropdown', '', array( 'dropdown' => __( 'Drop-down list', 'bismika' ), 'tabs' => __( 'Tabs', 'bismika' ), 'buttons' => __( 'Buttons', 'bismika' ) ) );
+	$f['bismika_cite_et_al']    = array( 'citations', $fmt, 'number', __( 'Shorten to “et al.” after this many authors', 'bismika' ), 3, '', array( 1, 999 ) );
+	$f['bismika_cite_exports']  = array( 'citations', $fmt, 'multicheck', __( 'Files readers can download', 'bismika' ), array_keys( bismika_cite_export_labels() ), __( 'At least one stays on: BibTeX if every box is cleared.', 'bismika' ), bismika_cite_export_labels() );
+
+	$look = __( 'Look', 'bismika' );
+	$f['bismika_cite_box_style'] = array( 'citations', $look, 'select', __( 'Box style', 'bismika' ), 'classic', '', array( 'classic' => __( 'Classic: accent bar and tinted header', 'bismika' ), 'academic' => __( 'Academic: ruled, journal look', 'bismika' ), 'minimal' => __( 'Minimal: text and a hairline', 'bismika' ) ) );
+	$f['bismika_cite_sharp']     = array( 'citations', $look, 'checkbox', __( 'Square corners', 'bismika' ), 0, __( 'Off: the box takes the rounded panel corners used across the site.', 'bismika' ) );
+	$f['bismika_cite_scheme']    = array( 'citations', $look, 'select', __( 'Colour mode', 'bismika' ), 'light', __( 'Light matches the site. Auto follows the reader’s device setting.', 'bismika' ), array( 'light' => __( 'Light', 'bismika' ), 'auto' => __( 'Auto', 'bismika' ), 'dark' => __( 'Dark', 'bismika' ) ) );
+
+	$seo = __( 'Search engines', 'bismika' );
+	$f['bismika_cite_scholar'] = array( 'citations', $seo, 'checkbox', __( 'Google Scholar meta tags', 'bismika' ), 1, __( 'When Rank Math, Yoast or a similar SEO plugin prints its own tags, these three step aside so no tag appears twice.', 'bismika' ) );
+	$f['bismika_cite_jsonld']  = array( 'citations', $seo, 'checkbox', __( 'ScholarlyArticle structured data (JSON-LD)', 'bismika' ), 1, '' );
+	$f['bismika_cite_og']      = array( 'citations', $seo, 'checkbox', __( 'Open Graph academic article tags', 'bismika' ), 1, '' );
+
+	$st = __( 'Statistics', 'bismika' );
+	$f['bismika_cite_stats']     = array( 'citations', $st, 'checkbox', __( 'Record views, copies and exports', 'bismika' ), 0, __( 'Figures appear in Appearance, Citation Statistics. Only the article, the style and the action are stored.', 'bismika' ) );
+	$f['bismika_cite_consent']   = array( 'citations', $st, 'checkbox', __( 'Record only after cookie consent', 'bismika' ), 1, __( 'Reads the major cookie banners (Complianz, CookieYes, Cookiebot, Borlabs and others).', 'bismika' ) );
+	$f['bismika_cite_cooldown']  = array( 'citations', $st, 'select', __( 'Count repeat actions from one reader', 'bismika' ), 'session', '', array( 'session' => __( 'Once per browser session', 'bismika' ), 'ip_hash' => __( 'Once per hour by anonymised address', 'bismika' ), 'none' => __( 'Every time', 'bismika' ) ) );
+	$f['bismika_cite_retention'] = array( 'citations', $st, 'select', __( 'Keep records for', 'bismika' ), '90', '', array( '30' => __( '30 days', 'bismika' ), '90' => __( '90 days', 'bismika' ), '180' => __( '180 days', 'bismika' ), '365' => __( 'One year', 'bismika' ), '0' => __( 'Indefinitely', 'bismika' ) ) );
 
 	/* Ads */
 	$f['bismika_ads_enabled']      = array( 'ads', __( 'General', 'bismika' ), 'checkbox', __( 'Show ads in the slots switched on below', 'bismika' ), 0, __( 'Master switch. Turning it off removes every slot and keeps the settings.', 'bismika' ) );
@@ -144,6 +227,23 @@ function bismika_option_fields() {
 	$f['bismika_ads_incontent_repeat'] = array( 'ads', $in, 'number', __( 'Repeat every (paragraphs, 0 = once)', 'bismika' ), 8, '', array( 0, 30 ) );
 	$f['bismika_ads_incontent_max']    = array( 'ads', $in, 'number', __( 'Most ads per article', 'bismika' ), 3, '', array( 1, 5 ) );
 	$f['bismika_ads_archive_after']    = array( 'ads', __( 'Archive grids', 'bismika' ), 'number', __( 'Show after card number', 'bismika' ), 6, '', array( 1, 12 ) );
+
+	/* Notice pages (3.0.1) */
+	$np = __( 'Serving the pages', 'bismika' );
+	$f['bismika_notice_on']       = array( 'notices', $np, 'checkbox', __( 'Serve the theme’s pages for server errors, maintenance and database outages', 'bismika' ), 1, __( 'Saves each page to wp-content/bismika-notices/ and adds maintenance.php, php-error.php and db-error.php to wp-content. Files another plugin wrote are left alone.', 'bismika' ) );
+	$f['bismika_notice_htaccess'] = array( 'notices', $np, 'checkbox', __( 'Use them for errors the web server answers itself (400, 401, 403, 500, 502, 503)', 'bismika' ), 1, __( 'Adds ErrorDocument lines to .htaccess, between “Bismika notice pages” markers. Apache and LiteSpeed only.', 'bismika' ) );
+	$mm = __( 'Maintenance mode', 'bismika' );
+	$f['bismika_maint_on']    = array( 'notices', $mm, 'checkbox', __( 'Show visitors the maintenance page', 'bismika' ), 0, __( 'Signed-in editors keep seeing the site. Search engines receive 503 with Retry-After, so rankings hold. WordPress shows the same page during its own updates.', 'bismika' ) );
+	$f['bismika_maint_title'] = array( 'notices', $mm, 'text', __( 'Heading', 'bismika' ), 'Back after three days, at most', '' );
+	$f['bismika_maint_text']  = array( 'notices', $mm, 'textarea', __( 'Message', 'bismika' ), 'Bismika Allahuma is closed for scheduled work. We hear three days is the traditional interval for a comeback, and we intend to beat it. Every response will be back where you left it, with its footnotes intact.', '' );
+	$f['bismika_maint_when']  = array( 'notices', $mm, 'text', __( 'Expected return', 'bismika' ), 'We expect to reopen within the hour.', __( 'Leave empty to hide.', 'bismika' ) );
+	$nw = __( 'Wording', 'bismika' );
+	$f['bismika_notice_404_title'] = array( 'notices', $nw, 'text', __( '404: heading', 'bismika' ), 'Lost, like the original Gospels', '' );
+	$f['bismika_notice_404_text']  = array( 'notices', $nw, 'textarea', __( '404: message', 'bismika' ), 'No original manuscript of any Gospel survives, and neither does this page. Unlike the Gospels, our archive has an index: search it, or start from the newest responses below.', '' );
+	$f['bismika_notice_500_title'] = array( 'notices', $nw, 'text', __( '500: heading', 'bismika' ), 'An error, and we admit it', '' );
+	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page broke while it was being built. Unlike David Wood, we own our mistakes the moment they happen: this one is recorded under the reference below. Try again in a moment.', '' );
+	$f['bismika_notice_db_title']  = array( 'notices', $nw, 'text', __( 'Database outage: heading', 'bismika' ), 'The archive is out of reach', '' );
+	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. The sources are missing for now, which makes this page read like a Jihad Watch article, except that ours will be back. Please try again in a few minutes.', '' );
 
 	/* Advanced */
 	$f['bismika_show_mywot']        = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Show the MyWOT trust badge', 'bismika' ), 1, '' );
@@ -231,6 +331,19 @@ function bismika_sanitize_head_code( $code ) {
  * @param mixed $raw   Unslashed submitted value (null when absent).
  * @return mixed
  */
+/**
+ * Sanitize a comma-separated list of CSS selectors.
+ *
+ * @param string $value Raw input.
+ * @return string
+ * @since 3.0.1
+ */
+function bismika_sanitize_selectors( $value ) {
+	$value = preg_replace( '/\s+/', ' ', str_replace( array( "\r", "\n", "\t" ), ' ', (string) $value ) );
+	$value = preg_replace( '/[^a-zA-Z0-9\.\#\-\_\s\,\:\[\]\=\(\)\"\'>~+*]/', '', trim( $value ) );
+	return implode( ', ', array_filter( array_map( 'trim', explode( ',', $value ) ) ) );
+}
+
 function bismika_sanitize_field( array $field, $raw ) {
 	$type = $field[2];
 	switch ( $type ) {
@@ -252,6 +365,19 @@ function bismika_sanitize_field( array $field, $raw ) {
 		case 'select':
 		case 'scheme':
 			return array_key_exists( (string) $raw, (array) $field[6] ) ? (string) $raw : $field[4];
+		case 'multicheck':
+			$picked = array_values( array_intersect( array_keys( (array) $field[6] ), array_map( 'strval', (array) $raw ) ) );
+			if ( ! $picked && is_array( $field[4] ) && $field[4] ) {
+				$picked = array( reset( $field[4] ) );
+			}
+			return $picked;
+		case 'posttypes':
+			$picked = array_values( array_intersect( get_post_types( array( 'public' => true ) ), array_map( 'sanitize_key', (array) $raw ) ) );
+			return $picked ? $picked : array( 'post' );
+		case 'idlist':
+			return implode( ',', array_filter( array_map( 'absint', explode( ',', (string) $raw ) ) ) );
+		case 'selectors':
+			return bismika_sanitize_selectors( $raw );
 		case 'adclient':
 			return bismika_sanitize_ad_client( $raw );
 		case 'adslot':
@@ -321,7 +447,7 @@ function bismika_render_field( $key, array $field ) {
 	$args  = isset( $field[6] ) ? $field[6] : array();
 	$value = bismika_opt( $key );
 	$id    = esc_attr( $key );
-	$wide  = in_array( $type, array( 'html', 'textarea', 'code', 'scheme' ), true ) ? ' ba-field--wide' : '';
+	$wide  = in_array( $type, array( 'html', 'textarea', 'code', 'scheme', 'multicheck', 'posttypes' ), true ) ? ' ba-field--wide' : '';
 	echo '<div class="ba-field ba-field--' . esc_attr( $type ) . $wide . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
 	switch ( $type ) {
 		case 'checkbox':
@@ -345,6 +471,22 @@ function bismika_render_field( $key, array $field ) {
 				echo '<option value="' . esc_attr( $opt ) . '" ' . selected( (string) $value, (string) $opt, false ) . '>' . esc_html( $opt_label ) . '</option>';
 			}
 			echo '</select>';
+			break;
+		case 'multicheck':
+		case 'posttypes':
+			$options = 'posttypes' === $type ? array() : $args;
+			if ( 'posttypes' === $type ) {
+				foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $pt ) {
+					if ( 'attachment' !== $pt->name ) {
+						$options[ $pt->name ] = $pt->labels->singular_name;
+					}
+				}
+			}
+			echo '<span class="ba-label">' . esc_html( $label ) . '</span><div class="ba-checks">';
+			foreach ( $options as $opt => $opt_label ) {
+				echo '<label class="ba-check"><input type="checkbox" name="' . $id . '[]" value="' . esc_attr( $opt ) . '" ' . checked( in_array( (string) $opt, array_map( 'strval', (array) $value ), true ), true, false ) . '><span>' . esc_html( $opt_label ) . '</span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			}
+			echo '</div>';
 			break;
 		case 'scheme':
 			echo '<span class="ba-label">' . esc_html( $label ) . '</span><div class="ba-schemes" role="radiogroup">';
@@ -427,6 +569,7 @@ function bismika_render_options_page() {
 							<div class="ba-status ba-status--<?php echo esc_attr( $status['type'] ); ?>"><p><?php echo esc_html( $status['message'] ); ?></p></div>
 							<p class="ba-field-hint"><?php esc_html_e( 'Create one ad unit per slot in AdSense (Ads, By ad unit) and paste its ID below. For the mobile anchor, keep Auto ads on with every format off except Anchor ads.', 'bismika' ); ?></p>
 						<?php endif; ?>
+						<?php do_action( 'bismika_options_tab_top', $slug ); ?>
 						<?php if ( 'advanced' === $slug ) : ?>
 							<div class="ba-card-link"><div><strong><?php esc_html_e( 'Site Setup', 'bismika' ); ?></strong><p><?php esc_html_e( 'See what the first-visit setup changed, or undo it.', 'bismika' ); ?></p></div><a class="ba-btn-ghost" href="<?php echo esc_url( admin_url( 'themes.php?page=bismika-site-setup' ) ); ?>"><?php esc_html_e( 'Open Site Setup', 'bismika' ); ?></a></div>
 						<?php endif; ?>

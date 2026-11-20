@@ -6,6 +6,185 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.1] - Citations, justified text and the closing mark built in - 2026-11-20
+
+### Added
+
+- **Content seed** (`seed/*.json`, `inc/site-setup/class-bismika-seed.php`).
+  Built from the live database of 20 November 2026, plus three January
+  2026 articles held only in the earlier site export and one 2008 article
+  ("Christian Origins and Islam in Malaysia", with its five comments) held
+  only in the old 2005-2009 database: 356 articles (the newest,
+  "Did al-Zuṭṭ Ride Muhammad?", 21 January 2026), 6 pages, 38 categories,
+  862 tags, 213 image records, 1,272 approved comments and 3 menus. No
+  users, passwords, email or IP addresses; email and IP addresses typed
+  inside comments read "[email removed]" and "[address removed]". Site
+  Setup's first step imports only what the site lacks, gives pages that
+  lost their text their text back, waits for image files that are not
+  yet in the uploads folder (checked hourly), then deletes the seed folder
+  and sets `bismika_seed_done` so it never runs twice. Seeded content
+  stays when Undo runs. On a fresh site the import took 17 seconds.
+  Cleaned and scanned before release: a hidden betting link injected into
+  the Privacy Policy (an off-screen block linking to a Somali betting
+  site), an old Google Ads conversion script on the For Muslims page and
+  one advertising comment are removed; three Flash YouTube players become
+  YouTube embeds and two dead Google Video players become a note. No
+  script, event handler, hidden block or spam link remains; the only
+  script left is one article's FAQ structured data. Pages that lost their
+  titles as well as their text in October 2026 get both back.
+- **Branded notice pages** (`inc/notices/notices.php`, `patterns/notice.php`,
+  `assets/css/notice.css`, Theme Options, Notice Pages). One design for every
+  error a reader can meet: the Kapitan portal arch with the seal and the code
+  in finial gold, over the star lattice, inside the real masthead and footer.
+  The 404 page uses it live. For 400, 401, 403, 500, 502 and 503 the site
+  renders the same page through its own templates and saves it to
+  `wp-content/bismika-notices/`, so it still shows when PHP, the database or
+  the theme has failed. Three WordPress drop-ins serve the saved pages:
+  `php-error.php` (500, with a reference that is also written to the error
+  log beside the fault), `db-error.php` (503 when the database is
+  unreachable) and `maintenance.php` (503 with Retry-After during updates).
+  ErrorDocument lines in `.htaccess` cover the errors the web server answers
+  itself. Drop-ins written by another plugin are left alone; switching
+  themes removes everything. A maintenance mode switch shows visitors the 503
+  page while editors keep the site. The pages are saved again whenever the
+  colours, menus or wording change. Each page carries a pool of lines aimed
+  at Christian doctrine and at the polemicists the site answers (David Wood,
+  Sam Shamoun, Robert Spencer, Ali Sina, Answering Islam, Jihad Watch, Nabeel
+  Qureshi's public claims, Silas, Jochen Katz); `assets/js/notice.js` picks one at random on
+  every visit, and PHP picks one for the live 404 when scripts are off. The
+  wording set in Theme Options joins the pool; filter `bismika_notice_quips`
+  adds more.
+- **Site Health checks drawn from the site's own logs**: `session.gc_divisor`
+  set to 0 (3,060 warnings in one month), a PHP memory limit below 256 MB
+  (21 out-of-memory fatals at 128 MB on 19 October), and whether the notice
+  pages are in place.
+- **Infection check** (`inc/integrity.php`, `integrity.json`). Read-only.
+  The live database of 20 November 2026 holds the attacker's own map
+  (option `_track_a764e5`) and timer (`_sched_b5ee73`): an include line in
+  this theme's functions.php for `wp-200f4d.php`, a must-use plugin
+  `wp-787c07.php`, droppers inside starter-render-booster, wp-perf-shield
+  and view-transitions, a copy inside abstract-box, and `wp-df89a7.php`
+  with its own `.htaccess` in uploads. Site Health turns critical and
+  administrators see a notice while any of these remain, or while the theme
+  folder holds a PHP file the release did not ship (checked against
+  `integrity.json`, the hash of every shipped file). Nothing is deleted
+  automatically.
+- **Thirteen new articles, as drafts** (`seed/posts.json`, IDs 3000001 to
+  3000013). Written from discussions on the old Bismika Allahuma forum
+  and dated to the original forum posts (2003 to 2009): the Buddhist
+  case against the Prophet, the two conquests of Jerusalem, the Qur'anic
+  oath, Matthew 11:19, the Trinity water analogy, the prostrating sun,
+  the Bible-borrowing theory, the hadith of the fly, Matthew 19:12,
+  Josephus and Qur'an 4:157, the Gospel of Barnabas, the case against the
+  Sunnah, and Jesus and Mary in the Qur'an. Each runs 1,500 words or more
+  with numbered footnotes (the editor's own footnotes, so they need no
+  plugin). The three that grew out of threads A. Rafee started carry his
+  name as guest author and cite the essays he shared. They arrive as
+  drafts for review; nothing is published. 70 new tags come with them.
+- **Site Setup step "spam"**: casino and betting spam posts planted in
+  2026 (in any state, the trash included) and the page-speed records
+  (`od_url_metrics`) kept for their addresses are deleted for good. The
+  live database held 47 such records; the earlier export held four
+  trashed spam posts. Only posts dated August 2026 or later are judged,
+  so the site's own writing on gambling in Islam stays.
+- **The Masjid Kapitan Keling as the design source** (`assets/css/kapitan.css`,
+  `assets/images/motifs/`). The mosque in George Town gives the theme its
+  ornament, laid over the approved layout:
+  - lime-washed ivory page (`#fbf9f3`) under white cards, after its walls;
+  - finial gold (`#b8913a`) after the gilded finials and the gold
+    eight-point stars of the minaret base;
+  - roof terracotta (`#a9482a`) for subject pills and the live dot;
+  - the eight-point star on every section rule and around each section
+    number, and as a faint lattice on the navy bands;
+  - the scalloped dome drum as a fringe under the menu band;
+  - the pointed crown of the parapet along the top of the footer;
+  - the pointed portal arch around the editor's portrait, and gold inner
+    frames on the lead story, the editor card and Editor's Picks;
+  - an onion dome for the back-to-top button;
+  - a gold star for separators inside articles.
+  The navy, the accent blue and the logo stay. Gold, ivory and terracotta
+  join the palette in theme.json and in every colour scheme.
+- **Citations** (`inc/citations/`). A citation box readers copy in twenty
+  styles (APA, MLA, Chicago, Harvard, IEEE, Vancouver, AMA, ASA, Turabian,
+  Wikipedia, ACS, AIP, NLM, AAA, APSA, OSCOLA, Nature, ACM, Bluebook,
+  ISO 690) and download as BibTeX, RIS, EndNote, CSL-JSON, CFF or Dublin
+  Core. Shortcodes `[cite]` and `[cite_bibliography]`; block
+  `bismika/citation`. Google Scholar meta tags, ScholarlyArticle JSON-LD
+  and Open Graph academic tags, each stepping aside for Rank Math, Yoast,
+  All in One SEO and The SEO Framework.
+- **Theme Options, Citations**: box, styles and files, look, search
+  engines and statistics, in five groups.
+- **Appearance, Citation Statistics**: totals, the most used styles and
+  files, the most cited articles, and a Clear statistics button.
+  Recording is off until switched on and waits for cookie consent by
+  default.
+- **Justified article text** (`inc/justify.php`) in Theme Options,
+  Articles, Text alignment: justified paragraphs and list items with
+  hyphenation and a ragged last line. Quotations, captions, tables,
+  Arabic and the citation box keep their own alignment.
+- **Closing mark** (`inc/closing-mark.php`, `assets/css/closing-mark.css`,
+  `assets/js/closing-mark-block.js`). A mark after the last word of each
+  article in the accent colour of the current scheme. The default is the
+  **Bismika seal**, drawn for this site: the B tile of the old tombstone
+  image, lettered in the straight-edged Kufic of the emblem and held in
+  the emblem's crescent (`assets/images/closing-mark.svg`, inlined
+  as SVG so it scales with the text and prints sharp). It
+  sits inside the last paragraph ahead of the notes and stays out of
+  lists, tables, quotations, code and SEO FAQ or HowTo blocks. Choice of
+  the seal, nine signs, your own sign, the site emblem or an image; placement at
+  the last paragraph, before the notes, after everything, or before a
+  named element; exclusions by category, tag, post ID and length; hide
+  on phones. Manual placement with `[closing_mark]` or the Closing mark
+  block; one mark per article however many are placed. Per article:
+  "Hide the closing mark" in the editor sidebar (`_bismika_mark_off`).
+  Settings in Theme Options, Articles, Closing mark.
+- **Site Setup step "closing_marks"**: the 176 articles that end with the
+  hand-placed `bismika-tombstone.png` image now carry `[closing_mark]`,
+  so every article closes the same way and none shows two marks.
+- **Site Setup step "links"** (`inc/site-setup/repairs.php`,
+  `inc/site-setup/dead-links.php`), built from a full crawl of the live
+  site:
+  - images behind the old Jetpack image proxy (48 answered 400 or 404)
+    load from this site, from whichever of `/wp-content/upload/` and
+    `/wp-content/uploads/` holds the file;
+  - links to this site written with http://, with or without www, use the
+    current address;
+  - links to old addresses (`/archives/2005/…`, `/index.php/articles/…`,
+    shortened or renamed slugs, `?p=`) point straight at the article, so
+    no reader or crawler passes through a redirect;
+  - 73 dead outside sources open the Internet Archive copy nearest the
+    article's year; four typing slips in outside links are corrected.
+  On the test copy: 130 old-address links, 178 site-address links and 24
+  dead sources repaired across 91 articles. All journaled for Undo.
+- **Image descriptions**: images in article text with no alt text take the
+  Media Library alt text or caption at display time.
+- **Site Setup step "Built-in features"** (`inc/compat/absorbed.php`).
+  When the separate plugins that did these jobs are present, the step
+  copies their settings into Theme Options, moves the citation statistics
+  to the theme's table, removes their options and scheduled job, and
+  switches them off. Every option under the add-on's prefix goes, which
+  covers the extra settings later releases stored. For the closing mark it also moves the per-article
+  switch and rewrites hand-placed shortcodes and blocks. New journal entries `table_renamed` and
+  `plugin_deactivated` let Undo put every piece back. While such a plugin
+  still runs, the matching theme feature waits and an admin notice points
+  to Site Setup.
+
+### Changed
+
+- The automatic citation box skips an article that already places its
+  own box, so no article shows two.
+- The `?p=` shortlink is no longer printed in the page head or headers;
+  the crawl found 348 of them, each answering with a redirect.
+- Jetpack's image proxy skips files in `/wp-content/upload/`.
+- `assets/images/bg-site.avif` replaced with the original encode (same
+  pixels, 3.9 KB instead of 9.6 KB).
+- Theme analytics step aside when Site Kit places the Google tag
+  (Analytics or Tag Manager module), so no visit counts twice.
+- `BISMIKA_SETUP_VERSION` is now 2. Sites that ran version 1 run the new
+  step alone and keep their 3.0.0 report rows.
+
+---
+
 ## [3.0.0] - Block theme rebuild - 2026-11-16
 
 A new front end built from core blocks, the redesign approved on the

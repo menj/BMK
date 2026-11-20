@@ -449,3 +449,39 @@ add_filter( 'render_block_core/comment-author-name', function ( $html, $block, $
 	}
 	return $html;
 }, 10, 3 );
+
+/*
+ * Images in article text with no description take the one stored in the
+ * Media Library (alt text, then caption). Images with neither stay as they
+ * are, marked decorative.
+ *
+ * @since 3.0.1
+ */
+add_filter( 'wp_content_img_tag', function ( $tag, $context, $attachment_id ) {
+	if ( preg_match( '/\salt=(["\'])\s*\S/', $tag ) ) {
+		return $tag;
+	}
+	$alt = '';
+	if ( $attachment_id ) {
+		$alt = trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) );
+		if ( '' === $alt ) {
+			$alt = trim( wp_strip_all_tags( (string) wp_get_attachment_caption( $attachment_id ) ) );
+		}
+	}
+	if ( '' === $alt ) {
+		return preg_match( '/\salt=/', $tag ) ? $tag : preg_replace( '/^<img\b/i', '<img alt=""', $tag );
+	}
+	$tag = preg_replace( '/\salt=(["\'])\s*\1/', '', $tag );
+	return preg_replace( '/^<img\b/i', '<img alt="' . esc_attr( $alt ) . '"', $tag );
+}, 10, 3 );
+
+
+/*
+ * Jetpack's image proxy cannot fetch files from the old /wp-content/upload/
+ * folder and answers 400; those images load straight from this site.
+ *
+ * @since 3.0.1
+ */
+add_filter( 'jetpack_photon_skip_image', function ( $skip, $src ) {
+	return $skip || false !== stripos( (string) $src, '/wp-content/upload/' );
+}, 10, 2 );

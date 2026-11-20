@@ -2,6 +2,65 @@
 
 ---
 
+## Upgrading from 3.0.0 to 3.0.1
+
+Site Setup's new first step, "seed", reads the JSON files in the theme's
+`seed/` folder and adds what the site lacks. On bismikaallahuma.org that
+means the three January 2026 articles the live database does not hold,
+and the text of the six pages that went blank in October 2026. It also adds
+thirteen new articles written from the old forum's discussions, as
+drafts for review in Posts, Drafts. Image
+records wait until their files are in the uploads folder. The folder is
+deleted afterwards and the step never runs again.
+
+The second new step, "spam", deletes the casino and betting spam posts
+planted in 2026 and the page-speed records kept for their addresses.
+
+The theme also saves its own error and maintenance pages to
+`wp-content/bismika-notices/` and adds three files to `wp-content`
+(maintenance.php, php-error.php, db-error.php). If a caching or security
+plugin already owns one of those files, the theme leaves it alone and says
+so in Appearance, Theme Options, Notice Pages.
+
+1. Back up the database.
+2. Upload `BMK-3.0.1.zip` with "Replace current with uploaded".
+3. Open the Dashboard as an administrator. Site Setup runs the new step
+   "Built-in features" once and adds its rows to the report in
+   Appearance, Site Setup.
+
+What the step does, for each separate plugin that handled citations,
+justified text or the closing mark on this site:
+
+- copies its settings into Theme Options (Citations; Articles, Text
+  alignment);
+- moves the recorded citation statistics into the theme's table;
+- removes its stored options and its daily clean-up job;
+- switches it off. Its files stay in the plugins folder; delete them from
+  Plugins when you are satisfied.
+
+Existing `[cite]` and `[cite_bibliography]` shortcodes keep working with
+no edits to any article. Closing marks placed by hand with the old
+plugin's shortcode or block become `[closing_mark]` and the Closing mark
+block, and the per-article "no mark" switch carries across.
+
+A second new step, "closing_marks", replaces the hand-placed tombstone
+image at the end of 176 articles with `[closing_mark]`. The mark then
+follows Theme Options, Articles, Closing mark. Undo restores the images.
+
+A third new step, "links", repairs article text: images behind the old
+Jetpack image proxy, links to this site written with http:// or www,
+links to old addresses that now redirect, and dead outside sources,
+which open their Internet Archive copy. Undo reverses it with the rest.
+
+Undo in Appearance, Site Setup reverses this step together with the rest
+of the setup: the plugins come back on with their settings and their
+statistics.
+
+If one of those plugins is switched on again later, the theme's version
+waits and a notice asks you to run Site Setup again.
+
+---
+
 ## Upgrading from 2.16.0 to 3.0.0
 
 3.0.0 replaces the classic PHP templates with block templates, adds the

@@ -44,6 +44,7 @@ function bismika_enqueue_assets() {
 	bismika_style( 'header', 'header.css', array( 'bismika-base' ) );
 	bismika_style( 'footer', 'footer.css', array( 'bismika-base' ) );
 	bismika_style( 'overlay', 'overlay.css', array( 'bismika-base' ) );
+	bismika_style( 'kapitan', 'kapitan.css', array( 'bismika-base', 'bismika-header', 'bismika-footer' ) ); // Masjid Kapitan Keling ornament (3.0.1).
 
 	if ( is_front_page() ) {
 		bismika_style( 'home', 'home.css', array( 'bismika-base' ) );

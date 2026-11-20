@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,7 @@ Every page is built from core blocks:
 == Installation ==
 
 1. Install and keep Twenty Twenty-Five (the parent theme).
-2. Upload BMK-3.0.0.zip in Appearance, Themes, Add New, and activate it.
+2. Upload BMK-3.0.1.zip in Appearance, Themes, Add New, and activate it.
    When replacing 2.x, choose "Replace current with uploaded".
 3. Visit the Dashboard as an administrator. Site Setup runs once.
 4. Review Appearance, Site Setup and Appearance, Theme Options.
@@ -90,6 +90,9 @@ Footnotes come from the footnote plugin in use. The theme styles its output.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.1 =
+Citations, justified text and the closing mark are now part of the theme. Site Setup moves the settings of the separate plugins that did these jobs into Theme Options, keeps the citation statistics and switches those plugins off. Undo puts them back.
 
 = 3.0.0 =
 Block theme rebuild. Back up first and keep the folder name BMK. Site Setup runs once on the first admin visit and can be undone in Appearance, Site Setup. See docs/upgrading.md.
@@ -157,6 +160,19 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.1 =
+* Content seed: the site's articles, pages, subjects, tags, image records, comments and menus as JSON; Site Setup imports only what the site lacks, then removes the seed.
+* Branded 404, 500, 502 and 503 pages in the theme's own design, served even when PHP or the database fails; maintenance mode; Site Health checks for the faults found in the site's error logs.
+* Thirteen new articles from the old forum's discussions, added as drafts for review.
+* Design drawn from the Masjid Kapitan Keling: ivory, finial gold and roof terracotta; the eight-point star, scalloped dome drum, parapet crown, portal arch and onion dome as ornament.
+* Citations built in: a citation box in twenty styles, six export files, [cite] and [cite_bibliography], the Citation block, Google Scholar, JSON-LD and Open Graph academic tags, and Citation Statistics.
+* Justified article text with hyphenation, set in Theme Options, Articles.
+* Closing mark after the last word of each article: the Bismika seal, drawn for this site. The hand-placed tombstone images become the same mark.
+* Site Setup repairs broken images, links to old addresses and dead outside sources (Internet Archive copies), with Undo.
+* No shortlink in the page head; images without alt text take the Media Library description.
+* Site Setup takes over from the separate plugins that did these jobs, with Undo.
+* Theme analytics steps aside when Site Kit places the Google tag.
 
 = 3.0.0 =
 * Rebuilt as a block theme: templates, template parts and PHP patterns from core blocks.

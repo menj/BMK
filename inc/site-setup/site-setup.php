@@ -15,11 +15,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '1';
+const BISMIKA_SETUP_VERSION = '2';
+
+/* Steps added after a version, run alone on sites that already ran that version. */
+const BISMIKA_SETUP_ADDED = array( '1' => array( 'seed', 'spam', 'absorbed', 'closing_marks', 'links' ) );
 
 require __DIR__ . '/data.php';
 require __DIR__ . '/class-bismika-journal.php';
 require __DIR__ . '/class-bismika-setup.php';
+require __DIR__ . '/class-bismika-seed.php';
 
 add_filter( 'cron_schedules', function ( $schedules ) {
 	$schedules['bismika_minute'] = array( 'interval' => 60, 'display' => __( 'Every minute', 'bismika' ) );
@@ -45,7 +49,8 @@ function bismika_setup_maybe_run() {
 	if ( function_exists( 'set_time_limit' ) ) {
 		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	}
-	Bismika_Setup::run();
+	$added = BISMIKA_SETUP_ADDED;
+	Bismika_Setup::run( isset( $added[ $state ] ) ? $added[ $state ] : null );
 	update_option( 'bismika_setup_state', BISMIKA_SETUP_VERSION, false );
 	update_option( 'bismika_setup_seen', 0, false );
 	delete_option( 'bismika_setup_lock' );

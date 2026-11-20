@@ -87,6 +87,9 @@ function bismika_sync_palette( $theme_json ) {
 		array( 'slug' => 'bismika-link', 'name' => __( 'Link and kicker', 'bismika' ), 'color' => bismika_mix( $c['accent'], $c['dark'], 0.55 ) ),
 		array( 'slug' => 'bismika-footer', 'name' => __( 'Footer band', 'bismika' ), 'color' => bismika_mix( $c['accent'], $c['dark'], 0.75 ) ),
 		array( 'slug' => 'bismika-red', 'name' => __( 'Donate red', 'bismika' ), 'color' => $c['red'] ),
+		array( 'slug' => 'bismika-gold', 'name' => __( 'Finial gold', 'bismika' ), 'color' => '#b8913a' ),
+		array( 'slug' => 'bismika-ivory', 'name' => __( 'Lime-wash ivory', 'bismika' ), 'color' => '#fbf9f3' ),
+		array( 'slug' => 'bismika-terracotta', 'name' => __( 'Roof terracotta', 'bismika' ), 'color' => '#a9482a' ),
 		array( 'slug' => 'bismika-white', 'name' => __( 'White', 'bismika' ), 'color' => '#ffffff' ),
 	);
 	return $theme_json->update_with( array(

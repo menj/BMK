@@ -192,3 +192,33 @@
 	.ba-tab-panel, .ba-setup { padding-left: 16px; padding-right: 16px; }
 	.ba-options-footer { padding: 14px 16px; }
 }
+
+/* ---------------------------------------------------------------
+ * Checkbox sets (citation styles, export files, post types) — 3.0.1
+ * ------------------------------------------------------------- */
+.ba-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 16px; margin-top: 6px; }
+.ba-check { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; color: var(--ba-text); cursor: pointer; }
+.ba-check:hover { background: var(--ba-light); }
+.ba-check input { margin: 2px 0 0; }
+.ba-check input:checked + span { color: var(--ba-deep); font-weight: 600; }
+
+/* ---------------------------------------------------------------
+ * Citation Statistics — 3.0.1
+ * ------------------------------------------------------------- */
+.ba-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 4px 0 24px; }
+.ba-tile { padding: 18px 20px; border: 1px solid var(--ba-border); border-radius: 10px; background: #fff; border-top: 3px solid var(--ba-accent); }
+.ba-tile strong { display: block; font-size: 28px; line-height: 1.1; font-weight: 700; color: var(--ba-deep); font-variant-numeric: tabular-nums; }
+.ba-tile span { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ba-text); }
+.ba-grid--stats { gap: 0 32px; }
+.ba-rank { margin: 8px 0 0; padding: 0; list-style: none; }
+.ba-rank li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; gap: 12px; padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--ba-light); }
+.ba-rank li:last-child { border-bottom: 0; }
+.ba-rank__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ba-deep); }
+.ba-rank__label a { color: var(--ba-accent); text-decoration: none; }
+.ba-rank__bar { height: 6px; border-radius: 3px; background: var(--ba-light); overflow: hidden; }
+.ba-rank__bar span { display: block; height: 100%; border-radius: 3px; background: var(--ba-accent); }
+.ba-rank__n { min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--ba-text); }
+@media (max-width: 782px) {
+	.ba-tiles { grid-template-columns: minmax(0, 1fr); }
+	.ba-checks { grid-template-columns: minmax(0, 1fr); }
+}

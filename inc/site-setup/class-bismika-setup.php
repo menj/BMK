@@ -3,6 +3,11 @@
  * inc/site-setup/class-bismika-setup.php: the first-visit reorganisation.
  *
  * Steps, in order:
+ *   seed              content from the theme's seed/ folder, only what the site lacks
+ *   spam              casino and betting spam posts, and the page-speed records of their addresses, deleted
+ *   absorbed          settings of add-ons the theme now replaces, then the add-ons off
+ *   closing_marks     hand-placed tombstone images become the theme's closing mark
+ *   links             broken images, old internal addresses and dead outside links repaired
  *   start_here        starter tags, reader guides, old /for-muslims/ renamed
  *   pages             orphaned page templates reset, Sitemap page, privacy page
  *   menus             wp_navigation menus for the masthead and footer
@@ -34,16 +39,24 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
+	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'posts' );
+
 	/**
-	 * Run every step.
+	 * Run every step, or only the steps named.
 	 *
+	 * @param string[]|null $only Steps to run; null runs all. A partial run
+	 *                            adds its rows to the last report.
 	 * @return array Report rows.
 	 */
-	public static function run() {
+	public static function run( $only = null ) {
 		self::$journal = new Bismika_Journal( (array) get_option( self::JOURNAL, array() ) );
 		self::$report  = array();
+		if ( $only ) {
+			$last         = (array) get_option( self::REPORT, array() );
+			self::$report = isset( $last['rows'] ) ? (array) $last['rows'] : array();
+		}
 
-		foreach ( array( 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'posts' ) as $step ) {
+		foreach ( $only ? array_intersect( self::STEPS, $only ) : self::STEPS as $step ) {
 			try {
 				self::$step();
 			} catch ( Throwable $e ) {
@@ -63,6 +76,145 @@ class Bismika_Setup {
 	}
 
 	/* ---------------------------------------------------------------- */
+
+	/**
+	 * Casino and betting spam planted on the site in 2026: the posts (in any
+	 * state, the trash included) and the page-speed records kept for their
+	 * addresses. Deleted for good; Undo does not bring spam back. Articles
+	 * before August 2026 are never touched, so the site's own writing on
+	 * gambling in Islam stays.
+	 */
+	private static function spam() {
+		global $wpdb;
+		$re   = '/\\b(casino|casinos|kazino|betting|aams|slots?|jackpot|spins?|bonus(es)?|gambl\\w*|bookmakers?|vavada|roulette|poker|blackjack|bet365|rofus)\\b/i';
+		$rows = $wpdb->get_results( "SELECT ID, post_type, post_title, post_name, post_date FROM {$wpdb->posts} WHERE post_type IN ('post','page','od_url_metrics') AND post_status <> 'inherit'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$posts = 0;
+		$metrics = 0;
+		foreach ( $rows as $r ) {
+			$text = str_replace( '-', ' ', $r->post_title . ' ' . $r->post_name );
+			if ( ! preg_match( $re, $text ) ) {
+				continue;
+			}
+			if ( 'od_url_metrics' === $r->post_type ) {
+				wp_delete_post( (int) $r->ID, true );
+				$metrics++;
+			} elseif ( $r->post_date >= '2026-08-01' ) {
+				wp_delete_post( (int) $r->ID, true );
+				$posts++;
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Spam', 'Casino and betting posts', sprintf( '%d deleted for good', $posts ) );
+		}
+		if ( $metrics ) {
+			self::row( 'Spam', 'Page-speed records of spam addresses', sprintf( '%d deleted', $metrics ) );
+		}
+	}
+
+	/** Content from the seed folder: only what the site lacks. Not undone. */
+	private static function seed() {
+		if ( ! Bismika_Seed::available() ) {
+			return;
+		}
+		$seed = new Bismika_Seed();
+		if ( ! $seed->run() ) {
+			self::row( 'Content', 'Seed', 'The seed files could not be read; nothing was imported' );
+			return;
+		}
+		$labels = array(
+			'articles'       => array( 'Articles', '%d articles added' ),
+			'pages'          => array( 'Pages', '%d pages added' ),
+			'restored'       => array( 'Pages', '%d pages that had lost their title and text have them back' ),
+			'categories'     => array( 'Subjects', '%d categories added' ),
+			'tags'           => array( 'Tags', '%d tags added' ),
+			'images'         => array( 'Images', '%d image records added' ),
+			'images_waiting' => array( 'Images', '%d image records wait for their files in the uploads folder' ),
+			'comments'       => array( 'Comments', '%d comments added' ),
+			'menus'          => array( 'Menus', '%d menus added' ),
+		);
+		$any = false;
+		foreach ( $labels as $k => $l ) {
+			if ( ! empty( $seed->counts[ $k ] ) ) {
+				self::row( 'Content', $l[0], sprintf( $l[1], $seed->counts[ $k ] ) );
+				$any = true;
+			}
+		}
+		if ( ! $any ) {
+			self::row( 'Content', 'Seed', 'The site already holds every item in the seed; nothing was added' );
+		}
+		self::row( 'Content', 'Seed folder', 'Removed after the import; the import does not run again' );
+	}
+
+	/**
+	 * Articles that end with the old hand-placed tombstone image take the
+	 * theme's closing mark instead, so every article closes the same way.
+	 */
+	private static function closing_marks() {
+		global $wpdb;
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','draft','pending','private','future') AND post_content LIKE %s", '%' . $wpdb->esc_like( 'bismika-tombstone.' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$n   = 0;
+		foreach ( $ids as $id ) {
+			$post    = get_post( $id );
+			$content = preg_replace( '/<img\b[^>]*bismika-tombstone\.[a-z]+[^>]*>/i', '[closing_mark]', $post->post_content );
+			/* One mark per article: keep the last. */
+			$count = substr_count( $content, '[closing_mark]' );
+			if ( $count > 1 ) {
+				$parts   = explode( '[closing_mark]', $content );
+				$last    = array_pop( $parts );
+				$content = implode( '', $parts ) . '[closing_mark]' . $last;
+			}
+			if ( $content !== $post->post_content ) {
+				self::$journal->record_post( $id );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$n++;
+			}
+		}
+		if ( $n ) {
+			self::row( 'Closing mark', 'Hand-placed tombstone images', sprintf( '%d articles now end with the closing mark from Theme Options', $n ) );
+		}
+	}
+
+	/** Broken images, internal links to old addresses, dead outside links. */
+	private static function links() {
+		global $wpdb;
+		require_once __DIR__ . '/repairs.php';
+		$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','draft','pending','private','future')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$stats = array();
+		$posts = 0;
+		foreach ( $ids as $id ) {
+			$post    = get_post( $id );
+			$content = bismika_repair_content( $post->post_content, $post, $stats );
+			if ( $content !== $post->post_content ) {
+				self::$journal->record_post( $id );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$posts++;
+			}
+		}
+		$labels = array(
+			'proxy'    => array( 'Broken images', 'images moved off the old Jetpack image proxy' ),
+			'moved'    => array( 'Old addresses', 'links to old addresses now point straight at the article' ),
+			'own'      => array( 'Site address', 'links and images to this site now use its current address' ),
+			'archived' => array( 'Dead outside links', 'dead outside links now open the Internet Archive copy' ),
+			'slip'     => array( 'Typing slips', 'outside links with typing slips corrected' ),
+		);
+		foreach ( $labels as $k => $label ) {
+			if ( ! empty( $stats[ $k ] ) ) {
+				self::row( 'Links and images', $label[0], sprintf( '%d %s', $stats[ $k ], $label[1] ) );
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Links and images', 'Articles', sprintf( '%d articles repaired', $posts ) );
+		}
+	}
+
+	/** Add-ons whose work the theme now does: settings across, add-on off. */
+	private static function absorbed() {
+		foreach ( bismika_absorbed_take_over( self::$journal ) as $r ) {
+			self::row( $r[0], $r[1], $r[2] );
+		}
+	}
 
 	private static function start_here() {
 		foreach ( Bismika_Start_Here::run( array( 'apply' => true ), self::$journal ) as $row ) {

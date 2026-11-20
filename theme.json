@@ -25,6 +25,9 @@
 				{ "slug": "bismika-link", "name": "Link and kicker", "color": "#2c4a8a" },
 				{ "slug": "bismika-footer", "name": "Footer band", "color": "#34569e" },
 				{ "slug": "bismika-red", "name": "Donate red", "color": "#c62828" },
+				{ "slug": "bismika-gold", "name": "Finial gold", "color": "#b8913a" },
+				{ "slug": "bismika-ivory", "name": "Lime-wash ivory", "color": "#fbf9f3" },
+				{ "slug": "bismika-terracotta", "name": "Roof terracotta", "color": "#a9482a" },
 				{ "slug": "bismika-white", "name": "White", "color": "#ffffff" }
 			]
 		},

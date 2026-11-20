@@ -14,11 +14,12 @@
  * @package Bismika_Allahuma
  * @since   1.0.0
  * @since   3.0.0 Block theme rebuild. Classic PHP templates removed.
+ * @since   3.0.1 Citations, justified text and the closing mark built in.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.0' );
+define( 'BISMIKA_VERSION', '3.0.1' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -48,6 +49,24 @@ require BISMIKA_DIR . '/inc/head.php';              // Analytics, canonical, met
 require BISMIKA_DIR . '/inc/blocks.php';            // Block filters: query extensions, primary term, navigation refs.
 require BISMIKA_DIR . '/inc/block-bindings.php';    // bismika/option binding source.
 
+/* Built-in features that once were separate add-ons (3.0.1). The theme's
+   version waits while the add-on still runs; Site Setup takes over. */
+require BISMIKA_DIR . '/inc/compat/absorbed.php';      // Detection and take-over.
+require BISMIKA_DIR . '/inc/citations/settings.php';   // Citation settings, always available.
+add_action( 'after_setup_theme', function () {
+	if ( ! bismika_absorbed_loaded( 'justify' ) ) {
+		require BISMIKA_DIR . '/inc/justify.php';      // Justified article text.
+	}
+	if ( ! bismika_absorbed_loaded( 'mark' ) ) {
+		require BISMIKA_DIR . '/inc/closing-mark.php'; // Closing mark at the end of articles.
+	}
+	if ( ! bismika_absorbed_loaded( 'citations' ) ) {
+		require BISMIKA_DIR . '/inc/citations/citations.php'; // Citation box, block, metadata, statistics.
+	}
+}, 1 );
+
 /* First-visit site setup and reader guides (3.0.0) */
 require BISMIKA_DIR . '/inc/start-here/start-here.php';
 require BISMIKA_DIR . '/inc/site-setup/site-setup.php';
+require BISMIKA_DIR . '/inc/integrity.php';               // Read-only check for the 2026 infection (3.0.1).
+require BISMIKA_DIR . '/inc/notices/notices.php';         // Branded 404, 500, 503 and server error pages (3.0.1).
