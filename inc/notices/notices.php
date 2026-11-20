@@ -120,13 +120,14 @@ function bismika_notice_quips( $code ) {
 			array( __( 'Three persons, still no page', 'bismika' ), __( 'We searched the Father, the Son and the Holy Spirit, and the page is in none of them. Try the search box below, which is only one.', 'bismika' ) ),
 			array( __( 'Missing, like the ending of Mark', 'bismika' ), __( 'Mark’s Gospel lost its last verses, and later scribes wrote new ones for it. We prefer to tell you plainly that this page is gone. Search the archive instead.', 'bismika' ) ),
 			array( __( 'You sought a page and found nothing', 'bismika' ), __( 'Nabeel Qureshi went seeking one thing and announced he had found another. Your search at least ends honestly. Try the search box below, which finds what you actually typed.', 'bismika' ) ),
+			array( __( 'Never met, still quoted', 'bismika' ), __( 'Paul never met Jesus in the flesh, yet he wrote most of the letters that define Christianity. This page never existed, yet someone linked to it. Search the archive below.', 'bismika' ) ),
 			array( __( 'Gone the way of the Comma Johanneum', 'bismika' ), __( 'The Church kept that verse for centuries before conceding no apostle wrote it. We concede at once that this page does not exist. The search box is below.', 'bismika' ) ),
 		),
 		'500' => array(
 			array( __( 'A contradiction in our code', 'bismika' ), __( 'Unlike the two genealogies of Jesus, this one we will fix instead of harmonising. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
 			array( __( 'No inherited sin here', 'bismika' ), __( 'We hold that no fault passes from father to son, so this error ends with this page. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
 			array( __( 'A conversion story with gaps', 'bismika' ), __( 'This page broke halfway through its own narrative, like the “ex-Muslim” memoir that learned its Islam in an Ahmadi household and sold it to evangelicals as Sunni orthodoxy. Recorded under the reference below. Try again in a moment.', 'bismika' ) ),
-			array( __( 'Our server stumbled, as Peter did', 'bismika' ), __( 'Three denials before the cock crowed; one crash before you clicked. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
+			array( __( 'A fall on the Damascus road', 'bismika' ), __( 'Paul fell to the ground in a blinding light and rose preaching a gospel the disciples never taught. Our server fell too, and it will rise with nothing new. Recorded under the reference below. Try again in a moment.', 'bismika' ) ),
 		),
 		'502' => array(
 			array( __( 'Running on Paul’s timetable', 'bismika' ), __( 'Paul expected to be alive at the return. Our server expects to answer within a minute or two, and its record is better. Please try again shortly.', 'bismika' ) ),
