@@ -35,7 +35,8 @@ or later. The folder name is `BMK`.
 - Templates: `templates/*.html`
 - Parts: `parts/header.html`, `parts/footer.html`
 - Patterns: `patterns/*.php` (PHP, rendered with the page)
-- Styles: `assets/css/` (one file per area, loaded per view)
+- Styles: `assets/css/` (one file per area, loaded per view);
+  `kapitan.css` carries the ornament drawn from the Masjid Kapitan Keling
 - Scripts: `assets/js/theme.js` (search overlay, back to top)
 
 Everything is a core block. Small PHP filters in `inc/blocks.php` add the

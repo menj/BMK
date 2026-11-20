@@ -10,6 +10,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **The Masjid Kapitan Keling as the design source** (`assets/css/kapitan.css`,
+  `assets/images/motifs/`). The mosque in George Town gives the theme its
+  ornament, laid over the approved layout:
+  - lime-washed ivory page (`#fbf9f3`) under white cards, after its walls;
+  - finial gold (`#b8913a`) after the gilded finials and the gold
+    eight-point stars of the minaret base;
+  - roof terracotta (`#a9482a`) for subject pills and the live dot;
+  - the eight-point star on every section rule and around each section
+    number, and as a faint lattice on the navy bands;
+  - the scalloped dome drum as a fringe under the menu band;
+  - the pointed crown of the parapet along the top of the footer;
+  - the pointed portal arch around the editor's portrait, and gold inner
+    frames on the lead story, the editor card and Editor's Picks;
+  - an onion dome for the back-to-top button;
+  - a gold star for separators inside articles.
+  The navy, the accent blue and the logo stay. Gold, ivory and terracotta
+  join the palette in theme.json and in every colour scheme.
 - **Citations** (`inc/citations/`). A citation box readers copy in twenty
   styles (APA, MLA, Chicago, Harvard, IEEE, Vancouver, AMA, ASA, Turabian,
   Wikipedia, ACS, AIP, NLM, AAA, APSA, OSCOLA, Nature, ACM, Bluebook,

@@ -162,6 +162,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.1 =
+* Design drawn from the Masjid Kapitan Keling: ivory, finial gold and roof terracotta; the eight-point star, scalloped dome drum, parapet crown, portal arch and onion dome as ornament.
 * Citations built in: a citation box in twenty styles, six export files, [cite] and [cite_bibliography], the Citation block, Google Scholar, JSON-LD and Open Graph academic tags, and Citation Statistics.
 * Justified article text with hyphenation, set in Theme Options, Articles.
 * Closing mark after the last word of each article: the Bismika seal, drawn for this site. The hand-placed tombstone images become the same mark.

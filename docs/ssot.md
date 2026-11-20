@@ -35,6 +35,7 @@ same release.
 | No empty or underused space: grids stretch cards to equal height, mobile hides extras | `home.css` |
 | Footnotes come from plugins; the theme only styles them | `single.css` (Footnotes section) |
 | No 301 redirects for renamed pages | Site Setup renames and moves on |
+| The Masjid Kapitan Keling, George Town, is the design source: ivory lime-wash, finial gold, roof terracotta, the eight-point star, scalloped dome drum, parapet crown, portal arch, onion dome | `assets/css/kapitan.css`, `assets/images/motifs/` |
 | Every article closes with one mark, the Bismika seal (the tombstone's B tile in the emblem's crescent), as in Renovatio | `inc/closing-mark.php`, `assets/images/closing-mark.svg` |
 
 ## 3. File map
@@ -73,7 +74,7 @@ BMK/
     citations/         settings.php (always loaded), citations.php (runtime), formats.php,
                        metadata.php, statistics.php, screen.php (3.0.1)
     compat/absorbed.php  detection of separate plugins the theme replaces, take-over, notice
-  assets/css/          base, header, footer, overlay, home, single, archive, print, ads,
+  assets/css/          base, header, footer, overlay, kapitan (mosque ornament), home, single, archive, print, ads,
                        blocks-arabic, editor, admin-options, citations, citations-editor,
                        closing-mark
   assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js, citations.js,
@@ -99,6 +100,9 @@ BMK/
 | Link and kicker | #2c4a8a | bismika-link |
 | Footer band | #34569e | bismika-footer |
 | Donate red | #c62828 | bismika-red |
+| Finial gold | #b8913a | bismika-gold |
+| Lime-wash ivory | #fbf9f3 | bismika-ivory |
+| Roof terracotta | #a9482a | bismika-terracotta |
 
 CSS reads these through `--bm-*` variables in `base.css`, so a scheme
 change reaches every rule. Fonts: Bell MT for text and headings,
