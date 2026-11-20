@@ -4,6 +4,7 @@
  *
  * Steps, in order:
  *   absorbed          settings of add-ons the theme now replaces, then the add-ons off
+ *   closing_marks     hand-placed tombstone images become the theme's closing mark
  *   start_here        starter tags, reader guides, old /for-muslims/ renamed
  *   pages             orphaned page templates reset, Sitemap page, privacy page
  *   menus             wp_navigation menus for the masthead and footer
@@ -35,7 +36,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'absorbed', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'posts' );
+	const STEPS = array( 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'posts' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -72,6 +73,36 @@ class Bismika_Setup {
 	}
 
 	/* ---------------------------------------------------------------- */
+
+	/**
+	 * Articles that end with the old hand-placed tombstone image take the
+	 * theme's closing mark instead, so every article closes the same way.
+	 */
+	private static function closing_marks() {
+		global $wpdb;
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','draft','pending','private','future') AND post_content LIKE %s", '%' . $wpdb->esc_like( 'bismika-tombstone.' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$n   = 0;
+		foreach ( $ids as $id ) {
+			$post    = get_post( $id );
+			$content = preg_replace( '/<img\b[^>]*bismika-tombstone\.[a-z]+[^>]*>/i', '[closing_mark]', $post->post_content );
+			/* One mark per article: keep the last. */
+			$count = substr_count( $content, '[closing_mark]' );
+			if ( $count > 1 ) {
+				$parts   = explode( '[closing_mark]', $content );
+				$last    = array_pop( $parts );
+				$content = implode( '', $parts ) . '[closing_mark]' . $last;
+			}
+			if ( $content !== $post->post_content ) {
+				self::$journal->record_post( $id );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$n++;
+			}
+		}
+		if ( $n ) {
+			self::row( 'Closing mark', 'Hand-placed tombstone images', sprintf( '%d articles now end with the closing mark from Theme Options', $n ) );
+		}
+	}
 
 	/** Add-ons whose work the theme now does: settings across, add-on off. */
 	private static function absorbed() {

@@ -10,8 +10,8 @@
    "Built-in features" once and adds its rows to the report in
    Appearance, Site Setup.
 
-What the step does, for each separate plugin that handled citations or
-justified text on this site:
+What the step does, for each separate plugin that handled citations,
+justified text or the closing mark on this site:
 
 - copies its settings into Theme Options (Citations; Articles, Text
   alignment);
@@ -21,7 +21,13 @@ justified text on this site:
   Plugins when you are satisfied.
 
 Existing `[cite]` and `[cite_bibliography]` shortcodes keep working with
-no edits to any article.
+no edits to any article. Closing marks placed by hand with the old
+plugin's shortcode or block become `[closing_mark]` and the Closing mark
+block, and the per-article "no mark" switch carries across.
+
+A second new step, "closing_marks", replaces the hand-placed tombstone
+image at the end of 176 articles with `[closing_mark]`. The mark then
+follows Theme Options, Articles, Closing mark. Undo restores the images.
 
 Undo in Appearance, Site Setup reverses this step together with the rest
 of the setup: the plugins come back on with their settings and their

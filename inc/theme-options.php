@@ -37,6 +37,22 @@ function bismika_option_tabs() {
  *
  * @return array<string, array>
  */
+/** Signs offered for the closing mark (Articles tab). @since 3.0.1 */
+function bismika_mark_symbols() {
+	return array(
+		'∎' => __( '∎ Solid square (tombstone)', 'bismika' ),
+		'■' => __( '■ Black square', 'bismika' ),
+		'◆' => __( '◆ Black diamond', 'bismika' ),
+		'●' => __( '● Black circle', 'bismika' ),
+		'۞' => __( '۞ Rub el Hizb', 'bismika' ),
+		'❧' => __( '❧ Floral heart', 'bismika' ),
+		'☙' => __( '☙ Reversed floral heart', 'bismika' ),
+		'✦' => __( '✦ Four-pointed star', 'bismika' ),
+		'§'  => __( '§ Section sign', 'bismika' ),
+		'custom' => __( 'My own sign (below)', 'bismika' ),
+	);
+}
+
 function bismika_option_fields() {
 	static $fields = null;
 	if ( null !== $fields ) {
@@ -128,6 +144,27 @@ function bismika_option_fields() {
 	$f['bismika_justify_desktop_only'] = array( 'single', $ta, 'checkbox', __( 'Justify on tablets and desktops only', 'bismika' ), 0, __( 'Narrow phone columns stay left-aligned.', 'bismika' ) );
 	$f['bismika_justify_broad']        = array( 'single', $ta, 'checkbox', __( 'Also justify text in other article layouts', 'bismika' ), 0, __( 'For content built outside the block editor.', 'bismika' ) );
 	$f['bismika_justify_exclude']      = array( 'single', $ta, 'selectors', __( 'Leave these alone (CSS selectors)', 'bismika' ), '', __( 'Comma-separated, for example .my-notice, .wp-block-verse', 'bismika' ) );
+
+	/* Articles: closing mark */
+	$cm = __( 'Closing mark', 'bismika' );
+	$f['bismika_mark_on']            = array( 'single', $cm, 'checkbox', __( 'Close each article with a mark', 'bismika' ), 1, __( 'A small sign after the last word, as printed journals do. It sits ahead of the notes and stays out of lists, tables and quotations.', 'bismika' ) );
+	$f['bismika_mark_post_types']    = array( 'single', $cm, 'posttypes', __( 'Content that gets the mark', 'bismika' ), array( 'post' ), '' );
+	$f['bismika_mark_type']          = array( 'single', $cm, 'select', __( 'Mark', 'bismika' ), 'symbol', '', array( 'symbol' => __( 'A sign', 'bismika' ), 'logo' => __( 'The site emblem', 'bismika' ), 'image' => __( 'An image of my own', 'bismika' ) ) );
+	$f['bismika_mark_symbol']        = array( 'single', $cm, 'select', __( 'Sign', 'bismika' ), '∎', '', bismika_mark_symbols() );
+	$f['bismika_mark_custom']        = array( 'single', $cm, 'text', __( 'My own sign', 'bismika' ), '', __( 'One or two characters. Used when Sign is "My own sign".', 'bismika' ) );
+	$f['bismika_mark_image']         = array( 'single', $cm, 'url', __( 'Image address', 'bismika' ), '', __( 'Used when Mark is "An image of my own". Copy the address from the Media Library.', 'bismika' ) );
+	$f['bismika_mark_size']          = array( 'single', $cm, 'number', __( 'Image size (pixels)', 'bismika' ), 16, '', array( 8, 64 ) );
+	$f['bismika_mark_colour']        = array( 'single', $cm, 'select', __( 'Colour', 'bismika' ), 'accent', __( 'Follows the colour scheme.', 'bismika' ), array( 'accent' => __( 'Accent', 'bismika' ), 'navy' => __( 'Deep', 'bismika' ), 'text' => __( 'Same as the text', 'bismika' ) ) );
+	$f['bismika_mark_gap']           = array( 'single', $cm, 'text', __( 'Space before the mark', 'bismika' ), '.3em', __( 'In em, rem or px, for example .3em', 'bismika' ) );
+	$f['bismika_mark_placement']     = array( 'single', $cm, 'select', __( 'Placement', 'bismika' ), 'last_paragraph', '', array( 'last_paragraph' => __( 'End of the last paragraph', 'bismika' ), 'before_notes' => __( 'Just before the notes', 'bismika' ), 'append' => __( 'After everything, notes included', 'bismika' ), 'selector' => __( 'Before an element I name', 'bismika' ) ) );
+	$f['bismika_mark_selector']      = array( 'single', $cm, 'text', __( 'Element (one class or ID)', 'bismika' ), '', __( 'For example .article-end or #closing', 'bismika' ) );
+	$f['bismika_mark_min_words']     = array( 'single', $cm, 'number', __( 'Only on articles longer than (words)', 'bismika' ), 0, __( '0 marks every article.', 'bismika' ), array( 0, 10000 ) );
+	$f['bismika_mark_exclude_cats']  = array( 'single', $cm, 'idlist', __( 'Leave out these category IDs', 'bismika' ), '', '' );
+	$f['bismika_mark_exclude_tags']  = array( 'single', $cm, 'idlist', __( 'Leave out these tag IDs', 'bismika' ), '', '' );
+	$f['bismika_mark_excluded']      = array( 'single', $cm, 'idlist', __( 'Leave out these post IDs', 'bismika' ), '', __( 'Each article also has "Hide the closing mark" in the editor sidebar.', 'bismika' ) );
+	$f['bismika_mark_hide_mobile']   = array( 'single', $cm, 'checkbox', __( 'Hide on phones', 'bismika' ), 0, '' );
+	$f['bismika_mark_schema']        = array( 'single', $cm, 'checkbox', __( 'Describe the mark in structured data', 'bismika' ), 0, __( 'Rarely needed. Rank Math already describes the article.', 'bismika' ) );
+	$f['bismika_mark_schema_type']   = array( 'single', $cm, 'select', __( 'Structured data type', 'bismika' ), 'WebPageElement', '', array( 'WebPageElement' => 'WebPageElement', 'CreativeWork' => 'CreativeWork' ) );
 
 	/* Citations */
 	$box = __( 'Citation box', 'bismika' );

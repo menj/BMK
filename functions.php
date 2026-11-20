@@ -14,7 +14,7 @@
  * @package Bismika_Allahuma
  * @since   1.0.0
  * @since   3.0.0 Block theme rebuild. Classic PHP templates removed.
- * @since   3.0.1 Citations and justified text built in.
+ * @since   3.0.1 Citations, justified text and the closing mark built in.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -56,6 +56,9 @@ require BISMIKA_DIR . '/inc/citations/settings.php';   // Citation settings, alw
 add_action( 'after_setup_theme', function () {
 	if ( ! bismika_absorbed_loaded( 'justify' ) ) {
 		require BISMIKA_DIR . '/inc/justify.php';      // Justified article text.
+	}
+	if ( ! bismika_absorbed_loaded( 'mark' ) ) {
+		require BISMIKA_DIR . '/inc/closing-mark.php'; // Closing mark at the end of articles.
 	}
 	if ( ! bismika_absorbed_loaded( 'citations' ) ) {
 		require BISMIKA_DIR . '/inc/citations/citations.php'; // Citation box, block, metadata, statistics.

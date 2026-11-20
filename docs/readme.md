@@ -28,6 +28,7 @@ or later. The folder name is `BMK`.
 | Citation box, styles, export files, search engine tags | Theme Options, Citations |
 | Citation figures | Appearance, Citation Statistics |
 | Justified article text | Theme Options, Articles, Text alignment |
+| Closing mark (∎ after the last word) | Theme Options, Articles, Closing mark; per article: "Hide the closing mark" |
 
 ## Building blocks
 

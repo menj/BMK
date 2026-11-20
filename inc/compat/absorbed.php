@@ -1,7 +1,7 @@
 <?php
 /**
  * inc/compat/absorbed.php: detection of the separate add-ons whose work
- * the theme now does itself (citations, justified text).
+ * the theme now does itself (citations, justified text, closing mark).
  *
  * This is the only file that knows the add-ons' own names, options and
  * table. It does three things:
@@ -20,6 +20,11 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/* The theme's per-article field for the closing mark (also defined in inc/closing-mark.php). */
+if ( ! defined( 'BISMIKA_MARK_META_KEY' ) ) {
+	define( 'BISMIKA_MARK_META_KEY', '_bismika_mark_off' );
+}
 
 /**
  * The add-ons the theme replaces.
@@ -45,6 +50,16 @@ function bismika_absorbed_definitions() {
 				return class_exists( 'AutoJustifyContent', false );
 			},
 			'options'  => array( 'ajc_enabled', 'ajc_scope', 'ajc_hyphen', 'ajc_mobile', 'ajc_fallback', 'ajc_exclude' ),
+			'table'    => '',
+			'cron'     => '',
+		),
+		'mark'      => array(
+			'label'    => __( 'Closing mark', 'bismika' ),
+			'basename' => 'endmark.php',
+			'loaded'   => static function () {
+				return class_exists( 'Endmark_Plugin', false ) || defined( 'ENDMARK_PLUGIN_FILE' );
+			},
+			'options'  => array( 'endmark_settings', 'endmark_network_settings', 'endmark_presets', 'endmark_version', 'endmark_type', 'endmark_symbol', 'endmark_image', 'endmark_where' ),
 			'table'    => '',
 			'cron'     => '',
 		),
@@ -153,6 +168,126 @@ function bismika_absorbed_copy_settings( $key ) {
 			$n++;
 		}
 	}
+	if ( 'mark' === $key ) {
+		$old = get_option( 'endmark_settings' );
+		if ( ! is_array( $old ) ) {
+			$old = array();
+			foreach ( array( 'type' => 'endmark_type', 'symbol' => 'endmark_symbol', 'image_url' => 'endmark_image' ) as $k => $opt ) {
+				if ( false !== get_option( $opt, false ) ) {
+					$old[ $k ] = get_option( $opt );
+				}
+			}
+			$where = get_option( 'endmark_where', false );
+			if ( false !== $where ) {
+				$old['post_types'] = in_array( $where, array( 'both' ), true ) ? array( 'post', 'page' ) : array( in_array( $where, array( 'page', 'pages' ), true ) ? 'page' : 'post' );
+			}
+		}
+		if ( ! $old ) {
+			return 0;
+		}
+		$set = static function ( $mod, $value ) use ( &$n ) {
+			$fields = bismika_option_fields();
+			set_theme_mod( $mod, bismika_sanitize_field( $fields[ $mod ], 'checkbox' === $fields[ $mod ][2] ? ( $value ? 1 : null ) : $value ) );
+			$n++;
+		};
+		$ids = static function ( $v ) {
+			return implode( ',', array_filter( array_map( 'absint', is_array( $v ) ? $v : explode( ',', (string) $v ) ) ) );
+		};
+		if ( isset( $old['enabled'] ) ) {
+			$set( 'bismika_mark_on', ! empty( $old['enabled'] ) );
+		}
+		if ( isset( $old['post_types'] ) ) {
+			$set( 'bismika_mark_post_types', (array) $old['post_types'] );
+		}
+		if ( isset( $old['type'] ) ) {
+			$set( 'bismika_mark_type', 'image' === $old['type'] ? 'image' : 'symbol' );
+		}
+		if ( isset( $old['symbol'] ) && '' !== trim( (string) $old['symbol'] ) ) {
+			$sign = trim( (string) $old['symbol'] );
+			if ( array_key_exists( $sign, bismika_mark_symbols() ) ) {
+				$set( 'bismika_mark_symbol', $sign );
+			} else {
+				$set( 'bismika_mark_symbol', 'custom' );
+				$set( 'bismika_mark_custom', $sign );
+			}
+		}
+		if ( ! empty( $old['image_url'] ) ) {
+			$set( 'bismika_mark_image', $old['image_url'] );
+		}
+		if ( isset( $old['image_size_px'] ) ) {
+			$set( 'bismika_mark_size', (int) $old['image_size_px'] );
+		}
+		if ( isset( $old['placement_mode'] ) ) {
+			$modes = array( 'last_paragraph' => 'last_paragraph', 'before_footnotes' => 'before_notes', 'after_footnotes' => 'append', 'append' => 'append', 'selector' => 'selector' );
+			$set( 'bismika_mark_placement', $modes[ $old['placement_mode'] ] ?? 'last_paragraph' );
+		}
+		if ( ! empty( $old['placement_selector'] ) ) {
+			$set( 'bismika_mark_selector', $old['placement_selector'] );
+		}
+		if ( isset( $old['min_word_count'] ) ) {
+			$set( 'bismika_mark_min_words', (int) $old['min_word_count'] );
+		}
+		foreach ( array( 'exclude_categories' => 'bismika_mark_exclude_cats', 'exclude_tags' => 'bismika_mark_exclude_tags', 'exclude_post_ids' => 'bismika_mark_excluded' ) as $from => $to ) {
+			if ( ! empty( $old[ $from ] ) ) {
+				$set( $to, $ids( $old[ $from ] ) );
+			}
+		}
+		if ( isset( $old['hide_on_mobile'] ) ) {
+			$set( 'bismika_mark_hide_mobile', ! empty( $old['hide_on_mobile'] ) );
+		}
+		if ( ! empty( $old['margin_left'] ) && preg_match( '/^\d*\.?\d+(em|rem|px)$/', (string) $old['margin_left'] ) ) {
+			$set( 'bismika_mark_gap', $old['margin_left'] );
+		}
+		if ( isset( $old['schema_enabled'] ) ) {
+			$set( 'bismika_mark_schema', ! empty( $old['schema_enabled'] ) );
+		}
+		if ( ! empty( $old['schema_mode'] ) ) {
+			$set( 'bismika_mark_schema_type', $old['schema_mode'] );
+		}
+	}
+	return $n;
+}
+
+/**
+ * Article content and per-article switches that name an add-on: rewritten
+ * to the theme's own shortcode, block and field. Every change is journaled.
+ *
+ * @param string          $key     Add-on key.
+ * @param Bismika_Journal $journal Records changes for Undo.
+ * @return int Articles changed.
+ */
+function bismika_absorbed_content( $key, $journal ) {
+	global $wpdb;
+	if ( 'mark' !== $key ) {
+		return 0;
+	}
+	$n = 0;
+	/* Per-article "no mark" switch. */
+	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", '_endmark_disable' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $ids as $id ) {
+		$journal->record_meta( $id, '_endmark_disable' );
+		$journal->record_meta( $id, BISMIKA_MARK_META_KEY );
+		if ( get_post_meta( $id, '_endmark_disable', true ) ) {
+			update_post_meta( $id, BISMIKA_MARK_META_KEY, true );
+		}
+		delete_post_meta( $id, '_endmark_disable' );
+		$n++;
+	}
+	/* Shortcodes and blocks placed by hand. */
+	$like  = '%' . $wpdb->esc_like( '[endmark' ) . '%';
+	$like2 = '%' . $wpdb->esc_like( 'wp:endmark/endmark' ) . '%';
+	$posts = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ('revision') AND (post_content LIKE %s OR post_content LIKE %s)", $like, $like2 ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $posts as $id ) {
+		$post    = get_post( $id );
+		$content = preg_replace( '/\[endmark(\s[^\]]*)?\]/i', '[closing_mark]', $post->post_content );
+		$content = preg_replace( '#<!-- wp:endmark/endmark(\s+\{[^}]*\})?\s*/-->#', '<!-- wp:bismika/closing-mark /-->', $content );
+		if ( $content !== $post->post_content ) {
+			$journal->record_post( $id );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $id );
+			$n++;
+		}
+	}
 	return $n;
 }
 
@@ -185,6 +320,9 @@ function bismika_absorbed_take_over( $journal ) {
 		$journal->record_option( 'theme_mods_' . get_stylesheet() );
 		$copied = bismika_absorbed_copy_settings( $key );
 
+		/* 1b. Articles that name the add-on. */
+		$edited = bismika_absorbed_content( $key, $journal );
+
 		/* 2. Statistics table under the theme's name. */
 		$moved = false;
 		if ( $has_table ) {
@@ -209,6 +347,9 @@ function bismika_absorbed_take_over( $journal ) {
 				delete_option( $opt );
 			}
 		}
+		if ( is_multisite() && 'mark' === $key ) {
+			delete_site_option( 'endmark_network_settings' );
+		}
 		if ( $def['cron'] ) {
 			wp_clear_scheduled_hook( $def['cron'] );
 		}
@@ -225,6 +366,9 @@ function bismika_absorbed_take_over( $journal ) {
 		}
 		if ( $moved ) {
 			$parts[] = 'statistics kept';
+		}
+		if ( $edited ) {
+			$parts[] = sprintf( '%d articles updated', $edited );
 		}
 		if ( $files ) {
 			$parts[] = 'the separate plugin switched off';

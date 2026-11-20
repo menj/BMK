@@ -35,6 +35,7 @@ same release.
 | No empty or underused space: grids stretch cards to equal height, mobile hides extras | `home.css` |
 | Footnotes come from plugins; the theme only styles them | `single.css` (Footnotes section) |
 | No 301 redirects for renamed pages | Site Setup renames and moves on |
+| Every article closes with one mark (∎ by default), as in Renovatio | `inc/closing-mark.php` |
 
 ## 3. File map
 
@@ -67,13 +68,15 @@ BMK/
     start-here/        content.php, class-bismika-start-here.php, start-here.php
     site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php
     justify.php        justified article text (3.0.1)
+    closing-mark.php   closing mark after the last word, [closing_mark], bismika/closing-mark (3.0.1)
     citations/         settings.php (always loaded), citations.php (runtime), formats.php,
                        metadata.php, statistics.php, screen.php (3.0.1)
     compat/absorbed.php  detection of separate plugins the theme replaces, take-over, notice
   assets/css/          base, header, footer, overlay, home, single, archive, print, ads,
-                       blocks-arabic, editor, admin-options, citations, citations-editor
+                       blocks-arabic, editor, admin-options, citations, citations-editor,
+                       closing-mark
   assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js, citations.js,
-                       citations-block.js
+                       citations-block.js, closing-mark-block.js
   assets/fonts/        Bell MT (regular, bold), Montserrat (400/600/700), KFGQPC Hafs, Noto Naskh Arabic, Adobe Arabic
   assets/images/       bg-site.avif (tile), logo-header.avif, logo-circle-white.webp,
                        logo-circle-navy.webp, site-icon.png, book-cover.webp,
@@ -172,6 +175,7 @@ All keys and defaults are in `bismika_option_fields()`. Groups:
 - Articles: `bismika_show_related`, `bismika_related_count`, `bismika_show_post_nav`,
   `bismika_comment_policy_url`, `bismika_comment_note`
 - Articles, Text alignment: `bismika_justify_{on,scope,hyphens,desktop_only,broad,exclude}`
+- Articles, Closing mark: `bismika_mark_{on,post_types,type,symbol,custom,image,size,colour,gap,placement,selector,min_words,exclude_cats,exclude_tags,excluded,hide_mobile,schema,schema_type}`; post meta `_bismika_mark_off`
 - Citations: `bismika_cite_{auto,position,toggle,post_types,excluded,formats,switcher,et_al,exports,box_style,sharp,scheme,scholar,jsonld,og,stats,consent,cooldown,retention}`.
   `bismika_cite_settings()` maps them into the array the citation code reads
   (filter `bismika_cite_settings`).
@@ -192,7 +196,7 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_image_failed`, `bismika_setup_seen`. Cron hook
 `bismika_setup_images` on the `bismika_minute` schedule.
 
-Steps: absorbed, start_here, pages, menus, settings, stored_templates, categories,
+Steps: absorbed, closing_marks, start_here, pages, menus, settings, stored_templates, categories,
 tags, posts (details in `docs/upgrading.md`). Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
@@ -205,7 +209,7 @@ relationships and post meta match the snapshot taken before setup.
 ## 9a. Built-in features (3.0.1)
 
 `inc/compat/absorbed.php` is the one file that names the separate
-plugins the theme replaces (citations; justified text), their options,
+plugins the theme replaces (citations; justified text; closing mark), their options,
 table and cron hook. Detection: plugin constant, function or class on the
 request, and the plugin file name in `active_plugins` (site and network).
 While a plugin runs, `functions.php` skips the theme's `justify.php` or

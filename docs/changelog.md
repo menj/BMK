@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.1] - Citations and justified text built in - 2026-11-20
+## [3.0.1] - Citations, justified text and the closing mark built in - 2026-11-20
 
 ### Added
 
@@ -28,11 +28,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   Articles, Text alignment: justified paragraphs and list items with
   hyphenation and a ragged last line. Quotations, captions, tables,
   Arabic and the citation box keep their own alignment.
+- **Closing mark** (`inc/closing-mark.php`, `assets/css/closing-mark.css`,
+  `assets/js/closing-mark-block.js`). A sign after the last word of each
+  article, ∎ by default, in the accent colour of the current scheme. It
+  sits inside the last paragraph ahead of the notes and stays out of
+  lists, tables, quotations, code and SEO FAQ or HowTo blocks. Choice of
+  nine signs, your own sign, the site emblem or an image; placement at
+  the last paragraph, before the notes, after everything, or before a
+  named element; exclusions by category, tag, post ID and length; hide
+  on phones. Manual placement with `[closing_mark]` or the Closing mark
+  block; one mark per article however many are placed. Per article:
+  "Hide the closing mark" in the editor sidebar (`_bismika_mark_off`).
+  Settings in Theme Options, Articles, Closing mark.
+- **Site Setup step "closing_marks"**: the 176 articles that end with the
+  hand-placed `bismika-tombstone.png` image now carry `[closing_mark]`,
+  so every article closes the same way and none shows two marks.
 - **Site Setup step "Built-in features"** (`inc/compat/absorbed.php`).
   When the separate plugins that did these jobs are present, the step
   copies their settings into Theme Options, moves the citation statistics
   to the theme's table, removes their options and scheduled job, and
-  switches them off. New journal entries `table_renamed` and
+  switches them off. For the closing mark it also moves the per-article
+  switch and rewrites hand-placed shortcodes and blocks. New journal entries `table_renamed` and
   `plugin_deactivated` let Undo put every piece back. While such a plugin
   still runs, the matching theme feature waits and an admin notice points
   to Site Setup.

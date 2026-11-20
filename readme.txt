@@ -92,7 +92,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.1 =
-Citations and justified text are now part of the theme. Site Setup moves the settings of the separate plugins that did these jobs into Theme Options, keeps the citation statistics and switches those plugins off. Undo puts them back.
+Citations, justified text and the closing mark are now part of the theme. Site Setup moves the settings of the separate plugins that did these jobs into Theme Options, keeps the citation statistics and switches those plugins off. Undo puts them back.
 
 = 3.0.0 =
 Block theme rebuild. Back up first and keep the folder name BMK. Site Setup runs once on the first admin visit and can be undone in Appearance, Site Setup. See docs/upgrading.md.
@@ -164,6 +164,7 @@ See docs/changelog.md for the full version history.
 = 3.0.1 =
 * Citations built in: a citation box in twenty styles, six export files, [cite] and [cite_bibliography], the Citation block, Google Scholar, JSON-LD and Open Graph academic tags, and Citation Statistics.
 * Justified article text with hyphenation, set in Theme Options, Articles.
+* Closing mark after the last word of each article; the hand-placed tombstone images become the same mark.
 * Site Setup takes over from the separate plugins that did these jobs, with Undo.
 * Theme analytics steps aside when Site Kit places the Google tag.
 
