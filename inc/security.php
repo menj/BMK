@@ -2,16 +2,17 @@
 /**
  * inc/security.php — Malware suppression and plugin integrity checks.
  *
- * MUST be loaded before any other require in functions.php so the
- * option_active_plugins filter fires before WordPress requires plugin files.
+ * Loaded first in functions.php. A theme loads after every plugin, so the
+ * plugin layers clean the stored lists for the next request (see below).
  *
  * Three-layer defence:
  *
- *   Layer 1 — option_active_plugins filter (slug/path pattern blocklist)
- *             Prevents known malicious plugin slugs from ever loading.
+ *   Layer 1 — slug/path pattern blocklist, checked when the theme loads;
+ *             a match is removed from the stored active plugin lists.
  *             Catches re-installs of the same payload under the same name.
  *
- *   Layer 2 — Content-based file scan (obfuscation signature detection)
+ *   Layer 2 — Content-based file scan (obfuscation signature detection),
+ *             same removal
  *             Scans each active plugin's main file for the specific XOR/
  *             atob/new Function obfuscation pattern used by this dropper.
  *             Catches renames and repackaged variants that change folder name
@@ -20,7 +21,8 @@
  *   Layer 3 — wp_footer output buffer (last-resort contract address strip)
  *             Buffers wp_footer output and strips any <script> block containing
  *             the known Polygon contract address hard-coded into this dropper.
- *             Only fires if layers 1 and 2 are both bypassed.
+ *             Covers the request on which layers 1 and 2 first find a plugin,
+ *             and any variant they miss.
  *
  * Payload intelligence (decoded from wp-perf-analytics dropper, April 2026):
  *   - Injects a z-index:2147483647 full-screen iframe over the page
@@ -63,16 +65,25 @@ function bismika_security_iocs( $key ) {
 }
 
 /* =============================================================
-   LAYER 1 — SLUG / PATH PATTERN BLOCKLIST
-   Filters option_active_plugins before WordPress loads any plugin.
+   LAYERS 1 AND 2: REMOVE THE DROPPER FROM THE ACTIVE PLUGIN LISTS
+   3.0.1: WordPress loads every plugin before it loads the theme, so a
+   theme cannot stop a plugin running on the request in progress. Up to
+   3.0.0 these layers were an option_active_plugins filter (which only
+   hid the plugin from later reads, after it had run, and let it load
+   again on every request) and a plugins_loaded action (which never ran,
+   because that hook fires before the theme is included). They now run
+   when the theme loads and write the cleaned list back to the database,
+   so a matched plugin stops loading from the next request. Layer 3
+   covers the request in progress.
    ============================================================= */
 
-add_filter( 'option_active_plugins', 'bismika_suppress_malicious_plugins', 0 );
-add_filter( 'site_option_active_sitewide_plugins', 'bismika_suppress_malicious_sitewide_plugins', 0 );
+add_action( 'after_setup_theme', 'bismika_security_enforce', 0 );
 
 function bismika_malicious_plugin_slug_patterns() {
     return [
+        // Confirmed dropper: original folder name.
         'wp-perf-analytics',
+        // Rename patterns observed in the wild.
         'wp-analytics-suite',
         'wp-site-monitor',
         'wp-performance-monitor',
@@ -84,6 +95,7 @@ function bismika_malicious_plugin_slug_patterns() {
     ];
 }
 
+/** Layer 1: the plugin path matches a known dropper folder or file name. */
 function bismika_is_malicious_plugin_path( $plugin_path ) {
     $slug_patterns = bismika_malicious_plugin_slug_patterns();
     $regex = implode( '|', array_map( 'preg_quote', $slug_patterns, array_fill( 0, count( $slug_patterns ), '/' ) ) );
@@ -92,156 +104,118 @@ function bismika_is_malicious_plugin_path( $plugin_path ) {
 }
 
 /**
- * Strip known malicious plugin paths from the active plugins list.
+ * Layer 2: the plugin's main file carries every string of one signature set
+ * (see inc/data/dropper-iocs.json). Requiring the whole set keeps minified
+ * but honest plugins clear. Reads the first 64 KB only: the dropper's
+ * payload sits near the top.
  *
- * Patterns match on the plugin directory or file basename, case-insensitive.
- * Add new entries as new variants are discovered.
- *
- * @param  array|mixed $plugins Value from the option.
- * @return array
+ * @return int Signature set number (1-based), or 0.
  */
-function bismika_suppress_malicious_plugins( $plugins ) {
-    if ( ! is_array( $plugins ) ) {
-        return $plugins;
+function bismika_plugin_matches_dropper( $plugin_path ) {
+    $full_path = WP_PLUGIN_DIR . '/' . $plugin_path;
+    if ( ! is_file( $full_path ) || ! is_readable( $full_path ) ) {
+        return 0;
     }
-
-    /*
-     * Slug-based blocklist.
-     * Each entry is a regex fragment matched against the plugin path
-     * (e.g. "wp-perf-analytics/wp-perf-analytics.php").
-     * Use word-boundary or delimiter anchors where possible to avoid
-     * accidentally matching legitimate plugins.
-     */
-    $slug_patterns = [
-        // Confirmed dropper — original folder name
-        'wp-perf-analytics',
-
-        // Common dropper rename patterns observed in the wild
-        'wp-analytics-suite',
-        'wp-site-monitor',
-        'wp-performance-monitor',
-        'wp-perf-monitor',
-        'woo-perf-tracker',
-        'wp-stats-collector',
-        'wp-beacon',
-        'wp-page-analytics',
-    ];
-
-    $regex = implode( '|', array_map( 'preg_quote', $slug_patterns, array_fill( 0, count( $slug_patterns ), '/' ) ) );
-
-    $clean = [];
-    foreach ( $plugins as $plugin_path ) {
-        if ( bismika_is_malicious_plugin_path( $plugin_path ) ) {
-            $req_uri = isset( $_SERVER['REQUEST_URI'] )
-                ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) )
-                : '';
-            error_log(
-                '[Bismika Security] Layer 1 — Blocked plugin by slug: ' . $plugin_path
-                . ' on ' . $req_uri
-            );
-            bismika_security_set_alert(
-                'A known malicious plugin was blocked from loading: ' . $plugin_path . '.'
-            );
-            continue; // Drop it from the list.
+    $contents = file_get_contents( $full_path, false, null, 0, 65536 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+    if ( false === $contents || '' === $contents ) {
+        return 0;
+    }
+    foreach ( bismika_security_iocs( 'plugin_signature_sets' ) as $i => $signatures ) {
+        if ( ! is_array( $signatures ) || ! $signatures ) {
+            continue;
         }
-        $clean[] = $plugin_path;
-    }
-
-    return $clean;
-}
-
-function bismika_suppress_malicious_sitewide_plugins( $plugins ) {
-    if ( ! is_array( $plugins ) ) {
-        return $plugins;
-    }
-
-    foreach ( array_keys( $plugins ) as $plugin_path ) {
-        if ( bismika_is_malicious_plugin_path( $plugin_path ) ) {
-            error_log(
-                '[Bismika Security] Layer 1 - Blocked network plugin by slug: ' . $plugin_path
-            );
-            bismika_security_set_alert(
-                'A known malicious network-active plugin was blocked from loading: ' . $plugin_path . '.'
-            );
-            unset( $plugins[ $plugin_path ] );
+        foreach ( $signatures as $sig ) {
+            if ( false === strpos( $contents, (string) $sig ) ) {
+                continue 2;
+            }
         }
+        return $i + 1;
     }
-
-    return $plugins;
+    return 0;
 }
-
-
-/* =============================================================
-   LAYER 2 — CONTENT-BASED OBFUSCATION SIGNATURE SCAN
-   Runs after slug filtering. Inspects each remaining active plugin
-   file for the XOR+atob+new Function dropper pattern.
-   ============================================================= */
-
-add_action( 'plugins_loaded', 'bismika_scan_loaded_plugins', 0 );
 
 /**
- * After plugins have been resolved (but before most of them fire their
- * init hooks), scan each active plugin's main file for obfuscation
- * signatures matching the known dropper payload.
- *
- * If a match is found the plugin is immediately fatal-error'd out of
- * the current request and removed from the active_plugins option so it
- * won't load on subsequent requests either.
+ * Why a plugin must go, or '' when it may stay.
  */
-function bismika_scan_loaded_plugins() {
-    $active = (array) get_option( 'active_plugins', [] );
-    $plugins_dir = WP_PLUGIN_DIR;
+function bismika_plugin_block_reason( $plugin_path ) {
+    if ( bismika_is_malicious_plugin_path( $plugin_path ) ) {
+        return 'known dropper name';
+    }
+    $set = bismika_plugin_matches_dropper( $plugin_path );
+    return $set ? 'dropper code (signature set ' . $set . ')' : '';
+}
 
-    /*
-     * Content signatures — combinations that must ALL be present in the
-     * same file to trigger a block. Requiring multiple signatures together
-     * minimises false positives against legitimate obfuscated/minified code.
-     *
-     * Signatures derived from the decoded wp-perf-analytics dropper:
-     *   - atob() to base64-decode the payload blob
-     *   - XOR loop over charCodeAt (the deobfuscation step)
-     *   - new Function(  (executes the decoded payload as code)
-     *   - wp_footer      (injection point)
-     */
-    $signature_sets = bismika_security_iocs( 'plugin_signature_sets' );
+/**
+ * Check the active plugin lists and remove any dropper from them.
+ *
+ * The content check reads files, so it runs only when the lists or a listed
+ * plugin's main file changed since the last clean check (option
+ * bismika_security_plugin_sig holds a hash of paths, sizes and times). The
+ * name check is a regex and runs on every request, because the dropper puts
+ * itself back into the list.
+ */
+function bismika_security_enforce() {
+    $active   = get_option( 'active_plugins', [] );
+    $active   = is_array( $active ) ? array_values( $active ) : [];
+    $network  = is_multisite() ? get_site_option( 'active_sitewide_plugins', [] ) : [];
+    $network  = is_array( $network ) ? $network : [];
+    $all      = array_unique( array_merge( $active, array_keys( $network ) ) );
 
-    $to_deactivate = [];
+    $sig_parts = [];
+    foreach ( $all as $plugin_path ) {
+        $f = WP_PLUGIN_DIR . '/' . $plugin_path;
+        $sig_parts[] = $plugin_path . ':' . ( is_file( $f ) ? filesize( $f ) . ':' . filemtime( $f ) : '-' );
+    }
+    $sig           = md5( implode( '|', $sig_parts ) );
+    $content_check = get_option( 'bismika_security_plugin_sig' ) !== $sig;
 
-    foreach ( $active as $plugin_path ) {
-        $full_path = $plugins_dir . '/' . $plugin_path;
-        if ( ! file_exists( $full_path ) || ! is_readable( $full_path ) ) {
-            continue;
+    $blocked = [];
+    foreach ( $all as $plugin_path ) {
+        $reason = bismika_is_malicious_plugin_path( $plugin_path ) ? 'known dropper name' : '';
+        if ( '' === $reason && $content_check ) {
+            $reason = bismika_plugin_block_reason( $plugin_path );
         }
-
-        // Read only the first 64KB — dropper payloads are always near the top.
-        $contents = file_get_contents( $full_path, false, null, 0, 65536 );
-        if ( false === $contents ) {
-            continue;
-        }
-
-        foreach ( $signature_sets as $set_index => $signatures ) {
-            $all_found = true;
-            foreach ( $signatures as $sig ) {
-                if ( strpos( $contents, $sig ) === false ) {
-                    $all_found = false;
-                    break;
-                }
-            }
-            if ( $all_found ) {
-                error_log(
-                    '[Bismika Security] Layer 2 — Blocked plugin by content signature set '
-                    . ( $set_index + 1 ) . ': ' . $plugin_path
-                );
-                $to_deactivate[] = $plugin_path;
-                break; // One match is enough; no need to check other sets.
-            }
+        if ( '' !== $reason ) {
+            $blocked[ $plugin_path ] = $reason;
         }
     }
 
-    if ( ! empty( $to_deactivate ) ) {
-        // Remove from DB so it won't load next request either.
-        $updated = array_values( array_diff( $active, $to_deactivate ) );
-        update_option( 'active_plugins', $updated );
+    if ( $blocked ) {
+        $kept = array_values( array_diff( $active, array_keys( $blocked ) ) );
+        if ( $kept !== $active ) {
+            update_option( 'active_plugins', $kept );
+        }
+        if ( $network && array_intersect_key( $network, $blocked ) ) {
+            update_site_option( 'active_sitewide_plugins', array_diff_key( $network, $blocked ) );
+        }
+        $req_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+        $names   = [];
+        foreach ( $blocked as $plugin_path => $reason ) {
+            error_log( '[Bismika Security] Deactivated plugin (' . $reason . '): ' . $plugin_path . ' on ' . $req_uri ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+            $names[] = $plugin_path . ' (' . $reason . ')';
+        }
+        bismika_security_set_alert(
+            'A malicious plugin was deactivated: ' . implode( ', ', $names ) . '. It may have run once on the request that found it. Delete its folder from wp-content/plugins/.'
+        );
+        if ( function_exists( 'bismika_wps_record' ) ) {
+            $events = [];
+            foreach ( $blocked as $plugin_path => $reason ) {
+                $events[] = [ 'plugin', 'wp-content/plugins/' . $plugin_path, 'Deactivated by the theme: ' . $reason ];
+            }
+            bismika_wps_record( $events );
+        }
+        // Lists changed: hash the cleaned state so the next request skips the file reads.
+        $content_check = true;
+        $sig_parts     = [];
+        foreach ( array_diff( $all, array_keys( $blocked ) ) as $plugin_path ) {
+            $f = WP_PLUGIN_DIR . '/' . $plugin_path;
+            $sig_parts[] = $plugin_path . ':' . ( is_file( $f ) ? filesize( $f ) . ':' . filemtime( $f ) : '-' );
+        }
+        $sig = md5( implode( '|', $sig_parts ) );
+    }
+
+    if ( $content_check ) {
+        update_option( 'bismika_security_plugin_sig', $sig, false );
     }
 }
 
@@ -357,31 +331,3 @@ function bismika_security_admin_notice() {
 function bismika_security_set_alert( $message ) {
     set_transient( 'bismika_security_alert', $message, HOUR_IN_SECONDS );
 }
-
-
-/* =============================================================
-   WIRE UP ALERTS — hook into the filter/action callbacks above
-   ============================================================= */
-
-// Augment the slug filter to also set the admin alert.
-add_filter( 'option_active_plugins', function( $plugins ) {
-    if ( ! is_array( $plugins ) ) return $plugins;
-
-    $slug_patterns = [
-        'wp-perf-analytics', 'wp-analytics-suite', 'wp-site-monitor',
-        'wp-performance-monitor', 'wp-perf-monitor', 'woo-perf-tracker',
-        'wp-stats-collector', 'wp-beacon', 'wp-page-analytics',
-    ];
-    $regex = implode( '|', array_map( 'preg_quote', $slug_patterns,
-                       array_fill( 0, count( $slug_patterns ), '/' ) ) );
-
-    foreach ( $plugins as $p ) {
-        if ( preg_match( '/' . $regex . '/i', $p ) ) {
-            bismika_security_set_alert(
-                'A known malicious plugin was blocked from loading: ' . esc_html( $p ) . '.'
-            );
-            break;
-        }
-    }
-    return $plugins;
-}, 1 ); // Priority 1 — runs after the block filter at priority 0, before other code.

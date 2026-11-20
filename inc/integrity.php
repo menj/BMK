@@ -454,7 +454,7 @@ function bismika_wps_url() {
 
 /** Severity in WP Perf Shield's terms for one finding. */
 function bismika_wps_severity( array $f ) {
-	if ( in_array( $f[0], array( 'folder', 'option' ), true ) ) {
+	if ( in_array( $f[0], array( 'folder', 'option', 'plugin' ), true ) ) {
 		return 'critical';
 	}
 	if ( 'user' === $f[0] || 'theme' === $f[0] ) {

@@ -204,6 +204,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   still runs, the matching theme feature waits and an admin notice points
   to Site Setup.
 
+### Fixed
+
+- **Malicious plugin blocking now works** (`inc/security.php`). WordPress
+  loads every plugin before the theme, so the two plugin layers never
+  stopped anything. Layer 1 hid a matched plugin from later reads of the
+  plugin list after it had already run, and it loaded again on every
+  request; Layer 2 hooked `plugins_loaded`, which fires before the theme
+  is included, so it never ran. Both now run when the theme loads and
+  write the cleaned list back to the database, site and network, so a
+  matched plugin runs at most once: on the request that finds it. If the
+  dropper writes itself back into the list, the next request removes it
+  again. The file check reads plugin files only when the list or a plugin
+  file changes. Each removal raises the admin alert and, with WP Perf
+  Shield active, a critical entry in its event log. Tested on a copy
+  with the dropper's name, a renamed copy carrying its code and an
+  honest plugin: the first two ran once and stopped, the third kept
+  loading.
+
 ### Changed
 
 - The automatic citation box skips an article that already places its
