@@ -50,7 +50,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   colours, menus or wording change. Each page carries a pool of lines aimed
   at Christian doctrine and at the polemicists the site answers (David Wood,
   Sam Shamoun, Robert Spencer, Ali Sina, Answering Islam, Jihad Watch, Nabeel
-  Qureshi's public claims); `assets/js/notice.js` picks one at random on
+  Qureshi's public claims, Silas, Jochen Katz); `assets/js/notice.js` picks one at random on
   every visit, and PHP picks one for the live 404 when scripts are off. The
   wording set in Theme Options joins the pool; filter `bismika_notice_quips`
   adds more.
@@ -58,6 +58,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   set to 0 (3,060 warnings in one month), a PHP memory limit below 256 MB
   (21 out-of-memory fatals at 128 MB on 19 October), and whether the notice
   pages are in place.
+- **Infection check** (`inc/integrity.php`, `integrity.json`). Read-only.
+  The live database of 20 November 2026 holds the attacker's own map
+  (option `_track_a764e5`) and timer (`_sched_b5ee73`): an include line in
+  this theme's functions.php for `wp-200f4d.php`, a must-use plugin
+  `wp-787c07.php`, droppers inside starter-render-booster, wp-perf-shield
+  and view-transitions, a copy inside abstract-box, and `wp-df89a7.php`
+  with its own `.htaccess` in uploads. Site Health turns critical and
+  administrators see a notice while any of these remain, or while the theme
+  folder holds a PHP file the release did not ship (checked against
+  `integrity.json`, the hash of every shipped file). Nothing is deleted
+  automatically.
 - **Thirteen new articles, as drafts** (`seed/posts.json`, IDs 3000001 to
   3000013). Written from discussions on the old Bismika Allahuma forum
   and dated to the original forum posts (2003 to 2009): the Buddhist

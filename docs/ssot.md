@@ -74,6 +74,7 @@ BMK/
     citations/         settings.php (always loaded), citations.php (runtime), formats.php,
                        metadata.php, statistics.php, screen.php (3.0.1)
     compat/absorbed.php  detection of separate plugins the theme replaces, take-over, notice
+    integrity.php      read-only check for the 2026 infection, Site Health (3.0.1)
     notices/notices.php  branded 404/400/401/403/500/502/503 pages, drop-ins, .htaccess, Site Health (3.0.1)
   assets/css/          base, header, footer, overlay, kapitan (mosque ornament), home, single, archive, print, ads,
                        blocks-arabic, editor, admin-options, citations, citations-editor,
@@ -246,6 +247,18 @@ plus the Theme Options wording; all are in the markup as `[data-quip]`,
 `assets/js/notice.js` shows one at random and makes its heading the h1.
 Site Health tests: `bismika_session_gc`, `bismika_memory`, `bismika_notices`.
 
+## 9d. Integrity check (3.0.1)
+
+`inc/integrity.php`, read-only. `bismika_integrity_scan()` (transient
+`bismika_integrity`, one hour): theme PHP files absent from or different to
+`integrity.json`; options matching `^_(track|sched)_[0-9a-f]{6}$` and the
+wp-content paths inside them; known patterns (`mu-plugins/wp-*.php`,
+`plugins/*/wp-??????.php`, `plugins/*/includes/wp-??????.php`,
+`themes/*/wp-??????.php`, PHP in uploads, the include line in any
+functions.php). Site Health test `bismika_integrity` (critical) and an
+admin notice. Regenerate `integrity.json` with every release
+(`tools/manifest.py` in the build workspace).
+
 ## 9a. Built-in features (3.0.1)
 
 `inc/compat/absorbed.php` is the one file that names the separate
@@ -292,4 +305,4 @@ transliteration and translation on first use.
 2. `docs/changelog.md`, `docs/upgrading.md`, `readme.txt`, this file.
 3. `php -l` on every PHP file; Site Editor shows no invalid blocks.
 4. Screens at 1440, 820 and 390 pixels: home, article, subject, guide, search.
-5. Package as `BMK-{version}.zip` containing the folder `BMK/`.
+5. Regenerate `integrity.json`, then package as `BMK-{version}.zip` containing the folder `BMK/`.

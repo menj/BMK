@@ -68,4 +68,5 @@ add_action( 'after_setup_theme', function () {
 /* First-visit site setup and reader guides (3.0.0) */
 require BISMIKA_DIR . '/inc/start-here/start-here.php';
 require BISMIKA_DIR . '/inc/site-setup/site-setup.php';
+require BISMIKA_DIR . '/inc/integrity.php';               // Read-only check for the 2026 infection (3.0.1).
 require BISMIKA_DIR . '/inc/notices/notices.php';         // Branded 404, 500, 503 and server error pages (3.0.1).
