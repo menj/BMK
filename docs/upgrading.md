@@ -7,7 +7,9 @@
 Site Setup's new first step, "seed", reads the JSON files in the theme's
 `seed/` folder and adds what the site lacks. On bismikaallahuma.org that
 means the three January 2026 articles the live database does not hold,
-and the text of the six pages that went blank in October 2026. Image
+and the text of the six pages that went blank in October 2026. It also adds
+thirteen new articles written from the old forum's discussions, as
+drafts for review in Posts, Drafts. Image
 records wait until their files are in the uploads folder. The folder is
 deleted afterwards and the step never runs again.
 

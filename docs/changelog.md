@@ -32,6 +32,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   script, event handler, hidden block or spam link remains; the only
   script left is one article's FAQ structured data. Pages that lost their
   titles as well as their text in October 2026 get both back.
+- **Thirteen new articles, as drafts** (`seed/posts.json`, IDs 3000001 to
+  3000013). Written from discussions on the old Bismika Allahuma forum
+  and dated to the original forum posts (2003 to 2009): the Buddhist
+  case against the Prophet, the two conquests of Jerusalem, the Qur'anic
+  oath, Matthew 11:19, the Trinity water analogy, the prostrating sun,
+  the Bible-borrowing theory, the hadith of the fly, Matthew 19:12,
+  Josephus and Qur'an 4:157, the Gospel of Barnabas, the case against the
+  Sunnah, and Jesus and Mary in the Qur'an. Each runs 1,500 words or more
+  with numbered footnotes (the editor's own footnotes, so they need no
+  plugin). The three that grew out of threads A. Rafee started carry his
+  name as guest author and cite the essays he shared. They arrive as
+  drafts for review; nothing is published. 70 new tags come with them.
 - **Site Setup step "spam"**: casino and betting spam posts planted in
   2026 (in any state, the trash included) and the page-speed records
   (`od_url_metrics`) kept for their addresses are deleted for good. The

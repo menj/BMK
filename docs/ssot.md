@@ -220,6 +220,9 @@ pages by slug and type, images by uploads-relative file, comments only for
 posts the import created, menus by slug. Original IDs are kept where free.
 Options: `bismika_seed_done` (never re-run), `bismika_seed_media_pending`
 (image records waiting for files). Not journaled: seeded content stays.
+Forum-derived articles: IDs 3000001-3000013, status draft, core
+footnotes (post meta `footnotes` plus the `core/footnotes` block), new
+tags 3100001 and up, `guest-author` "A. Rafee" on three of them.
 
 ## 9a. Built-in features (3.0.1)
 
