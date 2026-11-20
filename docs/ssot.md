@@ -255,7 +255,9 @@ Site Health tests: `bismika_session_gc`, `bismika_memory`, `bismika_notices`.
 wp-content paths inside them; known patterns (`mu-plugins/wp-*.php`,
 `plugins/*/wp-??????.php`, `plugins/*/includes/wp-??????.php`,
 `themes/*/wp-??????.php`, PHP in uploads, the include line in any
-functions.php). Site Health test `bismika_integrity` (critical) and an
+functions.php), theme folders ending in `-` or `_` plus a ten-digit
+timestamp, and PHP files under themes, plugins, mu-plugins and uploads
+whose first line is `<!--xxxxxxxx-->` or that name Tiny File Manager. Site Health test `bismika_integrity` (critical) and an
 admin notice. Regenerate `integrity.json` with every release
 (`tools/manifest.py` in the build workspace).
 
