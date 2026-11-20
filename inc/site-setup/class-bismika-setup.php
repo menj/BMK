@@ -124,7 +124,7 @@ class Bismika_Setup {
 		$labels = array(
 			'articles'       => array( 'Articles', '%d articles added' ),
 			'pages'          => array( 'Pages', '%d pages added' ),
-			'restored'       => array( 'Pages', '%d pages that had lost their text have it back' ),
+			'restored'       => array( 'Pages', '%d pages that had lost their title and text have them back' ),
 			'categories'     => array( 'Subjects', '%d categories added' ),
 			'tags'           => array( 'Tags', '%d tags added' ),
 			'images'         => array( 'Images', '%d image records added' ),

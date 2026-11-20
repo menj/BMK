@@ -6,7 +6,7 @@
  * Runs once, as the first Site Setup step. It adds only what the site lacks:
  * a category, tag, article, page, image, comment or menu already present
  * (matched by its address name, its file, or its date and author) stays as
- * it is. Pages that exist with no text receive their text. When the import
+ * it is. Pages that exist with no title or text receive them. When the import
  * succeeds the seed/ folder is deleted and the option bismika_seed_done
  * keeps it from running again, even if a later theme update brings the
  * folder back. Seeded content stays; Undo leaves it in place.
@@ -217,9 +217,16 @@ class Bismika_Seed {
 			$have = $this->existing( $p['slug'], $p['type'] );
 			if ( $have ) {
 				$this->map['post'][ $p['id'] ] = $have;
-				/* A page that lost its text gets it back. */
+				/* A page that lost its title or text gets them back. */
+				$fix = array();
 				if ( '' === trim( (string) get_post_field( 'post_content', $have ) ) && '' !== trim( (string) $p['content'] ) ) {
-					wp_update_post( wp_slash( array( 'ID' => $have, 'post_content' => $p['content'] ) ) );
+					$fix['post_content'] = $p['content'];
+				}
+				if ( '' === trim( (string) get_post_field( 'post_title', $have ) ) && '' !== trim( (string) $p['title'] ) ) {
+					$fix['post_title'] = $p['title'];
+				}
+				if ( $fix ) {
+					wp_update_post( wp_slash( array( 'ID' => $have ) + $fix ) );
 					$this->bump( 'restored' );
 				}
 				continue;

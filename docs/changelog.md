@@ -16,7 +16,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   ("Christian Origins and Islam in Malaysia", with its five comments) held
   only in the old 2005-2009 database: 356 articles (the newest,
   "Did al-Zuṭṭ Ride Muhammad?", 21 January 2026), 6 pages, 38 categories,
-  862 tags, 213 image records, 1,273 approved comments and 3 menus. No
+  862 tags, 213 image records, 1,272 approved comments and 3 menus. No
   users, passwords, email or IP addresses; email and IP addresses typed
   inside comments read "[email removed]" and "[address removed]". Site
   Setup's first step imports only what the site lacks, gives pages that
@@ -24,6 +24,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   yet in the uploads folder (checked hourly), then deletes the seed folder
   and sets `bismika_seed_done` so it never runs twice. Seeded content
   stays when Undo runs. On a fresh site the import took 17 seconds.
+  Cleaned and scanned before release: a hidden betting link injected into
+  the Privacy Policy (an off-screen block linking to a Somali betting
+  site), an old Google Ads conversion script on the For Muslims page and
+  one advertising comment are removed; three Flash YouTube players become
+  YouTube embeds and two dead Google Video players become a note. No
+  script, event handler, hidden block or spam link remains; the only
+  script left is one article's FAQ structured data. Pages that lost their
+  titles as well as their text in October 2026 get both back.
 - **Site Setup step "spam"**: casino and betting spam posts planted in
   2026 (in any state, the trash included) and the page-speed records
   (`od_url_metrics`) kept for their addresses are deleted for good. The
