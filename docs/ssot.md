@@ -201,7 +201,7 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_image_failed`, `bismika_setup_seen`. Cron hook
 `bismika_setup_images` on the `bismika_minute` schedule.
 
-Steps: absorbed, closing_marks, start_here, pages, menus, settings, stored_templates, categories,
+Steps: seed, absorbed, closing_marks, start_here, pages, menus, settings, stored_templates, categories,
 tags, links, posts (details in `docs/upgrading.md`). Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
@@ -210,6 +210,16 @@ term_created, table_renamed, plugin_deactivated. Undo order: restore options, me
 posts and terms; restore post fields (template meta lifted for the save).
 Verified on a copy of the live export: after Undo, posts, terms, term
 relationships and post meta match the snapshot taken before setup.
+
+## 9b. Content seed (3.0.1)
+
+`seed/` holds manifest.json, terms.json, media.json, posts.json,
+pages.json, comments.json and menus.json, built from the live database
+and the earlier export. Matching: terms by slug and taxonomy, posts and
+pages by slug and type, images by uploads-relative file, comments only for
+posts the import created, menus by slug. Original IDs are kept where free.
+Options: `bismika_seed_done` (never re-run), `bismika_seed_media_pending`
+(image records waiting for files). Not journaled: seeded content stays.
 
 ## 9a. Built-in features (3.0.1)
 

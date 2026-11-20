@@ -3,6 +3,7 @@
  * inc/site-setup/class-bismika-setup.php: the first-visit reorganisation.
  *
  * Steps, in order:
+ *   seed              content from the theme's seed/ folder, only what the site lacks
  *   absorbed          settings of add-ons the theme now replaces, then the add-ons off
  *   closing_marks     hand-placed tombstone images become the theme's closing mark
  *   links             broken images, old internal addresses and dead outside links repaired
@@ -37,7 +38,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'posts' );
+	const STEPS = array( 'seed', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'posts' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -74,6 +75,40 @@ class Bismika_Setup {
 	}
 
 	/* ---------------------------------------------------------------- */
+
+	/** Content from the seed folder: only what the site lacks. Not undone. */
+	private static function seed() {
+		if ( ! Bismika_Seed::available() ) {
+			return;
+		}
+		$seed = new Bismika_Seed();
+		if ( ! $seed->run() ) {
+			self::row( 'Content', 'Seed', 'The seed files could not be read; nothing was imported' );
+			return;
+		}
+		$labels = array(
+			'articles'       => array( 'Articles', '%d articles added' ),
+			'pages'          => array( 'Pages', '%d pages added' ),
+			'restored'       => array( 'Pages', '%d pages that had lost their text have it back' ),
+			'categories'     => array( 'Subjects', '%d categories added' ),
+			'tags'           => array( 'Tags', '%d tags added' ),
+			'images'         => array( 'Images', '%d image records added' ),
+			'images_waiting' => array( 'Images', '%d image records wait for their files in the uploads folder' ),
+			'comments'       => array( 'Comments', '%d comments added' ),
+			'menus'          => array( 'Menus', '%d menus added' ),
+		);
+		$any = false;
+		foreach ( $labels as $k => $l ) {
+			if ( ! empty( $seed->counts[ $k ] ) ) {
+				self::row( 'Content', $l[0], sprintf( $l[1], $seed->counts[ $k ] ) );
+				$any = true;
+			}
+		}
+		if ( ! $any ) {
+			self::row( 'Content', 'Seed', 'The site already holds every item in the seed; nothing was added' );
+		}
+		self::row( 'Content', 'Seed folder', 'Removed after the import; the import does not run again' );
+	}
 
 	/**
 	 * Articles that end with the old hand-placed tombstone image take the

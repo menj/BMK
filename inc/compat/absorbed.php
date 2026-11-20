@@ -40,6 +40,7 @@ function bismika_absorbed_definitions() {
 				return defined( 'CITEPRESS_VERSION' ) || function_exists( 'citepress_display_citation' );
 			},
 			'options'  => array( 'citepress_setting', 'citepress_db_version' ),
+			'prefix'   => 'citepress_',
 			'table'    => 'citepress_analytics',
 			'cron'     => 'citepress_daily_purge_event',
 		),
@@ -50,6 +51,7 @@ function bismika_absorbed_definitions() {
 				return class_exists( 'AutoJustifyContent', false );
 			},
 			'options'  => array( 'ajc_enabled', 'ajc_scope', 'ajc_hyphen', 'ajc_mobile', 'ajc_fallback', 'ajc_exclude' ),
+			'prefix'   => 'ajc_',
 			'table'    => '',
 			'cron'     => '',
 		),
@@ -59,6 +61,7 @@ function bismika_absorbed_definitions() {
 			'loaded'   => static function () {
 				return class_exists( 'Endmark_Plugin', false ) || defined( 'ENDMARK_PLUGIN_FILE' );
 			},
+			'prefix'   => 'endmark_',
 			'options'  => array( 'endmark_settings', 'endmark_network_settings', 'endmark_presets', 'endmark_version', 'endmark_type', 'endmark_symbol', 'endmark_image', 'endmark_where' ),
 			'table'    => '',
 			'cron'     => '',
@@ -199,8 +202,8 @@ function bismika_absorbed_copy_settings( $key ) {
 		if ( isset( $old['post_types'] ) ) {
 			$set( 'bismika_mark_post_types', (array) $old['post_types'] );
 		}
-		/* An image of the site's own stays; a plain sign gives way to the Bismika seal. The sign is kept for the "A sign" choice. */
-		$set( 'bismika_mark_type', isset( $old['type'] ) && 'image' === $old['type'] && ! empty( $old['image_url'] ) ? 'image' : 'seal' );
+		/* The Bismika seal, drawn from the site's emblem and old tombstone, replaces the old mark. The old sign and image stay saved under "A sign" and "An image of my own". */
+		$set( 'bismika_mark_type', 'seal' );
 		if ( isset( $old['symbol'] ) && '' !== trim( (string) $old['symbol'] ) ) {
 			$sign = trim( (string) $old['symbol'] );
 			if ( array_key_exists( $sign, bismika_mark_symbols() ) ) {
@@ -309,6 +312,9 @@ function bismika_absorbed_take_over( $journal ) {
 				$has_data = true;
 			}
 		}
+		if ( ! $has_data && ! empty( $def['prefix'] ) ) {
+			$has_data = (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1", $wpdb->esc_like( $def['prefix'] ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
 		$old_table = $def['table'] ? $wpdb->prefix . $def['table'] : '';
 		$has_table = $old_table && $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $old_table ) ) ) === $old_table; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		if ( ! $files && ! $has_data && ! $has_table ) {
@@ -340,7 +346,12 @@ function bismika_absorbed_take_over( $journal ) {
 		}
 
 		/* 3. Its options and scheduled job go. */
-		foreach ( $def['options'] as $opt ) {
+		$opts = $def['options'];
+		if ( ! empty( $def['prefix'] ) ) {
+			/* Later releases of the add-on stored more settings under the same prefix. */
+			$opts = array_unique( array_merge( $opts, $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $def['prefix'] ) . '%' ) ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+		foreach ( $opts as $opt ) {
 			if ( false !== get_option( $opt, false ) ) {
 				$journal->record_option( $opt );
 				delete_option( $opt );

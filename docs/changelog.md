@@ -10,6 +10,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Content seed** (`seed/*.json`, `inc/site-setup/class-bismika-seed.php`).
+  Built from the live database of 20 November 2026 plus three January 2026
+  articles held only in the earlier site export: 355 articles (the newest,
+  "Did al-Zuṭṭ Ride Muhammad?", 21 January 2026), 6 pages, 38 categories,
+  862 tags, 213 image records, 1,268 approved comments and 3 menus. No
+  users, passwords, email or IP addresses; email and IP addresses typed
+  inside comments read "[email removed]" and "[address removed]". Site
+  Setup's first step imports only what the site lacks, gives pages that
+  lost their text their text back, waits for image files that are not
+  yet in the uploads folder (checked hourly), then deletes the seed folder
+  and sets `bismika_seed_done` so it never runs twice. Seeded content
+  stays when Undo runs. On a fresh site the import took 17 seconds.
 - **The Masjid Kapitan Keling as the design source** (`assets/css/kapitan.css`,
   `assets/images/motifs/`). The mosque in George Town gives the theme its
   ornament, laid over the approved layout:
@@ -85,7 +97,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   When the separate plugins that did these jobs are present, the step
   copies their settings into Theme Options, moves the citation statistics
   to the theme's table, removes their options and scheduled job, and
-  switches them off. For the closing mark it also moves the per-article
+  switches them off. Every option under the add-on's prefix goes, which
+  covers the extra settings later releases stored. For the closing mark it also moves the per-article
   switch and rewrites hand-placed shortcodes and blocks. New journal entries `table_renamed` and
   `plugin_deactivated` let Undo put every piece back. While such a plugin
   still runs, the matching theme feature waits and an admin notice points

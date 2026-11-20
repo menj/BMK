@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "source": "bismikaallahuma.org database of 2026-11-20, with three articles from January 2026 held only in the earlier site export",
+ "generated": "2026-11-20T10:30:35Z",
+ "latest_article": "2026-01-21 12:34:47",
+ "counts": {
+  "terms": 900,
+  "posts": 355,
+  "pages": 6,
+  "media": 213,
+  "comments": 1268,
+  "menus": 3
+ },
+ "files": [
+  "terms.json",
+  "media.json",
+  "posts.json",
+  "pages.json",
+  "comments.json",
+  "menus.json"
+ ],
+ "excluded": "users, passwords, email and IP addresses, user agents, revisions, trash, plugin caches"
+}
