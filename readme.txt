@@ -164,7 +164,9 @@ See docs/changelog.md for the full version history.
 = 3.0.1 =
 * Citations built in: a citation box in twenty styles, six export files, [cite] and [cite_bibliography], the Citation block, Google Scholar, JSON-LD and Open Graph academic tags, and Citation Statistics.
 * Justified article text with hyphenation, set in Theme Options, Articles.
-* Closing mark after the last word of each article; the hand-placed tombstone images become the same mark.
+* Closing mark after the last word of each article: the Bismika seal, drawn for this site. The hand-placed tombstone images become the same mark.
+* Site Setup repairs broken images, links to old addresses and dead outside sources (Internet Archive copies), with Undo.
+* No shortlink in the page head; images without alt text take the Media Library description.
 * Site Setup takes over from the separate plugins that did these jobs, with Undo.
 * Theme analytics steps aside when Site Kit places the Google tag.
 

@@ -199,9 +199,8 @@ function bismika_absorbed_copy_settings( $key ) {
 		if ( isset( $old['post_types'] ) ) {
 			$set( 'bismika_mark_post_types', (array) $old['post_types'] );
 		}
-		if ( isset( $old['type'] ) ) {
-			$set( 'bismika_mark_type', 'image' === $old['type'] ? 'image' : 'symbol' );
-		}
+		/* An image of the site's own stays; a plain sign gives way to the Bismika seal. The sign is kept for the "A sign" choice. */
+		$set( 'bismika_mark_type', isset( $old['type'] ) && 'image' === $old['type'] && ! empty( $old['image_url'] ) ? 'image' : 'seal' );
 		if ( isset( $old['symbol'] ) && '' !== trim( (string) $old['symbol'] ) ) {
 			$sign = trim( (string) $old['symbol'] );
 			if ( array_key_exists( $sign, bismika_mark_symbols() ) ) {

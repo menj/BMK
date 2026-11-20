@@ -35,7 +35,7 @@ same release.
 | No empty or underused space: grids stretch cards to equal height, mobile hides extras | `home.css` |
 | Footnotes come from plugins; the theme only styles them | `single.css` (Footnotes section) |
 | No 301 redirects for renamed pages | Site Setup renames and moves on |
-| Every article closes with one mark (∎ by default), as in Renovatio | `inc/closing-mark.php` |
+| Every article closes with one mark, the Bismika seal (∎ inside an eight-point star), as in Renovatio | `inc/closing-mark.php`, `assets/images/closing-mark.svg` |
 
 ## 3. File map
 
@@ -66,7 +66,8 @@ BMK/
     head.php           analytics, head code, canonical, meta description, Open Graph
     arabic-fonts.php, glossary-linker.php, feed-redirector.php   carried from 2.x
     start-here/        content.php, class-bismika-start-here.php, start-here.php
-    site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php
+    site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php,
+                       repairs.php and dead-links.php (step "links", 3.0.1)
     justify.php        justified article text (3.0.1)
     closing-mark.php   closing mark after the last word, [closing_mark], bismika/closing-mark (3.0.1)
     citations/         settings.php (always loaded), citations.php (runtime), formats.php,
@@ -197,7 +198,7 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_images` on the `bismika_minute` schedule.
 
 Steps: absorbed, closing_marks, start_here, pages, menus, settings, stored_templates, categories,
-tags, posts (details in `docs/upgrading.md`). Content decisions live in
+tags, links, posts (details in `docs/upgrading.md`). Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
 Journal entries: option, meta, post, term, term_deleted, post_created,

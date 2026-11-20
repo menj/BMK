@@ -9,7 +9,8 @@
 	var el = wp.element.createElement;
 	var __ = wp.i18n.__;
 	var useBlockProps = wp.blockEditor.useBlockProps;
-	var sign = ( window.bismikaMark && window.bismikaMark.sign ) || '∎';
+	var data = window.bismikaMark || {};
+	var sign = data.sign || '\u220E';
 
 	wp.blocks.registerBlockType( 'bismika/closing-mark', {
 		apiVersion: 3,
@@ -20,7 +21,11 @@
 		keywords: [ __( 'end', 'bismika' ), __( 'tombstone', 'bismika' ), __( 'finis', 'bismika' ) ],
 		supports: { html: false, multiple: false, reusable: false },
 		edit: function () {
-			return el( 'p', useBlockProps( { style: { textAlign: 'right', color: 'var(--wp--preset--color--bismika-accent, #4267b2)' } } ), sign );
+			var props = useBlockProps( { style: { textAlign: 'right', color: 'var(--wp--preset--color--bismika-accent, #4267b2)' } } );
+			if ( data.seal ) {
+				return el( 'p', Object.assign( {}, props, { dangerouslySetInnerHTML: { __html: data.seal } } ) );
+			}
+			return el( 'p', props, sign );
 		},
 		save: function () {
 			return null;

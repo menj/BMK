@@ -5,6 +5,7 @@
  * Steps, in order:
  *   absorbed          settings of add-ons the theme now replaces, then the add-ons off
  *   closing_marks     hand-placed tombstone images become the theme's closing mark
+ *   links             broken images, old internal addresses and dead outside links repaired
  *   start_here        starter tags, reader guides, old /for-muslims/ renamed
  *   pages             orphaned page templates reset, Sitemap page, privacy page
  *   menus             wp_navigation menus for the masthead and footer
@@ -36,7 +37,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'posts' );
+	const STEPS = array( 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'posts' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -101,6 +102,40 @@ class Bismika_Setup {
 		}
 		if ( $n ) {
 			self::row( 'Closing mark', 'Hand-placed tombstone images', sprintf( '%d articles now end with the closing mark from Theme Options', $n ) );
+		}
+	}
+
+	/** Broken images, internal links to old addresses, dead outside links. */
+	private static function links() {
+		global $wpdb;
+		require_once __DIR__ . '/repairs.php';
+		$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','draft','pending','private','future')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$stats = array();
+		$posts = 0;
+		foreach ( $ids as $id ) {
+			$post    = get_post( $id );
+			$content = bismika_repair_content( $post->post_content, $post, $stats );
+			if ( $content !== $post->post_content ) {
+				self::$journal->record_post( $id );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$posts++;
+			}
+		}
+		$labels = array(
+			'proxy'    => array( 'Broken images', 'images moved off the old Jetpack image proxy' ),
+			'moved'    => array( 'Old addresses', 'links to old addresses now point straight at the article' ),
+			'own'      => array( 'Site address', 'links and images to this site now use its current address' ),
+			'archived' => array( 'Dead outside links', 'dead outside links now open the Internet Archive copy' ),
+			'slip'     => array( 'Typing slips', 'outside links with typing slips corrected' ),
+		);
+		foreach ( $labels as $k => $label ) {
+			if ( ! empty( $stats[ $k ] ) ) {
+				self::row( 'Links and images', $label[0], sprintf( '%d %s', $stats[ $k ], $label[1] ) );
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Links and images', 'Articles', sprintf( '%d articles repaired', $posts ) );
 		}
 	}
 

@@ -250,3 +250,14 @@ add_filter( 'the_content', function( $content ) {
         $content
     );
 }, 15 );
+
+/*
+ * No shortlink. The ?p= address it prints answers with a redirect, which
+ * site crawlers report on every article. The article's own address is the
+ * canonical one.
+ *
+ * @since 3.0.1
+ */
+remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
+remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
+

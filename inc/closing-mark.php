@@ -21,11 +21,21 @@ defined( 'ABSPATH' ) || exit;
 const BISMIKA_MARK_META  = BISMIKA_MARK_META_KEY;
 const BISMIKA_MARK_TOKEN = '<!-- bismika:mark -->';
 
+/**
+ * The Bismika seal: the closing square of print set inside an eight-point
+ * star, drawn for this site. Takes the text colour of the mark.
+ */
+function bismika_mark_seal_svg() {
+	return '<svg class="bismika-mark__seal" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" fill-rule="evenodd" focusable="false" aria-hidden="true"><path d="M12 0.5L15.37 3.87L20.13 3.87L20.13 8.63L23.5 12L20.13 15.37L20.13 20.13L15.37 20.13L12 23.5L8.63 20.13L3.87 20.13L3.87 15.37L0.5 12L3.87 8.63L3.87 3.87L8.63 3.87ZM9.24 5.35L5.35 9.24L5.35 14.76L9.24 18.65L14.76 18.65L18.65 14.76L18.65 9.24L14.76 5.35ZM8.9 8.9L15.1 8.9L15.1 15.1L8.9 15.1Z"/></svg>';
+}
+
 /** The sign or image markup, wrapped and tagged so it is never placed twice. */
 function bismika_mark_html() {
 	$type  = bismika_opt( 'bismika_mark_type' );
 	$inner = '';
-	if ( 'logo' === $type ) {
+	if ( 'seal' === $type ) {
+		$inner = bismika_mark_seal_svg();
+	} elseif ( 'logo' === $type ) {
 		$inner = '<img class="bismika-mark__img" src="' . esc_url( BISMIKA_LOGO_NAVY_URL ) . '" alt="" width="16" height="16" loading="lazy" decoding="async">';
 	} elseif ( 'image' === $type && bismika_opt( 'bismika_mark_image' ) ) {
 		$size  = (int) bismika_opt( 'bismika_mark_size' );
@@ -271,6 +281,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 	$sign = bismika_opt( 'bismika_mark_symbol' );
 	wp_localize_script( 'bismika-closing-mark-block', 'bismikaMark', array(
 		'sign' => 'custom' === $sign ? (string) bismika_opt( 'bismika_mark_custom' ) : $sign,
+		'seal' => 'seal' === bismika_opt( 'bismika_mark_type' ) ? bismika_mark_seal_svg() : '',
 	) );
 } );
 

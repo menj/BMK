@@ -29,11 +29,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   hyphenation and a ragged last line. Quotations, captions, tables,
   Arabic and the citation box keep their own alignment.
 - **Closing mark** (`inc/closing-mark.php`, `assets/css/closing-mark.css`,
-  `assets/js/closing-mark-block.js`). A sign after the last word of each
-  article, ∎ by default, in the accent colour of the current scheme. It
+  `assets/js/closing-mark-block.js`). A mark after the last word of each
+  article in the accent colour of the current scheme. The default is the
+  **Bismika seal**, drawn for this site: the closing square of print set
+  inside an eight-point star (`assets/images/closing-mark.svg`, inlined
+  as SVG so it scales with the text and prints sharp). It
   sits inside the last paragraph ahead of the notes and stays out of
   lists, tables, quotations, code and SEO FAQ or HowTo blocks. Choice of
-  nine signs, your own sign, the site emblem or an image; placement at
+  the seal, nine signs, your own sign, the site emblem or an image; placement at
   the last paragraph, before the notes, after everything, or before a
   named element; exclusions by category, tag, post ID and length; hide
   on phones. Manual placement with `[closing_mark]` or the Closing mark
@@ -43,6 +46,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Site Setup step "closing_marks"**: the 176 articles that end with the
   hand-placed `bismika-tombstone.png` image now carry `[closing_mark]`,
   so every article closes the same way and none shows two marks.
+- **Site Setup step "links"** (`inc/site-setup/repairs.php`,
+  `inc/site-setup/dead-links.php`), built from a full crawl of the live
+  site:
+  - images behind the old Jetpack image proxy (48 answered 400 or 404)
+    load from this site, from whichever of `/wp-content/upload/` and
+    `/wp-content/uploads/` holds the file;
+  - links to this site written with http://, with or without www, use the
+    current address;
+  - links to old addresses (`/archives/2005/…`, `/index.php/articles/…`,
+    shortened or renamed slugs, `?p=`) point straight at the article, so
+    no reader or crawler passes through a redirect;
+  - 73 dead outside sources open the Internet Archive copy nearest the
+    article's year; four typing slips in outside links are corrected.
+  On the test copy: 130 old-address links, 178 site-address links and 24
+  dead sources repaired across 91 articles. All journaled for Undo.
+- **Image descriptions**: images in article text with no alt text take the
+  Media Library alt text or caption at display time.
 - **Site Setup step "Built-in features"** (`inc/compat/absorbed.php`).
   When the separate plugins that did these jobs are present, the step
   copies their settings into Theme Options, moves the citation statistics
@@ -57,6 +77,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 - The automatic citation box skips an article that already places its
   own box, so no article shows two.
+- The `?p=` shortlink is no longer printed in the page head or headers;
+  the crawl found 348 of them, each answering with a redirect.
+- Jetpack's image proxy skips files in `/wp-content/upload/`.
+- `assets/images/bg-site.avif` replaced with the original encode (same
+  pixels, 3.9 KB instead of 9.6 KB).
 - Theme analytics step aside when Site Kit places the Google tag
   (Analytics or Tag Manager module), so no visit counts twice.
 - `BISMIKA_SETUP_VERSION` is now 2. Sites that ran version 1 run the new

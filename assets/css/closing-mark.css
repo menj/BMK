@@ -29,6 +29,14 @@
 	text-indent: 0;
 }
 
+.bismika-mark__seal {
+	display: inline-block;
+	width: .78em;
+	height: .78em;
+	vertical-align: -.04em;
+	fill: currentColor;
+}
+
 .bismika-mark__img {
 	display: inline-block;
 	width: var(--bm-mark-size) !important;

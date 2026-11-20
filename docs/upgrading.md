@@ -29,6 +29,11 @@ A second new step, "closing_marks", replaces the hand-placed tombstone
 image at the end of 176 articles with `[closing_mark]`. The mark then
 follows Theme Options, Articles, Closing mark. Undo restores the images.
 
+A third new step, "links", repairs article text: images behind the old
+Jetpack image proxy, links to this site written with http:// or www,
+links to old addresses that now redirect, and dead outside sources,
+which open their Internet Archive copy. Undo reverses it with the rest.
+
 Undo in Appearance, Site Setup reverses this step together with the rest
 of the setup: the plugins come back on with their settings and their
 statistics.
