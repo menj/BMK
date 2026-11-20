@@ -67,7 +67,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   with its own `.htaccess` in uploads. Site Health turns critical and
   administrators see a notice while any of these remain, or while the theme
   folder holds a PHP file the release did not ship (checked against
-  `integrity.json`, the hash of every shipped file). Nothing is deleted
+  `integrity.json`, the hash of every shipped file). It also flags decoy
+  theme folders named like `config_1791852300` (twelve such copies of Hello
+  Elementor were found on the live server, planted on 13 and 18 October
+  2026) and Tiny File Manager web shells hidden under misspelt names such
+  as `functlons.php`, `lndex.php` and `paqe.php`. Nothing is deleted
   automatically.
 - **Thirteen new articles, as drafts** (`seed/posts.json`, IDs 3000001 to
   3000013). Written from discussions on the old Bismika Allahuma forum

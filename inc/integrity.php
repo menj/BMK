@@ -92,6 +92,30 @@ function bismika_integrity_scan( $force = false ) {
 			}
 		}
 	}
+	/* Decoy themes: copies of a real theme renamed name-1791852298 or name_1792360830. */
+	foreach ( (array) glob( WP_CONTENT_DIR . '/themes/*', GLOB_ONLYDIR ) as $dir ) {
+		if ( preg_match( '/[-_]1[0-9]{9}$/', basename( $dir ) ) ) {
+			$found[] = array( 'file', str_replace( ABSPATH, '', $dir ), __( 'Decoy theme folder planted by the infection; delete the whole folder', 'bismika' ) );
+		}
+	}
+
+	/* Web shells: Tiny File Manager copies, marked by an eight-character comment on the first line. */
+	foreach ( array( WP_CONTENT_DIR . '/themes', WP_CONTENT_DIR . '/plugins', WP_CONTENT_DIR . '/mu-plugins', $uploads['basedir'] ) as $root ) {
+		if ( ! is_dir( $root ) ) {
+			continue;
+		}
+		$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ) );
+		foreach ( $it as $file ) {
+			if ( ! preg_match( '/\.(php|phtml|phar)$/i', $file->getFilename() ) || $file->getSize() < 1000 ) {
+				continue;
+			}
+			$head = (string) file_get_contents( $file->getPathname(), false, null, 0, 2048 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			if ( preg_match( '/^<!--[A-Za-z0-9]{8}-->/', $head ) || false !== stripos( $head, 'Tiny File Manager' ) ) {
+				$found[] = array( 'file', str_replace( ABSPATH, '', $file->getPathname() ), __( 'Web shell (Tiny File Manager)', 'bismika' ) );
+			}
+		}
+	}
+
 	foreach ( (array) glob( WP_CONTENT_DIR . '/themes/*/functions.php' ) as $fn ) {
 		$head = (string) file_get_contents( $fn, false, null, 0, 200000 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		if ( preg_match( "#@include_once\s+dirname\(__FILE__\)\s*\.\s*'/wp-[0-9a-f]{6}\.php'#", $head ) ) {
