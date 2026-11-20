@@ -1,0 +1,259 @@
+/**
+ * Bismika Allahuma: notice.css
+ *
+ * The 404 page and the saved pages for 400, 401, 403, 500, 502 and 503.
+ * The notice stands in the portal of the Masjid Kapitan Keling: a navy
+ * pointed arch carries the seal and the error number in finial gold, over
+ * an ivory panel on the star lattice. Request errors take the accent rule,
+ * server errors the terracotta of the roof, maintenance the gold.
+ *
+ * Tokens come from base.css and kapitan.css, so a colour scheme change
+ * reaches these pages when they are next saved.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.1
+ */
+
+.bismika-notice-main {
+	padding: clamp(28px, 5vw, 64px) 16px clamp(40px, 6vw, 80px);
+	background:
+		var(--bm-motif-lattice) repeat 0 0 / 56px 56px,
+		var(--bm-ivory);
+}
+
+.bismika-notice {
+	--notice-rule: var(--bm-accent);
+	max-width: 760px;
+	margin: 0 auto;
+}
+.bismika-notice--server { --notice-rule: var(--bm-terracotta); }
+.bismika-notice--maintenance { --notice-rule: var(--bm-gold); }
+
+.bismika-notice__portal {
+	position: relative;
+	background: #fff;
+	border-radius: var(--bm-r-panel);
+	box-shadow: var(--bm-shadow-lift);
+	overflow: hidden;
+}
+
+/* The arch: navy, pointed, with a gold inner line */
+.bismika-notice__crest {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 34px 24px 30px;
+	background: var(--bm-navy);
+	color: #fff;
+	text-align: center;
+}
+.bismika-notice__crest::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 14px;
+	width: min(320px, 72%);
+	height: calc(100% - 14px);
+	transform: translateX(-50%);
+	border: 1px solid var(--bm-gold-soft);
+	border-bottom: 0;
+	border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+	opacity: .55;
+	pointer-events: none;
+}
+/* Scalloped dome drum under the arch, as under the menu band */
+.bismika-notice__crest::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -7px;
+	height: 7px;
+	background: var(--bm-navy);
+	-webkit-mask: var(--bm-motif-scallop) repeat-x 0 0 / 18px 7px;
+	mask: var(--bm-motif-scallop) repeat-x 0 0 / 18px 7px;
+}
+
+.bismika-notice__seal {
+	position: relative;
+	width: 54px;
+	height: 54px;
+	padding: 8px;
+	border-radius: 50%;
+	background: var(--bm-ivory);
+	box-shadow: 0 0 0 2px var(--bm-gold-soft);
+}
+
+.bismika-notice__code {
+	position: relative;
+	margin: 0;
+	font-family: var(--bm-serif);
+	font-weight: 700;
+	font-size: clamp(56px, 11vw, 96px);
+	line-height: .95;
+	letter-spacing: .02em;
+	color: var(--bm-gold-soft);
+}
+.bismika-notice__code span {
+	display: block;
+	margin-bottom: 6px;
+	font-family: var(--bm-sans);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .28em;
+	text-transform: uppercase;
+	color: #fff;
+	opacity: .85;
+}
+
+.bismika-notice__body {
+	padding: clamp(30px, 4.5vw, 46px) clamp(22px, 5vw, 56px) clamp(28px, 4vw, 44px);
+	text-align: center;
+	border-top: 4px solid var(--notice-rule);
+}
+
+.bismika-notice__kicker { margin: 0 0 8px; }
+.bismika-notice__kicker::before,
+.bismika-notice__kicker::after {
+	content: "";
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	margin: 0 10px;
+	vertical-align: 1px;
+	background: var(--bm-motif-star-gold) no-repeat center / contain;
+}
+
+.bismika-notice__title {
+	margin: 0 0 14px;
+	font-family: var(--bm-serif);
+	font-size: clamp(28px, 4.4vw, 42px);
+	line-height: 1.15;
+	color: var(--bm-navy);
+}
+
+.bismika-notice__text {
+	max-width: 34em;
+	margin: 0 auto 14px;
+	font-size: clamp(17px, 2vw, 19px);
+	line-height: 1.6;
+	color: var(--bm-text);
+}
+
+.bismika-notice__when {
+	display: inline-block;
+	margin: 4px 0 14px;
+	padding: 6px 16px;
+	border-radius: 999px;
+	background: var(--bm-terracotta-tint);
+	font-family: var(--bm-sans);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--bm-terracotta);
+}
+
+.bismika-notice__ref {
+	margin: 0 0 16px;
+	font-family: var(--bm-sans);
+	font-size: 13px;
+	letter-spacing: .04em;
+	color: var(--bm-meta);
+}
+.bismika-notice__ref code {
+	margin-left: 6px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--bm-light);
+	border: 1px solid var(--bm-border);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	color: var(--bm-ink);
+}
+
+.bismika-notice__search {
+	display: flex;
+	max-width: 520px;
+	margin: 10px auto 22px;
+	border: 2px solid var(--bm-border);
+	border-radius: 999px;
+	background: #fff;
+	overflow: hidden;
+}
+.bismika-notice__search:focus-within { border-color: var(--bm-accent); }
+.bismika-notice__search input {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 20px;
+	border: 0;
+	background: transparent;
+	font: 17px var(--bm-serif);
+	color: var(--bm-ink);
+	outline: none;
+}
+.bismika-notice__search button {
+	padding: 0 24px;
+	border: 0;
+	background: var(--bm-navy);
+	color: #fff;
+	font: 600 14px var(--bm-sans);
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.bismika-notice__search button:hover { background: var(--bm-accent); }
+
+.bismika-notice__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 8px;
+}
+.bismika-notice__btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 22px;
+	border-radius: 999px;
+	border: 2px solid var(--bm-navy);
+	font: 600 14px var(--bm-sans);
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--bm-navy);
+	transition: background-color .15s, color .15s, border-color .15s;
+}
+.bismika-notice__btn:hover,
+.bismika-notice__btn:focus-visible { background: var(--bm-navy); color: #fff; }
+.bismika-notice__btn.is-primary { background: var(--bm-navy); color: #fff; }
+.bismika-notice__btn.is-primary:hover,
+.bismika-notice__btn.is-primary:focus-visible { background: var(--bm-accent); border-color: var(--bm-accent); }
+
+.bismika-notice__follow {
+	margin: 26px 0 0;
+	padding-top: 18px;
+	border-top: 1px solid var(--bm-border);
+	font-family: var(--bm-sans);
+	font-size: 14px;
+	color: var(--bm-meta);
+}
+.bismika-notice__follow a {
+	margin-left: 10px;
+	font-weight: 700;
+	color: var(--bm-link);
+}
+
+/* The newest responses under the live 404 keep their own panel. */
+.bismika-notice-main > .bismika-related,
+.bismika-notice-main > .wp-block-group:not(.bismika-notice) { max-width: 1360px; margin: 48px auto 0; }
+
+@media (max-width: 699px) {
+	.bismika-notice__btn { width: 100%; justify-content: center; }
+	.bismika-notice__crest::before { width: 84%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bismika-notice__btn { transition: none; }
+}

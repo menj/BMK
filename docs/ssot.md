@@ -49,7 +49,7 @@ BMK/
   parts/               header.html, footer.html (each one pattern block)
   patterns/            masthead, footer, search-overlay, trending, home-oped, home-start,
                        home-polemics, home-latest, home-picks, home-topics, home-follow,
-                       home-closing, article-head, related, comments, archive-head,
+                       home-closing, article-head, related, comments, archive-head, notice,
                        archive-loop, guide-head
   styles/              emerald.json, burgundy.json, slate.json; parent-hidden/ (see its README)
   inc/
@@ -74,9 +74,10 @@ BMK/
     citations/         settings.php (always loaded), citations.php (runtime), formats.php,
                        metadata.php, statistics.php, screen.php (3.0.1)
     compat/absorbed.php  detection of separate plugins the theme replaces, take-over, notice
+    notices/notices.php  branded 404/400/401/403/500/502/503 pages, drop-ins, .htaccess, Site Health (3.0.1)
   assets/css/          base, header, footer, overlay, kapitan (mosque ornament), home, single, archive, print, ads,
                        blocks-arabic, editor, admin-options, citations, citations-editor,
-                       closing-mark
+                       closing-mark, notice
   assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js, citations.js,
                        citations-block.js, closing-mark-block.js
   assets/fonts/        Bell MT (regular, bold), Montserrat (400/600/700), KFGQPC Hafs, Noto Naskh Arabic, Adobe Arabic
@@ -223,6 +224,24 @@ Options: `bismika_seed_done` (never re-run), `bismika_seed_media_pending`
 Forum-derived articles: IDs 3000001-3000013, status draft, core
 footnotes (post meta `footnotes` plus the `core/footnotes` block), new
 tags 3100001 and up, `guest-author` "A. Rafee" on three of them.
+
+## 9c. Notice pages (3.0.1)
+
+Live 404: `templates/404.html` holds `bismika/notice`. Saved pages: the site
+renders `/?bismika_notice={code}&bismika_notice_key=...` (one-time key in
+option `bismika_notice_key`) through the 404 template, strips inline and
+third-party scripts, canonical and social meta, and writes
+`wp-content/bismika-notices/{400,401,403,404,500,502,503,db}.html`, plus
+`500.tpl.html` and `db.tpl.html` with the `{{BISMIKA_REF}}` placeholder.
+Drop-ins carry the marker "Bismika notice page": maintenance.php (503,
+Retry-After 600), php-error.php (500, logs "[Bismika notice] ref"),
+db-error.php (503, Retry-After 300). `.htaccess` block "Bismika notice
+pages". Rebuild: cron event `bismika_notice_build` when
+`bismika_notice_signature()` changes, on save, on menu save, on theme switch;
+"Rebuild now" in Theme Options. Report in option `bismika_notice_report`.
+Options: `bismika_notice_{on,htaccess,404_title,404_text,500_title,500_text,db_title,db_text}`,
+`bismika_maint_{on,title,text,when}`. Removal on `switch_theme`.
+Site Health tests: `bismika_session_gc`, `bismika_memory`, `bismika_notices`.
 
 ## 9a. Built-in features (3.0.1)
 

@@ -32,6 +32,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   script, event handler, hidden block or spam link remains; the only
   script left is one article's FAQ structured data. Pages that lost their
   titles as well as their text in October 2026 get both back.
+- **Branded notice pages** (`inc/notices/notices.php`, `patterns/notice.php`,
+  `assets/css/notice.css`, Theme Options, Notice Pages). One design for every
+  error a reader can meet: the Kapitan portal arch with the seal and the code
+  in finial gold, over the star lattice, inside the real masthead and footer.
+  The 404 page uses it live. For 400, 401, 403, 500, 502 and 503 the site
+  renders the same page through its own templates and saves it to
+  `wp-content/bismika-notices/`, so it still shows when PHP, the database or
+  the theme has failed. Three WordPress drop-ins serve the saved pages:
+  `php-error.php` (500, with a reference that is also written to the error
+  log beside the fault), `db-error.php` (503 when the database is
+  unreachable) and `maintenance.php` (503 with Retry-After during updates).
+  ErrorDocument lines in `.htaccess` cover the errors the web server answers
+  itself. Drop-ins written by another plugin are left alone; switching
+  themes removes everything. A maintenance mode switch shows visitors the 503
+  page while editors keep the site. The pages are saved again whenever the
+  colours, menus or wording change.
+- **Site Health checks drawn from the site's own logs**: `session.gc_divisor`
+  set to 0 (3,060 warnings in one month), a PHP memory limit below 256 MB
+  (21 out-of-memory fatals at 128 MB on 19 October), and whether the notice
+  pages are in place.
 - **Thirteen new articles, as drafts** (`seed/posts.json`, IDs 3000001 to
   3000013). Written from discussions on the old Bismika Allahuma forum
   and dated to the original forum posts (2003 to 2009): the Buddhist

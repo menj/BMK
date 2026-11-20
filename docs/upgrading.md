@@ -16,6 +16,12 @@ deleted afterwards and the step never runs again.
 The second new step, "spam", deletes the casino and betting spam posts
 planted in 2026 and the page-speed records kept for their addresses.
 
+The theme also saves its own error and maintenance pages to
+`wp-content/bismika-notices/` and adds three files to `wp-content`
+(maintenance.php, php-error.php, db-error.php). If a caching or security
+plugin already owns one of those files, the theme leaves it alone and says
+so in Appearance, Theme Options, Notice Pages.
+
 1. Back up the database.
 2. Upload `BMK-3.0.1.zip` with "Replace current with uploaded".
 3. Open the Dashboard as an administrator. Site Setup runs the new step
