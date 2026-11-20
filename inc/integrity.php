@@ -221,6 +221,13 @@ function bismika_security_scan() {
 		}
 	}
 
+	/* 5b. The notice drop-ins and saved pages this theme wrote, against what it wrote. */
+	if ( function_exists( 'bismika_notice_tampered' ) ) {
+		foreach ( bismika_notice_tampered() as $path => $why ) {
+			$add( 'file', $path, $why );
+		}
+	}
+
 	/* 6. Administrator accounts created in the last 30 days. */
 	$admins = get_users( array( 'role' => 'administrator', 'fields' => array( 'user_login', 'user_registered' ) ) );
 	$known  = (array) get_option( 'bismika_scan_known_admins', array() );
@@ -256,12 +263,18 @@ function bismika_security_scan() {
 		foreach ( $found as $f ) {
 			$lines[] = '- ' . $f[1] . ': ' . $f[2];
 		}
-		wp_mail(
-			get_option( 'admin_email' ),
-			/* translators: 1: site name, 2: number of findings */
-			sprintf( __( '[%1$s] Security scan: %2$d finding(s)', 'bismika' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), count( $found ) ),
-			__( 'The Bismika Allahuma theme scanned the site and found the following. Nothing has been changed or deleted.', 'bismika' ) . "\n\n" . implode( "\n", $lines ) . "\n\n" . admin_url( 'site-health.php' )
-		);
+		$prev_paths = isset( $previous['findings'] ) ? wp_list_pluck( $previous['findings'], 1 ) : array();
+		bismika_wps_record( array_filter( $found, function ( $f ) use ( $prev_paths ) {
+			return ! in_array( $f[1], $prev_paths, true );
+		} ) );
+		/* translators: %d: number of findings */
+		$subject = sprintf( __( 'Bismika theme scan: %d finding(s)', 'bismika' ), count( $found ) );
+		$body    = __( 'The Bismika Allahuma theme scanned the site and found the following. Nothing has been changed or deleted.', 'bismika' ) . "\n\n" . implode( "\n", $lines ) . "\n\n" . admin_url( 'site-health.php' );
+		if ( bismika_wps_active() && method_exists( 'WPS_Logger', 'notify_admin' ) ) {
+			WPS_Logger::notify_admin( $subject, implode( '; ', $lines ) );
+		} else {
+			wp_mail( get_option( 'admin_email' ), '[' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . '] ' . $subject, $body );
+		}
 	}
 	return $result;
 }
@@ -327,13 +340,21 @@ add_action( 'admin_notices', function () {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	$r = get_option( 'bismika_scan_result', array() );
+	$r   = get_option( 'bismika_scan_result', array() );
+	$wps = bismika_wps_findings();
+	if ( empty( $r['findings'] ) && ! $wps ) {
+		return;
+	}
 	if ( empty( $r['findings'] ) ) {
+		printf( '<div class="notice notice-error"><p><strong>%1$s</strong> %2$s <a class="button button-primary" href="%3$s">%4$s</a></p></div>', esc_html__( 'Security alert:', 'bismika' ), esc_html( sprintf( /* translators: %d: count */ _n( 'WP Perf Shield reports %d serious finding.', 'WP Perf Shield reports %d serious findings.', count( $wps ), 'bismika' ), count( $wps ) ) ), esc_url( bismika_wps_url() ), esc_html__( 'Review in WP Perf Shield', 'bismika' ) );
 		return;
 	}
 	$list = '';
 	foreach ( array_slice( $r['findings'], 0, 8 ) as $f ) {
 		$list .= '<li><code>' . esc_html( $f[1] ) . '</code>: ' . esc_html( $f[2] ) . ( 'user' === $f[0] ? ' <a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=bismika_scan_known_admin&login=' . rawurlencode( $f[1] ) ), 'bismika_scan_known_admin_' . $f[1] ) ) . '">' . esc_html__( 'This account is mine', 'bismika' ) . '</a>' : '' ) . '</li>';
+	}
+	if ( $wps ) {
+		$list .= '<li>' . esc_html( sprintf( /* translators: %d: count */ _n( 'WP Perf Shield also reports %d serious finding of its own.', 'WP Perf Shield also reports %d serious findings of its own.', count( $wps ), 'bismika' ), count( $wps ) ) ) . '</li>';
 	}
 	$more = count( $r['findings'] ) > 8 ? '<li>' . esc_html( sprintf( /* translators: %d: count */ __( 'and %d more in Site Health.', 'bismika' ), count( $r['findings'] ) - 8 ) ) . '</li>' : '';
 	printf(
@@ -347,6 +368,9 @@ add_action( 'admin_notices', function () {
 		esc_url( bismika_scan_now_url() ),
 		esc_html__( 'Scan again', 'bismika' )
 	);
+	if ( bismika_wps_active() ) {
+		printf( '<p style="margin:-6px 0 12px 12px"><a href="%1$s">%2$s</a></p>', esc_url( bismika_wps_url() ), esc_html__( 'These findings are also listed in WP Perf Shield, where "Delete this path" quarantines them.', 'bismika' ) );
+	}
 } );
 
 /* Red item in the admin toolbar, on the dashboard and the front end. */
@@ -354,15 +378,16 @@ add_action( 'admin_bar_menu', function ( $bar ) {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	$r = get_option( 'bismika_scan_result', array() );
-	if ( empty( $r['findings'] ) ) {
+	$r     = get_option( 'bismika_scan_result', array() );
+	$count = count( (array) ( $r['findings'] ?? array() ) ) + count( bismika_wps_findings() );
+	if ( ! $count ) {
 		return;
 	}
 	$bar->add_node( array(
 		'id'    => 'bismika-security',
 		/* translators: %d: count */
-		'title' => '<span style="background:#c62828;color:#fff;padding:2px 8px;border-radius:999px;font-weight:600">' . esc_html( sprintf( __( 'Malware: %d', 'bismika' ), count( $r['findings'] ) ) ) . '</span>',
-		'href'  => admin_url( 'site-health.php' ),
+		'title' => '<span style="background:#c62828;color:#fff;padding:2px 8px;border-radius:999px;font-weight:600">' . esc_html( sprintf( __( 'Malware: %d', 'bismika' ), $count ) ) . '</span>',
+		'href'  => empty( $r['findings'] ) ? bismika_wps_url() : admin_url( 'site-health.php' ),
 		'meta'  => array( 'title' => __( 'Signs of malware were found. Open Site Health for the list.', 'bismika' ) ),
 	) );
 }, 100 );
@@ -391,7 +416,10 @@ function bismika_health_integrity() {
 		'description' => ( $found
 			? '<p>' . esc_html__( 'The theme changes nothing on its own. Back up the site, then remove these through cPanel File Manager or SFTP: must-use plugins first, then planted files and folders, then the database options. Change every password and the keys in wp-config.php afterwards.', 'bismika' ) . '</p><ul>' . $list . '</ul>'
 			: '<p>' . esc_html__( 'Theme files match the release; no web shells, planted loaders, decoy folders, PHP in uploads or new administrator accounts were found.', 'bismika' ) . '</p>' )
-			. '<p>' . esc_html( $when ) . '</p>',
+			. '<p>' . esc_html( $when ) . '</p>'
+			. '<p>' . ( bismika_wps_active()
+				? esc_html__( 'WP Perf Shield is active: these findings appear on its Overview tab too, with quarantine, and new ones are written to its event log.', 'bismika' )
+				: esc_html__( 'Install WP Perf Shield (github.com/menj/wp-perf-shield) to quarantine findings and keep a tamper-evident record of them.', 'bismika' ) ) . '</p>',
 		'actions'     => '<a href="' . esc_url( bismika_scan_now_url() ) . '">' . esc_html__( 'Scan again now', 'bismika' ) . '</a>',
 		'test'        => 'bismika_integrity',
 	);
@@ -409,3 +437,88 @@ add_action( 'bismika_options_tab_top', function ( $tab ) {
 		: sprintf( /* translators: 1: count, 2: date */ _n( '%1$d finding at the scan of %2$s.', '%1$d findings at the scan of %2$s.', $count, 'bismika' ), $count, wp_date( 'j F Y, H:i', (int) $r['time'] ) );
 	echo '<div class="ba-card-link"><div><strong>' . esc_html__( 'Security scan', 'bismika' ) . '</strong><p>' . esc_html( $text ) . ' ' . esc_html__( 'Runs twice a day and emails the site address when something new turns up.', 'bismika' ) . '</p></div><a class="ba-btn-ghost" href="' . esc_url( bismika_scan_now_url() ) . '">' . esc_html__( 'Scan now', 'bismika' ) . '</a></div>';
 } );
+
+/* ---------------------------------------------------------------
+   WP Perf Shield (menj/wp-perf-shield, 1.4.163 or later)
+   --------------------------------------------------------------- */
+
+/** True when WP Perf Shield is running on this site. */
+function bismika_wps_active() {
+	return defined( 'WPS_VERSION' ) && class_exists( 'WPS_Scanner' );
+}
+
+/** Where WP Perf Shield shows its findings. */
+function bismika_wps_url() {
+	return admin_url( 'tools.php?page=wp-perf-shield' );
+}
+
+/** Severity in WP Perf Shield's terms for one finding. */
+function bismika_wps_severity( array $f ) {
+	if ( in_array( $f[0], array( 'folder', 'option' ), true ) ) {
+		return 'critical';
+	}
+	if ( 'user' === $f[0] || 'theme' === $f[0] ) {
+		return 'high';
+	}
+	return preg_match( '/shell|request|decoded|loader|planted|must-use|encoded|regex|image file|htaccess/i', $f[2] ) ? 'critical' : 'high';
+}
+
+/**
+ * Hand the theme's findings to WP Perf Shield's scan, so they appear on its
+ * Overview tab beside its own. WP Perf Shield never removes them by itself;
+ * its "Delete this path" button quarantines a file or folder through its
+ * removal policy.
+ */
+add_filter( 'wps_external_findings', function ( $list ) {
+	$r = get_option( 'bismika_scan_result', array() );
+	foreach ( (array) ( $r['findings'] ?? array() ) as $f ) {
+		$entry = array(
+			'source'   => 'BMK theme',
+			'severity' => bismika_wps_severity( $f ),
+			'type'     => $f[2],
+			'subject'  => 'option' === $f[0] ? 'option ' . $f[1] : ( 'user' === $f[0] ? 'administrator ' . $f[1] : $f[1] ),
+			'action'   => 'option' === $f[0]
+				? __( 'Delete this option from the options table (phpMyAdmin), after the files it names are gone.', 'bismika' )
+				: ( 'user' === $f[0] ? __( 'If you did not create this administrator, delete the account and change every password.', 'bismika' ) : __( 'Quarantine or delete it, then scan again.', 'bismika' ) ),
+		);
+		if ( in_array( $f[0], array( 'file', 'folder', 'theme' ), true ) ) {
+			$abs                  = ABSPATH . ltrim( $f[1], '/' );
+			$entry['path']        = $abs;
+			$entry['delete_path'] = $abs;
+		}
+		$list[] = $entry;
+	}
+	return $list;
+} );
+
+/** Record new findings in WP Perf Shield's tamper-evident event log. */
+function bismika_wps_record( array $findings ) {
+	if ( ! bismika_wps_active() || ! $findings ) {
+		return;
+	}
+	foreach ( $findings as $f ) {
+		if ( class_exists( 'WPS_Event_Log' ) && method_exists( 'WPS_Event_Log', 'record' ) ) {
+			WPS_Event_Log::record( array(
+				'event_type'  => 'bismika_scan_finding',
+				'action'      => 'bismika_scan_finding',
+				'severity'    => bismika_wps_severity( $f ),
+				'object_type' => $f[0],
+				'object_name' => substr( $f[1], 0, 255 ),
+				'notes'       => substr( 'BMK theme scan: ' . $f[2], 0, 2000 ),
+			) );
+		} elseif ( method_exists( 'WPS_Logger', 'log_event' ) ) {
+			WPS_Logger::log_event( 'bismika_scan_finding', $f[1] . ': ' . $f[2] );
+		}
+	}
+}
+
+/** WP Perf Shield's own findings, without the ones this theme handed it. */
+function bismika_wps_findings() {
+	if ( ! bismika_wps_active() ) {
+		return array();
+	}
+	$cached = get_transient( 'wps_scan_results' );
+	return array_values( array_filter( (array) $cached, function ( $f ) {
+		return is_array( $f ) && 'BMK theme' !== ( $f['source'] ?? '' ) && in_array( $f['severity'] ?? '', array( 'critical', 'high' ), true );
+	} ) );
+}

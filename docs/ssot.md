@@ -268,6 +268,27 @@ whose first line is `<!--xxxxxxxx-->` or that name Tiny File Manager. Site Healt
 admin notice. Regenerate `integrity.json` with every release
 (`tools/manifest.py` in the build workspace).
 
+Notice files: `bismika_notice_tampered()` compares each drop-in carrying
+`BISMIKA_NOTICE_MARK` with `bismika_notice_dropin_code()` and each saved
+page with option `bismika_notice_hashes` (sha256 per .html, written by
+`bismika_notice_record_hashes()` at build); stray non-.html files in
+`wp-content/bismika-notices/` are findings too.
+
+WP Perf Shield link: active when `WPS_VERSION` is defined and
+`WPS_Scanner` exists. Filter `wps_external_findings` (WPS 1.4.163+):
+findings with source "BMK theme", `delete_path` for file and folder
+types. Filter `wps_vouched_drop_ins` (WPS 1.4.165+):
+`bismika_notice_vouchers()` gives sha256 of each drop-in and of the page
+it reads. `bismika_wps_record()` writes new findings to `WPS_Event_Log`
+(event `bismika_scan_finding`); mail goes through
+`WPS_Logger::notify_admin`; `bismika_wps_findings()` adds WPS critical
+and high findings (minus BMK's own) to the banner, toolbar and Site Health.
+
+Dropper indicators for `inc/security.php` live in
+`inc/data/dropper-iocs.json` (`plugin_signature_sets`,
+`footer_fingerprints`), read by `bismika_security_iocs()`. Never put them
+back as PHP literals: WPS 1.4.163 quarantined the whole theme over one.
+
 ## 9a. Built-in features (3.0.1)
 
 `inc/compat/absorbed.php` is the one file that names the separate
