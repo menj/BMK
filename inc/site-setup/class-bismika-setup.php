@@ -3,6 +3,7 @@
  * inc/site-setup/class-bismika-setup.php: the first-visit reorganisation.
  *
  * Steps, in order:
+ *   absorbed          settings of add-ons the theme now replaces, then the add-ons off
  *   start_here        starter tags, reader guides, old /for-muslims/ renamed
  *   pages             orphaned page templates reset, Sitemap page, privacy page
  *   menus             wp_navigation menus for the masthead and footer
@@ -34,16 +35,24 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
+	const STEPS = array( 'absorbed', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'posts' );
+
 	/**
-	 * Run every step.
+	 * Run every step, or only the steps named.
 	 *
+	 * @param string[]|null $only Steps to run; null runs all. A partial run
+	 *                            adds its rows to the last report.
 	 * @return array Report rows.
 	 */
-	public static function run() {
+	public static function run( $only = null ) {
 		self::$journal = new Bismika_Journal( (array) get_option( self::JOURNAL, array() ) );
 		self::$report  = array();
+		if ( $only ) {
+			$last         = (array) get_option( self::REPORT, array() );
+			self::$report = isset( $last['rows'] ) ? (array) $last['rows'] : array();
+		}
 
-		foreach ( array( 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'posts' ) as $step ) {
+		foreach ( $only ? array_intersect( self::STEPS, $only ) : self::STEPS as $step ) {
 			try {
 				self::$step();
 			} catch ( Throwable $e ) {
@@ -63,6 +72,13 @@ class Bismika_Setup {
 	}
 
 	/* ---------------------------------------------------------------- */
+
+	/** Add-ons whose work the theme now does: settings across, add-on off. */
+	private static function absorbed() {
+		foreach ( bismika_absorbed_take_over( self::$journal ) as $r ) {
+			self::row( $r[0], $r[1], $r[2] );
+		}
+	}
 
 	private static function start_here() {
 		foreach ( Bismika_Start_Here::run( array( 'apply' => true ), self::$journal ) as $row ) {

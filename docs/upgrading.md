@@ -2,6 +2,36 @@
 
 ---
 
+## Upgrading from 3.0.0 to 3.0.1
+
+1. Back up the database.
+2. Upload `BMK-3.0.1.zip` with "Replace current with uploaded".
+3. Open the Dashboard as an administrator. Site Setup runs the new step
+   "Built-in features" once and adds its rows to the report in
+   Appearance, Site Setup.
+
+What the step does, for each separate plugin that handled citations or
+justified text on this site:
+
+- copies its settings into Theme Options (Citations; Articles, Text
+  alignment);
+- moves the recorded citation statistics into the theme's table;
+- removes its stored options and its daily clean-up job;
+- switches it off. Its files stay in the plugins folder; delete them from
+  Plugins when you are satisfied.
+
+Existing `[cite]` and `[cite_bibliography]` shortcodes keep working with
+no edits to any article.
+
+Undo in Appearance, Site Setup reverses this step together with the rest
+of the setup: the plugins come back on with their settings and their
+statistics.
+
+If one of those plugins is switched on again later, the theme's version
+waits and a notice asks you to run Site Setup again.
+
+---
+
 ## Upgrading from 2.16.0 to 3.0.0
 
 3.0.0 replaces the classic PHP templates with block templates, adds the

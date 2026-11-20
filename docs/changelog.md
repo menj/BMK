@@ -6,6 +6,48 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.1] - Citations and justified text built in - 2026-11-20
+
+### Added
+
+- **Citations** (`inc/citations/`). A citation box readers copy in twenty
+  styles (APA, MLA, Chicago, Harvard, IEEE, Vancouver, AMA, ASA, Turabian,
+  Wikipedia, ACS, AIP, NLM, AAA, APSA, OSCOLA, Nature, ACM, Bluebook,
+  ISO 690) and download as BibTeX, RIS, EndNote, CSL-JSON, CFF or Dublin
+  Core. Shortcodes `[cite]` and `[cite_bibliography]`; block
+  `bismika/citation`. Google Scholar meta tags, ScholarlyArticle JSON-LD
+  and Open Graph academic tags, each stepping aside for Rank Math, Yoast,
+  All in One SEO and The SEO Framework.
+- **Theme Options, Citations**: box, styles and files, look, search
+  engines and statistics, in five groups.
+- **Appearance, Citation Statistics**: totals, the most used styles and
+  files, the most cited articles, and a Clear statistics button.
+  Recording is off until switched on and waits for cookie consent by
+  default.
+- **Justified article text** (`inc/justify.php`) in Theme Options,
+  Articles, Text alignment: justified paragraphs and list items with
+  hyphenation and a ragged last line. Quotations, captions, tables,
+  Arabic and the citation box keep their own alignment.
+- **Site Setup step "Built-in features"** (`inc/compat/absorbed.php`).
+  When the separate plugins that did these jobs are present, the step
+  copies their settings into Theme Options, moves the citation statistics
+  to the theme's table, removes their options and scheduled job, and
+  switches them off. New journal entries `table_renamed` and
+  `plugin_deactivated` let Undo put every piece back. While such a plugin
+  still runs, the matching theme feature waits and an admin notice points
+  to Site Setup.
+
+### Changed
+
+- The automatic citation box skips an article that already places its
+  own box, so no article shows two.
+- Theme analytics step aside when Site Kit places the Google tag
+  (Analytics or Tag Manager module), so no visit counts twice.
+- `BISMIKA_SETUP_VERSION` is now 2. Sites that ran version 1 run the new
+  step alone and keep their 3.0.0 report rows.
+
+---
+
 ## [3.0.0] - Block theme rebuild - 2026-11-16
 
 A new front end built from core blocks, the redesign approved on the

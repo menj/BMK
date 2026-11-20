@@ -7,7 +7,8 @@
  * so a second change to the same item does not overwrite the original.
  *
  * Undo runs in three passes, because order matters:
- *   1. restore options, post meta, terms and deleted terms;
+ *   1. restore options, post meta, terms, deleted terms, renamed tables
+ *      and switched-off plugins;
  *   2. delete posts and terms the setup created (frees their slugs and
  *      menu links);
  *   3. restore post fields, so renamed pages take back their old slugs.
@@ -112,6 +113,58 @@ class Bismika_Journal {
 		$this->entries[] = array( 'op' => 'term_created', 'id' => (int) $term_id, 'tax' => $taxonomy );
 	}
 
+	/** A database table moved to a new name; $create builds an empty copy by name. */
+	public function renamed_table( $from, $to, $create = '' ) {
+		$this->entries[] = array( 'op' => 'table_renamed', 'from' => $from, 'to' => $to, 'create' => $create );
+	}
+
+	/**
+	 * Move a table to a new name. Where the database refuses a rename, the
+	 * rows go into a fresh table built by $create and the old table is dropped.
+	 *
+	 * @param string $from   Current full name.
+	 * @param string $to     New full name (must not exist).
+	 * @param string $create Function that builds an empty table by full name.
+	 * @return bool
+	 */
+	public static function move_table( $from, $to, $create = '' ) {
+		global $wpdb;
+		$from = preg_replace( '/[^A-Za-z0-9_]/', '', $from );
+		$to   = preg_replace( '/[^A-Za-z0-9_]/', '', $to );
+		$has  = static function ( $t ) use ( $wpdb ) {
+			return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $t ) ) ) === $t; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		};
+		if ( ! $has( $from ) || $has( $to ) ) {
+			return false;
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- names cleaned above.
+		$wpdb->query( "ALTER TABLE `{$from}` RENAME TO `{$to}`" );
+		if ( $has( $to ) && ! $has( $from ) ) {
+			return true;
+		}
+		if ( ! $create || ! is_callable( $create ) ) {
+			return false;
+		}
+		call_user_func( $create, $to );
+		if ( ! $has( $to ) ) {
+			return false;
+		}
+		$cols = array_intersect( $wpdb->get_col( "SHOW COLUMNS FROM `{$from}`" ), $wpdb->get_col( "SHOW COLUMNS FROM `{$to}`" ) );
+		$list = '`' . implode( '`,`', $cols ) . '`';
+		if ( false === $wpdb->query( "INSERT INTO `{$to}` ({$list}) SELECT {$list} FROM `{$from}`" ) ) {
+			$wpdb->query( "DROP TABLE `{$to}`" );
+			return false;
+		}
+		$wpdb->query( "DROP TABLE `{$from}`" );
+		// phpcs:enable
+		return true;
+	}
+
+	/** A plugin switched off (plugin path relative to the plugins folder). */
+	public function deactivated_plugin( $file ) {
+		$this->entries[] = array( 'op' => 'plugin_deactivated', 'file' => $file );
+	}
+
 	/**
 	 * Put everything back.
 	 *
@@ -151,6 +204,17 @@ class Bismika_Journal {
 						foreach ( $e['objects'] as $object ) {
 							wp_add_object_terms( $object, (int) $made['term_id'], $e['tax'] );
 						}
+					}
+					$done++;
+					break;
+				case 'table_renamed':
+					self::move_table( $e['to'], $e['from'], isset( $e['create'] ) ? $e['create'] : '' );
+					$done++;
+					break;
+				case 'plugin_deactivated':
+					require_once ABSPATH . 'wp-admin/includes/plugin.php';
+					if ( file_exists( WP_PLUGIN_DIR . '/' . $e['file'] ) && ! is_plugin_active( $e['file'] ) ) {
+						activate_plugin( $e['file'], '', false, true );
 					}
 					$done++;
 					break;

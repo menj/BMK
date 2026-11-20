@@ -3,13 +3,13 @@
 Block child theme of Twenty Twenty-Five for
 [Bismika Allahuma: Muslim Responses to Anti-Islam Polemics](https://bismikaallahuma.org).
 
-Version 3.0.0. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
+Version 3.0.1. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
 or later. The folder name is `BMK`.
 
 ## Install
 
 1. Keep Twenty Twenty-Five installed.
-2. Upload `BMK-3.0.0.zip` and activate it. When replacing 2.x, choose
+2. Upload `BMK-3.0.1.zip` and activate it. When replacing 2.x, choose
    "Replace current with uploaded" and read `upgrading.md` first.
 3. Visit the Dashboard as an administrator. Site Setup runs once and
    reports what it changed in Appearance, Site Setup, where Undo lives.
@@ -25,6 +25,9 @@ or later. The folder name is `BMK`.
 | Editor's Picks | make a post sticky |
 | Reader guide selections | tags "Start here: Muslims" and "Start here: Christians" |
 | Ads | Theme Options, Ads; per post: "Hide ads on this post" |
+| Citation box, styles, export files, search engine tags | Theme Options, Citations |
+| Citation figures | Appearance, Citation Statistics |
+| Justified article text | Theme Options, Articles, Text alignment |
 
 ## Building blocks
 
@@ -37,6 +40,14 @@ or later. The folder name is `BMK`.
 Everything is a core block. Small PHP filters in `inc/blocks.php` add the
 primary category pill, the "Next in" panel, the image fallback, initials
 avatars, de-duplication between home sections and the archive ad row.
+
+## Citations
+
+Place `[cite]` in an article, or the Citation block, for a citation box.
+`[cite_bibliography]` lists every article cited on the page. Switch on
+"Add a citation box to every article automatically" in Theme Options,
+Citations, to give every article a box; articles that place their own box
+keep just that one.
 
 ## WP-CLI
 

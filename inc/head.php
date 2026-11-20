@@ -40,7 +40,7 @@ add_action( 'wp_footer', function() {
  */
 add_action( 'wp_head', function() {
     $id = trim( bismika_opt( 'bismika_analytics_id' ) );
-    if ( ! $id ) return;
+    if ( ! $id || bismika_sitekit_analytics() ) return;
 
     if ( strpos( $id, 'GTM-' ) === 0 ) {
         // Google Tag Manager — container snippet
@@ -87,7 +87,7 @@ remove_action( 'wp_head', 'wp_generator' );
  * @since 2.6.0
  */
 add_action( 'wp_head', function() {
-    if ( bismika_opt( 'bismika_analytics_id' ) ) {
+    if ( bismika_opt( 'bismika_analytics_id' ) && ! bismika_sitekit_analytics() ) {
         echo '<link rel="preconnect" href="https://www.googletagmanager.com">' . "\n";
         echo '<link rel="preconnect" href="https://www.google-analytics.com">' . "\n";
     }

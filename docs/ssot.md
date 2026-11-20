@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.0. This file records how the theme is built and the decisions
+Version 3.0.1. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -66,9 +66,14 @@ BMK/
     arabic-fonts.php, glossary-linker.php, feed-redirector.php   carried from 2.x
     start-here/        content.php, class-bismika-start-here.php, start-here.php
     site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php
+    justify.php        justified article text (3.0.1)
+    citations/         settings.php (always loaded), citations.php (runtime), formats.php,
+                       metadata.php, statistics.php, screen.php (3.0.1)
+    compat/absorbed.php  detection of separate plugins the theme replaces, take-over, notice
   assets/css/          base, header, footer, overlay, home, single, archive, print, ads,
-                       blocks-arabic, editor, admin-options
-  assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js
+                       blocks-arabic, editor, admin-options, citations, citations-editor
+  assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js, citations.js,
+                       citations-block.js
   assets/fonts/        Bell MT (regular, bold), Montserrat (400/600/700), KFGQPC Hafs, Noto Naskh Arabic, Adobe Arabic
   assets/images/       bg-site.avif (tile), logo-header.avif, logo-circle-white.webp,
                        logo-circle-navy.webp, site-icon.png, book-cover.webp,
@@ -166,6 +171,10 @@ All keys and defaults are in `bismika_option_fields()`. Groups:
 - Social: `bismika_social_{youtube,telegram,whatsapp,reddit,linkedin,facebook,twitter,threads,mastodon,pinterest}`
 - Articles: `bismika_show_related`, `bismika_related_count`, `bismika_show_post_nav`,
   `bismika_comment_policy_url`, `bismika_comment_note`
+- Articles, Text alignment: `bismika_justify_{on,scope,hyphens,desktop_only,broad,exclude}`
+- Citations: `bismika_cite_{auto,position,toggle,post_types,excluded,formats,switcher,et_al,exports,box_style,sharp,scheme,scholar,jsonld,og,stats,consent,cooldown,retention}`.
+  `bismika_cite_settings()` maps them into the array the citation code reads
+  (filter `bismika_cite_settings`).
 - Ads: `bismika_ads_*`
 - Advanced: `bismika_show_mywot`, `bismika_copy_protect`, `bismika_glossary_autolink`,
   `bismika_analytics_id`, `bismika_head_code`
@@ -176,21 +185,43 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "1"), behind a ten-minute lock. Options:
-`bismika_setup_state` ("1" or "undone"), `bismika_setup_journal`,
+`BISMIKA_SETUP_VERSION` (now "2"; `BISMIKA_SETUP_ADDED` lists the steps
+a site at an older version runs alone), behind a ten-minute lock. Options:
+`bismika_setup_state` ("2" or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
 `bismika_setup_image_failed`, `bismika_setup_seen`. Cron hook
 `bismika_setup_images` on the `bismika_minute` schedule.
 
-Steps: start_here, pages, menus, settings, stored_templates, categories,
+Steps: absorbed, start_here, pages, menus, settings, stored_templates, categories,
 tags, posts (details in `docs/upgrading.md`). Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
 Journal entries: option, meta, post, term, term_deleted, post_created,
-term_created. Undo order: restore options, meta and terms; delete created
+term_created, table_renamed, plugin_deactivated. Undo order: restore options, meta and terms; delete created
 posts and terms; restore post fields (template meta lifted for the save).
 Verified on a copy of the live export: after Undo, posts, terms, term
 relationships and post meta match the snapshot taken before setup.
+
+## 9a. Built-in features (3.0.1)
+
+`inc/compat/absorbed.php` is the one file that names the separate
+plugins the theme replaces (citations; justified text), their options,
+table and cron hook. Detection: plugin constant, function or class on the
+request, and the plugin file name in `active_plugins` (site and network).
+While a plugin runs, `functions.php` skips the theme's `justify.php` or
+`citations/citations.php` on `after_setup_theme`, so nothing prints
+twice. `citations/settings.php` always loads, so Theme Options renders
+in either state.
+
+Citation statistics table: `{prefix}bismika_cite_analytics`, version
+option `bismika_cite_db_version`, cron `bismika_cite_daily_purge_event`,
+AJAX action `bismika_cite_track_analytics`. `Bismika_Journal::move_table()`
+renames a table and falls back to copy and drop where the database
+refuses a rename.
+
+Site Kit: `bismika_sitekit_analytics()` is true when Site Kit runs with
+the analytics, analytics-4 or tagmanager module active; theme analytics
+and its preconnect hints then stay out.
 
 ## 10. Reader guides
 

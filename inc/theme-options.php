@@ -24,8 +24,9 @@ function bismika_option_tabs() {
 		'homepage' => __( 'Homepage', 'bismika' ),
 		'colours'  => __( 'Colours & Type', 'bismika' ),
 		'social'   => __( 'Social', 'bismika' ),
-		'single'   => __( 'Articles', 'bismika' ),
-		'ads'      => __( 'Ads', 'bismika' ),
+		'single'    => __( 'Articles', 'bismika' ),
+		'citations' => __( 'Citations', 'bismika' ),
+		'ads'       => __( 'Ads', 'bismika' ),
 		'advanced' => __( 'Advanced', 'bismika' ),
 	);
 }
@@ -118,6 +119,50 @@ function bismika_option_fields() {
 	$f['bismika_show_post_nav']      = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Show the “Next in {subject}” panel', 'bismika' ), 1, '' );
 	$f['bismika_comment_policy_url'] = array( 'single', __( 'Discussion', 'bismika' ), 'url', __( 'Comment policy link', 'bismika' ), '', __( 'Leave empty to hide the link.', 'bismika' ) );
 	$f['bismika_comment_note']       = array( 'single', __( 'Discussion', 'bismika' ), 'textarea', __( '“Before you comment” note', 'bismika' ), 'Keep to the argument of the article and cite your sources where you can. Comments that contain links wait for approval, and abusive comments are not published.', '' );
+
+	/* Articles: text alignment */
+	$ta = __( 'Text alignment', 'bismika' );
+	$f['bismika_justify_on']           = array( 'single', $ta, 'checkbox', __( 'Justify article text', 'bismika' ), 1, __( 'Paragraphs and list items line up on both edges; the last line of each paragraph stays ragged. Quotations, captions, tables and Arabic keep their own alignment.', 'bismika' ) );
+	$f['bismika_justify_scope']        = array( 'single', $ta, 'select', __( 'Where', 'bismika' ), 'articles', '', array( 'articles' => __( 'Articles only', 'bismika' ), 'site' => __( 'Articles and pages', 'bismika' ) ) );
+	$f['bismika_justify_hyphens']      = array( 'single', $ta, 'checkbox', __( 'Hyphenate long words', 'bismika' ), 1, __( 'Keeps the spacing between words even.', 'bismika' ) );
+	$f['bismika_justify_desktop_only'] = array( 'single', $ta, 'checkbox', __( 'Justify on tablets and desktops only', 'bismika' ), 0, __( 'Narrow phone columns stay left-aligned.', 'bismika' ) );
+	$f['bismika_justify_broad']        = array( 'single', $ta, 'checkbox', __( 'Also justify text in other article layouts', 'bismika' ), 0, __( 'For content built outside the block editor.', 'bismika' ) );
+	$f['bismika_justify_exclude']      = array( 'single', $ta, 'selectors', __( 'Leave these alone (CSS selectors)', 'bismika' ), '', __( 'Comma-separated, for example .my-notice, .wp-block-verse', 'bismika' ) );
+
+	/* Citations */
+	$box = __( 'Citation box', 'bismika' );
+	$f['bismika_cite_auto']       = array( 'citations', $box, 'checkbox', __( 'Add a citation box to every article automatically', 'bismika' ), 0, __( 'Off: the box appears only where an article has the [cite] shortcode or the Citation block.', 'bismika' ) );
+	$f['bismika_cite_position']   = array( 'citations', $box, 'select', __( 'Position of the automatic box', 'bismika' ), 'bottom', '', array( 'bottom' => __( 'After the article', 'bismika' ), 'top' => __( 'Before the article', 'bismika' ) ) );
+	$f['bismika_cite_toggle']     = array( 'citations', $box, 'checkbox', __( 'Let readers fold the box away', 'bismika' ), 1, '' );
+	$f['bismika_cite_post_types'] = array( 'citations', $box, 'posttypes', __( 'Content that gets the automatic box', 'bismika' ), array( 'post' ), '' );
+	$f['bismika_cite_excluded']   = array( 'citations', $box, 'idlist', __( 'Leave out these post IDs', 'bismika' ), '', __( 'Comma-separated, for example 12, 48, 305', 'bismika' ) );
+
+	$fmt    = __( 'Styles and files', 'bismika' );
+	$styles = array();
+	$m      = function_exists( 'bismika_cite_get_format_metadata' ) ? bismika_cite_get_format_metadata() : array();
+	foreach ( bismika_cite_style_keys() as $key ) {
+		$styles[ $key ] = isset( $m[ $key ] ) ? $m[ $key ]['name'] . ' · ' . $m[ $key ]['full_name'] : strtoupper( $key );
+	}
+	$f['bismika_cite_formats']  = array( 'citations', $fmt, 'multicheck', __( 'Citation styles offered to readers', 'bismika' ), bismika_cite_style_keys(), __( 'At least one stays on: APA if every box is cleared.', 'bismika' ), $styles );
+	$f['bismika_cite_switcher'] = array( 'citations', $fmt, 'select', __( 'How readers switch styles', 'bismika' ), 'dropdown', '', array( 'dropdown' => __( 'Drop-down list', 'bismika' ), 'tabs' => __( 'Tabs', 'bismika' ), 'buttons' => __( 'Buttons', 'bismika' ) ) );
+	$f['bismika_cite_et_al']    = array( 'citations', $fmt, 'number', __( 'Shorten to “et al.” after this many authors', 'bismika' ), 3, '', array( 1, 999 ) );
+	$f['bismika_cite_exports']  = array( 'citations', $fmt, 'multicheck', __( 'Files readers can download', 'bismika' ), array_keys( bismika_cite_export_labels() ), __( 'At least one stays on: BibTeX if every box is cleared.', 'bismika' ), bismika_cite_export_labels() );
+
+	$look = __( 'Look', 'bismika' );
+	$f['bismika_cite_box_style'] = array( 'citations', $look, 'select', __( 'Box style', 'bismika' ), 'classic', '', array( 'classic' => __( 'Classic: accent bar and tinted header', 'bismika' ), 'academic' => __( 'Academic: ruled, journal look', 'bismika' ), 'minimal' => __( 'Minimal: text and a hairline', 'bismika' ) ) );
+	$f['bismika_cite_sharp']     = array( 'citations', $look, 'checkbox', __( 'Square corners', 'bismika' ), 0, __( 'Off: the box takes the rounded panel corners used across the site.', 'bismika' ) );
+	$f['bismika_cite_scheme']    = array( 'citations', $look, 'select', __( 'Colour mode', 'bismika' ), 'light', __( 'Light matches the site. Auto follows the reader’s device setting.', 'bismika' ), array( 'light' => __( 'Light', 'bismika' ), 'auto' => __( 'Auto', 'bismika' ), 'dark' => __( 'Dark', 'bismika' ) ) );
+
+	$seo = __( 'Search engines', 'bismika' );
+	$f['bismika_cite_scholar'] = array( 'citations', $seo, 'checkbox', __( 'Google Scholar meta tags', 'bismika' ), 1, __( 'When Rank Math, Yoast or a similar SEO plugin prints its own tags, these three step aside so no tag appears twice.', 'bismika' ) );
+	$f['bismika_cite_jsonld']  = array( 'citations', $seo, 'checkbox', __( 'ScholarlyArticle structured data (JSON-LD)', 'bismika' ), 1, '' );
+	$f['bismika_cite_og']      = array( 'citations', $seo, 'checkbox', __( 'Open Graph academic article tags', 'bismika' ), 1, '' );
+
+	$st = __( 'Statistics', 'bismika' );
+	$f['bismika_cite_stats']     = array( 'citations', $st, 'checkbox', __( 'Record views, copies and exports', 'bismika' ), 0, __( 'Figures appear in Appearance, Citation Statistics. Only the article, the style and the action are stored.', 'bismika' ) );
+	$f['bismika_cite_consent']   = array( 'citations', $st, 'checkbox', __( 'Record only after cookie consent', 'bismika' ), 1, __( 'Reads the major cookie banners (Complianz, CookieYes, Cookiebot, Borlabs and others).', 'bismika' ) );
+	$f['bismika_cite_cooldown']  = array( 'citations', $st, 'select', __( 'Count repeat actions from one reader', 'bismika' ), 'session', '', array( 'session' => __( 'Once per browser session', 'bismika' ), 'ip_hash' => __( 'Once per hour by anonymised address', 'bismika' ), 'none' => __( 'Every time', 'bismika' ) ) );
+	$f['bismika_cite_retention'] = array( 'citations', $st, 'select', __( 'Keep records for', 'bismika' ), '90', '', array( '30' => __( '30 days', 'bismika' ), '90' => __( '90 days', 'bismika' ), '180' => __( '180 days', 'bismika' ), '365' => __( 'One year', 'bismika' ), '0' => __( 'Indefinitely', 'bismika' ) ) );
 
 	/* Ads */
 	$f['bismika_ads_enabled']      = array( 'ads', __( 'General', 'bismika' ), 'checkbox', __( 'Show ads in the slots switched on below', 'bismika' ), 0, __( 'Master switch. Turning it off removes every slot and keeps the settings.', 'bismika' ) );
@@ -231,6 +276,19 @@ function bismika_sanitize_head_code( $code ) {
  * @param mixed $raw   Unslashed submitted value (null when absent).
  * @return mixed
  */
+/**
+ * Sanitize a comma-separated list of CSS selectors.
+ *
+ * @param string $value Raw input.
+ * @return string
+ * @since 3.0.1
+ */
+function bismika_sanitize_selectors( $value ) {
+	$value = preg_replace( '/\s+/', ' ', str_replace( array( "\r", "\n", "\t" ), ' ', (string) $value ) );
+	$value = preg_replace( '/[^a-zA-Z0-9\.\#\-\_\s\,\:\[\]\=\(\)\"\'>~+*]/', '', trim( $value ) );
+	return implode( ', ', array_filter( array_map( 'trim', explode( ',', $value ) ) ) );
+}
+
 function bismika_sanitize_field( array $field, $raw ) {
 	$type = $field[2];
 	switch ( $type ) {
@@ -252,6 +310,19 @@ function bismika_sanitize_field( array $field, $raw ) {
 		case 'select':
 		case 'scheme':
 			return array_key_exists( (string) $raw, (array) $field[6] ) ? (string) $raw : $field[4];
+		case 'multicheck':
+			$picked = array_values( array_intersect( array_keys( (array) $field[6] ), array_map( 'strval', (array) $raw ) ) );
+			if ( ! $picked && is_array( $field[4] ) && $field[4] ) {
+				$picked = array( reset( $field[4] ) );
+			}
+			return $picked;
+		case 'posttypes':
+			$picked = array_values( array_intersect( get_post_types( array( 'public' => true ) ), array_map( 'sanitize_key', (array) $raw ) ) );
+			return $picked ? $picked : array( 'post' );
+		case 'idlist':
+			return implode( ',', array_filter( array_map( 'absint', explode( ',', (string) $raw ) ) ) );
+		case 'selectors':
+			return bismika_sanitize_selectors( $raw );
 		case 'adclient':
 			return bismika_sanitize_ad_client( $raw );
 		case 'adslot':
@@ -321,7 +392,7 @@ function bismika_render_field( $key, array $field ) {
 	$args  = isset( $field[6] ) ? $field[6] : array();
 	$value = bismika_opt( $key );
 	$id    = esc_attr( $key );
-	$wide  = in_array( $type, array( 'html', 'textarea', 'code', 'scheme' ), true ) ? ' ba-field--wide' : '';
+	$wide  = in_array( $type, array( 'html', 'textarea', 'code', 'scheme', 'multicheck', 'posttypes' ), true ) ? ' ba-field--wide' : '';
 	echo '<div class="ba-field ba-field--' . esc_attr( $type ) . $wide . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
 	switch ( $type ) {
 		case 'checkbox':
@@ -345,6 +416,22 @@ function bismika_render_field( $key, array $field ) {
 				echo '<option value="' . esc_attr( $opt ) . '" ' . selected( (string) $value, (string) $opt, false ) . '>' . esc_html( $opt_label ) . '</option>';
 			}
 			echo '</select>';
+			break;
+		case 'multicheck':
+		case 'posttypes':
+			$options = 'posttypes' === $type ? array() : $args;
+			if ( 'posttypes' === $type ) {
+				foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $pt ) {
+					if ( 'attachment' !== $pt->name ) {
+						$options[ $pt->name ] = $pt->labels->singular_name;
+					}
+				}
+			}
+			echo '<span class="ba-label">' . esc_html( $label ) . '</span><div class="ba-checks">';
+			foreach ( $options as $opt => $opt_label ) {
+				echo '<label class="ba-check"><input type="checkbox" name="' . $id . '[]" value="' . esc_attr( $opt ) . '" ' . checked( in_array( (string) $opt, array_map( 'strval', (array) $value ), true ), true, false ) . '><span>' . esc_html( $opt_label ) . '</span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			}
+			echo '</div>';
 			break;
 		case 'scheme':
 			echo '<span class="ba-label">' . esc_html( $label ) . '</span><div class="ba-schemes" role="radiogroup">';
