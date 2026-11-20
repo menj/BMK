@@ -31,8 +31,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Closing mark** (`inc/closing-mark.php`, `assets/css/closing-mark.css`,
   `assets/js/closing-mark-block.js`). A mark after the last word of each
   article in the accent colour of the current scheme. The default is the
-  **Bismika seal**, drawn for this site: the closing square of print set
-  inside an eight-point star (`assets/images/closing-mark.svg`, inlined
+  **Bismika seal**, drawn for this site: the B tile of the old tombstone
+  image, lettered in the straight-edged Kufic of the emblem and held in
+  the emblem's crescent (`assets/images/closing-mark.svg`, inlined
   as SVG so it scales with the text and prints sharp). It
   sits inside the last paragraph ahead of the notes and stays out of
   lists, tables, quotations, code and SEO FAQ or HowTo blocks. Choice of

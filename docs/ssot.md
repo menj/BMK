@@ -35,7 +35,7 @@ same release.
 | No empty or underused space: grids stretch cards to equal height, mobile hides extras | `home.css` |
 | Footnotes come from plugins; the theme only styles them | `single.css` (Footnotes section) |
 | No 301 redirects for renamed pages | Site Setup renames and moves on |
-| Every article closes with one mark, the Bismika seal (∎ inside an eight-point star), as in Renovatio | `inc/closing-mark.php`, `assets/images/closing-mark.svg` |
+| Every article closes with one mark, the Bismika seal (the tombstone's B tile in the emblem's crescent), as in Renovatio | `inc/closing-mark.php`, `assets/images/closing-mark.svg` |
 
 ## 3. File map
 
