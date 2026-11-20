@@ -127,7 +127,7 @@ function bismika_option_fields() {
 		'pinterest' => 'Pinterest',
 	);
 	foreach ( $networks as $key => $label ) {
-		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, '', '' );
+		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, 'youtube' === $key ? 'https://themuslimapologist.online' : '', '' );
 	}
 
 	/* Articles */
