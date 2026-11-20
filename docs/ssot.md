@@ -247,10 +247,17 @@ plus the Theme Options wording; all are in the markup as `[data-quip]`,
 `assets/js/notice.js` shows one at random and makes its heading the h1.
 Site Health tests: `bismika_session_gc`, `bismika_memory`, `bismika_notices`.
 
-## 9d. Integrity check (3.0.1)
+## 9d. Security scan (3.0.1)
 
-`inc/integrity.php`, read-only. `bismika_integrity_scan()` (transient
-`bismika_integrity`, one hour): theme PHP files absent from or different to
+`inc/integrity.php`, read-only. `bismika_security_scan()` runs on cron
+`bismika_security_scan` (twicedaily), after a theme switch and from
+`admin-post.php?action=bismika_security_scan`; result in option
+`bismika_scan_result` {time, findings, files}; page loads read only that
+option. Signatures in `bismika_scan_signatures()`; impostor names in
+`bismika_scan_is_impostor_name()`. Known new admins: option
+`bismika_scan_known_admins`. Alerts: admin notice, toolbar node
+`bismika-security`, Site Health test `bismika_integrity`, `wp_mail` to
+admin_email when the finding paths change. Checks: theme PHP files absent from or different to
 `integrity.json`; options matching `^_(track|sched)_[0-9a-f]{6}$` and the
 wp-content paths inside them; known patterns (`mu-plugins/wp-*.php`,
 `plugins/*/wp-??????.php`, `plugins/*/includes/wp-??????.php`,

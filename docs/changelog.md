@@ -58,7 +58,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   set to 0 (3,060 warnings in one month), a PHP memory limit below 256 MB
   (21 out-of-memory fatals at 128 MB on 19 October), and whether the notice
   pages are in place.
-- **Infection check** (`inc/integrity.php`, `integrity.json`). Read-only.
+- **Security scan with alerts** (`inc/integrity.php`, `integrity.json`).
+  Runs twice a day by WP-Cron, after a theme switch and on demand (Theme
+  Options, Advanced; Site Health). It checks every PHP file under
+  wp-content for web shells (Tiny File Manager, WSO, b374k, c99, r57,
+  FilesMan and kin), eval of decoded code, request data passed to eval,
+  assert or system calls, `/e` regex execution and large encoded payloads;
+  names that imitate WordPress files with swapped letters
+  (`functlons.php`, `lndex.php`, `paqe.php`); stray `wp-config.php`
+  copies; `wp-xxxxxx.php` loaders; PHP files, PHP-bearing images and PHP
+  handlers in uploads; and administrator accounts created in the last 30
+  days ("This account is mine" clears one). Security plugins and the theme
+  itself are checked by file name only. Alerts: a red banner on every admin
+  screen, a "Malware: N" item in the admin toolbar, a critical Site Health
+  result and an email to the site address when the findings change.
+- **Infection check** (part of the scan above). Read-only.
   The live database of 20 November 2026 holds the attacker's own map
   (option `_track_a764e5`) and timer (`_sched_b5ee73`): an include line in
   this theme's functions.php for `wp-200f4d.php`, a must-use plugin
