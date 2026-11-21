@@ -191,3 +191,88 @@ add_filter( 'get_terms', static function ( $terms, $taxonomies, $args = array() 
 		return ! bismika_is_working_tag( $t );
 	} ) );
 }, 10, 3 );
+
+/*
+ * Akismet's privacy line ("This site uses Akismet to reduce spam…") prints
+ * after the comment form, outside its card. It moves inside the form, under
+ * the Post Comment button, as a quiet note with a shield; the wording and
+ * link stay Akismet's own.
+ */
+add_action( 'wp', static function () {
+	if ( ! class_exists( 'Akismet' ) || ! has_action( 'comment_form_after', array( 'Akismet', 'display_comment_form_privacy_notice' ) ) ) {
+		return;
+	}
+	remove_action( 'comment_form_after', array( 'Akismet', 'display_comment_form_privacy_notice' ) );
+	add_filter( 'comment_form_submit_field', static function ( $field ) {
+		ob_start();
+		Akismet::display_comment_form_privacy_notice();
+		$note = trim( (string) ob_get_clean() );
+		if ( '' === $note ) {
+			return $field;
+		}
+		$note = preg_replace( '/^<p class="akismet_comment_form_privacy_notice">/', '<p class="akismet_comment_form_privacy_notice bismika-spam-note">', $note );
+		return $field . $note;
+	} );
+} );
+
+/*
+ * Italics or bold left open in an older article ran on to its end: an
+ * <em> opened in one paragraph and never closed carried into every
+ * paragraph after it. Each paragraph, list item, heading, cell and caption
+ * now closes what it opens, and a closing tag with nothing to close is
+ * dropped.
+ */
+function bismika_balance_inline( $html ) {
+	if ( ! preg_match( '~<(?:em|i|strong|b|u)\b~i', (string) $html ) ) {
+		return $html;
+	}
+	return preg_replace_callback(
+		'~(<(p|li|h[1-6]|td|th|figcaption|dd|dt)\b[^>]*>)(.*?)(</\2>)~is',
+		static function ( $m ) {
+			$inner = $m[3];
+			foreach ( array( 'em', 'i', 'strong', 'b', 'u' ) as $tag ) {
+				if ( preg_match_all( '~<' . $tag . '(?:\s[^>]*)?>~i', $inner ) !== preg_match_all( '~</' . $tag . '>~i', $inner ) ) {
+					return $m[1] . force_balance_tags( $inner ) . $m[4];
+				}
+			}
+			return $m[0];
+		},
+		(string) $html
+	);
+}
+add_filter( 'the_content', 'bismika_balance_inline', 99 );
+
+/*
+ * Older articles wrote logic and Greek with the Windows "Symbol" font
+ * (<font face=Symbol>É</font> for ⊃). Browsers without that font show the
+ * plain letter, so the text is turned into the Unicode characters meant.
+ */
+function bismika_symbol_font( $html ) {
+	if ( false === stripos( (string) $html, 'symbol' ) ) {
+		return $html;
+	}
+	/* The same article names the sign in its running text: "the so-called horseshoe 'É'". */
+	$html = preg_replace( '~(horseshoe["”]?\s*[\'‘]?)(?:&Eacute;|É)~u', '$1⊃', (string) $html );
+	static $map = null;
+	if ( null === $map ) {
+		$map = array(
+			'É' => '⊃', 'Ì' => '⊂', 'Ê' => '⊇', 'Í' => '⊆', 'Î' => '∈', 'Ï' => '∉', 'Ç' => '∩', 'È' => '∪',
+			'Ø' => '¬', 'Ù' => '∧', 'Ú' => '∨', 'Û' => '⇔', 'Ü' => '⇐', 'Ý' => '⇑', 'Þ' => '⇒', 'ß' => '⇓',
+			'®' => '→', '¬' => '←', '«' => '↔', '­' => '↑', '¯' => '↓', 'º' => '≡', '»' => '≈', '¹' => '≠',
+			'£' => '≤', '³' => '≥', '¥' => '∞', '±' => '±', '´' => '×', '¸' => '÷', '\\' => '∴', '"' => '∀', '$' => '∃',
+			'Æ' => '∅', 'Ñ' => '∇', 'Ð' => '∠', 'Ö' => '√', 'å' => '∑', 'Õ' => '∏', 'ò' => '∫',
+		);
+		$greek = array_combine( str_split( 'abgdezhqiklmnxoprstufcywjvJ' ), preg_split( '//u', 'αβγδεζηθικλμνξοπρστυφχψωϕϖϑ', -1, PREG_SPLIT_NO_EMPTY ) );
+		$upper = array_combine( str_split( 'ABGDEZHQIKLMNXOPRSTUFCYW' ), preg_split( '//u', 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ', -1, PREG_SPLIT_NO_EMPTY ) );
+		$map  += $greek + $upper;
+	}
+	return preg_replace_callback( '~<font\s+face=["\']?symbol["\']?\s*>(.*?)</font>~is', static function ( $m ) use ( $map ) {
+		$text = html_entity_decode( $m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$out  = '';
+		foreach ( preg_split( '//u', $text, -1, PREG_SPLIT_NO_EMPTY ) as $ch ) {
+			$out .= isset( $map[ $ch ] ) ? $map[ $ch ] : $ch;
+		}
+		return '<span class="bismika-symbol">' . esc_html( $out ) . '</span>';
+	}, (string) $html );
+}
+add_filter( 'the_content', 'bismika_symbol_font', 9 );

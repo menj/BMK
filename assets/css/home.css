@@ -100,7 +100,8 @@
 	color: #fff;
 }
 .bismika-hero .wp-block-cover__inner-container > * { margin: 0 !important; }
-.bismika-hero__pill a { background: #fff !important; color: var(--bm-navy) !important; }
+.bismika-hero__pill a,
+.bismika-hero__pill a:hover { color: #fff !important; }
 .bismika-hero__title { color: #fff; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; }
 .bismika-hero__title a:hover { color: #fff; }
 .bismika-hero__excerpt p { margin: 0; max-width: 620px; color: rgba(255, 255, 255, .9); font-size: 19px; line-height: 1.5; }

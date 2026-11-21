@@ -78,6 +78,7 @@ require BISMIKA_DIR . '/inc/authors/authors.php';           // Writers' names, f
 require BISMIKA_DIR . '/inc/abstract/abstract.php';         // Abstract box (3.0.1).
 require BISMIKA_DIR . '/inc/footnotes/footnotes.php';       // Footnotes, from Theme Options, Footnotes (3.0.1).
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
+require BISMIKA_DIR . '/inc/series/series.php';             // Response indexes: one page per argument or critic (3.0.1).
 require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
 require BISMIKA_DIR . '/inc/contact/contact.php';           // Contact form and Messages (3.0.1).
 require BISMIKA_DIR . '/inc/toc.php';                     // Table of contents: WP TOC, built in (3.0.1).

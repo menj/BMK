@@ -104,25 +104,36 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 }
 
 .wp-block-post-terms.is-style-primary { margin: 0; line-height: 1; }
+/* Subject labels (3.0.1): set like the section rules, a short gold bar and small capitals, no pill. */
 .wp-block-post-terms.is-style-primary a {
-	display: inline-block;
-	padding: 6px 10px;
-	border-radius: 999px;
-	background: var(--bm-surface);
-	color: var(--bm-link);
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--bm-accent);
 	font-family: var(--bm-sans);
 	font-size: 11px;
 	font-weight: 700;
-	letter-spacing: .08em;
-	line-height: 1;
+	letter-spacing: .16em;
+	line-height: 1.2;
 	text-transform: uppercase;
 	text-decoration: none;
-	transition: background-color .15s, color .15s;
+	transition: color .15s;
 }
-.wp-block-post-terms.is-style-primary a:hover { background: var(--bm-accent); color: #fff; }
+.wp-block-post-terms.is-style-primary a::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 16px;
+	height: 2px;
+	background: var(--bm-gold, #b8913a);
+}
+.wp-block-post-terms.is-style-primary a:hover,
+.wp-block-post-terms.is-style-primary a:focus-visible { background: none; color: var(--bm-navy); text-decoration: underline; text-underline-offset: 3px; }
+.wp-block-post-terms.is-style-primary .wp-block-post-terms__separator { display: none; }
 
-.wp-block-post-terms.bismika-pill-dark a { background: var(--bm-navy); color: #fff; padding: 7px 14px; }
-.wp-block-post-terms.bismika-pill-dark a:hover { background: var(--bm-accent); }
+.wp-block-post-terms.bismika-pill-dark a { font-size: 12px; }
 
 .wp-block-post-terms.bismika-kicker-term a {
 	padding: 0;
