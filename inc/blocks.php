@@ -485,3 +485,17 @@ add_filter( 'wp_content_img_tag', function ( $tag, $context, $attachment_id ) {
 add_filter( 'jetpack_photon_skip_image', function ( $skip, $src ) {
 	return $skip || false !== stripos( (string) $src, '/wp-content/upload/' );
 }, 10, 2 );
+
+/*
+ * 3.0.1: the home page had no h1; every section title there is an h2. The
+ * masthead's site title becomes the h1 on the front page only (elsewhere the
+ * article or archive title is the h1). The class keeps the look the same.
+ */
+add_filter( 'render_block_data', function ( $parsed ) {
+	if ( 'core/site-title' === ( $parsed['blockName'] ?? '' )
+		&& false !== strpos( (string) ( $parsed['attrs']['className'] ?? '' ), 'bismika-masthead__title' )
+		&& ( is_front_page() || ( is_home() && ! is_paged() ) ) ) {
+		$parsed['attrs']['level'] = 1;
+	}
+	return $parsed;
+} );
