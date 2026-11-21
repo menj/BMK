@@ -894,6 +894,35 @@ excerpts (filter in start-here.php), copyright (theme_mod filter).
 plain message per code; `bismika_notice_quips()` returns only what the
 filter adds.
 
+## 9x. Response indexes, repairs, bylines (3.0.1)
+
+**Response indexes** (`inc/series/series.php`, `assets/css/series.css`,
+`assets/js/series.js`). `bismika_series_defs()` (filterable): subject
+indexes by category slug (with child categories), critic indexes by names
+(tag, title, or at least two mentions in the text; David Wood one).
+`[bismika_series key]` draws header, count, filter, jump links and groups
+(child category, or top category for critics); `[bismika_series_hub]` the
+cards (indexes with fewer than their minimum stay off). Step `series`
+creates /responses/ and its children; existing pages are kept. Lists are
+cached in transients keyed to `bismika_series_rev`, bumped on save_post.
+
+**Garbled letters**: step `garbled` applies `inc/data/garbled.json`
+(token → word, longest first, outside tags and addresses) to title,
+content and excerpt, raw and journaled. Tokens whose lost letters ate the
+text after them (Arabic verse transliterations in a few articles) are not
+in the map and stay for hand repair. `bismika_symbol_font()` (the_content
+priority 9) maps <font face=Symbol> to Unicode.
+
+**Bylines**: `bismika_byline_in_text()` (authors.php) recognises
+`<div class|id="author">Name` and a bold name alone at the head; step
+`bylines` sets the Writer field (unless another writer is set) and removes
+the line, raw and journaled.
+
+**Display**: `bismika_balance_inline()` (the_content 99) closes inline tags
+per block element; Akismet's privacy note moves into
+`comment_form_submit_field`; subject labels (`.is-style-primary`) are
+text with a gold bar; figures centre with captions under a gold rule.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).

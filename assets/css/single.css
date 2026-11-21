@@ -124,8 +124,61 @@
 .bismika-prose li + li { margin-top: .35em; }
 .bismika-prose img { border-radius: 8px; }
 .bismika-prose figure { margin-inline: 0; }
+
+/* Images and their captions (3.0.1): picture and caption centred, the
+   caption under a short gold rule. */
+.bismika-prose figure.wp-block-image,
+.bismika-prose .wp-caption,
+.bismika-prose figure:not([class]) { display: flex; flex-direction: column; align-items: center; max-width: 100%; margin: 1.8em auto; }
+.bismika-prose figure.wp-block-image.alignleft,
+.bismika-prose .wp-caption.alignleft { margin: .4em 1.6em 1em 0; }
+.bismika-prose figure.wp-block-image.alignright,
+.bismika-prose .wp-caption.alignright { margin: .4em 0 1em 1.6em; }
+.bismika-prose .wp-caption { width: auto !important; }
+.bismika-prose figure.wp-block-image img,
+.bismika-prose .wp-caption img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .bismika-prose figcaption,
-.bismika-prose .wp-element-caption { margin-top: 8px; font-family: var(--bm-sans); font-size: 13px; color: var(--bm-meta); text-align: left; }
+.bismika-prose .wp-element-caption,
+.bismika-prose .wp-caption-text,
+.bismika-prose .gallery-caption {
+	display: block;
+	max-width: 38rem;
+	margin: 0 auto;
+	padding: 12px 6px 0;
+	font-family: var(--bm-sans);
+	font-size: 13px;
+	font-style: normal;
+	line-height: 1.5;
+	color: var(--bm-meta);
+	text-align: center;
+	text-wrap: balance;
+}
+.bismika-prose figcaption::before,
+.bismika-prose .wp-element-caption::before,
+.bismika-prose .wp-caption-text::before {
+	content: "";
+	display: block;
+	width: 28px;
+	height: 2px;
+	margin: 0 auto 8px;
+	background: var(--bm-gold, #b8913a);
+}
+.bismika-prose figcaption em,
+.bismika-prose .wp-caption-text em { font-style: normal; }
+.bismika-prose figcaption a { color: inherit; text-decoration-color: var(--bm-border); }
+
+/* Galleries from the old [gallery] shortcode: a grid, captions under each picture. */
+.bismika-prose .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 1.8em 0; }
+.bismika-prose .gallery br { display: none; }
+.bismika-prose .gallery-item { margin: 0; text-align: center; }
+.bismika-prose .gallery-icon img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.bismika-prose .gallery .gallery-caption { padding-top: 8px; }
+.bismika-prose .gallery .gallery-caption::before { display: none; }
+
+/* Older articles centred pictures and their captions with <center>. */
+.bismika-prose center { display: block; margin: 1.6em auto; text-align: center; }
+.bismika-prose center img { display: block; margin: 0 auto 10px; }
+.bismika-prose center > :not(img):not(picture):not(br) { font-family: var(--bm-sans); font-size: 13px; color: var(--bm-meta); }
 .bismika-prose hr { margin: 2em 0; border: 0; border-top: 1px solid var(--bm-border); }
 .bismika-prose table { width: 100%; border-collapse: collapse; font-size: .85em; }
 .bismika-prose th,
@@ -501,3 +554,29 @@
 
 /* Code blocks in older articles are quotations (inc/content-fixes.php). */
 .bismika-prose .bismika-was-code { font-family: inherit; }
+
+/* Akismet's note, inside the comment form under the button (inc/content-fixes.php). */
+.akismet_comment_form_privacy_notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 14px 0 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--bm-border);
+	font-family: var(--bm-sans);
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--bm-meta);
+	text-align: left;
+}
+.akismet_comment_form_privacy_notice::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 15px;
+	height: 15px;
+	margin-top: 1px;
+	background: var(--bm-accent);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.akismet_comment_form_privacy_notice a { color: var(--bm-navy); text-decoration-color: var(--bm-accent); }

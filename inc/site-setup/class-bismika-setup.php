@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -942,6 +942,175 @@ class Bismika_Setup {
 		}
 		if ( $failed ) {
 			self::row( 'Documents', __( 'PDF files', 'bismika' ), sprintf( 'Could not be copied (check that wp-content/uploads is writable, then run Site Setup again): %s', implode( ', ', $failed ) ) );
+		}
+	}
+
+	/**
+	 * Garbled letters from an old character-set conversion: each letter the
+	 * conversion could not carry (ā, ī, ū, ʿ, ’, ö, ü, a soft hyphen) became
+	 * "?", as in "All?h", "had?th", "Prophet?s", "N?ldeke". The words in
+	 * inc/data/garbled.json are put right in each article's text, title and
+	 * excerpt, outside tags and addresses. Written straight in the table, so
+	 * the articles keep their "updated" dates; journaled.
+	 */
+	private static function garbled() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/garbled.json';
+		$map  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! $map ) {
+			return;
+		}
+		$alts = implode( '|', array_map( static function ( $k ) {
+			return preg_quote( $k, '/' );
+		}, array_keys( $map ) ) );
+		$re   = '/(?<![\w?’\'ʿʾ\-])(' . $alts . ')(?![\w’\'ʿʾ\-])/u';
+		$fix  = static function ( $text, &$n ) use ( $re, $map ) {
+			$parts = preg_split( '/(<[^>]*>|https?:\/\/[^\s"<]+)/', (string) $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+			foreach ( $parts as $i => $part ) {
+				if ( 0 === $i % 2 && false !== strpos( $part, '?' ) ) {
+					$parts[ $i ] = preg_replace_callback( $re, static function ( $m ) use ( $map, &$n ) {
+						$n++;
+						return $map[ $m[1] ];
+					}, $part );
+				}
+			}
+			return implode( '', $parts );
+		};
+		$rows  = $wpdb->get_results( "SELECT ID, post_title, post_content, post_excerpt FROM {$wpdb->posts} WHERE post_type IN ('post','page','bismika_video') AND post_status NOT IN ('trash','auto-draft','inherit') AND ( post_content LIKE '%?%' OR post_title LIKE '%?%' OR post_excerpt LIKE '%?%' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$words = 0;
+		$posts = 0;
+		foreach ( $rows as $row ) {
+			$n   = 0;
+			$new = array();
+			foreach ( array( 'post_title', 'post_content', 'post_excerpt' ) as $field ) {
+				$value = $fix( $row->$field, $n );
+				if ( $value !== $row->$field ) {
+					$new[ $field ] = $value;
+				}
+			}
+			if ( $new ) {
+				self::$journal->record_post_raw( (int) $row->ID, array_keys( $new ) );
+				$wpdb->update( $wpdb->posts, $new, array( 'ID' => (int) $row->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $row->ID );
+				$words += $n;
+				$posts++;
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Articles', __( 'Garbled letters', 'bismika' ), sprintf( '%1$d words put right in %2$d articles and pages (Allāh, hadīth, Nöldeke, Prophet’s and the like)', $words, $posts ) );
+		}
+	}
+
+	/**
+	 * Bylines typed into the text of older articles ("<div class=\"author\">
+	 * Asif Iqbal</div>", a bold name alone on the first line) move into the
+	 * Writer field, and the line leaves the text (bismika_byline_in_text()).
+	 * A Writer already set to someone else is kept, and that article is left
+	 * as it is. Journaled; the article keeps its "updated" date.
+	 */
+	private static function bylines() {
+		global $wpdb;
+		if ( ! function_exists( 'bismika_byline_in_text' ) ) {
+			return;
+		}
+		$key   = defined( 'BISMIKA_AUTHOR_META' ) ? BISMIKA_AUTHOR_META : 'guest-author';
+		$moved = array();
+		$kept  = array();
+		foreach ( get_posts( array( 'post_type' => array( 'post', 'page' ), 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'numberposts' => -1 ) ) as $post ) {
+			$found = bismika_byline_in_text( $post->post_content, $post->post_title );
+			if ( ! $found ) {
+				continue;
+			}
+			list( $name, $content ) = $found;
+			$now = trim( (string) get_post_meta( $post->ID, $key, true ) );
+			if ( '' !== $now && 'Bismika Allahuma Team' !== $now && 0 !== strcasecmp( $now, $name ) ) {
+				$kept[] = get_the_title( $post );
+				continue;
+			}
+			self::$journal->record_meta( $post->ID, $key );
+			update_post_meta( $post->ID, $key, $name );
+			self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $post->ID );
+			$moved[] = $name;
+		}
+		if ( $moved ) {
+			self::row( 'Articles', __( 'Bylines', 'bismika' ), sprintf( '%d names moved from the article text into the Writer field', count( $moved ) ) );
+		}
+		if ( $kept ) {
+			self::row( 'Articles', __( 'Bylines', 'bismika' ), sprintf( 'Left as they are (the Writer field names someone else): %s', implode( '; ', $kept ) ) );
+		}
+	}
+
+	/**
+	 * Response indexes (inc/series/series.php): a hub page at /responses/
+	 * and, under it, one page per argument or critic with at least three
+	 * responses. A page that already exists is left as the editor keeps it.
+	 */
+	private static function series() {
+		if ( ! function_exists( 'bismika_series_defs' ) ) {
+			return;
+		}
+		$hub = get_page_by_path( 'responses' );
+		if ( ! $hub ) {
+			$id = wp_insert_post( wp_slash( array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => 'Response Indexes',
+				'post_name'    => 'responses',
+				'post_excerpt' => 'Every running argument and every critic the site has answered, each with its own index of responses.',
+				'post_content' => "<!-- wp:paragraph -->\n<p>Each index gathers every response on one argument or to one critic, grouped by subject, with a filter to find a single reply.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:shortcode -->\n[bismika_series_hub]\n<!-- /wp:shortcode -->",
+				'post_author'  => get_current_user_id(),
+			) ), true );
+			if ( is_wp_error( $id ) ) {
+				return;
+			}
+			self::$journal->created_post( $id );
+			$hub = get_post( $id );
+		}
+		$made = array();
+		foreach ( bismika_series_defs() as $key => $def ) {
+			if ( get_page_by_path( 'responses/' . $key ) || count( bismika_series_posts( $key ) ) < ( $def['min'] ?? 3 ) ) {
+				continue;
+			}
+			$id = wp_insert_post( wp_slash( array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_parent'  => $hub->ID,
+				'post_title'   => $def['title'],
+				'post_name'    => $key,
+				'post_excerpt' => $def['intro'],
+				'post_content' => "<!-- wp:shortcode -->\n[bismika_series key=\"" . $key . "\"]\n<!-- /wp:shortcode -->",
+				'post_author'  => get_current_user_id(),
+			) ), true );
+			if ( ! is_wp_error( $id ) ) {
+				self::$journal->created_post( $id );
+				$made[] = $def['title'];
+			}
+		}
+		if ( $made ) {
+			self::row( 'Pages', __( 'Response indexes', 'bismika' ), sprintf( 'Created at %1$s: %2$s', wp_make_link_relative( get_permalink( $hub ) ), implode( '; ', $made ) ) );
+		}
+	}
+
+	/**
+	 * Featured images chosen by the editor: an article whose figure is part
+	 * of its argument does not lead with that figure. The Death of Muhammad
+	 * opened with the anatomical plate of the aorta it argues from; it now
+	 * opens with the calligraphy of the Prophet's name. Journaled.
+	 */
+	private static function featured() {
+		global $wpdb;
+		$want = array( 'death-of-muhammad' => 'images/muhammad/muhammad-arabic-calligraphy.webp' );
+		foreach ( $want as $slug => $file ) {
+			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			$att  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1", $file ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( ! $post || ! $att || (int) get_post_thumbnail_id( $post ) === $att ) {
+				continue;
+			}
+			self::$journal->record_meta( $post->ID, '_thumbnail_id' );
+			set_post_thumbnail( $post, $att );
+			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%s: now the calligraphy of the Prophet’s name', get_the_title( $post ) ) );
 		}
 	}
 

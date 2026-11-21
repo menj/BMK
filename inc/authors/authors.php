@@ -265,3 +265,52 @@ add_action( 'admin_init', static function () {
 		}, 10, 2 );
 	}
 } );
+
+/**
+ * A byline typed into the article itself, at its head: <div class="author">
+ * Name</div>, <div id="author">Name</div>, or a bold name alone on the first
+ * line ("<strong>Asif Iqbal</strong>"). Returns the name(s) and the
+ * article without that line, or null when the article opens otherwise.
+ * Site Setup (step `bylines`) moves such names into the Writer field.
+ *
+ * @param string $content Article HTML.
+ * @param string $title   Article title (a bold first line equal to it is a heading, not a byline).
+ * @return array{0:string,1:string}|null
+ */
+function bismika_byline_in_text( $content, $title = '' ) {
+	$lead = '(\A(?:\s|<!--(?!\s*/?wp:).*?-->|<!--\s*wp:(?:paragraph|html|freeform)[^>]*-->)*)';
+	$name = '([^<>\n]{3,90}?)';
+	$is_name = static function ( $text ) use ( $title ) {
+		$text = trim( html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' === $text || strcasecmp( $text, trim( wp_strip_all_tags( $title ) ) ) === 0 || preg_match( '/[:.?!]$|\d|^[IVXL]+\.\s/', $text ) || ( strtoupper( $text ) === $text && preg_match( '/[A-Z]{3}/', $text ) ) ) {
+			return false;
+		}
+		$words = preg_split( '/\s+/', $text );
+		if ( count( $words ) > 8 ) {
+			return false;
+		}
+		foreach ( $words as $w ) {
+			if ( ! preg_match( '/^(?:&|and|bin|binti|ibn|al-\S+|el-\S+|de|van|von|[A-Z][\p{L}\'’.\-]*|\'[A-Z][\p{L}\'’.\-]*)$/u', $w ) ) {
+				return false;
+			}
+		}
+		return true;
+	};
+	$tidy = static function ( $text ) {
+		$text = trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, 'UTF-8' ) ) );
+		return preg_replace( '/\s*(?:&|\band\b)\s*/', ', ', $text );
+	};
+
+	/* <div class="author">Name</div> or <div id="author">Name</div>, perhaps with a source line after the name. */
+	if ( preg_match( '#' . $lead . '<div (?:class|id)="author">\s*' . $name . '\s*(</div>|\R|<br\s*/?>)#su', $content, $m ) && $is_name( $m[2] ) ) {
+		$rest = '</div>' === $m[3] ? '' : '<div class="author">';
+		$out  = $m[1] . ( '' === $rest ? '' : $rest ) . substr( $content, strlen( $m[0] ) );
+		$out  = preg_replace( '#<div class="author">\s*</div>#', '', $out );
+		return array( $tidy( $m[2] ), ltrim( $out ) );
+	}
+	/* A bold name alone on the first line. */
+	if ( preg_match( '#' . $lead . '(?:<p>\s*)?<(strong|b)>\s*' . $name . '\s*</\2>\s*(?:</p>)?\s*(?:<!--\s*/wp:paragraph\s*-->)?(?=\R\s*\R|\R?\s*<(?:p|em|div|h\d|blockquote|img)\b)#su', $content, $m ) && $is_name( $m[3] ) ) {
+		return array( $tidy( $m[3] ), ltrim( $m[1] . substr( $content, strlen( $m[0] ) ) ) );
+	}
+	return null;
+}

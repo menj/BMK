@@ -84,6 +84,33 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   mega-menu fields on 36 menu items, Composer fields on articles and its
   settings (td_011 and its log, CSS and settings, theme_mods_Newspaper)
   go for good. None of it worked without Newspaper.
+- **Response indexes** (`inc/series/`, Site Setup step `series`): a hub at
+  /responses/ and one designed index per argument or critic: Bible
+  Contradictions, Alleged Errors in the Qur'an, Missionary Deception, Book
+  Reviews, and the replies to Sam Shamoun, Answering Islam and Jochen
+  Katz, David Wood, Ali Sina, Robert Morey, Nabeel Qureshi, Christoph
+  Heger, Christoph Luxenberg and Ibn Warraq. Each groups its responses by
+  subject, with a filter box; they fill themselves as articles are added.
+- **Garbled letters repaired** (step `garbled`, `inc/data/garbled.json`):
+  about 1,240 words in 82 articles where an old conversion left "?" for a
+  letter (All?h, had?th, Prophet?s, N?ldeke, indivi?duals) read Allāh,
+  hadīth, Prophet’s, Nöldeke, individuals. Signs set in the Windows Symbol
+  font (⊃, ≡, Greek) show as the characters meant.
+- **Bylines out of the text** (step `bylines`): a writer's name typed at
+  the head of an older article (<div class="author">, a bold name alone on
+  the first line) moves into the Writer field; 61 articles.
+- **Death of Muhammad featured image** (step `featured`): the calligraphy of
+  the Prophet's name in place of the anatomical plate the article argues
+  from.
+- **Subject labels** lose the rounded pills: small capitals after a short
+  gold bar, the theme's own rule.
+- **Akismet's note** sits inside the comment form under the button, with a
+  shield, in place of a bare line under the section.
+- **Italics no longer run to the end of an article**: a paragraph that
+  opens italics or bold and never closes them is closed at its end.
+- **Captions and galleries**: captions centred under their pictures under a
+  short gold rule; old [gallery] grids laid out as grids; <center> pictures
+  centred.
 - **Sign-in screen in the site's dress** (`inc/login.php`,
   `assets/css/login.css`): logo linked to the front page, scheme colours,
   Bell MT and Montserrat, the site background.
@@ -134,7 +161,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   typewriter face; nothing else does.
 - **Donate in the footer bar.** The button left the logo column and sits
   in the page bar beside the back-to-top button, adding no height.
-- **New Site Setup steps run on sites set up before them**: setup version 7
+- **New Site Setup steps run on sites set up before them**: setup version 8
+  runs `garbled`, `bylines`, `series` and `featured` on every earlier
+  version; setup version 7
   runs `documents` on a site that ran version 6; setup version 6
   runs `newspaper` on a site that ran version 5; setup version 5
   runs `staging` on a site that ran version 4; setup version 4

@@ -130,8 +130,14 @@ The new steps run in this order.
 19. **documents** (before `images`) copies the PDFs in the theme's
     media/documents/ folder to /wp-content/uploads/ where they are missing.
 
+20. **garbled**, **bylines**, **series**, **featured**: repair garbled
+    letters, move typed bylines into the Writer field, create the
+    response indexes under /responses/, and set the editor's featured
+    image choices.
+
 A site that ran an earlier version runs only the steps added since. Setup
-version 7: every earlier version also runs `documents`. Setup version 6: a site on version 5 runs `newspaper`; version 5: a site on
+version 8: every earlier version runs `garbled`, `bylines`, `series` and
+`featured`. Setup version 7: every earlier version also runs `documents`. Setup version 6: a site on version 5 runs `newspaper`; version 5: a site on
 version 4 runs `staging` and `newspaper`; one on version 3 runs
 `spam`, `absorbed`, `tag_case`, `revisions`, `dates`, `abstracts` and
 `staging`.

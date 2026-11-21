@@ -122,10 +122,8 @@ body { background: var(--bm-ivory); }
 }
 
 /* ---------------------------------------------------------------
-   Terracotta, after the roof tiles: subject pills and the live dot
+   Terracotta, after the roof tiles: the live dot
    --------------------------------------------------------------- */
-.wp-block-post-terms.is-style-primary a { background: var(--bm-terracotta-tint); color: var(--bm-terracotta); }
-.wp-block-post-terms.is-style-primary a:hover { background: var(--bm-terracotta); color: #fff; }
 .bismika-trending__label::before { background: var(--bm-terracotta); }
 
 /* ---------------------------------------------------------------
