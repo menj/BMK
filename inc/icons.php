@@ -8,9 +8,8 @@
  * follow the colour scheme, and dark bands switch them to white outlines
  * on a translucent tint (assets/css/icons.css).
  *
- * Where they appear: section heads on the home page, the Topic Index, the
- * Start Here paths, the Never Miss a Response list, subject pages, the
- * masthead menu and the Videos section.
+ * Used sparingly, where an icon helps a reader find a subject: the Topic
+ * Index, the three Start Here paths and the head of each subject page.
  *
  * Interface glyphs (search, close, arrows, social) stay single-line in
  * bismika_icon(), inc/patterns.php.
@@ -167,33 +166,6 @@ function bismika_term_icon( $term ) {
 	}
 	return '';
 }
-
-/* The masthead and footer menus: a subject's icon before its name (top items and subjects only). */
-add_filter( 'render_block', static function ( $html, $block ) {
-	if ( ! in_array( $block['blockName'], array( 'core/navigation-link', 'core/navigation-submenu' ), true ) ) {
-		return $html;
-	}
-	$attrs = $block['attrs'] ?? array();
-	$icon  = '';
-	if ( ( $attrs['type'] ?? '' ) === 'category' && ! empty( $attrs['id'] ) ) {
-		$term = get_term( (int) $attrs['id'], 'category' );
-		$keys = array();
-		foreach ( array_keys( bismika_sections() ) as $key ) {
-			$t = bismika_section_term( $key );
-			if ( $t && $term && (int) $t->term_id === (int) $term->term_id ) {
-				$icon = bismika_section_icon( $key );
-			}
-		}
-	} elseif ( false !== strpos( (string) ( $attrs['className'] ?? '' ), 'bismika-nav-videos' ) ) {
-		$icon = 'video';
-	}
-	if ( '' === $icon ) {
-		return $html;
-	}
-	$svg = bismika_duo( $icon, 18, 'bismika-nav-icon' );
-	$pos = strpos( $html, '<span class="wp-block-navigation-item__label">' );
-	return false === $pos ? $html : substr_replace( $html, $svg, $pos, 0 );
-}, 10, 2 );
 
 add_action( 'wp_enqueue_scripts', static function () {
 	wp_enqueue_style( 'bismika-icons', BISMIKA_URI . '/assets/css/icons.css', array( 'bismika-base' ), BISMIKA_VERSION );

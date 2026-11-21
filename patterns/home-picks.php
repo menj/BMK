@@ -24,7 +24,7 @@ $item .= '</article><!-- /wp:group -->';
 <!-- wp:group {"className":"bismika-picks__band","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-picks__band">
 <?php
-echo bismika_p_head( '04', bismika_section_title( 'picks' ), bismika_opt( 'bismika_desc_picks' ), $about ? __( 'About the picks', 'bismika' ) : '', $about, 2, 'picks' ); // phpcs:ignore WordPress.Security.EscapeOutput
+echo bismika_p_head( '04', bismika_section_title( 'picks' ), bismika_opt( 'bismika_desc_picks' ), $about ? __( 'About the picks', 'bismika' ) : '', $about ); // phpcs:ignore WordPress.Security.EscapeOutput
 echo bismika_p_query( array( 'perPage' => $count, 'sticky' => 'only' ), $item, 'bismika-picks__grid' ); // phpcs:ignore WordPress.Security.EscapeOutput
 ?>
 </div>
