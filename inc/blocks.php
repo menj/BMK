@@ -181,6 +181,7 @@ function bismika_nav_definitions() {
 				array( 'Jerusalem', 'category', 'jerusalem' ),
 				array( 'Jews of Arabia', 'category', 'jews-of-arabia' ),
 			) ),
+			array( 'Videos', 'videos', '' ),
 		),
 		'sections' => array(
 			array( 'Op-Ed', 'category', 'op-ed' ),
@@ -192,6 +193,7 @@ function bismika_nav_definitions() {
 			array( 'Bible', 'category', 'bible' ),
 			array( 'Polemics', 'category', 'polemical-rebuttals' ),
 			array( 'History', 'category', 'history' ),
+			array( 'Videos', 'videos', '' ),
 		),
 		'pages'    => array(
 			array( 'About Us', 'page', 'about-bismikaallahuma' ),
@@ -231,6 +233,12 @@ function bismika_nav_item_attrs( array $item ) {
 			}
 		}
 		return array( 'label' => $label, 'type' => 'page', 'kind' => 'post-type', 'id' => (int) $page->ID, 'url' => get_permalink( $page ) );
+	}
+	if ( 'videos' === $kind ) {
+		if ( ! function_exists( 'bismika_videos_on' ) || ! bismika_videos_on() || ! post_type_exists( 'bismika_video' ) ) {
+			return null;
+		}
+		return array( 'label' => $label, 'kind' => 'custom', 'url' => get_post_type_archive_link( 'bismika_video' ), 'className' => 'bismika-nav-videos' );
 	}
 	return array( 'label' => $label, 'url' => $target, 'kind' => 'custom' );
 }

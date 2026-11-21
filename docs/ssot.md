@@ -143,6 +143,8 @@ phone below 700px. Content width 1360px with 16px to 40px side padding.
 7. Ad slot: home
 8. 04 Editor's Picks: sticky posts on the navy band
 9. Ad slot: home
+9a. Watch: a carousel of the newest videos with arrows at its edges; cards
+    play in an overlay; hidden while there are no videos (3.0.1)
 10. 05 Topic Index: Islam, Christianity, History, Bible, Muhammad, Qur'an,
     Hadith, Jesus; three headlines each
 11. Never Miss a Response: Telegram, YouTube, WhatsApp (shown when set)
@@ -224,9 +226,9 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_images` on the `bismika_minute` schedule.
 
 Steps, in order: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings,
-stored_templates, categories, tags, links, images, revisions, posts (details in `docs/upgrading.md`).
+stored_templates, categories, tags, links, images, revisions, videos, posts (details in `docs/upgrading.md`).
 A site that ran version 1 runs only `BISMIKA_SETUP_ADDED['1']`: seed, spam,
-absorbed, closing_marks, links, images, revisions. Content decisions live in
+absorbed, closing_marks, links, images, revisions, videos. Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
 Journal entries: option, meta, post, term, term_deleted, post_created,
@@ -467,6 +469,76 @@ the article is left as it is, named in the report. Journal: `post_raw`
 (title, content, excerpt, status, dates), `meta`, `post_terms`,
 `post_created` for images, `term_created` for new tags, and the option.
 Batches are built from Markdown by `rev2wp.py` in the build workspace.
+
+## 9j. Videos (3.0.1)
+
+Files: `inc/videos/videos.php` (content type, sources, player, cards,
+rows, schema, redirects), `inc/videos/admin.php` (Video box, list
+columns), `patterns/video-hub.php`, `video-theatre.php`, `video-more.php`,
+`home-videos.php`, `templates/archive-bismika_video.html`,
+`templates/single-bismika_video.html`, `assets/css/videos.css`,
+`assets/js/videos.js`. Theme Options tab: Videos (`bismika_videos_*`).
+
+Content type `bismika_video` (REST on), archive and rewrite at
+`/{bismika_videos_slug}/` (default `videos`), topic pages
+`/videos/topic/{category}/`. Shares `category` and `post_tag` with
+articles; subject pages keep listing articles only. Rules are flushed
+once when the address changes (`bismika_videos_rules`).
+
+Editors paste a link or embed code into the Video box; empty takes the
+first video in the text. Pasted code is never stored: `bismika_video_parse()`
+keeps the address, checks it against `bismika_video_hosts()` (filterable)
+and the theme builds the player. Sources: YouTube (Shorts, upright),
+Vimeo, Dailymotion, Facebook, TikTok (upright), Rumble, Internet Archive,
+Odysee, BitChute, and video files on the site. On save the host's oEmbed
+is asked once for title, author and poster; an empty title takes the
+host's; the poster is copied into the Media Library as the featured image.
+No oEmbed answer from YouTube or Vimeo marks the video gone
+(`_bismika_video_gone`): kept out of the hub, rows and topic pages, and
+its page says it is unavailable.
+
+Meta: `_bismika_video_url`, `_bismika_video` (parsed source), `_bismika_video_length`
+(12:34), `_bismika_video_article` (post ID), `_bismika_video_lead`,
+`_bismika_video_gone`, `_bismika_video_error`.
+
+Player: a poster button; Play swaps in the host's iframe
+(youtube-nocookie for YouTube). Cards open an overlay (`<dialog>`, Esc,
+close button, press outside; focus returns to the card) when
+`bismika_videos_lightbox` is on; modifier clicks open the video page.
+Rows scroll sideways with snap points, arrows sit on the row's edges on
+wide screens and switch off at either end; phones swipe.
+
+Hub: theatre band (lead video: newest marked "Lead the Videos page",
+else the newest widescreen one; Up next list), a Shorts row, Latest, then
+one row per topic with at least two playable videos. Video page: theatre
+band (crumbs, player, title, date, length, author, summary, Read the
+article), notes or transcript, tags, More in {topic}, Latest videos,
+comments. Articles a video goes with show a "Watch the video" panel.
+
+Schema: VideoObject (name, description, thumbnailUrl, uploadDate,
+duration, embedUrl, contentUrl, subjectOf the article, keywords) as the
+video page's mainEntity; hub and topic pages carry an ItemList and a
+Home, Videos, topic breadcrumb. Where Rank Math prints a VideoObject for
+the same player, its node stands and the theme fills only its empty
+fields.
+
+Redirects (301): `/category/multimedia/` and any address in
+`bismika_videos_gone` to the hub; an old article address `/{slug}/` to
+`/videos/{slug}/` when a published video has that slug.
+
+Site Setup step `videos`: Multimedia articles that play move to the
+content type (same ID; journal `post_raw` post_type, `post_terms`, meta;
+the Multimedia category is taken off them). One whose videos were on
+Google Video goes to the bin and its address joins `bismika_videos_gone`.
+Every other YouTube video inside an article gets a draft video with the
+article's date, categories and link, for an editor to title, summarise and
+publish. Menus from an earlier run gain a Videos link (class
+`bismika-nav-videos`). Undo puts every post back; a revision of the binned
+article remains.
+
+Pattern cache: `inc/setup.php` clears WordPress's theme pattern cache when
+the set of pattern files changes (`bismika_patterns_sig`), so new patterns
+register after an update copied over the old files.
 
 ## 10. Reader guides
 

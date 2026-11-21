@@ -68,6 +68,16 @@ The new steps run in this order.
    article that someone edited after the export is left as it is and named
    in the report.
 
+8. **videos** sets up the Videos section. The Multimedia articles whose
+   videos still play become videos at /videos/{name}/, and their old
+   addresses redirect. The one whose videos were on Google Video goes to
+   the bin. Each YouTube video inside another article becomes a draft in
+   Videos, linked to its article: give it a short title and a summary,
+   then publish. Videos that YouTube no longer serves are marked and kept
+   off the Videos page. A Videos link is added to the masthead and footer
+   menus. After the update, visit Settings, Permalinks once if /videos/
+   shows "not found".
+
 Undo in Appearance, Site Setup reverses every step except two: seeded
 content stays, and the deleted spam stays deleted. Everything else goes back
 with the rest of the setup: plugins come back on with their

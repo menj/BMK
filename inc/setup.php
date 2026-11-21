@@ -160,3 +160,21 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'bismika_migrated_300', 1, false );
 }, 6 );
+
+/*
+ * WordPress keeps the theme's patterns in a cache keyed by the theme
+ * version, so a pattern file added without a version bump (an update
+ * copied over the old files) stays unregistered. Clear the cache when the
+ * set of pattern files changes. @since 3.0.1
+ */
+add_action( 'init', static function () {
+	$files = glob( BISMIKA_DIR . '/patterns/*.php' );
+	$sig   = md5( BISMIKA_VERSION . '|' . implode( ',', array_map( 'basename', (array) $files ) ) );
+	if ( get_option( 'bismika_patterns_sig' ) !== $sig ) {
+		$theme = wp_get_theme();
+		if ( method_exists( $theme, 'delete_pattern_cache' ) ) {
+			$theme->delete_pattern_cache();
+		}
+		update_option( 'bismika_patterns_sig', $sig, true );
+	}
+}, 1 );

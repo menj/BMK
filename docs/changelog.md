@@ -10,6 +10,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Videos section** (`inc/videos/`, `patterns/video-*.php`,
+  `assets/css/videos.css`, `assets/js/videos.js`, Theme Options tab
+  Videos). Replaces the Multimedia category. A hub at /videos/ in the
+  manner of a news site's video page: a dark band with the lead video and
+  Up next, a Shorts row, and a carousel per topic with arrows at its
+  edges. Each video has its own page with a VideoObject in the structured
+  data. Cards play in an overlay. The home page gains a Watch carousel.
+  Editors paste a link or embed code from YouTube, Vimeo, Dailymotion,
+  Facebook, TikTok, Rumble, the Internet Archive, Odysee or BitChute; only
+  the address is kept and the theme builds the player, which loads
+  nothing from the host until Play is pressed. Site Setup moves the
+  Multimedia articles that still play into Videos, bins the one whose
+  videos were on Google Video, and makes a draft for each YouTube video
+  inside other articles. Old addresses redirect.
 - **Revised articles through Site Setup** (step `revisions`,
   `inc/data/revisions/`). Updates articles already on the site, such as the
   four that sat in the database as drafts, and publishes or schedules them.
