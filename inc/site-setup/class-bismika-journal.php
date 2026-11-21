@@ -93,6 +93,22 @@ class Bismika_Journal {
 		) );
 	}
 
+	/**
+	 * 3.0.1: raw columns of a post that wp_update_post does not take (an
+	 * attachment's file type and guid), restored with a direct update.
+	 */
+	public function record_post_raw( $post_id, array $columns ) {
+		$post = get_post( $post_id );
+		if ( ! $post ) {
+			return;
+		}
+		$fields = array();
+		foreach ( $columns as $c ) {
+			$fields[ $c ] = $post->$c;
+		}
+		$this->add( array( 'op' => 'post_raw', 'id' => (int) $post->ID, 'fields' => $fields ) );
+	}
+
 	public function record_term( $term_id, $taxonomy ) {
 		$term = get_term( $term_id, $taxonomy );
 		if ( ! $term || is_wp_error( $term ) ) {
@@ -204,6 +220,14 @@ class Bismika_Journal {
 						foreach ( $e['objects'] as $object ) {
 							wp_add_object_terms( $object, (int) $made['term_id'], $e['tax'] );
 						}
+					}
+					$done++;
+					break;
+				case 'post_raw':
+					global $wpdb;
+					if ( get_post( $e['id'] ) ) {
+						$wpdb->update( $wpdb->posts, $e['fields'], array( 'ID' => $e['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+						clean_post_cache( $e['id'] );
 					}
 					$done++;
 					break;

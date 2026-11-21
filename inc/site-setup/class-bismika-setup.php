@@ -8,6 +8,7 @@
  *   absorbed          settings of add-ons the theme now replaces, then the add-ons off
  *   closing_marks     hand-placed tombstone images become the theme's closing mark
  *   links             broken images, old internal addresses and dead outside links repaired
+ *   images            images to WebP and AVIF in subject folders; pictures of words become text
  *   start_here        starter tags, reader guides, old /for-muslims/ renamed
  *   pages             orphaned page templates reset, Sitemap page, privacy page
  *   menus             wp_navigation menus for the masthead and footer
@@ -39,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'posts' );
+	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'posts' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -206,6 +207,60 @@ class Bismika_Setup {
 		}
 		if ( $posts ) {
 			self::row( 'Links and images', 'Articles', sprintf( '%d articles repaired', $posts ) );
+		}
+	}
+
+	/**
+	 * 3.0.1: the site's images, renamed and converted, in their subject
+	 * folders; pictures of Arabic, Hebrew and Greek become text. Files are
+	 * copied from the theme; library records and articles go through the
+	 * journal, so Undo puts the old names back (the new files stay).
+	 */
+	private static function images() {
+		if ( ! class_exists( 'Bismika_Images' ) ) {
+			return;
+		}
+		global $wpdb;
+		$files = Bismika_Images::install_files();
+		if ( $files['copied'] ) {
+			self::row( 'Images', __( 'Image files', 'bismika' ), sprintf( '%d WebP and AVIF files copied into uploads/images/', $files['copied'] ) );
+		}
+		if ( $files['failed'] ) {
+			self::row( 'Images', __( 'Image files', 'bismika' ), sprintf( '%d files could not be copied; check that wp-content/uploads is writable, then run Site Setup again', $files['failed'] ) );
+		}
+		$att = Bismika_Images::attachments( self::$journal );
+		if ( $att['moved'] ) {
+			self::row( 'Images', __( 'Media library', 'bismika' ), sprintf( '%d records now point at the renamed WebP files', $att['moved'] ) );
+		}
+		if ( $att['created'] ) {
+			self::row( 'Images', __( 'Media library', 'bismika' ), sprintf( '%d images used in articles added to the library', $att['created'] ) );
+		}
+
+		$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','draft','pending','private','future')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$stats = array();
+		$posts = 0;
+		foreach ( $ids as $id ) {
+			$post    = get_post( $id );
+			$content = Bismika_Images::rewrite( $post->post_content, $att['ids'], $stats );
+			if ( $content !== $post->post_content ) {
+				self::$journal->record_post( $id );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$posts++;
+			}
+		}
+		if ( ! empty( $stats['images'] ) ) {
+			self::row( 'Images', __( 'Articles', 'bismika' ), sprintf( '%d images in %d articles and pages now use the new files', $stats['images'], $posts ) );
+		}
+		if ( ! empty( $stats['text'] ) ) {
+			self::row( 'Images', __( 'Words shown as pictures', 'bismika' ), sprintf( '%d pictures of Arabic, Hebrew and Greek are now text', $stats['text'] ) );
+		}
+		$queued = count( (array) get_option( Bismika_Images::QUEUE, array() ) );
+		if ( $queued ) {
+			self::row( 'Images', __( 'Image sizes', 'bismika' ), sprintf( '%d images get their smaller sizes in the background, five a minute', $queued ) );
+		}
+		if ( ! $files['failed'] ) {
+			Bismika_Images::remove_source();
 		}
 	}
 

@@ -51,6 +51,7 @@ function bismika_enqueue_assets() {
 	}
 	if ( is_singular() || is_404() ) {
 		bismika_style( 'single', 'single.css', array( 'bismika-base' ) );
+		bismika_style( 'scripts', 'scripts.css', array( 'bismika-single' ) ); // Hebrew, Greek and inline Arabic text (3.0.1).
 	}
 	if ( is_archive() || is_search() || ( is_home() && ! is_front_page() ) || is_404() || bismika_is_guide() ) {
 		bismika_style( 'archive', 'archive.css', array( 'bismika-base' ) );
@@ -80,7 +81,7 @@ function bismika_is_guide() {
 
 /* Editor: the same base styles inside the canvas, plus editor-only rules. */
 add_action( 'after_setup_theme', function () {
-	add_editor_style( array( 'assets/css/base.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/overlay.css', 'assets/css/home.css', 'assets/css/single.css', 'assets/css/archive.css', 'assets/css/editor.css' ) );
+	add_editor_style( array( 'assets/css/base.css', 'assets/css/header.css', 'assets/css/footer.css', 'assets/css/overlay.css', 'assets/css/home.css', 'assets/css/single.css', 'assets/css/archive.css', 'assets/css/scripts.css', 'assets/css/editor.css' ) );
 } );
 
 /* Lazy-load content images below the first one (older posts carry raw <img>). */

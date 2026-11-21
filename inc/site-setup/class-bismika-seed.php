@@ -11,7 +11,8 @@
  * keeps it from running again, even if a later theme update brings the
  * folder back. Seeded content stays; Undo leaves it in place.
  *
- * Images: an image record is created only when its file is in the uploads
+ * Images (3.0.1): the files ship in the theme's media/ folder as WebP and
+ * AVIF and are copied into uploads/images/ first. An image record is created only when its file is in the uploads
  * folder. Records whose files are missing wait in bismika_seed_media_pending
  * and are added, with the featured images that use them, as soon as the
  * files arrive (checked hourly while any wait).
@@ -84,6 +85,9 @@ class Bismika_Seed {
 
 		$this->terms( $this->read( 'terms.json' ) );
 		$media = $this->read( 'media.json' );
+		if ( class_exists( 'Bismika_Images' ) ) {
+			Bismika_Images::install_files(); // 3.0.1: the image files ship in the theme's media/ folder
+		}
 		$this->media( $media );
 		$this->posts( $this->read( 'pages.json' ) );
 		$this->posts( $this->read( 'posts.json' ) );
@@ -134,6 +138,11 @@ class Bismika_Seed {
 		$pending = array();
 		foreach ( $media as $m ) {
 			$id = $this->attachment_for( $m['file'] );
+			if ( ! $id && ! empty( $m['old_file'] ) ) {
+				// 3.0.1: the site already has this image under its old name;
+				// Site Setup's images step moves the record to the new file.
+				$id = $this->attachment_for( $m['old_file'] );
+			}
 			if ( $id ) {
 				$this->map['media'][ $m['id'] ] = $id;
 				continue;
