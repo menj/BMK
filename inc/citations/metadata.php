@@ -269,7 +269,8 @@ function bismika_cite_add_og_academic_tags() {
     if (!is_singular() || !isset($bismika_cite_setting['show_og_academic']) || $bismika_cite_setting['show_og_academic'] !== 'yes') {
         return;
     }
-    // og:type and article:* tags from SEO plugins would duplicate these.
+    // article:* tags from SEO plugins would duplicate these. og:type is never
+    // printed here: the SEO plugin or the theme's own head tags (inc/head.php) carry it.
     if ( bismika_cite_seo_plugin_active() && apply_filters( 'bismika_cite_output_og_tags', false ) === false ) {
         return;
     }
@@ -300,7 +301,6 @@ function bismika_cite_add_og_academic_tags() {
      * @param WP_Post $post    The current post object.
      */
     $og_data = apply_filters('bismika_cite_og_academic_data', array(
-        'og:type' => 'article',
         'article:published_time' => $date_published,
         'article:modified_time' => $date_modified,
         'article:author' => $author_url,

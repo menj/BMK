@@ -88,8 +88,25 @@ The new steps run in this order.
    alone, and an article edited after the export is named in the report and
    skipped.
 
-Undo in Appearance, Site Setup reverses every step except two: seeded
-content stays, and the deleted spam stays deleted. Everything else goes back
+10. **permalinks** (first of all, on a new install) changes plain
+    permalinks to /article-name/, so nothing is built on ?p= addresses.
+
+11. **nav_links** repairs menus, templates and patterns saved with plain
+    addresses such as ?cat=9.
+
+12. **yoast** removes Yoast SEO: what Rank Math lacks is carried over first
+    (titles, descriptions, focus keywords, main categories, redirects), then
+    Yoast's tables, options and metadata are deleted for good.
+
+13. **redirects** writes the site's redirects into Rank Math, Redirections.
+    Rank Math must be active with its Redirections module on; until it is,
+    the theme serves them and the dashboard says so. A redirect deleted in
+    Rank Math stays deleted.
+
+A site that ran an earlier version runs only the steps added since.
+
+Undo in Appearance, Site Setup reverses every step except three: seeded
+content stays, the deleted spam stays deleted, and Yoast's data stays deleted. Everything else goes back
 with the rest of the setup: plugins come back on with their
 settings and statistics, and the old images and links return.
 

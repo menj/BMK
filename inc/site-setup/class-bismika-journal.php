@@ -137,6 +137,10 @@ class Bismika_Journal {
 		$this->entries[] = array( 'op' => 'post_created', 'id' => (int) $post_id );
 	}
 
+	public function created_rm_redirect( $id ) {
+		$this->entries[] = array( 'op' => 'rm_redirect_created', 'id' => (int) $id );
+	}
+
 	public function created_term( $term_id, $taxonomy ) {
 		$this->entries[] = array( 'op' => 'term_created', 'id' => (int) $term_id, 'tax' => $taxonomy );
 	}
@@ -251,6 +255,12 @@ class Bismika_Journal {
 						foreach ( (array) $e['terms'] as $tax => $ids ) {
 							wp_set_object_terms( (int) $e['id'], array_map( 'intval', (array) $ids ), $tax );
 						}
+					}
+					$done++;
+					break;
+				case 'rm_redirect_created':
+					if ( class_exists( '\\RankMath\\Redirections\\DB' ) ) {
+						\RankMath\Redirections\DB::delete( array( (int) $e['id'] ) );
 					}
 					$done++;
 					break;

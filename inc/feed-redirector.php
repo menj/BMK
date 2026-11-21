@@ -198,6 +198,20 @@ class Bismika_Feed_Redirector {
             return;
         }
 
+        // Rank Math redirects feed addresses (inc/redirects.php). A feed asked
+        // for by query string (?feed=rss2) has no address of its own to
+        // redirect: it answers 410 Gone, as feeds are switched off.
+        if ( function_exists( 'bismika_rm_redirects_on' ) && bismika_rm_redirects_on() ) {
+            if ( isset( $_GET['feed'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                add_action( 'template_redirect', static function () {
+                    status_header( 410 );
+                    header( 'X-Robots-Tag: noindex, nofollow', true );
+                    exit;
+                }, 0 );
+            }
+            return;
+        }
+
         global $wp;
 
         $request_uri = isset( $_SERVER['REQUEST_URI'] )

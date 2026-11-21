@@ -10,6 +10,36 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Every permanent redirect goes through Rank Math** (`inc/redirects.php`,
+  Site Setup step `redirects`). The theme lists the site's old addresses
+  (feeds, the Multimedia category and articles that became videos, every
+  article's earlier slugs, the old /{category}/{article}/ addresses, and
+  Yoast Premium's redirects) and writes them into Rank Math's Redirections.
+  WordPress's own old-slug and guessing redirects stand down. With Rank Math
+  off, the theme serves the same list and says so on the dashboard.
+- **Yoast SEO removed** (Site Setup step `yoast`). Titles, descriptions,
+  focus keywords, main categories and redirects Rank Math lacks are carried
+  over first; then Yoast is switched off (and again if it is switched back
+  on) and its tables, options, metadata and scheduled jobs are deleted.
+- **Spam addresses answer 410 Gone**: the 2026 casino pages, /items/ and
+  /shop/ paths, and ?p= numbers with no post behind them.
+- **User accounts kept out of view** (`inc/privacy.php`). Author archives
+  and ?author=N answer 404, the users sitemap and the REST users routes are
+  not offered to visitors, and "Written by" links lead to the About page.
+
+### Fixed
+
+- **Menu links on plain addresses** (`inc/links.php`, Site Setup steps
+  `permalinks` and `nav_links`). Menus built while the site still had plain
+  permalinks kept ?cat=9 and ?page_id=57 links. Setup now sets /%postname%/
+  before it builds anything, repairs stored menus and templates, and every
+  page rewrites such links to permalinks as it renders.
+- **Two og:type tags** on articles without an SEO plugin: the citation
+  tags no longer print their own.
+- **New Site Setup steps run on sites set up before them**: setup version 3
+  runs `permalinks`, `spam`, `revisions`, `optimise`, `nav_links`, `yoast`
+  and `redirects` on a site that ran version 2.
+
 - **WordPress's sample content removed** (Site Setup step `spam`). The
   "Hello world!" post and the Sample Page go while they have never been
   edited, with the sample comment from "A WordPress Commenter".

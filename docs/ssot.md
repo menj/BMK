@@ -81,6 +81,7 @@ BMK/
     data/              dropper-iocs.json (dropper indicators and the scan's code patterns,
                        section 9d), image-map.json (section 9e), revisions/ (section 9i),
                        optimise/ (section 9p)
+    redirects.php, links.php, privacy.php   section 9q (3.0.1)
     start-here/        content.php, class-bismika-start-here.php, start-here.php
     site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php,
                        class-bismika-seed.php (step "seed"), repairs.php and dead-links.php (step "links"),
@@ -228,12 +229,14 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_images` on the `bismika_minute` schedule.
 
 Steps, in order: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings,
-stored_templates, categories, tags, links, images, revisions, videos, posts, optimise (details in `docs/upgrading.md`).
+stored_templates, categories, tags, links, images, revisions, videos, posts, optimise, nav_links, yoast,
+redirects, with permalinks first (details in `docs/upgrading.md`). Setup version 3.
 Step `spam` also deletes WordPress's samples: `hello-world` (post) and
 `sample-page` (page) when `post_modified_gmt` equals `post_date_gmt`, and
 comments from `wapuu@wordpress.example` or "A WordPress Commenter". Not undone.
-A site that ran version 1 runs only `BISMIKA_SETUP_ADDED['1']`: seed, spam,
-absorbed, closing_marks, links, images, revisions, videos, optimise. Content decisions live in
+A site that ran version 1 runs only `BISMIKA_SETUP_ADDED['1']`; one that ran
+version 2 runs `BISMIKA_SETUP_ADDED['2']`: permalinks, spam, revisions, optimise,
+nav_links, yoast, redirects. Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
 Journal entries: option, meta, post, term, term_deleted, post_created,
@@ -713,6 +716,61 @@ with `audit/rmscore.py`, the theme's model of Rank Math's tests. The tests
 left open need the text changed (keyword density and the first tenth),
 the address changed, or images (alt text and asset count), which a later
 image batch covers.
+
+## 9q. Redirects, links and accounts (3.0.1)
+
+**Redirects** (`inc/redirects.php`). Rank Math's Redirections module serves
+every permanent redirect. `bismika_redirect_rules()` lists them by key:
+`feed:home` (exact feed paths to /), `feed:path` (regex
+`^(.+?)/(?:comments/)?feed(?:/(?:rss|rss2|atom|rdf))?$` to `/$1/`),
+`videos:multimedia`, `videos:gone:*`, `videos:moved:{slug}`, `slug:{id}`
+(each article's `_wp_old_slug` values, unless another item lives at that
+address), `yoast:{from}` (option `bismika_yoast_redirects`) and
+`category-paths` (regex of all category slugs, `/$1/`, made only under
+`/%postname%/`; addresses another rule names exactly are excluded with a
+negative lookahead, as Rank Math tries matching rules in no fixed order), and
+`category-bases` (paths made only of category slugs, the old subject pages
+without a /category/ base, to `/category/$1/`; a slug that is also a live
+address is excluded).
+`bismika_redirects_sync()` writes them with `RankMath\Redirections\Redirection`
+and keeps key to id in `bismika_rm_redirects` (0 where an editor's own
+redirect for the address was found); a record an editor deletes is not made
+again. It runs in step `redirects` (journal `rm_redirect_created`, deleted
+on Undo) and on `admin_init` once an hour when the list's hash
+(`bismika_rm_redirects_sig`) changes. With the module on, WordPress's
+`wp_old_slug_redirect` and `redirect_guess_404_permalink` are off, and the
+feed redirector leaves path feeds to Rank Math and answers `?feed=` with 410.
+With it off, the theme serves the cached list (`bismika_redirect_rules`
+transient, 12 hours, cleared on saves) at `template_redirect` priority 1
+and shows a dashboard notice.
+
+**410 Gone.** A request that ends in 404 answers 410 when
+`bismika_is_spam_address()` matches: /items/ or /shop/ paths, casino and
+lottery words in the path, or `?p=N` with no post N.
+
+**Yoast.** Step `yoast` carries `_yoast_wpseo_title`, `_metadesc`, `_focuskw`
+and `_primary_category`, the `wpseo_taxonomy_meta` titles and descriptions,
+and `wpseo-premium-redirects-base` into Rank Math where Rank Math has none
+(Yoast variables converted), then deletes `{prefix}yoast_*` tables, `wpseo*`
+and `yoast*` options and transients, `_yoast_*` post, term and user meta and
+`wpseo`/`yoast` cron hooks. Not undone. Yoast switched on again is switched
+off on `admin_init`, with a notice.
+
+**Plain links** (`inc/links.php`). `bismika_pretty_links()` rewrites
+`href` and navigation `"url"` values whose whole query is `p`, `page_id`,
+`cat`, `tag_id` or `post_type` to the permalink, on `render_block`,
+`the_content` and `widget_text`; `bismika_schemeless_links()` gives links
+written as "bismikaallahuma.org/…" their scheme back. Step `permalinks` sets `/%postname%/` on a
+site with plain permalinks before anything else is built (journaled); step
+`nav_links` rewrites stored `wp_navigation`, `wp_template`,
+`wp_template_part` and `wp_block` content (journaled raw).
+
+**Accounts** (`inc/privacy.php`). For visitors: author archives and
+`?author=` answer 404 (and `redirect_canonical` does not send them to the
+login name), the users sitemap is removed, `/wp/v2/users` routes are not
+registered; `author_link` returns the About page, which also serves
+structured data and Open Graph. The citation Open Graph tags no longer
+print `og:type`.
 
 ## 10. Reader guides
 
