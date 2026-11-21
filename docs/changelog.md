@@ -29,6 +29,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **Bylines show the writer.** The "Written by" line showed the account's
+  name on every article; it now shows the article's guest-author name
+  (`inc/bylines.php`), as the citations and structured data already did.
+- **Old articles go out under the dates they were written.** The forum
+  articles (2003 to 2009) and the four revised drafts were scheduled for
+  days after Site Setup and dated then. They now publish at once under
+  their own dates, and Site Setup step `dates` corrects a site where they
+  were already scheduled. "The Gospel of Barnabas Reconsidered" is
+  withdrawn: removed from the seed and moved to the Trash where it exists.
 - **Menu links on plain addresses** (`inc/links.php`, Site Setup steps
   `permalinks` and `nav_links`). Menus built while the site still had plain
   permalinks kept ?cat=9 and ?page_id=57 links. Setup now sets /%postname%/

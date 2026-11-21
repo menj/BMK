@@ -32,6 +32,7 @@ define( 'BISMIKA_PLACEHOLDER', BISMIKA_URI . '/assets/images/placeholder.svg' );
 /* Core modules carried from 2.16.0 */
 require BISMIKA_DIR . '/inc/security.php';          // Malware suppression. MUST be first.
 require BISMIKA_DIR . '/inc/security-headers.php';  // Conservative security header fallbacks.
+require BISMIKA_DIR . '/inc/bylines.php';           // Writers' names from the guest-author field (3.0.1).
 require BISMIKA_DIR . '/inc/privacy.php';           // User accounts kept out of public view (3.0.1).
 require BISMIKA_DIR . '/inc/theme-options.php';     // Defaults, bismika_opt(), tabbed Theme Options screen.
 require BISMIKA_DIR . '/inc/colours.php';           // Colour schemes and palette sync into theme.json.

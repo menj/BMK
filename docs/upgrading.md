@@ -103,6 +103,11 @@ The new steps run in this order.
     the theme serves them and the dashboard says so. A redirect deleted in
     Rank Math stays deleted.
 
+14. **dates** publishes, under the dates they were written, the forum
+    articles and revised drafts an earlier build had scheduled for later,
+    sets the Islamic Dilemma article's byline, and moves "The Gospel of
+    Barnabas Reconsidered" to the Trash.
+
 A site that ran an earlier version runs only the steps added since.
 
 Undo in Appearance, Site Setup reverses every step except three: seeded

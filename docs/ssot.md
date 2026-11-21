@@ -772,6 +772,20 @@ registered; `author_link` returns the About page, which also serves
 structured data and Open Graph. The citation Open Graph tags no longer
 print `og:type`.
 
+**Bylines** (`inc/bylines.php`). `bismika_byline_name()` reads
+`guest-author`, then `BS_guest_author_name`; `render_block_core/post-author-name`
+and `the_author` show it.
+
+**Dates.** Seed records and revision records for articles that existed
+before carry no `release`: they publish under their own `date`/`date_gmt`
+(the revisions step passes them to `wp_update_post`, which would otherwise
+date a published draft today). Step `dates` (after `revisions`) publishes,
+with those dates, any such post still `future` or published by an earlier
+3.0.1 build with a November 2026 date; it trashes every
+`gospel-of-barnabas-reconsidered(-N)` post (journaled `post_raw` status) and
+sets the Islamic Dilemma byline. Only new writing (the Islamic Dilemma
+article) uses `release`.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).
