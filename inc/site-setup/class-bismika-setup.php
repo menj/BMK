@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'posts' );
+	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'videos', 'posts' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -227,6 +227,147 @@ class Bismika_Setup {
 	 * that article is left alone and named in the report. Columns, meta,
 	 * terms and new images are journaled; Undo puts the article back as it was.
 	 */
+	/**
+	 * 3.0.1: the Videos section. The Multimedia articles that still play
+	 * become videos (same ID and text, address /videos/{slug}/, the old one
+	 * redirects). Every other YouTube video inside an article gets a draft
+	 * video of its own, linked to the article, for an editor to title,
+	 * summarise and publish. A Videos link joins the masthead and footer
+	 * menus made by an earlier run.
+	 */
+	private static function videos() {
+		if ( ! function_exists( 'bismika_videos_on' ) || ! bismika_videos_on() ) {
+			return;
+		}
+		if ( ! post_type_exists( BISMIKA_VIDEO ) ) {
+			bismika_videos_register();
+		}
+		global $wpdb;
+		$mm    = get_term_by( 'slug', 'multimedia', 'category' );
+		$moved = 0;
+		$kept  = array();
+		$left  = array();
+		if ( $mm ) {
+			$ids = get_objects_in_term( (int) $mm->term_id, 'category' );
+			foreach ( array_map( 'intval', (array) $ids ) as $id ) {
+				$p = get_post( $id );
+				if ( ! $p || 'post' !== $p->post_type || 'publish' !== $p->post_status ) {
+					continue;
+				}
+				if ( ! bismika_video_parse( bismika_video_first_in( $p->post_content ) ) ) {
+					if ( false === stripos( $p->post_content, 'Google Video' ) ) {
+						$left[] = $p->post_title;
+						continue;
+					}
+					// Its videos were on Google Video, closed in 2012: nothing is left to show.
+					self::$journal->record_post( $id );
+					self::$journal->record_option( 'bismika_videos_gone' );
+					$gone   = (array) get_option( 'bismika_videos_gone', array() );
+					$gone[] = $p->post_name;
+					update_option( 'bismika_videos_gone', array_values( array_unique( $gone ) ), false );
+					wp_trash_post( $id );
+					$kept[] = $p->post_title;
+					continue;
+				}
+				self::$journal->record_post_raw( $id, array( 'post_type' ) );
+				self::$journal->record_post_terms( $id, array( 'category' ) );
+				foreach ( array( '_bismika_video_url', '_bismika_video', '_bismika_video_error', '_thumbnail_id' ) as $k ) {
+					self::$journal->record_meta( $id, $k );
+				}
+				$wpdb->update( $wpdb->posts, array( 'post_type' => BISMIKA_VIDEO ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$cats = array_diff( wp_get_object_terms( $id, 'category', array( 'fields' => 'ids' ) ), array( (int) $mm->term_id ) );
+				if ( $cats ) {
+					wp_set_object_terms( $id, array_map( 'intval', $cats ), 'category' );
+				}
+				$had = (int) get_post_thumbnail_id( $id );
+				bismika_video_refresh( $id, '' );
+				$now = (int) get_post_thumbnail_id( $id );
+				if ( $now && $now !== $had ) {
+					self::$journal->created_post( $now );
+				}
+				$moved++;
+			}
+		}
+		self::row( 'Videos', __( 'Multimedia articles', 'bismika' ), sprintf( '%d moved to Videos; their old addresses redirect', $moved ) );
+		if ( $kept ) {
+			self::row( 'Videos', __( 'Multimedia articles whose videos were on Google Video', 'bismika' ), implode( '; ', $kept ) . ': moved to the bin, address redirects to Videos' );
+		}
+		if ( $left ) {
+			self::row( 'Videos', __( 'Multimedia articles with no video the theme can play', 'bismika' ), implode( '; ', $left ) . ': left as articles' );
+		}
+
+		/* Drafts for the videos inside other articles, once each. */
+		$have = array();
+		foreach ( get_posts( array( 'post_type' => BISMIKA_VIDEO, 'post_status' => 'any', 'numberposts' => -1 ) ) as $v ) {
+			$s = bismika_video_source( $v );
+			if ( $s && $s['id'] ) {
+				$have[ $s['id'] ] = true;
+			}
+		}
+		$made = 0;
+		$rows = $wpdb->get_results( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish' AND ( post_content LIKE '%youtube.com%' OR post_content LIKE '%youtu.be%' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( (array) $rows as $r ) {
+			$art = get_post( (int) $r->ID );
+			if ( ! preg_match_all( '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#"\s]*&)?v=|embed/|v/|shorts/)|youtu\.be/)([\w-]{11})~i', $art->post_content, $m ) ) {
+				continue;
+			}
+			$vids = array_values( array_unique( $m[1] ) );
+			foreach ( $vids as $n => $vid ) {
+				if ( isset( $have[ $vid ] ) ) {
+					continue;
+				}
+				$title = count( $vids ) > 1 ? sprintf( '%1$s (part %2$d)', $art->post_title, $n + 1 ) : $art->post_title;
+				$new   = wp_insert_post( wp_slash( array(
+					'post_type'    => BISMIKA_VIDEO,
+					'post_status'  => 'draft',
+					'post_title'   => $title,
+					'post_excerpt' => '',
+					'post_content' => '',
+					'post_author'  => (int) $art->post_author,
+					'post_date'     => $art->post_date,
+					'post_date_gmt' => $art->post_date_gmt,
+				) ), true );
+				if ( is_wp_error( $new ) ) {
+					continue;
+				}
+				self::$journal->created_post( $new );
+				update_post_meta( $new, '_bismika_video_article', (int) $art->ID );
+				wp_set_object_terms( $new, wp_get_object_terms( $art->ID, 'category', array( 'fields' => 'ids' ) ), 'category' );
+				$src = bismika_video_refresh( $new, 'https://www.youtube.com/watch?v=' . $vid );
+				if ( $src && ! empty( $src['host_title'] ) ) {
+					wp_update_post( wp_slash( array( 'ID' => $new, 'post_title' => $src['host_title'] ) ) );
+				}
+				$thumb = (int) get_post_thumbnail_id( $new );
+				if ( $thumb ) {
+					self::$journal->created_post( $thumb );
+				}
+				$have[ $vid ] = true;
+				$made++;
+			}
+		}
+		self::row( 'Videos', __( 'Videos inside articles', 'bismika' ), sprintf( '%d drafts made in Videos, each linked to its article; give each a summary and publish', $made ) );
+
+		/* Menus from an earlier run gain the Videos link. */
+		foreach ( array( 'primary', 'sections' ) as $slot ) {
+			$ref = function_exists( 'bismika_nav_ref' ) ? bismika_nav_ref( $slot ) : 0;
+			if ( ! $ref ) {
+				continue;
+			}
+			$nav = get_post( $ref );
+			if ( false !== strpos( $nav->post_content, 'bismika-nav-videos' ) ) {
+				continue;
+			}
+			$link = bismika_nav_markup( array( array( __( 'Videos', 'bismika' ), 'videos', '' ) ) );
+			if ( '' !== $link ) {
+				self::$journal->record_post( $ref );
+				wp_update_post( wp_slash( array( 'ID' => $ref, 'post_content' => $nav->post_content . $link ) ) );
+				self::row( 'Videos', 'primary' === $slot ? __( 'Masthead sections', 'bismika' ) : __( 'Footer subjects', 'bismika' ), 'Videos link added' );
+			}
+		}
+		flush_rewrite_rules( false );
+	}
+
 	private static function revisions() {
 		$dir   = BISMIKA_DIR . '/inc/data/revisions';
 		$files = is_dir( $dir ) ? glob( $dir . '/*.json' ) : array();

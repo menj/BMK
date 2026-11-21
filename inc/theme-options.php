@@ -26,6 +26,7 @@ function bismika_option_tabs() {
 		'social'   => __( 'Social', 'bismika' ),
 		'single'    => __( 'Articles', 'bismika' ),
 		'citations' => __( 'Citations', 'bismika' ),
+		'videos'    => __( 'Videos', 'bismika' ),
 		'ads'       => __( 'Ads', 'bismika' ),
 		'notices'   => __( 'Notice Pages', 'bismika' ),
 		'advanced' => __( 'Advanced', 'bismika' ),
@@ -210,6 +211,26 @@ function bismika_option_fields() {
 	$f['bismika_cite_consent']   = array( 'citations', $st, 'checkbox', __( 'Record only after cookie consent', 'bismika' ), 1, __( 'Reads the major cookie banners (Complianz, CookieYes, Cookiebot, Borlabs and others).', 'bismika' ) );
 	$f['bismika_cite_cooldown']  = array( 'citations', $st, 'select', __( 'Count repeat actions from one reader', 'bismika' ), 'session', '', array( 'session' => __( 'Once per browser session', 'bismika' ), 'ip_hash' => __( 'Once per hour by anonymised address', 'bismika' ), 'none' => __( 'Every time', 'bismika' ) ) );
 	$f['bismika_cite_retention'] = array( 'citations', $st, 'select', __( 'Keep records for', 'bismika' ), '90', '', array( '30' => __( '30 days', 'bismika' ), '90' => __( '90 days', 'bismika' ), '180' => __( '180 days', 'bismika' ), '365' => __( 'One year', 'bismika' ), '0' => __( 'Indefinitely', 'bismika' ) ) );
+
+	/* Videos (3.0.1) */
+	$vs = __( 'The section', 'bismika' );
+	$f['bismika_videos_on']       = array( 'videos', $vs, 'checkbox', __( 'Keep a Videos section', 'bismika' ), 1, __( 'Adds Videos to the admin menu, with a hub page, a page for each topic and a page for each video. Switching it off hides them; the videos are kept.', 'bismika' ) );
+	$f['bismika_videos_slug']     = array( 'videos', $vs, 'text', __( 'Address', 'bismika' ), 'videos', __( 'The hub lives at /videos/ and topic pages at /videos/topic/{subject}/. Change with care: old links stop working.', 'bismika' ) );
+	$f['bismika_videos_title']    = array( 'videos', $vs, 'text', __( 'Title', 'bismika' ), 'Videos', '' );
+	$f['bismika_videos_intro']    = array( 'videos', $vs, 'textarea', __( 'Introduction', 'bismika' ), 'Our responses in spoken form: lectures, debates and short answers, each linked to the written article behind it.', __( 'Shown under the title on the hub and used as its search description.', 'bismika' ) );
+	$vl = __( 'Layout', 'bismika' );
+	$f['bismika_videos_lightbox'] = array( 'videos', $vl, 'checkbox', __( 'Play in an overlay when a video card is pressed', 'bismika' ), 1, __( 'The video opens over the page, which stays where it was; Esc or the close button returns to it. Each video keeps its own page for search engines and shared links.', 'bismika' ) );
+	$f['bismika_videos_band']     = array( 'videos', $vl, 'select', __( 'Theatre band behind the player', 'bismika' ), 'deep', __( 'Follows the colour scheme.', 'bismika' ), array( 'deep' => __( 'Deep (the scheme’s dark colour)', 'bismika' ), 'black' => __( 'Black', 'bismika' ), 'light' => __( 'Light band', 'bismika' ) ) );
+	$f['bismika_videos_upnext']   = array( 'videos', $vl, 'number', __( '“Up next” beside the lead video', 'bismika' ), 4, '', array( 0, 6 ) );
+	$f['bismika_videos_shorts']   = array( 'videos', $vl, 'text', __( 'Row for upright videos (Shorts, TikTok)', 'bismika' ), 'Shorts', __( 'Leave empty to mix them into the topic rows.', 'bismika' ) );
+	$f['bismika_videos_rail']     = array( 'videos', $vl, 'number', __( 'Videos in each row', 'bismika' ), 12, '', array( 4, 24 ) );
+	$f['bismika_videos_topics']   = array( 'videos', $vl, 'number', __( 'Topic rows on the hub', 'bismika' ), 8, __( 'The topics with the most videos come first.', 'bismika' ), array( 1, 20 ) );
+	$f['bismika_videos_per_page'] = array( 'videos', $vl, 'number', __( 'Videos per topic page', 'bismika' ), 24, '', array( 6, 48 ) );
+	$vh = __( 'Elsewhere on the site', 'bismika' );
+	$f['bismika_videos_home']       = array( 'videos', $vh, 'checkbox', __( 'Show a row of videos on the home page', 'bismika' ), 1, __( 'After Editor’s Picks. Hidden while there are no videos.', 'bismika' ) );
+	$f['bismika_videos_home_title'] = array( 'videos', $vh, 'text', __( 'Home page row: title', 'bismika' ), 'Watch', '' );
+	$f['bismika_videos_home_count'] = array( 'videos', $vh, 'number', __( 'Home page row: videos', 'bismika' ), 8, '', array( 3, 16 ) );
+	$f['bismika_videos_in_article'] = array( 'videos', $vh, 'checkbox', __( 'Show “Watch the video” on the article a video goes with', 'bismika' ), 1, '' );
 
 	/* Ads */
 	$f['bismika_ads_enabled']      = array( 'ads', __( 'General', 'bismika' ), 'checkbox', __( 'Show ads in the slots switched on below', 'bismika' ), 0, __( 'Master switch. Turning it off removes every slot and keeps the settings.', 'bismika' ) );
