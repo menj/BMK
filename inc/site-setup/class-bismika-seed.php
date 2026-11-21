@@ -208,7 +208,7 @@ class Bismika_Seed {
 	 * @param array $release The seed record's release field.
 	 * @return array post_status, post_date and post_date_gmt.
 	 */
-	private function release_dates( array $release ) {
+	public static function release_dates( array $release ) {
 		$days = max( 0, (int) ( $release['after_days'] ?? 0 ) );
 		$now  = new DateTimeImmutable( 'now', wp_timezone() );
 		if ( 0 === $days ) {
@@ -311,7 +311,7 @@ class Bismika_Seed {
 				$args['import_id'] = $p['id'];
 			}
 			if ( isset( $p['release'] ) && is_array( $p['release'] ) ) {
-				$args = array_merge( $args, $this->release_dates( $p['release'] ) );
+				$args = array_merge( $args, self::release_dates( $p['release'] ) );
 			}
 			$id = wp_insert_post( wp_slash( $args ), true, false );
 			if ( is_wp_error( $id ) || ! $id ) {

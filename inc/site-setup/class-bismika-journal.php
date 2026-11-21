@@ -121,6 +121,18 @@ class Bismika_Journal {
 		$this->entries[] = array( 'op' => 'term_deleted', 'tax' => $term->taxonomy, 'fields' => array( 'name' => $term->name, 'slug' => $term->slug, 'description' => $term->description, 'parent' => (int) $term->parent ), 'objects' => array_map( 'intval', $object_ids ) );
 	}
 
+	/**
+	 * 3.0.1: the terms a post has in each taxonomy, put back on Undo.
+	 */
+	public function record_post_terms( $post_id, array $taxonomies ) {
+		$terms = array();
+		foreach ( $taxonomies as $tax ) {
+			$ids            = wp_get_object_terms( $post_id, $tax, array( 'fields' => 'ids' ) );
+			$terms[ $tax ] = is_wp_error( $ids ) ? array() : array_map( 'intval', $ids );
+		}
+		$this->add( array( 'op' => 'post_terms', 'id' => (int) $post_id, 'terms' => $terms ) );
+	}
+
 	public function created_post( $post_id ) {
 		$this->entries[] = array( 'op' => 'post_created', 'id' => (int) $post_id );
 	}
@@ -228,6 +240,17 @@ class Bismika_Journal {
 					if ( get_post( $e['id'] ) ) {
 						$wpdb->update( $wpdb->posts, $e['fields'], array( 'ID' => $e['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 						clean_post_cache( $e['id'] );
+						if ( isset( $e['fields']['post_status'] ) && 'future' !== $e['fields']['post_status'] ) {
+							wp_clear_scheduled_hook( 'publish_future_post', array( (int) $e['id'] ) );
+						}
+					}
+					$done++;
+					break;
+				case 'post_terms':
+					if ( get_post( $e['id'] ) ) {
+						foreach ( (array) $e['terms'] as $tax => $ids ) {
+							wp_set_object_terms( (int) $e['id'], array_map( 'intval', (array) $ids ), $tax );
+						}
 					}
 					$done++;
 					break;

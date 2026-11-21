@@ -79,7 +79,7 @@ BMK/
     arabic-fonts.php, glossary-linker.php, feed-redirector.php   carried from 2.x
     images/images.php  WebP and AVIF, pictures of words as text, upload folders (3.0.1, section 9e)
     data/              dropper-iocs.json (dropper indicators and the scan's code patterns,
-                       section 9d), image-map.json (section 9e)
+                       section 9d), image-map.json (section 9e), revisions/ (section 9i)
     start-here/        content.php, class-bismika-start-here.php, start-here.php
     site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php,
                        class-bismika-seed.php (step "seed"), repairs.php and dead-links.php (step "links")
@@ -224,13 +224,14 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_images` on the `bismika_minute` schedule.
 
 Steps, in order: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings,
-stored_templates, categories, tags, links, images, posts (details in `docs/upgrading.md`).
+stored_templates, categories, tags, links, images, revisions, posts (details in `docs/upgrading.md`).
 A site that ran version 1 runs only `BISMIKA_SETUP_ADDED['1']`: seed, spam,
-absorbed, closing_marks, links, images. Content decisions live in
+absorbed, closing_marks, links, images, revisions. Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
 Journal entries: option, meta, post, term, term_deleted, post_created,
-term_created, table_renamed, plugin_deactivated, post_raw (columns written
+term_created, table_renamed, plugin_deactivated, post_terms (a post's term ids per
+taxonomy, set back on Undo), post_raw (columns written
 with `$wpdb->update`, for fields `wp_update_post` will not set, such as
 `guid` and `post_mime_type`). Undo order: restore options, meta and terms; delete created
 posts and terms; restore post fields (template meta lifted for the save).
@@ -433,6 +434,39 @@ release over the folder, then regenerate `integrity.json`.
   colour scheme. Hidden in print.
 - Content no longer needs Rank Math's TOC block; `md2wp` keeps a `::toc`
   directive for it but new articles do not use it.
+
+## 9h. Structured data and Rank Math (3.0.1)
+
+The rule: where Rank Math prints a schema, Rank Math's stands; the theme
+adds only what Rank Math lacks. In the `rank_math/json_ld` merge
+(priority 999) the theme fills empty properties of Rank Math's article node
+and never replaces one Rank Math set; adds its own nodes only for types
+Rank Math does not print, or, for a type it does print, only when the node
+describes another thing (compared by `url`, `contentUrl`, `embedUrl`,
+`isbn`); and gives Rank Math's featured ImageObject the credit and licence
+fields it lacks. With Rank Math absent or unconnected, the theme prints the
+whole graph itself (section 9f).
+
+Theme nodes added in 3.0.1: `VideoObject` for each YouTube video in an
+article (`bismika_schema_videos()`: addresses and YouTube's standard
+thumbnail only, no guessed dates), linked from the article's `video`; and
+`Book` on the front page from the book panel's Theme Options
+(`bismika_schema_book()`: ISBN, format and price read from its text).
+
+## 9i. Revised articles (3.0.1)
+
+Site Setup step `revisions` (after `images`) applies each batch file in
+`inc/data/revisions/` once; option `bismika_revisions_applied` lists the
+batches applied. A record holds `id`, `slug`, `title`, `excerpt`, `content`,
+`base_modified_gmt`, `meta`, `terms` (category slugs, tag names), `media`
+(credited images already in `uploads/images/`) and `release` or `status`.
+It lands only when the post's `post_modified_gmt` still equals
+`base_modified_gmt`, the value in the export; the theme's own steps write
+with `$wpdb` and leave that column alone, so a person's later edit shows and
+the article is left as it is, named in the report. Journal: `post_raw`
+(title, content, excerpt, status, dates), `meta`, `post_terms`,
+`post_created` for images, `term_created` for new tags, and the option.
+Batches are built from Markdown by `rev2wp.py` in the build workspace.
 
 ## 10. Reader guides
 

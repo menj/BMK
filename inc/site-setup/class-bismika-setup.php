@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'posts' );
+	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'posts' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -200,6 +200,7 @@ class Bismika_Setup {
 			'archived' => array( 'Dead outside links', 'dead outside links now open the Internet Archive copy' ),
 			'slip'     => array( 'Typing slips', 'outside links with typing slips corrected' ),
 			'search'   => array( 'Old search links', 'Google Custom Search links now open the site search' ),
+			'video'    => array( 'Old video players', 'Flash YouTube players replaced with the YouTube embed' ),
 		);
 		foreach ( $labels as $k => $label ) {
 			if ( ! empty( $stats[ $k ] ) ) {
@@ -217,6 +218,172 @@ class Bismika_Setup {
 	 * copied from the theme; library records and articles go through the
 	 * journal, so Undo puts the old names back (the new files stay).
 	 */
+	/**
+	 * Revised articles (3.0.1). Each file in inc/data/revisions/ is a batch,
+	 * applied once (option bismika_revisions_applied). A revision lands only
+	 * on an article still as the export left it: its post_modified_gmt must
+	 * match the record's base_modified_gmt. The theme's own steps write
+	 * without touching that column, so a later edit by a person shows, and
+	 * that article is left alone and named in the report. Columns, meta,
+	 * terms and new images are journaled; Undo puts the article back as it was.
+	 */
+	private static function revisions() {
+		$dir   = BISMIKA_DIR . '/inc/data/revisions';
+		$files = is_dir( $dir ) ? glob( $dir . '/*.json' ) : array();
+		if ( ! $files ) {
+			return;
+		}
+		sort( $files );
+		$applied = (array) get_option( 'bismika_revisions_applied', array() );
+		self::$journal->record_option( 'bismika_revisions_applied' );
+		$base_url = trailingslashit( wp_get_upload_dir()['baseurl'] );
+		$base_dir = trailingslashit( wp_get_upload_dir()['basedir'] );
+
+		foreach ( $files as $file ) {
+			$batch = basename( $file, '.json' );
+			if ( in_array( $batch, $applied, true ) ) {
+				continue;
+			}
+			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			if ( ! is_array( $data ) || empty( $data['posts'] ) ) {
+				continue;
+			}
+			$done    = 0;
+			$kept    = array();
+			$missing = array();
+			foreach ( $data['posts'] as $r ) {
+				$post = get_post( (int) $r['id'] );
+				if ( ! $post || $post->post_name !== $r['slug'] ) {
+					$post = get_page_by_path( $r['slug'], OBJECT, 'post' );
+				}
+				if ( ! $post ) {
+					$missing[] = $r['title'];
+					continue;
+				}
+				if ( ! empty( $r['base_modified_gmt'] ) && $post->post_modified_gmt !== $r['base_modified_gmt'] ) {
+					$kept[] = get_the_title( $post );
+					continue;
+				}
+
+				// Images first, so the content can name them.
+				$map = array();
+				foreach ( (array) ( $r['media'] ?? array() ) as $m ) {
+					$path = $base_dir . $m['file'];
+					if ( ! file_exists( $path ) ) {
+						continue;
+					}
+					$size = wp_getimagesize( $path );
+					$id   = wp_insert_attachment( wp_slash( array(
+						'post_title'     => $m['title'],
+						'post_name'      => $m['slug'],
+						'post_excerpt'   => $m['caption'] ?? '',
+						'post_mime_type' => 'image/webp',
+						'post_status'    => 'inherit',
+						'guid'           => $base_url . $m['file'],
+					) ), false, $post->ID, true );
+					if ( is_wp_error( $id ) || ! $id ) {
+						continue;
+					}
+					self::$journal->created_post( $id );
+					update_post_meta( $id, '_wp_attached_file', $m['file'] );
+					update_post_meta( $id, '_wp_attachment_metadata', array(
+						'width'  => $size ? (int) $size[0] : 0,
+						'height' => $size ? (int) $size[1] : 0,
+						'file'   => $m['file'],
+						'sizes'  => array(),
+					) );
+					update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( (string) $m['alt'] ) );
+					foreach ( (array) ( $m['meta'] ?? array() ) as $key => $value ) {
+						if ( 0 === strpos( (string) $key, '_bismika_' ) && is_scalar( $value ) ) {
+							update_post_meta( $id, $key, wp_slash( (string) $value ) );
+						}
+					}
+					$map[ (int) $m['id'] ] = (int) $id;
+					if ( class_exists( 'Bismika_Images' ) ) {
+						$queue        = (array) get_option( Bismika_Images::QUEUE, array() );
+						$queue[ $id ] = $id;
+						update_option( Bismika_Images::QUEUE, $queue, false );
+						if ( ! wp_next_scheduled( Bismika_Images::HOOK ) ) {
+							wp_schedule_event( time() + 30, 'bismika_minute', Bismika_Images::HOOK );
+						}
+					}
+				}
+				$content = preg_replace_callback(
+					'~(wp-image-|"id":)(\d{7,})\b~',
+					static function ( $m ) use ( $map ) {
+						return isset( $map[ (int) $m[2] ] ) ? $m[1] . $map[ (int) $m[2] ] : $m[0];
+					},
+					(string) $r['content']
+				);
+				$content = str_replace( array( 'src="/wp-content/uploads/', 'href="/wp-content/uploads/' ), array( 'src="' . $base_url, 'href="' . $base_url ), $content );
+
+				// The columns as they were, then the new ones.
+				self::$journal->record_post_raw( $post->ID, array( 'post_title', 'post_content', 'post_excerpt', 'post_status', 'post_date', 'post_date_gmt', 'post_modified', 'post_modified_gmt' ) );
+				$args = array(
+					'ID'           => $post->ID,
+					'post_title'   => $r['title'],
+					'post_content' => $content,
+					'post_excerpt' => $r['excerpt'],
+				);
+				if ( isset( $r['release'] ) && is_array( $r['release'] ) && class_exists( 'Bismika_Seed' ) ) {
+					$args = array_merge( $args, Bismika_Seed::release_dates( $r['release'] ) );
+				} elseif ( ! empty( $r['status'] ) ) {
+					$args['post_status'] = $r['status'];
+				}
+				$saved = wp_update_post( wp_slash( $args ), true, false );
+				if ( is_wp_error( $saved ) ) {
+					$missing[] = $r['title'];
+					continue;
+				}
+
+				foreach ( (array) ( $r['meta'] ?? array() ) as $key => $value ) {
+					self::$journal->record_meta( $post->ID, $key );
+					if ( '_thumbnail_id' === $key ) {
+						$value = $map[ (int) $value ] ?? (int) $value;
+					}
+					update_post_meta( $post->ID, $key, wp_slash( $value ) );
+				}
+
+				if ( ! empty( $r['terms'] ) ) {
+					self::$journal->record_post_terms( $post->ID, array_keys( $r['terms'] ) );
+					foreach ( $r['terms'] as $tax => $names ) {
+						$ids = array();
+						foreach ( (array) $names as $name ) {
+							$term = 'category' === $tax ? get_term_by( 'slug', $name, $tax ) : get_term_by( 'name', $name, $tax );
+							if ( ! $term && 'post_tag' === $tax ) {
+								$made = wp_insert_term( $name, $tax );
+								if ( ! is_wp_error( $made ) ) {
+									self::$journal->created_term( (int) $made['term_id'], $tax );
+									$term = get_term( (int) $made['term_id'], $tax );
+								}
+							}
+							if ( $term && ! is_wp_error( $term ) ) {
+								$ids[] = (int) $term->term_id;
+							}
+						}
+						if ( $ids ) {
+							wp_set_object_terms( $post->ID, $ids, $tax );
+						}
+					}
+				}
+				$done++;
+			}
+
+			$applied[] = $batch;
+			$label     = $data['label'] ?? $batch;
+			if ( $done ) {
+				self::row( 'Revisions', $label, sprintf( _n( '%d article revised and set to appear as planned', '%d articles revised and set to appear as planned', $done, 'bismika' ), $done ) );
+			}
+			if ( $kept ) {
+				self::row( 'Revisions', $label, sprintf( 'Left alone because they were edited after the export: %s', implode( '; ', $kept ) ) );
+			}
+			if ( $missing ) {
+				self::row( 'Revisions', $label, sprintf( 'Not found or not saved: %s', implode( '; ', $missing ) ) );
+			}
+		}
+		update_option( 'bismika_revisions_applied', array_values( array_unique( $applied ) ), false );
+	}
+
 	private static function images() {
 		if ( ! class_exists( 'Bismika_Images' ) ) {
 			return;
