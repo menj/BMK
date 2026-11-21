@@ -4,8 +4,8 @@
  "generated": "2026-11-20T10:30:35Z",
  "latest_article": "2026-01-21 12:34:47",
  "counts": {
-  "terms": 970,
-  "posts": 369,
+  "terms": 978,
+  "posts": 370,
   "pages": 6,
   "media": 213,
   "comments": 1272,
@@ -20,5 +20,5 @@
   "menus.json"
  ],
  "excluded": "users, passwords, email and IP addresses, user agents, revisions, trash, plugin caches",
- "drafts_added": "13 forum-derived articles (drafts), ids 3000001-3000013"
+ "drafts_added": "13 forum-derived articles and the Islamic Dilemma article (drafts), ids 3000001-3000014"
 }

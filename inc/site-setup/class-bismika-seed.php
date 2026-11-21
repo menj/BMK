@@ -190,7 +190,35 @@ class Bismika_Seed {
 		if ( '' !== (string) $m['alt'] ) {
 			update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $m['alt'] ) );
 		}
+		// Credit and licence of a sourced image (3.0.1), read by inc/schema.php for ImageObject.
+		foreach ( (array) ( $m['meta'] ?? array() ) as $key => $value ) {
+			if ( 0 === strpos( (string) $key, '_bismika_' ) && is_scalar( $value ) && '' !== (string) $value ) {
+				update_post_meta( $id, $key, wp_slash( (string) $value ) );
+			}
+		}
 		return (int) $id;
+	}
+
+	/**
+	 * Seed media with an id of 1,000,000 or more gets a new id on insert, so the
+	 * image blocks that name it ("id":N and wp-image-N) are pointed at the new one.
+	 */
+	private function remap_media_ids( $content ) {
+		if ( empty( $this->map['media'] ) || false === strpos( (string) $content, 'wp-image-' ) ) {
+			return $content;
+		}
+		$map     = $this->map['media'];
+		$content = preg_replace_callback(
+			'~(wp-image-|"id":)(\d{7,})\b~',
+			static function ( $m ) use ( $map ) {
+				$old = (int) $m[2];
+				return isset( $map[ $old ] ) ? $m[1] . $map[ $old ] : $m[0];
+			},
+			(string) $content
+		);
+		// A root-relative upload path breaks on a site installed in a subfolder.
+		$base = trailingslashit( wp_get_upload_dir()['baseurl'] );
+		return str_replace( array( 'src="/wp-content/uploads/', 'href="/wp-content/uploads/' ), array( 'src="' . $base, 'href="' . $base ), $content );
 	}
 
 	private function author_for( $name ) {
@@ -245,7 +273,7 @@ class Bismika_Seed {
 				'post_status'       => $p['status'],
 				'post_title'        => $p['title'],
 				'post_name'         => $p['slug'],
-				'post_content'      => $p['content'],
+				'post_content'      => $this->remap_media_ids( $p['content'] ),
 				'post_excerpt'      => $p['excerpt'],
 				'post_date'         => $p['date'],
 				'post_date_gmt'     => $p['date_gmt'],

@@ -6331,5 +6331,113 @@
    "sizes": {},
    "image_meta": {}
   }
+ },
+ {
+  "id": 3300001,
+  "title": "Ornate cover of the Qur'an",
+  "slug": "islamic-dilemma-ornate-quran-cover",
+  "caption": "Photo by freebiespic on Pixabay",
+  "description": "",
+  "mime": "image/webp",
+  "date": "2026-11-21 09:00:00",
+  "date_gmt": "2026-11-21 01:00:00",
+  "parent": 3000014,
+  "file": "images/polemical-rebuttals/islamic-dilemma-ornate-quran-cover.webp",
+  "alt": "Ornate cover of the Qur'an, the scripture at the centre of the Islamic Dilemma",
+  "metadata": {
+   "width": 1280,
+   "height": 853,
+   "file": "images/polemical-rebuttals/islamic-dilemma-ornate-quran-cover.webp",
+   "filesize": 169962,
+   "sizes": {},
+   "image_meta": {}
+  },
+  "meta": {
+   "_bismika_credit": "Photo by freebiespic on Pixabay",
+   "_bismika_creator": "freebiespic",
+   "_bismika_source": "https://pixabay.com/photos/quran-muslim-islamic-ramadhan-4178711/",
+   "_bismika_license": "https://pixabay.com/service/license-summary/"
+  }
+ },
+ {
+  "id": 3300002,
+  "title": "A reader following the text of a Torah scroll with a pointer",
+  "slug": "reading-a-torah-scroll",
+  "caption": "Photo by Maor Attias on Pexels",
+  "description": "",
+  "mime": "image/webp",
+  "date": "2026-11-21 09:00:00",
+  "date_gmt": "2026-11-21 01:00:00",
+  "parent": 3000014,
+  "file": "images/polemical-rebuttals/reading-a-torah-scroll.webp",
+  "alt": "A reader following the text of a Torah scroll with a pointer, the trust the Qur'an places in the scholars of the Torah",
+  "metadata": {
+   "width": 1880,
+   "height": 1253,
+   "file": "images/polemical-rebuttals/reading-a-torah-scroll.webp",
+   "filesize": 141036,
+   "sizes": {},
+   "image_meta": {}
+  },
+  "meta": {
+   "_bismika_credit": "Photo by Maor Attias on Pexels",
+   "_bismika_creator": "Maor Attias",
+   "_bismika_source": "https://www.pexels.com/photo/close-up-of-person-reading-old-scroll-book-5192343/",
+   "_bismika_license": "https://www.pexels.com/license/"
+  }
+ },
+ {
+  "id": 3300003,
+  "title": "A quill and inkwell on a handwritten Hebrew text",
+  "slug": "quill-and-ink-on-hebrew-manuscript",
+  "caption": "Photo by zofiaEliyahu on Pixabay",
+  "description": "",
+  "mime": "image/webp",
+  "date": "2026-11-21 09:00:00",
+  "date_gmt": "2026-11-21 01:00:00",
+  "parent": 3000014,
+  "file": "images/polemical-rebuttals/quill-and-ink-on-hebrew-manuscript.webp",
+  "alt": "A quill and inkwell on a handwritten Hebrew text, recalling the scribes of Jeremiah 8:8",
+  "metadata": {
+   "width": 1280,
+   "height": 859,
+   "file": "images/polemical-rebuttals/quill-and-ink-on-hebrew-manuscript.webp",
+   "filesize": 107416,
+   "sizes": {},
+   "image_meta": {}
+  },
+  "meta": {
+   "_bismika_credit": "Photo by zofiaEliyahu on Pixabay",
+   "_bismika_creator": "zofiaEliyahu",
+   "_bismika_source": "https://pixabay.com/photos/scroll-feather-ink-caligraphy-1410168/",
+   "_bismika_license": "https://pixabay.com/service/license-summary/"
+  }
+ },
+ {
+  "id": 3300004,
+  "title": "An early printed New Testament open at its title page",
+  "slug": "early-printed-new-testament",
+  "caption": "Photo by AliceKeyStudio on Pixabay",
+  "description": "",
+  "mime": "image/webp",
+  "date": "2026-11-21 09:00:00",
+  "date_gmt": "2026-11-21 01:00:00",
+  "parent": 3000014,
+  "file": "images/polemical-rebuttals/early-printed-new-testament.webp",
+  "alt": "An early printed New Testament open at its title page",
+  "metadata": {
+   "width": 1280,
+   "height": 851,
+   "file": "images/polemical-rebuttals/early-printed-new-testament.webp",
+   "filesize": 174072,
+   "sizes": {},
+   "image_meta": {}
+  },
+  "meta": {
+   "_bismika_credit": "Photo by AliceKeyStudio on Pixabay",
+   "_bismika_creator": "AliceKeyStudio",
+   "_bismika_source": "https://pixabay.com/photos/book-old-book-first-testament-1157916/",
+   "_bismika_license": "https://pixabay.com/service/license-summary/"
+  }
  }
 ]
