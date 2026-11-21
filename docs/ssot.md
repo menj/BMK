@@ -532,8 +532,8 @@ the Multimedia category is taken off them). One whose videos were on
 Google Video goes to the bin and its address joins `bismika_videos_gone`.
 Every other YouTube video inside an article gets a draft video with the
 article's date, categories and link, for an editor to title, summarise and
-publish. Menus from an earlier run gain a Videos link (class
-`bismika-nav-videos`). Undo puts every post back; a revision of the binned
+publish. The footer subjects menu gains a Videos link (class
+`bismika-nav-videos`); the masthead stays subjects only. Undo puts every post back; a revision of the binned
 article remains.
 
 Pattern cache: `inc/setup.php` clears WordPress's theme pattern cache when
@@ -561,7 +561,7 @@ Placed in: home section heads (`bismika_p_head()` takes an icon as its
 seventh argument), Topic Index names, Start Here paths, Never Miss a
 Response, subject page heads, the phone menu and footer menus (a
 `render_block` filter on navigation links; the desktop masthead row stays
-type only so its ten items fit on one line). Interface glyphs (search,
+type only). Interface glyphs (search,
 close, arrows, social) stay single-line in `bismika_icon()`.
 
 ## 10. Reader guides

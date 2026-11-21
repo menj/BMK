@@ -181,7 +181,6 @@ function bismika_nav_definitions() {
 				array( 'Jerusalem', 'category', 'jerusalem' ),
 				array( 'Jews of Arabia', 'category', 'jews-of-arabia' ),
 			) ),
-			array( 'Videos', 'videos', '' ),
 		),
 		'sections' => array(
 			array( 'Op-Ed', 'category', 'op-ed' ),

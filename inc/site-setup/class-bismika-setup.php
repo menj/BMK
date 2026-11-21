@@ -349,7 +349,7 @@ class Bismika_Setup {
 		self::row( 'Videos', __( 'Videos inside articles', 'bismika' ), sprintf( '%d drafts made in Videos, each linked to its article; give each a summary and publish', $made ) );
 
 		/* Menus from an earlier run gain the Videos link. */
-		foreach ( array( 'primary', 'sections' ) as $slot ) {
+		foreach ( array( 'sections' ) as $slot ) {
 			$ref = function_exists( 'bismika_nav_ref' ) ? bismika_nav_ref( $slot ) : 0;
 			if ( ! $ref ) {
 				continue;
@@ -362,7 +362,7 @@ class Bismika_Setup {
 			if ( '' !== $link ) {
 				self::$journal->record_post( $ref );
 				wp_update_post( wp_slash( array( 'ID' => $ref, 'post_content' => $nav->post_content . $link ) ) );
-				self::row( 'Videos', 'primary' === $slot ? __( 'Masthead sections', 'bismika' ) : __( 'Footer subjects', 'bismika' ), 'Videos link added' );
+				self::row( 'Videos', __( 'Footer subjects', 'bismika' ), 'Videos link added' );
 			}
 		}
 		flush_rewrite_rules( false );
