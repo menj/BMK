@@ -74,8 +74,8 @@ The new steps run in this order.
    the bin. Each YouTube video inside another article becomes a draft in
    Videos, linked to its article: give it a short title and a summary,
    then publish. Videos that YouTube no longer serves are marked and kept
-   off the Videos page. A Videos link is added to the masthead and footer
-   menus. After the update, visit Settings, Permalinks once if /videos/
+   off the Videos page. A Videos link is added to the footer subjects menu;
+   the masthead keeps the subjects only. After the update, visit Settings, Permalinks once if /videos/
    shows "not found".
 
 Undo in Appearance, Site Setup reverses every step except two: seeded

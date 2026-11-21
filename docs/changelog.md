@@ -314,7 +314,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
-- The masthead menu keeps each item on one line with ten items, and the
+- The masthead menu keeps each item on one line, and the
   Op-Ed cards no longer push the home page 11px wider than a tablet screen.
 
 - **Rank Math's schema now always wins where it has one.** The theme used
