@@ -331,6 +331,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   current file map, the article standards and a fuller release checklist;
   `readme.txt` drops the credits for two scripts the theme no longer ships
   and adds the Hebrew and Greek fonts.
+- Folder layout checked against WordPress's block-theme structure and
+  Theme Check. Added `languages/bismika.pot` (864 strings) and the
+  `Domain Path` header; `.distignore` and `.gitattributes` keep
+  `phpcs.xml.dist` and other development files out of the package. The
+  security scan's code patterns moved from `inc/integrity.php` to
+  `inc/data/dropper-iocs.json`, beside the dropper indicators, because
+  scanners read them as malicious code. Nine images over 500 KB
+  re-encoded from their originals, at the same size in pixels.
+- Site Setup's "links" step also turns old Google Custom Search links,
+  which carried the AdSense publisher ID, into the site's own search.
 - `BISMIKA_SETUP_VERSION` is now 2. Sites that ran version 1 run the new
   step alone and keep their 3.0.0 report rows.
 

@@ -45,10 +45,14 @@ same release.
 
 ```
 BMK/
-  style.css            theme header only
+  style.css            theme header only (Text Domain bismika, Domain Path /languages)
   theme.json           palette, fonts (fontFace), sizes, spacing, element styles, custom templates
   functions.php        constants and module loader
   integrity.json       sha256 of every shipped file except itself and seed/ (section 9d)
+  screenshot.png       1200 x 900, shown in Appearance, Themes
+  readme.txt, SECURITY.md   summary and credits; malware layers, scan and recovery
+  .distignore, .gitattributes   development files left out of the package (section 12)
+  languages/           bismika.pot, the translation template; translations go beside it
   templates/           front-page, single, page, page-guide, page-wide, archive, category, tag, search, index, 404
   parts/               header.html, footer.html (each one pattern block)
   patterns/            masthead, footer, search-overlay, trending, home-oped, home-start,
@@ -74,7 +78,8 @@ BMK/
     wp-toc/            WP TOC 1.1.0, runtime files only; BUNDLED.txt names the commit
     arabic-fonts.php, glossary-linker.php, feed-redirector.php   carried from 2.x
     images/images.php  WebP and AVIF, pictures of words as text, upload folders (3.0.1, section 9e)
-    data/              dropper-iocs.json (section 9d), image-map.json (section 9e)
+    data/              dropper-iocs.json (dropper indicators and the scan's code patterns,
+                       section 9d), image-map.json (section 9e)
     start-here/        content.php, class-bismika-start-here.php, start-here.php
     site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php,
                        class-bismika-seed.php (step "seed"), repairs.php and dead-links.php (step "links")
@@ -303,7 +308,8 @@ Site Health tests: `bismika_session_gc`, `bismika_memory`, `bismika_notices`.
 `bismika_security_scan` (twicedaily), after a theme switch and from
 `admin-post.php?action=bismika_security_scan`; result in option
 `bismika_scan_result` {time, findings, files}; page loads read only that
-option. Signatures in `bismika_scan_signatures()`; impostor names in
+option. Code patterns in `inc/data/dropper-iocs.json` under `scan_signatures`,
+labelled in `bismika_scan_signatures()`; impostor names in
 `bismika_scan_is_impostor_name()`. Known new admins: option
 `bismika_scan_known_admins`. Alerts: admin notice, toolbar node
 `bismika-security`, Site Health test `bismika_integrity`, `wp_mail` to
@@ -470,12 +476,51 @@ For every article the theme ships or Site Setup changes:
 ## 12. Release checklist
 
 1. Version in `style.css`, `functions.php` (`BISMIKA_VERSION`), `readme.txt`.
+   Rebuild `languages/bismika.pot`:
+   `wp i18n make-pot . languages/bismika.pot --domain=bismika --exclude=seed,media,inc/wp-toc,docs`.
 2. `docs/changelog.md`, `docs/upgrading.md`, `readme.txt`, this file.
 3. `php -l` on every PHP file; Site Editor shows no invalid blocks.
 4. Screens at 1440, 820 and 390 pixels: home, article, subject, guide, search.
 5. Regenerate `integrity.json`: the sha256 of every file in the folder except
-   `integrity.json` itself and `seed/`, sorted by path, under `version`.
+   `integrity.json` itself, `seed/` and what `.distignore` leaves out, sorted by
+   path, under `version`.
 6. `php -l` on PHP 7.4 and 8.4 (`inc/wp-toc/` only on 8.4); run the security
    scan on a test copy and confirm it reports no theme files.
-7. Package as `BMK-{version}.zip` containing the folder `BMK/`.
+7. Package as `BMK-{version}.zip` containing the folder `BMK/`, without the
+   development files: `git archive --prefix=BMK/ -o BMK-{version}.zip HEAD`
+   (reads `.gitattributes`) or `wp dist-archive . BMK-{version}.zip` (reads
+   `.distignore`). Run Theme Check on the package: the only findings left
+   should be the plugin-territory rules (section 13).
 8. Copy this file to the BMK project document (`claude/bmk-3.0.0-ssot.md`).
+
+## 13. WordPress structure and Theme Check
+
+The folder follows the block-theme layout: `style.css`, `theme.json`,
+`functions.php` and `screenshot.png` at the top; `templates/` (with
+`index.html`), `parts/`, `patterns/` and `styles/`; `assets/` split into
+`css/`, `js/`, `fonts/` and `images/`; PHP modules in `inc/`; translations in
+`languages/`. `styles/parent-hidden/` is a subfolder WordPress reads like the
+rest of `styles/` (see its README). `media/` and `seed/` are payloads Site
+Setup consumes and deletes.
+
+Theme Check (the WordPress.org review tool) reports two groups of findings
+that stay by design. They concern the WordPress.org directory, which this
+theme is not offered to:
+
+- Plugin territory: the shortcodes, blocks and glossary post type the theme
+  took over from plugins (section 9a), the feed and head clean-up, and the
+  bundled WP TOC.
+- The folder name: Theme Check expects `bismika-allahuma`; the folder stays
+  `BMK`, because Theme Options are stored under that name (section 1).
+- File writes and `readfile()` in `inc/notices/notices.php`, and the fixed
+  `<title>` in its static pages: the notice pages are saved as plain HTML so
+  they load when PHP or the database fails (section 9c).
+- Pixabay in the image credits: its licence allows use on the site, but it is
+  not GPL-compatible, which matters only for the directory.
+- Text domains `findings` and `twentytwentyfive`: misreadings of
+  `count( $r['findings'] )` and of the `Template:` header.
+
+Everything else it reports is a defect: development files in the package,
+text domains other than `bismika` (WP TOC keeps its own), obfuscated-code
+patterns in PHP, advertising codes, and images over 500 KB.
+

@@ -199,6 +199,7 @@ class Bismika_Setup {
 			'own'      => array( 'Site address', 'links and images to this site now use its current address' ),
 			'archived' => array( 'Dead outside links', 'dead outside links now open the Internet Archive copy' ),
 			'slip'     => array( 'Typing slips', 'outside links with typing slips corrected' ),
+			'search'   => array( 'Old search links', 'Google Custom Search links now open the site search' ),
 		);
 		foreach ( $labels as $k => $label ) {
 			if ( ! empty( $stats[ $k ] ) ) {

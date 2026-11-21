@@ -524,7 +524,7 @@ function bismika_render_field( $key, array $field ) {
 			break;
 		case 'adclient':
 			$sk = function_exists( 'bismika_ads_sitekit_settings' ) ? bismika_ads_sitekit_settings() : null;
-			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><input type="text" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $value ) . '" placeholder="' . esc_attr( $sk && ! empty( $sk['clientID'] ) ? $sk['clientID'] : 'ca-pub-0000000000000000' ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><input type="text" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $value ) . '" placeholder="' . esc_attr( $sk && ! empty( $sk['clientID'] ) ? $sk['clientID'] : 'ca-pub-XXXXXXXXXXXXXXXX' ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
 			break;
 		case 'url':
 			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><input type="url" id="' . $id . '" name="' . $id . '" value="' . esc_attr( (string) $value ) . '" placeholder="https://">'; // phpcs:ignore WordPress.Security.EscapeOutput

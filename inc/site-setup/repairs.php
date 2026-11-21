@@ -183,6 +183,21 @@ function bismika_repair_content( $content, $post, array &$stats ) {
 		$content
 	);
 
+	/* Google Custom Search links (retired by Google, and carrying the old AdSense publisher ID): the site's own search. */
+	$content = preg_replace_callback(
+		'#\bhref=(["\'])https?://(?:www\.)?google\.com/custom\?[^"\']*\1#i',
+		static function ( $m ) use ( &$stats ) {
+			$query = array();
+			wp_parse_str( (string) wp_parse_url( html_entity_decode( substr( $m[0], 6, -1 ), ENT_QUOTES ), PHP_URL_QUERY ), $query );
+			if ( empty( $query['q'] ) ) {
+				return $m[0];
+			}
+			$stats['search'] = ( $stats['search'] ?? 0 ) + 1;
+			return 'href=' . $m[1] . esc_url( add_query_arg( 's', rawurlencode( (string) $query['q'] ), home_url( '/' ) ) ) . $m[1];
+		},
+		$content
+	);
+
 	/* 3. Outside addresses that no longer answer. */
 	$dead = bismika_repair_dead_links();
 	$year = (int) get_the_date( 'Y', $post );

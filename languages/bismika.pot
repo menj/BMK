@@ -1,0 +1,3790 @@
+# Copyright (C) 2026 Mohd Elfie Nieshaem Juferi
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bismika Allahuma 3.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/menj/BMK/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-21T05:49:31+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: bismika\n"
+
+#. Theme Name of the theme
+#: style.css
+#: inc/notices/notices.php:627
+#: inc/setup.php:57
+msgid "Bismika Allahuma"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css
+msgid "https://bismikaallahuma.org"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Block child theme of Twenty Twenty-Five for Bismika Allahuma: Muslim Responses to Anti-Islam Polemics. Original masthead and footer, rounded panels and cards, an Opinions hero, reader guides for Muslims, Christians and researchers, fixed AdSense slots that keep away from scripture, colour schemes, and a first-visit Site Setup with Undo. Built from core blocks."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Mohd Elfie Nieshaem Juferi"
+msgstr ""
+
+#: inc/ads.php:209
+msgid "Advertisement"
+msgstr ""
+
+#: inc/ads.php:405
+#: inc/theme-options.php:29
+msgid "Ads"
+msgstr ""
+
+#: inc/ads.php:414
+msgid "Hide ads on this post"
+msgstr ""
+
+#. translators: %s: AdSense publisher ID
+#: inc/ads.php:448
+#, php-format
+msgid "Site Kit is loading the AdSense script for %s. The theme will use it and will not load a second copy."
+msgstr ""
+
+#: inc/ads.php:454
+msgid "No AdSense publisher ID found. Connect AdSense in Site Kit, or enter your publisher ID below."
+msgstr ""
+
+#. translators: %s: AdSense publisher ID
+#: inc/ads.php:461
+#, php-format
+msgid "Site Kit's \"Place AdSense code\" setting is off, so the theme will load the AdSense script for %s itself."
+msgstr ""
+
+#. translators: %s: AdSense publisher ID
+#: inc/ads.php:467
+#, php-format
+msgid "Site Kit not detected. The theme will load the AdSense script for %s itself."
+msgstr ""
+
+#: inc/arabic-fonts.php:377
+#: assets/js/blocks-arabic.js:44
+msgid "Quranic Verse"
+msgstr ""
+
+#: inc/arabic-fonts.php:378
+msgid "A Quranic verse in the KFGQPC Hafs Uthmanic Script font, with optional verse reference."
+msgstr ""
+
+#: inc/arabic-fonts.php:410
+#: assets/js/blocks-arabic.js:127
+msgid "Hadith / Arabic Citation"
+msgstr ""
+
+#: inc/arabic-fonts.php:411
+msgid "A hadith or scholarly Arabic citation in Noto Naskh Arabic, with optional source reference."
+msgstr ""
+
+#: inc/arabic-fonts.php:529
+#: assets/js/blocks-arabic.js:103
+msgid "Enter Quranic Arabic text…"
+msgstr ""
+
+#: inc/arabic-fonts.php:530
+#: assets/js/blocks-arabic.js:192
+msgid "Enter Arabic hadith or citation text…"
+msgstr ""
+
+#: inc/arabic-fonts.php:531
+#: assets/js/blocks-arabic.js:80
+msgid "Verse reference"
+msgstr ""
+
+#: inc/arabic-fonts.php:532
+msgid "e.g. Al-Baqarah 2:255"
+msgstr ""
+
+#: inc/arabic-fonts.php:533
+#: assets/js/blocks-arabic.js:171
+msgid "Source / Isnad"
+msgstr ""
+
+#: inc/arabic-fonts.php:534
+msgid "e.g. Sahih al-Bukhari, hadith 1"
+msgstr ""
+
+#: inc/arabic-fonts.php:535
+#: assets/js/blocks-arabic.js:86
+msgid "Font size (em)"
+msgstr ""
+
+#: inc/arabic-fonts.php:536
+#: assets/js/blocks-arabic.js:177
+msgid "Font weight"
+msgstr ""
+
+#: inc/arabic-fonts.php:585
+msgid "Arabic Content"
+msgstr ""
+
+#: inc/block-bindings.php:27
+msgid "Bismika article data"
+msgstr ""
+
+#. translators: %d: minutes
+#: inc/block-bindings.php:37
+#: inc/blocks.php:372
+#, php-format
+msgid "%d min read"
+msgstr ""
+
+#. translators: %d: minutes
+#: inc/block-bindings.php:40
+#, php-format
+msgid "%d min"
+msgstr ""
+
+#. translators: %s: number of comments
+#: inc/block-bindings.php:44
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/block-bindings.php:54
+msgid "Bismika Theme Options"
+msgstr ""
+
+#: inc/blocks.php:27
+msgid "Primary category pill"
+msgstr ""
+
+#: inc/blocks.php:28
+msgid "Next article panel"
+msgstr ""
+
+#: inc/blocks.php:29
+msgid "Polemical (cited claim)"
+msgstr ""
+
+#: inc/blocks.php:30
+msgid "Scripture panel"
+msgstr ""
+
+#: inc/blocks.php:31
+msgid "Rounded panel"
+msgstr ""
+
+#: inc/blocks.php:32
+msgid "Card"
+msgstr ""
+
+#: inc/blocks.php:33
+msgid "Outline pill"
+msgstr ""
+
+#. translators: %s: category name
+#: inc/blocks.php:369
+#, php-format
+msgid "Next in %s"
+msgstr ""
+
+#: inc/blocks.php:448
+#: inc/citations/citations.php:120
+#: assets/js/citations-block.js:186
+#: assets/js/citations-block.js:422
+msgid "Author"
+msgstr ""
+
+#: inc/citations/formats.php:193
+msgid "APA"
+msgstr ""
+
+#: inc/citations/formats.php:194
+msgid "American Psychological Association"
+msgstr ""
+
+#: inc/citations/formats.php:199
+msgid "MLA"
+msgstr ""
+
+#: inc/citations/formats.php:200
+msgid "Modern Language Association"
+msgstr ""
+
+#: inc/citations/formats.php:205
+msgid "IEEE"
+msgstr ""
+
+#: inc/citations/formats.php:206
+msgid "Institute of Electrical and Electronics Engineers"
+msgstr ""
+
+#: inc/citations/formats.php:211
+msgid "Harvard"
+msgstr ""
+
+#: inc/citations/formats.php:212
+msgid "Harvard Referencing"
+msgstr ""
+
+#: inc/citations/formats.php:217
+msgid "Chicago"
+msgstr ""
+
+#: inc/citations/formats.php:218
+msgid "Chicago Manual of Style"
+msgstr ""
+
+#: inc/citations/formats.php:223
+msgid "Vancouver"
+msgstr ""
+
+#: inc/citations/formats.php:224
+msgid "Vancouver Style"
+msgstr ""
+
+#: inc/citations/formats.php:229
+msgid "AMA"
+msgstr ""
+
+#: inc/citations/formats.php:230
+msgid "American Medical Association"
+msgstr ""
+
+#: inc/citations/formats.php:235
+msgid "ASA"
+msgstr ""
+
+#: inc/citations/formats.php:236
+msgid "American Sociological Association"
+msgstr ""
+
+#: inc/citations/formats.php:241
+msgid "Turabian"
+msgstr ""
+
+#: inc/citations/formats.php:242
+msgid "Turabian Style"
+msgstr ""
+
+#: inc/citations/formats.php:247
+msgid "Wikipedia"
+msgstr ""
+
+#: inc/citations/formats.php:248
+msgid "Wikipedia {{cite web}} Template"
+msgstr ""
+
+#: inc/citations/formats.php:255
+msgid "ACS"
+msgstr ""
+
+#: inc/citations/formats.php:256
+msgid "American Chemical Society"
+msgstr ""
+
+#: inc/citations/formats.php:261
+msgid "AIP"
+msgstr ""
+
+#: inc/citations/formats.php:262
+msgid "American Institute of Physics"
+msgstr ""
+
+#: inc/citations/formats.php:267
+msgid "NLM"
+msgstr ""
+
+#: inc/citations/formats.php:268
+msgid "National Library of Medicine"
+msgstr ""
+
+#: inc/citations/formats.php:273
+msgid "AAA"
+msgstr ""
+
+#: inc/citations/formats.php:274
+msgid "American Anthropological Association"
+msgstr ""
+
+#: inc/citations/formats.php:279
+msgid "APSA"
+msgstr ""
+
+#: inc/citations/formats.php:280
+msgid "American Political Science Association"
+msgstr ""
+
+#: inc/citations/formats.php:285
+msgid "OSCOLA"
+msgstr ""
+
+#: inc/citations/formats.php:286
+msgid "Oxford Standard for Citation of Legal Authorities"
+msgstr ""
+
+#: inc/citations/formats.php:291
+msgid "Nature"
+msgstr ""
+
+#: inc/citations/formats.php:292
+msgid "Nature Journal Style"
+msgstr ""
+
+#: inc/citations/formats.php:297
+msgid "ACM"
+msgstr ""
+
+#: inc/citations/formats.php:298
+msgid "Association for Computing Machinery"
+msgstr ""
+
+#: inc/citations/formats.php:303
+msgid "Bluebook"
+msgstr ""
+
+#: inc/citations/formats.php:304
+msgid "Bluebook Legal Citation"
+msgstr ""
+
+#: inc/citations/formats.php:309
+msgid "ISO 690"
+msgstr ""
+
+#: inc/citations/formats.php:310
+msgid "ISO 690 International Standard"
+msgstr ""
+
+#. translators: %d: reference number
+#: inc/citations/formats.php:587
+#: inc/citations/formats.php:670
+#, php-format
+msgid "See reference %d"
+msgstr ""
+
+#: inc/citations/formats.php:722
+msgid "Citation Information"
+msgstr ""
+
+#: inc/citations/formats.php:726
+#: assets/js/citations-block.js:368
+msgid "Cite This As:"
+msgstr ""
+
+#: inc/citations/formats.php:729
+#: inc/citations/formats.php:739
+msgid "Citation format"
+msgstr ""
+
+#: inc/citations/formats.php:749
+msgid "Select citation style"
+msgstr ""
+
+#: inc/citations/formats.php:763
+msgid "Copy citation"
+msgstr ""
+
+#: inc/citations/formats.php:763
+msgid "Copy citation to clipboard"
+msgstr ""
+
+#: inc/citations/formats.php:771
+msgid "Export citation"
+msgstr ""
+
+#: inc/citations/formats.php:771
+msgid "Export citation in various formats"
+msgstr ""
+
+#: inc/citations/formats.php:776
+msgid "Export options"
+msgstr ""
+
+#: inc/citations/formats.php:779
+msgid "Export as BibTeX"
+msgstr ""
+
+#: inc/citations/formats.php:780
+msgid "Export as RIS"
+msgstr ""
+
+#: inc/citations/formats.php:781
+msgid "Export as EndNote"
+msgstr ""
+
+#: inc/citations/formats.php:782
+msgid "Export as CSL-JSON"
+msgstr ""
+
+#: inc/citations/formats.php:783
+msgid "Export as CFF"
+msgstr ""
+
+#: inc/citations/formats.php:784
+msgid "Export as Dublin Core"
+msgstr ""
+
+#: inc/citations/formats.php:807
+msgid "Toggle citation visibility"
+msgstr ""
+
+#: inc/citations/formats.php:818
+msgid "Citation copied!"
+msgstr ""
+
+#: inc/citations/formats.php:847
+msgid "References"
+msgstr ""
+
+#. translators: %d: citation number in text
+#: inc/citations/formats.php:994
+#, php-format
+msgid "Back to citation %d in text"
+msgstr ""
+
+#: inc/citations/screen.php:16
+#: inc/citations/screen.php:89
+msgid "Citation Statistics"
+msgstr ""
+
+#: inc/citations/screen.php:60
+msgid "Nothing recorded yet."
+msgstr ""
+
+#: inc/citations/screen.php:89
+msgid "How readers use the citation boxes: views, copies and exports."
+msgstr ""
+
+#: inc/citations/screen.php:96
+msgid "The statistics record is now empty."
+msgstr ""
+
+#: inc/citations/screen.php:99
+msgid "Statistics are off"
+msgstr ""
+
+#: inc/citations/screen.php:99
+msgid "Nothing new is recorded until you switch them on. Figures already recorded stay below."
+msgstr ""
+
+#: inc/citations/screen.php:99
+#: assets/js/blocks-arabic.js:169
+msgid "Citation settings"
+msgstr ""
+
+#: inc/citations/screen.php:102
+msgid "The statistics table is created the next time an administrator opens the Dashboard."
+msgstr ""
+
+#: inc/citations/screen.php:105
+msgid "Box views"
+msgstr ""
+
+#: inc/citations/screen.php:106
+msgid "Copies"
+msgstr ""
+
+#: inc/citations/screen.php:107
+msgid "Exports"
+msgstr ""
+
+#: inc/citations/screen.php:111
+msgid "Most used styles"
+msgstr ""
+
+#: inc/citations/screen.php:117
+msgid "Export files"
+msgstr ""
+
+#: inc/citations/screen.php:124
+msgid "Most cited articles"
+msgstr ""
+
+#: inc/citations/screen.php:134
+msgid "Clear every recorded view, copy and export? This cannot be undone."
+msgstr ""
+
+#: inc/citations/screen.php:134
+msgid "Clear statistics"
+msgstr ""
+
+#: inc/citations/statistics.php:26
+msgid "Note:"
+msgstr ""
+
+#: inc/citations/statistics.php:27
+msgid "This site uses IP-hash tracking mode. A one-way hash of your IP address may be stored to prevent duplicate counts. This hash cannot be reversed but may constitute personal data under GDPR Article 4 in some jurisdictions."
+msgstr ""
+
+#: inc/citations/statistics.php:32
+msgid "Citation Analytics (Citations)"
+msgstr ""
+
+#: inc/citations/statistics.php:33
+msgid "This website uses this site to provide academic citation functionality. When citation analytics are enabled, we collect limited data about how visitors interact with citations."
+msgstr ""
+
+#: inc/citations/statistics.php:34
+msgid "What We Collect"
+msgstr ""
+
+#: inc/citations/statistics.php:35
+msgid "When analytics are enabled, the following events may be recorded:"
+msgstr ""
+
+#: inc/citations/statistics.php:36
+msgid "View"
+msgstr ""
+
+#: inc/citations/statistics.php:36
+msgid "When a citation box is displayed on a page."
+msgstr ""
+
+#: inc/citations/statistics.php:37
+msgid "Copy"
+msgstr ""
+
+#: inc/citations/statistics.php:37
+msgid "When a visitor copies a citation to their clipboard."
+msgstr ""
+
+#: inc/citations/statistics.php:38
+msgid "Export"
+msgstr ""
+
+#: inc/citations/statistics.php:38
+msgid "When a visitor downloads a citation in BibTeX, RIS, EndNote, CSL-JSON, CFF, or Dublin Core format."
+msgstr ""
+
+#: inc/citations/statistics.php:39
+msgid "Consent Requirement"
+msgstr ""
+
+#: inc/citations/statistics.php:40
+msgid "Analytics tracking requires explicit consent. No data is collected until consent is granted through our cookie consent mechanism. You may decline analytics tracking and still use all citation features."
+msgstr ""
+
+#: inc/citations/statistics.php:42
+msgid "Data Retention"
+msgstr ""
+
+#: inc/citations/statistics.php:43
+msgid "Analytics data is automatically deleted after the configured retention period (default: 90 days). No personally identifiable information such as IP addresses or names is stored when session-based tracking is enabled."
+msgstr ""
+
+#: inc/citations/statistics.php:44
+msgid "Opt-Out"
+msgstr ""
+
+#: inc/citations/statistics.php:45
+msgid "You can opt out of citation analytics at any time by declining cookies or using your browser's Do Not Track setting. Site administrators can also disable analytics entirely from the plugin settings."
+msgstr ""
+
+#: inc/citations/statistics.php:56
+#: inc/citations/statistics.php:107
+msgid "Cite Analytics Data"
+msgstr ""
+
+#: inc/citations/statistics.php:84
+msgid "Citation Analytics"
+msgstr ""
+
+#: inc/citations/statistics.php:87
+msgid "Post ID"
+msgstr ""
+
+#: inc/citations/statistics.php:88
+msgid "Citation Style"
+msgstr ""
+
+#: inc/citations/statistics.php:89
+msgid "Action Type"
+msgstr ""
+
+#: inc/citations/statistics.php:90
+msgid "Timestamp"
+msgstr ""
+
+#: inc/citations/statistics.php:117
+msgid "Citation statistics uses privacy-preserving session-based tracking. No personally identifiable analytics data is stored."
+msgstr ""
+
+#. translators: %d: number of analytics records deleted
+#: inc/citations/statistics.php:132
+#, php-format
+msgid "%d citation analytics records were removed."
+msgstr ""
+
+#: inc/closing-mark.php:320
+#: inc/closing-mark.php:331
+#: inc/compat/absorbed.php:59
+#: inc/theme-options.php:159
+#: assets/js/closing-mark-block.js:17
+msgid "Closing mark"
+msgstr ""
+
+#: inc/closing-mark.php:321
+msgid "End-of-article marker"
+msgstr ""
+
+#: inc/closing-mark.php:336
+msgid "Hide the closing mark on this article"
+msgstr ""
+
+#: inc/colours.php:29
+msgid "Bismika blue (original)"
+msgstr ""
+
+#: inc/colours.php:30
+msgid "Emerald"
+msgstr ""
+
+#: inc/colours.php:31
+msgid "Burgundy"
+msgstr ""
+
+#: inc/colours.php:32
+msgid "Slate"
+msgstr ""
+
+#: inc/colours.php:33
+msgid "Custom (use the colours below)"
+msgstr ""
+
+#: inc/colours.php:79
+#: inc/theme-options.php:108
+#: inc/theme-options.php:167
+msgid "Accent"
+msgstr ""
+
+#: inc/colours.php:80
+msgid "Navy"
+msgstr ""
+
+#: inc/colours.php:81
+#: inc/theme-options.php:110
+msgid "Light band"
+msgstr ""
+
+#: inc/colours.php:82
+msgid "Pale surface"
+msgstr ""
+
+#: inc/colours.php:83
+msgid "Border"
+msgstr ""
+
+#: inc/colours.php:84
+msgid "Ink"
+msgstr ""
+
+#: inc/colours.php:85
+#: inc/theme-options.php:111
+msgid "Muted text"
+msgstr ""
+
+#: inc/colours.php:86
+msgid "Meta text"
+msgstr ""
+
+#: inc/colours.php:87
+msgid "Link and kicker"
+msgstr ""
+
+#: inc/colours.php:88
+msgid "Footer band"
+msgstr ""
+
+#: inc/colours.php:89
+msgid "Donate red"
+msgstr ""
+
+#: inc/colours.php:90
+msgid "Finial gold"
+msgstr ""
+
+#: inc/colours.php:91
+msgid "Lime-wash ivory"
+msgstr ""
+
+#: inc/colours.php:92
+msgid "Roof terracotta"
+msgstr ""
+
+#: inc/colours.php:93
+msgid "White"
+msgstr ""
+
+#: inc/compat/absorbed.php:37
+#: inc/theme-options.php:28
+msgid "Citations"
+msgstr ""
+
+#: inc/compat/absorbed.php:48
+msgid "Justified text"
+msgstr ""
+
+#. translators: %s: feature names
+#: inc/compat/absorbed.php:407
+#, php-format
+msgid "The theme now provides %s itself. A separate plugin still does the same job, so the theme’s version waits. Run Site Setup (Appearance, Site Setup) to move its settings into Theme Options and switch the plugin off."
+msgstr ""
+
+#: inc/glossary-linker.php:168
+msgid "Glossary Linking"
+msgstr ""
+
+#: inc/glossary-linker.php:182
+msgid "Do not auto-link glossary terms in this post."
+msgstr ""
+
+#: inc/glossary-linker.php:185
+msgid "Site-wide auto-linking is controlled in Theme Options → Advanced."
+msgstr ""
+
+#: inc/helpers.php:19
+#: inc/theme-options.php:88
+msgid "Opinions | Editorial"
+msgstr ""
+
+#: inc/helpers.php:20
+msgid "Polemics"
+msgstr ""
+
+#: inc/helpers.php:21
+msgid "Islam"
+msgstr ""
+
+#: inc/helpers.php:22
+msgid "Christianity"
+msgstr ""
+
+#: inc/helpers.php:23
+msgid "History"
+msgstr ""
+
+#: inc/helpers.php:24
+msgid "Bible"
+msgstr ""
+
+#: inc/helpers.php:25
+msgid "Muhammad"
+msgstr ""
+
+#: inc/helpers.php:26
+msgid "Qur’an"
+msgstr ""
+
+#: inc/helpers.php:27
+msgid "Hadith"
+msgstr ""
+
+#: inc/helpers.php:28
+msgid "Jesus"
+msgstr ""
+
+#: inc/helpers.php:88
+#: inc/theme-options.php:89
+#: inc/theme-options.php:271
+msgid "The Latest"
+msgstr ""
+
+#: inc/helpers.php:89
+#: inc/site-setup/class-bismika-setup.php:413
+#: inc/theme-options.php:90
+#: inc/theme-options.php:272
+msgid "Editor’s Picks"
+msgstr ""
+
+#: inc/helpers.php:90
+#: inc/theme-options.php:273
+msgid "Topic Index"
+msgstr ""
+
+#: inc/integrity.php:45
+msgid "Web shell (Tiny File Manager)"
+msgstr ""
+
+#: inc/integrity.php:46
+msgid "Web shell (WSO, b374k, c99, r57, FilesMan)"
+msgstr ""
+
+#: inc/integrity.php:47
+msgid "Runs decoded or decompressed code"
+msgstr ""
+
+#: inc/integrity.php:48
+msgid "Runs code sent in a web request"
+msgstr ""
+
+#: inc/integrity.php:49
+msgid "Calls a function named by a web request"
+msgstr ""
+
+#: inc/integrity.php:50
+msgid "Regex /e execution"
+msgstr ""
+
+#: inc/integrity.php:51
+msgid "Large encoded payload"
+msgstr ""
+
+#: inc/integrity.php:52
+msgid "Loader line for a planted file"
+msgstr ""
+
+#: inc/integrity.php:53
+msgid "Marked web shell (eight-character comment on line one)"
+msgstr ""
+
+#: inc/integrity.php:121
+msgid "PHP file in the theme folder that the release did not ship"
+msgstr ""
+
+#: inc/integrity.php:124
+msgid "Theme PHP file differs from the release"
+msgstr ""
+
+#: inc/integrity.php:133
+msgid "Database option written by the malware (its map or timer); delete it"
+msgstr ""
+
+#: inc/integrity.php:140
+msgid "File named in the malware map, still present"
+msgstr ""
+
+#: inc/integrity.php:150
+msgid "Decoy theme folder planted by the malware; delete the whole folder"
+msgstr ""
+
+#: inc/integrity.php:154
+msgid "Plugin folder planted by the malware; delete the whole folder"
+msgstr ""
+
+#: inc/integrity.php:180
+msgid ".htaccess in uploads that lets PHP run there"
+msgstr ""
+
+#: inc/integrity.php:190
+msgid "PHP file inside uploads, where only media belongs"
+msgstr ""
+
+#: inc/integrity.php:194
+msgid "Name imitates a WordPress file with swapped letters"
+msgstr ""
+
+#: inc/integrity.php:198
+msgid "wp-config.php copy outside the site root"
+msgstr ""
+
+#: inc/integrity.php:202
+msgid "Planted loader named wp-xxxxxx.php"
+msgstr ""
+
+#: inc/integrity.php:214
+msgid "Image file that contains PHP code"
+msgstr ""
+
+#: inc/integrity.php:230
+msgid "Must-use plugin planted by the malware; it loads on every request"
+msgstr ""
+
+#. translators: 1: user login, 2: date
+#: inc/integrity.php:250
+#, php-format
+msgid "Administrator account created %s; confirm you made it"
+msgstr ""
+
+#. translators: %d: number of findings
+#: inc/integrity.php:281
+#, php-format
+msgid "Bismika theme scan: %d finding(s)"
+msgstr ""
+
+#: inc/integrity.php:282
+msgid "The Bismika Allahuma theme scanned the site and found the following. Nothing has been changed or deleted."
+msgstr ""
+
+#: inc/integrity.php:318
+#: inc/integrity.php:330
+#: inc/notices/notices.php:537
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: inc/integrity.php:359
+#: inc/integrity.php:372
+msgid "Security alert:"
+msgstr ""
+
+#. translators: %d: count
+#: inc/integrity.php:359
+#, php-format
+msgid "WP Perf Shield reports %d serious finding."
+msgid_plural "WP Perf Shield reports %d serious findings."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: count
+#: inc/integrity.php:359
+msgid "Review in WP Perf Shield"
+msgstr ""
+
+#: inc/integrity.php:364
+#: inc/integrity.php:419
+msgid "This account is mine"
+msgstr ""
+
+#. translators: %d: count
+#: inc/integrity.php:367
+#, php-format
+msgid "WP Perf Shield also reports %d serious finding of its own."
+msgid_plural "WP Perf Shield also reports %d serious findings of its own."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: count
+#: inc/integrity.php:369
+#, php-format
+msgid "and %d more in Site Health."
+msgstr ""
+
+#. translators: 1: count, 2: date
+#: inc/integrity.php:373
+#, php-format
+msgid "%1$d sign of malware found on this site (scan of %2$s)."
+msgid_plural "%1$d signs of malware found on this site (scan of %2$s)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/integrity.php:377
+msgid "See every finding"
+msgstr ""
+
+#: inc/integrity.php:379
+msgid "Scan again"
+msgstr ""
+
+#: inc/integrity.php:382
+msgid "These findings are also listed in WP Perf Shield, where \"Delete this path\" quarantines them."
+msgstr ""
+
+#. translators: %d: count
+#: inc/integrity.php:399
+#, php-format
+msgid "Malware: %d"
+msgstr ""
+
+#: inc/integrity.php:401
+msgid "Signs of malware were found. Open Site Health for the list."
+msgstr ""
+
+#: inc/integrity.php:407
+msgid "Malware scan"
+msgstr ""
+
+#. translators: 1: date, 2: file count
+#: inc/integrity.php:421
+#, php-format
+msgid "Last scan %1$s, %2$d files checked."
+msgstr ""
+
+#: inc/integrity.php:423
+msgid "Signs of malware are on this site"
+msgstr ""
+
+#: inc/integrity.php:423
+msgid "No signs of malware were found"
+msgstr ""
+
+#: inc/integrity.php:425
+msgid "Security"
+msgstr ""
+
+#: inc/integrity.php:427
+msgid "The theme changes nothing on its own. Back up the site, then remove these through cPanel File Manager or SFTP: must-use plugins first, then planted files and folders, then the database options. Change every password and the keys in wp-config.php afterwards."
+msgstr ""
+
+#: inc/integrity.php:428
+msgid "Theme files match the release; no web shells, planted loaders, decoy folders, PHP in uploads or new administrator accounts were found."
+msgstr ""
+
+#: inc/integrity.php:431
+msgid "WP Perf Shield is active: these findings appear on its Overview tab too, with quarantine, and new ones are written to its event log."
+msgstr ""
+
+#: inc/integrity.php:432
+msgid "Install WP Perf Shield (github.com/menj/wp-perf-shield) to quarantine findings and keep a tamper-evident record of them."
+msgstr ""
+
+#: inc/integrity.php:433
+msgid "Scan again now"
+msgstr ""
+
+#: inc/integrity.php:446
+msgid "Not run yet."
+msgstr ""
+
+#. translators: 1: count, 2: date
+#: inc/integrity.php:447
+#, php-format
+msgid "%1$d finding at the scan of %2$s."
+msgid_plural "%1$d findings at the scan of %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: count, 2: date
+#: inc/integrity.php:448
+msgid "Security scan"
+msgstr ""
+
+#. translators: 1: count, 2: date
+#: inc/integrity.php:448
+msgid "Runs twice a day and emails the site address when something new turns up."
+msgstr ""
+
+#. translators: 1: count, 2: date
+#: inc/integrity.php:448
+msgid "Scan now"
+msgstr ""
+
+#: inc/integrity.php:491
+msgid "Delete this option from the options table (phpMyAdmin), after the files it names are gone."
+msgstr ""
+
+#: inc/integrity.php:492
+msgid "If you did not create this administrator, delete the account and change every password."
+msgstr ""
+
+#: inc/integrity.php:492
+msgid "Quarantine or delete it, then scan again."
+msgstr ""
+
+#: inc/notices/notices.php:53
+msgid "Try again"
+msgstr ""
+
+#: inc/notices/notices.php:54
+#: inc/notices/notices.php:58
+#: inc/notices/notices.php:59
+#: inc/notices/notices.php:60
+#: inc/notices/notices.php:61
+msgid "Return to the front page"
+msgstr ""
+
+#: inc/notices/notices.php:55
+msgid "Write to the editor"
+msgstr ""
+
+#: inc/notices/notices.php:58
+msgid "Request not understood"
+msgstr ""
+
+#: inc/notices/notices.php:58
+msgid "Garbled beyond recovery"
+msgstr ""
+
+#: inc/notices/notices.php:58
+msgid "The server could not make sense of this request. We have read Answering Islam for twenty years, so that is quite an achievement. Check the address, or begin again from the front page."
+msgstr ""
+
+#: inc/notices/notices.php:59
+msgid "Sign-in required"
+msgstr ""
+
+#: inc/notices/notices.php:59
+msgid "Invitation only, like Nicaea"
+msgstr ""
+
+#: inc/notices/notices.php:59
+msgid "This room is open only to the editors of Bismika Allahuma. Unlike the bishops of 325, we publish every decision we reach, and every response on this site remains free to read."
+msgstr ""
+
+#: inc/notices/notices.php:60
+msgid "Access refused"
+msgstr ""
+
+#: inc/notices/notices.php:60
+msgid "Shouting will not open this door"
+msgstr ""
+
+#: inc/notices/notices.php:60
+msgid "Our security rules stopped this request. Sam Shamoun has tested the shouting method on our arguments for years, with the same result. If a link on our own site brought you here, tell the editor and we will put it right."
+msgstr ""
+
+#: inc/notices/notices.php:61
+msgid "Missing page"
+msgstr ""
+
+#: inc/notices/notices.php:61
+msgid "New here? Start Here"
+msgstr ""
+
+#: inc/notices/notices.php:62
+#: inc/notices/notices.php:63
+msgid "Server error"
+msgstr ""
+
+#: inc/notices/notices.php:63
+msgid "Still waiting for the return"
+msgstr ""
+
+#: inc/notices/notices.php:63
+msgid "The part of the server that builds our pages has gone quiet. Christians have waited two thousand years for a promised return within their generation; this one usually takes a minute or two. Please try again shortly."
+msgstr ""
+
+#: inc/notices/notices.php:64
+msgid "Scheduled maintenance"
+msgstr ""
+
+#: inc/notices/notices.php:65
+msgid "Archive unavailable"
+msgstr ""
+
+#: inc/notices/notices.php:84
+msgid "Maintenance"
+msgstr ""
+
+#: inc/notices/notices.php:84
+msgid "Error"
+msgstr ""
+
+#: inc/notices/notices.php:108
+msgid "This request reads like Ali Sina’s Arabic"
+msgstr ""
+
+#: inc/notices/notices.php:108
+msgid "The server could not parse a single word of it. Check the address, or begin again from the front page."
+msgstr ""
+
+#: inc/notices/notices.php:109
+msgid "Edited by Jochen Katz"
+msgstr ""
+
+#: inc/notices/notices.php:109
+msgid "This request arrived so mangled that we assumed it had passed through the Answering Islam editorial desk. Check the address and try again."
+msgstr ""
+
+#: inc/notices/notices.php:110
+msgid "Lost in translation"
+msgstr ""
+
+#: inc/notices/notices.php:110
+msgid "Somewhere between the link and the server, the meaning slipped, much as it did between Aramaic, Greek and the King James. Check the address and try again."
+msgstr ""
+
+#: inc/notices/notices.php:113
+msgid "Closed, like the canon"
+msgstr ""
+
+#: inc/notices/notices.php:113
+msgid "Some books were voted out of the Bible by councils. This page is simply locked to the editors, and every published response remains free to read."
+msgstr ""
+
+#: inc/notices/notices.php:114
+msgid "Clergy only"
+msgstr ""
+
+#: inc/notices/notices.php:114
+msgid "For a thousand years the Church kept scripture from the laity. We keep only this back room from you, and the whole archive stays open."
+msgstr ""
+
+#: inc/notices/notices.php:117
+msgid "Quoted out of context"
+msgstr ""
+
+#: inc/notices/notices.php:117
+msgid "Robert Spencer’s quotations of the Qur’an have a habit of stopping one verse too early. Our firewall stopped this request at the first line. If our own link brought you here, tell the editor."
+msgstr ""
+
+#: inc/notices/notices.php:118
+msgid "Volume is no password"
+msgstr ""
+
+#: inc/notices/notices.php:118
+msgid "Sam Shamoun has spent years treating volume as an argument. Our firewall is unmoved by either. If a link on our own site brought you here, tell the editor."
+msgstr ""
+
+#: inc/notices/notices.php:119
+msgid "Excommunicated, briefly"
+msgstr ""
+
+#: inc/notices/notices.php:119
+msgid "Our security rules turned this request away. Unlike a council anathema, it lapses on its own. If a link on our site brought you here, tell the editor."
+msgstr ""
+
+#: inc/notices/notices.php:122
+msgid "Three persons, still no page"
+msgstr ""
+
+#: inc/notices/notices.php:122
+msgid "We searched the Father, the Son and the Holy Spirit, and the page is in none of them. Try the search box below, which is only one."
+msgstr ""
+
+#: inc/notices/notices.php:123
+msgid "Missing, like the ending of Mark"
+msgstr ""
+
+#: inc/notices/notices.php:123
+msgid "Mark’s Gospel lost its last verses, and later scribes wrote new ones for it. We prefer to tell you plainly that this page is gone. Search the archive instead."
+msgstr ""
+
+#: inc/notices/notices.php:124
+msgid "You sought a page and found nothing"
+msgstr ""
+
+#: inc/notices/notices.php:124
+msgid "Nabeel Qureshi went seeking one thing and announced he had found another. Your search at least ends honestly. Try the search box below, which finds what you actually typed."
+msgstr ""
+
+#: inc/notices/notices.php:125
+msgid "Silas could not find it either"
+msgstr ""
+
+#: inc/notices/notices.php:125
+msgid "Silas wrote about the Prophet for years under a name no one can verify. This page has a perfectly good address and still cannot be found. Search the archive below."
+msgstr ""
+
+#: inc/notices/notices.php:126
+msgid "Never met, still quoted"
+msgstr ""
+
+#: inc/notices/notices.php:126
+msgid "Paul never met Jesus in the flesh, yet he wrote most of the letters that define Christianity. This page never existed, yet someone linked to it. Search the archive below."
+msgstr ""
+
+#: inc/notices/notices.php:127
+msgid "Gone the way of the Comma Johanneum"
+msgstr ""
+
+#: inc/notices/notices.php:127
+msgid "The Church kept that verse for centuries before conceding no apostle wrote it. We concede at once that this page does not exist. The search box is below."
+msgstr ""
+
+#: inc/notices/notices.php:130
+msgid "A contradiction in our code"
+msgstr ""
+
+#: inc/notices/notices.php:130
+msgid "Unlike the two genealogies of Jesus, this one we will fix instead of harmonising. It is recorded under the reference below. Try again in a moment."
+msgstr ""
+
+#: inc/notices/notices.php:131
+msgid "Calmer than a Shamoun livestream"
+msgstr ""
+
+#: inc/notices/notices.php:131
+msgid "Our server failed, though it kept its temper, which puts it ahead of Sam Shamoun on most evenings. The fault is recorded under the reference below. Try again in a moment."
+msgstr ""
+
+#: inc/notices/notices.php:132
+msgid "No inherited sin here"
+msgstr ""
+
+#: inc/notices/notices.php:132
+msgid "We hold that no fault passes from father to son, so this error ends with this page. It is recorded under the reference below. Try again in a moment."
+msgstr ""
+
+#: inc/notices/notices.php:133
+msgid "A conversion story with gaps"
+msgstr ""
+
+#: inc/notices/notices.php:133
+msgid "This page broke halfway through its own narrative, like the “ex-Muslim” memoir that learned its Islam in an Ahmadi household and sold it to evangelicals as Sunni orthodoxy. Recorded under the reference below. Try again in a moment."
+msgstr ""
+
+#: inc/notices/notices.php:134
+msgid "A fall on the Damascus road"
+msgstr ""
+
+#: inc/notices/notices.php:134
+msgid "Paul fell to the ground in a blinding light and rose preaching a gospel the disciples never taught. Our server fell too, and it will rise with nothing new. Recorded under the reference below. Try again in a moment."
+msgstr ""
+
+#: inc/notices/notices.php:137
+msgid "Running on Paul’s timetable"
+msgstr ""
+
+#: inc/notices/notices.php:137
+msgid "Paul expected to be alive at the return. Our server expects to answer within a minute or two, and its record is better. Please try again shortly."
+msgstr ""
+
+#: inc/notices/notices.php:138
+msgid "Waiting on Answering Islam’s corrections"
+msgstr ""
+
+#: inc/notices/notices.php:138
+msgid "Jochen Katz has had decades to correct the errors we documented, and the wait goes on. Our server needs only a minute or two. Please try again shortly."
+msgstr ""
+
+#: inc/notices/notices.php:139
+msgid "Silence from on high"
+msgstr ""
+
+#: inc/notices/notices.php:139
+msgid "The server that builds our pages has stopped answering, like a prayer to the third person of the Trinity. Please try again shortly."
+msgstr ""
+
+#: inc/notices/notices.php:142
+msgid "Closed for revision"
+msgstr ""
+
+#: inc/notices/notices.php:142
+msgid "The Bible passed through centuries of revision by committee. Ours takes an hour, and we will show you every change we made."
+msgstr ""
+
+#: inc/notices/notices.php:143
+msgid "Back soon, no dreams required"
+msgstr ""
+
+#: inc/notices/notices.php:143
+msgid "Nabeel Qureshi waited on dreams to settle his faith. We settled on a time instead: the site reopens within the hour, with every response where you left it."
+msgstr ""
+
+#: inc/notices/notices.php:144
+msgid "Gone to the upper room"
+msgstr ""
+
+#: inc/notices/notices.php:144
+msgid "The editors have withdrawn to work on the site. No miracles are required, only a little time. Every response will be back where you left it."
+msgstr ""
+
+#: inc/notices/notices.php:147
+msgid "The manuscripts are unavailable"
+msgstr ""
+
+#: inc/notices/notices.php:147
+msgid "Our database is out of reach for now. Unlike the autographs of the New Testament, it will turn up again. Please try again in a few minutes."
+msgstr ""
+
+#: inc/notices/notices.php:148
+msgid "Harder to find than Silas"
+msgstr ""
+
+#: inc/notices/notices.php:148
+msgid "Our database is as hard to locate as the man behind the name Silas. Unlike him, it will turn up in a few minutes. Please try again shortly."
+msgstr ""
+
+#: inc/notices/notices.php:149
+msgid "Sources temporarily missing"
+msgstr ""
+
+#: inc/notices/notices.php:149
+msgid "David Wood manages this on purpose. We managed it by accident, and our sources will be back in a few minutes. Please try again shortly."
+msgstr ""
+
+#: inc/notices/notices.php:255
+msgid "wp-content is not writable."
+msgstr ""
+
+#. translators: %d: HTTP status
+#: inc/notices/notices.php:276
+#, php-format
+msgid "The site answered with status %d and no notice."
+msgstr ""
+
+#: inc/notices/notices.php:414
+msgid "Notice drop-in carries the theme marker but its code has been changed"
+msgstr ""
+
+#: inc/notices/notices.php:421
+msgid "Saved notice page changed after the theme built it; rebuild the notice pages"
+msgstr ""
+
+#: inc/notices/notices.php:426
+msgid "Unexpected file in the notice folder"
+msgstr ""
+
+#: inc/notices/notices.php:551
+msgid "503 maintenance"
+msgstr ""
+
+#: inc/notices/notices.php:551
+msgid "503 database"
+msgstr ""
+
+#: inc/notices/notices.php:555
+msgid "The notice pages have not been saved yet. They are built a few seconds after this screen loads, or now with the button below."
+msgstr ""
+
+#. translators: 1: pages saved, 2: date
+#: inc/notices/notices.php:558
+#, php-format
+msgid "%1$d of 8 pages saved, %2$s."
+msgstr ""
+
+#. translators: %s: file name
+#: inc/notices/notices.php:565
+#, php-format
+msgid "wp-content/%s belongs to another plugin and was left alone."
+msgstr ""
+
+#: inc/notices/notices.php:569
+msgid ".htaccess is missing or read-only, so the server keeps its own pages for 400, 401, 403, 500, 502 and 503."
+msgstr ""
+
+#: inc/notices/notices.php:573
+msgid "Preview"
+msgstr ""
+
+#: inc/notices/notices.php:581
+msgid "Rebuild now"
+msgstr ""
+
+#: inc/notices/notices.php:589
+msgid "PHP session clean-up setting"
+msgstr ""
+
+#: inc/notices/notices.php:590
+msgid "PHP memory for WordPress"
+msgstr ""
+
+#: inc/notices/notices.php:591
+msgid "Branded error and maintenance pages"
+msgstr ""
+
+#: inc/notices/notices.php:600
+msgid "The PHP session clean-up setting is valid"
+msgstr ""
+
+#: inc/notices/notices.php:600
+msgid "session.gc_divisor is 0, so PHP logs a warning every time it starts"
+msgstr ""
+
+#: inc/notices/notices.php:602
+#: inc/notices/notices.php:615
+msgid "Performance"
+msgstr ""
+
+#: inc/notices/notices.php:603
+msgid "session.gc_divisor is above zero."
+msgstr ""
+
+#: inc/notices/notices.php:603
+msgid "Each start of PHP adds \"session.gc_divisor must be greater than 0\" to error_log, and old session files are never cleared. In cPanel, open MultiPHP INI Editor and set session.gc_probability = 1 and session.gc_divisor = 1000. If the warning persists, the cron job runs a different PHP binary: ask the host to correct its php.ini."
+msgstr ""
+
+#: inc/notices/notices.php:613
+msgid "PHP has enough memory"
+msgstr ""
+
+#: inc/notices/notices.php:613
+msgid "PHP memory is below 256 MB"
+msgstr ""
+
+#. translators: %s: memory limit
+#: inc/notices/notices.php:616
+#, php-format
+msgid "memory_limit is %s. This site has run out of memory at 128 MB while building pages, which visitors see as a server error. Set memory_limit = 256M in MultiPHP INI Editor and define WP_MEMORY_LIMIT as 256M in wp-config.php."
+msgstr ""
+
+#: inc/notices/notices.php:625
+msgid "Branded error and maintenance pages are in place"
+msgstr ""
+
+#: inc/notices/notices.php:625
+msgid "Branded error and maintenance pages are not fully in place"
+msgstr ""
+
+#: inc/notices/notices.php:628
+msgid "Appearance, Theme Options, Notice Pages shows each page and what failed."
+msgstr ""
+
+#: inc/patterns.php:179
+msgid "Newest here"
+msgstr ""
+
+#: inc/schema.php:110
+msgid "Main navigation"
+msgstr ""
+
+#: inc/schema.php:210
+msgid "Home"
+msgstr ""
+
+#. translators: %s: search terms
+#: inc/schema.php:235
+#, php-format
+msgid "Search: %s"
+msgstr ""
+
+#: inc/setup.php:91
+msgid "Glossary Terms"
+msgstr ""
+
+#: inc/setup.php:92
+msgid "Glossary Term"
+msgstr ""
+
+#: inc/setup.php:93
+msgid "Add New Term"
+msgstr ""
+
+#: inc/setup.php:94
+msgid "Edit Term"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:227
+#: inc/site-setup/class-bismika-setup.php:230
+msgid "Image files"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:234
+#: inc/site-setup/class-bismika-setup.php:237
+msgid "Media library"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:254
+#: inc/theme-options.php:27
+#: patterns/guide-head.php:13
+msgid "Articles"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:257
+msgid "Words shown as pictures"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:261
+msgid "Image sizes"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:304
+msgid "Old page templates"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:341
+msgid "Masthead sections"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:342
+msgid "Footer subjects"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:343
+msgid "Footer pages"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:383
+msgid "Comments"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:396
+msgid "Site icon"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:465
+msgid "Descriptions"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:485
+msgid "Unused tags"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:540
+msgid "Primary category"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:543
+#: inc/site-setup/class-bismika-setup.php:551
+msgid "Featured images"
+msgstr ""
+
+#: inc/site-setup/class-bismika-setup.php:554
+msgid "Old theme data"
+msgstr ""
+
+#: inc/site-setup/site-setup.php:29
+msgid "Every minute"
+msgstr ""
+
+#: inc/site-setup/site-setup.php:61
+#: inc/site-setup/site-setup.php:74
+#: inc/site-setup/site-setup.php:95
+#: inc/theme-options.php:583
+msgid "Site Setup"
+msgstr ""
+
+#: inc/site-setup/site-setup.php:95
+msgid "What the theme changed on its first visit, and how to undo it."
+msgstr ""
+
+#: inc/site-setup/site-setup.php:102
+msgid "The setup has been undone. The site is as it was before the theme reorganised it."
+msgstr ""
+
+#. translators: %s: date
+#: inc/site-setup/site-setup.php:107
+#, php-format
+msgid "Setup ran on %s."
+msgstr ""
+
+#. translators: %d: images
+#: inc/site-setup/site-setup.php:110
+#, php-format
+msgid "%d featured images are still being imported in the background."
+msgstr ""
+
+#. translators: %d: images
+#: inc/site-setup/site-setup.php:114
+#, php-format
+msgid "%d images could not be fetched."
+msgstr ""
+
+#: inc/site-setup/site-setup.php:121
+msgid "Step"
+msgstr ""
+
+#: inc/site-setup/site-setup.php:121
+msgid "Item"
+msgstr ""
+
+#: inc/site-setup/site-setup.php:121
+msgid "Result"
+msgstr ""
+
+#: inc/site-setup/site-setup.php:133
+msgid "Run setup again"
+msgstr ""
+
+#: inc/site-setup/site-setup.php:136
+msgid "Undo every change the setup made? Pages, menus, tags and categories go back to how they were."
+msgstr ""
+
+#: inc/site-setup/site-setup.php:136
+msgid "Undo setup"
+msgstr ""
+
+#: inc/site-setup/site-setup.php:153
+msgid "Bismika Allahuma 3.0 has reorganised the site: reader guides, menus, categories and articles."
+msgstr ""
+
+#: inc/site-setup/site-setup.php:153
+msgid "See what changed, or undo it"
+msgstr ""
+
+#: inc/theme-options.php:23
+#: inc/theme-options.php:215
+#: inc/theme-options.php:216
+#: inc/theme-options.php:217
+#: inc/theme-options.php:218
+msgid "General"
+msgstr ""
+
+#: inc/theme-options.php:24
+msgid "Homepage"
+msgstr ""
+
+#: inc/theme-options.php:25
+msgid "Colours & Type"
+msgstr ""
+
+#: inc/theme-options.php:26
+msgid "Social"
+msgstr ""
+
+#: inc/theme-options.php:30
+msgid "Notice Pages"
+msgstr ""
+
+#: inc/theme-options.php:31
+msgid "Advanced"
+msgstr ""
+
+#: inc/theme-options.php:44
+msgid "∎ Solid square (tombstone)"
+msgstr ""
+
+#: inc/theme-options.php:45
+msgid "■ Black square"
+msgstr ""
+
+#: inc/theme-options.php:46
+msgid "◆ Black diamond"
+msgstr ""
+
+#: inc/theme-options.php:47
+msgid "● Black circle"
+msgstr ""
+
+#: inc/theme-options.php:48
+msgid "۞ Rub el Hizb"
+msgstr ""
+
+#: inc/theme-options.php:49
+msgid "❧ Floral heart"
+msgstr ""
+
+#: inc/theme-options.php:50
+msgid "☙ Reversed floral heart"
+msgstr ""
+
+#: inc/theme-options.php:51
+msgid "✦ Four-pointed star"
+msgstr ""
+
+#: inc/theme-options.php:52
+msgid "§ Section sign"
+msgstr ""
+
+#: inc/theme-options.php:53
+msgid "My own sign (below)"
+msgstr ""
+
+#: inc/theme-options.php:65
+#: inc/theme-options.php:66
+#: inc/theme-options.php:67
+#: inc/theme-options.php:68
+msgid "Masthead and footer"
+msgstr ""
+
+#: inc/theme-options.php:65
+msgid "DONATE button link"
+msgstr ""
+
+#: inc/theme-options.php:65
+msgid "Leave empty to hide the DONATE buttons."
+msgstr ""
+
+#: inc/theme-options.php:66
+msgid "Seasonal icon beside the site name"
+msgstr ""
+
+#: inc/theme-options.php:66
+msgid "None"
+msgstr ""
+
+#: inc/theme-options.php:66
+msgid "Ramadan lantern"
+msgstr ""
+
+#: inc/theme-options.php:66
+msgid "Eid al-Fitr"
+msgstr ""
+
+#: inc/theme-options.php:66
+msgid "Hijri New Year"
+msgstr ""
+
+#: inc/theme-options.php:67
+msgid "Footer: About text"
+msgstr ""
+
+#: inc/theme-options.php:68
+msgid "Footer: copyright line"
+msgstr ""
+
+#: inc/theme-options.php:69
+#: inc/theme-options.php:70
+#: inc/theme-options.php:71
+#: inc/theme-options.php:72
+msgid "The editor"
+msgstr ""
+
+#: inc/theme-options.php:69
+msgid "Editor’s name"
+msgstr ""
+
+#: inc/theme-options.php:69
+msgid "Shown on the home page editor card."
+msgstr ""
+
+#: inc/theme-options.php:70
+msgid "Editor card text"
+msgstr ""
+
+#: inc/theme-options.php:71
+msgid "“Write to the Editor” link"
+msgstr ""
+
+#: inc/theme-options.php:71
+msgid "Leave empty to use the Contact page."
+msgstr ""
+
+#: inc/theme-options.php:72
+msgid "Year of the first response"
+msgstr ""
+
+#: inc/theme-options.php:72
+msgid "Used in the guide headers and the search panel."
+msgstr ""
+
+#: inc/theme-options.php:75
+#: inc/theme-options.php:76
+#: inc/theme-options.php:77
+#: inc/theme-options.php:78
+#: inc/theme-options.php:79
+#: inc/theme-options.php:80
+#: inc/theme-options.php:81
+msgid "How many articles"
+msgstr ""
+
+#: inc/theme-options.php:75
+msgid "Opinions: cards beside the hero"
+msgstr ""
+
+#: inc/theme-options.php:76
+msgid "Polemics: numbered list"
+msgstr ""
+
+#: inc/theme-options.php:77
+msgid "The Latest: cards"
+msgstr ""
+
+#: inc/theme-options.php:77
+msgid "Use a multiple of three for full rows."
+msgstr ""
+
+#: inc/theme-options.php:78
+msgid "Editor’s Picks: sticky posts shown"
+msgstr ""
+
+#: inc/theme-options.php:78
+msgid "Stick a post (Quick Edit, “Make this post sticky”) to add it to the picks."
+msgstr ""
+
+#: inc/theme-options.php:79
+msgid "Topic Index: headlines per subject"
+msgstr ""
+
+#: inc/theme-options.php:80
+msgid "Trending topics: tags shown"
+msgstr ""
+
+#: inc/theme-options.php:81
+msgid "Excerpt length (words)"
+msgstr ""
+
+#: inc/theme-options.php:83
+#: patterns/footer.php:55
+msgid "Subjects"
+msgstr ""
+
+#: inc/theme-options.php:86
+msgid "Section titles"
+msgstr ""
+
+#: inc/theme-options.php:88
+#: inc/theme-options.php:89
+#: inc/theme-options.php:90
+#: inc/theme-options.php:91
+msgid "Section descriptions"
+msgstr ""
+
+#: inc/theme-options.php:91
+msgid "“About the picks” link"
+msgstr ""
+
+#: inc/theme-options.php:91
+msgid "Leave empty to hide the pill."
+msgstr ""
+
+#: inc/theme-options.php:92
+#: inc/theme-options.php:93
+#: inc/theme-options.php:94
+#: inc/theme-options.php:95
+#: inc/theme-options.php:96
+#: inc/theme-options.php:97
+#: inc/theme-options.php:98
+#: inc/theme-options.php:99
+#: inc/theme-options.php:100
+msgid "Book panel"
+msgstr ""
+
+#: inc/theme-options.php:92
+msgid "Show the book panel beside the search panel"
+msgstr ""
+
+#: inc/theme-options.php:93
+#: inc/theme-options.php:154
+msgid "Title"
+msgstr ""
+
+#: inc/theme-options.php:94
+msgid "Subtitle"
+msgstr ""
+
+#: inc/theme-options.php:95
+msgid "Details"
+msgstr ""
+
+#: inc/theme-options.php:96
+msgid "Price"
+msgstr ""
+
+#: inc/theme-options.php:97
+msgid "“Order the Book” link"
+msgstr ""
+
+#: inc/theme-options.php:98
+msgid "Second button label"
+msgstr ""
+
+#: inc/theme-options.php:99
+msgid "Second button link"
+msgstr ""
+
+#: inc/theme-options.php:99
+msgid "Leave empty to hide the second button."
+msgstr ""
+
+#: inc/theme-options.php:100
+msgid "Cover image URL"
+msgstr ""
+
+#: inc/theme-options.php:100
+msgid "Leave empty to use the cover bundled with the theme."
+msgstr ""
+
+#: inc/theme-options.php:107
+msgid "Colour scheme"
+msgstr ""
+
+#: inc/theme-options.php:107
+msgid "Scheme"
+msgstr ""
+
+#: inc/theme-options.php:107
+msgid "Every block, panel and button follows the scheme. Choose Custom to set the colours yourself."
+msgstr ""
+
+#: inc/theme-options.php:108
+#: inc/theme-options.php:109
+#: inc/theme-options.php:110
+#: inc/theme-options.php:111
+#: inc/theme-options.php:112
+msgid "Custom colours"
+msgstr ""
+
+#: inc/theme-options.php:109
+msgid "Navy (headings, dark panels)"
+msgstr ""
+
+#: inc/theme-options.php:112
+msgid "DONATE button"
+msgstr ""
+
+#: inc/theme-options.php:113
+#: inc/theme-options.php:114
+msgid "Type"
+msgstr ""
+
+#: inc/theme-options.php:113
+msgid "Body text size (px)"
+msgstr ""
+
+#: inc/theme-options.php:114
+msgid "Article text size (px)"
+msgstr ""
+
+#: inc/theme-options.php:130
+msgid "Profiles"
+msgstr ""
+
+#: inc/theme-options.php:134
+#: inc/theme-options.php:135
+#: inc/theme-options.php:136
+#: inc/theme-options.php:182
+#: inc/theme-options.php:286
+msgid "After the article"
+msgstr ""
+
+#: inc/theme-options.php:134
+msgid "Show Latest Articles after each article"
+msgstr ""
+
+#: inc/theme-options.php:135
+msgid "Latest Articles: how many"
+msgstr ""
+
+#: inc/theme-options.php:136
+msgid "Show the “Next in {subject}” panel"
+msgstr ""
+
+#: inc/theme-options.php:137
+#: inc/theme-options.php:138
+#: patterns/comments.php:17
+msgid "Discussion"
+msgstr ""
+
+#: inc/theme-options.php:137
+msgid "Comment policy link"
+msgstr ""
+
+#: inc/theme-options.php:137
+msgid "Leave empty to hide the link."
+msgstr ""
+
+#: inc/theme-options.php:138
+msgid "“Before you comment” note"
+msgstr ""
+
+#: inc/theme-options.php:141
+msgid "Text alignment"
+msgstr ""
+
+#: inc/theme-options.php:142
+msgid "Justify article text"
+msgstr ""
+
+#: inc/theme-options.php:142
+msgid "Paragraphs and list items line up on both edges; the last line of each paragraph stays ragged. Quotations, captions, tables and Arabic keep their own alignment."
+msgstr ""
+
+#: inc/theme-options.php:143
+msgid "Where"
+msgstr ""
+
+#: inc/theme-options.php:143
+msgid "Articles only"
+msgstr ""
+
+#: inc/theme-options.php:143
+msgid "Articles and pages"
+msgstr ""
+
+#: inc/theme-options.php:144
+msgid "Hyphenate long words"
+msgstr ""
+
+#: inc/theme-options.php:144
+msgid "Keeps the spacing between words even."
+msgstr ""
+
+#: inc/theme-options.php:145
+msgid "Justify on tablets and desktops only"
+msgstr ""
+
+#: inc/theme-options.php:145
+msgid "Narrow phone columns stay left-aligned."
+msgstr ""
+
+#: inc/theme-options.php:146
+msgid "Also justify text in other article layouts"
+msgstr ""
+
+#: inc/theme-options.php:146
+msgid "For content built outside the block editor."
+msgstr ""
+
+#: inc/theme-options.php:147
+msgid "Leave these alone (CSS selectors)"
+msgstr ""
+
+#: inc/theme-options.php:147
+msgid "Comma-separated, for example .my-notice, .wp-block-verse"
+msgstr ""
+
+#: inc/theme-options.php:150
+msgid "Table of contents"
+msgstr ""
+
+#: inc/theme-options.php:151
+msgid "Add a table of contents to long articles"
+msgstr ""
+
+#: inc/theme-options.php:151
+msgid "Built from the article’s headings, with a link to each section. A [toc] or [wp_toc] in an article puts it there instead. Needs PHP 8.4 or later."
+msgstr ""
+
+#: inc/theme-options.php:152
+msgid "Only when an article has at least this many headings"
+msgstr ""
+
+#: inc/theme-options.php:153
+msgid "Position"
+msgstr ""
+
+#: inc/theme-options.php:153
+msgid "Before the first heading"
+msgstr ""
+
+#: inc/theme-options.php:153
+msgid "After the first paragraph"
+msgstr ""
+
+#: inc/theme-options.php:153
+msgid "At the top of the article"
+msgstr ""
+
+#: inc/theme-options.php:155
+msgid "Headings listed"
+msgstr ""
+
+#: inc/theme-options.php:155
+msgid "Sections and subsections"
+msgstr ""
+
+#: inc/theme-options.php:155
+msgid "Sections only"
+msgstr ""
+
+#: inc/theme-options.php:156
+msgid "Readers can fold it away"
+msgstr ""
+
+#: inc/theme-options.php:160
+msgid "Close each article with a mark"
+msgstr ""
+
+#: inc/theme-options.php:160
+msgid "A small sign after the last word, as printed journals do. It sits ahead of the notes and stays out of lists, tables and quotations."
+msgstr ""
+
+#: inc/theme-options.php:161
+msgid "Content that gets the mark"
+msgstr ""
+
+#: inc/theme-options.php:162
+msgid "Mark"
+msgstr ""
+
+#: inc/theme-options.php:162
+msgid "The Bismika seal is drawn for this site: the B tile of the old tombstone, lettered like the emblem and held in its crescent."
+msgstr ""
+
+#: inc/theme-options.php:162
+msgid "The Bismika seal"
+msgstr ""
+
+#: inc/theme-options.php:162
+msgid "A sign"
+msgstr ""
+
+#: inc/theme-options.php:162
+msgid "The site emblem"
+msgstr ""
+
+#: inc/theme-options.php:162
+msgid "An image of my own"
+msgstr ""
+
+#: inc/theme-options.php:163
+msgid "Sign"
+msgstr ""
+
+#: inc/theme-options.php:163
+msgid "Used when Mark is \"A sign\"."
+msgstr ""
+
+#: inc/theme-options.php:164
+msgid "My own sign"
+msgstr ""
+
+#: inc/theme-options.php:164
+msgid "One or two characters. Used when Sign is \"My own sign\"."
+msgstr ""
+
+#: inc/theme-options.php:165
+msgid "Image address"
+msgstr ""
+
+#: inc/theme-options.php:165
+msgid "Used when Mark is \"An image of my own\". Copy the address from the Media Library."
+msgstr ""
+
+#: inc/theme-options.php:166
+msgid "Image size (pixels)"
+msgstr ""
+
+#: inc/theme-options.php:167
+msgid "Colour"
+msgstr ""
+
+#: inc/theme-options.php:167
+msgid "Follows the colour scheme."
+msgstr ""
+
+#: inc/theme-options.php:167
+msgid "Deep"
+msgstr ""
+
+#: inc/theme-options.php:167
+msgid "Same as the text"
+msgstr ""
+
+#: inc/theme-options.php:168
+msgid "Space before the mark"
+msgstr ""
+
+#: inc/theme-options.php:168
+msgid "In em, rem or px, for example .3em"
+msgstr ""
+
+#: inc/theme-options.php:169
+msgid "Placement"
+msgstr ""
+
+#: inc/theme-options.php:169
+msgid "End of the last paragraph"
+msgstr ""
+
+#: inc/theme-options.php:169
+msgid "Just before the notes"
+msgstr ""
+
+#: inc/theme-options.php:169
+msgid "After everything, notes included"
+msgstr ""
+
+#: inc/theme-options.php:169
+msgid "Before an element I name"
+msgstr ""
+
+#: inc/theme-options.php:170
+msgid "Element (one class or ID)"
+msgstr ""
+
+#: inc/theme-options.php:170
+msgid "For example .article-end or #closing"
+msgstr ""
+
+#: inc/theme-options.php:171
+msgid "Only on articles longer than (words)"
+msgstr ""
+
+#: inc/theme-options.php:171
+msgid "0 marks every article."
+msgstr ""
+
+#: inc/theme-options.php:172
+msgid "Leave out these category IDs"
+msgstr ""
+
+#: inc/theme-options.php:173
+msgid "Leave out these tag IDs"
+msgstr ""
+
+#: inc/theme-options.php:174
+#: inc/theme-options.php:185
+msgid "Leave out these post IDs"
+msgstr ""
+
+#: inc/theme-options.php:174
+msgid "Each article also has \"Hide the closing mark\" in the editor sidebar."
+msgstr ""
+
+#: inc/theme-options.php:175
+msgid "Hide on phones"
+msgstr ""
+
+#: inc/theme-options.php:176
+msgid "Describe the mark in structured data"
+msgstr ""
+
+#: inc/theme-options.php:176
+msgid "Rarely needed. Rank Math already describes the article."
+msgstr ""
+
+#: inc/theme-options.php:177
+msgid "Structured data type"
+msgstr ""
+
+#: inc/theme-options.php:180
+msgid "Citation box"
+msgstr ""
+
+#: inc/theme-options.php:181
+msgid "Add a citation box to every article automatically"
+msgstr ""
+
+#: inc/theme-options.php:181
+msgid "Off: the box appears only where an article has the [cite] shortcode or the Citation block."
+msgstr ""
+
+#: inc/theme-options.php:182
+msgid "Position of the automatic box"
+msgstr ""
+
+#: inc/theme-options.php:182
+msgid "Before the article"
+msgstr ""
+
+#: inc/theme-options.php:183
+msgid "Let readers fold the box away"
+msgstr ""
+
+#: inc/theme-options.php:184
+msgid "Content that gets the automatic box"
+msgstr ""
+
+#: inc/theme-options.php:185
+msgid "Comma-separated, for example 12, 48, 305"
+msgstr ""
+
+#: inc/theme-options.php:187
+msgid "Styles and files"
+msgstr ""
+
+#: inc/theme-options.php:193
+msgid "Citation styles offered to readers"
+msgstr ""
+
+#: inc/theme-options.php:193
+msgid "At least one stays on: APA if every box is cleared."
+msgstr ""
+
+#: inc/theme-options.php:194
+msgid "How readers switch styles"
+msgstr ""
+
+#: inc/theme-options.php:194
+msgid "Drop-down list"
+msgstr ""
+
+#: inc/theme-options.php:194
+msgid "Tabs"
+msgstr ""
+
+#: inc/theme-options.php:194
+msgid "Buttons"
+msgstr ""
+
+#: inc/theme-options.php:195
+msgid "Shorten to “et al.” after this many authors"
+msgstr ""
+
+#: inc/theme-options.php:196
+msgid "Files readers can download"
+msgstr ""
+
+#: inc/theme-options.php:196
+msgid "At least one stays on: BibTeX if every box is cleared."
+msgstr ""
+
+#: inc/theme-options.php:198
+msgid "Look"
+msgstr ""
+
+#: inc/theme-options.php:199
+msgid "Box style"
+msgstr ""
+
+#: inc/theme-options.php:199
+msgid "Classic: accent bar and tinted header"
+msgstr ""
+
+#: inc/theme-options.php:199
+msgid "Academic: ruled, journal look"
+msgstr ""
+
+#: inc/theme-options.php:199
+msgid "Minimal: text and a hairline"
+msgstr ""
+
+#: inc/theme-options.php:200
+msgid "Square corners"
+msgstr ""
+
+#: inc/theme-options.php:200
+msgid "Off: the box takes the rounded panel corners used across the site."
+msgstr ""
+
+#: inc/theme-options.php:201
+msgid "Colour mode"
+msgstr ""
+
+#: inc/theme-options.php:201
+msgid "Light matches the site. Auto follows the reader’s device setting."
+msgstr ""
+
+#: inc/theme-options.php:201
+msgid "Light"
+msgstr ""
+
+#: inc/theme-options.php:201
+msgid "Auto"
+msgstr ""
+
+#: inc/theme-options.php:201
+msgid "Dark"
+msgstr ""
+
+#: inc/theme-options.php:203
+msgid "Search engines"
+msgstr ""
+
+#: inc/theme-options.php:204
+msgid "Google Scholar meta tags"
+msgstr ""
+
+#: inc/theme-options.php:204
+msgid "When Rank Math, Yoast or a similar SEO plugin prints its own tags, these three step aside so no tag appears twice."
+msgstr ""
+
+#: inc/theme-options.php:205
+msgid "ScholarlyArticle structured data (JSON-LD)"
+msgstr ""
+
+#: inc/theme-options.php:206
+msgid "Open Graph academic article tags"
+msgstr ""
+
+#: inc/theme-options.php:208
+msgid "Statistics"
+msgstr ""
+
+#: inc/theme-options.php:209
+msgid "Record views, copies and exports"
+msgstr ""
+
+#: inc/theme-options.php:209
+msgid "Figures appear in Appearance, Citation Statistics. Only the article, the style and the action are stored."
+msgstr ""
+
+#: inc/theme-options.php:210
+msgid "Record only after cookie consent"
+msgstr ""
+
+#: inc/theme-options.php:210
+msgid "Reads the major cookie banners (Complianz, CookieYes, Cookiebot, Borlabs and others)."
+msgstr ""
+
+#: inc/theme-options.php:211
+msgid "Count repeat actions from one reader"
+msgstr ""
+
+#: inc/theme-options.php:211
+msgid "Once per browser session"
+msgstr ""
+
+#: inc/theme-options.php:211
+msgid "Once per hour by anonymised address"
+msgstr ""
+
+#: inc/theme-options.php:211
+msgid "Every time"
+msgstr ""
+
+#: inc/theme-options.php:212
+msgid "Keep records for"
+msgstr ""
+
+#: inc/theme-options.php:212
+msgid "30 days"
+msgstr ""
+
+#: inc/theme-options.php:212
+msgid "90 days"
+msgstr ""
+
+#: inc/theme-options.php:212
+msgid "180 days"
+msgstr ""
+
+#: inc/theme-options.php:212
+msgid "One year"
+msgstr ""
+
+#: inc/theme-options.php:212
+msgid "Indefinitely"
+msgstr ""
+
+#: inc/theme-options.php:215
+msgid "Show ads in the slots switched on below"
+msgstr ""
+
+#: inc/theme-options.php:215
+msgid "Master switch. Turning it off removes every slot and keeps the settings."
+msgstr ""
+
+#: inc/theme-options.php:216
+msgid "AdSense publisher ID"
+msgstr ""
+
+#: inc/theme-options.php:216
+msgid "Leave empty to use the ID from Site Kit."
+msgstr ""
+
+#: inc/theme-options.php:217
+msgid "Show an “Advertisement” label above each ad"
+msgstr ""
+
+#: inc/theme-options.php:218
+msgid "Hide ads from logged-in editors and administrators"
+msgstr ""
+
+#: inc/theme-options.php:220
+msgid "Inside the article, only between two plain paragraphs, never beside a verse, hadith or quotation. Repeats in long articles."
+msgstr ""
+
+#: inc/theme-options.php:221
+msgid "After the tags, only on articles too short to carry an in-article ad."
+msgstr ""
+
+#: inc/theme-options.php:222
+msgid "A full-width row inside subject, tag, search and archive grids."
+msgstr ""
+
+#: inc/theme-options.php:223
+msgid "Home page: after The Latest and after Editor’s Picks."
+msgstr ""
+
+#: inc/theme-options.php:228
+msgid "Enable this slot"
+msgstr ""
+
+#: inc/theme-options.php:229
+msgid "Ad unit ID"
+msgstr ""
+
+#: inc/theme-options.php:231
+msgid "Ad unit type"
+msgstr ""
+
+#: inc/theme-options.php:231
+msgid "In-article (fluid)"
+msgstr ""
+
+#: inc/theme-options.php:231
+msgid "Display (responsive)"
+msgstr ""
+
+#: inc/theme-options.php:234
+#: inc/theme-options.php:285
+msgid "Inside the article"
+msgstr ""
+
+#: inc/theme-options.php:235
+msgid "First ad after paragraph"
+msgstr ""
+
+#: inc/theme-options.php:236
+msgid "Repeat every (paragraphs, 0 = once)"
+msgstr ""
+
+#: inc/theme-options.php:237
+msgid "Most ads per article"
+msgstr ""
+
+#: inc/theme-options.php:238
+#: inc/theme-options.php:287
+msgid "Archive grids"
+msgstr ""
+
+#: inc/theme-options.php:238
+msgid "Show after card number"
+msgstr ""
+
+#: inc/theme-options.php:241
+msgid "Serving the pages"
+msgstr ""
+
+#: inc/theme-options.php:242
+msgid "Serve the theme’s pages for server errors, maintenance and database outages"
+msgstr ""
+
+#: inc/theme-options.php:242
+msgid "Saves each page to wp-content/bismika-notices/ and adds maintenance.php, php-error.php and db-error.php to wp-content. Files another plugin wrote are left alone."
+msgstr ""
+
+#: inc/theme-options.php:243
+msgid "Use them for errors the web server answers itself (400, 401, 403, 500, 502, 503)"
+msgstr ""
+
+#: inc/theme-options.php:243
+msgid "Adds ErrorDocument lines to .htaccess, between “Bismika notice pages” markers. Apache and LiteSpeed only."
+msgstr ""
+
+#: inc/theme-options.php:244
+msgid "Maintenance mode"
+msgstr ""
+
+#: inc/theme-options.php:245
+msgid "Show visitors the maintenance page"
+msgstr ""
+
+#: inc/theme-options.php:245
+msgid "Signed-in editors keep seeing the site. Search engines receive 503 with Retry-After, so rankings hold. WordPress shows the same page during its own updates."
+msgstr ""
+
+#: inc/theme-options.php:246
+msgid "Heading"
+msgstr ""
+
+#: inc/theme-options.php:247
+msgid "Message"
+msgstr ""
+
+#: inc/theme-options.php:248
+msgid "Expected return"
+msgstr ""
+
+#: inc/theme-options.php:248
+msgid "Leave empty to hide."
+msgstr ""
+
+#: inc/theme-options.php:249
+msgid "Wording"
+msgstr ""
+
+#: inc/theme-options.php:250
+msgid "404: heading"
+msgstr ""
+
+#: inc/theme-options.php:251
+msgid "404: message"
+msgstr ""
+
+#: inc/theme-options.php:252
+msgid "500: heading"
+msgstr ""
+
+#: inc/theme-options.php:253
+msgid "500: message"
+msgstr ""
+
+#: inc/theme-options.php:254
+msgid "Database outage: heading"
+msgstr ""
+
+#: inc/theme-options.php:255
+msgid "Database outage: message"
+msgstr ""
+
+#: inc/theme-options.php:258
+#: inc/theme-options.php:259
+#: inc/theme-options.php:260
+#: assets/js/citations-block.js:254
+msgid "Features"
+msgstr ""
+
+#: inc/theme-options.php:258
+msgid "Show the MyWOT trust badge"
+msgstr ""
+
+#: inc/theme-options.php:259
+msgid "Discourage copying (visitors only)"
+msgstr ""
+
+#: inc/theme-options.php:259
+msgid "Disables right-click and selection for visitors. A deterrent only."
+msgstr ""
+
+#: inc/theme-options.php:260
+msgid "Link glossary terms in articles"
+msgstr ""
+
+#: inc/theme-options.php:260
+msgid "Links the first use of each glossary term to its entry."
+msgstr ""
+
+#: inc/theme-options.php:261
+#: inc/theme-options.php:262
+msgid "Analytics and head code"
+msgstr ""
+
+#: inc/theme-options.php:261
+msgid "Google Analytics 4 or GTM ID"
+msgstr ""
+
+#: inc/theme-options.php:261
+msgid "G-XXXXXXXXXX or GTM-XXXXXXX. Leave empty to disable."
+msgstr ""
+
+#: inc/theme-options.php:262
+msgid "Additional <head> code"
+msgstr ""
+
+#: inc/theme-options.php:262
+msgid "Accepts script, style, meta and link tags. Only paste code you trust: it runs on every page."
+msgstr ""
+
+#: inc/theme-options.php:288
+msgid "Home page"
+msgstr ""
+
+#: inc/theme-options.php:403
+#: inc/theme-options.php:556
+msgid "Theme Options"
+msgstr ""
+
+#. translators: %s: category
+#: inc/theme-options.php:521
+#, php-format
+msgid "Automatic (%s)"
+msgstr ""
+
+#. translators: %s: category
+#: inc/theme-options.php:521
+msgid "Automatic"
+msgstr ""
+
+#: inc/theme-options.php:564
+msgid "Settings saved."
+msgstr ""
+
+#: inc/theme-options.php:567
+msgid "Option groups"
+msgstr ""
+
+#: inc/theme-options.php:579
+msgid "Create one ad unit per slot in AdSense (Ads, By ad unit) and paste its ID below. For the mobile anchor, keep Auto ads on with every format off except Anchor ads."
+msgstr ""
+
+#: inc/theme-options.php:583
+msgid "See what the first-visit setup changed, or undo it."
+msgstr ""
+
+#: inc/theme-options.php:583
+msgid "Open Site Setup"
+msgstr ""
+
+#: inc/theme-options.php:596
+msgid "Save Changes"
+msgstr ""
+
+#: inc/toc.php:95
+msgid "WP TOC (built into the Bismika Allahuma theme)"
+msgstr ""
+
+#: patterns/archive-head.php
+msgctxt "Pattern title"
+msgid "Archive header"
+msgstr ""
+
+#: patterns/archive-head.php
+msgctxt "Pattern description"
+msgid "Subject panel: kicker, name, description, sub-subjects and article count."
+msgstr ""
+
+#: patterns/archive-head.php:11
+msgid "Archive"
+msgstr ""
+
+#: patterns/archive-head.php:13
+msgid "Subject"
+msgstr ""
+
+#: patterns/archive-head.php:15
+msgid "Topic"
+msgstr ""
+
+#: patterns/archive-head.php:17
+msgid "Writer"
+msgstr ""
+
+#: patterns/archive-head.php:19
+#: patterns/archive-head.php:38
+#: patterns/home-closing.php:22
+#: patterns/masthead.php:42
+#: patterns/notice.php:46
+#: patterns/search-overlay.php:36
+msgid "Search"
+msgstr ""
+
+#: patterns/archive-head.php:21
+msgid "By year"
+msgstr ""
+
+#: patterns/archive-head.php:38
+#: patterns/home-closing.php:22
+#: patterns/notice.php:44
+#: patterns/search-overlay.php:36
+msgid "Search the archive"
+msgstr ""
+
+#: patterns/archive-head.php:38
+#: patterns/notice.php:45
+#: patterns/search-overlay.php:36
+msgid "Search by claim, verse, title or critic…"
+msgstr ""
+
+#. translators: %s: number
+#: patterns/archive-head.php:47
+#, php-format
+msgid "%s article"
+msgid_plural "%s articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: patterns/archive-loop.php
+msgctxt "Pattern title"
+msgid "Archive grid"
+msgstr ""
+
+#: patterns/archive-loop.php
+msgctxt "Pattern description"
+msgid "The page's articles: a wide lead card, then a three-column grid, then page numbers."
+msgstr ""
+
+#: patterns/archive-loop.php:12
+msgid "Newer"
+msgstr ""
+
+#: patterns/archive-loop.php:12
+msgid "Older"
+msgstr ""
+
+#: patterns/archive-loop.php:14
+msgid "Nothing in the archive matches that search. Try a shorter phrase, a verse reference or the name of a critic."
+msgstr ""
+
+#: patterns/archive-loop.php:14
+msgid "No articles here yet."
+msgstr ""
+
+#: patterns/article-head.php
+msgctxt "Pattern title"
+msgid "Article header"
+msgstr ""
+
+#: patterns/article-head.php
+msgctxt "Pattern description"
+msgid "Breadcrumbs, category pill, title, summary and the metadata bar. No author avatar."
+msgstr ""
+
+#: patterns/article-head.php:26
+msgid "Written by"
+msgstr ""
+
+#: patterns/article-head.php:27
+msgid "Published"
+msgstr ""
+
+#: patterns/article-head.php:28
+msgid "Updated"
+msgstr ""
+
+#: patterns/article-head.php:29
+msgid "Reading time"
+msgstr ""
+
+#: patterns/comments.php
+msgctxt "Pattern title"
+msgid "Discussion"
+msgstr ""
+
+#: patterns/comments.php
+msgctxt "Pattern description"
+msgid "Comment cards with initials and threaded replies beside the comment form."
+msgstr ""
+
+#: patterns/comments.php:20
+msgid "Read the comment policy"
+msgstr ""
+
+#: patterns/comments.php:46
+msgid "Older comments"
+msgstr ""
+
+#: patterns/comments.php:47
+msgid "Newer comments"
+msgstr ""
+
+#: patterns/comments.php:50
+msgid "Before you comment"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern description"
+msgid "Original footer: logo and social, About, section links, page bar, copyright. Includes the search overlay."
+msgstr ""
+
+#: patterns/footer.php:41
+msgid "Follow us on:"
+msgstr ""
+
+#: patterns/footer.php:45
+#: patterns/masthead.php:39
+msgid "Donate"
+msgstr ""
+
+#. translators: %s: site name
+#: patterns/footer.php:51
+#, php-format
+msgid "About %s"
+msgstr ""
+
+#: patterns/footer.php:60
+msgid "Site pages"
+msgstr ""
+
+#: patterns/footer.php:62
+msgid "Back to top"
+msgstr ""
+
+#: patterns/guide-head.php
+msgctxt "Pattern title"
+msgid "Reader guide header"
+msgstr ""
+
+#: patterns/guide-head.php
+msgctxt "Pattern description"
+msgid "Navy panel with START HERE kicker, page title, summary and archive figures."
+msgstr ""
+
+#: patterns/guide-head.php:14
+msgid "Main subjects"
+msgstr ""
+
+#: patterns/guide-head.php:15
+msgid "First response"
+msgstr ""
+
+#: patterns/guide-head.php:22
+msgid "Start here"
+msgstr ""
+
+#: patterns/home-closing.php
+msgctxt "Pattern title"
+msgid "Home: Search and book"
+msgstr ""
+
+#: patterns/home-closing.php
+msgctxt "Pattern description"
+msgid "Archive search panel beside the editor's book (Theme Options, Homepage)."
+msgstr ""
+
+#: patterns/home-closing.php:21
+#: patterns/search-overlay.php:35
+msgid "Search the Archive"
+msgstr ""
+
+#: patterns/home-closing.php:22
+msgid "Search the archive…"
+msgstr ""
+
+#. translators: %d: year
+#: patterns/home-closing.php:23
+#, php-format
+msgid "Every response since %d, by keyword, title, verse or the name of a critic."
+msgstr ""
+
+#. translators: %s: book title
+#: patterns/home-closing.php:29
+#, php-format
+msgid "Cover of %s"
+msgstr ""
+
+#: patterns/home-closing.php:32
+msgid "A book by the site’s editor"
+msgstr ""
+
+#: patterns/home-closing.php:40
+msgid "Order the Book"
+msgstr ""
+
+#: patterns/home-follow.php
+msgctxt "Pattern title"
+msgid "Home: Never miss a response"
+msgstr ""
+
+#: patterns/home-follow.php
+msgctxt "Pattern description"
+msgid "Channel buttons (from Theme Options, Social) and three promises."
+msgstr ""
+
+#: patterns/home-follow.php:12
+msgid "Join on Telegram"
+msgstr ""
+
+#: patterns/home-follow.php:13
+msgid "Watch on YouTube"
+msgstr ""
+
+#: patterns/home-follow.php:14
+msgid "Follow on WhatsApp"
+msgstr ""
+
+#: patterns/home-follow.php:21
+msgid "New Responses As They Appear"
+msgstr ""
+
+#: patterns/home-follow.php:21
+msgid "Each new article reaches the channels on the day it is published."
+msgstr ""
+
+#: patterns/home-follow.php:22
+msgid "Answers to the Claims in Circulation"
+msgstr ""
+
+#: patterns/home-follow.php:22
+msgid "When a polemic spreads, the response follows it to the same places."
+msgstr ""
+
+#: patterns/home-follow.php:23
+msgid "Video Replies from The Muslim Apologist"
+msgstr ""
+
+#: patterns/home-follow.php:23
+msgid "The editor’s YouTube channel carries the arguments in spoken form."
+msgstr ""
+
+#: patterns/home-follow.php:30
+msgid "Stay with the archive"
+msgstr ""
+
+#: patterns/home-follow.php:31
+msgid "Never Miss a Response."
+msgstr ""
+
+#: patterns/home-latest.php
+msgctxt "Pattern title"
+msgid "Home: The Latest"
+msgstr ""
+
+#: patterns/home-latest.php
+msgctxt "Pattern description"
+msgid "The newest articles across every subject, skipping those already shown above."
+msgstr ""
+
+#: patterns/home-latest.php:17
+msgid "View all articles"
+msgstr ""
+
+#: patterns/home-oped.php
+msgctxt "Pattern title"
+msgid "Home: Opinions | Editorial (hero)"
+msgstr ""
+
+#: patterns/home-oped.php
+msgctxt "Pattern description"
+msgid "The newest opinion piece as a full-bleed hero, with the next three beside it."
+msgstr ""
+
+#: patterns/home-oped.php:18
+#: patterns/search-overlay.php:15
+msgid "Op-Ed"
+msgstr ""
+
+#: patterns/home-oped.php:28
+msgid "Read the Article"
+msgstr ""
+
+#: patterns/home-oped.php:29
+msgid "More Opinions"
+msgstr ""
+
+#: patterns/home-oped.php:45
+msgid "All opinions"
+msgstr ""
+
+#: patterns/home-picks.php
+msgctxt "Pattern title"
+msgid "Home: Editor's Picks"
+msgstr ""
+
+#: patterns/home-picks.php
+msgctxt "Pattern description"
+msgid "Sticky posts on a dark band with outlined numerals. Stick a post to add it."
+msgstr ""
+
+#: patterns/home-picks.php:27
+msgid "About the picks"
+msgstr ""
+
+#: patterns/home-polemics.php
+msgctxt "Pattern title"
+msgid "Home: Polemics"
+msgstr ""
+
+#: patterns/home-polemics.php
+msgctxt "Pattern description"
+msgid "The newest polemical rebuttal in a panel, with a numbered list of the ones before it."
+msgstr ""
+
+#: patterns/home-polemics.php:41
+msgid "All polemical rebuttals"
+msgstr ""
+
+#: patterns/home-start.php
+msgctxt "Pattern title"
+msgid "Home: New here? Start here."
+msgstr ""
+
+#: patterns/home-start.php
+msgctxt "Pattern description"
+msgid "Three reader paths and the editor's card. Article lists follow the Start Here tags."
+msgstr ""
+
+#: patterns/home-start.php:13
+msgid "I Am a Muslim with Questions"
+msgstr ""
+
+#: patterns/home-start.php:14
+msgid "Answers to the doubts raised against the Qur’an, the Prophet and the hadith, starting with the claims heard most often."
+msgstr ""
+
+#: patterns/home-start.php:17
+msgid "Open the guide for Muslims"
+msgstr ""
+
+#: patterns/home-start.php:20
+msgid "I Am a Christian, or Simply Curious"
+msgstr ""
+
+#: patterns/home-start.php:21
+msgid "How Muslims read Jesus, Paul and the Bible, with the sources quoted and examined in full."
+msgstr ""
+
+#: patterns/home-start.php:24
+msgid "Open the guide for Christians"
+msgstr ""
+
+#: patterns/home-start.php:27
+msgid "I Study Comparative Religion"
+msgstr ""
+
+#: patterns/home-start.php:28
+msgid "Search the archive by claim, verse or critic, or browse it by subject and by year."
+msgstr ""
+
+#: patterns/home-start.php:31
+msgid "Open the guide for researchers"
+msgstr ""
+
+#: patterns/home-start.php:38
+msgid "New Here? Start Here."
+msgstr ""
+
+#. translators: %d: years
+#: patterns/home-start.php:38
+#, php-format
+msgid "%d years of responses is a lot to take in. Pick the path that fits you."
+msgstr ""
+
+#: patterns/home-start.php:52
+msgid "Search by claim, verse or critic"
+msgstr ""
+
+#. translators: %d: year
+#: patterns/home-start.php:52
+#, php-format
+msgid "Browse every year since %d"
+msgstr ""
+
+#: patterns/home-start.php:69
+msgid "From the Editor"
+msgstr ""
+
+#: patterns/home-start.php:75
+msgid "Write to the Editor"
+msgstr ""
+
+#: patterns/home-topics.php
+msgctxt "Pattern title"
+msgid "Home: Topic Index"
+msgstr ""
+
+#: patterns/home-topics.php
+msgctxt "Pattern description"
+msgid "Eight subject panels, each with its newest headlines."
+msgstr ""
+
+#. translators: 1: subjects, 2: articles, 3: year
+#: patterns/home-topics.php:15
+#, php-format
+msgid "%1$s subjects and %2$s articles, from %3$d to the present."
+msgstr ""
+
+#: patterns/home-topics.php:16
+msgid "Eight"
+msgstr ""
+
+#: patterns/home-topics.php:24
+msgid "Browse subjects"
+msgstr ""
+
+#: patterns/home-topics.php:38
+msgid "View all"
+msgstr ""
+
+#: patterns/masthead.php
+msgctxt "Pattern title"
+msgid "Masthead"
+msgstr ""
+
+#: patterns/masthead.php
+msgctxt "Pattern description"
+msgid "Original masthead: blue strip, tiled band with logo, title and tagline, DONATE, and the section menu."
+msgstr ""
+
+#: patterns/masthead.php:35
+#: patterns/masthead.php:36
+#: patterns/masthead.php:37
+msgid "Sections"
+msgstr ""
+
+#: patterns/notice.php
+msgctxt "Pattern title"
+msgid "Notice page"
+msgstr ""
+
+#: patterns/notice.php
+msgctxt "Pattern description"
+msgid "Error and maintenance notice in the Kapitan portal: 404 on the live site; 400, 401, 403, 500, 502 and 503 in the saved notice pages."
+msgstr ""
+
+#: patterns/notice.php:40
+msgid "Reference"
+msgstr ""
+
+#: patterns/notice.php:55
+msgid "Updates while the site is away:"
+msgstr ""
+
+#: patterns/related.php
+msgctxt "Pattern title"
+msgid "Latest articles (after an article)"
+msgstr ""
+
+#: patterns/related.php
+msgctxt "Pattern description"
+msgid "Three newest articles, excluding the one being read. Theme Options, Single Posts."
+msgstr ""
+
+#: patterns/related.php:19
+msgid "Latest Articles"
+msgstr ""
+
+#: patterns/search-overlay.php
+msgctxt "Pattern title"
+msgid "Search overlay"
+msgstr ""
+
+#: patterns/search-overlay.php
+msgctxt "Pattern description"
+msgid "Full-screen search dialog opened by the masthead search button or the / key."
+msgstr ""
+
+#: patterns/search-overlay.php:30
+msgid "Close search"
+msgstr ""
+
+#: patterns/search-overlay.php:37
+msgid "Press Esc to close. Press / to open search from any page."
+msgstr ""
+
+#: patterns/search-overlay.php:38
+msgid "Browse a subject"
+msgstr ""
+
+#: patterns/search-overlay.php:40
+msgid "Latest responses"
+msgstr ""
+
+#: patterns/trending.php
+msgctxt "Pattern title"
+msgid "Trending topics strip"
+msgstr ""
+
+#: patterns/trending.php
+msgctxt "Pattern description"
+msgid "The most used tags as # pills, updated as articles are tagged."
+msgstr ""
+
+#: patterns/trending.php:13
+msgid "Trending topics"
+msgstr ""
+
+#: assets/js/blocks-arabic.js:45
+msgid "A Quranic verse in the KFGQPC Hafs Uthmanic Script font."
+msgstr ""
+
+#: assets/js/blocks-arabic.js:78
+msgid "Verse settings"
+msgstr ""
+
+#: assets/js/blocks-arabic.js:128
+msgid "A hadith or scholarly Arabic citation in Noto Naskh Arabic."
+msgstr ""
+
+#: assets/js/blocks-arabic.js:160
+msgid "Regular (400)"
+msgstr ""
+
+#: assets/js/blocks-arabic.js:161
+msgid "Medium (500)"
+msgstr ""
+
+#: assets/js/blocks-arabic.js:162
+msgid "SemiBold (600)"
+msgstr ""
+
+#: assets/js/blocks-arabic.js:163
+msgid "Bold (700)"
+msgstr ""
+
+#: assets/js/citations-block.js:36
+msgid "Box (default)"
+msgstr ""
+
+#: assets/js/citations-block.js:37
+msgid "Inline parenthetical"
+msgstr ""
+
+#: assets/js/citations-block.js:38
+msgid "Bibliography footnote"
+msgstr ""
+
+#: assets/js/citations-block.js:78
+msgid "Unknown citation style"
+msgstr ""
+
+#: assets/js/citations-block.js:183
+msgid "(Untitled post)"
+msgstr ""
+
+#: assets/js/citations-block.js:231
+msgid "Citation Settings"
+msgstr ""
+
+#: assets/js/citations-block.js:233
+msgid "Display Mode"
+msgstr ""
+
+#: assets/js/citations-block.js:237
+msgid "Box: full widget. Inline: parenthetical. Bibliography: footnote marker."
+msgstr ""
+
+#: assets/js/citations-block.js:240
+msgid "Default Citation Style"
+msgstr ""
+
+#: assets/js/citations-block.js:244
+msgid "Select the default citation format to display."
+msgstr ""
+
+#: assets/js/citations-block.js:247
+msgid "Page Number"
+msgstr ""
+
+#: assets/js/citations-block.js:250
+msgid "Optional page number for inline citations (e.g. \"42\")"
+msgstr ""
+
+#: assets/js/citations-block.js:256
+msgid "Show Copy Button"
+msgstr ""
+
+#: assets/js/citations-block.js:259
+msgid "Allow users to copy the citation to clipboard"
+msgstr ""
+
+#: assets/js/citations-block.js:262
+msgid "Show Export Menu"
+msgstr ""
+
+#: assets/js/citations-block.js:265
+msgid "BibTeX, RIS, CSL-JSON, CFF, Dublin Core, EndNote"
+msgstr ""
+
+#: assets/js/citations-block.js:268
+msgid "Show Toggle Button"
+msgstr ""
+
+#: assets/js/citations-block.js:271
+msgid "Allow users to collapse / expand the citation box"
+msgstr ""
+
+#: assets/js/citations-block.js:274
+msgid "Clickable Links"
+msgstr ""
+
+#: assets/js/citations-block.js:277
+msgid "Render the permalink as a clickable link in inline citations"
+msgstr ""
+
+#: assets/js/citations-block.js:281
+msgid "Format Filtering"
+msgstr ""
+
+#: assets/js/citations-block.js:283
+msgid "Include Formats"
+msgstr ""
+
+#: assets/js/citations-block.js:286
+msgid "Comma-separated IDs to show, e.g. \"apa,mla,chicago\". Leave empty for all."
+msgstr ""
+
+#: assets/js/citations-block.js:289
+msgid "Exclude Formats"
+msgstr ""
+
+#: assets/js/citations-block.js:292
+msgid "Comma-separated IDs to hide, e.g. \"wikipedia\""
+msgstr ""
+
+#: assets/js/citations-block.js:296
+msgid "Override Metadata"
+msgstr ""
+
+#: assets/js/citations-block.js:298
+msgid "Custom Author"
+msgstr ""
+
+#: assets/js/citations-block.js:301
+msgid "Override the post author (optional)"
+msgstr ""
+
+#: assets/js/citations-block.js:312
+msgid "Inline Citation Preview"
+msgstr ""
+
+#: assets/js/citations-block.js:316
+msgid "…as noted in recent research"
+msgstr ""
+
+#: assets/js/citations-block.js:320
+msgid "this effect is significant."
+msgstr ""
+
+#: assets/js/citations-block.js:323
+msgid "Page:"
+msgstr ""
+
+#: assets/js/citations-block.js:326
+msgid "Updates live as you edit the post title and author."
+msgstr ""
+
+#: assets/js/citations-block.js:338
+msgid "Bibliography Footnote Marker"
+msgstr ""
+
+#: assets/js/citations-block.js:341
+msgid "…content of the article"
+msgstr ""
+
+#: assets/js/citations-block.js:347
+msgid "continues here…"
+msgstr ""
+
+#: assets/js/citations-block.js:350
+msgid "Add a [cite_bibliography] shortcode or block below to render the full reference list."
+msgstr ""
+
+#: assets/js/citations-block.js:373
+msgid "Copy — active on the frontend"
+msgstr ""
+
+#: assets/js/citations-block.js:378
+msgid "Export — active on the frontend"
+msgstr ""
+
+#: assets/js/citations-block.js:399
+msgid "Live preview — reflects this post’s title, author & date"
+msgstr ""
+
+#: assets/js/citations-block.js:431
+msgid "Citation Box"
+msgstr ""
+
+#: assets/js/citations-block.js:432
+msgid "Display a citation box with multiple formats and export options"
+msgstr ""
+
+#: assets/js/citations-block.js:436
+msgid "cite"
+msgstr ""
+
+#: assets/js/citations-block.js:436
+msgid "citation"
+msgstr ""
+
+#: assets/js/citations-block.js:436
+msgid "reference"
+msgstr ""
+
+#: assets/js/citations-block.js:436
+msgid "bibliography"
+msgstr ""
+
+#: assets/js/closing-mark-block.js:18
+msgid "Ends the article with the closing mark set in Theme Options. Articles with this block get no automatic mark."
+msgstr ""
+
+#: assets/js/closing-mark-block.js:21
+msgid "end"
+msgstr ""
+
+#: assets/js/closing-mark-block.js:21
+msgid "tombstone"
+msgstr ""
+
+#: assets/js/closing-mark-block.js:21
+msgid "finis"
+msgstr ""
+
+#: theme.json
+msgctxt "Style variation name"
+msgid "Bismika Allahuma"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent blue"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Navy"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Light band"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Pale blue surface"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Border"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Ink"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Muted text"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Meta text"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Link and kicker"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Footer band"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Donate red"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Finial gold"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Lime-wash ivory"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Roof terracotta"
+msgstr ""
+
+#: theme.json
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "White"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XXL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Section heading"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Article title"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Bell MT"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Bell MT (headings)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Montserrat"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "KFGQPC Hafs Uthmanic"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Noto Naskh Arabic"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header (masthead)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Article card"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Reader guide"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Wide page"
+msgstr ""
+
+#: styles/burgundy.json
+msgctxt "Style variation name"
+msgid "Burgundy"
+msgstr ""
+
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: styles/burgundy.json
+#: styles/emerald.json
+#: styles/slate.json
+msgctxt "Color name"
+msgid "Pale surface"
+msgstr ""
+
+#: styles/emerald.json
+msgctxt "Style variation name"
+msgid "Emerald"
+msgstr ""
+
+#: styles/parent-hidden/01-evening.json
+#: styles/parent-hidden/02-noon.json
+#: styles/parent-hidden/03-dusk.json
+#: styles/parent-hidden/04-afternoon.json
+#: styles/parent-hidden/05-twilight.json
+#: styles/parent-hidden/06-morning.json
+#: styles/parent-hidden/07-sunrise.json
+#: styles/parent-hidden/08-midnight.json
+#: styles/parent-hidden/typography-preset-1.json
+#: styles/parent-hidden/typography-preset-2.json
+#: styles/parent-hidden/typography-preset-3.json
+#: styles/parent-hidden/typography-preset-4.json
+#: styles/parent-hidden/typography-preset-5.json
+#: styles/parent-hidden/typography-preset-6.json
+#: styles/parent-hidden/typography-preset-7.json
+msgctxt "Style variation name"
+msgid "Hidden parent variation"
+msgstr ""
+
+#: styles/slate.json
+msgctxt "Style variation name"
+msgid "Slate"
+msgstr ""
