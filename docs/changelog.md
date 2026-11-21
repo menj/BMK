@@ -10,6 +10,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **New article: "Is The 'Islamic Dilemma' Really A Dilemma?"** by Mohd
+  Elfie Nieshaem Juferi (Polemical Rebuttals and Qur'an; seeded as a draft
+  for review). About 3,500 words answering the four premises of the
+  "Islamic Dilemma", with 31 footnotes. The Qur'an is quoted in Yusuf Ali,
+  with the Arabic in the King Fahd Uthmani text, and the Bible in the ESV.
+  Hadith come from sunnah.com and tafsir from Shamela. Scholarship cited
+  from the sources themselves: Irenaeus, M. R. James (1924) and P. R.
+  Ackroyd (1963). It has 1 featured and 3 in-content images (Pexels and
+  Pixabay, with credit and licence stored and given in the schema), a table
+  of contents, and a Rank Math score of 100 against the 1.0.282 tests.
+- **Seed: image credits and new media ids.** Seeded images now keep their
+  `_bismika_credit`, `_bismika_creator`, `_bismika_source` and
+  `_bismika_license` meta. Image blocks that name a seed media id of
+  1,000,000 or more are pointed at the id WordPress gives the image, and
+  root-relative upload paths take the site's upload URL, so they work on a
+  site installed in a subfolder.
+
 - **Content seed** (`seed/*.json`, `inc/site-setup/class-bismika-seed.php`).
   Built from the live database of 20 November 2026, plus three January
   2026 articles held only in the earlier site export and one 2008 article
@@ -255,6 +272,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   to Site Setup.
 
 ### Fixed
+
+- **Structured data.** Rank Math's table-of-contents block put its anchors
+  into the graph as a bare list; such lists are now spread into single
+  nodes. Rank Math's featured ImageObject takes the theme's credit and
+  licence, so the image appears once in the graph. In-content images with
+  root-relative paths are now described.
 
 - **Malicious plugin blocking now works** (`inc/security.php`). WordPress
   loads every plugin before the theme, so the two plugin layers never

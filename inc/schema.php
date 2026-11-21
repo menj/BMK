@@ -249,6 +249,9 @@ function bismika_schema_images( $post, $html ) {
 	$seen  = array();
 	$add   = function ( $src, $alt, $id = 0, $rep = false ) use ( &$nodes, &$seen ) {
 		$src = preg_replace( '/-\d+x\d+(?=\.[a-z]+$)/i', '', html_entity_decode( $src ) );
+		if ( 0 === strpos( $src, '/' ) && 0 !== strpos( $src, '//' ) ) {
+			$src = set_url_scheme( untrailingslashit( preg_replace( '~^(https?://[^/]+).*$~', '$1', home_url() ) ) . $src );
+		}
 		if ( isset( $seen[ $src ] ) || ! wp_http_validate_url( $src ) ) {
 			return;
 		}
@@ -511,6 +514,19 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld = null ) {
 	if ( ! $ours ) {
 		return $data;
 	}
+	// A graph entry must be one node. Rank Math's TOC block adds its anchors as a
+	// bare list; spread any such list into single entries.
+	foreach ( $data as $key => $node ) {
+		if ( is_array( $node ) && $node && array_keys( $node ) === range( 0, count( $node ) - 1 ) ) {
+			unset( $data[ $key ] );
+			foreach ( $node as $i => $one ) {
+				if ( is_array( $one ) && isset( $one['@type'] ) ) {
+					unset( $one['@context'] );
+					$data[ $key . '_' . $i ] = $one;
+				}
+			}
+		}
+	}
 	$have = array();
 	foreach ( $data as $key => $node ) {
 		foreach ( (array) ( $node['@type'] ?? array() ) as $t ) {
@@ -543,6 +559,23 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld = null ) {
 		}
 		$data[ $article_key ] = $rm;
 		unset( $ours['Article'] );
+	}
+	// Rank Math's own ImageObject for the featured image takes our credit and licence.
+	foreach ( $data as $key => $node ) {
+		if ( 'ImageObject' !== ( $node['@type'] ?? '' ) || empty( $node['url'] ) ) {
+			continue;
+		}
+		foreach ( $ours as $role => $mine ) {
+			if ( 0 === strpos( $role, 'ImageObject' ) && ( $mine['url'] ?? '' ) === $node['url'] ) {
+				foreach ( $mine as $k => $v ) {
+					if ( '@id' !== $k && ! isset( $node[ $k ] ) ) {
+						$node[ $k ] = $v;
+					}
+				}
+				$data[ $key ] = $node;
+				unset( $ours[ $role ] );
+			}
+		}
 	}
 	foreach ( $ours as $role => $node ) {
 		$types = (array) $node['@type'];

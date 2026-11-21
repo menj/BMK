@@ -7758,5 +7758,69 @@
   "slug": "return-of-jesus",
   "description": "",
   "parent": 0
+ },
+ {
+  "id": 3100071,
+  "taxonomy": "post_tag",
+  "name": "Islamic Dilemma",
+  "slug": "islamic-dilemma",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100072,
+  "taxonomy": "post_tag",
+  "name": "Injil",
+  "slug": "injil",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100073,
+  "taxonomy": "post_tag",
+  "name": "Taḥrīf",
+  "slug": "ta-r-f",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100074,
+  "taxonomy": "post_tag",
+  "name": "Qur'an 5:47",
+  "slug": "quran-5-47",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100075,
+  "taxonomy": "post_tag",
+  "name": "Qur'an 5:48",
+  "slug": "quran-5-48",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100076,
+  "taxonomy": "post_tag",
+  "name": "Muhaymin",
+  "slug": "muhaymin",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100077,
+  "taxonomy": "post_tag",
+  "name": "Preservation of scripture",
+  "slug": "preservation-of-scripture",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100078,
+  "taxonomy": "post_tag",
+  "name": "People of the Book",
+  "slug": "people-of-the-book",
+  "description": "",
+  "parent": 0
  }
 ]
