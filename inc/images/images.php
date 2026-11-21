@@ -471,8 +471,36 @@ add_filter( 'upload_dir', function ( $dirs ) {
  * AVIF copy of the full image and each size, kept only where smaller than
  * the WebP and only where the server's image library writes AVIF.
  */
+/**
+ * Whether this server can write AVIF. Some PHP builds report AVIF support in
+ * GD while the encoder is missing, and imageavif() then warns on every call;
+ * so a 1-pixel image is encoded once and the answer kept for a day.
+ */
+function bismika_avif_encodable() {
+	static $ok = null;
+	if ( null !== $ok ) {
+		return $ok;
+	}
+	$cached = get_transient( 'bismika_avif_ok' );
+	if ( false !== $cached ) {
+		return $ok = ( 'yes' === $cached );
+	}
+	$ok = function_exists( 'wp_image_editor_supports' ) && wp_image_editor_supports( array( 'mime_type' => 'image/avif' ) );
+	if ( $ok && ! ( class_exists( 'Imagick', false ) && in_array( 'AVIF', \Imagick::queryFormats( 'AVIF' ), true ) ) ) {
+		$ok = false;
+		if ( function_exists( 'imageavif' ) && function_exists( 'imagecreatetruecolor' ) ) {
+			$img = imagecreatetruecolor( 1, 1 );
+			ob_start();
+			$ok = @imageavif( $img, null, 60 ) && ob_get_length() > 0; // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			ob_end_clean();
+		}
+	}
+	set_transient( 'bismika_avif_ok', $ok ? 'yes' : 'no', DAY_IN_SECONDS );
+	return $ok;
+}
+
 function bismika_avif_siblings( $meta, $id ) {
-	if ( empty( $meta['file'] ) || ! function_exists( 'wp_image_editor_supports' ) || ! wp_image_editor_supports( array( 'mime_type' => 'image/avif' ) ) ) {
+	if ( empty( $meta['file'] ) || ! bismika_avif_encodable() ) {
 		return $meta;
 	}
 	$base  = trailingslashit( wp_get_upload_dir()['basedir'] );
