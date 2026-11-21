@@ -110,6 +110,30 @@ class Bismika_Setup {
 		if ( $metrics ) {
 			self::row( 'Spam', 'Page-speed records of spam addresses', sprintf( '%d deleted', $metrics ) );
 		}
+
+		/*
+		 * WordPress's own samples: the "Hello world!" post, the Sample Page and the
+		 * comment from "A WordPress Commenter". A post or page goes only while it
+		 * has never been edited, so one someone has written into stays.
+		 */
+		$samples = array();
+		foreach ( array( 'post' => 'hello-world', 'page' => 'sample-page' ) as $type => $slug ) {
+			$p = get_page_by_path( $slug, OBJECT, $type );
+			if ( $p && $p->post_modified_gmt === $p->post_date_gmt && wp_delete_post( $p->ID, true ) ) {
+				$samples[] = '"' . $p->post_title . '"';
+			}
+		}
+		$ids = $wpdb->get_col( "SELECT comment_ID FROM {$wpdb->comments} WHERE comment_author_email = 'wapuu@wordpress.example' OR ( comment_author IN ('A WordPress Commenter','Mr WordPress') AND comment_author_url LIKE '%wordpress.org%' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$gone = 0;
+		foreach ( $ids as $cid ) {
+			$gone += wp_delete_comment( (int) $cid, true ) ? 1 : 0;
+		}
+		if ( $gone ) {
+			$samples[] = _n( 'the sample comment', 'the sample comments', $gone, 'bismika' );
+		}
+		if ( $samples ) {
+			self::row( 'Spam', 'WordPress samples', 'Deleted: ' . implode( ', ', $samples ) );
+		}
 	}
 
 	/** Content from the seed folder: only what the site lacks. Not undone. */
