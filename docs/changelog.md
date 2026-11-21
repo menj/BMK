@@ -10,6 +10,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Rank Math settings for the editor's 111 articles** (Site Setup step
+  `optimise`, `inc/data/optimise/2026-11-optimise-01.json`). Each article by
+  Mohd Elfie Nieshaem Juferi gets a focus keyword, an SEO title that opens
+  with it and a meta description of 130 characters or fewer with a call to
+  action. Paragraphs over 120 words are divided at a sentence end, and a
+  "Further reading" list closes each article with three or four related
+  articles on the site, plus the verse or page it rests on where it links
+  to nothing outside. No word of any article changes, guest articles are
+  untouched, and each article keeps its "updated" date. By the theme's
+  copy of Rank Math's tests the median score rises from 23 to 82.
 - **The four draft articles completed and published** (`inc/data/revisions/2026-11-batch-01.json`).
   "Original Sin Or Original Forgiveness" now runs to about 2,800 words against
   the Torah, the Greek of Romans 5:12, Augustine and the Qur'an. "Al Siratul

@@ -79,10 +79,12 @@ BMK/
     arabic-fonts.php, glossary-linker.php, feed-redirector.php   carried from 2.x
     images/images.php  WebP and AVIF, pictures of words as text, upload folders (3.0.1, section 9e)
     data/              dropper-iocs.json (dropper indicators and the scan's code patterns,
-                       section 9d), image-map.json (section 9e), revisions/ (section 9i)
+                       section 9d), image-map.json (section 9e), revisions/ (section 9i),
+                       optimise/ (section 9p)
     start-here/        content.php, class-bismika-start-here.php, start-here.php
     site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php,
-                       class-bismika-seed.php (step "seed"), repairs.php and dead-links.php (step "links")
+                       class-bismika-seed.php (step "seed"), repairs.php and dead-links.php (step "links"),
+                       optimise.php (step "optimise")
     justify.php        justified article text (3.0.1)
     closing-mark.php   closing mark after the last word, [closing_mark], bismika/closing-mark (3.0.1)
     citations/         settings.php (always loaded), citations.php (runtime), formats.php,
@@ -226,9 +228,9 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_images` on the `bismika_minute` schedule.
 
 Steps, in order: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings,
-stored_templates, categories, tags, links, images, revisions, videos, posts (details in `docs/upgrading.md`).
+stored_templates, categories, tags, links, images, revisions, videos, posts, optimise (details in `docs/upgrading.md`).
 A site that ran version 1 runs only `BISMIKA_SETUP_ADDED['1']`: seed, spam,
-absorbed, closing_marks, links, images, revisions, videos. Content decisions live in
+absorbed, closing_marks, links, images, revisions, videos, optimise. Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
 Journal entries: option, meta, post, term, term_deleted, post_created,
@@ -659,6 +661,55 @@ the masthead menu tightens between 1100px and 1365px; the last two
 dropdowns open leftwards (a hidden dropdown still widens the page); the
 phone tag strip scrolls inside the column with a fade at its edge; the
 Topic Index head lets "View all" shrink; iOS text inflation is off.
+
+## 9p. Rank Math settings for the editor's articles (3.0.1)
+
+Site Setup step `optimise` (last) applies each batch file in
+`inc/data/optimise/` once; option `bismika_optimise_applied` lists the
+batches applied. It covers the articles whose `guest-author` names Mohd
+Elfie Nieshaem Juferi, joint pieces included; guest articles and the
+articles in `inc/data/revisions/` are left out. A record holds `id`, `slug`,
+`title`, `base_modified_gmt`, `meta` (`rank_math_focus_keyword`,
+`rank_math_title`, `rank_math_description`; only `rank_math_` keys are
+written), `heading`, `links` (post IDs) and `external` (URL and label, or
+empty).
+
+The article's words never change. `inc/site-setup/optimise.php` holds the
+two changes to the text, free of WordPress calls:
+
+- `bismika_opt_split_paragraphs()` divides a paragraph over 120 words into
+  parts of about 95, at a sentence end where no quotation, bracket,
+  footnote (`<footnote>`, `{{ }}`) or inline tag is open. Never inside an
+  ellipsis, after an abbreviation or initial, or before a bracket. Works on
+  `<p>` elements (a block paragraph becomes two blocks) and on the classic
+  editor's blank-line paragraphs, with headings, lists, tables and
+  quotations set apart as wpautop sets them. Paragraphs that are one long
+  quotation, verse, Arabic text or mostly a footnote stay whole.
+- `bismika_opt_further_html()` appends an H2 "Further reading on ..." (class
+  `bismika-further no-toc`, so the table of contents leaves it out; the
+  heading carries the focus keyword) and a list of three or four published
+  articles, with `get_permalink()` addresses, then the external source:
+  the central verse at Quran.com or ESV.org (`/verses/`), a Sahih
+  al-Bukhari narration at Sunnah.com, or a Wikipedia page. The external
+  link is added only where the article's outside links are missing or all
+  `nofollow` (they point at the critics answered). `bismika_opt_has_further()`
+  stops a second list.
+
+It lands only when `post_modified_gmt` equals `base_modified_gmt`, and the
+content is written and journaled raw (`post_raw`, `post_content`), so the
+article keeps its "updated" date through the step and through Undo. Meta is
+journaled per key.
+
+Settings chosen per article: the keyword is the phrase a reader searches
+for, preferred where it already stands in the text, the address or the
+opening; SEO titles open with it and carry a power word and a sentiment
+word, and a number only where the number is true (a verse, a count the
+article makes). Titles with a scare-quoted term keep it. The batch is built
+by `opt/build.py` from `opt/spec.py` in the build workspace and checked
+with `audit/rmscore.py`, the theme's model of Rank Math's tests. The tests
+left open need the text changed (keyword density and the first tenth),
+the address changed, or images (alt text and asset count), which a later
+image batch covers.
 
 ## 10. Reader guides
 
