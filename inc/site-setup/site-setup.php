@@ -22,11 +22,11 @@ const BISMIKA_SETUP_ADDED = array(
 	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
 	'2' => array( 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
 	'3' => array( 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'redirects' ),
-	'4' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'staging', 'newspaper', 'redirects' ),
-	'5' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'newspaper', 'redirects' ),
-	'6' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'redirects' ),
-	'7' => array( 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'redirects' ),
-	'8' => array( 'image_dupes', 'captions', 'featured', 'slugs', 'redirects' ),
+	'4' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'staging', 'newspaper', 'redirects' ),
+	'5' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'newspaper', 'redirects' ),
+	'6' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'redirects' ),
+	'7' => array( 'absorbed', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'slugs', 'redirects' ),
+	'8' => array( 'absorbed', 'image_dupes', 'captions', 'featured', 'slugs', 'redirects' ),
 	'9' => array( 'absorbed', 'featured', 'slugs', 'redirects' ),
 );
 

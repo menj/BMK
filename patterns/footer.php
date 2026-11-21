@@ -67,7 +67,7 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <!-- /wp:group -->
 <!-- wp:group {"className":"bismika-footer__legal","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-footer__legal">
-<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center"><?php echo wp_kses_post( bismika_opt( 'bismika_copyright' ) ); ?></p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center"><?php echo wp_kses_post( bismika_opt( 'bismika_copyright' ) ); ?><?php if ( function_exists( 'bismika_consent_mode' ) && '' !== bismika_consent_mode() ) : ?> <span class="bismika-footer__sep" aria-hidden="true">·</span> <a class="bismika-consent-link" href="#cookie-settings" data-bismika-consent-open><?php esc_html_e( 'Cookie settings', 'bismika' ); ?></a><?php endif; ?></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div>

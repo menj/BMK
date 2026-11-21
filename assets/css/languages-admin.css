@@ -1,0 +1,19 @@
+/* assets/css/languages-admin.css: the Translations box and list column (3.0.2). */
+.bismika-alt { --alt-accent: #2271b1; max-width: 760px; }
+.bismika-alt__own { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; }
+.bismika-alt__own input { width: 9em; }
+.bismika-alt__lead { margin: 0 0 8px; color: #50575e; }
+.bismika-alt__rows { display: grid; gap: 6px; }
+.bismika-alt__row { display: grid; grid-template-columns: 9em 1fr 28px; gap: 6px; align-items: center; }
+.bismika-alt__row input { width: 100%; min-width: 0; margin: 0; }
+.bismika-alt__code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.bismika-alt__code.is-invalid { border-color: #d63638; box-shadow: 0 0 0 1px #d63638; }
+.bismika-alt__remove { width: 28px; height: 28px; border-radius: 50%; color: #8c8f94; font-size: 20px; line-height: 1; text-decoration: none; }
+.bismika-alt__remove:hover, .bismika-alt__remove:focus { color: #d63638; background: #f6f7f7; }
+.bismika-alt__foot { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; }
+.bismika-alt__count { color: #646970; font-size: 12px; }
+.bismika-alt__count.is-over { color: #d63638; }
+.form-field .bismika-alt input[type="text"], .form-field .bismika-alt input[type="url"] { width: 100%; }
+.wp-list-table .column-bismika_alt { width: 34px; text-align: center; }
+.bismika-alt-count { display: inline-block; min-width: 20px; padding: 1px 6px; border-radius: 10px; background: #f0f0f1; font-size: 11px; font-weight: 600; }
+@media (max-width: 600px) { .bismika-alt__row { grid-template-columns: 6em 1fr 28px; } }

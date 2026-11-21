@@ -16,6 +16,10 @@
  * The cards show Wikipedia's own name and licence, as its content licence
  * (CC BY-SA) requires.
  *
+ * Authors mark a word in the editor with the "Wikipedia preview" button in
+ * the text toolbar (3.0.2): it searches Wikipedia and stores the article
+ * chosen on the word (assets/js/wiki-preview-editor.js).
+ *
  * If the separate preview plugin is still active, the theme's version waits
  * and inc/compat/absorbed.php takes over from it.
  *
@@ -94,4 +98,15 @@ add_action( 'save_post', static function ( $post_id ) {
 	} else {
 		delete_post_meta( $post_id, BISMIKA_WIKI_META );
 	}
+} );
+
+/* 3.0.2: the "Wikipedia preview" button in the editor's text toolbar. */
+add_action( 'enqueue_block_editor_assets', static function () {
+	if ( ! bismika_opt( 'bismika_wiki_on' ) || ( function_exists( 'bismika_absorbed_loaded' ) && bismika_absorbed_loaded( 'wikipedia' ) ) ) {
+		return;
+	}
+	wp_enqueue_script( 'bismika-wiki-editor', BISMIKA_URI . '/assets/js/wiki-preview-editor.js', array( 'wp-rich-text', 'wp-block-editor', 'wp-element', 'wp-components', 'wp-i18n' ), BISMIKA_VERSION, true );
+	$lang = sanitize_key( (string) bismika_opt( 'bismika_wiki_lang' ) );
+	wp_localize_script( 'bismika-wiki-editor', 'bismikaWikiEditor', array( 'lang' => '' !== $lang ? $lang : 'en' ) );
+	wp_enqueue_style( 'bismika-wiki-editor', BISMIKA_URI . '/assets/css/wiki-preview-editor.css', array(), BISMIKA_VERSION );
 } );
