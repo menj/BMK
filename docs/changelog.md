@@ -84,6 +84,36 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   mega-menu fields on 36 menu items, Composer fields on articles and its
   settings (td_011 and its log, CSS and settings, theme_mods_Newspaper)
   go for good. None of it worked without Newspaper.
+- **Sign-in screen in the site's dress** (`inc/login.php`,
+  `assets/css/login.css`): logo linked to the front page, scheme colours,
+  Bell MT and Montserrat, the site background.
+- **No founding dates on the site.** "Since 2003", "23 years of
+  responses", "from 2003 to the present", the guides' "First response"
+  tile and the copyright years are gone; a copyright line saved with years
+  reads without them. The founding year stays in the structured data only.
+- **BCE and CE** (`inc/content-fixes.php`): "AD 70", "A.D. 638", "325AD",
+  "1000 BC", "2nd century AD" read 70 CE, 638 CE, 325 CE, 1000 BCE, 2nd
+  century CE as articles are drawn; quotations keep their wording.
+- **Older articles display cleanly** (`inc/content-fixes.php`, footnotes):
+  notes written with both markers ("<footnote>{{…</footnote>}}") and stray
+  "}}" no longer show; inline tags stored as text ("&lt;em&gt;") render;
+  backticks typed for ʿayn, which a converter had turned into code spans,
+  read ʿ again; code blocks used for quotations are drawn as quotations.
+- **Sitemap page** draws the site's map (pages, then every subject with
+  its articles) in place of the raw [wpseo_html_sitemap] shortcode.
+- **Error pages speak plainly**: the jokes about the Trinity, named
+  critics and the Gospels are gone from the 400 to 503 and database
+  notices; saved Theme Options text from the earlier build reads as the
+  new text.
+- **Layout**: the Discussion band has the page's side margins; Topic
+  Index cards keep "View all" at the foot so long subject names no longer
+  collide with it; the list of notes is readable size; the Videos page
+  heading uses the site's serif.
+- **Working tags hidden**: "start here: muslims" and "start here:
+  christians", which choose the guides' articles, no longer show on
+  articles or in tag clouds.
+- **/about/** (linked from older articles) redirects to the About page
+  through Rank Math.
 - **PDFs restored** (Site Setup step `documents`, `media/documents/`). Five
   PDFs the articles and pages link to (WhoIsJesus, racism_and_slavery,
   luxenberg_review, harvard_referencing, mawlawi) were missing from

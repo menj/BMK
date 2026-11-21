@@ -72,8 +72,9 @@
 .bm-theatre__kicker a { text-decoration: none; }
 .bm-theatre__title {
 	margin: 0;
-	font: 700 clamp(28px, 3.4vw, 44px)/1.12 var(--bm-sans);
-	letter-spacing: -.01em;
+	font: 700 clamp(30px, 3.6vw, 48px)/1.1 var(--bm-serif);
+	letter-spacing: .01em;
+	text-transform: uppercase;
 	color: inherit;
 }
 .bm-theatre__intro,
@@ -86,7 +87,7 @@
 
 .bm-theatre__stage { display: grid; gap: 28px; }
 .bm-theatre__stage.has-next { grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr); }
-.bm-theatre__name { margin: 16px 0 0; font: 700 24px/1.25 var(--bm-sans); }
+.bm-theatre__name { margin: 16px 0 0; font: 700 26px/1.25 var(--bm-serif); }
 .bm-theatre__name a { text-decoration: none; }
 .bm-theatre__name a:hover { text-decoration: underline; }
 

@@ -20,7 +20,7 @@ $cover   = '' !== $cover ? $cover : get_theme_file_uri( 'assets/images/book-cove
 <div class="wp-block-group bismika-searchpanel">
 <!-- wp:heading {"className":"bismika-searchpanel__title"} --><h2 class="wp-block-heading bismika-searchpanel__title"><?php esc_html_e( 'Search the Archive', 'bismika' ); ?></h2><!-- /wp:heading -->
 <!-- wp:search {"label":"<?php esc_attr_e( 'Search the archive', 'bismika' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search the archive…', 'bismika' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'bismika' ); ?>","className":"bismika-search-pill"} /-->
-<!-- wp:paragraph {"className":"bismika-searchpanel__hint"} --><p class="bismika-searchpanel__hint"><?php echo esc_html( sprintf( /* translators: %d: year */ __( 'Every response since %d, by keyword, title, verse or the name of a critic.', 'bismika' ), bismika_founded_year() ) ); ?></p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bismika-searchpanel__hint"} --><p class="bismika-searchpanel__hint"><?php esc_html_e( 'Every response, by keyword, title, verse or the name of a critic.', 'bismika' ); ?></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <?php if ( $book_on ) : ?>

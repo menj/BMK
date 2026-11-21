@@ -91,6 +91,12 @@ function bismika_redirect_rules() {
 		}
 	}
 
+	/* Pages that older articles link to under an earlier address. */
+	$about = get_page_by_path( 'about-bismikaallahuma' );
+	if ( $about && 'publish' === $about->post_status && ! get_page_by_path( 'about' ) ) {
+		$add( 'pages:about', array( array( 'about', 'exact' ) ), bismika_redirect_path( get_permalink( $about ) ) );
+	}
+
 	/* Earlier slugs of each article. */
 	global $wpdb;
 	$old = $wpdb->get_results( "SELECT m.post_id, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_wp_old_slug' AND p.post_status = 'publish' AND p.post_type IN ('post','page','bismika_video')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery

@@ -11,11 +11,10 @@ defined( 'ABSPATH' ) || exit;
 $per   = max( 2, min( 6, (int) bismika_opt( 'bismika_topic_row_count' ) ) );
 $stats = bismika_stats();
 $desc  = sprintf(
-	/* translators: 1: subjects, 2: articles, 3: year */
-	__( '%1$s subjects and %2$s articles, from %3$d to the present.', 'bismika' ),
+	/* translators: 1: subjects, 2: articles */
+	__( '%1$s subjects and %2$s articles.', 'bismika' ),
 	ucfirst( number_format_i18n( $stats['subjects'] ) === '8' ? __( 'Eight', 'bismika' ) : number_format_i18n( $stats['subjects'] ) ),
-	number_format_i18n( $stats['articles'] ),
-	$stats['first_year']
+	number_format_i18n( $stats['articles'] )
 );
 $browse = bismika_page_url( 'sitemap' );
 ?>

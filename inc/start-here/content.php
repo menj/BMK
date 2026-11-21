@@ -42,7 +42,7 @@ function bismika_sh_pages() {
 			'title'    => 'For Muslims',
 			'slug'     => 'for-muslims',
 			'rename'   => array( 'title' => 'Contribute and Donate', 'slug' => 'contribute-and-donate' ),
-			'excerpt'  => 'Bismika Allahuma has answered the claims made against Islam since 2003. This page gathers the responses a Muslim reader should meet first: the objections raised most often against the Qur’an, the Prophet Muhammad and the hadith literature, each answered from the sources.',
+			'excerpt'  => 'Bismika Allahuma answers the claims made against Islam. This page gathers the responses a Muslim reader should meet first: the objections raised most often against the Qur’an, the Prophet Muhammad and the hadith literature, each answered from the sources.',
 			'sections' => array(
 				array( 'tag', 'Start with these', 'start-muslims', 'The editors add to this selection over time.' ),
 				array( 'category', 'The Qur’an', 'quran' ),
@@ -65,7 +65,7 @@ function bismika_sh_pages() {
 		'researchers' => array(
 			'title'    => 'For Researchers',
 			'slug'     => 'for-researchers',
-			'excerpt'  => 'More than twenty years of responses are open to you. Three short steps help you find your way in.',
+			'excerpt'  => 'The whole archive is open to you. Three short steps help you find your way in.',
 			'sections' => array(
 				array( 'kinds', 'Know the three kinds of writing' ),
 				array( 'topics', 'Choose one subject and start with one article' ),

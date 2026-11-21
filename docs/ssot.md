@@ -871,6 +871,29 @@ post fields `tdc_%`, `tdb_%`, `td_mega_menu_%`, `td_post_theme_settings`,
   `[polemical]` and Courier-marked spans in older articles, and nothing
   else; the citation line stays in Montserrat.
 
+## 9w. Display repairs and the sign-in screen (3.0.1)
+
+`inc/content-fixes.php`, the_content priority 15 (after footnotes at 12):
+`bismika_unescape_inline()` (&lt;em&gt; etc. to tags),
+`bismika_code_as_quote()` (`<pre>` blocks to blockquote.bismika-was-code),
+`bismika_ayn_backticks()` (inline `<code>` to ʿ…ʿ; the site has no program
+code), `bismika_bce_ce_html()` (BC/AD to BCE/CE outside blockquote, q,
+pre, code). Also on excerpts and titles. `[wpseo_html_sitemap]` and
+`[bismika_sitemap]` draw `bismika_html_sitemap()` unless Rank Math's HTML
+sitemap has content. Tags whose name starts "start here" are dropped from
+`get_the_terms` and list queries on the front end (lookups by slug stay).
+Footnotes: mixed markers collapse, stray markers are removed.
+
+`inc/login.php` + `assets/css/login.css`: login_enqueue_scripts with the
+scheme's colours as variables, `login_headerurl` = home,
+`login_headertext` = site name, no language switcher.
+
+No founding years on the site: home patterns, guide head and guide
+excerpts (filter in start-here.php), copyright (theme_mod filter).
+`bismika_founded_year` feeds schema `foundingDate` only. Notices: one
+plain message per code; `bismika_notice_quips()` returns only what the
+filter adds.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).

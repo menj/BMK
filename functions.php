@@ -51,6 +51,8 @@ require BISMIKA_DIR . '/inc/head.php';              // Analytics, canonical, met
 
 /* Block theme integration (3.0.0) */
 require BISMIKA_DIR . '/inc/links.php';             // Internal links always on the site's permalinks (3.0.1).
+require BISMIKA_DIR . '/inc/content-fixes.php';     // Older articles: BCE/CE, stored tags, ʿayn backticks, code blocks as quotations (3.0.1).
+require BISMIKA_DIR . '/inc/login.php';             // The sign-in screen in the site's dress (3.0.1).
 require BISMIKA_DIR . '/inc/blocks.php';            // Block filters: query extensions, primary term, navigation refs.
 require BISMIKA_DIR . '/inc/block-bindings.php';    // bismika/option binding source.
 

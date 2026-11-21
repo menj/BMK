@@ -101,6 +101,13 @@ function bismika_footnotes( $html ) {
 		return '<!--bismika-fn-kept-' . ( count( $kept ) - 1 ) . '-->';
 	}, $html );
 
+	/* Notes written with both markers ("<footnote>{{note</footnote>}}") count once. */
+	if ( '' !== $open && '' !== $close ) {
+		$o    = preg_quote( $open, '~' );
+		$c    = preg_quote( $close, '~' );
+		$html = preg_replace( array( '~<footnote>\s*' . $o . '~', '~' . $o . '\s*<footnote>~', '~</footnote>\s*' . $c . '~', '~' . $c . '\s*</footnote>~' ), array( '<footnote>', '<footnote>', '</footnote>', '</footnote>' ), $html );
+	}
+
 	if ( ! preg_match_all( '~' . implode( '|', $alts ) . '~s', $html, $found, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
 		return bismika_fn_restore( $html, $kept );
 	}
@@ -185,6 +192,10 @@ function bismika_footnotes( $html ) {
 			$at = strpos( $html, '<h2 class="wp-block-heading bismika-further' );
 		}
 		$html = false === $at ? $html . $list : substr_replace( $html, $list, $at, 0 );
+	}
+	/* A marker left with no partner (a stray "}}" in an older article) is dropped. */
+	if ( '' !== $open && '' !== $close ) {
+		$html = str_replace( array( $open, $close ), '', $html );
 	}
 	return bismika_fn_restore( $html, $kept );
 }
