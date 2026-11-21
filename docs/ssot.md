@@ -229,6 +229,9 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 
 Steps, in order: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings,
 stored_templates, categories, tags, links, images, revisions, videos, posts, optimise (details in `docs/upgrading.md`).
+Step `spam` also deletes WordPress's samples: `hello-world` (post) and
+`sample-page` (page) when `post_modified_gmt` equals `post_date_gmt`, and
+comments from `wapuu@wordpress.example` or "A WordPress Commenter". Not undone.
 A site that ran version 1 runs only `BISMIKA_SETUP_ADDED['1']`: seed, spam,
 absorbed, closing_marks, links, images, revisions, videos, optimise. Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.

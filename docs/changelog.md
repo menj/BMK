@@ -10,6 +10,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **WordPress's sample content removed** (Site Setup step `spam`). The
+  "Hello world!" post and the Sample Page go while they have never been
+  edited, with the sample comment from "A WordPress Commenter".
 - **Rank Math settings for the editor's 111 articles** (Site Setup step
   `optimise`, `inc/data/optimise/2026-11-optimise-01.json`). Each article by
   Mohd Elfie Nieshaem Juferi gets a focus keyword, an SEO title that opens

@@ -43,7 +43,10 @@ The new steps run in this order.
    deleted, and the step never runs again. Seeded content stays when Undo
    runs.
 2. **spam** deletes the casino and betting spam posts planted in 2026 and
-   the page-speed records kept for their addresses, for good.
+   the page-speed records kept for their addresses, for good. It also
+   deletes WordPress's own samples: the "Hello world!" post and the Sample
+   Page while they have never been edited, and the comment from "A
+   WordPress Commenter".
 3. **Built-in features** takes over from each separate plugin that handled
    citations, justified text or the closing mark: it copies the plugin's
    settings into Theme Options, moves the recorded citation statistics into
