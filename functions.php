@@ -36,7 +36,8 @@ require BISMIKA_DIR . '/inc/theme-options.php';     // Defaults, bismika_opt(), 
 require BISMIKA_DIR . '/inc/colours.php';           // Colour schemes and palette sync into theme.json.
 require BISMIKA_DIR . '/inc/setup.php';             // Theme supports, image sizes, excerpt, body classes.
 require BISMIKA_DIR . '/inc/helpers.php';           // Category resolution, reading time, primary category.
-require BISMIKA_DIR . '/inc/patterns.php';          // Builders shared by the PHP patterns.
+require BISMIKA_DIR . '/inc/patterns.php';
+require BISMIKA_DIR . '/inc/icons.php';             // Duotone icons for sections, subjects and menus (3.0.1).          // Builders shared by the PHP patterns.
 require BISMIKA_DIR . '/inc/assets.php';            // Front-end and editor assets.
 require BISMIKA_DIR . '/inc/feed-redirector.php';   // Feed suppression and robots.txt.
 require BISMIKA_DIR . '/inc/arabic-fonts.php';      // Qur'an and hadith blocks and shortcodes.

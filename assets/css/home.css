@@ -453,6 +453,8 @@
 	.bismika-oped__side .bismika-row { grid-template-columns: minmax(0, 1fr); align-items: start; }
 	.bismika-oped__side .bismika-row__img { aspect-ratio: 16 / 10 !important; }
 	.bismika-oped__side .bismika-row__img img { aspect-ratio: 16 / 10 !important; }
+	.bismika-oped__side .bismika-row > * { min-width: 0; max-width: 100%; }
+	.bismika-oped__side .bismika-row__img { width: 100% !important; margin: 0 !important; }
 
 	.bismika-start__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.bismika-polemics { grid-template-columns: minmax(0, 1fr); gap: 28px; }

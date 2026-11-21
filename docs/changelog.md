@@ -10,6 +10,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Duotone icons** (`inc/icons.php`, `assets/css/icons.css`). Nineteen
+  icons drawn for the site, outline over a soft tint in the scheme's
+  colours: one for each subject (a chain for Hadith, a mushaf on its stand
+  for the Qur'an, a dome for Muhammad), and others for the home page
+  sections, the Start Here paths, Never Miss a Response, subject pages and
+  the phone and footer menus.
 - **Videos section** (`inc/videos/`, `patterns/video-*.php`,
   `assets/css/videos.css`, `assets/js/videos.js`, Theme Options tab
   Videos). Replaces the Multimedia category. A hub at /videos/ in the
@@ -307,6 +313,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   to Site Setup.
 
 ### Fixed
+
+- The masthead menu keeps each item on one line with ten items, and the
+  Op-Ed cards no longer push the home page 11px wider than a tablet screen.
 
 - **Rank Math's schema now always wins where it has one.** The theme used
   to replace eight properties of Rank Math's article node; it now only

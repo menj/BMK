@@ -540,6 +540,30 @@ Pattern cache: `inc/setup.php` clears WordPress's theme pattern cache when
 the set of pattern files changes (`bismika_patterns_sig`), so new patterns
 register after an update copied over the old files.
 
+## 9k. Icons (3.0.1)
+
+`inc/icons.php`, `assets/css/icons.css`. Duotone icons drawn for the
+theme on a 24-pixel grid: a tinted shape set 1.2px down and right of a
+1.75px outline. `--bm-icon-tint` (accent mixed 26% into white) and
+`--bm-icon-line` (navy) follow the colour scheme; dark bands (theatre,
+picks, footer, closing panel, the phone menu) switch to white outlines on
+a translucent tint. `bismika_duo( $name, $size, $class )` prints one;
+`bismika_section_icon( $key )` maps home sections and subjects;
+`bismika_term_icon( $term )` finds a category's subject icon through its
+ancestors.
+
+Icons: islam (crescent and star), quran (mushaf on a stand), bible,
+christianity (church), jesus (fish), muhammad (dome), history (hourglass),
+hadith (chain, for the isnad), oped (quill), polemics (shield), latest,
+picks, topics, start (compass), question, scales, video, bell, megaphone.
+
+Placed in: home section heads (`bismika_p_head()` takes an icon as its
+seventh argument), Topic Index names, Start Here paths, Never Miss a
+Response, subject page heads, the phone menu and footer menus (a
+`render_block` filter on navigation links; the desktop masthead row stays
+type only so its ten items fit on one line). Interface glyphs (search,
+close, arrows, social) stay single-line in `bismika_icon()`.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).

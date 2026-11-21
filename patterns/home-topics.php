@@ -21,7 +21,7 @@ $browse = bismika_page_url( 'sitemap' );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-topics","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-topics">
-<?php echo bismika_p_head( '05', bismika_section_title( 'topics' ), $desc, $browse ? __( 'Browse subjects', 'bismika' ) : '', $browse ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo bismika_p_head( '05', bismika_section_title( 'topics' ), $desc, $browse ? __( 'Browse subjects', 'bismika' ) : '', $browse, 2, 'topics' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-topics__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-topics__grid">
 <?php
@@ -34,7 +34,7 @@ foreach ( bismika_topic_keys() as $key ) :
 <!-- wp:group {"className":"bismika-topic","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-topic">
 <!-- wp:group {"className":"bismika-topic__head","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"nowrap"}} -->
-<div class="wp-block-group bismika-topic__head"><!-- wp:heading {"level":3,"className":"bismika-topic__name"} --><h3 class="wp-block-heading bismika-topic__name"><a href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php echo esc_html( bismika_section_title( $key ) ); ?></a></h3><!-- /wp:heading -->
+<div class="wp-block-group bismika-topic__head"><!-- wp:heading {"level":3,"className":"bismika-topic__name"} --><h3 class="wp-block-heading bismika-topic__name"><a href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php echo bismika_duo( bismika_section_icon( $key ), 26 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( bismika_section_title( $key ) ); ?></span></a></h3><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bismika-topic__all"} --><p class="bismika-topic__all"><a href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php esc_html_e( 'View all', 'bismika' ); ?> →</a></p><!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 	<?php echo bismika_p_query( array( 'perPage' => $per, 'taxQuery' => array( 'category' => array( (int) $term->term_id ) ) ), bismika_p_title( 4, 'bismika-topic__link' ), 'bismika-topic__list' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

@@ -18,9 +18,9 @@ if ( ! $has ) {
 	return;
 }
 $promises = array(
-	array( __( 'New Responses As They Appear', 'bismika' ), __( 'Each new article reaches the channels on the day it is published.', 'bismika' ) ),
-	array( __( 'Answers to the Claims in Circulation', 'bismika' ), __( 'When a polemic spreads, the response follows it to the same places.', 'bismika' ) ),
-	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ) ),
+	array( __( 'New Responses As They Appear', 'bismika' ), __( 'Each new article reaches the channels on the day it is published.', 'bismika' ), 'bell' ),
+	array( __( 'Answers to the Claims in Circulation', 'bismika' ), __( 'When a polemic spreads, the response follows it to the same places.', 'bismika' ), 'megaphone' ),
+	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ), 'video' ),
 );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-follow","layout":{"type":"default"}} -->
@@ -35,7 +35,7 @@ $promises = array(
 <!-- wp:list {"ordered":true,"className":"bismika-follow__list"} -->
 <ol class="wp-block-list bismika-follow__list">
 <?php foreach ( $promises as $p ) : ?>
-<!-- wp:list-item --><li><strong><?php echo esc_html( $p[0] ); ?></strong> <?php echo esc_html( $p[1] ); ?></li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><?php echo bismika_duo( $p[2], 34 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><strong><?php echo esc_html( $p[0] ); ?></strong> <span><?php echo esc_html( $p[1] ); ?></span></li><!-- /wp:list-item -->
 <?php endforeach; ?>
 </ol>
 <!-- /wp:list -->
