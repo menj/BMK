@@ -29,7 +29,7 @@ $item .= '</article><!-- /wp:group -->';
 <!-- wp:group {"className":"bismika-polemics__panel","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-polemics__panel">
 <?php
-echo bismika_p_head( '02', bismika_section_title( 'polemics' )); // phpcs:ignore WordPress.Security.EscapeOutput
+echo bismika_p_head( '', bismika_section_title( 'polemics' )); // phpcs:ignore WordPress.Security.EscapeOutput
 echo bismika_p_query( array_merge( $tax, array( 'perPage' => 1, 'bismikaCollect' => true ) ), $lead, 'bismika-polemics__lead' ); // phpcs:ignore WordPress.Security.EscapeOutput
 ?>
 </div>

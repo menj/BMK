@@ -59,6 +59,7 @@ function bismika_schema_site_nodes() {
 		}
 	}
 	$editor = function_exists( 'bismika_opt' ) ? (string) bismika_opt( 'bismika_editor_name' ) : '';
+	$editor_site = function_exists( 'bismika_opt' ) ? (string) bismika_opt( 'bismika_editor_site' ) : '';
 	$nodes  = array();
 
 	$nodes['Organization'] = array_filter( array(
@@ -78,7 +79,7 @@ function bismika_schema_site_nodes() {
 		),
 		'image'        => array( '@id' => $home . '#logo' ),
 		'foundingDate' => function_exists( 'bismika_opt' ) ? (string) bismika_opt( 'bismika_founded_year' ) : '',
-		'founder'      => $editor ? array( '@type' => 'Person', 'name' => $editor ) : null,
+		'founder'      => $editor ? array_filter( array( '@type' => 'Person', 'name' => $editor, 'url' => $editor_site ? esc_url_raw( $editor_site ) : null ) ) : null,
 		'sameAs'       => $same,
 		'publishingPrinciples' => function_exists( 'bismika_contact_url' ) ? bismika_contact_url() : null,
 		'knowsAbout'   => array( 'Islam', "Qur'an", 'Hadith', 'Christianity', 'Bible', 'Comparative religion', 'Islamic apologetics' ),
@@ -365,10 +366,7 @@ function bismika_schema_citations( $post ) {
 
 /** The article's author as a Person (a guest author where the article names one). */
 function bismika_schema_author( $post ) {
-	$guest = (string) get_post_meta( $post->ID, 'guest-author', true );
-	if ( '' === $guest ) {
-		$guest = (string) get_post_meta( $post->ID, 'BS_guest_author_name', true );
-	}
+	$guest = function_exists( 'bismika_byline_name' ) ? bismika_byline_name( $post ) : '';
 	if ( '' !== $guest ) {
 		return array( '@type' => 'Person', '@id' => bismika_schema_home() . '#/schema/person/' . sanitize_title( $guest ), 'name' => $guest );
 	}

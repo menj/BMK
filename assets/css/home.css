@@ -218,21 +218,10 @@
 .bismika-lead__excerpt p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--bm-text); }
 
 .bismika-polemics__list > * { margin: 0 !important; }
-.bismika-numbered { counter-reset: bm-n; border-top: 2px solid var(--bm-navy); }
+.bismika-numbered { border-top: 2px solid var(--bm-navy); }
 .bismika-numbered > li {
-	counter-increment: bm-n;
-	display: grid;
-	grid-template-columns: 44px minmax(0, 1fr);
 	padding: 14px 0;
 	border-bottom: 1px solid var(--bm-border);
-}
-.bismika-numbered > li::before {
-	content: counter(bm-n, decimal-leading-zero);
-	font-family: var(--bm-serif);
-	font-size: 26px;
-	font-weight: 700;
-	line-height: 1;
-	color: var(--bm-accent);
 }
 .bismika-numbered__item { display: flex; flex-direction: column; gap: 4px; margin: 0; }
 .bismika-numbered__item > * { margin: 0 !important; }
@@ -264,13 +253,12 @@
 .bismika-picks__band > * { position: relative; margin: 0 !important; }
 .bismika-picks .bismika-head { margin-bottom: 24px !important; }
 .bismika-picks .bismika-head__title { color: #fff; }
-.bismika-picks .bismika-head__num { color: #8aa3d4; }
 .bismika-picks .bismika-head__desc { color: rgba(255, 255, 255, .8); }
 .bismika-picks .is-style-view-all .wp-block-button__link { border-color: rgba(255, 255, 255, .3); }
 .bismika-picks .is-style-view-all .wp-block-button__link::after { background-color: var(--bm-accent); }
 
-.bismika-picks__grid { counter-reset: bm-pick; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.bismika-picks__grid > li { counter-increment: bm-pick; display: flex; }
+.bismika-picks__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bismika-picks__grid > li { display: flex; }
 .bismika-pick {
 	position: relative;
 	display: flex;
@@ -279,7 +267,7 @@
 	width: 100%;
 	min-height: 112px;
 	margin: 0;
-	padding: 18px 18px 18px 86px;
+	padding: 18px;
 	border: 1px solid rgba(255, 255, 255, .14);
 	border-radius: var(--bm-r-card);
 	background: rgba(255, 255, 255, .06);
@@ -287,17 +275,6 @@
 	transition: background-color .2s, border-color .2s;
 }
 .bismika-pick:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
-.bismika-pick::before {
-	content: counter(bm-pick);
-	position: absolute;
-	left: 18px;
-	top: 10px;
-	font-family: var(--bm-serif);
-	font-size: 64px;
-	line-height: 1;
-	color: transparent;
-	-webkit-text-stroke: 1.5px #8aa3d4;
-}
 .bismika-pick > * { margin: 0 !important; }
 .bismika-pick__title { color: #fff; font-size: 20px; line-height: 1.18; }
 .bismika-pick__title a:hover { color: #fff; }
@@ -354,26 +331,17 @@
 	text-transform: uppercase;
 }
 .bismika-follow__buttons .wp-block-button__link { gap: 10px; }
-.bismika-follow__list { counter-reset: bm-f; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--bm-border); }
+.bismika-follow__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--bm-border); }
 .bismika-follow__list li {
-	counter-increment: bm-f;
 	position: relative;
-	padding: 18px 0 18px 42px;
+	padding: 18px 0;
 	border-bottom: 1px solid var(--bm-border);
 	font-size: 16px;
 	line-height: 1.45;
 	color: var(--bm-text);
 }
-.bismika-follow__list li::before {
-	content: counter(bm-f, decimal-leading-zero);
-	position: absolute;
-	left: 0;
-	top: 22px;
-	font-family: var(--bm-sans);
-	font-size: 11px;
-	font-weight: 700;
-	color: var(--bm-accent);
-}
+.bismika-follow__list strong a { color: inherit; text-decoration: underline; text-decoration-color: var(--bm-accent); text-underline-offset: .2em; }
+.bismika-follow__list strong a:hover { color: var(--bm-accent); }
 .bismika-follow__list strong {
 	display: block;
 	margin-bottom: 2px;

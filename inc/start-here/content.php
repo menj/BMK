@@ -75,9 +75,9 @@ function bismika_sh_pages() {
 	);
 }
 
-/** Heading with the theme's small number. */
+/** A Start Here section heading ($n is unused since 3.0.1, when section numbers were removed). */
 function bismika_sh_head( $n, $title, $desc = '' ) {
-	return bismika_p_head( sprintf( '%02d', $n ), $title, $desc );
+	return bismika_p_head( '', $title, $desc );
 }
 
 /** Three-column card grid for a taxonomy term. */

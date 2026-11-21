@@ -10,6 +10,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Abstract box, built in** (`inc/abstract/`, Theme Options, Articles).
+  Replaces the Abstract Box add-on. Three looks in the site's colours
+  only; one paragraph of at most 100 words (the editor counts and will not
+  save past it; Site Setup step `abstracts` shortens the seeded ones).
+- **Writers, built in** (`inc/authors/`, Theme Options tab Authors).
+  Replaces Custom Guest Authors: the Writer field sets the byline, the
+  structured data and Rank Math's author.
+- **Footnotes, built in** (`inc/footnotes/`, Theme Options tab Footnotes).
+  Replaces Footnotes Made Easy, with its settings carried over.
 - **Every permanent redirect goes through Rank Math** (`inc/redirects.php`,
   Site Setup step `redirects`). The theme lists the site's old addresses
   (feeds, the Multimedia category and articles that became videos, every
@@ -30,8 +39,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - **Bylines show the writer.** The "Written by" line showed the account's
-  name on every article; it now shows the article's guest-author name
-  (`inc/bylines.php`), as the citations and structured data already did.
+  name on every article; it now shows the article's writer
+  (`inc/authors/authors.php`), as the citations and structured data already did.
+- **Section numbers removed.** The gold-star 01 to 05 badges on the home
+  section headings, the counters on the Polemics, Editor's Picks and
+  "Never Miss a Response" lists, and the numbers on Start Here headings
+  are gone, including from pages and templates saved with them.
+- **YouTube links to the channel.** The YouTube field pointed at the
+  website; it is now https://www.youtube.com/c/TheMuslimApologist, and the
+  website, https://themuslimapologist.online, has its own field (The
+  editor), linked from "Video Replies from The Muslim Apologist" and given
+  as the founder's address in the structured data.
+- **Tags in lowercase, writers' names capitalised** (Site Setup step
+  `tag_case`). "Religion_Belief" reads "religion belief"; "Sam Shamoun",
+  "Ibn Kathir" and every article writer keep their capitals.
+- **Drop cap on the first paragraph of prose only.** An italic transcript
+  note or NB at the head of an article no longer takes it.
+- **Footnotes in older articles.** Notes written as {{…}} or
+  <footnote>…</footnote> showed as raw text; they are numbered notes now.
+- **Abstract box above the contents list.** The contents list was drawn
+  inside the box and listed its title.
 - **Old articles go out under the dates they were written.** The forum
   articles (2003 to 2009) and the four revised drafts were scheduled for
   days after Site Setup and dated then. They now publish at once under
@@ -45,9 +72,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   page rewrites such links to permalinks as it renders.
 - **Two og:type tags** on articles without an SEO plugin: the citation
   tags no longer print their own.
-- **New Site Setup steps run on sites set up before them**: setup version 3
-  runs `permalinks`, `spam`, `revisions`, `optimise`, `nav_links`, `yoast`
-  and `redirects` on a site that ran version 2.
+- **New Site Setup steps run on sites set up before them**: setup version 4
+  runs `spam`, `absorbed`, `tag_case`, `revisions`, `dates` and `abstracts`
+  on a site that ran version 3, and the version 3 list plus `absorbed`,
+  `tag_case` and `abstracts` on one that ran version 2.
 
 - **WordPress's sample content removed** (Site Setup step `spam`). The
   "Hello world!" post and the Sample Page go while they have never been

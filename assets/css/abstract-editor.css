@@ -1,0 +1,65 @@
+/**
+ * assets/css/abstract-editor.css: the abstract box in the block editor (3.0.1).
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.1
+ */
+
+/* ── List styles (mirrors abstract-box.css .abstract-box__content) ── */
+
+.wp-block-bismika-abstract ul,
+.wp-block-bismika-abstract ol {
+    margin: 0.5em 0 0.75em 0;
+    padding-left: 1.5em;
+    text-align: left;
+}
+
+.wp-block-bismika-abstract ul {
+    list-style: none;
+    padding-left: 1.25em;
+}
+
+.wp-block-bismika-abstract ul li {
+    position: relative;
+    padding-left: 0.5em;
+    margin-bottom: 0.5em;
+}
+
+.wp-block-bismika-abstract ul li::before {
+    content: '';
+    position: absolute;
+    left: -1em;
+    top: 0.55em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background-color: var(--bma-bullet-color, var(--bma-accent-color));
+    flex-shrink: 0;
+}
+
+.wp-block-bismika-abstract ol {
+    list-style: decimal;
+}
+
+.wp-block-bismika-abstract ol li {
+    margin-bottom: 0.5em;
+    padding-left: 0.25em;
+}
+
+.wp-block-bismika-abstract ol li::marker {
+    color: var(--bma-bullet-color, var(--bma-accent-color));
+    font-weight: 600;
+}
+
+/* The word count under the box. */
+.bismika-abstract__count {
+    margin-top: 10px;
+    font-family: var(--bm-sans, system-ui, sans-serif);
+    font-size: 12px;
+    color: var(--bm-meta, #6b7280);
+}
+
+.bismika-abstract__count.is-over {
+    color: #b32d2e;
+    font-weight: 600;
+}

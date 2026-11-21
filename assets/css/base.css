@@ -293,17 +293,6 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	text-transform: uppercase;
 	color: var(--bm-navy);
 }
-.bismika-head__num {
-	position: relative;
-	top: -.15em;
-	margin-right: .25em;
-	font-family: var(--bm-sans);
-	font-size: 13px;
-	font-weight: 700;
-	letter-spacing: .04em;
-	color: var(--bm-accent);
-	vertical-align: baseline;
-}
 .bismika-head__aside {
 	display: flex;
 	align-items: center;

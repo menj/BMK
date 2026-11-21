@@ -2,7 +2,8 @@
 /**
  * inc/compat/absorbed.php: detection of the separate add-ons whose work
  * the theme now does itself (citations, justified text, closing mark,
- * Wikipedia previews, the contact form).
+ * Wikipedia previews, the contact form, the abstract box, writers' names,
+ * footnotes).
  *
  * This is the only file that knows the add-ons' own names, options and
  * table. It does three things:
@@ -100,6 +101,39 @@ function bismika_absorbed_definitions() {
 			'table'    => '',
 			'cron'     => '',
 		),
+		'abstract'     => array(
+			'label'    => __( 'Abstract box', 'bismika' ),
+			'basename' => 'abstract-box.php',
+			'loaded'   => static function () {
+				return defined( 'ABSTRACT_BOX_VERSION' );
+			},
+			'options'  => array( 'abstract_box_options' ),
+			'prefix'   => '',
+			'table'    => '',
+			'cron'     => '',
+		),
+		'guestauthors' => array(
+			'label'    => __( 'Writers’ names', 'bismika' ),
+			'basename' => 'custom-guest-authors.php',
+			'loaded'   => static function () {
+				return defined( 'CGA_VERSION' );
+			},
+			'options'  => array( 'cga_default_guest_author', 'cga_enabled_post_types', 'cga_join_style', 'cga_apply_on', 'cga_cache_ttl', 'cga_suppress_schema', 'cga_cache_version' ),
+			'prefix'   => 'cga_',
+			'table'    => '',
+			'cron'     => '',
+		),
+		'footnotes'    => array(
+			'label'    => __( 'Footnotes', 'bismika' ),
+			'basename' => 'footnotes-made-easy.php',
+			'loaded'   => static function () {
+				return defined( 'FME_VERSION' ) || class_exists( 'swas_wp_footnotes', false );
+			},
+			'options'  => array( 'swas_footnote_options', 'fme_preserve_settings_on_uninstall', 'fme_welcome_shown_version', 'fme_orphan_cleanup_version' ),
+			'prefix'   => 'fme_',
+			'table'    => '',
+			'cron'     => '',
+		),
 	);
 }
 
@@ -138,6 +172,97 @@ function bismika_absorbed_active_files( $basename ) {
  */
 function bismika_absorbed_copy_settings( $key ) {
 	$n = 0;
+	if ( 'abstract' === $key ) {
+		$old = get_option( 'abstract_box_options' );
+		if ( ! is_array( $old ) ) {
+			return 0;
+		}
+		$looks = array( 'summary' => 'summary', 'card' => 'card', 'editorial' => 'card', 'bulletin' => 'card' );
+		set_theme_mod( 'bismika_abstract_style', $looks[ $old['style'] ?? '' ] ?? 'ruled' );
+		$n++;
+		if ( isset( $old['hover_effect'] ) ) {
+			set_theme_mod( 'bismika_abstract_hover', $old['hover_effect'] ? 1 : 0 );
+			$n++;
+		}
+		if ( isset( $old['enable_schema'] ) ) {
+			set_theme_mod( 'bismika_abstract_schema', $old['enable_schema'] ? 1 : 0 );
+			$n++;
+		}
+		/* Its colours are not carried over: the box takes the colour scheme's. */
+		return $n;
+	}
+	if ( 'guestauthors' === $key ) {
+		$default = get_option( 'cga_default_guest_author', false );
+		if ( false !== $default ) {
+			set_theme_mod( 'bismika_authors_default', sanitize_text_field( (string) $default ) );
+			$n++;
+		}
+		$types = get_option( 'cga_enabled_post_types', false );
+		if ( is_array( $types ) && $types ) {
+			set_theme_mod( 'bismika_authors_types', array_values( array_map( 'sanitize_key', $types ) ) );
+			$n++;
+		}
+		$join = get_option( 'cga_join_style', false );
+		if ( in_array( $join, array( 'natural', 'comma', 'ampersand' ), true ) ) {
+			set_theme_mod( 'bismika_authors_join', $join );
+			$n++;
+		}
+		$where = get_option( 'cga_apply_on', false );
+		if ( in_array( $where, array( 'all', 'singular' ), true ) ) {
+			set_theme_mod( 'bismika_authors_where', $where );
+			$n++;
+		}
+		return $n;
+	}
+	if ( 'footnotes' === $key ) {
+		$old = get_option( 'swas_footnote_options' );
+		if ( ! is_array( $old ) ) {
+			return 0;
+		}
+		$text = static function ( $v ) {
+			return trim( wp_strip_all_tags( html_entity_decode( (string) $v, ENT_QUOTES, 'UTF-8' ) ) );
+		};
+		$map = array(
+			'superscript'             => array( 'bismika_fn_superscript', 'bool' ),
+			'combine_identical_notes' => array( 'bismika_fn_combine', 'bool' ),
+			'pretty_tooltips'         => array( 'bismika_fn_tooltips', 'bool' ),
+			'pre_footnotes'           => array( 'bismika_fn_heading', 'text' ),
+			'backlink'                => array( 'bismika_fn_backlink', 'text' ),
+			'backlink_position'       => array( 'bismika_fn_backlink_at', 'text' ),
+			'footnotes_open'          => array( 'bismika_fn_open', 'raw' ),
+			'footnotes_close'         => array( 'bismika_fn_close', 'raw' ),
+			'exclude_urls'            => null,
+		);
+		foreach ( $map as $from => $to ) {
+			if ( ! $to || ! array_key_exists( $from, $old ) ) {
+				continue;
+			}
+			$v = $old[ $from ];
+			$v = 'bool' === $to[1] ? ( $v ? 1 : 0 ) : ( 'raw' === $to[1] ? trim( (string) $v ) : $text( $v ) );
+			if ( 'bismika_fn_backlink_at' === $to[0] && ! in_array( $v, array( 'start', 'end' ), true ) ) {
+				continue;
+			}
+			set_theme_mod( $to[0], $v );
+			$n++;
+		}
+		if ( isset( $old['pre_backlink'], $old['post_backlink'] ) ) {
+			set_theme_mod( 'bismika_fn_brackets', ( '[' === trim( (string) $old['pre_backlink'] ) && ']' === trim( (string) $old['post_backlink'] ) ) ? 1 : 0 );
+			$n++;
+		}
+		$styles = array( 'decimal', 'lower-roman', 'lower-alpha', 'symbol' );
+		if ( isset( $old['list_style_type'] ) ) {
+			set_theme_mod( 'bismika_fn_style', in_array( $old['list_style_type'], $styles, true ) ? $old['list_style_type'] : ( false !== strpos( (string) $old['list_style_type'], 'roman' ) ? 'lower-roman' : ( false !== strpos( (string) $old['list_style_type'], 'alpha' ) ? 'lower-alpha' : 'decimal' ) ) );
+			$n++;
+		}
+		$hide = array();
+		foreach ( array( 'no_display_home' => 'home', 'no_display_archive' => 'archive', 'no_display_category' => 'archive', 'no_display_date' => 'archive', 'no_display_search' => 'search', 'no_display_feed' => 'feed', 'no_display_preview' => 'preview' ) as $from => $where ) {
+			if ( ! empty( $old[ $from ] ) ) {
+				$hide[] = $where;
+			}
+		}
+		set_theme_mod( 'bismika_fn_hide', array_values( array_unique( $hide ) ) );
+		return $n + 1;
+	}
 	if ( 'citations' === $key ) {
 		$old = get_option( 'citepress_setting' );
 		if ( ! is_array( $old ) ) {
@@ -294,6 +419,22 @@ function bismika_absorbed_copy_settings( $key ) {
  */
 function bismika_absorbed_content( $key, $journal ) {
 	global $wpdb;
+	if ( 'abstract' === $key ) {
+		/* Abstract boxes saved under the add-on's block name take the theme's. */
+		$n   = 0;
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s AND post_type NOT IN ('revision')", '%' . $wpdb->esc_like( 'wp:abstract-box/abstract' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			$post = get_post( (int) $id );
+			if ( ! $post ) {
+				continue;
+			}
+			$journal->record_post_raw( (int) $id, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => str_replace( array( '<!-- wp:abstract-box/abstract', '<!-- /wp:abstract-box/abstract' ), array( '<!-- wp:bismika/abstract', '<!-- /wp:bismika/abstract' ), $post->post_content ) ), array( 'ID' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $id );
+			$n++;
+		}
+		return $n;
+	}
 	if ( 'wikipedia' === $key ) {
 		/* Articles where the add-on's per-article switch turned link previews off. */
 		$n   = 0;

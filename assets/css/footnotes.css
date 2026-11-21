@@ -1,0 +1,101 @@
+/**
+ * assets/css/footnotes.css: note numbers, the list of notes, the preview (3.0.1).
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.1
+ */
+
+sup.bismika-fn {
+	font-size: .72em;
+	line-height: 0;
+	vertical-align: super;
+	margin-left: .08em;
+}
+
+.bismika-fn a,
+.bismika-fn-back {
+	color: var(--bm-link, var(--bm-accent, #4267b2));
+	text-decoration: none;
+	font-family: var(--bm-sans, system-ui, sans-serif);
+	font-weight: 600;
+}
+
+.bismika-fn a:hover,
+.bismika-fn a:focus-visible,
+.bismika-fn-back:hover,
+.bismika-fn-back:focus-visible {
+	text-decoration: underline;
+}
+
+.bismika-notes {
+	margin-top: 2.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--bm-border, #d9dee8);
+	font-size: .9rem;
+	line-height: 1.6;
+	color: var(--bm-text, #333);
+}
+
+.bismika-notes__title {
+	font-family: var(--bm-sans, system-ui, sans-serif);
+	font-size: .8rem !important;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--bm-navy, #15274c);
+	margin: 0 0 .75rem !important;
+}
+
+.bismika-notes__list {
+	margin: 0;
+	padding-left: 1.6em;
+}
+
+.bismika-notes__list li {
+	margin: 0 0 .5em;
+	padding-left: .2em;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+.bismika-notes__list li::marker {
+	color: var(--bm-meta, #6b7280);
+	font-family: var(--bm-sans, system-ui, sans-serif);
+	font-size: .85em;
+}
+
+.bismika-notes__list li:target {
+	background: var(--bm-light, #f0f3f9);
+	border-radius: 6px;
+	outline: 2px solid var(--bm-light, #f0f3f9);
+}
+
+.bismika-fn-sign {
+	color: var(--bm-meta, #6b7280);
+}
+
+/* The preview of a note, over its number. */
+.bismika-fn-tip {
+	position: absolute;
+	z-index: 1000;
+	max-width: min(22rem, calc(100vw - 32px));
+	padding: .7rem .9rem;
+	border-radius: var(--bm-r-card, 12px);
+	background: #fff;
+	color: var(--bm-text, #333);
+	box-shadow: var(--bm-shadow-lift, 0 10px 24px rgba(0, 0, 0, .16));
+	border: 1px solid var(--bm-border, #d9dee8);
+	font-size: .85rem;
+	line-height: 1.5;
+	pointer-events: none;
+}
+
+.bismika-fn-tip[hidden] {
+	display: none;
+}
+
+@media print {
+	.bismika-fn-tip {
+		display: none !important;
+	}
+}

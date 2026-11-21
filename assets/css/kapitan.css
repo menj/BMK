@@ -84,21 +84,6 @@ body { background: var(--bm-ivory); }
 .bismika-follow::before,
 .bismika-follow::after { display: none; }
 
-/* Section numbers sit inside a gilded star. */
-body .bismika-head__num {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 2.7em;
-	height: 2.7em;
-	top: -.35em;
-	margin-right: .35em;
-	background: var(--bm-motif-star-gold) center / contain no-repeat;
-	color: var(--bm-navy);
-	font-size: 12px;
-	letter-spacing: 0;
-}
-body .bismika-picks .bismika-head__num { color: var(--bm-navy); }
 
 /* ---------------------------------------------------------------
    Navy bands carry the star lattice of the minaret base
@@ -111,7 +96,6 @@ body .bismika-picks .bismika-head__num { color: var(--bm-navy); }
 	background-size: 56px 56px;
 	background-position: center top;
 }
-.bismika-pick::before { -webkit-text-stroke-color: var(--bm-gold-soft); }
 
 /* Gold inner frame, after the gilded border of the portal */
 .bismika-editor,
