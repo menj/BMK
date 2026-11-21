@@ -582,8 +582,8 @@ licence, which its content licence requires.
 
 ## 9m. Absorbed plugins taken over automatically (3.0.1)
 
-`inc/compat/absorbed.php` now covers four add-ons: CitePress, Auto Justify
-Content, Endmark and Wikipedia Preview. Besides the Site Setup step, an
+`inc/compat/absorbed.php` now covers six add-ons: CitePress, Auto Justify
+Content, Endmark, Wikipedia Preview, Contact Form 7 and Pirate Forms. Besides the Site Setup step, an
 administrator page load after setup runs the `absorbed` step alone when
 any of them is active again (priority 1 on `admin_init`, five-minute
 lock): settings move into Theme Options, per-article switches move to the
@@ -591,6 +591,28 @@ theme's fields (`wikipediapreview_detectlinks` false becomes
 `_bismika_wiki_off`), the add-on's options go and it is switched off, all
 journaled. The administrator sees one notice; Undo stays in Appearance,
 Site Setup.
+
+## 9n. Contact form (3.0.1)
+
+`inc/contact/contact.php`, `assets/css/contact.css`, Theme Options tab
+Contact (`bismika_contact_email`, `_topics`, `_thanks`, `_consent`,
+`_store`, `_keep`). Replaces Contact Form 7 and Pirate Forms (both in
+`inc/compat/absorbed.php`, switched off automatically). Placed by
+`[contact_form]` or the Contact Form block; `[pirate_forms]`,
+`[contact-form-7 …]` and `[contact-form]` show it too while those plugins
+are off, so the live Contact page needs no edit.
+
+Posts back to its own page, then redirects (`?sent=1` or `?cf_error=`
+fields, long, links, consent, expired, busy, mail). No JavaScript, no
+uploads, plain-text email with Reply-To. Defences: honeypot `bm_website`
+(bots are told it worked), HMAC-signed timestamp `bm_t` (refused under 4
+seconds or over a day; stands in for a nonce, which page caches would
+break), three messages per ten minutes per hashed address, at most three
+links. Pages with the form send no-cache headers.
+
+Messages: private content type `bismika_message` (menu Messages, no "Add
+New"), meta `_bismika_msg_email`, `_bismika_msg_mailed`; deleted after
+`bismika_contact_keep` days by the daily `bismika_contact_purge` event.
 
 ## 10. Reader guides
 

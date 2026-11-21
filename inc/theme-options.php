@@ -27,6 +27,7 @@ function bismika_option_tabs() {
 		'single'    => __( 'Articles', 'bismika' ),
 		'citations' => __( 'Citations', 'bismika' ),
 		'videos'    => __( 'Videos', 'bismika' ),
+		'contact'   => __( 'Contact', 'bismika' ),
 		'ads'       => __( 'Ads', 'bismika' ),
 		'notices'   => __( 'Notice Pages', 'bismika' ),
 		'advanced' => __( 'Advanced', 'bismika' ),
@@ -241,6 +242,16 @@ function bismika_option_fields() {
 	$f['bismika_videos_home_title'] = array( 'videos', $vh, 'text', __( 'Home page row: title', 'bismika' ), 'Watch', '' );
 	$f['bismika_videos_home_count'] = array( 'videos', $vh, 'number', __( 'Home page row: videos', 'bismika' ), 8, '', array( 3, 16 ) );
 	$f['bismika_videos_in_article'] = array( 'videos', $vh, 'checkbox', __( 'Show “Watch the video” on the article a video goes with', 'bismika' ), 1, '' );
+
+	/* Contact form (3.0.1) */
+	$cf = __( 'Contact form', 'bismika' );
+	$f['bismika_contact_email']   = array( 'contact', $cf, 'text', __( 'Send messages to', 'bismika' ), '', __( 'An email address. Leave empty to use the site’s administration email.', 'bismika' ) );
+	$f['bismika_contact_topics']  = array( 'contact', $cf, 'textarea', __( 'Topics readers choose from', 'bismika' ), "A question about an article\nA correction or a criticism\nA claim you would like answered\nOffering an article\nSomething else", __( 'One per line. Leave empty to hide the choice.', 'bismika' ) );
+	$f['bismika_contact_thanks']  = array( 'contact', $cf, 'textarea', __( 'Message after sending', 'bismika' ), 'Thank you. Your message has reached the editor, and we reply to every message that asks for one, insha’Allah.', '' );
+	$f['bismika_contact_consent'] = array( 'contact', $cf, 'checkbox', __( 'Ask readers to agree to how messages are handled', 'bismika' ), 1, __( 'Links to the privacy policy page when one is set.', 'bismika' ) );
+	$ck = __( 'Keeping messages', 'bismika' );
+	$f['bismika_contact_store']   = array( 'contact', $ck, 'checkbox', __( 'Keep a copy of each message in the admin (Messages)', 'bismika' ), 1, __( 'So nothing is lost if the site’s email fails.', 'bismika' ) );
+	$f['bismika_contact_keep']    = array( 'contact', $ck, 'number', __( 'Delete kept messages after (days)', 'bismika' ), 180, __( '0 keeps them until you delete them.', 'bismika' ), array( 0, 3650 ) );
 
 	/* Ads */
 	$f['bismika_ads_enabled']      = array( 'ads', __( 'General', 'bismika' ), 'checkbox', __( 'Show ads in the slots switched on below', 'bismika' ), 0, __( 'Master switch. Turning it off removes every slot and keeps the settings.', 'bismika' ) );

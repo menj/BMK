@@ -196,6 +196,7 @@ See docs/changelog.md for the full version history.
 * schema.org graph on every page (articles, images with credits, quotations, citations, breadcrumbs, navigation), merged into Rank Math's; head tags when Rank Math is unconnected.
 * Table of contents built in (WP TOC 1.1.0), recognised by Rank Math; the [toc] in 34 older articles now works.
 * Wikipedia previews built in: links to Wikipedia open a card with the article's opening; loads only on articles with such links.
+* Contact form built in (spam defences without outside services; Messages kept in the admin).
 * Videos section: hub, topic pages, video pages, overlay player and a Watch carousel on the home page.
 * Security scan twice a day with banner, Site Health and email alerts; linked with WP Perf Shield; the malicious-plugin layers now work from a theme.
 * The home page has an h1.

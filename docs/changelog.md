@@ -10,12 +10,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Contact form, built in** (`inc/contact/`, Theme Options tab Contact).
+  Replaces Contact Form 7 and the older Pirate Forms, which the theme
+  switches off. Messages are emailed to the editor and kept under Messages
+  in the admin for 180 days. It stops spam with a hidden field, a signed
+  timestamp and a rate limit, with no outside service and no file uploads.
+  The Contact page's old `[pirate_forms]` now shows it.
 - **Wikipedia previews, built in** (`inc/wiki-preview/`). Links to
   Wikipedia in an article open a card with the opening of the Wikipedia
   article, in the site's colours. Replaces the Wikipedia Preview plugin,
   which the theme now detects and switches off.
 - **Plugins the theme replaces are switched off automatically.** If
-  CitePress, Auto Justify Content, Endmark or Wikipedia Preview is turned
+  CitePress, Auto Justify Content, Endmark, Wikipedia Preview, Contact
+  Form 7 or Pirate Forms is turned
   on after Site Setup has run, the next administrator page moves its
   settings into Theme Options and switches it off, with a notice and Undo.
 - **Duotone icons** (`inc/icons.php`, `assets/css/icons.css`). Nineteen
