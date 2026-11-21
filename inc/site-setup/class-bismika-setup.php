@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1367,6 +1367,51 @@ class Bismika_Setup {
 		}
 		if ( $kept ) {
 			self::row( 'Database', __( 'Staging copies kept', 'bismika' ), sprintf( 'Still installed, or no address to check; left alone: %s', implode( '; ', $kept ) ) );
+		}
+	}
+
+	/**
+	 * What the Newspaper theme (tagDiv) left in the database, deleted for
+	 * good: its tagDiv Composer templates (post type tdb_templates: header,
+	 * footer, single post, category, author, tag, search, 404 and date) with
+	 * their revisions and fields, the mega-menu fields on menu items, the
+	 * Composer fields on articles, and its settings (td_011 and its log,
+	 * generated CSS and settings, td_live_css_local_storage,
+	 * theme_mods_Newspaper). Nothing of it works without Newspaper, and
+	 * none of it is shown by this theme. Skipped while Newspaper is the
+	 * active theme or its parent.
+	 */
+	private static function newspaper() {
+		global $wpdb;
+		if ( 'newspaper' === strtolower( (string) get_template() ) || 'newspaper' === strtolower( (string) get_stylesheet() ) ) {
+			return;
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- table names from $wpdb; ids are integers.
+		$ids   = array_map( 'intval', (array) $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'tdb_templates'" ) );
+		$posts = 0;
+		if ( $ids ) {
+			$in    = implode( ',', $ids );
+			$all   = array_merge( $ids, array_map( 'intval', (array) $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_parent IN ({$in}) AND post_type = 'revision'" ) ) );
+			$in    = implode( ',', $all );
+			$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE post_id IN ({$in})" );
+			$wpdb->query( "DELETE FROM {$wpdb->term_relationships} WHERE object_id IN ({$in})" );
+			$posts = (int) $wpdb->query( "DELETE FROM {$wpdb->posts} WHERE ID IN ({$in})" );
+			foreach ( $all as $id ) {
+				clean_post_cache( $id );
+			}
+		}
+		$meta = (int) $wpdb->query(
+			"DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE 'tdc\\_%' OR meta_key LIKE 'tdb\\_%' OR meta_key LIKE 'td\\_mega\\_menu\\_%'"
+			. " OR meta_key IN ('td_post_theme_settings','td_page','td_homepage_loop')"
+		);
+		$names = (array) $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name REGEXP '^td_[0-9]+(_|$)' OR option_name IN ('td_live_css_local_storage','theme_mods_Newspaper','theme_mods_newspaper')" );
+		foreach ( $names as $name ) {
+			delete_option( $name );
+		}
+		// phpcs:enable
+		if ( $posts || $meta || $names ) {
+			wp_cache_flush();
+			self::row( 'Newspaper theme', __( 'Leftovers removed', 'bismika' ), sprintf( 'Deleted for good: %1$d templates and revisions, %2$d fields, %3$d settings', $posts, $meta, count( $names ) ) );
 		}
 	}
 

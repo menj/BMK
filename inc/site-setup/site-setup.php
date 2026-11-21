@@ -15,14 +15,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '5';
+const BISMIKA_SETUP_VERSION = '6';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
-	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'images', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'redirects' ),
-	'2' => array( 'permalinks', 'spam', 'absorbed', 'tag_case', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'redirects' ),
-	'3' => array( 'spam', 'absorbed', 'tag_case', 'revisions', 'dates', 'abstracts', 'staging' ),
-	'4' => array( 'staging' ),
+	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'images', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
+	'2' => array( 'permalinks', 'spam', 'absorbed', 'tag_case', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
+	'3' => array( 'spam', 'absorbed', 'tag_case', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper' ),
+	'4' => array( 'staging', 'newspaper' ),
+	'5' => array( 'newspaper' ),
 );
 
 require __DIR__ . '/data.php';

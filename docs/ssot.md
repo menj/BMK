@@ -842,6 +842,15 @@ under ABSPATH. Only tables starting with that prefix go; the clone's entry
 leaves `wpstg_staging_sites` (journaled). Dropped tables are not
 journaled.
 
+## 9u. Newspaper theme leftovers (3.0.1)
+
+Step `newspaper` (after `staging`), skipped while Newspaper is the
+template or stylesheet. Deletes for good, by direct query: posts of type
+`tdb_templates` and their revisions, with their fields and term links;
+post fields `tdc_%`, `tdb_%`, `td_mega_menu_%`, `td_post_theme_settings`,
+`td_page`, `td_homepage_loop`; options matching `^td_[0-9]+(_|$)`,
+`td_live_css_local_storage`, `theme_mods_Newspaper`. Not journaled.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).
