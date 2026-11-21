@@ -43,6 +43,7 @@ require BISMIKA_DIR . '/inc/arabic-fonts.php';      // Qur'an and hadith blocks 
 require BISMIKA_DIR . '/inc/shortcodes.php';        // pullquote, polemical, bismika_ad.
 require BISMIKA_DIR . '/inc/glossary-linker.php';   // Opt-in glossary linking.
 require BISMIKA_DIR . '/inc/ads.php';               // Fixed AdSense slots.
+require BISMIKA_DIR . '/inc/schema.php';            // schema.org graph, with or without Rank Math (3.0.1).
 require BISMIKA_DIR . '/inc/head.php';              // Analytics, canonical, meta description, Open Graph.
 
 /* Block theme integration (3.0.0) */
