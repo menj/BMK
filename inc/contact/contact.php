@@ -15,7 +15,12 @@
  *     stored in plain form);
  *   - no file uploads, no HTML: every field is plain text, the email is
  *     plain text, and links in the message are counted (more than three is
- *     refused as spam).
+ *     refused as spam);
+ *   - Akismet, when its plugin is active with a key: each message is
+ *     checked like a comment (type contact-form). Spam is kept under
+ *     Messages, Spam, and not emailed; Akismet's "discard" answer drops it.
+ *     "Not spam" and "Spam" on a message teach Akismet and, for "Not spam",
+ *     email it on. The sender is shown the same thanks either way.
  *
  * Placing it: the [contact_form] shortcode, or the Contact Form block.
  * [pirate_forms] and [contact-form-7 …] already in articles and pages show
@@ -51,6 +56,46 @@ function bismika_contact_token( $time = null ) {
 function bismika_contact_ip_key() {
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 	return 'bismika_cf_' . substr( hash_hmac( 'sha256', $ip, wp_salt( 'auth' ) ), 0, 24 );
+}
+
+/** Whether messages are checked with Akismet (plugin active, key set, option on). */
+function bismika_contact_akismet_ready() {
+	return bismika_opt( 'bismika_contact_akismet' ) && class_exists( 'Akismet' ) && is_callable( array( 'Akismet', 'get_api_key' ) ) && Akismet::get_api_key();
+}
+
+/**
+ * Ask Akismet about a message, or teach it.
+ *
+ * @param array  $args   Akismet fields (comment_author, comment_content …).
+ * @param string $action comment-check, submit-spam or submit-ham.
+ * @return string spam, discard, ham, or unchecked (Akismet unreachable).
+ */
+function bismika_contact_akismet( array $args, $action = 'comment-check' ) {
+	if ( ! bismika_contact_akismet_ready() ) {
+		return 'unchecked';
+	}
+	$args = array_merge(
+		array(
+			'blog'         => get_option( 'home' ),
+			'blog_lang'    => get_locale(),
+			'blog_charset' => get_option( 'blog_charset' ),
+			'comment_type' => 'contact-form',
+		),
+		$args
+	);
+	$args     = apply_filters( 'akismet_request_args', $args, $action );
+	$response = Akismet::http_post( Akismet::build_query( $args ), $action );
+	if ( 'comment-check' !== $action ) {
+		return 'ham';
+	}
+	if ( empty( $response[1] ) || ! in_array( $response[1], array( 'true', 'false' ), true ) ) {
+		return 'unchecked';
+	}
+	if ( 'true' === $response[1] ) {
+		$tip = isset( $response[0]['x-akismet-pro-tip'] ) ? $response[0]['x-akismet-pro-tip'] : '';
+		return 'discard' === $tip ? 'discard' : 'spam';
+	}
+	return 'ham';
 }
 
 /* Messages: a private content type the editor reads in the admin. */
@@ -150,6 +195,25 @@ add_action( 'template_redirect', static function () {
 		$topic = $topics[0];
 	}
 
+	/* Akismet. The fields it needs are kept with the message so "Not spam" can teach it later. */
+	$akismet_args = array(
+		'user_ip'              => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+		'user_agent'           => isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 255 ) : '',
+		'referrer'             => isset( $_SERVER['HTTP_REFERER'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '',
+		'permalink'            => $back,
+		'comment_author'       => $name,
+		'comment_author_email' => $email,
+		'comment_author_url'   => $link,
+		'comment_content'      => $message,
+		'comment_date_gmt'     => gmdate( 'c' ),
+	);
+	$verdict = bismika_contact_akismet( $akismet_args );
+	if ( 'discard' === $verdict ) {
+		set_transient( $key, $sent + 1, 10 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( add_query_arg( 'sent', '1', $back ) . '#contact-form' );
+		exit;
+	}
+
 	$site    = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 	$subject = sprintf( '[%1$s] %2$s: %3$s', $site, $topic ? $topic : __( 'Message', 'bismika' ), $name );
 	$body    = implode( "\n", array_filter( array(
@@ -169,9 +233,9 @@ add_action( 'template_redirect', static function () {
 		return null !== $l;
 	} ) );
 	$headers = array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . str_replace( array( "\r", "\n", '<', '>' ), '', $name ) . ' <' . $email . '>' );
-	$mailed  = wp_mail( bismika_contact_to(), $subject, $body, $headers );
+	$mailed  = 'spam' === $verdict ? false : wp_mail( bismika_contact_to(), $subject, $body, $headers );
 
-	if ( bismika_opt( 'bismika_contact_store' ) ) {
+	if ( bismika_opt( 'bismika_contact_store' ) || 'spam' === $verdict ) {
 		$id = wp_insert_post( wp_slash( array(
 			'post_type'    => BISMIKA_MSG,
 			'post_status'  => 'private',
@@ -181,6 +245,11 @@ add_action( 'template_redirect', static function () {
 		if ( $id && ! is_wp_error( $id ) ) {
 			update_post_meta( $id, '_bismika_msg_email', $email );
 			update_post_meta( $id, '_bismika_msg_mailed', $mailed ? '1' : '0' );
+			update_post_meta( $id, '_bismika_msg_akismet', $verdict );
+			update_post_meta( $id, '_bismika_msg_mail', array( 'subject' => $subject, 'headers' => $headers ) );
+			if ( 'unchecked' !== $verdict ) {
+				update_post_meta( $id, '_bismika_msg_akismet_args', $akismet_args );
+			}
 		}
 	} elseif ( ! $mailed ) {
 		$fail( 'mail' );
@@ -297,14 +366,71 @@ add_action( 'init', static function () {
 	}
 } );
 
+/* Messages list: spam is kept apart (Messages, Spam). */
+add_action( 'pre_get_posts', static function ( $q ) {
+	if ( ! is_admin() || ! $q->is_main_query() || BISMIKA_MSG !== $q->get( 'post_type' ) ) {
+		return;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$spam = ! empty( $_GET['bm_spam'] );
+	$q->set( 'meta_query', array( $spam
+		? array( 'key' => '_bismika_msg_akismet', 'value' => 'spam' )
+		: array( 'relation' => 'OR', array( 'key' => '_bismika_msg_akismet', 'compare' => 'NOT EXISTS' ), array( 'key' => '_bismika_msg_akismet', 'value' => 'spam', 'compare' => '!=' ) ) ) );
+} );
+
+add_filter( 'views_edit-' . BISMIKA_MSG, static function ( $views ) {
+	$n = count( get_posts( array( 'post_type' => BISMIKA_MSG, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => '_bismika_msg_akismet', 'meta_value' => 'spam' ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$on = ! empty( $_GET['bm_spam'] );
+	/* translators: %s: number of messages */
+	$views['bm_spam'] = '<a href="' . esc_url( add_query_arg( array( 'post_type' => BISMIKA_MSG, 'bm_spam' => 1 ), admin_url( 'edit.php' ) ) ) . '"' . ( $on ? ' class="current" aria-current="page"' : '' ) . '>' . sprintf( esc_html__( 'Spam %s', 'bismika' ), '<span class="count">(' . (int) $n . ')</span>' ) . '</a>';
+	return $views;
+} );
+
+add_filter( 'post_row_actions', static function ( $actions, $post ) {
+	if ( BISMIKA_MSG !== $post->post_type || ! current_user_can( 'edit_post', $post->ID ) ) {
+		return $actions;
+	}
+	$spam = 'spam' === get_post_meta( $post->ID, '_bismika_msg_akismet', true );
+	$url  = wp_nonce_url( add_query_arg( array( 'action' => 'bismika_msg_mark', 'id' => $post->ID, 'as' => $spam ? 'ham' : 'spam' ), admin_url( 'admin-post.php' ) ), 'bismika_msg_mark_' . $post->ID );
+	$actions['bm_mark'] = '<a href="' . esc_url( $url ) . '">' . ( $spam ? esc_html__( 'Not spam: email it to me', 'bismika' ) : esc_html__( 'Spam', 'bismika' ) ) . '</a>';
+	return $actions;
+}, 10, 2 );
+
+/* "Not spam" or "Spam": tell Akismet, and email a message that was held back. */
+add_action( 'admin_post_bismika_msg_mark', static function () {
+	$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+	$as = isset( $_GET['as'] ) && 'ham' === $_GET['as'] ? 'ham' : 'spam';
+	check_admin_referer( 'bismika_msg_mark_' . $id );
+	if ( ! $id || BISMIKA_MSG !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
+		wp_die( esc_html__( 'You cannot change this message.', 'bismika' ) );
+	}
+	$args = get_post_meta( $id, '_bismika_msg_akismet_args', true );
+	if ( is_array( $args ) ) {
+		bismika_contact_akismet( $args, 'ham' === $as ? 'submit-ham' : 'submit-spam' );
+	}
+	update_post_meta( $id, '_bismika_msg_akismet', $as );
+	if ( 'ham' === $as && ! get_post_meta( $id, '_bismika_msg_mailed', true ) ) {
+		$mail = (array) get_post_meta( $id, '_bismika_msg_mail', true );
+		$sent = wp_mail( bismika_contact_to(), (string) ( $mail['subject'] ?? get_the_title( $id ) ), (string) get_post_field( 'post_content', $id ), (array) ( $mail['headers'] ?? array() ) );
+		update_post_meta( $id, '_bismika_msg_mailed', $sent ? '1' : '0' );
+	}
+	wp_safe_redirect( add_query_arg( array( 'post_type' => BISMIKA_MSG ), admin_url( 'edit.php' ) ) );
+	exit;
+} );
+
 /* Messages list: sender and whether the email went. */
 add_filter( 'manage_' . BISMIKA_MSG . '_posts_columns', static function ( $cols ) {
-	return array( 'cb' => $cols['cb'] ?? '', 'title' => __( 'From', 'bismika' ), 'bismika_email' => __( 'Email', 'bismika' ), 'bismika_mailed' => __( 'Emailed to you', 'bismika' ), 'date' => __( 'Received', 'bismika' ) );
+	return array( 'cb' => $cols['cb'] ?? '', 'title' => __( 'From', 'bismika' ), 'bismika_email' => __( 'Email', 'bismika' ), 'bismika_akismet' => __( 'Akismet', 'bismika' ), 'bismika_mailed' => __( 'Emailed to you', 'bismika' ), 'date' => __( 'Received', 'bismika' ) );
 } );
 add_action( 'manage_' . BISMIKA_MSG . '_posts_custom_column', static function ( $col, $id ) {
 	if ( 'bismika_email' === $col ) {
 		$e = (string) get_post_meta( $id, '_bismika_msg_email', true );
 		echo '<a href="mailto:' . esc_attr( $e ) . '">' . esc_html( $e ) . '</a>';
+	} elseif ( 'bismika_akismet' === $col ) {
+		$v     = (string) get_post_meta( $id, '_bismika_msg_akismet', true );
+		$label = array( 'spam' => __( 'Spam', 'bismika' ), 'ham' => __( 'Clear', 'bismika' ), 'unchecked' => __( 'Not checked', 'bismika' ) );
+		echo esc_html( $label[ $v ] ?? '—' );
 	} elseif ( 'bismika_mailed' === $col ) {
 		echo get_post_meta( $id, '_bismika_msg_mailed', true ) ? esc_html__( 'Yes', 'bismika' ) : '<span style="color:#b32d2e">' . esc_html__( 'No: check the site’s email', 'bismika' ) . '</span>';
 	}

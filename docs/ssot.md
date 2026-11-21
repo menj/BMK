@@ -610,6 +610,17 @@ seconds or over a day; stands in for a nonce, which page caches would
 break), three messages per ten minutes per hashed address, at most three
 links. Pages with the form send no-cache headers.
 
+Akismet (`bismika_contact_akismet`, on): the theme does not bundle
+Akismet; when the Akismet plugin is active with a key, each message goes
+to Akismet's `comment-check` as `comment_type` `contact-form`, through
+`Akismet::http_post()` and the `akismet_request_args` filter, like a
+comment. Spam is stored with `_bismika_msg_akismet` = spam and not
+emailed (Messages, Spam view); a `discard` pro-tip drops it unstored;
+Akismet unreachable counts as unchecked and the message goes through.
+Row actions "Not spam: email it to me" (submit-ham, then emails it) and
+"Spam" (submit-spam) use the fields kept in `_bismika_msg_akismet_args`.
+The sender sees the same thanks in every case.
+
 Messages: private content type `bismika_message` (menu Messages, no "Add
 New"), meta `_bismika_msg_email`, `_bismika_msg_mailed`; deleted after
 `bismika_contact_keep` days by the daily `bismika_contact_purge` event.
