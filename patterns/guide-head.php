@@ -12,7 +12,6 @@ $stats = bismika_stats();
 $tiles = array(
 	array( number_format_i18n( $stats['articles'] ), __( 'Articles', 'bismika' ) ),
 	array( number_format_i18n( $stats['subjects'] ), __( 'Main subjects', 'bismika' ) ),
-	array( (string) bismika_founded_year(), __( 'First response', 'bismika' ) ),
 );
 ?>
 <!-- wp:group {"className":"bismika-guide-head","layout":{"type":"default"}} -->

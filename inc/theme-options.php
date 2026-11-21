@@ -79,12 +79,12 @@ function bismika_option_fields() {
 	$f['bismika_support_url']        = array( 'general', __( 'Masthead and footer', 'bismika' ), 'url', __( 'DONATE button link', 'bismika' ), 'https://www.paypal.com/paypalme/menj', __( 'Leave empty to hide the DONATE buttons.', 'bismika' ) );
 	$f['bismika_seasonal_icon']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'select', __( 'Seasonal icon beside the site name', 'bismika' ), '', '', array( '' => __( 'None', 'bismika' ), 'ramadan' => __( 'Ramadan lantern', 'bismika' ), 'eid-fitri' => __( 'Eid al-Fitr', 'bismika' ), 'hijri' => __( 'Hijri New Year', 'bismika' ) ) );
 	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses To Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi and Robert Spencer, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
-	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; 2003&ndash;' . gmdate( 'Y' ) . ' Muslim Responses To Anti-Islam Polemics, all rights reserved.', '' );
+	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; Muslim Responses To Anti-Islam Polemics, all rights reserved.', '' );
 	$f['bismika_editor_name']        = array( 'general', __( 'The editor', 'bismika' ), 'text', __( 'Editor’s name', 'bismika' ), 'Mohd Elfie Nieshaem Juferi', __( 'Shown on the home page editor card.', 'bismika' ) );
 	$f['bismika_editor_site']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( 'Editor’s website', 'bismika' ), 'https://themuslimapologist.online', __( 'The Muslim Apologist. Linked from the home page and named in the structured data.', 'bismika' ) );
 	$f['bismika_editor_text']        = array( 'general', __( 'The editor', 'bismika' ), 'textarea', __( 'Editor card text', 'bismika' ), 'Every response on this site passes through my desk. If you have met a claim we have not yet answered, write to me.', '' );
 	$f['bismika_contact_url']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( '“Write to the Editor” link', 'bismika' ), '', __( 'Leave empty to use the Contact page.', 'bismika' ) );
-	$f['bismika_founded_year']       = array( 'general', __( 'The editor', 'bismika' ), 'number', __( 'Year of the first response', 'bismika' ), 2003, __( 'Used in the guide headers and the search panel.', 'bismika' ), array( 1990, 2100 ) );
+	$f['bismika_founded_year']       = array( 'general', __( 'The editor', 'bismika' ), 'number', __( 'Year of the first response', 'bismika' ), 2003, __( 'Given to search engines only (structured data); not shown on the site.', 'bismika' ), array( 1990, 2100 ) );
 
 	/* Homepage */
 	$f['bismika_count_opinions']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Opinions: cards beside the hero', 'bismika' ), 3, '', array( 1, 6 ) );
@@ -339,16 +339,16 @@ function bismika_option_fields() {
 	$f['bismika_notice_htaccess'] = array( 'notices', $np, 'checkbox', __( 'Use them for errors the web server answers itself (400, 401, 403, 500, 502, 503)', 'bismika' ), 1, __( 'Adds ErrorDocument lines to .htaccess, between “Bismika notice pages” markers. Apache and LiteSpeed only.', 'bismika' ) );
 	$mm = __( 'Maintenance mode', 'bismika' );
 	$f['bismika_maint_on']    = array( 'notices', $mm, 'checkbox', __( 'Show visitors the maintenance page', 'bismika' ), 0, __( 'Signed-in editors keep seeing the site. Search engines receive 503 with Retry-After, so rankings hold. WordPress shows the same page during its own updates.', 'bismika' ) );
-	$f['bismika_maint_title'] = array( 'notices', $mm, 'text', __( 'Heading', 'bismika' ), 'Back after three days, at most', '' );
-	$f['bismika_maint_text']  = array( 'notices', $mm, 'textarea', __( 'Message', 'bismika' ), 'Bismika Allahuma is closed for scheduled work. We hear three days is the traditional interval for a comeback, and we intend to beat it. Every response will be back where you left it, with its footnotes intact.', '' );
+	$f['bismika_maint_title'] = array( 'notices', $mm, 'text', __( 'Heading', 'bismika' ), 'Closed for scheduled work', '' );
+	$f['bismika_maint_text']  = array( 'notices', $mm, 'textarea', __( 'Message', 'bismika' ), 'Bismika Allahuma is closed for scheduled work. Every response will be back where you left it shortly.', '' );
 	$f['bismika_maint_when']  = array( 'notices', $mm, 'text', __( 'Expected return', 'bismika' ), 'We expect to reopen within the hour.', __( 'Leave empty to hide.', 'bismika' ) );
 	$nw = __( 'Wording', 'bismika' );
-	$f['bismika_notice_404_title'] = array( 'notices', $nw, 'text', __( '404: heading', 'bismika' ), 'Lost, like the original Gospels', '' );
-	$f['bismika_notice_404_text']  = array( 'notices', $nw, 'textarea', __( '404: message', 'bismika' ), 'No original manuscript of any Gospel survives, and neither does this page. Unlike the Gospels, our archive has an index: search it, or start from the newest responses below.', '' );
-	$f['bismika_notice_500_title'] = array( 'notices', $nw, 'text', __( '500: heading', 'bismika' ), 'An error, and we admit it', '' );
-	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page broke while it was being built. Unlike David Wood, we own our mistakes the moment they happen: this one is recorded under the reference below. Try again in a moment.', '' );
+	$f['bismika_notice_404_title'] = array( 'notices', $nw, 'text', __( '404: heading', 'bismika' ), 'This page could not be found', '' );
+	$f['bismika_notice_404_text']  = array( 'notices', $nw, 'textarea', __( '404: message', 'bismika' ), 'The address may have changed or been mistyped. Search the archive below, or start from the newest responses.', '' );
+	$f['bismika_notice_500_title'] = array( 'notices', $nw, 'text', __( '500: heading', 'bismika' ), 'Something went wrong', '' );
+	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page could not be built. The fault is recorded under the reference below. Please try again in a moment.', '' );
 	$f['bismika_notice_db_title']  = array( 'notices', $nw, 'text', __( 'Database outage: heading', 'bismika' ), 'The archive is out of reach', '' );
-	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. The sources are missing for now, which makes this page read like a Jihad Watch article, except that ours will be back. Please try again in a few minutes.', '' );
+	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. Please try again in a few minutes.', '' );
 
 	/* Advanced */
 	$f['bismika_show_mywot']        = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Show the MyWOT trust badge', 'bismika' ), 1, '' );
@@ -706,3 +706,33 @@ add_filter( 'theme_mod_bismika_social_youtube', static function ( $url ) {
 	$host = (string) wp_parse_url( (string) $url, PHP_URL_HOST );
 	return preg_match( '/(^|\.)themuslimapologist\.online$/i', $host ) ? 'https://www.youtube.com/c/TheMuslimApologist' : $url;
 } );
+
+/*
+ * The site's founding years are not shown (3.0.1): a copyright line saved
+ * with a year range ("© 2003–2026 …") reads without it.
+ */
+add_filter( 'theme_mod_bismika_copyright', static function ( $text ) {
+	return preg_replace( '/(&copy;|©)\s*(?:(?:19|20)\d{2}\s*(?:&ndash;|&#8211;|–|-)\s*)?(?:19|20)\d{2}\s*/u', '$1 ', (string) $text );
+} );
+
+/*
+ * The notice pages speak plainly (3.0.1): a heading or message still
+ * holding an earlier build's wording reads as the current wording.
+ */
+foreach ( array(
+	'bismika_maint_title' => 'Back after three days, at most',
+	'bismika_maint_text' => 'Bismika Allahuma is closed for scheduled work. We hear three days is the traditional interval for a comeback, and we intend to beat it. Every response will be back where you left it, with its footnotes intact.',
+	'bismika_notice_404_title' => 'Lost, like the original Gospels',
+	'bismika_notice_404_text' => 'No original manuscript of any Gospel survives, and neither does this page. Unlike the Gospels, our archive has an index: search it, or start from the newest responses below.',
+	'bismika_notice_500_title' => 'An error, and we admit it',
+	'bismika_notice_500_text' => 'The page broke while it was being built. Unlike David Wood, we own our mistakes the moment they happen: this one is recorded under the reference below. Try again in a moment.',
+	'bismika_notice_db_text' => 'Our server cannot reach the database that holds the articles. The sources are missing for now, which makes this page read like a Jihad Watch article, except that ours will be back. Please try again in a few minutes.',
+	) as $bismika_mod => $bismika_old ) {
+	add_filter( 'theme_mod_' . $bismika_mod, static function ( $value ) use ( $bismika_mod, $bismika_old ) {
+		if ( (string) $value !== $bismika_old ) {
+			return $value;
+		}
+		$fields = bismika_option_fields();
+		return isset( $fields[ $bismika_mod ] ) ? $fields[ $bismika_mod ][4] : $value;
+	} );
+}

@@ -55,12 +55,12 @@ function bismika_notice_text( $code ) {
 	$write   = array( __( 'Write to the editor', 'bismika' ), $contact, false );
 
 	$d = array(
-		'400' => array( __( 'Request not understood', 'bismika' ), __( 'Garbled beyond recovery', 'bismika' ), __( 'The server could not make sense of this request. We have read Answering Islam for twenty years, so that is quite an achievement. Check the address, or begin again from the front page.', 'bismika' ), array( array( __( 'Return to the front page', 'bismika' ), $home, true ), $write ), false, false ),
-		'401' => array( __( 'Sign-in required', 'bismika' ), __( 'Invitation only, like Nicaea', 'bismika' ), __( 'This room is open only to the editors of Bismika Allahuma. Unlike the bishops of 325, we publish every decision we reach, and every response on this site remains free to read.', 'bismika' ), array( array( __( 'Return to the front page', 'bismika' ), $home, true ), $write ), false, false ),
-		'403' => array( __( 'Access refused', 'bismika' ), __( 'Shouting will not open this door', 'bismika' ), __( 'Our security rules stopped this request. Sam Shamoun has tested the shouting method on our arguments for years, with the same result. If a link on our own site brought you here, tell the editor and we will put it right.', 'bismika' ), array( array( __( 'Return to the front page', 'bismika' ), $home, true ), $write ), false, false ),
+		'400' => array( __( 'Request not understood', 'bismika' ), __( 'This request could not be read', 'bismika' ), __( 'The server could not make sense of this request. Check the address, or begin again from the front page.', 'bismika' ), array( array( __( 'Return to the front page', 'bismika' ), $home, true ), $write ), false, false ),
+		'401' => array( __( 'Sign-in required', 'bismika' ), __( 'Editors only', 'bismika' ), __( 'This part of the site is open only to the editors of Bismika Allahuma. Every published response remains free to read.', 'bismika' ), array( array( __( 'Return to the front page', 'bismika' ), $home, true ), $write ), false, false ),
+		'403' => array( __( 'Access refused', 'bismika' ), __( 'This request was refused', 'bismika' ), __( 'Our security rules stopped this request. If a link on our own site brought you here, tell the editor and we will put it right.', 'bismika' ), array( array( __( 'Return to the front page', 'bismika' ), $home, true ), $write ), false, false ),
 		'404' => array( __( 'Missing page', 'bismika' ), (string) bismika_opt( 'bismika_notice_404_title' ), (string) bismika_opt( 'bismika_notice_404_text' ), array( array( __( 'Return to the front page', 'bismika' ), $home, true ), array( __( 'New here? Start Here', 'bismika' ), function_exists( 'bismika_page_url' ) && bismika_page_url( 'start-here' ) ? bismika_page_url( 'start-here' ) : $home, false ) ), false, true ),
 		'500' => array( __( 'Server error', 'bismika' ), (string) bismika_opt( 'bismika_notice_500_title' ), (string) bismika_opt( 'bismika_notice_500_text' ), array( $retry, $go_home ), true, false ),
-		'502' => array( __( 'Server error', 'bismika' ), __( 'Still waiting for the return', 'bismika' ), __( 'The part of the server that builds our pages has gone quiet. Christians have waited two thousand years for a promised return within their generation; this one usually takes a minute or two. Please try again shortly.', 'bismika' ), array( $retry, $go_home ), false, false ),
+		'502' => array( __( 'Server error', 'bismika' ), __( 'The server is not responding', 'bismika' ), __( 'The part of the server that builds our pages has stopped answering. This usually passes within a minute or two. Please try again shortly.', 'bismika' ), array( $retry, $go_home ), false, false ),
 		'503' => array( __( 'Scheduled maintenance', 'bismika' ), (string) bismika_opt( 'bismika_maint_title' ), (string) bismika_opt( 'bismika_maint_text' ), array( $retry ), false, false ),
 		'db'  => array( __( 'Archive unavailable', 'bismika' ), (string) bismika_opt( 'bismika_notice_db_title' ), (string) bismika_opt( 'bismika_notice_db_text' ), array( $retry ), true, false ),
 	);
@@ -103,52 +103,8 @@ function bismika_notice_text( $code ) {
  * @return array<int, array{0:string,1:string}>
  */
 function bismika_notice_quips( $code ) {
-	$q = array(
-		'400' => array(
-			array( __( 'This request reads like Ali Sina’s Arabic', 'bismika' ), __( 'The server could not parse a single word of it. Check the address, or begin again from the front page.', 'bismika' ) ),
-			array( __( 'Edited by Jochen Katz', 'bismika' ), __( 'This request arrived so mangled that we assumed it had passed through the Answering Islam editorial desk. Check the address and try again.', 'bismika' ) ),
-			array( __( 'Lost in translation', 'bismika' ), __( 'Somewhere between the link and the server, the meaning slipped, much as it did between Aramaic, Greek and the King James. Check the address and try again.', 'bismika' ) ),
-		),
-		'401' => array(
-			array( __( 'Closed, like the canon', 'bismika' ), __( 'Some books were voted out of the Bible by councils. This page is simply locked to the editors, and every published response remains free to read.', 'bismika' ) ),
-			array( __( 'Clergy only', 'bismika' ), __( 'For a thousand years the Church kept scripture from the laity. We keep only this back room from you, and the whole archive stays open.', 'bismika' ) ),
-		),
-		'403' => array(
-			array( __( 'Quoted out of context', 'bismika' ), __( 'Robert Spencer’s quotations of the Qur’an have a habit of stopping one verse too early. Our firewall stopped this request at the first line. If our own link brought you here, tell the editor.', 'bismika' ) ),
-			array( __( 'Volume is no password', 'bismika' ), __( 'Sam Shamoun has spent years treating volume as an argument. Our firewall is unmoved by either. If a link on our own site brought you here, tell the editor.', 'bismika' ) ),
-			array( __( 'Excommunicated, briefly', 'bismika' ), __( 'Our security rules turned this request away. Unlike a council anathema, it lapses on its own. If a link on our site brought you here, tell the editor.', 'bismika' ) ),
-		),
-		'404' => array(
-			array( __( 'Three persons, still no page', 'bismika' ), __( 'We searched the Father, the Son and the Holy Spirit, and the page is in none of them. Try the search box below, which is only one.', 'bismika' ) ),
-			array( __( 'Missing, like the ending of Mark', 'bismika' ), __( 'Mark’s Gospel lost its last verses, and later scribes wrote new ones for it. We prefer to tell you plainly that this page is gone. Search the archive instead.', 'bismika' ) ),
-			array( __( 'You sought a page and found nothing', 'bismika' ), __( 'Nabeel Qureshi went seeking one thing and announced he had found another. Your search at least ends honestly. Try the search box below, which finds what you actually typed.', 'bismika' ) ),
-			array( __( 'Silas could not find it either', 'bismika' ), __( 'Silas wrote about the Prophet for years under a name no one can verify. This page has a perfectly good address and still cannot be found. Search the archive below.', 'bismika' ) ),
-			array( __( 'Never met, still quoted', 'bismika' ), __( 'Paul never met Jesus in the flesh, yet he wrote most of the letters that define Christianity. This page never existed, yet someone linked to it. Search the archive below.', 'bismika' ) ),
-			array( __( 'Gone the way of the Comma Johanneum', 'bismika' ), __( 'The Church kept that verse for centuries before conceding no apostle wrote it. We concede at once that this page does not exist. The search box is below.', 'bismika' ) ),
-		),
-		'500' => array(
-			array( __( 'A contradiction in our code', 'bismika' ), __( 'Unlike the two genealogies of Jesus, this one we will fix instead of harmonising. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
-			array( __( 'Calmer than a Shamoun livestream', 'bismika' ), __( 'Our server failed, though it kept its temper, which puts it ahead of Sam Shamoun on most evenings. The fault is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
-			array( __( 'No inherited sin here', 'bismika' ), __( 'We hold that no fault passes from father to son, so this error ends with this page. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
-			array( __( 'A conversion story with gaps', 'bismika' ), __( 'This page broke halfway through its own narrative, like the “ex-Muslim” memoir that learned its Islam in an Ahmadi household and sold it to evangelicals as Sunni orthodoxy. Recorded under the reference below. Try again in a moment.', 'bismika' ) ),
-			array( __( 'A fall on the Damascus road', 'bismika' ), __( 'Paul fell to the ground in a blinding light and rose preaching a gospel the disciples never taught. Our server fell too, and it will rise with nothing new. Recorded under the reference below. Try again in a moment.', 'bismika' ) ),
-		),
-		'502' => array(
-			array( __( 'Running on Paul’s timetable', 'bismika' ), __( 'Paul expected to be alive at the return. Our server expects to answer within a minute or two, and its record is better. Please try again shortly.', 'bismika' ) ),
-			array( __( 'Waiting on Answering Islam’s corrections', 'bismika' ), __( 'Jochen Katz has had decades to correct the errors we documented, and the wait goes on. Our server needs only a minute or two. Please try again shortly.', 'bismika' ) ),
-			array( __( 'Silence from on high', 'bismika' ), __( 'The server that builds our pages has stopped answering, like a prayer to the third person of the Trinity. Please try again shortly.', 'bismika' ) ),
-		),
-		'503' => array(
-			array( __( 'Closed for revision', 'bismika' ), __( 'The Bible passed through centuries of revision by committee. Ours takes an hour, and we will show you every change we made.', 'bismika' ) ),
-			array( __( 'Back soon, no dreams required', 'bismika' ), __( 'Nabeel Qureshi waited on dreams to settle his faith. We settled on a time instead: the site reopens within the hour, with every response where you left it.', 'bismika' ) ),
-			array( __( 'Gone to the upper room', 'bismika' ), __( 'The editors have withdrawn to work on the site. No miracles are required, only a little time. Every response will be back where you left it.', 'bismika' ) ),
-		),
-		'db'  => array(
-			array( __( 'The manuscripts are unavailable', 'bismika' ), __( 'Our database is out of reach for now. Unlike the autographs of the New Testament, it will turn up again. Please try again in a few minutes.', 'bismika' ) ),
-			array( __( 'Harder to find than Silas', 'bismika' ), __( 'Our database is as hard to locate as the man behind the name Silas. Unlike him, it will turn up in a few minutes. Please try again shortly.', 'bismika' ) ),
-			array( __( 'Sources temporarily missing', 'bismika' ), __( 'David Wood manages this on purpose. We managed it by accident, and our sources will be back in a few minutes. Please try again shortly.', 'bismika' ) ),
-		),
-	);
+	/* 3.0.1: the notices speak plainly, with one message each; the filter stays for additions. */
+	$q = array();
 	return (array) apply_filters( 'bismika_notice_quips', $q[ $code ] ?? array(), $code );
 }
 

@@ -39,3 +39,18 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		}
 	}, array( 'shortdesc' => 'Build the reader guide pages and starter tags.' ) );
 }
+
+/*
+ * Guide pages built before 3.0.1 kept the site's age in their summaries
+ * ("since 2003", "More than twenty years of responses"); they read
+ * without it.
+ */
+add_filter( 'get_the_excerpt', static function ( $text, $post = null ) {
+	$post = get_post( $post );
+	if ( ! $post || 'page' !== $post->post_type || ! in_array( $post->post_name, array( 'for-muslims', 'for-christians', 'for-researchers' ), true ) ) {
+		return $text;
+	}
+	$text = preg_replace( '/\s+since\s+(?:19|20)\d{2}(?=[.,;])/', '', (string) $text );
+	$text = str_replace( 'has answered the claims made against Islam.', 'answers the claims made against Islam.', $text );
+	return str_replace( 'More than twenty years of responses are open to you.', 'The whole archive is open to you.', $text );
+}, 20, 2 );

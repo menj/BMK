@@ -1,0 +1,149 @@
+/**
+ * assets/css/login.css: the sign-in screen (3.0.1).
+ * Colours come from the active scheme (inc/login.php sets the variables).
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.1
+ */
+
+body.login {
+	background: var(--bm-light) var(--bm-bg) repeat;
+	color: var(--bm-text);
+	font-family: Montserrat, Arial, sans-serif;
+}
+
+body.login::before {
+	content: "";
+	position: fixed;
+	inset: 0 0 auto;
+	height: 6px;
+	background: var(--bm-accent);
+}
+
+#login {
+	width: min(380px, calc(100vw - 32px));
+	padding: 7vh 0 32px;
+}
+
+.login h1 a {
+	width: 112px;
+	height: 112px;
+	margin: 0 auto 8px;
+	background: var(--bm-logo) center / contain no-repeat;
+}
+
+.login h1::after {
+	content: "Bismika Allahuma";
+	display: block;
+	margin-bottom: 22px;
+	font-family: "Bell MT", Georgia, serif;
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.1;
+	text-align: center;
+	color: var(--bm-navy);
+}
+
+.login form {
+	margin-top: 0;
+	padding: 28px 28px 30px;
+	border: 0;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 14px 40px rgba(21, 39, 76, .12);
+}
+
+.login label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bm-navy);
+}
+
+.login form .input,
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+	min-height: 46px;
+	padding: 6px 14px;
+	border: 1px solid #cfd6e4;
+	border-radius: 999px;
+	background: #fff;
+	font-size: 16px;
+	box-shadow: none;
+}
+
+.login form .input:focus,
+.login input:focus {
+	border-color: var(--bm-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--bm-accent) 22%, transparent);
+	outline: 0;
+}
+
+.login .button.wp-hide-pw {
+	min-height: 44px;
+	border-radius: 999px;
+	color: var(--bm-accent);
+}
+
+.login .button.wp-hide-pw:focus {
+	border-color: var(--bm-accent);
+	box-shadow: 0 0 0 2px var(--bm-accent);
+}
+
+.wp-core-ui .button-primary {
+	min-height: 44px;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--bm-navy);
+	font-family: Montserrat, Arial, sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+	background: var(--bm-accent);
+	box-shadow: none;
+}
+
+.login #nav,
+.login #backtoblog {
+	padding: 0 4px;
+	text-align: center;
+	font-size: 13px;
+}
+
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-link {
+	color: var(--bm-navy);
+	text-decoration-color: var(--bm-accent);
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover {
+	color: var(--bm-accent);
+}
+
+.login .message,
+.login .notice,
+.login #login_error {
+	border-left-color: var(--bm-accent);
+	border-radius: 10px;
+	box-shadow: none;
+}
+
+.login #login_error {
+	border-left-color: var(--bm-red);
+}
+
+@media (max-width: 480px) {
+	#login { padding-top: 32px; }
+	.login form { padding: 22px 18px 24px; }
+	.login h1::after { font-size: 26px; }
+}

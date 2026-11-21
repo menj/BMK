@@ -38,7 +38,7 @@ $portrait = get_theme_file_uri( 'assets/images/editor-portrait.webp' );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-start","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-start">
-<?php echo bismika_p_head( '', __( 'New Here? Start Here.', 'bismika' ), sprintf( /* translators: %d: years */ __( '%d years of responses is a lot to take in. Pick the path that fits you.', 'bismika' ), (int) gmdate( 'Y' ) - bismika_founded_year() )); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo bismika_p_head( '', __( 'New Here? Start Here.', 'bismika' ), __( 'The archive is large. Pick the path that fits you.', 'bismika' )); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-start__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-start__grid">
 <?php foreach ( $paths as $path ) : $guide = bismika_page_url( $path['page'] ); ?>
@@ -53,7 +53,7 @@ if ( $path['tag'] && get_term_by( 'slug', $path['tag'], 'post_tag' ) ) {
 } elseif ( ! $path['tag'] ) {
 	?>
 <!-- wp:list {"className":"bismika-path__list bismika-path__static"} -->
-<ul class="wp-block-list bismika-path__list bismika-path__static"><!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" class="bismika-search-link"><?php esc_html_e( 'Search by claim, verse or critic', 'bismika' ); ?></a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="<?php echo esc_url( $guide ? $guide . '#browse-by-year' : home_url( '/' ) ); ?>"><?php echo esc_html( sprintf( /* translators: %d: year */ __( 'Browse every year since %d', 'bismika' ), bismika_stats()['first_year'] ) ); ?></a></li><!-- /wp:list-item --></ul>
+<ul class="wp-block-list bismika-path__list bismika-path__static"><!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" class="bismika-search-link"><?php esc_html_e( 'Search by claim, verse or critic', 'bismika' ); ?></a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="<?php echo esc_url( $guide ? $guide . '#browse-by-year' : home_url( '/' ) ); ?>"><?php esc_html_e( 'Browse the archive by year', 'bismika' ); ?></a></li><!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 	<?php
 }
