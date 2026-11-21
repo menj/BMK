@@ -478,6 +478,15 @@ class Bismika_Setup {
 				}
 
 				foreach ( (array) ( $r['meta'] ?? array() ) as $key => $value ) {
+					/* A featured image already on the site, named by its slug. */
+					if ( '_bismika_thumb_slug' === $key ) {
+						$att = get_posts( array( 'post_type' => 'attachment', 'name' => sanitize_title( (string) $value ), 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) );
+						if ( $att ) {
+							self::$journal->record_meta( $post->ID, '_thumbnail_id' );
+							update_post_meta( $post->ID, '_thumbnail_id', (int) $att[0] );
+						}
+						continue;
+					}
 					self::$journal->record_meta( $post->ID, $key );
 					if ( '_thumbnail_id' === $key ) {
 						$value = $map[ (int) $value ] ?? (int) $value;
@@ -504,6 +513,11 @@ class Bismika_Setup {
 						}
 						if ( $ids ) {
 							wp_set_object_terms( $post->ID, $ids, $tax );
+							/* The first category listed is the article's main subject (Rank Math's primary category, used for the pill and the breadcrumb). */
+							if ( 'category' === $tax ) {
+								self::$journal->record_meta( $post->ID, 'rank_math_primary_category' );
+								update_post_meta( $post->ID, 'rank_math_primary_category', $ids[0] );
+							}
 						}
 					}
 				}

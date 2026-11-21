@@ -468,7 +468,17 @@ with `$wpdb` and leave that column alone, so a person's later edit shows and
 the article is left as it is, named in the report. Journal: `post_raw`
 (title, content, excerpt, status, dates), `meta`, `post_terms`,
 `post_created` for images, `term_created` for new tags, and the option.
+The first category listed becomes `rank_math_primary_category` (journaled), so the
+pill and breadcrumb follow the revision. A featured image already on the
+site is named by its slug in `_bismika_thumb_slug` and resolved to its
+attachment; new images come in `media`.
 Batches are built from Markdown by `rev2wp.py` in the build workspace.
+
+Batch `2026-11-batch-01` completes the four drafts left in the database
+and publishes them through the release schedule: "Original Sin Or
+Original Forgiveness" (day 1), "Arabic Bible 'Calligraphy'" and "Al
+Siratul Mustaqiim" (day 2, so their links to each other open together),
+and "Some Thoughts On The Abhorrent Cartoons Of Prophet Muhammad" (day 5).
 
 ## 9j. Videos (3.0.1)
 
