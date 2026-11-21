@@ -161,7 +161,7 @@
 	var settings = {
 		title: __( 'Wikipedia preview', 'bismika' ),
 		tagName: 'span',
-		className: 'wmf-wp-with-preview',
+		className: 'bismika-wiki-word',
 		attributes: { preview: 'data-wikipedia-preview', title: 'data-wp-title', lang: 'data-wp-lang' },
 		edit: Edit
 	};

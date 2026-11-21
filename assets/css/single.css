@@ -297,31 +297,55 @@
 /* The theme's own list of notes sits inside .bismika-notes, which sets its size. */
 .bismika-prose ol.bismika-notes__list { font-size: 1em; }
 
-/* Tags */
-.bismika-tags { margin-block-start: 30px !important; }
-.bismika-tags__list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+/* Tags (3.0.2): set like the subject label, a short gold bar and small capitals, then plain links with gold dots between; no pills. */
+.bismika-tags { margin-block-start: 30px !important; padding-top: 16px; border-top: 1px solid var(--bm-border); }
+.bismika-tags__list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0; }
 .bismika-tags__list .wp-block-post-terms__prefix {
-	margin-right: 4px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-right: 6px;
 	font-family: var(--bm-sans);
 	font-size: 11px;
 	font-weight: 700;
-	letter-spacing: .1em;
+	letter-spacing: .12em;
 	text-transform: uppercase;
-	color: var(--bm-link);
+	color: var(--bm-accent);
+}
+.bismika-tags__list .wp-block-post-terms__prefix::before {
+	content: "";
+	width: 16px;
+	height: 2px;
+	background: var(--bm-gold, #b8913a);
 }
 .bismika-tags__list .wp-block-post-terms__separator { display: none; }
 .bismika-tags__list a {
-	display: inline-block;
-	padding: 6px 12px;
-	border: 1px solid var(--bm-border);
-	border-radius: 999px;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 12px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
 	font-family: var(--bm-sans);
-	font-size: 12px;
-	font-weight: 600;
-	color: var(--bm-link);
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--bm-navy);
+	text-decoration: underline;
+	text-decoration-color: var(--bm-border);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+	transition: color .15s, text-decoration-color .15s;
+}
+.bismika-tags__list a:not(:last-child)::after {
+	content: "·";
+	display: inline-block;
+	color: var(--bm-gold, #b8913a);
+	font-weight: 700;
 	text-decoration: none;
 }
-.bismika-tags__list a:hover { border-color: var(--bm-accent); background: var(--bm-surface); }
+.bismika-tags__list a:hover,
+.bismika-tags__list a:focus-visible { color: var(--bm-accent); text-decoration-color: var(--bm-accent); background: none; }
 
 /* Next in {subject} */
 .bismika-next {
@@ -600,3 +624,30 @@
 .akismet_comment_form_privacy_notice a { color: var(--bm-navy); text-decoration-color: var(--bm-accent); text-underline-offset: 2px; white-space: normal; }
 .akismet_comment_form_privacy_notice a:hover,
 .akismet_comment_form_privacy_notice a:focus-visible { color: var(--bm-accent); }
+
+/* "Further reading" line added to related articles (Site Setup step articles, 3.0.2). */
+.bismika-prose .bismika-further-line,
+.wp-block-post-content .bismika-further-line {
+	position: relative;
+	margin-top: 2em;
+	padding: 14px 0 0;
+	border-top: 1px solid var(--bm-border);
+	font-family: var(--bm-sans);
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--bm-meta);
+	text-align: left;
+	hyphens: manual;
+}
+.bismika-prose .bismika-further-line::before,
+.wp-block-post-content .bismika-further-line::before {
+	content: "";
+	position: absolute;
+	top: -2px;
+	left: 0;
+	width: 40px;
+	height: 3px;
+	background: var(--bm-gold, #b8913a);
+}
+.bismika-further-line strong { color: var(--bm-navy); font-weight: 600; letter-spacing: .02em; }
+.bismika-further-line a { color: var(--bm-link, var(--bm-accent)); }

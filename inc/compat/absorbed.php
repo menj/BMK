@@ -609,8 +609,16 @@ function bismika_absorbed_content( $key, $journal ) {
 		return count( bismika_unlisted_rebuild() );
 	}
 	if ( 'wikipedia' === $key ) {
+		$n = 0;
+		/* Words the add-on's editor button marked carry its class: they get the theme's (3.0.2). */
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s AND post_type NOT IN ('revision')", '%' . $wpdb->esc_like( 'wmf-wp-with-preview' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			$journal->record_post_raw( (int) $id, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => str_replace( 'wmf-wp-with-preview', 'bismika-wiki-word', (string) get_post_field( 'post_content', (int) $id, 'raw' ) ) ), array( 'ID' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $id );
+			$n++;
+		}
 		/* Articles where the add-on's per-article switch turned link previews off. */
-		$n   = 0;
 		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", 'wikipediapreview_detectlinks' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $ids as $id ) {
 			$journal->record_meta( $id, 'wikipediapreview_detectlinks' );

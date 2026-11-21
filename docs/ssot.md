@@ -954,6 +954,35 @@ inc/data/captions.json (by file name), or its alt text when that reads as
 a title (three words or more, capitalised; keyword-style alt text is
 passed over). Step `captions` writes the captions file into the library.
 
+## 9z. Built in at 3.0.2: translations, unlisted, consent, sign-in, hardening
+
+| Feature | Files | Stored as | Theme Options |
+|---|---|---|---|
+| Translations (hreflang) | `inc/languages/languages.php`, `assets/js/languages-admin.js`, `assets/css/languages-admin.css` | `_bismika_alternates` (code => URL) on posts and terms; `_bismika_html_lang` on posts | Languages |
+| Unlisted articles | `inc/unlisted/unlisted.php`, `assets/js/unlisted-admin.js`, `assets/css/unlisted-admin.css` | `_bismika_unlisted` on the post; ID list in `bismika_unlisted_ids` | Articles (the list) |
+| Cookie consent | `inc/consent/consent.php`, `assets/js/consent.js`, `assets/css/consent.css` | the standard `wp_consent_{category}` and `wp_consent_consented_services` cookies | Privacy |
+| Private sign-in address | `inc/sign-in/sign-in.php` | theme mods `bismika_signin_slug`, `bismika_signin_away` | Sign-in |
+| Wikipedia preview button | `assets/js/wiki-preview-editor.js`, `assets/css/wiki-preview-editor.css` | `<span class="bismika-wiki-word" data-wikipedia-preview data-wp-title data-wp-lang>` | Articles |
+| Core advisories | `inc/hardening.php` | cron `bismika_signups_tidy` | none (Site Health) |
+
+- The consent functions keep the shared interface's own names
+  (`wp_has_consent()`, `wp_set_consent()` and the rest, `WP_CONSENT_API_VERSION`,
+  the `wp_consent` cookie prefix, the `wp_listen_for_consent_change` event):
+  they are a contract other plugins read, not a plugin's identity. They are
+  defined only when nothing else defines them.
+- The sign-in request is recognised while `functions.php` loads (a theme
+  loads after `plugins_loaded`), and the sign-in screen is served on
+  `wp_loaded`. `BISMIKA_SIGNIN_OFF` in wp-config.php switches it off.
+- `inc/compat/absorbed.php` is the only file that names the separate
+  plugins these replace; keys `languages`, `unlisted`, `consent`, `signin`.
+- XML-RPC stays open with Jetpack or `BISMIKA_KEEP_XMLRPC`.
+
+Site Setup at 3.0.2 (version 10): `slugs` (`inc/data/slugs.json`, every
+address 60 characters or fewer, old ones kept as `_wp_old_slug` for the
+Rank Math 301s), `articles` (`inc/data/articles/*.json`, new articles with
+"Further reading" links in related ones), and `featured` (the Green Dome for
+The Death of Muhammad).
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).
