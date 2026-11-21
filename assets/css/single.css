@@ -109,7 +109,8 @@
 .bismika-prose h5,
 .bismika-prose h6 { margin-block: 1.4em .4em; font-size: 1em; color: var(--bm-navy); }
 
-/* Older articles mark a critic's words with Courier spans: give them the polemical panel. */
+/* Older articles mark a critic's words with Courier spans: the polemical panel and the critic's face. */
+.bismika-prose span[style*="Courier"] { font-family: var(--wp--preset--font-family--critic, "Special Elite", "Courier New", monospace) !important; }
 .bismika-prose p:has(> span[style*="Courier"]:first-child) {
 	padding: 18px 24px;
 	border-left: 5px solid var(--bm-red);
@@ -161,19 +162,31 @@
 	text-transform: uppercase;
 	color: var(--bm-link);
 }
-.bismika-prose blockquote [lang="ar"],
-.bismika-prose blockquote .arabic,
+/* The Qur'an, and only the Qur'an, in KFGQPC Hafs (inc/arabic-fonts.php marks the verses). */
 .bismika-prose .bismika-quran-verse { font-family: var(--wp--preset--font-family--quran, "KFGQPC Hafs Uthmanic", serif); }
+.bismika-prose .bismika-ayah {
+	font-family: "BismikaQuran", var(--wp--preset--font-family--quran, "KFGQPC Hafs Uthmanic"), serif;
+	font-size: 1.3em;
+	line-height: 2;
+	font-style: normal;
+	font-weight: 400;
+}
+/* A verse that opens its paragraph stands on its own line, right to left. */
+.bismika-prose p > .bismika-ayah:first-child { display: block; text-align: right; }
+.bismika-prose p > .bismika-ayah:first-child + br { display: none; }
 
-/* Polemical (a critic's words): red edge, monospaced. */
+/* Polemical (a critic's words, and only those): red edge, typewriter face. */
 .bismika-prose .is-style-polemical,
 .bismika-prose .blockquote-polemical,
 .bismika-prose .bismika-polemical blockquote {
 	border-left-color: var(--bm-red);
 	background: #fbf3f2;
-	font-family: "Courier New", Courier, monospace;
-	font-size: .8em;
+	font-family: var(--wp--preset--font-family--critic, "Special Elite", "Courier New", monospace);
+	font-size: .84em;
 }
+.bismika-prose .is-style-polemical cite,
+.bismika-prose .blockquote-polemical cite,
+.bismika-prose .bismika-polemical blockquote cite { font-family: var(--bm-sans); }
 
 /* Pull quote: the navy panel */
 .bismika-prose .wp-block-pullquote,

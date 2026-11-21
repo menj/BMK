@@ -84,7 +84,8 @@ function bismika_schemeless_links( $html ) {
 		return $html;
 	}
 	$scheme = (string) wp_parse_url( home_url(), PHP_URL_SCHEME );
-	return preg_replace( '#(href=["\'])(?:www\.)?' . preg_quote( $host, '#' ) . '(?=[/"\'])#i', '$1' . $scheme . '://' . $host, (string) $html );
+	/* Also the site's own links written with http:// or www. (old files and articles): the current address. */
+	return preg_replace( '#(href=["\'])(?:https?://)?(?:www\.)?' . preg_quote( $host, '#' ) . '(?=[/"\'])#i', '$1' . $scheme . '://' . $host, (string) $html );
 }
 add_filter( 'the_content', 'bismika_schemeless_links', 19 );
 

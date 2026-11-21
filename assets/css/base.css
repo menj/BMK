@@ -23,8 +23,8 @@
 	--bm-link: var(--wp--preset--color--bismika-link, #2c4a8a);
 	--bm-footer: var(--wp--preset--color--bismika-footer, #34569e);
 	--bm-red: var(--wp--preset--color--bismika-red, #c62828);
-	--bm-serif: var(--wp--preset--font-family--body, "Bell MT", Georgia, serif);
-	--bm-sans: var(--wp--preset--font-family--sans, Montserrat, Arial, sans-serif);
+	--bm-serif: var(--wp--preset--font-family--body, "Bell MT", "EB Garamond", "Noto Naskh Arabic", Georgia, serif);
+	--bm-sans: var(--wp--preset--font-family--sans, Montserrat, "Noto Naskh Arabic", Arial, sans-serif);
 	--bm-r-panel: 16px;
 	--bm-r-card: 12px;
 	--bm-shadow: 0 2px 5px rgba(0, 0, 0, .2);

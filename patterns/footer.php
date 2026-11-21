@@ -41,9 +41,6 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <!-- wp:paragraph {"className":"bismika-footer__follow"} --><p class="bismika-footer__follow"><?php esc_html_e( 'Follow us on:', 'bismika' ); ?></p><!-- /wp:paragraph -->
 <!-- wp:social-links {"iconColor":"bismika-white","iconColorValue":"#ffffff","openInNewTab":true,"size":"has-normal-icon-size","className":"is-style-logos-only bismika-footer__social"} --><ul class="wp-block-social-links has-normal-icon-size has-icon-color is-style-logos-only bismika-footer__social"><?php echo $links; // phpcs:ignore WordPress.Security.EscapeOutput ?></ul><!-- /wp:social-links -->
 <?php endif; ?>
-<?php if ( $donate ) : ?>
-<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"bismika-donate"} --><div class="wp-block-button bismika-donate"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $donate ); ?>" rel="noopener"><?php esc_html_e( 'Donate', 'bismika' ); ?><?php echo bismika_icon( 'donate', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></div><!-- /wp:button --></div><!-- /wp:buttons -->
-<?php endif; ?>
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"bismika-footer__about","layout":{"type":"default"}} -->
@@ -58,6 +55,11 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <!-- wp:group {"className":"bismika-footer__bar","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-footer__bar">
 <!-- wp:navigation <?php echo bismika_nav_attrs( 'pages', array( 'className' => 'bismika-nav-pages bismika-footer__pages', 'overlayMenu' => 'never', 'layout' => array( 'type' => 'flex', 'justifyContent' => 'space-between', 'flexWrap' => 'wrap' ), 'ariaLabel' => __( 'Site pages', 'bismika' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> /-->
+<?php if ( $donate ) : ?>
+<!-- wp:html -->
+<a class="bismika-footer__donate" href="<?php echo esc_url( $donate ); ?>" rel="noopener"><?php esc_html_e( 'Donate', 'bismika' ); ?><?php echo bismika_icon( 'donate', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+<!-- /wp:html -->
+<?php endif; ?>
 <!-- wp:html -->
 <a class="bismika-totop" href="#wp--skip-link--target"><span class="screen-reader-text"><?php esc_html_e( 'Back to top', 'bismika' ); ?></span><?php echo bismika_icon( 'up', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 <!-- /wp:html -->

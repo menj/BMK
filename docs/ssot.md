@@ -851,6 +851,26 @@ post fields `tdc_%`, `tdb_%`, `td_mega_menu_%`, `td_post_theme_settings`,
 `td_page`, `td_homepage_loop`; options matching `^td_[0-9]+(_|$)`,
 `td_live_css_local_storage`, `theme_mods_Newspaper`. Not journaled.
 
+## 9v. Type: Qur'an, transliteration, critics (3.0.1)
+
+- Bell MT is the site's face (text and headings). theme.json family
+  `transliteration` registers EB Garamond (OFL, `assets/fonts/eb-garamond-*`,
+  licence `eb-garamond-OFL.txt`) with unicode-ranges limited to Latin
+  Extended, modifier letters, combining marks and Latin Extended
+  Additional; it follows Bell MT in the body, heading and `--bm-serif`
+  stacks, then Noto Naskh Arabic (for ﷺ), then Georgia.
+- KFGQPC Hafs is for the Qur'an only: the Quranic Verse block and
+  `span.bismika-ayah`, which `bismika_mark_ayat()` (the_content, priority
+  11, `inc/arabic-fonts.php`) wraps around an Arabic run with Uthmani
+  signs (U+06D6 to U+06ED, U+08F0 to U+08F3, ﴿ ﴾), or one introduced as
+  the Qur'an, a surah or a verse whose Surah/Qur'an/Q reference follows
+  before any other Arabic. Runs with an isnad, ﷺ or the salutations are
+  never marked. A verse opening its paragraph is set on its own line.
+- Special Elite (Apache 2.0, `special-elite-LICENSE.txt`), theme.json
+  family `critic`: the polemical quote style, `.blockquote-polemical`,
+  `[polemical]` and Courier-marked spans in older articles, and nothing
+  else; the citation line stays in Montserrat.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).

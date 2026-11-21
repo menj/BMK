@@ -104,6 +104,28 @@
 }
 .bismika-totop:hover { background: #fff; color: var(--bm-navy); }
 
+/* Donate: a small pill in the page bar, beside the back-to-top button, so it adds no height. */
+.bismika-footer__donate {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 8px;
+	height: 42px;
+	padding: 0 18px;
+	border-radius: var(--bm-r-pill, 999px);
+	background: var(--bm-red, #c62828);
+	color: #fff;
+	font-family: var(--bm-serif);
+	font-size: 16px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: background-color .15s;
+}
+.bismika-footer__donate:hover,
+.bismika-footer__donate:focus-visible { background: #a61f1f; color: #fff; }
+.bismika-footer__donate .bismika-icon { width: 18px; height: 18px; }
+
 .bismika-footer__legal { padding: 16px clamp(16px, 2.8vw, 40px); background: var(--bm-navy); }
 .bismika-footer__legal p { margin: 0; font-size: 15px; }
 

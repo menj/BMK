@@ -58,25 +58,46 @@
 				{
 					"slug": "body",
 					"name": "Bell MT",
-					"fontFamily": "\"Bell MT\", Georgia, \"Times New Roman\", serif",
+					"fontFamily": "\"Bell MT\", \"EB Garamond\", \"Noto Naskh Arabic\", Georgia, \"Times New Roman\", serif",
 					"fontFace": [
 						{ "fontFamily": "Bell MT", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bell-mt.woff" ] },
 						{ "fontFamily": "Bell MT", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bell-mt-grassetto.woff" ] }
 					]
 				},
 				{
+					"slug": "transliteration",
+					"name": "EB Garamond (letters Bell MT lacks)",
+					"fontFamily": "\"EB Garamond\", Georgia, serif",
+					"fontFace": [
+						{ "fontFamily": "EB Garamond", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "unicodeRange": "U+0100-017F, U+02BC, U+02BE-02BF, U+1E0D, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E93", "src": [ "file:./assets/fonts/eb-garamond-regular.woff2" ] },
+						{ "fontFamily": "EB Garamond", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "unicodeRange": "U+0180-024F, U+02BB, U+02BD, U+0300-036F, U+1E00-1E0C, U+1E0E-1E23, U+1E26-1E61, U+1E64-1E6B, U+1E6E-1E92, U+1E94-1EFF", "src": [ "file:./assets/fonts/eb-garamond-regular-extra.woff2" ] },
+						{ "fontFamily": "EB Garamond", "fontWeight": "400", "fontStyle": "italic", "fontDisplay": "swap", "unicodeRange": "U+0100-017F, U+02BC, U+02BE-02BF, U+1E0D, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E93", "src": [ "file:./assets/fonts/eb-garamond-italic.woff2" ] },
+						{ "fontFamily": "EB Garamond", "fontWeight": "400", "fontStyle": "italic", "fontDisplay": "swap", "unicodeRange": "U+0180-024F, U+02BB, U+02BD, U+0300-036F, U+1E00-1E0C, U+1E0E-1E23, U+1E26-1E61, U+1E64-1E6B, U+1E6E-1E92, U+1E94-1EFF", "src": [ "file:./assets/fonts/eb-garamond-italic-extra.woff2" ] },
+						{ "fontFamily": "EB Garamond", "fontWeight": "600 800", "fontStyle": "normal", "fontDisplay": "swap", "unicodeRange": "U+0100-017F, U+02BC, U+02BE-02BF, U+1E0D, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E93", "src": [ "file:./assets/fonts/eb-garamond-semibold.woff2" ] },
+						{ "fontFamily": "EB Garamond", "fontWeight": "600 800", "fontStyle": "normal", "fontDisplay": "swap", "unicodeRange": "U+0180-024F, U+02BB, U+02BD, U+0300-036F, U+1E00-1E0C, U+1E0E-1E23, U+1E26-1E61, U+1E64-1E6B, U+1E6E-1E92, U+1E94-1EFF", "src": [ "file:./assets/fonts/eb-garamond-semibold-extra.woff2" ] }
+					]
+				},
+				{
 					"slug": "heading",
 					"name": "Bell MT (headings)",
-					"fontFamily": "\"Bell MT\", Georgia, \"Times New Roman\", serif"
+					"fontFamily": "\"Bell MT\", \"EB Garamond\", \"Noto Naskh Arabic\", Georgia, \"Times New Roman\", serif"
 				},
 				{
 					"slug": "sans",
 					"name": "Montserrat",
-					"fontFamily": "Montserrat, Arial, sans-serif",
+					"fontFamily": "Montserrat, \"Noto Naskh Arabic\", Arial, sans-serif",
 					"fontFace": [
 						{ "fontFamily": "Montserrat", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-regular.woff2" ] },
 						{ "fontFamily": "Montserrat", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-semibold.woff2" ] },
 						{ "fontFamily": "Montserrat", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-bold.woff2" ] }
+					]
+				},
+				{
+					"slug": "critic",
+					"name": "Special Elite (a critic's words)",
+					"fontFamily": "\"Special Elite\", \"Courier New\", \"EB Garamond\", monospace",
+					"fontFace": [
+						{ "fontFamily": "Special Elite", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/special-elite-regular.woff2" ] }
 					]
 				},
 				{
