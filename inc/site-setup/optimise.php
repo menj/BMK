@@ -222,6 +222,24 @@ function bismika_opt_pieces( $inner, array $cuts ) {
 function bismika_opt_split_paragraphs( $content, &$count = 0 ) {
 	$count = 0;
 
+	// An abstract is one paragraph: abstract boxes are set aside and put back as they were.
+	$kept    = array();
+	$content = preg_replace_callback(
+		'#<!-- wp:(bismika/abstract|abstract-box/abstract)\b.*?<!-- /wp:\1 -->|\[abstract\b.*?\[/abstract\]#s',
+		static function ( $m ) use ( &$kept ) {
+			$kept[] = $m[0];
+			return '<!--bismika-opt-abstract-' . ( count( $kept ) - 1 ) . '-->';
+		},
+		$content
+	);
+	if ( $kept ) {
+		$content = bismika_opt_split_paragraphs( $content, $count );
+		foreach ( $kept as $i => $chunk ) {
+			$content = str_replace( '<!--bismika-opt-abstract-' . $i . '-->', $chunk, $content );
+		}
+		return $content;
+	}
+
 	// <p> elements.
 	$content = preg_replace_callback(
 		'#(<!-- wp:paragraph(?: [^>]*)? -->\s*)?<p(\s[^>]*)?>(.*?)</p>#s',

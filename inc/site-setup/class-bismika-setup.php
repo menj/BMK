@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'nav_links', 'yoast', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'nav_links', 'yoast', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1176,6 +1176,122 @@ class Bismika_Setup {
 		}
 		if ( $gone ) {
 			self::row( 'Tags', __( 'Unused tags', 'bismika' ), sprintf( '%d removed', $gone ) );
+		}
+	}
+
+	/**
+	 * Tags in lowercase: "Jesus Christ" becomes "jesus christ" and
+	 * "Religion_Belief" becomes "religion belief". Writers' names keep their
+	 * capitals: "Sam Shamoun" stays (inc/data/author-tags.json, and every
+	 * article's Writer name, saved in the option bismika_author_tags). Where
+	 * the name is another tag's already, the two become one: its articles
+	 * move to the tag that keeps the name. Journaled; inc/blocks.php names
+	 * new tags the same way.
+	 */
+	private static function tag_case() {
+		global $wpdb;
+		$writers = array();
+		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value <> ''", defined( 'BISMIKA_AUTHOR_META' ) ? BISMIKA_AUTHOR_META : 'guest-author' ) ) as $names ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			foreach ( explode( ',', (string) $names ) as $name ) {
+				$name = trim( preg_replace( '/\s+/', ' ', $name ) );
+				if ( '' !== $name && strlen( $name ) <= 80 ) {
+					$writers[ bismika_lower( $name ) ] = $name;
+				}
+			}
+		}
+		self::$journal->record_option( 'bismika_author_tags' );
+		update_option( 'bismika_author_tags', array_values( $writers ), false );
+		bismika_author_tag_names( true );
+		$tags    = get_terms( array( 'taxonomy' => 'post_tag', 'hide_empty' => false ) );
+		$renamed = 0;
+		$merged  = 0;
+		if ( ! $tags || is_wp_error( $tags ) ) {
+			return;
+		}
+		$by_name = array();
+		foreach ( $tags as $t ) {
+			if ( bismika_tag_name( $t->name ) === $t->name ) {
+				$by_name[ $t->name ] = $t;
+			}
+		}
+		foreach ( $tags as $t ) {
+			$want = bismika_tag_name( $t->name );
+			if ( $want === $t->name ) {
+				continue;
+			}
+			if ( isset( $by_name[ $want ] ) && (int) $by_name[ $want ]->term_id !== (int) $t->term_id ) {
+				$keep = $by_name[ $want ];
+				foreach ( get_objects_in_term( $t->term_id, 'post_tag' ) as $object ) {
+					self::$journal->record_post_terms( (int) $object, array( 'post_tag' ) );
+					wp_add_object_terms( (int) $object, (int) $keep->term_id, 'post_tag' );
+				}
+				self::$journal->deleted_term( $t, array() );
+				wp_delete_term( $t->term_id, 'post_tag' );
+				$merged++;
+				continue;
+			}
+			self::$journal->record_term( $t->term_id, 'post_tag' );
+			$done = wp_update_term( $t->term_id, 'post_tag', array( 'name' => $want ) );
+			if ( ! is_wp_error( $done ) ) {
+				$by_name[ $want ] = get_term( $t->term_id, 'post_tag' );
+				$renamed++;
+			}
+		}
+		if ( $renamed || $merged ) {
+			self::row( 'Tags', __( 'Lowercase, writers capitalised', 'bismika' ), sprintf( '%1$d renamed, %2$d merged into a tag with the same name', $renamed, $merged ) );
+		}
+	}
+
+	/**
+	 * An abstract is one paragraph of at most the words set in Theme Options
+	 * (100). A box over the limit, or in two or more paragraphs, takes the
+	 * seed's text for that article where the seed has a shorter one in one
+	 * paragraph. Written straight in the table, so the article keeps its
+	 * "updated" date; journaled. Boxes with no such text are listed for the
+	 * editor to shorten.
+	 */
+	private static function abstracts() {
+		global $wpdb;
+		$max  = max( 1, (int) bismika_opt( 'bismika_abstract_words' ) );
+		$box  = '#(<!-- wp:(?:bismika/abstract|abstract-box/abstract)\b[^>]*-->)(.*?)(<!-- /wp:(?:bismika/abstract|abstract-box/abstract) -->)#s';
+		$seed = array();
+		$file = BISMIKA_DIR . '/seed/posts.json';
+		if ( is_readable( $file ) ) {
+			foreach ( (array) json_decode( (string) file_get_contents( $file ), true ) as $p ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+				if ( ! empty( $p['slug'] ) && preg_match( $box, (string) ( $p['content'] ?? '' ), $m ) ) {
+					$seed[ $p['slug'] ] = trim( $m[2] );
+				}
+			}
+		}
+		$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status NOT IN ('trash','auto-draft','inherit') AND ( post_content LIKE '%wp:bismika/abstract%' OR post_content LIKE '%wp:abstract-box/abstract%' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$fixed = 0;
+		$long  = array();
+		foreach ( $ids as $id ) {
+			$post = get_post( (int) $id );
+			if ( ! $post || ! preg_match( $box, $post->post_content, $m ) ) {
+				continue;
+			}
+			$paras = preg_match_all( '#<p[\s>]#i', $m[2] );
+			$words = bismika_abstract_words( $m[2] );
+			if ( $words <= $max && $paras <= 1 ) {
+				continue;
+			}
+			$want = $seed[ $post->post_name ] ?? '';
+			if ( '' === $want || $want === trim( $m[2] ) || bismika_abstract_words( $want ) > $max || preg_match_all( '#<p[\s>]#i', $want ) > 1 ) {
+				$long[] = get_the_title( $post );
+				continue;
+			}
+			$content = str_replace( $m[0], $m[1] . "\n" . $want . "\n" . $m[3], $post->post_content );
+			self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $post->ID );
+			$fixed++;
+		}
+		if ( $fixed ) {
+			self::row( 'Abstracts', __( 'One paragraph', 'bismika' ), sprintf( '%1$d shortened to one paragraph of %2$d words or fewer', $fixed, $max ) );
+		}
+		if ( $long ) {
+			self::row( 'Abstracts', __( 'Too long', 'bismika' ), sprintf( 'Shorten in the editor: %s', implode( '; ', $long ) ) );
 		}
 	}
 

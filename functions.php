@@ -32,7 +32,6 @@ define( 'BISMIKA_PLACEHOLDER', BISMIKA_URI . '/assets/images/placeholder.svg' );
 /* Core modules carried from 2.16.0 */
 require BISMIKA_DIR . '/inc/security.php';          // Malware suppression. MUST be first.
 require BISMIKA_DIR . '/inc/security-headers.php';  // Conservative security header fallbacks.
-require BISMIKA_DIR . '/inc/bylines.php';           // Writers' names from the guest-author field (3.0.1).
 require BISMIKA_DIR . '/inc/privacy.php';           // User accounts kept out of public view (3.0.1).
 require BISMIKA_DIR . '/inc/theme-options.php';     // Defaults, bismika_opt(), tabbed Theme Options screen.
 require BISMIKA_DIR . '/inc/colours.php';           // Colour schemes and palette sync into theme.json.
@@ -73,6 +72,9 @@ add_action( 'after_setup_theme', function () {
 
 /* First-visit site setup and reader guides (3.0.0) */
 require BISMIKA_DIR . '/inc/start-here/start-here.php';
+require BISMIKA_DIR . '/inc/authors/authors.php';           // Writers' names, from Theme Options, Authors (3.0.1).
+require BISMIKA_DIR . '/inc/abstract/abstract.php';         // Abstract box (3.0.1).
+require BISMIKA_DIR . '/inc/footnotes/footnotes.php';       // Footnotes, from Theme Options, Footnotes (3.0.1).
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
 require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
 require BISMIKA_DIR . '/inc/contact/contact.php';           // Contact form and Messages (3.0.1).

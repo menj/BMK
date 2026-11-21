@@ -506,3 +506,103 @@ add_filter( 'render_block_data', function ( $parsed ) {
 	}
 	return $parsed;
 } );
+
+/* ------------------------------------------------------------------ */
+/* Tags are lowercase, writers' names capitalised (3.0.1)               */
+/* ------------------------------------------------------------------ */
+
+/** Lowercase, in UTF-8 where the server can. */
+function bismika_lower( $text ) {
+	return function_exists( 'mb_strtolower' ) ? mb_strtolower( (string) $text, 'UTF-8' ) : strtolower( (string) $text );
+}
+
+/**
+ * Writers whose names are tags keep their capitals: the list in
+ * inc/data/author-tags.json and every article's Writer name. Keyed by the
+ * lowercase name.
+ *
+ * @param bool $reset Read the list again (after Site Setup saves it).
+ * @return array<string,string>
+ */
+function bismika_author_tag_names( $reset = false ) {
+	static $map = null;
+	if ( null !== $map && ! $reset ) {
+		return $map;
+	}
+	$map  = array();
+	$list = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/author-tags.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$list = array_merge( is_array( $list ) ? $list : array(), (array) get_option( 'bismika_author_tags', array() ) );
+	foreach ( $list as $name ) {
+		$name = trim( preg_replace( '/\s+/', ' ', (string) $name ) );
+		if ( '' !== $name ) {
+			$map[ bismika_lower( $name ) ] = $name;
+		}
+	}
+	return $map;
+}
+
+/** A tag's name as the site writes it: lowercase, spaces for underscores, writers' names capitalised. */
+function bismika_tag_name( $name ) {
+	$name  = trim( preg_replace( '/\s+/', ' ', str_replace( '_', ' ', (string) $name ) ) );
+	$lower = bismika_lower( $name );
+	$names = bismika_author_tag_names();
+	return isset( $names[ $lower ] ) ? $names[ $lower ] : $lower;
+}
+
+/* New tags, and tags renamed in the admin, keep to it. */
+add_filter( 'pre_insert_term', static function ( $term, $taxonomy ) {
+	return 'post_tag' === $taxonomy && is_string( $term ) ? bismika_tag_name( $term ) : $term;
+}, 10, 2 );
+add_filter( 'wp_update_term_data', static function ( $data, $term_id, $taxonomy ) {
+	if ( 'post_tag' === $taxonomy && isset( $data['name'] ) ) {
+		$data['name'] = bismika_tag_name( $data['name'] );
+	}
+	return $data;
+}, 10, 3 );
+
+
+/* ------------------------------------------------------------------ */
+/* Drop cap (3.0.1)                                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Mark the paragraph that takes the large first letter: the article's first
+ * paragraph of prose, outside quotations, lists, boxes and tables. A note
+ * at the top (wholly in italics or bold, or opening with NB, Note, Editor's
+ * note, Update or a bracket) and a line under twelve words are passed over.
+ *
+ * @param string $html Article HTML.
+ * @return string
+ */
+function bismika_dropcap( $html ) {
+	if ( ! is_singular( 'post' ) || (int) get_the_ID() !== (int) get_queried_object_id() || ! bismika_opt( 'bismika_dropcap' ) || ! preg_match_all( '#<p(\s[^>]*)?>(.*?)</p>#is', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $html;
+	}
+	foreach ( $m[0] as $i => $p ) {
+		$before = substr( $html, 0, $p[1] );
+		$open   = preg_match_all( '#<(div|blockquote|figure|table|ul|ol|aside|nav|pre|section)\b#i', $before ) - preg_match_all( '#</(div|blockquote|figure|table|ul|ol|aside|nav|pre|section)>#i', $before );
+		if ( $open > 0 ) {
+			continue;
+		}
+		$inner = trim( $m[2][ $i ][0] );
+		$text  = trim( html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' === $text ) {
+			continue;
+		}
+		$note = preg_match( '#^(?:N\.?\s?B\.?\b|Note\b|Editor|Update\b|\[|\()#i', $text )
+			|| ( preg_match( '#^<(em|i|strong|b)\b[^>]*>.*</\1>[\s.,;:]*$#is', $inner ) && '' === trim( wp_strip_all_tags( preg_replace( '#<(em|i|strong|b)\b[^>]*>.*?</\1>#is', '', $inner ) ), " \t\n\r\0\x0B.,;:" ) )
+			|| str_word_count( $text ) < 12;
+		if ( $note ) {
+			continue;
+		}
+		$attrs = (string) $m[1][ $i ][0];
+		if ( preg_match( '#class=(["\'])(.*?)\1#i', $attrs ) ) {
+			$tag = '<p' . preg_replace( '#class=(["\'])(.*?)\1#i', 'class=$1$2 bismika-dropcap$1', $attrs, 1 ) . '>';
+		} else {
+			$tag = '<p class="bismika-dropcap"' . $attrs . '>';
+		}
+		return substr_replace( $html, $tag, $p[1], strpos( $p[0], '>' ) + 1 );
+	}
+	return $html;
+}
+add_filter( 'the_content', 'bismika_dropcap', 30 );

@@ -33,7 +33,7 @@ html, body { background: #fff !important; color: #000 !important; font-size: 11.
 .bismika-metabar__value, .bismika-metabar__value a { font-size: 10.5pt; color: #000; }
 .bismika-article__image { max-height: 9cm; overflow: hidden; border: 0; }
 .bismika-prose { font-size: 11.5pt; line-height: 1.55; color: #000; }
-.bismika-prose > p:first-of-type::first-letter { color: #000; }
+.bismika-prose p.bismika-dropcap::first-letter { color: #000; }
 .bismika-prose blockquote, .bismika-prose .wp-block-quote, .bismika-prose .wp-block-pullquote {
 	box-shadow: none; background: none !important; color: #000 !important; border-left: 3pt solid #000; page-break-inside: avoid;
 }

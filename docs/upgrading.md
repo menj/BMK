@@ -107,8 +107,16 @@ The new steps run in this order.
     articles and revised drafts an earlier build had scheduled for later,
     sets the Islamic Dilemma article's byline, and moves "The Gospel of
     Barnabas Reconsidered" to the Trash.
+15. **tag_case** puts tags in lowercase with spaces for underscores, keeps
+    writers' names capitalised ("Sam Shamoun", "Ibn Kathir", every article
+    writer) and merges tags that end up with the same name.
+16. **abstracts** (after `optimise`) makes each abstract box one paragraph
+    of at most 100 words, using the seed's text where it has one, and lists
+    any it could not shorten for the editor.
 
-A site that ran an earlier version runs only the steps added since.
+A site that ran an earlier version runs only the steps added since. Setup
+version 4: a site on version 3 runs `spam`, `absorbed`, `tag_case`,
+`revisions`, `dates` and `abstracts`.
 
 Undo in Appearance, Site Setup reverses every step except three: seeded
 content stays, the deleted spam stays deleted, and Yoast's data stays deleted. Everything else goes back

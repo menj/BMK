@@ -89,8 +89,8 @@
 }
 .bismika-prose a { overflow-wrap: anywhere; }
 .bismika-prose > * { margin-block: 0 1.1em; }
-.bismika-prose > p:first-of-type::first-letter,
-.bismika-article .bismika-prose > p:first-child::first-letter {
+/* The drop cap goes on the paragraph inc/blocks.php marks: the article's first real paragraph, never a note. */
+.bismika-prose p.bismika-dropcap::first-letter {
 	float: left;
 	margin: .08em .1em 0 0;
 	font-size: 4.1em;
@@ -437,7 +437,6 @@
 .bismika-page__head { padding-bottom: 18px; border-bottom: 2px solid var(--bm-navy); }
 .bismika-page__title { font-size: var(--wp--preset--font-size--xx-large, 52px); text-transform: uppercase; line-height: .95; }
 .bismika-page__content { max-width: 1040px; margin-left: 0 !important; }
-.bismika-page__content > p:first-of-type::first-letter { float: none; font-size: inherit; margin: 0; color: inherit; font-weight: inherit; line-height: inherit; }
 .bismika-page__content .wp-block-page-list,
 .bismika-page__content .wp-block-categories { columns: 3 220px; padding-left: 1.1em; }
 

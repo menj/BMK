@@ -20,7 +20,7 @@ if ( ! $has ) {
 $promises = array(
 	array( __( 'New Responses As They Appear', 'bismika' ), __( 'Each new article reaches the channels on the day it is published.', 'bismika' ), 'bell' ),
 	array( __( 'Answers to the Claims in Circulation', 'bismika' ), __( 'When a polemic spreads, the response follows it to the same places.', 'bismika' ), 'megaphone' ),
-	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ), 'video' ),
+	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ), 'video', (string) bismika_opt( 'bismika_editor_site' ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-follow","layout":{"type":"default"}} -->
@@ -35,7 +35,7 @@ $promises = array(
 <!-- wp:list {"ordered":true,"className":"bismika-follow__list"} -->
 <ol class="wp-block-list bismika-follow__list">
 <?php foreach ( $promises as $p ) : ?>
-<!-- wp:list-item --><li><strong><?php echo esc_html( $p[0] ); ?></strong> <span><?php echo esc_html( $p[1] ); ?></span></li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong><?php echo empty( $p[3] ) ? esc_html( $p[0] ) : '<a href="' . esc_url( $p[3] ) . '">' . esc_html( $p[0] ) . '</a>'; ?></strong> <span><?php echo esc_html( $p[1] ); ?></span></li><!-- /wp:list-item -->
 <?php endforeach; ?>
 </ol>
 <!-- /wp:list -->

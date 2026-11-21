@@ -7,7 +7,8 @@
  * Values are theme mods, read with bismika_opt(). Keys from 2.x are kept,
  * so settings carry over when 3.0.0 replaces 2.16.0 in the same folder.
  *
- * Tabs: General, Homepage, Colours and Type, Social, Articles, Ads, Advanced.
+ * Tabs: General, Homepage, Colours and Type, Social, Articles, Authors,
+ * Footnotes, Citations, Videos, Contact, Ads, Notice Pages, Advanced.
  * Site Setup (first-visit reorganisation and Undo) has its own screen.
  *
  * @package Bismika_Allahuma
@@ -25,6 +26,8 @@ function bismika_option_tabs() {
 		'colours'  => __( 'Colours & Type', 'bismika' ),
 		'social'   => __( 'Social', 'bismika' ),
 		'single'    => __( 'Articles', 'bismika' ),
+		'authors'   => __( 'Authors', 'bismika' ),
+		'footnotes' => __( 'Footnotes', 'bismika' ),
 		'citations' => __( 'Citations', 'bismika' ),
 		'videos'    => __( 'Videos', 'bismika' ),
 		'contact'   => __( 'Contact', 'bismika' ),
@@ -56,6 +59,15 @@ function bismika_mark_symbols() {
 	);
 }
 
+/** Looks for the abstract box (Articles tab; inc/abstract/abstract.php). @since 3.0.1 */
+function bismika_abstract_styles() {
+	return array(
+		'summary' => __( 'Panel: soft tint, rounded, no frame', 'bismika' ),
+		'card'    => __( 'Card: raised, like the site’s cards', 'bismika' ),
+		'ruled'   => __( 'Ruled: accent bar, rule under the title', 'bismika' ),
+	);
+}
+
 function bismika_option_fields() {
 	static $fields = null;
 	if ( null !== $fields ) {
@@ -69,6 +81,7 @@ function bismika_option_fields() {
 	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses To Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi and Robert Spencer, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
 	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; 2003&ndash;' . gmdate( 'Y' ) . ' Muslim Responses To Anti-Islam Polemics, all rights reserved.', '' );
 	$f['bismika_editor_name']        = array( 'general', __( 'The editor', 'bismika' ), 'text', __( 'Editor’s name', 'bismika' ), 'Mohd Elfie Nieshaem Juferi', __( 'Shown on the home page editor card.', 'bismika' ) );
+	$f['bismika_editor_site']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( 'Editor’s website', 'bismika' ), 'https://themuslimapologist.online', __( 'The Muslim Apologist. Linked from the home page and named in the structured data.', 'bismika' ) );
 	$f['bismika_editor_text']        = array( 'general', __( 'The editor', 'bismika' ), 'textarea', __( 'Editor card text', 'bismika' ), 'Every response on this site passes through my desk. If you have met a claim we have not yet answered, write to me.', '' );
 	$f['bismika_contact_url']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( '“Write to the Editor” link', 'bismika' ), '', __( 'Leave empty to use the Contact page.', 'bismika' ) );
 	$f['bismika_founded_year']       = array( 'general', __( 'The editor', 'bismika' ), 'number', __( 'Year of the first response', 'bismika' ), 2003, __( 'Used in the guide headers and the search panel.', 'bismika' ), array( 1990, 2100 ) );
@@ -129,7 +142,7 @@ function bismika_option_fields() {
 		'pinterest' => 'Pinterest',
 	);
 	foreach ( $networks as $key => $label ) {
-		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, 'youtube' === $key ? 'https://themuslimapologist.online' : '', '' );
+		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, 'youtube' === $key ? 'https://www.youtube.com/c/TheMuslimApologist' : '', '' );
 	}
 
 	/* Articles */
@@ -156,6 +169,46 @@ function bismika_option_fields() {
 	$f['bismika_toc_title']       = array( 'single', $toc, 'text', __( 'Title', 'bismika' ), 'Contents', '' );
 	$f['bismika_toc_levels']      = array( 'single', $toc, 'select', __( 'Headings listed', 'bismika' ), 'h2,h3', '', array( 'h2,h3' => __( 'Sections and subsections', 'bismika' ), 'h2' => __( 'Sections only', 'bismika' ) ) );
 	$f['bismika_toc_collapsible'] = array( 'single', $toc, 'checkbox', __( 'Readers can fold it away', 'bismika' ), 0, '' );
+
+	$f['bismika_dropcap'] = array( 'single', __( 'Discussion', 'bismika' ), 'checkbox', __( 'Large first letter on the first paragraph', 'bismika' ), 1, __( 'Goes on the article’s first paragraph of prose; a note at the top (in italics, or starting NB, Note or Editor’s note) is passed over.', 'bismika' ) );
+
+	/* Articles: abstract box (3.0.1) */
+	$ab = __( 'Abstract box', 'bismika' );
+	$f['bismika_abstract_on']           = array( 'single', $ab, 'checkbox', __( 'Show abstract boxes', 'bismika' ), 1, __( 'The Abstract block, or [abstract]…[/abstract], draws a boxed summary. Off: the summary shows as plain text.', 'bismika' ) );
+	$f['bismika_abstract_style']        = array( 'single', $ab, 'select', __( 'Look', 'bismika' ), 'summary', __( 'Each box can choose its own.', 'bismika' ), bismika_abstract_styles() );
+	$f['bismika_abstract_title']        = array( 'single', $ab, 'text', __( 'Title', 'bismika' ), 'Abstract', '' );
+	$f['bismika_abstract_words']        = array( 'single', $ab, 'number', __( 'Most words in an abstract', 'bismika' ), 100, __( 'An abstract is one paragraph. The editor counts the words and will not save an article whose abstract runs over.', 'bismika' ), array( 40, 200 ) );
+	$f['bismika_abstract_hover']        = array( 'single', $ab, 'checkbox', __( 'Lift the box when the pointer is over it', 'bismika' ), 1, '' );
+	$f['bismika_abstract_radius']       = array( 'single', $ab, 'number', __( 'Corner radius (px)', 'bismika' ), 12, '', array( 0, 40 ) );
+	$f['bismika_abstract_schema']       = array( 'single', $ab, 'checkbox', __( 'Give search engines the abstract', 'bismika' ), 1, __( 'Adds the text as the article’s "abstract" in its structured data; with Rank Math, to Rank Math’s article.', 'bismika' ) );
+
+	/* Authors (3.0.1) */
+	$au = __( 'Writers’ names', 'bismika' );
+	$f['bismika_authors_on']      = array( 'authors', $au, 'checkbox', __( 'Name the writer from each article’s Writer field', 'bismika' ), 1, __( 'Articles are posted from one account; the Writer field (in the editor sidebar) names who wrote each. Off: bylines show the account’s name.', 'bismika' ) );
+	$f['bismika_authors_default'] = array( 'authors', $au, 'text', __( 'Writer for articles with none named', 'bismika' ), '', __( 'Empty: the account’s name.', 'bismika' ) );
+	$f['bismika_authors_types']   = array( 'authors', $au, 'posttypes', __( 'Content with a Writer field', 'bismika' ), array( 'post' ), '' );
+	$f['bismika_authors_join']    = array( 'authors', $au, 'select', __( 'Two or more writers', 'bismika' ), 'natural', __( 'Separate the names with commas in the Writer field.', 'bismika' ), array( 'natural' => __( 'A, B and C', 'bismika' ), 'comma' => __( 'A, B, C', 'bismika' ), 'ampersand' => __( 'A & B & C', 'bismika' ) ) );
+	$f['bismika_authors_where']   = array( 'authors', $au, 'select', __( 'Where the Writer field is used', 'bismika' ), 'all', '', array( 'all' => __( 'Everywhere: articles, lists, the home page, feeds', 'bismika' ), 'singular' => __( 'On the article itself only', 'bismika' ) ) );
+	$f['bismika_authors_schema']  = array( 'authors', $au, 'checkbox', __( 'Name the writer in search-engine data', 'bismika' ), 1, __( 'The article’s structured data (Rank Math’s too) names the writer, not the account.', 'bismika' ) );
+	$f['bismika_authors_column']  = array( 'authors', $au, 'checkbox', __( 'Show a Writer column in the Posts list', 'bismika' ), 1, '' );
+
+	/* Footnotes (3.0.1) */
+	$fn  = __( 'Footnotes', 'bismika' );
+	$fnl = __( 'The list of notes', 'bismika' );
+	$fnm = __( 'Markers', 'bismika' );
+	$f['bismika_fn_on']          = array( 'footnotes', $fn, 'checkbox', __( 'Turn notes into footnotes', 'bismika' ), 1, __( 'A note written {{like this}} or <footnote>like this</footnote> becomes a number in the text and an entry in the list of notes after the article.', 'bismika' ) );
+	$f['bismika_fn_superscript'] = array( 'footnotes', $fn, 'checkbox', __( 'Raise the numbers', 'bismika' ), 1, __( 'Off: numbers sit on the line, in brackets.', 'bismika' ) );
+	$f['bismika_fn_style']       = array( 'footnotes', $fn, 'select', __( 'Numbering', 'bismika' ), 'decimal', __( 'An article’s footnote_style field can choose its own.', 'bismika' ), array( 'decimal' => '1, 2, 3', 'lower-roman' => 'i, ii, iii', 'lower-alpha' => 'a, b, c', 'symbol' => '*, †, ‡' ) );
+	$f['bismika_fn_tooltips']    = array( 'footnotes', $fn, 'checkbox', __( 'Show the note over its number', 'bismika' ), 1, __( 'With a mouse or the keyboard; on a phone the number leads to the list.', 'bismika' ) );
+	$f['bismika_fn_combine']     = array( 'footnotes', $fn, 'checkbox', __( 'One entry for identical notes', 'bismika' ), 0, '' );
+	$f['bismika_fn_heading']     = array( 'footnotes', $fnl, 'text', __( 'Heading', 'bismika' ), 'Notes', __( 'Empty: no heading.', 'bismika' ) );
+	$f['bismika_fn_backlink']    = array( 'footnotes', $fnl, 'text', __( 'Link back to the text', 'bismika' ), '⤶', __( 'Empty: no link back.', 'bismika' ) );
+	$f['bismika_fn_brackets']    = array( 'footnotes', $fnl, 'checkbox', __( 'In square brackets', 'bismika' ), 1, '' );
+	$f['bismika_fn_backlink_at'] = array( 'footnotes', $fnl, 'select', __( 'Where the link back goes', 'bismika' ), 'end', '', array( 'end' => __( 'After the note', 'bismika' ), 'start' => __( 'Before the note', 'bismika' ) ) );
+	$f['bismika_fn_hide']        = array( 'footnotes', $fnl, 'multicheck', __( 'Leave notes out on', 'bismika' ), array( 'home', 'archive', 'search', 'feed', 'preview' ), __( 'Where articles show in full outside their own page.', 'bismika' ), array( 'home' => __( 'The home page', 'bismika' ), 'archive' => __( 'Subject, tag and date pages', 'bismika' ), 'search' => __( 'Search results', 'bismika' ), 'feed' => __( 'Feeds', 'bismika' ), 'preview' => __( 'Previews', 'bismika' ) ) );
+	$f['bismika_fn_excluded']    = array( 'footnotes', $fnl, 'idlist', __( 'No footnotes on these post IDs', 'bismika' ), '', '' );
+	$f['bismika_fn_open']        = array( 'footnotes', $fnm, 'text', __( 'A note opens with', 'bismika' ), '{{', __( 'The archive’s notes use {{ and }}. Changing these leaves notes written with the old markers as plain text.', 'bismika' ) );
+	$f['bismika_fn_close']       = array( 'footnotes', $fnm, 'text', __( 'and closes with', 'bismika' ), '}}', '' );
 
 	/* Articles: Wikipedia previews (3.0.1) */
 	$wk = __( 'Wikipedia previews', 'bismika' );
@@ -643,3 +696,13 @@ function bismika_render_options_page() {
 	</div>
 	<?php
 }
+
+/*
+ * Builds before 3.0.1 put the editor's website in the YouTube field. A saved
+ * value pointing there now reads as the channel; the website has a field of
+ * its own (The editor).
+ */
+add_filter( 'theme_mod_bismika_social_youtube', static function ( $url ) {
+	$host = (string) wp_parse_url( (string) $url, PHP_URL_HOST );
+	return preg_match( '/(^|\.)themuslimapologist\.online$/i', $host ) ? 'https://www.youtube.com/c/TheMuslimApologist' : $url;
+} );

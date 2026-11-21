@@ -138,19 +138,27 @@ phone below 700px. Content width 1360px with 16px to 40px side padding.
 
 1. Masthead (part); on the front page its site title is the page's h1
 2. Trending topics: tag cloud of the most used tags, Start Here tags left out
-3. 01 Opinions | Editorial: cover hero (newest opinion) and three cards
+3. Opinions | Editorial: cover hero (newest opinion) and three cards
 4. New Here? Start Here.: three paths (two articles each from the starter
    tags) and the editor card
-5. 02 Polemics: panel with heading and newest rebuttal; numbered list of seven
-6. 03 The Latest: six cards, excluding articles shown in 3 and 5
+5. Polemics: panel with heading and newest rebuttal; a list of seven
+6. The Latest: six cards, excluding articles shown in 3 and 5
 7. Ad slot: home
-8. 04 Editor's Picks: sticky posts on the navy band
+8. Editor's Picks: sticky posts on the navy band
 9. Ad slot: home
 9a. Watch: a carousel of the newest videos with arrows at its edges; cards
     play in an overlay; hidden while there are no videos (3.0.1)
-10. 05 Topic Index: Islam, Christianity, History, Bible, Muhammad, Qur'an,
+10. Topic Index: Islam, Christianity, History, Bible, Muhammad, Qur'an,
     Hadith, Jesus; three headlines each
-11. Never Miss a Response: Telegram, YouTube, WhatsApp (shown when set)
+11. Never Miss a Response: Telegram, YouTube, WhatsApp (shown when set);
+    "Video Replies from The Muslim Apologist" links to the editor's website
+
+Section headings carry no numbers and the lists no counters (3.0.1).
+YouTube is https://www.youtube.com/c/TheMuslimApologist; the editor's
+website (Theme Options, General, The editor) is
+https://themuslimapologist.online and is the founder's `url` in the
+structured data. A YouTube field still holding the website reads as the
+channel.
 12. Search panel beside the book panel, on a navy band
 13. Footer (part) and the search overlay
 
@@ -772,9 +780,7 @@ registered; `author_link` returns the About page, which also serves
 structured data and Open Graph. The citation Open Graph tags no longer
 print `og:type`.
 
-**Bylines** (`inc/bylines.php`). `bismika_byline_name()` reads
-`guest-author`, then `BS_guest_author_name`; `render_block_core/post-author-name`
-and `the_author` show it.
+**Bylines** (`inc/authors/authors.php`, Theme Options tab Authors). See 9s.
 
 **Dates.** Seed records and revision records for articles that existed
 before carry no `release`: they publish under their own `date`/`date_gmt`
@@ -785,6 +791,45 @@ with those dates, any such post still `future` or published by an earlier
 `gospel-of-barnabas-reconsidered(-N)` post (journaled `post_raw` status) and
 sets the Islamic Dilemma byline. Only new writing (the Islamic Dilemma
 article) uses `release`.
+
+## 9r. Abstract box (3.0.1)
+
+`inc/abstract/abstract.php`, `assets/css/abstract.css`,
+`assets/js/abstract-editor.js`. Block `bismika/abstract` (the add-on's
+`abstract-box/abstract` renders the same; step `absorbed` renames it) and
+`[abstract]`. Three looks: Panel (`summary`), Card, Ruled; the add-on's
+other looks map onto them. Colours are the scheme's only. The title gets
+`no-toc`, so the contents list starts after the box.
+
+An abstract is one paragraph of at most `bismika_abstract_words` words
+(100). The editor allows one paragraph, shows the count and locks saving
+over the limit; a box saved with more paragraphs is drawn as one
+(`bismika_abstract_paragraph()`). Step `abstracts` (after `optimise`)
+replaces a box over the limit with the seed's text where the seed has a
+compliant one, straight in the table, journaled, and lists the rest. The
+`optimise` paragraph splitter leaves abstract boxes alone.
+
+## 9s. Writers, footnotes, tags, drop cap (3.0.1)
+
+**Writers** (`inc/authors/authors.php`, tab Authors). Meta `guest-author`
+(comma-separated for two or more), then `BS_guest_author_name`, then the
+default writer. Shown by `core/post-author-name`, `the_author` and
+`get_the_author_display_name`; Rank Math's article author becomes the
+writer's Person. Editor panel, classic meta box, list column.
+
+**Footnotes** (`inc/footnotes/footnotes.php`, tab Footnotes). `{{note}}`
+(markers configurable) and `<footnote>note</footnote>` become numbered
+links and a Notes list before Further reading; `{{ref:N}}`,
+`<!--startnum=N-->`, per-article `footnote_style`.
+
+**Tags.** `bismika_tag_name()`: lowercase, underscores to spaces, except
+writers' names, which keep their capitals: `inc/data/author-tags.json`
+plus every Writer name (option `bismika_author_tags`, saved by step
+`tag_case`). New and renamed tags follow it.
+
+**Drop cap.** `bismika_dropcap()` marks the first paragraph of prose with
+`bismika-dropcap`; notes in italics or bold, NB/Note/Editor/Update lines
+and lines under twelve words are passed over.
 
 ## 10. Reader guides
 

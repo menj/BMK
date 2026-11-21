@@ -18,9 +18,9 @@ function bismika_t( $text ) {
 }
 
 /**
- * Section head: small number, caps title, descriptor and a "view all" pill.
+ * Section head: caps title, descriptor and a "view all" pill.
  *
- * @param string $num   Two-digit number, or '' for none.
+ * @param string $num   Unused since 3.0.1 (section numbers were removed); kept so older calls still work.
  * @param string $title Section title.
  * @param string $desc  One-line descriptor, or ''.
  * @param string $label Pill label, or '' for no pill.
@@ -32,8 +32,7 @@ function bismika_p_head( $num, $title, $desc = '', $label = '', $url = '', $leve
 	$h   = 'h' . (int) $level;
 	$icon_html = ( '' !== $icon && function_exists( 'bismika_duo' ) ) ? '<span class="bismika-head__icon">' . bismika_duo( $icon, 32 ) . '</span>' : '';
 	$out = '<!-- wp:group {"className":"bismika-head","layout":{"type":"default"}} --><div class="wp-block-group bismika-head">';
-	$num_html = '' !== $num ? '<span class="bismika-head__num">' . bismika_t( $num ) . '</span> ' : '';
-	$out .= '<!-- wp:heading {"level":' . (int) $level . ',"className":"bismika-head__title"} --><' . $h . ' class="wp-block-heading bismika-head__title">' . $icon_html . '<span class="bismika-head__text">' . $num_html . bismika_t( $title ) . '</span></' . $h . '><!-- /wp:heading -->';
+	$out .= '<!-- wp:heading {"level":' . (int) $level . ',"className":"bismika-head__title"} --><' . $h . ' class="wp-block-heading bismika-head__title">' . $icon_html . '<span class="bismika-head__text">' . bismika_t( $title ) . '</span></' . $h . '><!-- /wp:heading -->';
 	if ( '' !== $desc || '' !== $label ) {
 		$out .= '<!-- wp:group {"className":"bismika-head__aside","layout":{"type":"default"}} --><div class="wp-block-group bismika-head__aside">';
 		if ( '' !== $desc ) {
@@ -224,3 +223,15 @@ function bismika_icon( $name, $size = 20 ) {
 	}
 	return '<svg class="bismika-icon bismika-icon--' . esc_attr( $name ) . '" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
 }
+
+/*
+ * Section numbers were removed in 3.0.1. Pages and templates saved before
+ * then still carry them in their headings, so they are taken out as the
+ * heading is drawn.
+ */
+add_filter( 'render_block_core/heading', static function ( $html ) {
+	if ( false === strpos( (string) $html, 'bismika-head__num' ) ) {
+		return $html;
+	}
+	return preg_replace( '#<span class="bismika-head__num">.*?</span>\s*#s', '', (string) $html );
+} );
