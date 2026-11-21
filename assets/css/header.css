@@ -49,12 +49,14 @@
 	align-items: center;
 	gap: 6px;
 	padding-right: 196px; /* balances the logo so the title sits on the page centre */
+	padding-right: clamp(96px, 14.4vw, 196px);
 	text-align: center;
 }
 .bismika-masthead__titles > * { margin: 0 !important; }
 .bismika-masthead__title {
 	font-family: var(--bm-serif);
 	font-size: 94px;
+	font-size: clamp(66px, 6.7vw, 94px); /* Fits beside the logo and Donate from 1100px up. */
 	font-weight: 700;
 	line-height: .95;
 	letter-spacing: .01em;
@@ -63,6 +65,7 @@
 .bismika-masthead__tagline {
 	font-family: var(--bm-serif);
 	font-size: 34px;
+	font-size: clamp(25px, 2.45vw, 34px);
 	line-height: 1.1;
 	color: var(--bm-navy);
 }
@@ -120,6 +123,14 @@
 .bismika-nav-primary .wp-block-navigation__container > .has-child > .wp-block-navigation-item__content { padding-right: 4px; }
 /* Each item on one line (3.0.1). */
 .bismika-nav-primary .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content { white-space: nowrap; }
+/* The last two menus open leftwards, so their dropdowns never run past the screen edge (a hidden dropdown still widens the page). */
+.bismika-nav-primary .wp-block-navigation__container > .wp-block-navigation-item:nth-last-child(-n+2) > .wp-block-navigation__submenu-container { left: auto !important; right: 0 !important; }
+.bismika-nav-primary .wp-block-navigation__container > .wp-block-navigation-item:nth-last-child(-n+3) .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container { left: auto !important; right: 100% !important; }
+/* Narrow desktops (1100px to 1365px): smaller type and padding so the nine items fit. */
+@media (min-width: 1100px) and (max-width: 1365px) {
+	.bismika-nav-primary .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content { padding: 0 clamp(7px, 1vw, 15px); font-size: clamp(16px, 1.45vw, 20px); }
+	.bismika-nav-primary .wp-block-navigation__container > .has-child > .wp-block-navigation-item__content { padding-right: 2px; }
+}
 .bismika-nav-primary .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-icon {
 	margin: 0 10px 0 2px;
 	color: var(--bm-navy);
@@ -275,8 +286,8 @@
 	.bismika-masthead__logo { flex-basis: 140px; }
 	.bismika-masthead__logo img { width: 140px; height: 140px; }
 	.bismika-masthead__titles { padding-right: 0; }
-	.bismika-masthead__title { font-size: 64px; }
-	.bismika-masthead__tagline { font-size: 24px; }
+	.bismika-masthead__title { font-size: clamp(40px, 6.2vw, 64px); }
+	.bismika-masthead__tagline { font-size: clamp(16px, 2.35vw, 24px); }
 
 	.bismika-navband { justify-content: flex-start; padding: 0 12px 0 20px; }
 	.bismika-donate-wrap { position: static; margin-left: auto !important; }

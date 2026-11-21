@@ -10,9 +10,12 @@
  */
 
 :root {
-	--bm-icon-tint: color-mix(in srgb, var(--bm-accent) 26%, #fff);
+	--bm-icon-tint: #c9d5ee; /* Before color-mix (Safari < 16.2, Firefox < 113). */
 	--bm-icon-line: var(--bm-navy);
 	--bm-icon-accent: var(--bm-accent);
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	:root { --bm-icon-tint: color-mix(in srgb, var(--bm-accent) 26%, #fff); }
 }
 
 .bismika-duo {

@@ -16,6 +16,7 @@
 	margin: 0 !important;
 	padding: 24px clamp(16px, 2.8vw, 40px) 48px;
 	overflow-y: auto;
+	background: rgba(21, 39, 76, .94); /* Before color-mix. */
 	background: color-mix(in srgb, var(--bm-navy) 90%, transparent);
 	-webkit-backdrop-filter: blur(10px);
 	backdrop-filter: blur(10px);
