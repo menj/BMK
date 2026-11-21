@@ -614,37 +614,7 @@ add_filter( 'document_title_parts', static function ( $parts ) {
 	return $parts;
 } );
 
-/* The old Multimedia addresses lead to the hub. */
-add_action( 'template_redirect', static function () {
-	if ( ! bismika_videos_on() ) {
-		return;
-	}
-	if ( is_category( 'multimedia' ) ) {
-		wp_safe_redirect( get_post_type_archive_link( BISMIKA_VIDEO ), 301 );
-		exit;
-	}
-	if ( ! is_404() ) {
-		return;
-	}
-	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH ), '/' );
-	if ( preg_match( '~^category/multimedia(?:/|$)~', $path ) ) {
-		wp_safe_redirect( get_post_type_archive_link( BISMIKA_VIDEO ), 301 );
-		exit;
-	}
-	/* A Multimedia article whose videos died with their host: its address leads to the hub. */
-	if ( in_array( $path, (array) get_option( 'bismika_videos_gone', array() ), true ) ) {
-		wp_safe_redirect( get_post_type_archive_link( BISMIKA_VIDEO ), 301 );
-		exit;
-	}
-	/* A video that was an article keeps its old address: /{slug}/ to /videos/{slug}/. */
-	if ( '' !== $path && false === strpos( $path, '/' ) ) {
-		$moved = get_posts( array( 'post_type' => BISMIKA_VIDEO, 'name' => sanitize_title( $path ), 'post_status' => 'publish', 'numberposts' => 1 ) );
-		if ( $moved ) {
-			wp_safe_redirect( get_permalink( $moved[0] ), 301 );
-			exit;
-		}
-	}
-}, 5 );
+/* The old Multimedia addresses: redirected through Rank Math (inc/redirects.php). */
 
 /* ------------------------------------------------------------------ */
 /* Structured data                                                     */

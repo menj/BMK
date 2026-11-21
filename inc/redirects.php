@@ -1,0 +1,366 @@
+<?php
+/**
+ * inc/redirects.php: every permanent redirect goes through Rank Math (3.0.1).
+ *
+ * The theme decides which old addresses lead where; Rank Math's
+ * Redirections module serves them. bismika_redirect_rules() lists them:
+ *
+ *   - feed addresses, to the page they belong to (feeds are switched off);
+ *   - the old Multimedia category and articles that became videos;
+ *   - every article's earlier slugs (_wp_old_slug);
+ *   - the old /{category}/{article}/ addresses of the 2005 to 2025 site;
+ *   - Yoast SEO Premium's redirects, kept when Yoast was removed.
+ *
+ * With the module on, bismika_redirects_sync() writes them into Rank Math
+ * (Site Setup step "redirects", and again whenever the list changes), and
+ * the theme and WordPress stop redirecting by themselves: WordPress's
+ * old-slug redirect and its guess at a missing address are switched off.
+ * A redirect an editor deletes in Rank Math stays deleted; one an editor
+ * already made for the same address is left as it is.
+ *
+ * With Rank Math or the module off, the theme serves the same list itself
+ * and says so on the dashboard, so no address breaks in between.
+ *
+ * Spam addresses are not redirected: a request that finds nothing and
+ * looks like the 2026 casino spam answers 410 Gone, which clears it from
+ * search engines faster than 404.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.1
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Whether Rank Math's Redirections module is running. */
+function bismika_rm_redirects_on() {
+	return class_exists( '\RankMath\Helper' ) && class_exists( '\RankMath\Redirections\Redirection' )
+		&& \RankMath\Helper::is_module_active( 'redirections' );
+}
+
+/** A site address as Rank Math stores a destination: the path after the home URL, from its "/". */
+function bismika_redirect_path( $url ) {
+	$home = untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) );
+	$path = (string) wp_parse_url( (string) $url, PHP_URL_PATH );
+	if ( '' !== $home && 0 === strpos( $path, $home . '/' ) ) {
+		$path = substr( $path, strlen( $home ) );
+	}
+	return '' === $path ? '/' : $path;
+}
+
+/** The request's path after the home URL, without slashes at either end. */
+function bismika_request_path() {
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared, never printed.
+	$base = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+	$path = trim( rawurldecode( (string) wp_parse_url( $uri, PHP_URL_PATH ) ), '/' );
+	if ( '' !== $base && ( $path === $base || 0 === strpos( $path, $base . '/' ) ) ) {
+		$path = trim( substr( $path, strlen( $base ) ), '/' );
+	}
+	return $path;
+}
+
+/**
+ * The theme's redirects, keyed so each keeps its Rank Math record.
+ *
+ * @return array[] key => array( sources => array( array( pattern, comparison ) ), to => path, code => 301 )
+ */
+function bismika_redirect_rules() {
+	$rules = array();
+	$add   = static function ( $key, array $sources, $to ) use ( &$rules ) {
+		$rules[ $key ] = array( 'sources' => $sources, 'to' => $to, 'code' => 301 );
+	};
+
+	/* Feeds. */
+	$add( 'feed:home', array(
+		array( 'feed', 'exact' ), array( 'feed/rss', 'exact' ), array( 'feed/rss2', 'exact' ), array( 'feed/atom', 'exact' ),
+		array( 'feed/rdf', 'exact' ), array( 'comments/feed', 'exact' ),
+	), '/' );
+	$add( 'feed:path', array( array( '^(.+?)/(?:comments/)?feed(?:/(?:rss|rss2|atom|rdf))?$', 'regex' ) ), '/$1/' );
+
+	/* Videos. */
+	if ( function_exists( 'bismika_videos_on' ) && bismika_videos_on() && post_type_exists( 'bismika_video' ) ) {
+		$hub = bismika_redirect_path( get_post_type_archive_link( 'bismika_video' ) );
+		$add( 'videos:multimedia', array( array( '^category/multimedia(?:/.*)?$', 'regex' ) ), $hub );
+		foreach ( (array) get_option( 'bismika_videos_gone', array() ) as $gone ) {
+			$gone = trim( (string) $gone, '/' );
+			if ( '' !== $gone ) {
+				$add( 'videos:gone:' . $gone, array( array( $gone, 'exact' ) ), $hub );
+			}
+		}
+		foreach ( get_posts( array( 'post_type' => 'bismika_video', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $v ) {
+			$add( 'videos:moved:' . $v->post_name, array( array( $v->post_name, 'exact' ) ), bismika_redirect_path( get_permalink( $v ) ) );
+		}
+	}
+
+	/* Earlier slugs of each article. */
+	global $wpdb;
+	$old = $wpdb->get_results( "SELECT m.post_id, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_wp_old_slug' AND p.post_status = 'publish' AND p.post_type IN ('post','page','bismika_video')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$by  = array();
+	foreach ( $old as $o ) {
+		$slug = sanitize_title( (string) $o->meta_value );
+		if ( '' === $slug || get_page_by_path( $slug, OBJECT, array( 'post', 'page', 'bismika_video' ) ) ) {
+			continue; // A live address of its own: never redirected.
+		}
+		$by[ (int) $o->post_id ][] = array( $slug, 'exact' );
+	}
+	foreach ( $by as $id => $sources ) {
+		$add( 'slug:' . $id, $sources, bismika_redirect_path( get_permalink( $id ) ) );
+	}
+
+	/* Yoast SEO Premium's redirects, saved when Yoast was removed. */
+	foreach ( (array) get_option( 'bismika_yoast_redirects', array() ) as $r ) {
+		$gone = in_array( (int) ( $r['code'] ?? 301 ), array( 410, 451 ), true );
+		if ( ! empty( $r['from'] ) && ( $gone || ! empty( $r['to'] ) ) ) {
+			$add( 'yoast:' . $r['from'], array( array( $r['from'], ! empty( $r['regex'] ) ? 'regex' : 'exact' ) ), $r['to'] );
+			$rules[ 'yoast:' . $r['from'] ]['code'] = (int) ( $r['code'] ?? 301 );
+		}
+	}
+
+	/*
+	 * Old /{category}/{article}/ addresses (the site's permalinks until 2025).
+	 * Addresses another rule names exactly are left out of the pattern, so
+	 * Rank Math, which tries matching rules in no fixed order, always uses
+	 * the exact one.
+	 */
+	if ( '/%postname%/' === (string) get_option( 'permalink_structure' ) ) {
+		$cats = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false, 'fields' => 'slugs' ) );
+		if ( $cats && ! is_wp_error( $cats ) ) {
+			$alt     = implode( '|', array_map( static function ( $s ) {
+				return preg_quote( $s, '@' );
+			}, $cats ) );
+			$pattern = '(?:' . $alt . ')(?:/(?:' . $alt . '))*/(?!(?:' . $alt . ')$)([^/]+)$';
+			$taken   = array();
+			foreach ( $rules as $rule ) {
+				foreach ( $rule['sources'] as $src ) {
+					if ( 'exact' === $src[1] && preg_match( '@^' . $pattern . '@', trim( $src[0], '/' ) ) ) {
+						$taken[] = preg_quote( trim( $src[0], '/' ), '@' );
+					}
+				}
+			}
+			$skip = $taken ? '(?!(?:' . implode( '|', $taken ) . ')$)' : '';
+			$add( 'category-paths', array( array( '^' . $skip . $pattern, 'regex' ) ), '/$1/' );
+
+			/*
+			 * Old subject pages without the /category/ base (Yoast stripped it):
+			 * /quran/quran-sources/ to /category/quran/quran-sources/. A subject
+			 * whose name is also an article's or a page's address is left out.
+			 */
+			$live = array();
+			foreach ( $cats as $slug ) {
+				if ( get_page_by_path( $slug, OBJECT, array( 'post', 'page', 'bismika_video' ) ) ) {
+					$live[] = preg_quote( $slug, '@' );
+				}
+			}
+			$own = $live ? '(?!(?:' . implode( '|', $live ) . ')$)' : '';
+			$add( 'category-bases', array( array( '^' . $own . '((?:' . $alt . ')(?:/(?:' . $alt . '))*)$', 'regex' ) ), '/category/$1/' );
+		}
+	}
+
+	return apply_filters( 'bismika_redirect_rules', $rules );
+}
+
+/** The rules, kept for twelve hours and rebuilt when articles, videos or subjects change. */
+function bismika_redirect_rules_cached() {
+	$rules = get_transient( 'bismika_redirect_rules' );
+	if ( ! is_array( $rules ) ) {
+		$rules = bismika_redirect_rules();
+		set_transient( 'bismika_redirect_rules', $rules, 12 * HOUR_IN_SECONDS );
+	}
+	return $rules;
+}
+
+/**
+ * Write the rules into Rank Math. Returns counts, or null when the module is off.
+ *
+ * @param Bismika_Journal|null $journal Records what a Site Setup run creates.
+ * @return array|null
+ */
+function bismika_redirects_sync( $journal = null ) {
+	if ( ! bismika_rm_redirects_on() ) {
+		return null;
+	}
+	$rules = bismika_redirect_rules();
+	$owned = (array) get_option( 'bismika_rm_redirects', array() );
+	$count = array( 'added' => 0, 'updated' => 0, 'kept' => 0, 'removed' => 0 );
+	if ( $journal ) {
+		$journal->record_option( 'bismika_rm_redirects' );
+	}
+
+	foreach ( $rules as $key => $rule ) {
+		$data = array(
+			'sources'     => array_map( static function ( $s ) {
+				return array( 'pattern' => $s[0], 'comparison' => $s[1] );
+			}, $rule['sources'] ),
+			'url_to'      => in_array( (int) $rule['code'], array( 410, 451 ), true ) ? '' : $rule['to'],
+			'header_code' => (string) $rule['code'],
+			'status'      => 'active',
+		);
+		if ( isset( $owned[ $key ] ) ) {
+			if ( $owned[ $key ] && \RankMath\Redirections\DB::get_redirection_by_id( (int) $owned[ $key ] ) ) {
+				\RankMath\Redirections\Redirection::from( array( 'id' => (int) $owned[ $key ] ) + $data )->save();
+				$count['updated']++;
+			}
+			continue; // Deleted in Rank Math by an editor: stays deleted.
+		}
+		$first = $data['sources'][0];
+		if ( 'exact' === $first['comparison'] && \RankMath\Redirections\DB::match_redirections_source( $first['pattern'] ) ) {
+			$owned[ $key ] = 0; // An editor's own redirect for this address: left as it is.
+			$count['kept']++;
+			continue;
+		}
+		$id = (int) \RankMath\Redirections\Redirection::from( $data )->save();
+		if ( $id ) {
+			$owned[ $key ] = $id;
+			$count['added']++;
+			if ( $journal ) {
+				$journal->created_rm_redirect( $id );
+			}
+		}
+	}
+
+	/* Rules the theme no longer makes (a video unpublished, say). */
+	foreach ( array_diff_key( $owned, $rules ) as $key => $id ) {
+		if ( $id && \RankMath\Redirections\DB::get_redirection_by_id( (int) $id ) ) {
+			\RankMath\Redirections\DB::delete( array( (int) $id ) );
+			$count['removed']++;
+		}
+		unset( $owned[ $key ] );
+	}
+
+	update_option( 'bismika_rm_redirects', $owned, false );
+	update_option( 'bismika_rm_redirects_sig', md5( wp_json_encode( $rules ) ), false );
+	return $count;
+}
+
+/* Keep Rank Math in step when the list changes (a video published, an article renamed, Rank Math switched on). */
+add_action( 'admin_init', static function () {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || ! bismika_rm_redirects_on() ) {
+		return;
+	}
+	if ( get_transient( 'bismika_rm_redirects_check' ) ) {
+		return;
+	}
+	set_transient( 'bismika_rm_redirects_check', 1, HOUR_IN_SECONDS );
+	if ( get_option( 'bismika_rm_redirects_sig' ) !== md5( wp_json_encode( bismika_redirect_rules() ) ) ) {
+		bismika_redirects_sync();
+	}
+}, 30 );
+foreach ( array( 'save_post_post', 'save_post_bismika_video', 'created_category', 'edited_category' ) as $bismika_hook ) {
+	add_action( $bismika_hook, static function () {
+		delete_transient( 'bismika_rm_redirects_check' );
+		delete_transient( 'bismika_redirect_rules' );
+	} );
+}
+unset( $bismika_hook );
+
+/* With Rank Math serving the list, WordPress does not redirect on its own. */
+add_action( 'init', static function () {
+	if ( bismika_rm_redirects_on() ) {
+		remove_action( 'template_redirect', 'wp_old_slug_redirect' );
+		add_filter( 'do_redirect_guess_404_permalink', '__return_false' );
+	}
+} );
+
+/* Without Rank Math: the theme serves the same list until it is back. */
+add_action( 'template_redirect', static function () {
+	if ( bismika_rm_redirects_on() || is_admin() ) {
+		return;
+	}
+	$path = bismika_request_path();
+	if ( '' === $path ) {
+		return;
+	}
+	foreach ( bismika_redirect_rules_cached() as $rule ) {
+		foreach ( $rule['sources'] as $s ) {
+			if ( 'exact' === $s[1] ? $path === trim( $s[0], '/' ) : (bool) @preg_match( '@' . $s[0] . '@', $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+				$to = 'regex' === $s[1] ? preg_replace( '@' . $s[0] . '@', $rule['to'], $path ) : $rule['to'];
+				if ( in_array( (int) $rule['code'], array( 410, 451 ), true ) ) {
+					status_header( 410 );
+					return;
+				}
+				$to = home_url( '/' . ltrim( (string) $to, '/' ) );
+				if ( untrailingslashit( $to ) !== untrailingslashit( home_url( '/' . $path ) ) ) {
+					wp_safe_redirect( $to, (int) $rule['code'] );
+					exit;
+				}
+			}
+		}
+	}
+}, 1 );
+
+/* Dashboard notice while the theme serves the redirects itself. */
+add_action( 'admin_notices', static function () {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'appearance_page_bismika-site-setup' ), true ) || ! current_user_can( 'manage_options' ) || bismika_rm_redirects_on() ) {
+		return;
+	}
+	printf(
+		'<div class="notice notice-warning"><p>%s</p></div>',
+		esc_html( sprintf(
+			/* translators: %d: number of redirects */
+			__( 'Rank Math, or its Redirections module, is off. Its redirects belong in Rank Math: until it is on, the theme serves the site\'s %d redirects itself.', 'bismika' ),
+			count( bismika_redirect_rules_cached() )
+		) )
+	);
+} );
+
+/* ------------------------------------------------------------------ */
+/* Spam: gone for good                                                 */
+/* ------------------------------------------------------------------ */
+
+/** Whether a missing address is one of the 2026 spam pages. */
+function bismika_is_spam_address( $path, $query ) {
+	if ( preg_match( '~^(?:items|shop)(?:/|$)~i', $path ) ) {
+		return true;
+	}
+	$words = '(?:casino|casinos|kasyno|kasino|kaszino|kadyno|betting|bet365|gg-bet|aams|slots?|jackpot|spins?|spiny|bonus(?:es)?|gambl\w*|bookmakers?|vavada|roulette|ruletka|poker|pokies|blackjack|lott(?:o|ery|eria)\w*|loteri\w*|totalizator\w*|zdrapki|hazard\w*|depozyt\w*|paysafecard|aviator|rtp|automaty|paris-sportifs|jeux-dargent|lucky8|chicken-road|rofus|totalxasino)';
+	if ( preg_match( '~(?:^|[/-])' . $words . '(?:$|[/-])~i', $path ) ) {
+		return true;
+	}
+	/* ?p=N for a post that is not there: the spam was published under such numbers. */
+	if ( '' === $path && preg_match( '~^p=(\d+)$~', $query, $m ) ) {
+		return ! get_post( (int) $m[1] );
+	}
+	return false;
+}
+
+add_action( 'template_redirect', static function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$uri   = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared, never printed.
+	$path  = bismika_request_path();
+	$query = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+	if ( bismika_is_spam_address( $path, $query ) ) {
+		status_header( 410 );
+		nocache_headers();
+		header( 'X-Robots-Tag: noindex', true );
+	}
+}, 99 );
+
+/* ------------------------------------------------------------------ */
+/* Rank Math is the only SEO plugin                                    */
+/* ------------------------------------------------------------------ */
+
+/* Yoast SEO switched back on is switched off again, with a notice. */
+add_action( 'admin_init', static function () {
+	if ( ! current_user_can( 'activate_plugins' ) || wp_doing_ajax() ) {
+		return;
+	}
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	$off = array();
+	foreach ( array( 'wordpress-seo/wp-seo.php', 'wordpress-seo-premium/wp-seo-premium.php' ) as $file ) {
+		if ( is_plugin_active( $file ) ) {
+			deactivate_plugins( $file, true );
+			$off[] = $file;
+		}
+	}
+	if ( $off ) {
+		set_transient( 'bismika_yoast_off', 1, MINUTE_IN_SECONDS * 5 );
+	}
+}, 2 );
+add_action( 'admin_notices', static function () {
+	if ( get_transient( 'bismika_yoast_off' ) && current_user_can( 'activate_plugins' ) ) {
+		delete_transient( 'bismika_yoast_off' );
+		echo '<div class="notice notice-info is-dismissible"><p>' . esc_html__( 'Yoast SEO was switched off: Rank Math is this site\'s SEO plugin. Yoast\'s leftover data is removed by Site Setup.', 'bismika' ) . '</p></div>';
+	}
+} );

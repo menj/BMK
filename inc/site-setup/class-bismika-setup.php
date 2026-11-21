@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'videos', 'posts', 'optimise' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'videos', 'posts', 'optimise', 'nav_links', 'yoast', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -656,6 +656,185 @@ class Bismika_Setup {
 			}
 		}
 		update_option( 'bismika_optimise_applied', array_values( array_unique( $applied ) ), false );
+	}
+
+	/**
+	 * Permalinks first: on a new install they are plain, and every menu link,
+	 * list and redirect built after would carry ?cat= and ?page_id= addresses.
+	 * Only a site on plain permalinks is changed, to /%postname%/.
+	 */
+	private static function permalinks() {
+		if ( '' !== (string) get_option( 'permalink_structure' ) ) {
+			return;
+		}
+		self::$journal->record_option( 'permalink_structure' );
+		global $wp_rewrite;
+		$wp_rewrite->set_permalink_structure( '/%postname%/' );
+		flush_rewrite_rules( false );
+		self::row( 'Settings', 'Permalinks', 'Plain addresses changed to /article-name/' );
+	}
+
+	/**
+	 * Menus, templates and patterns saved while permalinks were plain keep
+	 * links such as ?cat=9; each becomes the item's permalink. The theme also
+	 * rewrites them as pages render (inc/links.php), so this keeps the editor
+	 * showing the same addresses as the site.
+	 */
+	private static function nav_links() {
+		if ( '' === (string) get_option( 'permalink_structure' ) || ! function_exists( 'bismika_pretty_links' ) ) {
+			return;
+		}
+		global $wpdb;
+		$fixed = array();
+		$rows  = $wpdb->get_results( "SELECT ID, post_title, post_type, post_content FROM {$wpdb->posts} WHERE post_type IN ('wp_navigation','wp_template','wp_template_part','wp_block') AND post_status <> 'trash'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $rows as $r ) {
+			$new = bismika_pretty_links( $r->post_content );
+			if ( $new === $r->post_content ) {
+				continue;
+			}
+			self::$journal->record_post_raw( (int) $r->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $r->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $r->ID );
+			$fixed[] = '' !== $r->post_title ? $r->post_title : $r->post_type . ' ' . $r->ID;
+		}
+		if ( $fixed ) {
+			self::row( 'Menus', 'Links on plain addresses', 'Now on permalinks: ' . implode( '; ', $fixed ) );
+		}
+	}
+
+	/**
+	 * Yoast SEO out, for good: Rank Math is the site's only SEO plugin.
+	 * First what Rank Math lacks is carried over: each article's SEO title,
+	 * description, focus keyword and main category, the subjects' titles and
+	 * descriptions, and Yoast Premium's redirects (kept for the "redirects"
+	 * step). Then Yoast is switched off and its tables, options, metadata
+	 * and scheduled jobs are deleted. Undo restores what was carried over to
+	 * Rank Math, not Yoast.
+	 */
+	private static function yoast() {
+		global $wpdb;
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		$off = array();
+		foreach ( array( 'wordpress-seo/wp-seo.php', 'wordpress-seo-premium/wp-seo-premium.php' ) as $file ) {
+			if ( is_plugin_active( $file ) ) {
+				deactivate_plugins( $file, true );
+				$off[] = $file;
+			}
+		}
+		$tables = $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix . 'yoast_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$opts   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE 'wpseo%' OR option_name LIKE 'yoast%' OR option_name LIKE '\_transient\_%wpseo%' OR option_name LIKE '\_transient\_%yoast%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$metas  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key LIKE '\_yoast\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( ! $off && ! $tables && ! $opts && ! $metas ) {
+			return;
+		}
+		$vars = static function ( $text ) {
+			$text = strtr( (string) $text, array( '%%title%%' => '%title%', '%%sitename%%' => '%sitename%', '%%sep%%' => '%sep%', '%%excerpt%%' => '%excerpt%', '%%primary_category%%' => '%category%', '%%category%%' => '%category%', '%%page%%' => '%page%', '%%term_title%%' => '%term%', '%%sitedesc%%' => '%sitedesc%' ) );
+			return trim( preg_replace( '/\s{2,}/', ' ', preg_replace( '/%%[a-z0-9_]+%%/i', '', $text ) ) );
+		};
+
+		/* 1. Redirects. */
+		$moved = 0;
+		$keep  = (array) get_option( 'bismika_yoast_redirects', array() );
+		foreach ( (array) get_option( 'wpseo-premium-redirects-base', array() ) as $r ) {
+			if ( empty( $r['origin'] ) ) {
+				continue;
+			}
+			$code = (int) ( $r['type'] ?? 301 );
+			$to   = (string) ( $r['url'] ?? '' );
+			if ( '' !== $to && ! preg_match( '#^https?://#i', $to ) ) {
+				$seg  = basename( trim( $to, '/' ) );
+				$post = '' !== $seg ? get_page_by_path( $seg, OBJECT, array( 'post', 'page', 'bismika_video' ) ) : null;
+				$to   = ( $post && 'publish' === $post->post_status ) ? bismika_redirect_path( get_permalink( $post ) ) : '/' . trim( $to, '/' ) . '/';
+			}
+			$from          = trim( (string) $r['origin'], '/' );
+			$keep[ $from ] = array( 'from' => $from, 'to' => $to, 'code' => $code ? $code : 301, 'regex' => 'regex' === ( $r['format'] ?? '' ) );
+			$moved++;
+		}
+		if ( $moved ) {
+			self::$journal->record_option( 'bismika_yoast_redirects' );
+			update_option( 'bismika_yoast_redirects', $keep, false );
+		}
+
+		/* 2. Article and subject settings Rank Math does not have. */
+		$carried = 0;
+		$map     = array( '_yoast_wpseo_title' => 'rank_math_title', '_yoast_wpseo_metadesc' => 'rank_math_description', '_yoast_wpseo_focuskw' => 'rank_math_focus_keyword', '_yoast_wpseo_primary_category' => 'rank_math_primary_category' );
+		$rows    = $wpdb->get_results( "SELECT post_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE meta_key IN ('" . implode( "','", array_keys( $map ) ) . "') AND meta_value <> ''" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		foreach ( $rows as $r ) {
+			$key = $map[ $r->meta_key ];
+			if ( '' !== (string) get_post_meta( (int) $r->post_id, $key, true ) ) {
+				continue;
+			}
+			$value = 'rank_math_primary_category' === $key ? (int) $r->meta_value : $vars( $r->meta_value );
+			if ( '' === (string) $value || 0 === $value ) {
+				continue;
+			}
+			self::$journal->record_meta( (int) $r->post_id, $key );
+			update_post_meta( (int) $r->post_id, $key, wp_slash( $value ) );
+			$carried++;
+		}
+		foreach ( (array) get_option( 'wpseo_taxonomy_meta', array() ) as $tax => $terms ) {
+			foreach ( (array) $terms as $term_id => $m ) {
+				if ( ! get_term( (int) $term_id, (string) $tax ) ) {
+					continue;
+				}
+				foreach ( array( 'wpseo_title' => 'rank_math_title', 'wpseo_desc' => 'rank_math_description', 'wpseo_focuskw' => 'rank_math_focus_keyword' ) as $from => $key ) {
+					$value = isset( $m[ $from ] ) ? $vars( $m[ $from ] ) : '';
+					if ( '' !== $value && '' === (string) get_term_meta( (int) $term_id, $key, true ) ) {
+						update_term_meta( (int) $term_id, $key, wp_slash( $value ) );
+						$carried++;
+					}
+				}
+			}
+		}
+
+		/* 3. Yoast's own data, deleted for good. */
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names come from SHOW TABLES under the site prefix.
+		foreach ( $tables as $t ) {
+			if ( 0 === strpos( $t, $wpdb->prefix . 'yoast_' ) && preg_match( '/^[A-Za-z0-9_]+$/', $t ) ) {
+				$wpdb->query( "DROP TABLE IF EXISTS `{$t}`" );
+			}
+		}
+		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'wpseo%' OR option_name LIKE 'yoast%' OR option_name LIKE '\_transient\_%wpseo%' OR option_name LIKE '\_transient\_%yoast%' OR option_name LIKE '\_site\_transient\_%wpseo%'" );
+		$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\_yoast\_%'" );
+		$wpdb->query( "DELETE FROM {$wpdb->termmeta} WHERE meta_key LIKE '\_yoast\_%' OR meta_key LIKE 'wpseo%'" );
+		$wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '\_yoast\_%' OR meta_key LIKE 'wpseo%' OR meta_key LIKE '%yoast\_%'" );
+		// phpcs:enable
+		$crons = _get_cron_array();
+		foreach ( (array) $crons as $time => $hooks ) {
+			foreach ( array_keys( (array) $hooks ) as $hook ) {
+				if ( preg_match( '/^(wpseo|yoast)/i', (string) $hook ) ) {
+					wp_clear_scheduled_hook( $hook );
+				}
+			}
+		}
+		wp_cache_flush();
+
+		$done = array();
+		if ( $off ) {
+			$done[] = 'Yoast switched off';
+		}
+		if ( $carried ) {
+			$done[] = sprintf( '%d settings carried over to Rank Math', $carried );
+		}
+		if ( $moved ) {
+			$done[] = sprintf( '%d redirects kept for Rank Math', $moved );
+		}
+		$done[] = sprintf( 'deleted for good: %d tables, %d options, %d article settings', count( $tables ), $opts, $metas );
+		self::row( 'Rank Math', 'Yoast SEO removed', implode( '; ', $done ) );
+	}
+
+	/** The theme's redirects, written into Rank Math's Redirections (inc/redirects.php). */
+	private static function redirects() {
+		if ( ! function_exists( 'bismika_redirects_sync' ) ) {
+			return;
+		}
+		delete_transient( 'bismika_redirect_rules' );
+		$n = bismika_redirects_sync( self::$journal );
+		if ( null === $n ) {
+			self::row( 'Rank Math', 'Redirects', sprintf( 'Rank Math or its Redirections module is off: the theme serves the %d redirects until it is on', count( bismika_redirect_rules() ) ) );
+			return;
+		}
+		self::row( 'Rank Math', 'Redirects', sprintf( '%1$d added, %2$d updated, %3$d left to redirects an editor made, %4$d removed', $n['added'], $n['updated'], $n['kept'], $n['removed'] ) );
 	}
 
 	private static function images() {

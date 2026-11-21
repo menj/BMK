@@ -32,6 +32,7 @@ define( 'BISMIKA_PLACEHOLDER', BISMIKA_URI . '/assets/images/placeholder.svg' );
 /* Core modules carried from 2.16.0 */
 require BISMIKA_DIR . '/inc/security.php';          // Malware suppression. MUST be first.
 require BISMIKA_DIR . '/inc/security-headers.php';  // Conservative security header fallbacks.
+require BISMIKA_DIR . '/inc/privacy.php';           // User accounts kept out of public view (3.0.1).
 require BISMIKA_DIR . '/inc/theme-options.php';     // Defaults, bismika_opt(), tabbed Theme Options screen.
 require BISMIKA_DIR . '/inc/colours.php';           // Colour schemes and palette sync into theme.json.
 require BISMIKA_DIR . '/inc/setup.php';             // Theme supports, image sizes, excerpt, body classes.
@@ -39,6 +40,7 @@ require BISMIKA_DIR . '/inc/helpers.php';           // Category resolution, read
 require BISMIKA_DIR . '/inc/patterns.php';
 require BISMIKA_DIR . '/inc/icons.php';             // Duotone icons for sections, subjects and menus (3.0.1).          // Builders shared by the PHP patterns.
 require BISMIKA_DIR . '/inc/assets.php';            // Front-end and editor assets.
+require BISMIKA_DIR . '/inc/redirects.php';         // Redirects through Rank Math; spam answers 410 (3.0.1).
 require BISMIKA_DIR . '/inc/feed-redirector.php';   // Feed suppression and robots.txt.
 require BISMIKA_DIR . '/inc/arabic-fonts.php';      // Qur'an and hadith blocks and shortcodes.
 require BISMIKA_DIR . '/inc/shortcodes.php';        // pullquote, polemical, bismika_ad.
@@ -48,6 +50,7 @@ require BISMIKA_DIR . '/inc/schema.php';            // schema.org graph, with or
 require BISMIKA_DIR . '/inc/head.php';              // Analytics, canonical, meta description, Open Graph.
 
 /* Block theme integration (3.0.0) */
+require BISMIKA_DIR . '/inc/links.php';             // Internal links always on the site's permalinks (3.0.1).
 require BISMIKA_DIR . '/inc/blocks.php';            // Block filters: query extensions, primary term, navigation refs.
 require BISMIKA_DIR . '/inc/block-bindings.php';    // bismika/option binding source.
 
