@@ -64,6 +64,10 @@ The new steps run in this order.
    at them, and deletes the folder. About a hundred pictures of Arabic,
    Hebrew and Greek words become text in the right fonts.
 
+7. **revisions** applies the revised articles that ship in the theme. An
+   article that someone edited after the export is left as it is and named
+   in the report.
+
 Undo in Appearance, Site Setup reverses every step except two: seeded
 content stays, and the deleted spam stays deleted. Everything else goes back
 with the rest of the setup: plugins come back on with their

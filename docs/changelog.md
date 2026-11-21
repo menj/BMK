@@ -10,6 +10,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Revised articles through Site Setup** (step `revisions`,
+  `inc/data/revisions/`). Updates articles already on the site, such as the
+  four that sat in the database as drafts, and publishes or schedules them.
+  An article edited by a person after the export is left alone and named
+  in the report; Undo puts each article back as it was, with its dates,
+  status, meta, categories and tags.
+- **VideoObject and Book in the structured data.** Each YouTube video in an
+  article is described, and the home page's book panel becomes a Book with
+  its ISBN, format and price.
+
 - **Table of contents, built in** (`inc/toc.php`, `inc/wp-toc/`,
   `assets/css/toc.css`). WP TOC 1.1.0 is bundled and runs as theme code:
   a table of the sections of every article with three or more headings,
@@ -283,6 +293,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   to Site Setup.
 
 ### Fixed
+
+- **Rank Math's schema now always wins where it has one.** The theme used
+  to replace eight properties of Rank Math's article node; it now only
+  fills what Rank Math leaves empty, and adds no node that Rank Math
+  already prints for the same thing.
+- **Old Flash video players** in two articles played nowhere; the "links"
+  step turns them into YouTube embed blocks.
 
 - **AVIF on servers that cannot write it** (`inc/images/images.php`).
   Some PHP builds report AVIF support in GD while the encoder is missing,

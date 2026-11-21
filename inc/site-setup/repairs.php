@@ -183,6 +183,20 @@ function bismika_repair_content( $content, $post, array &$stats ) {
 		$content
 	);
 
+	/* Flash video players (<object>/<embed> with youtube.com/v/ID) play nowhere since 2021: the YouTube embed block. */
+	$content = preg_replace_callback(
+		'#(?:<object\b[^>]*>(?:(?!</object>).)*?youtube\.com/v/([\w-]{11})(?:(?!</object>).)*</object>|<embed\b[^>]*youtube\.com/v/([\w-]{11})[^>]*>(?:\s*</embed>)?)#is',
+		static function ( $m ) use ( &$stats ) {
+			$id  = '' !== $m[1] ? $m[1] : $m[2];
+			$url = 'https://www.youtube.com/watch?v=' . $id;
+			$stats['video'] = ( $stats['video'] ?? 0 ) + 1;
+			return "\n<!-- wp:embed {\"url\":\"" . $url . "\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} -->\n"
+				. "<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\n"
+				. $url . "\n</div></figure>\n<!-- /wp:embed -->\n";
+		},
+		$content
+	);
+
 	/* Google Custom Search links (retired by Google, and carrying the old AdSense publisher ID): the site's own search. */
 	$content = preg_replace_callback(
 		'#\bhref=(["\'])https?://(?:www\.)?google\.com/custom\?[^"\']*\1#i',

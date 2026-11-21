@@ -393,6 +393,7 @@ function bismika_schema_article( $post, $url ) {
 	$cats   = get_the_category( $post->ID );
 	$tags   = get_the_tags( $post->ID );
 	$words  = str_word_count( wp_strip_all_tags( $post->post_content ) );
+	$videos = bismika_schema_videos( $post, $html, $url );
 
 	$article = array_filter( array(
 		'@type'            => bismika_schema_citations( $post ) ? array( 'Article', 'ScholarlyArticle' ) : 'Article',
@@ -425,6 +426,9 @@ function bismika_schema_article( $post, $url ) {
 		'hasPart'          => $quotes ? array_map( function ( $q ) {
 			return array( '@id' => $q['@id'] );
 		}, $quotes ) : null,
+		'video'            => $videos ? array_map( function ( $v ) {
+			return array( '@id' => $v['@id'] );
+		}, $videos ) : null,
 		'isAccessibleForFree' => true,
 		'copyrightHolder'  => array( '@id' => bismika_schema_home() . '#organization' ),
 		'copyrightYear'    => (int) get_the_date( 'Y', $post ),
@@ -432,7 +436,72 @@ function bismika_schema_article( $post, $url ) {
 		'comment'          => bismika_schema_comments( $post, $url ),
 		'speakable'        => array( '@type' => 'SpeakableSpecification', 'cssSelector' => array( 'h1', '.wp-block-post-content > p:first-of-type' ) ),
 	) );
-	return array( 'article' => $article, 'author' => $author, 'images' => $images, 'quotes' => $quotes );
+	return array( 'article' => $article, 'author' => $author, 'images' => $images, 'quotes' => $quotes, 'videos' => $videos );
+}
+
+/**
+ * VideoObject for each YouTube video embedded in an article (3.0.1). Only
+ * what the page holds: the video's addresses and YouTube's standard
+ * thumbnail. No upload date or duration is guessed.
+ */
+function bismika_schema_videos( $post, $html, $url ) {
+	if ( ! preg_match_all( '~(?:youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|v/)|youtu\.be/)([\w-]{11})~i', (string) $html, $m ) ) {
+		return array();
+	}
+	$out   = array();
+	$ids   = array_values( array_unique( $m[1] ) );
+	$title = wp_strip_all_tags( get_the_title( $post ) );
+	foreach ( $ids as $i => $id ) {
+		$out[] = array(
+			'@type'        => 'VideoObject',
+			'@id'          => $url . '#video-' . ( $i + 1 ),
+			'name'         => count( $ids ) > 1 ? sprintf( 'Video %1$d in “%2$s”', $i + 1, $title ) : sprintf( 'Video in “%s”', $title ),
+			'description'  => wp_strip_all_tags( get_the_excerpt( $post ) ),
+			'contentUrl'   => 'https://www.youtube.com/watch?v=' . $id,
+			'embedUrl'     => 'https://www.youtube.com/embed/' . $id,
+			'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg',
+			'isPartOf'     => array( '@id' => $url . '#article' ),
+		);
+	}
+	return $out;
+}
+
+/**
+ * The book in the home page's book panel (3.0.1), from Theme Options.
+ * ISBN, format and price are read from the panel's own text.
+ */
+function bismika_schema_book() {
+	if ( ! bismika_opt( 'bismika_book_on' ) || '' === trim( (string) bismika_opt( 'bismika_book_title' ) ) ) {
+		return array();
+	}
+	$details = (string) bismika_opt( 'bismika_book_details' );
+	$price   = (string) bismika_opt( 'bismika_book_price' );
+	$book    = array(
+		'@type'         => 'Book',
+		'@id'           => bismika_schema_home() . '#book',
+		'name'          => (string) bismika_opt( 'bismika_book_title' ),
+		'alternativeName' => (string) bismika_opt( 'bismika_book_subtitle' ),
+		'author'        => array( '@type' => 'Person', 'name' => (string) bismika_opt( 'bismika_editor_name' ) ),
+		'url'           => (string) bismika_opt( 'bismika_book_url' ),
+		'image'         => BISMIKA_URI . '/assets/images/book-cover.webp',
+		'description'   => $details,
+	);
+	if ( preg_match( '/ISBN[:\s]*([\d-]{10,17})/i', $details, $m ) ) {
+		$book['isbn'] = $m[1];
+	}
+	if ( preg_match( '/\b(paperback|hardcover|hardback|e-?book)\b/i', $details, $m ) ) {
+		$map                = array( 'paperback' => 'Paperback', 'hardcover' => 'Hardcover', 'hardback' => 'Hardcover' );
+		$book['bookFormat'] = 'https://schema.org/' . ( $map[ strtolower( $m[1] ) ] ?? 'EBook' );
+	}
+	if ( preg_match( '/^\s*(RM|MYR)\s*([\d.,]+)/i', $price, $m ) && ! empty( $book['url'] ) ) {
+		$book['offers'] = array(
+			'@type'         => 'Offer',
+			'price'         => str_replace( ',', '', $m[2] ),
+			'priceCurrency' => 'MYR',
+			'url'           => $book['url'],
+		);
+	}
+	return array_filter( $book );
 }
 
 /** Up to ten approved comments; names only, nothing that identifies a commenter further. */
@@ -480,6 +549,12 @@ function bismika_schema_build() {
 	$nodes = bismika_schema_site_nodes();
 	$nodes['WebPage']        = bismika_schema_webpage( $url );
 	$nodes['BreadcrumbList'] = bismika_schema_breadcrumb( $url );
+	if ( is_front_page() ) {
+		$book = bismika_schema_book();
+		if ( $book ) {
+			$nodes['Book'] = $book;
+		}
+	}
 	if ( is_singular( 'post' ) ) {
 		$a                    = bismika_schema_article( get_post(), $url );
 		$nodes['Article']     = $a['article'];
@@ -489,6 +564,9 @@ function bismika_schema_build() {
 		}
 		foreach ( $a['quotes'] as $i => $q ) {
 			$nodes[ 'Quotation' . $i ] = $q;
+		}
+		foreach ( $a['videos'] as $i => $v ) {
+			$nodes[ 'VideoObject' . $i ] = $v;
 		}
 	} elseif ( is_singular() ) {
 		$p = get_post();
@@ -533,7 +611,9 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld = null ) {
 			$have[ $t ] = $key;
 		}
 	}
-	// Rank Math's article node ("richSnippet") is the article: give it ours.
+	// The rule: where Rank Math prints a schema, Rank Math's stands. The theme
+	// adds only the properties and the nodes that Rank Math does not have.
+	// Rank Math's article node ("richSnippet") is the article: fill its gaps.
 	$article_key = null;
 	foreach ( array( 'Article', 'BlogPosting', 'NewsArticle', 'ScholarlyArticle' ) as $t ) {
 		if ( isset( $have[ $t ] ) ) {
@@ -550,7 +630,7 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld = null ) {
 			if ( '@type' === $k || '@id' === $k ) {
 				continue;
 			}
-			if ( ! isset( $rm[ $k ] ) || in_array( $k, array( 'image', 'citation', 'hasPart', 'about', 'mentions', 'comment', 'speakable', 'wordCount' ), true ) ) {
+			if ( ! isset( $rm[ $k ] ) || array() === $rm[ $k ] || '' === $rm[ $k ] ) {
 				$rm[ $k ] = $v;
 			}
 		}
@@ -577,16 +657,34 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld = null ) {
 			}
 		}
 	}
+	// What Rank Math already describes, by type and by the thing described.
+	$subjects = array();
+	foreach ( $data as $node ) {
+		foreach ( array( 'url', 'contentUrl', 'embedUrl', 'isbn' ) as $k ) {
+			if ( ! empty( $node[ $k ] ) && is_string( $node[ $k ] ) ) {
+				$subjects[] = preg_replace( '~^https?://(www\.)?~', '', untrailingslashit( $node[ $k ] ) );
+			}
+		}
+	}
+	$singletons = array( 'WebSite', 'Organization', 'NewsMediaOrganization', 'BreadcrumbList', 'WebPage', 'CollectionPage', 'ProfilePage', 'SearchResultsPage', 'AboutPage', 'ContactPage', 'WPHeader', 'WPFooter', 'Book' );
 	foreach ( $ours as $role => $node ) {
 		$types = (array) $node['@type'];
 		$dupe  = false;
 		foreach ( $types as $t ) {
-			if ( in_array( $t, array( 'WebSite', 'Organization', 'BreadcrumbList', 'WebPage', 'CollectionPage', 'ProfilePage', 'SearchResultsPage', 'AboutPage', 'ContactPage' ), true ) && isset( $have[ $t ] ) ) {
+			if ( in_array( $t, $singletons, true ) && isset( $have[ $t ] ) ) {
 				$dupe = true;
 			}
 		}
 		if ( 'Person' === $role && isset( $have['Person'] ) ) {
 			$dupe = true;
+		}
+		// A node of a type Rank Math prints, about the same thing (same address), is Rank Math's.
+		if ( ! $dupe && array_intersect( $types, array_keys( $have ) ) ) {
+			foreach ( array( 'url', 'contentUrl', 'embedUrl', 'isbn' ) as $k ) {
+				if ( ! empty( $node[ $k ] ) && in_array( preg_replace( '~^https?://(www\.)?~', '', untrailingslashit( (string) $node[ $k ] ) ), $subjects, true ) ) {
+					$dupe = true;
+				}
+			}
 		}
 		if ( ! $dupe ) {
 			$data[ 'bismika_' . $role ] = $node;
