@@ -15,6 +15,7 @@ $paths = array(
 		'tag'   => 'start-muslims',
 		'page'  => 'for-muslims',
 		'cta'   => __( 'Open the guide for Muslims', 'bismika' ),
+		'icon'  => 'islam',
 	),
 	array(
 		'title' => __( 'I Am a Christian, or Simply Curious', 'bismika' ),
@@ -22,6 +23,7 @@ $paths = array(
 		'tag'   => 'start-christians',
 		'page'  => 'for-christians',
 		'cta'   => __( 'Open the guide for Christians', 'bismika' ),
+		'icon'  => 'question',
 	),
 	array(
 		'title' => __( 'I Study Comparative Religion', 'bismika' ),
@@ -29,18 +31,20 @@ $paths = array(
 		'tag'   => '',
 		'page'  => 'for-researchers',
 		'cta'   => __( 'Open the guide for researchers', 'bismika' ),
+		'icon'  => 'scales',
 	),
 );
 $portrait = get_theme_file_uri( 'assets/images/editor-portrait.webp' );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-start","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-start">
-<?php echo bismika_p_head( '', __( 'New Here? Start Here.', 'bismika' ), sprintf( /* translators: %d: years */ __( '%d years of responses is a lot to take in. Pick the path that fits you.', 'bismika' ), (int) gmdate( 'Y' ) - bismika_founded_year() ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo bismika_p_head( '', __( 'New Here? Start Here.', 'bismika' ), sprintf( /* translators: %d: years */ __( '%d years of responses is a lot to take in. Pick the path that fits you.', 'bismika' ), (int) gmdate( 'Y' ) - bismika_founded_year() ), '', '', 2, 'start' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-start__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-start__grid">
 <?php foreach ( $paths as $path ) : $guide = bismika_page_url( $path['page'] ); ?>
 <!-- wp:group {"className":"bismika-path","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-path">
+<!-- wp:html --><span class="bismika-path__icon"><?php echo bismika_duo( $path['icon'], 40 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><!-- /wp:html -->
 <!-- wp:heading {"level":3,"className":"bismika-path__title"} --><h3 class="wp-block-heading bismika-path__title"><?php echo esc_html( $path['title'] ); ?></h3><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bismika-path__text"} --><p class="bismika-path__text"><?php echo esc_html( $path['text'] ); ?></p><!-- /wp:paragraph -->
 <?php

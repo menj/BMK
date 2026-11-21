@@ -32,6 +32,9 @@ $total = (int) $wp_query->found_posts;
 ?>
 <!-- wp:group {"className":"bismika-archive-head","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-archive-head">
+<?php $bm_icon = is_category() && function_exists( 'bismika_term_icon' ) ? bismika_term_icon( get_queried_object() ) : ''; if ( $bm_icon ) : ?>
+<!-- wp:html --><span class="bismika-archive-head__icon"><?php echo bismika_duo( $bm_icon, 40 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><!-- /wp:html -->
+<?php endif; ?>
 <!-- wp:paragraph {"className":"bismika-kicker"} --><p class="bismika-kicker"><?php echo esc_html( $kicker ); ?></p><!-- /wp:paragraph -->
 <?php if ( is_search() ) : ?>
 <!-- wp:query-title {"type":"search","showSearchTerm":true,"className":"bismika-archive-head__title"} /-->

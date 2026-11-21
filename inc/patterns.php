@@ -28,11 +28,12 @@ function bismika_t( $text ) {
  * @param int    $level Heading level.
  * @return string
  */
-function bismika_p_head( $num, $title, $desc = '', $label = '', $url = '', $level = 2 ) {
+function bismika_p_head( $num, $title, $desc = '', $label = '', $url = '', $level = 2, $icon = '' ) {
 	$h   = 'h' . (int) $level;
+	$icon_html = ( '' !== $icon && function_exists( 'bismika_duo' ) ) ? '<span class="bismika-head__icon">' . bismika_duo( $icon, 32 ) . '</span>' : '';
 	$out = '<!-- wp:group {"className":"bismika-head","layout":{"type":"default"}} --><div class="wp-block-group bismika-head">';
 	$num_html = '' !== $num ? '<span class="bismika-head__num">' . bismika_t( $num ) . '</span> ' : '';
-	$out .= '<!-- wp:heading {"level":' . (int) $level . ',"className":"bismika-head__title"} --><' . $h . ' class="wp-block-heading bismika-head__title">' . $num_html . bismika_t( $title ) . '</' . $h . '><!-- /wp:heading -->';
+	$out .= '<!-- wp:heading {"level":' . (int) $level . ',"className":"bismika-head__title"} --><' . $h . ' class="wp-block-heading bismika-head__title">' . $icon_html . '<span class="bismika-head__text">' . $num_html . bismika_t( $title ) . '</span></' . $h . '><!-- /wp:heading -->';
 	if ( '' !== $desc || '' !== $label ) {
 		$out .= '<!-- wp:group {"className":"bismika-head__aside","layout":{"type":"default"}} --><div class="wp-block-group bismika-head__aside">';
 		if ( '' !== $desc ) {

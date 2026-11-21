@@ -1,0 +1,97 @@
+/**
+ * Bismika Allahuma: icons.css (3.0.1)
+ *
+ * Duotone icons (inc/icons.php): a tinted shape behind a fine outline.
+ * --bm-icon-tint and --bm-icon-line follow the colour scheme; dark bands
+ * switch to white outlines on a translucent tint.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.1
+ */
+
+:root {
+	--bm-icon-tint: color-mix(in srgb, var(--bm-accent) 26%, #fff);
+	--bm-icon-line: var(--bm-navy);
+	--bm-icon-accent: var(--bm-accent);
+}
+
+.bismika-duo {
+	flex: none;
+	display: inline-block;
+	vertical-align: middle;
+	overflow: visible;
+}
+.bismika-duo__tint { fill: var(--bm-icon-tint); stroke: none; }
+.bismika-duo__line {
+	fill: none;
+	stroke: var(--bm-icon-line);
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+/* The tint sits a little down and right of the outline, like a print that slipped its register. */
+.bismika-duo__tint { transform: translate(1.2px, 1.2px); }
+
+/* Dark bands */
+.bm-theatre,
+.bismika-picks,
+.bismika-site-footer,
+.bismika-closing,
+.is-style-navy-band,
+.wp-block-navigation__responsive-container.is-menu-open {
+	--bm-icon-tint: rgba(255, 255, 255, .16);
+	--bm-icon-line: #fff;
+}
+
+/* Section heads */
+.bismika-head__title { display: flex; align-items: center; gap: 14px; }
+.bismika-head__icon {
+	display: grid;
+	place-items: center;
+	width: 50px;
+	height: 50px;
+	border-radius: 15px;
+	background: #fff;
+	box-shadow: 0 1px 0 var(--bm-border), 0 6px 16px rgba(21, 39, 76, .08);
+}
+.bismika-head__icon .bismika-duo { width: 32px; height: 32px; }
+.bismika-head__text { display: inline-flex; align-items: center; gap: 12px; }
+
+/* Topic Index */
+.bismika-topic__name a { display: inline-flex; align-items: center; gap: 10px; }
+.bismika-topic__name .bismika-duo { width: 26px; height: 26px; }
+
+/* Start Here paths */
+.bismika-path__icon { display: block; margin-bottom: 12px; }
+.bismika-path__icon .bismika-duo { width: 40px; height: 40px; }
+
+/* Never Miss a Response */
+.bismika-follow__list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.bismika-follow__list li > .bismika-duo { grid-row: span 2; width: 34px; height: 34px; margin-top: 2px; }
+
+/* Subject pages */
+.bismika-archive-head__icon { display: inline-grid; place-items: center; width: 64px; height: 64px; margin-bottom: 10px; border-radius: 18px; background: rgba(255, 255, 255, .5); }
+.bismika-archive-head__icon .bismika-duo { width: 40px; height: 40px; }
+
+/* Menus: icons in the phone menu and the footer; the desktop masthead row stays type only, so its nine subjects fit. */
+.bismika-nav-icon { width: 18px; height: 18px; margin-right: 8px; margin-top: -2px; }
+@media (min-width: 1100px) {
+	.bismika-site-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content .bismika-nav-icon,
+	.bismika-site-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle .bismika-nav-icon { display: none; }
+}
+.bismika-site-header .bismika-nav-icon { --bm-icon-tint: color-mix(in srgb, var(--bm-accent) 22%, transparent); }
+.wp-block-navigation-item__content:hover .bismika-nav-icon { --bm-icon-line: var(--bm-accent); }
+
+@media (max-width: 1099px) {
+	.bismika-head__icon { width: 44px; height: 44px; border-radius: 13px; }
+	.bismika-head__icon .bismika-duo { width: 26px; height: 26px; }
+}
+@media (max-width: 699px) {
+	.bismika-head__title { gap: 10px; }
+	.bismika-head__icon { width: 38px; height: 38px; border-radius: 11px; }
+	.bismika-head__icon .bismika-duo { width: 22px; height: 22px; }
+}
+
+@media print {
+	.bismika-duo__tint { display: none; }
+}
