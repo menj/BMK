@@ -70,6 +70,7 @@ add_action( 'after_setup_theme', function () {
 /* First-visit site setup and reader guides (3.0.0) */
 require BISMIKA_DIR . '/inc/start-here/start-here.php';
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
+require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
 require BISMIKA_DIR . '/inc/toc.php';                     // Table of contents: WP TOC, built in (3.0.1).
 require BISMIKA_DIR . '/inc/images/images.php';         // Images in WebP and AVIF, pictures of words as text (3.0.1).
 require BISMIKA_DIR . '/inc/site-setup/site-setup.php';

@@ -1,7 +1,8 @@
 <?php
 /**
  * inc/compat/absorbed.php: detection of the separate add-ons whose work
- * the theme now does itself (citations, justified text, closing mark).
+ * the theme now does itself (citations, justified text, closing mark,
+ * Wikipedia previews).
  *
  * This is the only file that knows the add-ons' own names, options and
  * table. It does three things:
@@ -52,6 +53,17 @@ function bismika_absorbed_definitions() {
 			},
 			'options'  => array( 'ajc_enabled', 'ajc_scope', 'ajc_hyphen', 'ajc_mobile', 'ajc_fallback', 'ajc_exclude' ),
 			'prefix'   => 'ajc_',
+			'table'    => '',
+			'cron'     => '',
+		),
+		'wikipedia' => array(
+			'label'    => __( 'Wikipedia previews', 'bismika' ),
+			'basename' => 'wikipediapreview.php',
+			'loaded'   => static function () {
+				return defined( 'WIKIPEDIA_PREVIEW_PLUGIN_VERSION' ) || function_exists( 'wikipediapreview_enqueue_scripts' );
+			},
+			'options'  => array( 'wikipediapreview_options_detect_links', 'wikipediapreview_banner_dismissed', 'wikipediapreview_init_timestamp' ),
+			'prefix'   => 'wikipediapreview_',
 			'table'    => '',
 			'cron'     => '',
 		),
@@ -260,6 +272,22 @@ function bismika_absorbed_copy_settings( $key ) {
  */
 function bismika_absorbed_content( $key, $journal ) {
 	global $wpdb;
+	if ( 'wikipedia' === $key ) {
+		/* Articles where the add-on's per-article switch turned link previews off. */
+		$n   = 0;
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", 'wikipediapreview_detectlinks' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			$journal->record_meta( $id, 'wikipediapreview_detectlinks' );
+			$journal->record_meta( $id, '_bismika_wiki_off' );
+			$on = get_post_meta( $id, 'wikipediapreview_detectlinks', true );
+			if ( '' !== $on && ! filter_var( $on, FILTER_VALIDATE_BOOLEAN ) ) {
+				update_post_meta( $id, '_bismika_wiki_off', true );
+			}
+			delete_post_meta( $id, 'wikipediapreview_detectlinks' );
+			$n++;
+		}
+		return $n;
+	}
 	if ( 'mark' !== $key ) {
 		return 0;
 	}
@@ -387,6 +415,52 @@ function bismika_absorbed_take_over( $journal ) {
 	}
 	return $rows;
 }
+
+/*
+ * An add-on switched on after Site Setup has run (or installed again by an
+ * update) is taken over at once on the next administrator page: its
+ * settings move into Theme Options and it is switched off, journaled like
+ * the first run, so Undo in Appearance, Site Setup still reverses it.
+ */
+add_action( 'admin_init', function () {
+	if ( wp_doing_ajax() || wp_doing_cron() || ! current_user_can( 'activate_plugins' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	if ( ! defined( 'BISMIKA_SETUP_VERSION' ) || BISMIKA_SETUP_VERSION !== get_option( 'bismika_setup_state', '' ) || get_transient( 'bismika_absorb_lock' ) ) {
+		return;
+	}
+	$found = array();
+	foreach ( bismika_absorbed_definitions() as $key => $def ) {
+		if ( bismika_absorbed_active_files( $def['basename'] ) ) {
+			$found[] = $def['label'];
+		}
+	}
+	if ( ! $found || ! class_exists( 'Bismika_Setup' ) ) {
+		return;
+	}
+	set_transient( 'bismika_absorb_lock', 1, 5 * MINUTE_IN_SECONDS );
+	Bismika_Setup::run( array( 'absorbed' ) );
+	set_transient( 'bismika_absorbed_notice', $found, HOUR_IN_SECONDS );
+	delete_transient( 'bismika_absorb_lock' );
+	/* The plugin's own hooks are still attached for this request (some redirect to a welcome page): start a clean one. */
+	if ( ! defined( 'WP_CLI' ) && ! headers_sent() ) {
+		wp_safe_redirect( admin_url( 'plugins.php' ) );
+		exit;
+	}
+}, 1 );
+
+add_action( 'admin_notices', function () {
+	$names = get_transient( 'bismika_absorbed_notice' );
+	if ( ! $names || ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
+	delete_transient( 'bismika_absorbed_notice' );
+	echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( sprintf(
+		/* translators: %s: feature names */
+		__( 'A separate plugin for %s was switched on. The theme does this itself, so it has moved the plugin’s settings into Theme Options and switched the plugin off. Undo is in Appearance, Site Setup; you may delete the plugin.', 'bismika' ),
+		implode( ' and ', (array) $names )
+	) ) . '</p></div>';
+} );
 
 /* While an add-on still runs, tell administrators that Site Setup will take over. */
 add_action( 'admin_notices', function () {
