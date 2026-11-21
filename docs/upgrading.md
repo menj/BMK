@@ -33,8 +33,12 @@ The new steps run in this order.
    the site lacks: on bismikaallahuma.org, the three January 2026 articles
    the live database does not hold, the text of the six pages that went
    blank in October 2026, thirteen articles written from the old forum's
-   discussions and the new article on the "Islamic Dilemma". The new
-   articles arrive as drafts for review in Posts, Drafts. Image records wait
+   discussions and the new article on the "Islamic Dilemma". The Islamic
+   Dilemma article is published at once; the thirteen forum articles are
+   scheduled two a week, at 09:00 site time, from three days later to
+   day 45 (Posts, Scheduled). WordPress publishes each on its day, so the
+   site needs visitors or a real cron job calling `wp-cron.php`. Four
+   older articles that were drafts in the live database stay drafts. Image records wait
    until their files are in the uploads folder. The `seed/` folder is then
    deleted, and the step never runs again. Seeded content stays when Undo
    runs.

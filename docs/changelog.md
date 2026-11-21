@@ -21,9 +21,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   places the table. Needs PHP 8.4; on older PHP the shortcodes print
   nothing and Rank Math is told there is no table.
 
-- **New article: "Is The 'Islamic Dilemma' Really A Dilemma?"** by Mohd
-  Elfie Nieshaem Juferi (Polemical Rebuttals and Qur'an; seeded as a draft
-  for review). About 3,500 words answering the four premises of the
+- **New article, published when Site Setup runs: "Is The 'Islamic Dilemma' Really A Dilemma?"** by Mohd
+  Elfie Nieshaem Juferi (Polemical Rebuttals and Qur'an). About 3,500 words answering the four premises of the
   "Islamic Dilemma", with 31 footnotes. The Qur'an is quoted in Yusuf Ali,
   with the Arabic in the King Fahd Uthmani text, and the Bible in the ESV.
   Hadith come from sunnah.com and tafsir from Shamela. Scholarship cited
@@ -182,9 +181,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   2026) and Tiny File Manager web shells hidden under misspelt names such
   as `functlons.php`, `lndex.php` and `paqe.php`. Nothing is deleted
   automatically.
-- **Thirteen new articles, as drafts** (`seed/posts.json`, IDs 3000001 to
-  3000013). Written from discussions on the old Bismika Allahuma forum
-  and dated to the original forum posts (2003 to 2009): the Buddhist
+- **Thirteen new articles, published over seven weeks** (`seed/posts.json`,
+  IDs 3000001 to 3000013). Written from discussions on the old Bismika
+  Allahuma forum: the Buddhist
   case against the Prophet, the two conquests of Jerusalem, the Qur'anic
   oath, Matthew 11:19, the Trinity water analogy, the prostrating sun,
   the Bible-borrowing theory, the hadith of the fly, Matthew 19:12,
@@ -192,8 +191,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   Sunnah, and Jesus and Mary in the Qur'an. Each runs 1,500 words or more
   with numbered footnotes (the editor's own footnotes, so they need no
   plugin). The three that grew out of threads A. Rafee started carry his
-  name as guest author and cite the essays he shared. They arrive as
-  drafts for review; nothing is published. 70 new tags come with them.
+  name as guest author and cite the essays he shared. Site Setup schedules them two a week from the day it runs, at
+  09:00 site time (days 3, 7, 10 and so on to day 45), so they appear one by
+  one in The Latest. 70 new tags come with them.
 - **Site Setup step "spam"**: casino and betting spam posts planted in
   2026 (in any state, the trash included) and the page-speed records
   (`od_url_metrics`) kept for their addresses are deleted for good. The
