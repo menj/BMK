@@ -1,5 +1,5 @@
 {
- "_note": "Indicators for the wp-perf-analytics dropper, read by inc/security.php. Kept out of PHP so malware scanners do not mistake the theme for the dropper.",
+ "_note": "Indicators for the wp-perf-analytics dropper (read by inc/security.php) and the security scan's code patterns, scan_signatures (read by inc/integrity.php). Kept out of PHP so malware scanners do not mistake the theme for the dropper.",
  "plugin_signature_sets": [
   [
    "atob(",
@@ -23,5 +23,16 @@
   "38bcdc1c",
   "eth_call",
   "_wp_perf_ok"
- ]
+ ],
+ "scan_signatures": {
+  "tiny_file_manager": "/Tiny File Manager|tinyfilemanager|H3K\\s*~\\s*Tiny/i",
+  "named_web_shells": "/\\b(?:WSO\\s+[0-9.]+|b374k|c99shell|r57shell|FilesMan|IndoXploit|AnonymousFox|Alfa\\s*Shell|marijuana\\s*shell)\\b/i",
+  "decoded_code": "/\\b(?:eval|assert)\\s*\\(\\s*(?:@\\s*)?(?:base64_decode|gzinflate|gzuncompress|gzdecode|str_rot13|strrev|rawurldecode|hex2bin|convert_uudecode)\\s*\\(/i",
+  "request_code": "/\\b(?:eval|assert|system|shell_exec|passthru|exec|popen|proc_open|create_function)\\s*\\(\\s*(?:@\\s*)?(?:stripslashes\\s*\\(\\s*)?\\$_(?:POST|GET|REQUEST|COOKIE|SERVER|FILES)\\b/i",
+  "request_function": "/\\$_(?:POST|GET|REQUEST|COOKIE)\\s*\\[[^\\]]+\\]\\s*\\(\\s*\\$_(?:POST|GET|REQUEST|COOKIE)/i",
+  "regex_e": "/preg_replace\\s*\\(\\s*(['\"])(.).{0,200}?\\2[imsxuADSUXJ]*e[imsxuADSUXJ]*\\1/s",
+  "encoded_payload": "/(?:base64_decode|gzinflate|str_rot13)\\s*\\(\\s*['\"][A-Za-z0-9+\\/=\\s]{2000,}['\"]/",
+  "loader_line": "#@include(?:_once)?\\s*\\(?\\s*dirname\\s*\\(\\s*__FILE__\\s*\\)\\s*\\.\\s*'/wp-[0-9a-f]{6}\\.php'#",
+  "marked_shell": "/\\A<!--[A-Za-z0-9]{8}-->\\s*<\\?php/"
+ }
 }

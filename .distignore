@@ -1,0 +1,12 @@
+# Files kept in the repository but left out of the theme package
+# (read by `wp dist-archive`; .gitattributes does the same for `git archive`).
+/.git
+/.github
+/.gitattributes
+/.distignore
+/.gitignore
+/phpcs.xml.dist
+/node_modules
+/vendor
+.DS_Store
+Thumbs.db

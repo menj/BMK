@@ -39,17 +39,27 @@ const BISMIKA_SCAN_READ = 524288;
  * @return array<string, string> label => regex
  */
 function bismika_scan_signatures() {
-	return array(
-		__( 'Web shell (Tiny File Manager)', 'bismika' )            => '/Tiny File Manager|tinyfilemanager|H3K\s*~\s*Tiny/i',
-		__( 'Web shell (WSO, b374k, c99, r57, FilesMan)', 'bismika' ) => '/\b(?:WSO\s+[0-9.]+|b374k|c99shell|r57shell|FilesMan|IndoXploit|AnonymousFox|Alfa\s*Shell|marijuana\s*shell)\b/i',
-		__( 'Runs decoded or decompressed code', 'bismika' )         => '/\b(?:eval|assert)\s*\(\s*(?:@\s*)?(?:base64_decode|gzinflate|gzuncompress|gzdecode|str_rot13|strrev|rawurldecode|hex2bin|convert_uudecode)\s*\(/i',
-		__( 'Runs code sent in a web request', 'bismika' )           => '/\b(?:eval|assert|system|shell_exec|passthru|exec|popen|proc_open|create_function)\s*\(\s*(?:@\s*)?(?:stripslashes\s*\(\s*)?\$_(?:POST|GET|REQUEST|COOKIE|SERVER|FILES)\b/i',
-		__( 'Calls a function named by a web request', 'bismika' )   => '/\$_(?:POST|GET|REQUEST|COOKIE)\s*\[[^\]]+\]\s*\(\s*\$_(?:POST|GET|REQUEST|COOKIE)/i',
-		__( 'Regex /e execution', 'bismika' )                        => '/preg_replace\s*\(\s*([\'"])(.).{0,200}?\2[imsxuADSUXJ]*e[imsxuADSUXJ]*\1/s',
-		__( 'Large encoded payload', 'bismika' )                     => '/(?:base64_decode|gzinflate|str_rot13)\s*\(\s*[\'"][A-Za-z0-9+\/=\s]{2000,}[\'"]/',
-		__( 'Loader line for a planted file', 'bismika' )            => "#@include(?:_once)?\s*\(?\s*dirname\s*\(\s*__FILE__\s*\)\s*\.\s*'/wp-[0-9a-f]{6}\.php'#",
-		__( 'Marked web shell (eight-character comment on line one)', 'bismika' ) => '/\A<!--[A-Za-z0-9]{8}-->\s*<\?php/',
+	// 3.0.1: the patterns live in inc/data/dropper-iocs.json ("scan_signatures"), never as PHP literals:
+	// a file holding them reads to other scanners (and to Theme Check) as malware.
+	$labels   = array(
+		'tiny_file_manager' => __( 'Web shell (Tiny File Manager)', 'bismika' ),
+		'named_web_shells'  => __( 'Web shell (WSO, b374k, c99, r57, FilesMan)', 'bismika' ),
+		'decoded_code'      => __( 'Runs decoded or decompressed code', 'bismika' ),
+		'request_code'      => __( 'Runs code sent in a web request', 'bismika' ),
+		'request_function'  => __( 'Calls a function named by a web request', 'bismika' ),
+		'regex_e'           => __( 'Regex /e execution', 'bismika' ),
+		'encoded_payload'   => __( 'Large encoded payload', 'bismika' ),
+		'loader_line'       => __( 'Loader line for a planted file', 'bismika' ),
+		'marked_shell'      => __( 'Marked web shell (eight-character comment on line one)', 'bismika' ),
 	);
+	$patterns = function_exists( 'bismika_security_iocs' ) ? bismika_security_iocs( 'scan_signatures' ) : array();
+	$out      = array();
+	foreach ( $labels as $key => $label ) {
+		if ( ! empty( $patterns[ $key ] ) && is_string( $patterns[ $key ] ) ) {
+			$out[ $label ] = $patterns[ $key ];
+		}
+	}
+	return $out;
 }
 
 /** Names that imitate real WordPress and theme files with swapped letters. */
