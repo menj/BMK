@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'videos', 'posts', 'optimise', 'nav_links', 'yoast', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'nav_links', 'yoast', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -495,6 +495,11 @@ class Bismika_Setup {
 				} elseif ( ! empty( $r['status'] ) ) {
 					$args['post_status'] = $r['status'];
 				}
+				/* An article that existed before keeps the date it was written; WordPress would date a published draft today. */
+				if ( ! empty( $r['date'] ) && empty( $r['release'] ) ) {
+					$args['post_date']     = $r['date'];
+					$args['post_date_gmt'] = ! empty( $r['date_gmt'] ) ? $r['date_gmt'] : get_gmt_from_date( $r['date'] );
+				}
 				$saved = wp_update_post( wp_slash( $args ), true, false );
 				if ( is_wp_error( $saved ) ) {
 					$missing[] = $r['title'];
@@ -835,6 +840,74 @@ class Bismika_Setup {
 			return;
 		}
 		self::row( 'Rank Math', 'Redirects', sprintf( '%1$d added, %2$d updated, %3$d left to redirects an editor made, %4$d removed', $n['added'], $n['updated'], $n['kept'], $n['removed'] ) );
+	}
+
+	/**
+	 * Articles that were scheduled for later by an earlier 3.0.1 build go out
+	 * now, under the dates they were written: the forum articles (2003 to
+	 * 2009) and the revised drafts. "The Gospel of Barnabas Reconsidered" is
+	 * withdrawn and moved to the Trash. Only posts still waiting (scheduled),
+	 * or published by that build with a November 2026 date, are touched.
+	 */
+	private static function dates() {
+		$want = array();
+		$seed = BISMIKA_DIR . '/seed/posts.json';
+		if ( is_readable( $seed ) ) {
+			foreach ( (array) json_decode( (string) file_get_contents( $seed ), true ) as $p ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+				if ( isset( $p['id'], $p['slug'], $p['date'] ) && $p['id'] >= 3000001 && $p['id'] <= 3000013 && 'publish' === ( $p['status'] ?? '' ) ) {
+					$want[ $p['slug'] ] = array( $p['date'], $p['date_gmt'] ?? '' );
+				}
+			}
+		}
+		foreach ( glob( BISMIKA_DIR . '/inc/data/revisions/*.json' ) ?: array() as $file ) {
+			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			foreach ( (array) ( $data['posts'] ?? array() ) as $r ) {
+				if ( ! empty( $r['slug'] ) && ! empty( $r['date'] ) && 'publish' === ( $r['status'] ?? '' ) ) {
+					$want[ $r['slug'] ] = array( $r['date'], $r['date_gmt'] ?? '' );
+				}
+			}
+		}
+
+		global $wpdb;
+		$fixed = array();
+		foreach ( $want as $slug => $when ) {
+			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			if ( ! $post ) {
+				continue;
+			}
+			$waiting = 'future' === $post->post_status;
+			$dated   = 'publish' === $post->post_status && $post->post_date >= '2026-11-01' && $post->post_date !== $when[0];
+			if ( ! $waiting && ! $dated ) {
+				continue;
+			}
+			self::$journal->record_post_raw( $post->ID, array( 'post_status', 'post_date', 'post_date_gmt' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_status' => 'publish', 'post_date' => $when[0], 'post_date_gmt' => '' !== $when[1] ? $when[1] : get_gmt_from_date( $when[0] ) ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			wp_clear_scheduled_hook( 'publish_future_post', array( $post->ID ) );
+			clean_post_cache( $post->ID );
+			$fixed[] = $post->post_title . ' (' . mysql2date( 'j M Y', $when[0] ) . ')';
+		}
+		if ( $fixed ) {
+			self::row( 'Articles', 'Published under the dates they were written', implode( '; ', $fixed ) );
+		}
+
+		/* The Islamic Dilemma article went out without its writer's name. */
+		$dilemma = get_page_by_path( 'islamic-dilemma', OBJECT, 'post' );
+		if ( $dilemma && '' === (string) get_post_meta( $dilemma->ID, 'guest-author', true ) ) {
+			self::$journal->record_meta( $dilemma->ID, 'guest-author' );
+			update_post_meta( $dilemma->ID, 'guest-author', 'Mohd Elfie Nieshaem Juferi' );
+			self::row( 'Articles', $dilemma->post_title, 'Byline set to Mohd Elfie Nieshaem Juferi' );
+		}
+
+		$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status NOT IN ('trash','inherit','auto-draft') AND post_name REGEXP '^gospel-of-barnabas-reconsidered(-[0-9]+)?$'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			$post = get_post( (int) $id );
+			if ( $post ) {
+				self::$journal->record_post_raw( $post->ID, array( 'post_status' ) );
+				wp_clear_scheduled_hook( 'publish_future_post', array( $post->ID ) );
+				wp_trash_post( $post->ID );
+				self::row( 'Articles', $post->post_title, 'Withdrawn and moved to the Trash' );
+			}
+		}
 	}
 
 	private static function images() {
