@@ -2,7 +2,7 @@
 /**
  * inc/compat/absorbed.php: detection of the separate add-ons whose work
  * the theme now does itself (citations, justified text, closing mark,
- * Wikipedia previews).
+ * Wikipedia previews, the contact form).
  *
  * This is the only file that knows the add-ons' own names, options and
  * table. It does three things:
@@ -64,6 +64,28 @@ function bismika_absorbed_definitions() {
 			},
 			'options'  => array( 'wikipediapreview_options_detect_links', 'wikipediapreview_banner_dismissed', 'wikipediapreview_init_timestamp' ),
 			'prefix'   => 'wikipediapreview_',
+			'table'    => '',
+			'cron'     => '',
+		),
+		'contact'   => array(
+			'label'    => __( 'Contact form', 'bismika' ),
+			'basename' => 'wp-contact-form-7.php',
+			'loaded'   => static function () {
+				return defined( 'WPCF7_VERSION' );
+			},
+			'options'  => array( 'wpcf7' ),
+			'prefix'   => '',
+			'table'    => '',
+			'cron'     => '',
+		),
+		'pirate'    => array(
+			'label'    => __( 'Contact form (Pirate Forms)', 'bismika' ),
+			'basename' => 'pirate-forms.php',
+			'loaded'   => static function () {
+				return defined( 'PIRATE_FORMS_VERSION' ) || class_exists( 'PirateForms', false );
+			},
+			'options'  => array( 'pirate_forms_settings_array' ),
+			'prefix'   => 'pirate_forms',
 			'table'    => '',
 			'cron'     => '',
 		),
