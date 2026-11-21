@@ -211,6 +211,14 @@ function bismika_option_fields() {
 	$f['bismika_fn_close']       = array( 'footnotes', $fnm, 'text', __( 'and closes with', 'bismika' ), '}}', '' );
 
 	/* Articles: Wikipedia previews (3.0.1) */
+	$lb = __( 'Pictures', 'bismika' );
+	$f['bismika_lightbox_on']       = array( 'single', $lb, 'checkbox', __( 'Open pictures full size when pressed', 'bismika' ), 1, __( 'A picture in an article opens over the page with its caption; Esc, the close button or a press outside it returns to the article. Pictures that link to another page keep their link.', 'bismika' ) );
+	$f['bismika_lightbox_browse']   = array( 'single', $lb, 'checkbox', __( 'Step through all the article’s pictures', 'bismika' ), 1, __( 'Arrows, the arrow keys and a swipe move to the next or previous picture.', 'bismika' ) );
+	$f['bismika_lightbox_featured'] = array( 'single', $lb, 'checkbox', __( 'The picture at the head of the article opens too', 'bismika' ), 1, '' );
+	$f['bismika_lightbox_min']      = array( 'single', $lb, 'number', __( 'Smallest picture that opens (pixels wide)', 'bismika' ), 200, __( 'Icons and badges narrower than this stay as they are.', 'bismika' ), array( 40, 1200 ) );
+	$f['bismika_captions_alt']      = array( 'single', $lb, 'checkbox', __( 'Give pictures without a caption one', 'bismika' ), 1, __( 'From the Media Library caption, else the theme’s written captions, else the description (alt text) when it reads as a title. Descriptions written as search keywords are passed over.', 'bismika' ) );
+	$f['bismika_lightbox_backdrop'] = array( 'single', $lb, 'select', __( 'Behind the picture', 'bismika' ), 'navy', '', array( 'navy' => __( 'The scheme’s dark colour', 'bismika' ), 'black' => __( 'Black', 'bismika' ), 'paper' => __( 'The page colour', 'bismika' ) ) );
+
 	$wk = __( 'Wikipedia previews', 'bismika' );
 	$f['bismika_wiki_on']         = array( 'single', $wk, 'checkbox', __( 'Preview Wikipedia articles in place', 'bismika' ), 1, __( 'Hovering over (or, on a phone, tapping) a link to Wikipedia shows the opening of the Wikipedia article and its picture, without leaving the page. Loads only on articles that have such a link.', 'bismika' ) );
 	$f['bismika_wiki_detect']     = array( 'single', $wk, 'checkbox', __( 'Every link to Wikipedia opens a preview', 'bismika' ), 1, __( 'Off: only words marked with data-wikipedia-preview do.', 'bismika' ) );

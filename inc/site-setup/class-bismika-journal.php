@@ -133,6 +133,20 @@ class Bismika_Journal {
 		$this->add( array( 'op' => 'post_terms', 'id' => (int) $post_id, 'terms' => $terms ) );
 	}
 
+	/**
+	 * 3.0.1: a row removed straight from the database (a doubled image
+	 * record), kept whole with its meta so Undo can put it back.
+	 */
+	public function deleted_post( $post_id ) {
+		global $wpdb;
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->posts} WHERE ID = %d", $post_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( ! $row ) {
+			return;
+		}
+		$meta = $wpdb->get_results( $wpdb->prepare( "SELECT meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id = %d", $post_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$this->entries[] = array( 'op' => 'post_deleted', 'row' => $row, 'meta' => $meta );
+	}
+
 	public function created_post( $post_id ) {
 		$this->entries[] = array( 'op' => 'post_created', 'id' => (int) $post_id );
 	}
@@ -247,6 +261,17 @@ class Bismika_Journal {
 						if ( isset( $e['fields']['post_status'] ) && 'future' !== $e['fields']['post_status'] ) {
 							wp_clear_scheduled_hook( 'publish_future_post', array( (int) $e['id'] ) );
 						}
+					}
+					$done++;
+					break;
+				case 'post_deleted':
+					global $wpdb;
+					if ( ! get_post( (int) $e['row']['ID'] ) ) {
+						$wpdb->insert( $wpdb->posts, $e['row'] ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+						foreach ( (array) $e['meta'] as $m ) {
+							$wpdb->insert( $wpdb->postmeta, array( 'post_id' => (int) $e['row']['ID'], 'meta_key' => $m['meta_key'], 'meta_value' => $m['meta_value'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+						}
+						clean_post_cache( (int) $e['row']['ID'] );
 					}
 					$done++;
 					break;

@@ -305,6 +305,148 @@ class Bismika_Images {
 	}
 
 	/**
+	 * The library record that still holds a record's original file.
+	 *
+	 * Most records in the image map name the old file with its year and
+	 * month folder; 205 name it without one ("l001.jpg" for
+	 * 2010/03/l001.jpg). Those are matched on the record's own ID first, then
+	 * on the one file of that name in the library. Before 3.0.1's tenth
+	 * setup they matched nothing, and the images step added a second record
+	 * for the same picture (the doubled galleries).
+	 *
+	 * @since 3.0.1
+	 */
+	public static function old_attachment( array $r ) {
+		global $wpdb;
+		$old = isset( $r['old_file'] ) ? (string) $r['old_file'] : '';
+		if ( '' === $old ) {
+			return 0;
+		}
+		$id = self::attachment_for( $old );
+		if ( $id || false !== strpos( $old, '/' ) ) {
+			return $id;
+		}
+		$rid = isset( $r['id'] ) ? (int) $r['id'] : 0;
+		if ( $rid && 'attachment' === get_post_type( $rid ) && basename( (string) get_post_meta( $rid, '_wp_attached_file', true ) ) === $old ) {
+			return $rid;
+		}
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s LIMIT 2", '%/' . $wpdb->esc_like( $old ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return 1 === count( $ids ) ? (int) $ids[0] : 0;
+	}
+
+	/**
+	 * Merge the doubled library records into one.
+	 *
+	 * Where a picture has two records, the original (with its old ID, which
+	 * old articles, galleries and featured images use) takes the new WebP
+	 * file, everything that named the second record names the original, and
+	 * the second record goes. Its file stays: both records shared it.
+	 *
+	 * @since 3.0.1
+	 * @param Bismika_Journal|null $journal Records each change for Undo.
+	 * @return array{merged:int,posts:int}
+	 */
+	public static function merge_duplicates( $journal = null ) {
+		global $wpdb;
+		$out   = array( 'merged' => 0, 'posts' => 0 );
+		$base  = trailingslashit( wp_get_upload_dir()['basedir'] );
+		$queue = (array) get_option( self::QUEUE, array() );
+		$swap  = array(); // duplicate ID => original ID
+		foreach ( self::map()['records'] as $r ) {
+			$new = self::attachment_for( $r['file'] );
+			$old = self::old_attachment( $r );
+			if ( ! $new || ! $old || $new === $old || ! file_exists( $base . $r['file'] ) ) {
+				continue;
+			}
+			if ( $journal ) {
+				foreach ( array( '_wp_attached_file', '_wp_attachment_metadata', '_wp_attachment_image_alt' ) as $k ) {
+					$journal->record_meta( $old, $k );
+				}
+				$journal->record_post_raw( $old, array( 'post_mime_type', 'guid', 'post_excerpt' ) );
+			}
+			$meta = wp_get_attachment_metadata( $new );
+			self::point( $old, $r );
+			if ( ! empty( $meta['sizes'] ) ) {
+				update_post_meta( $old, '_wp_attachment_metadata', $meta );
+			}
+			$alt = (string) get_post_meta( $new, '_wp_attachment_image_alt', true );
+			if ( '' !== $alt && '' === (string) get_post_meta( $old, '_wp_attachment_image_alt', true ) ) {
+				update_post_meta( $old, '_wp_attachment_image_alt', wp_slash( $alt ) );
+			}
+			$caption = (string) get_post_field( 'post_excerpt', $new );
+			if ( '' !== $caption && '' === (string) get_post_field( 'post_excerpt', $old ) ) {
+				$wpdb->update( $wpdb->posts, array( 'post_excerpt' => $caption ), array( 'ID' => $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $old );
+			}
+			foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %s", (string) $new ) ) as $pid ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				if ( $journal ) {
+					$journal->record_meta( (int) $pid, '_thumbnail_id' );
+				}
+				update_post_meta( (int) $pid, '_thumbnail_id', $old );
+			}
+			if ( $journal ) {
+				$journal->deleted_post( $new );
+			}
+			$wpdb->delete( $wpdb->postmeta, array( 'post_id' => $new ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->delete( $wpdb->posts, array( 'ID' => $new ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $new );
+			unset( $queue[ $new ] );
+			if ( empty( $meta['sizes'] ) ) {
+				$queue[ $old ] = $old;
+			}
+			$swap[ $new ] = $old;
+			$out['merged']++;
+		}
+		if ( ! $swap ) {
+			return $out;
+		}
+		update_option( self::QUEUE, $queue, false );
+
+		/* Articles that name a removed record. */
+		$like  = array();
+		foreach ( array_keys( $swap ) as $n ) {
+			$like[] = $wpdb->prepare( 'post_content LIKE %s', '%' . $n . '%' );
+		}
+		$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','attachment') AND (" . implode( ' OR ', $like ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+		foreach ( $ids as $id ) {
+			$content = (string) get_post_field( 'post_content', $id, 'raw' );
+			$fixed   = self::swap_ids( $content, $swap );
+			if ( $fixed !== $content ) {
+				if ( $journal ) {
+					$journal->record_post( (int) $id );
+				}
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $fixed ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $id );
+				$out['posts']++;
+			}
+		}
+		return $out;
+	}
+
+	/** Attachment IDs in article markup: image classes, block attributes, gallery lists. */
+	public static function swap_ids( $html, array $swap ) {
+		$one  = static function ( $n ) use ( $swap ) {
+			return isset( $swap[ (int) $n ] ) ? $swap[ (int) $n ] : $n;
+		};
+		$list = static function ( $m ) use ( $one ) {
+			return $m[1] . implode( ',', array_map( $one, preg_split( '/\s*,\s*/', $m[2] ) ) ) . $m[3];
+		};
+		$html = preg_replace_callback( '/\bwp-image-(\d+)\b/', static function ( $m ) use ( $one ) {
+			return 'wp-image-' . $one( $m[1] );
+		}, $html );
+		$html = preg_replace_callback( '/\battachment_id=(\d+)\b/', static function ( $m ) use ( $one ) {
+			return 'attachment_id=' . $one( $m[1] );
+		}, $html );
+		$html = preg_replace_callback( '/(\[gallery\b[^\]]*?\b(?:ids|include)=["\'])([\d,\s]+)(["\'])/i', $list, $html );
+		return preg_replace_callback( '/<!-- wp:[a-z\/-]+ \{.*?\} \/?-->/s', static function ( $c ) use ( $one, $list ) {
+			$b = preg_replace_callback( '/"id":(\d+)\b/', static function ( $m ) use ( $one ) {
+				return '"id":' . $one( $m[1] );
+			}, $c[0] );
+			return preg_replace_callback( '/("ids":\[)([\d,\s]+)(\])/', $list, $b );
+		}, $html );
+	}
+
+	/**
 	 * Point existing library records at the new files, and create records for
 	 * images that had none.
 	 *
@@ -319,7 +461,7 @@ class Bismika_Images {
 			$file = $r['file'];
 			$id   = self::attachment_for( $file );
 			if ( ! $id && ! empty( $r['old_file'] ) ) {
-				$id = self::attachment_for( $r['old_file'] );
+				$id = self::old_attachment( $r );
 				if ( $id && file_exists( $base . $file ) ) {
 					if ( $journal ) {
 						foreach ( array( '_wp_attached_file', '_wp_attachment_metadata', '_wp_attachment_image_alt' ) as $k ) {

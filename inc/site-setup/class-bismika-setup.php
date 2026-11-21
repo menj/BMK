@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1111,6 +1111,58 @@ class Bismika_Setup {
 			self::$journal->record_meta( $post->ID, '_thumbnail_id' );
 			set_post_thumbnail( $post, $att );
 			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%s: now the calligraphy of the Prophet’s name', get_the_title( $post ) ) );
+		}
+	}
+
+	/**
+	 * 3.0.1: one library record per picture. Records added twice by the
+	 * images step (see Bismika_Images::old_attachment) are merged into the
+	 * original. Journaled.
+	 */
+	private static function image_dupes() {
+		if ( ! class_exists( 'Bismika_Images' ) ) {
+			return;
+		}
+		$r = Bismika_Images::merge_duplicates( self::$journal );
+		if ( $r['merged'] ) {
+			self::row( 'Images', __( 'Media library', 'bismika' ), sprintf( '%d pictures that had two records now have one; galleries show each picture once', $r['merged'] ) );
+		}
+		if ( $r['posts'] ) {
+			self::row( 'Images', __( 'Articles', 'bismika' ), sprintf( '%d articles and pages now name the remaining record', $r['posts'] ) );
+		}
+	}
+
+	/**
+	 * 3.0.1: written captions and descriptions for pictures that had none
+	 * (inc/data/captions.json, keyed by file). A caption or description
+	 * already in the library is kept. Journaled.
+	 */
+	private static function captions() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/captions.json';
+		$data = file_exists( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$n    = 0;
+		foreach ( (array) $data as $path => $c ) {
+			$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1", $path ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( ! $id ) {
+				continue;
+			}
+			$did = false;
+			if ( ! empty( $c['caption'] ) && '' === trim( (string) get_post_field( 'post_excerpt', $id ) ) ) {
+				self::$journal->record_post_raw( $id, array( 'post_excerpt' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_excerpt' => $c['caption'] ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$did = true;
+			}
+			if ( ! empty( $c['alt'] ) && '' === trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) ) {
+				self::$journal->record_meta( $id, '_wp_attachment_image_alt' );
+				update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $c['alt'] ) );
+				$did = true;
+			}
+			$n += $did ? 1 : 0;
+		}
+		if ( $n ) {
+			self::row( 'Images', __( 'Captions', 'bismika' ), sprintf( '%d pictures have a caption and a description', $n ) );
 		}
 	}
 

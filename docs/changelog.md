@@ -10,6 +10,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Pictures open full size** (`inc/lightbox.php`, Theme Options, Articles,
+  Pictures). A press opens the picture over the page with its caption;
+  arrows, arrow keys and a swipe step through the article's pictures.
+- **Captions under pictures**: the library caption, a written caption, or
+  a description that reads as a title. The Lamb gallery has written
+  captions (Site Setup step `captions`).
+- **New theme screenshot** of the 3.0.1 home page.
+
 - **Abstract box, built in** (`inc/abstract/`, Theme Options, Articles).
   Replaces the Abstract Box add-on. Three looks in the site's colours
   only; one paragraph of at most 100 words (the editor counts and will not
@@ -37,6 +45,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   not offered to visitors, and "Written by" links lead to the About page.
 
 ### Fixed
+
+- **Doubled pictures in galleries**: 145 pictures had two Media Library
+  records; Site Setup step `image_dupes` merges them.
+- **Gallery thumbnails were 150 pixels**: galleries now use large files at
+  the article's column count, uncropped.
 
 - **Bylines show the writer.** The "Written by" line showed the account's
   name on every article; it now shows the article's writer
