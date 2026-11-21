@@ -17,6 +17,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   a description that reads as a title. The Lamb gallery has written
   captions (Site Setup step `captions`).
 - **New theme screenshot** of the 3.0.1 home page.
+- **The Lamb of the Christians, expanded** (revision batch `2026-11-batch-02`):
+  sections on the worship Revelation gives to God and the Lamb, the Lamb's
+  own God, the origin of the image, Canon 82 of the Council in Trullo and
+  the early doubts about Revelation; footnoted.
 
 - **Abstract box, built in** (`inc/abstract/`, Theme Options, Articles).
   Replaces the Abstract Box add-on. Three looks in the site's colours
