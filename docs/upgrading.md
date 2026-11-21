@@ -78,6 +78,13 @@ The new steps run in this order.
    the masthead keeps the subjects only. After the update, visit Settings, Permalinks once if /videos/
    shows "not found".
 
+9. **optimise** sets Rank Math's focus keyword, SEO title and meta
+   description on the editor's own articles, divides paragraphs over 120
+   words at a sentence end and closes each article with a "Further reading"
+   list. The words of the articles do not change, guest articles are left
+   alone, and an article edited after the export is named in the report and
+   skipped.
+
 Undo in Appearance, Site Setup reverses every step except two: seeded
 content stays, and the deleted spam stays deleted. Everything else goes back
 with the rest of the setup: plugins come back on with their

@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'videos', 'posts' );
+	const STEPS = array( 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'links', 'images', 'revisions', 'videos', 'posts', 'optimise' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -537,6 +537,101 @@ class Bismika_Setup {
 			}
 		}
 		update_option( 'bismika_revisions_applied', array_values( array_unique( $applied ) ), false );
+	}
+
+	/**
+	 * Rank Math batches from inc/data/optimise/: the focus keyword, SEO title
+	 * and description an article is judged by, its paragraphs over 120 words
+	 * divided at a sentence end, and a "Further reading" list at the end.
+	 * No word of the article changes. An article edited since the export is
+	 * left alone, and each batch runs once.
+	 */
+	private static function optimise() {
+		$dir   = BISMIKA_DIR . '/inc/data/optimise';
+		$files = is_dir( $dir ) ? glob( $dir . '/*.json' ) : array();
+		if ( ! $files ) {
+			return;
+		}
+		require_once __DIR__ . '/optimise.php';
+		sort( $files );
+		$applied = (array) get_option( 'bismika_optimise_applied', array() );
+		self::$journal->record_option( 'bismika_optimise_applied' );
+		global $wpdb;
+
+		foreach ( $files as $file ) {
+			$batch = basename( $file, '.json' );
+			if ( in_array( $batch, $applied, true ) ) {
+				continue;
+			}
+			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			if ( ! is_array( $data ) || empty( $data['posts'] ) ) {
+				continue;
+			}
+			$done    = 0;
+			$split   = 0;
+			$lists   = 0;
+			$kept    = array();
+			$missing = array();
+			foreach ( $data['posts'] as $r ) {
+				$post = get_post( (int) $r['id'] );
+				if ( ! $post || $post->post_name !== $r['slug'] ) {
+					$post = get_page_by_path( $r['slug'], OBJECT, defined( 'BISMIKA_VIDEO' ) ? array( 'post', BISMIKA_VIDEO ) : 'post' );
+				}
+				if ( ! $post ) {
+					$missing[] = $r['title'];
+					continue;
+				}
+				if ( ! empty( $r['base_modified_gmt'] ) && $post->post_modified_gmt !== $r['base_modified_gmt'] ) {
+					$kept[] = get_the_title( $post );
+					continue;
+				}
+
+				$n       = 0;
+				$content = bismika_opt_split_paragraphs( $post->post_content, $n );
+				$split  += $n;
+				if ( ! bismika_opt_has_further( $content ) ) {
+					$links = array();
+					foreach ( (array) ( $r['links'] ?? array() ) as $id ) {
+						$q = get_post( (int) $id );
+						if ( $q && 'publish' === $q->post_status && $q->ID !== $post->ID ) {
+							$links[] = array( get_permalink( $q ), html_entity_decode( $q->post_title, ENT_QUOTES, 'UTF-8' ) );
+						}
+					}
+					$more = bismika_opt_further_html( (string) $r['heading'], $links, (array) ( $r['external'] ?? array() ), has_blocks( $content ) );
+					if ( '' !== $more ) {
+						$content = rtrim( $content ) . $more;
+						$lists++;
+					}
+				}
+				if ( $content !== $post->post_content ) {
+					/* Written and restored straight in the table, so the article keeps its "updated" date both ways. */
+					self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( $post->ID );
+				}
+				foreach ( (array) ( $r['meta'] ?? array() ) as $key => $value ) {
+					if ( 0 !== strpos( (string) $key, 'rank_math_' ) ) {
+						continue;
+					}
+					self::$journal->record_meta( $post->ID, $key );
+					update_post_meta( $post->ID, $key, wp_slash( (string) $value ) );
+				}
+				$done++;
+			}
+
+			$applied[] = $batch;
+			$label     = $data['label'] ?? $batch;
+			if ( $done ) {
+				self::row( 'Rank Math', $label, sprintf( '%1$d articles set; %2$d long paragraphs divided; %3$d Further reading lists added', $done, $split, $lists ) );
+			}
+			if ( $kept ) {
+				self::row( 'Rank Math', $label, sprintf( 'Left alone because they were edited after the export: %s', implode( '; ', $kept ) ) );
+			}
+			if ( $missing ) {
+				self::row( 'Rank Math', $label, sprintf( 'Not found: %s', implode( '; ', $missing ) ) );
+			}
+		}
+		update_option( 'bismika_optimise_applied', array_values( array_unique( $applied ) ), false );
 	}
 
 	private static function images() {
