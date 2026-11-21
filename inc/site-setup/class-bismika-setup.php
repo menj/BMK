@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'slugs', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1101,16 +1101,138 @@ class Bismika_Setup {
 	 */
 	private static function featured() {
 		global $wpdb;
-		$want = array( 'death-of-muhammad' => 'images/muhammad/muhammad-arabic-calligraphy.webp' );
-		foreach ( $want as $slug => $file ) {
+		/*
+		 * 3.0.2: the calligraphy roundel was square and lost its letters in
+		 * the 21:9 frame; the article now opens on the Green Dome, which
+		 * stands over the Prophet's grave. The picture ships in media/ and is
+		 * given a library record here when it has none.
+		 */
+		$want = array(
+			'death-of-muhammad' => array(
+				'file'  => 'images/muhammad/green-dome-over-the-prophets-grave.webp',
+				'title' => 'The Green Dome over the Prophet’s grave, Madinah',
+				'alt'   => 'The Green Dome of the Prophet’s Mosque in Madinah, which stands over the Prophet’s grave.',
+				'note'  => 'now the Green Dome over the Prophet’s grave',
+			),
+		);
+		$base = trailingslashit( wp_get_upload_dir()['basedir'] );
+		foreach ( $want as $slug => $w ) {
 			$post = get_page_by_path( $slug, OBJECT, 'post' );
-			$att  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1", $file ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			if ( ! $post || ! $att || (int) get_post_thumbnail_id( $post ) === $att ) {
+			if ( ! $post ) {
+				continue;
+			}
+			/* The picture and its AVIF twin, from the theme's media/ folder when uploads lacks them. */
+			foreach ( array( $w['file'], preg_replace( '/\.webp$/', '.avif', $w['file'] ) ) as $rel ) {
+				$from = BISMIKA_DIR . '/media/' . $rel;
+				if ( ! file_exists( $base . $rel ) && file_exists( $from ) ) {
+					wp_mkdir_p( dirname( $base . $rel ) );
+					@copy( $from, $base . $rel ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+				}
+			}
+			$att = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1", $w['file'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( ! $att && file_exists( $base . $w['file'] ) ) {
+				$size = wp_getimagesize( $base . $w['file'] );
+				$att  = (int) wp_insert_attachment( wp_slash( array(
+					'post_title'     => $w['title'],
+					'post_name'      => sanitize_title( basename( $w['file'], '.webp' ) ),
+					'post_mime_type' => 'image/webp',
+					'post_status'    => 'inherit',
+					'guid'           => trailingslashit( wp_get_upload_dir()['baseurl'] ) . $w['file'],
+				) ), false, $post->ID, false );
+				if ( $att ) {
+					self::$journal->created_post( $att );
+					update_post_meta( $att, '_wp_attached_file', $w['file'] );
+					update_post_meta( $att, '_wp_attachment_image_alt', wp_slash( $w['alt'] ) );
+					update_post_meta( $att, '_wp_attachment_metadata', array(
+						'width'  => $size ? (int) $size[0] : 0,
+						'height' => $size ? (int) $size[1] : 0,
+						'file'   => $w['file'],
+						'sizes'  => array(),
+					) );
+				}
+			}
+			if ( ! $att || (int) get_post_thumbnail_id( $post ) === $att ) {
 				continue;
 			}
 			self::$journal->record_meta( $post->ID, '_thumbnail_id' );
 			set_post_thumbnail( $post, $att );
-			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%s: now the calligraphy of the Prophet’s name', get_the_title( $post ) ) );
+			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%1$s: %2$s', get_the_title( $post ), $w['note'] ) );
+		}
+	}
+
+	/**
+	 * 3.0.2: article addresses over 60 characters are shortened to the
+	 * names in inc/data/slugs.json. WordPress keeps each old name as
+	 * _wp_old_slug, from which the "redirects" step (run after this one)
+	 * writes a 301 into Rank Math. Links to the old addresses inside other
+	 * articles are pointed at the new ones, so readers and search engines
+	 * never pass through a redirect from the site's own pages. Journaled.
+	 */
+	private static function slugs() {
+		$file = BISMIKA_DIR . '/inc/data/slugs.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['slugs'] ) || ! is_array( $data['slugs'] ) ) {
+			return;
+		}
+		global $wpdb;
+		$types   = array( 'post', 'page' );
+		$renamed = array();
+		$taken   = array();
+		foreach ( $data['slugs'] as $old => $new ) {
+			$old  = sanitize_title( $old );
+			$new  = sanitize_title( $new );
+			$post = get_page_by_path( $old, OBJECT, $types );
+			if ( ! $post || $old === $new || strlen( $new ) > 60 ) {
+				continue;
+			}
+			$other = get_page_by_path( $new, OBJECT, $types );
+			if ( $other && (int) $other->ID !== (int) $post->ID ) {
+				$taken[] = $new;
+				continue;
+			}
+			self::$journal->record_post( $post->ID );
+			self::$journal->record_meta( $post->ID, '_wp_old_slug' );
+			/* Straight in the table, so the article keeps its "updated" date; the old name is kept as WordPress would. */
+			$wpdb->update( $wpdb->posts, array( 'post_name' => $new ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( ! in_array( $old, (array) get_post_meta( $post->ID, '_wp_old_slug' ), true ) ) {
+				add_post_meta( $post->ID, '_wp_old_slug', $old );
+			}
+			delete_post_meta( $post->ID, '_wp_old_slug', $new );
+			clean_post_cache( $post->ID );
+			$renamed[ $old ] = $new;
+		}
+
+		/* Links to the old addresses in other articles and pages. */
+		$links = 0;
+		if ( $renamed ) {
+			$home = preg_quote( untrailingslashit( preg_replace( '~^https?:~', '', home_url() ) ), '~' );
+			$alt  = implode( '|', array_map( static function ( $s ) {
+				return preg_quote( $s, '~' );
+			}, array_keys( $renamed ) ) );
+			$re   = '~(href=["\'](?:(?:https?:)?' . $home . ')?/(?:[a-z0-9-]+/)*)(' . $alt . ')(/?["\'#?])~i';
+			$like = array_map( static function ( $s ) use ( $wpdb ) {
+				return $wpdb->prepare( 'post_content LIKE %s', '%' . $wpdb->esc_like( $s ) . '%' );
+			}, array_keys( $renamed ) );
+			$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page','bismika_video') AND post_status IN ('publish','future','draft','private') AND (" . implode( ' OR ', $like ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+			foreach ( $ids as $id ) {
+				$content = (string) get_post_field( 'post_content', $id, 'raw' );
+				$n       = 0;
+				$fixed   = preg_replace_callback( $re, static function ( $m ) use ( $renamed, &$n ) {
+					$n++;
+					return $m[1] . $renamed[ strtolower( $m[2] ) ] . $m[3];
+				}, $content );
+				if ( $n && $fixed !== $content ) {
+					self::$journal->record_post_raw( (int) $id, array( 'post_content' ) );
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $fixed ), array( 'ID' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( (int) $id );
+					$links += $n;
+				}
+			}
+			delete_transient( 'bismika_redirect_rules' );
+		}
+		self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( '%1$d addresses over 60 characters shortened, each with a 301 from the old one; %2$d links in articles updated', count( $renamed ), $links ) );
+		if ( $taken ) {
+			self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( 'Left as they were, the shorter name being in use: %s', implode( ', ', $taken ) ) );
 		}
 	}
 

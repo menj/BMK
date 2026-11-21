@@ -574,11 +574,11 @@
 
 /* Akismet's note, inside the comment form under the button (inc/content-fixes.php). */
 .akismet_comment_form_privacy_notice {
-	display: flex;
-	align-items: flex-start;
-	gap: 8px;
-	margin: 14px 0 0;
-	padding-top: 14px;
+	/* Block, not flex: the sentence and its link are one line of text that wraps as prose (3.0.2). */
+	position: relative;
+	display: block;
+	margin: 16px 0 0;
+	padding: 14px 0 0 24px;
 	border-top: 1px solid var(--bm-border);
 	font-family: var(--bm-sans);
 	font-size: 12px;
@@ -588,12 +588,15 @@
 }
 .akismet_comment_form_privacy_notice::before {
 	content: "";
-	flex: 0 0 auto;
+	position: absolute;
+	top: 15px;
+	left: 0;
 	width: 15px;
 	height: 15px;
-	margin-top: 1px;
 	background: var(--bm-accent);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.akismet_comment_form_privacy_notice a { color: var(--bm-navy); text-decoration-color: var(--bm-accent); }
+.akismet_comment_form_privacy_notice a { color: var(--bm-navy); text-decoration-color: var(--bm-accent); text-underline-offset: 2px; white-space: normal; }
+.akismet_comment_form_privacy_notice a:hover,
+.akismet_comment_form_privacy_notice a:focus-visible { color: var(--bm-accent); }
