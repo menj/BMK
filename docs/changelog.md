@@ -284,6 +284,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **AVIF on servers that cannot write it** (`inc/images/images.php`).
+  Some PHP builds report AVIF support in GD while the encoder is missing,
+  and every upload then logged an `imageavif()` warning per image size. The
+  theme now encodes a 1-pixel test image once a day and writes AVIF copies
+  only where that works.
+
 - **Integrity manifest** (`integrity.json`) regenerated. It had not
   been updated for the files changed since the images and schema work,
   so the security scan would have reported the theme's own files as
