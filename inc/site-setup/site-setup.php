@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 const BISMIKA_SETUP_VERSION = '2';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
-const BISMIKA_SETUP_ADDED = array( '1' => array( 'seed', 'spam', 'absorbed', 'closing_marks', 'links' ) );
+const BISMIKA_SETUP_ADDED = array( '1' => array( 'seed', 'spam', 'absorbed', 'closing_marks', 'links', 'images' ) );
 
 require __DIR__ . '/data.php';
 require __DIR__ . '/class-bismika-journal.php';

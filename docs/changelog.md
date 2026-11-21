@@ -89,6 +89,36 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   WP Perf Shield 1.4.163 quarantined the whole theme (fixed on its side in
   1.4.164). Keep WP Perf Shield at 1.4.164 or later on any site running
   this theme.
+- **Images: WebP and AVIF, descriptive names, subject folders**
+  (`inc/images/images.php`, `inc/data/image-map.json`, `media/`). From the
+  site's uploads archive of November 2026, the 288 images the articles and
+  pages use are converted to WebP, with an AVIF copy wherever AVIF is the
+  smaller file (264 of them), no wider than 1,920 pixels. Each has a brief,
+  lower-case, descriptive name following the Google SEO Starter Guide, chosen
+  by looking at the image (`misquoting-jesus-bart-ehrman-book-cover`,
+  `lamb-of-god-stained-glass-chalice`). Each sits in the folder of the subject
+  of the article it serves: `uploads/images/quran/`, `/bible/`, `/hadith/`
+  and so on, with `/site/` and `/pages/`. Thousands of old size variants and
+  duplicates are left behind. Site Setup's new "images" step copies the files
+  in, points the 200 existing media library records at them, adds 88 records
+  for images that had none, rewrites every article and page, and leaves
+  WordPress to make the smaller sizes in the background, five images a
+  minute. Undo puts the old names back. New uploads get lower-case names,
+  WebP sizes, AVIF copies where the server can write AVIF, and the subject
+  folder of their article. On the front end an image with an AVIF copy is
+  served in `<picture>`, AVIF first, WebP as the fallback. Five PHP files
+  found in the archive (`search-pic.php` and four template-named loaders)
+  were left out.
+- **Pictures of words are now text** (`assets/css/scripts.css`, two new
+  fonts). 97 images that only showed Arabic, Hebrew, Aramaic or Greek (single
+  words, Qur'an verses, Bible verses, tafsir and hadith passages, two poems)
+  are replaced by the text itself: searchable, readable aloud, sharp at any
+  size. Qur'an verses take their wording from the KFGQPC Uthmani text and the
+  theme's verse block; passages use the hadith block; Hebrew is set in Noto
+  Serif Hebrew and Greek in Gentium Plus (both SIL Open Font License). Every
+  transcription was checked against its image in the browser. Scans whose
+  page is itself the evidence (dictionary entries, manuscripts, interlinear
+  pages, screenshots) stay images.
 - **Infection check** (part of the scan above). Read-only.
   The live database of 20 November 2026 holds the attacker's own map
   (option `_track_a764e5`) and timer (`_sched_b5ee73`): an include line in

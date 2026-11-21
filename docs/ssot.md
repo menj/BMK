@@ -298,6 +298,32 @@ Dropper indicators for `inc/security.php` live in
 `footer_fingerprints`), read by `bismika_security_iocs()`. Never put them
 back as PHP literals: WPS 1.4.163 quarantined the whole theme over one.
 
+## 9e. Images (3.0.1)
+
+`inc/images/images.php`, class `Bismika_Images`. Map: `inc/data/image-map.json`
+{files: old uploads path (lower case) => new path; urls: other old addresses;
+text_keys: old path => text id; text: id => {kind quran|arabic|arabic-passage|
+hebrew|greek|html, lang, text|html, ref}; records: library records with
+old_file and file}. Files ship in `media/images/{subject}/` (WebP, AVIF where
+smaller); `install_files()` copies them to `uploads/images/`, and the folder is
+deleted after the Site Setup step `images` (between `links` and `posts`).
+`attachments()` repoints records (journal: meta plus `post_raw` for
+post_mime_type and guid) or creates them (`post_created`); `rewrite()` turns
+text images into blocks (`bismika-quran-verse`, `bismika-hadith-text`,
+`p.bismika-hebrew|greek`) or spans (`.bismika-script`, `.is-line` when the
+picture stood on its own line inside a paragraph or list) and points other
+images at the new files with `wp-image-{ID}`. Sizes: option
+`bismika_images_subsizes`, cron `bismika_images_subsizes` on `bismika_minute`,
+five per run, through `wp_generate_attachment_metadata`;
+`bismika_avif_siblings()` adds AVIF copies where the image editor supports
+AVIF. Uploads: `sanitize_file_name` lower-cases; `image_editor_output_format`
+writes JPEG and PNG sizes as WebP; `upload_dir` puts an article's uploads in
+`images/{top-level category slug}/`. Front end: `bismika_picture()` on
+`wp_content_img_tag`, `post_thumbnail_html` and `wp_get_attachment_image`.
+Styles: `assets/css/scripts.css` (fonts `noto-serif-hebrew-*`,
+`gentium-plus-greek-*`). Rebuild the map with the converter and
+`export.py` in the build workspace.
+
 ## 9a. Built-in features (3.0.1)
 
 `inc/compat/absorbed.php` is the one file that names the separate
