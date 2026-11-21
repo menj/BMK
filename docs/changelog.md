@@ -224,6 +224,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The home page has an h1: the masthead's site title, on the front page
+  only. Every section title there was an h2 and the page had no h1.
+  Same look; article and archive pages keep their own h1.
 - The automatic citation box skips an article that already places its
   own box, so no article shows two.
 - The `?p=` shortlink is no longer printed in the page head or headers;
