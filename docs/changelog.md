@@ -119,6 +119,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   transcription was checked against its image in the browser. Scans whose
   page is itself the evidence (dictionary entries, manuscripts, interlinear
   pages, screenshots) stay images.
+- **schema.org graph on every page** (`inc/schema.php`). WebSite with
+  SearchAction, Organization (logo, sameAs from the social links, founder,
+  subjects it knows about), the WebPage of the right kind (collection,
+  search results, profile, about, contact), BreadcrumbList, WPHeader,
+  WPFooter and the masthead menu as SiteNavigationElement entries. On an
+  article: Article (ScholarlyArticle where it carries notes) with its author
+  as a Person, every image as an ImageObject (credit and licence fields for
+  library images), every Qur'an, hadith, Hebrew and Greek passage as a
+  Quotation with its reference, every footnote as a citation, subjects and
+  tags as about and mentions, word count, speakable parts and up to ten
+  comments (names only). Archives and the home page list their articles as
+  an ItemList. With Rank Math printing, the theme enriches Rank Math's
+  article node and adds only the nodes Rank Math lacks, through
+  `rank_math/json_ld`, so the page carries one graph; the citations
+  module's separate JSON-LD block is folded in.
+- **Head tags with an unconnected Rank Math** (`inc/head.php`). Rank Math
+  prints nothing until the site is connected or the connection step is
+  skipped, and the theme used to stand aside whenever Rank Math was merely
+  active, leaving pages with no description, canonical address or Open
+  Graph tags. The theme now stands aside only when an SEO plugin prints.
 - **Infection check** (part of the scan above). Read-only.
   The live database of 20 November 2026 holds the attacker's own map
   (option `_track_a764e5`) and timer (`_sched_b5ee73`): an include line in

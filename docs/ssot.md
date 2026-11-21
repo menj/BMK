@@ -324,6 +324,23 @@ Styles: `assets/css/scripts.css` (fonts `noto-serif-hebrew-*`,
 `gentium-plus-greek-*`). Rebuild the map with the converter and
 `export.py` in the build workspace.
 
+## 9f. Structured data (3.0.1)
+
+`inc/schema.php`. `bismika_schema_build()` returns nodes keyed by role
+(Organization, WebSite, WPHeader, WPFooter, SiteNavigationElement as an
+ItemList, WebPage, BreadcrumbList, Article, Person, ImageObjectN,
+QuotationN, ItemList); filter `bismika_schema_nodes`. @ids: home `#website`,
+`#organization`, `#logo`, `#header`, `#footer`, `#navigation`; page URL
+`#webpage`, `#breadcrumb`, `#article`, `#quotation-N`, `#itemlist`; image
+URL `#image`; author `#/schema/person/{id|slug}`. Rank Math:
+`rank_math/json_ld` at 999 merges into its article node (`richSnippet` or the
+Article-typed node) and skips WebSite, Organization, WebPage types,
+BreadcrumbList and Person when Rank Math has them. `bismika_rank_math_prints()`
+is false for an unconnected install (`\RankMath\Helper::is_invalid_registration()`);
+`bismika_seo_plugin_prints()` gates the theme's own head tags and graph.
+Image credit fields read attachment meta `_bismika_credit`, `_bismika_license`,
+`_bismika_source`, `_bismika_creator`.
+
 ## 9a. Built-in features (3.0.1)
 
 `inc/compat/absorbed.php` is the one file that names the separate

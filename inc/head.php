@@ -113,7 +113,8 @@ add_action( 'wp_head', function() {
  * @since 2.6.0
  */
 add_action( 'wp_head', function() {
-    if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) ) {
+    // 3.0.1: step aside only when an SEO plugin prints (an unconnected Rank Math prints nothing).
+    if ( bismika_seo_plugin_prints() ) {
         return; // SEO plugin handles it.
     }
 
@@ -156,7 +157,8 @@ add_action( 'wp_head', function() {
  */
 add_action( 'wp_head', function() {
     // Don't output if a major SEO plugin is handling these tags
-    if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) ) return;
+    // 3.0.1: step aside only when an SEO plugin prints (an unconnected Rank Math prints nothing).
+    if ( bismika_seo_plugin_prints() ) return;
 
     $title = wp_get_document_title();
     $image   = BISMIKA_URI . "/assets/images/site-icon.png";
