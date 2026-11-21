@@ -10,6 +10,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **The four draft articles completed and published** (`inc/data/revisions/2026-11-batch-01.json`).
+  "Original Sin Or Original Forgiveness" now runs to about 2,800 words against
+  the Torah, the Greek of Romans 5:12, Augustine and the Qur'an. "Al Siratul
+  Mustaqiim" answers the missionary booklet verse by verse, and "Arabic Bible
+  'Calligraphy'" sets out how the pieces are made to pass for Qur'an art. The
+  cartoons op-ed is rewritten around the Qur'an, the tafsir and the sirah. All
+  four cite verified sources, link to related articles and appear on days 1,
+  2, 2 and 5 after Site Setup.
 - **Contact form, built in** (`inc/contact/`, Theme Options tab Contact).
   Replaces Contact Form 7 and the older Pirate Forms, which the theme
   switches off. Messages are emailed to the editor and kept under Messages

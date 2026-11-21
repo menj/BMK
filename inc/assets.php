@@ -98,7 +98,7 @@ function bismika_lazy_load_images( $content ) {
 				$first = false;
 				return $m[0];
 			}
-			return '<img loading="lazy" decoding="async"' . $m[1] . '>';
+			return '<img loading="lazy"' . ( preg_match( '/\bdecoding=/i', $m[1] ) ? '' : ' decoding="async"' ) . $m[1] . '>';
 		},
 		$content
 	);
