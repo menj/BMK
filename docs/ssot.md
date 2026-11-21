@@ -267,7 +267,7 @@ pages by slug and type, images by uploads-relative file, comments only for
 posts the import created, menus by slug. Original IDs are kept where free.
 Options: `bismika_seed_done` (never re-run), `bismika_seed_media_pending`
 (image records waiting for files). Not journaled: seeded content stays.
-Forum-derived articles: IDs 3000001-3000013, status draft, core
+Forum-derived articles: IDs 3000001-3000013, scheduled (see `release` below), core
 footnotes (post meta `footnotes` plus the `core/footnotes` block), new
 tags 3100001 and up, `guest-author` "A. Rafee" on three of them.
 
@@ -279,7 +279,10 @@ media ID of 1,000,000 or more gets a new ID on insert;
 `remap_media_ids()` points the image blocks (`"id":N`, `wp-image-N`) at it
 and gives root-relative `/wp-content/uploads/` paths the site's upload URL.
 Author: the user whose display name matches, else the administrator running
-Site Setup.
+Site Setup. A record's `release` ({"after_days": N, "time": "09:00"}) sets
+when it appears: `release_dates()` publishes it at once for 0, or schedules it
+(`future`) N days after the import at that site time. The Markdown front matter
+key `release_after_days` writes it.
 
 ## 9c. Notice pages (3.0.1)
 

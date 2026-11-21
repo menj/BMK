@@ -183,7 +183,7 @@ See docs/changelog.md for the full version history.
 = 3.0.1 =
 * Content seed: the site's articles, pages, subjects, tags, image records, comments and menus as JSON; Site Setup imports only what the site lacks, then removes the seed.
 * Branded 404, 500, 502 and 503 pages in the theme's own design, served even when PHP or the database fails; maintenance mode; Site Health checks for the faults found in the site's error logs.
-* Thirteen new articles from the old forum's discussions, added as drafts for review.
+* Thirteen new articles from the old forum's discussions, published two a week from activation.
 * Design drawn from the Masjid Kapitan Keling: ivory, finial gold and roof terracotta; the eight-point star, scalloped dome drum, parapet crown, portal arch and onion dome as ornament.
 * Citations built in: a citation box in twenty styles, six export files, [cite] and [cite_bibliography], the Citation block, Google Scholar, JSON-LD and Open Graph academic tags, and Citation Statistics.
 * Justified article text with hyphenation, set in Theme Options, Articles.
@@ -197,7 +197,7 @@ See docs/changelog.md for the full version history.
 * Table of contents built in (WP TOC 1.1.0), recognised by Rank Math; the [toc] in 34 older articles now works.
 * Security scan twice a day with banner, Site Health and email alerts; linked with WP Perf Shield; the malicious-plugin layers now work from a theme.
 * The home page has an h1.
-* New article on the "Islamic Dilemma", as a draft for review.
+* New article on the "Islamic Dilemma", published at activation.
 
 = 3.0.0 =
 * Rebuilt as a block theme: templates, template parts and PHP patterns from core blocks.

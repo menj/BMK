@@ -200,6 +200,31 @@ class Bismika_Seed {
 	}
 
 	/**
+	 * When a new article appears (3.0.1). "release" in the seed record is
+	 * {"after_days": N, "time": "09:00"}: N days after Site Setup imports it,
+	 * at that time in the site's time zone. 0 publishes it at once; a later
+	 * date schedules it, and WordPress publishes it then.
+	 *
+	 * @param array $release The seed record's release field.
+	 * @return array post_status, post_date and post_date_gmt.
+	 */
+	private function release_dates( array $release ) {
+		$days = max( 0, (int) ( $release['after_days'] ?? 0 ) );
+		$now  = new DateTimeImmutable( 'now', wp_timezone() );
+		if ( 0 === $days ) {
+			$when = $now;
+		} else {
+			$hm   = preg_match( '/^(\d{1,2}):(\d{2})$/', (string) ( $release['time'] ?? '09:00' ), $m ) ? array( (int) $m[1], (int) $m[2] ) : array( 9, 0 );
+			$when = $now->modify( '+' . $days . ' days' )->setTime( $hm[0], $hm[1] );
+		}
+		return array(
+			'post_status'   => $when > $now ? 'future' : 'publish',
+			'post_date'     => $when->format( 'Y-m-d H:i:s' ),
+			'post_date_gmt' => $when->setTimezone( new DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' ),
+		);
+	}
+
+	/**
 	 * Seed media with an id of 1,000,000 or more gets a new id on insert, so the
 	 * image blocks that name it ("id":N and wp-image-N) are pointed at the new one.
 	 */
@@ -284,6 +309,9 @@ class Bismika_Seed {
 			);
 			if ( $p['id'] < 1000000 && ! get_post( $p['id'] ) ) {
 				$args['import_id'] = $p['id'];
+			}
+			if ( isset( $p['release'] ) && is_array( $p['release'] ) ) {
+				$args = array_merge( $args, $this->release_dates( $p['release'] ) );
 			}
 			$id = wp_insert_post( wp_slash( $args ), true, false );
 			if ( is_wp_error( $id ) || ! $id ) {
