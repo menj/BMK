@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -907,6 +907,41 @@ class Bismika_Setup {
 				wp_trash_post( $post->ID );
 				self::row( 'Articles', $post->post_title, 'Withdrawn and moved to the Trash' );
 			}
+		}
+	}
+
+	/**
+	 * The site's PDF files, which articles and pages link to at
+	 * /wp-content/uploads/{name}.pdf: they ship in the theme's
+	 * media/documents/ folder and are copied there when missing. A file
+	 * already in uploads is left as it is. Runs before `images`, which
+	 * removes the media/ folder once its files are in place.
+	 */
+	private static function documents() {
+		$src = BISMIKA_DIR . '/media/documents';
+		if ( ! is_dir( $src ) ) {
+			return;
+		}
+		$base   = trailingslashit( wp_get_upload_dir()['basedir'] );
+		$copied = array();
+		$failed = array();
+		foreach ( glob( $src . '/*.pdf' ) ?: array() as $file ) {
+			$dest = $base . basename( $file );
+			if ( file_exists( $dest ) ) {
+				continue;
+			}
+			wp_mkdir_p( $base );
+			if ( @copy( $file, $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+				$copied[] = basename( $file );
+			} else {
+				$failed[] = basename( $file );
+			}
+		}
+		if ( $copied ) {
+			self::row( 'Documents', __( 'PDF files', 'bismika' ), sprintf( 'Restored to uploads: %s', implode( ', ', $copied ) ) );
+		}
+		if ( $failed ) {
+			self::row( 'Documents', __( 'PDF files', 'bismika' ), sprintf( 'Could not be copied (check that wp-content/uploads is writable, then run Site Setup again): %s', implode( ', ', $failed ) ) );
 		}
 	}
 

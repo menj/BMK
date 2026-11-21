@@ -626,3 +626,93 @@ function bismika_arabic_font_face_css() {
     font-weight: 700; font-style: normal; font-display: swap;
 }';
 }
+
+
+/* ============================================================
+   QUR'AN IN ARTICLE TEXT (3.0.1)
+   Every Qur'anic verse quoted in Arabic is set in KFGQPC Hafs,
+   whether or not it sits in a Quranic Verse block. A run of
+   Arabic in an article counts as Qur'an when it carries the
+   Uthmani script's own signs (alef wasla, the small high marks,
+   the end-of-ayah sign, the ornate brackets), or when it is
+   introduced as the Qur'an or a verse and its reference (Surah,
+   Qur'an, a chapter:verse number) follows before any other
+   Arabic. A run carrying a hadith's signs (an isnad, the
+   salutation, "may Allah be pleased with") never counts.
+   The run is wrapped in <span class="bismika-ayah" lang="ar"
+   dir="rtl">; hadith and other Arabic keep Noto Naskh.
+   ============================================================ */
+
+/**
+ * Wrap the Qur'anic Arabic in an article's HTML.
+ *
+ * @param string $html Article HTML.
+ * @return string
+ */
+function bismika_mark_ayat( $html ) {
+	$html = (string) $html;
+	if ( ! preg_match( '/[\x{0600}-\x{06FF}]/u', $html ) || ! is_singular() ) {
+		return $html;
+	}
+	/* Quranic Verse blocks, scripts and styles are left as they are. */
+	$kept = array();
+	$html = preg_replace_callback( '~<(script|style)\b.*?</\1>|<(blockquote|div|p)\b[^>]*class="[^"]*bismika-(?:quran|hadith)[^"]*"[^>]*>.*?</\2>|<span class="bismika-ayah"[^>]*>.*?</span>~is', static function ( $m ) use ( &$kept ) {
+		$kept[] = $m[0];
+		return '<!--bismika-ayah-kept-' . ( count( $kept ) - 1 ) . '-->';
+	}, $html );
+
+	$arabic  = '\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDFF}\x{FE70}-\x{FEFF}';
+	$run     = '/[' . $arabic . '](?:[' . $arabic . '\s\x{200C}-\x{200F}.,:;!()\[\]0-9]*[' . $arabic . '])?/u';
+	$uthmani = '/[\x{06D6}-\x{06ED}\x{08F0}-\x{08F3}\x{FD3E}\x{FD3F}]/u';
+	$hadith  = '/حدثنا|حَدَّثَنَا|أَخْبَرَنَا|أخبرنا|\x{FDFA}|صلى الله عليه|صَلَّى اللَّهُ|رضي الله|رَضِيَ اللَّهُ|قال رسول|قَالَ رَسُولُ/u';
+	$intro   = '/\b(?:qur[\'ʾ’]?[aā]n|surah|sūrah|sura|verses?|ayah|āyah|ayat|āyāt)\b/iu';
+	$ref     = '/(?:\b(?:qur[\'ʾ’]?[aā]n|surah|sūrah|sura)\b[^0-9\x{0600}-\x{06FF}]{0,60}|\bQ\.?\s*)\d{1,3}\s*:\s*\d{1,3}/iu';
+	$clean   = static function ( $text ) {
+		return str_replace( array( "\u{00AD}", "\u{00A0}" ), array( '', ' ' ), html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	};
+
+	$parts = preg_split( '/(<[^>]+>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$plain = '';
+	$map   = array(); // part index => offset of its text in $plain
+	foreach ( $parts as $i => $part ) {
+		if ( 1 === $i % 2 ) {
+			$plain .= ' ';
+			continue;
+		}
+		$map[ $i ] = strlen( $plain );
+		$plain    .= $part;
+	}
+	foreach ( $parts as $i => $part ) {
+		if ( 1 === $i % 2 || '' === trim( $part ) || ! preg_match_all( $run, $part, $runs, PREG_OFFSET_CAPTURE ) ) {
+			continue;
+		}
+		$out  = '';
+		$last = 0;
+		foreach ( $runs[0] as $r ) {
+			list( $text, $at ) = $r;
+			$words = preg_split( '/\s+/u', trim( $text ) );
+			$ayah  = false;
+			if ( count( $words ) >= 2 && ! preg_match( $hadith, $text ) ) {
+				if ( preg_match( $uthmani, $text ) ) {
+					$ayah = true;
+				} else {
+					$pos    = $map[ $i ] + $at;
+					$before = substr( $plain, max( 0, $pos - 240 ), min( 240, $pos ) );
+					$after  = substr( $plain, $pos + strlen( $text ), 600 );
+					$next   = preg_match( '/[' . $arabic . ']/u', $after, $n, PREG_OFFSET_CAPTURE ) ? $n[0][1] : strlen( $after );
+					$ayah   = preg_match( $intro, $clean( $before ) ) && preg_match( $ref, $clean( substr( $after, 0, $next ) ) );
+				}
+			}
+			$out .= substr( $part, $last, $at - $last );
+			$out .= $ayah ? '<span class="bismika-ayah" lang="ar" dir="rtl">' . $text . '</span>' : $text;
+			$last = $at + strlen( $text );
+		}
+		$parts[ $i ] = $out . substr( $part, $last );
+	}
+	$html = implode( '', $parts );
+	foreach ( $kept as $k => $chunk ) {
+		$html = str_replace( '<!--bismika-ayah-kept-' . $k . '-->', $chunk, $html );
+	}
+	return $html;
+}
+add_filter( 'the_content', 'bismika_mark_ayat', 11 );

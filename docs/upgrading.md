@@ -127,8 +127,11 @@ The new steps run in this order.
     settings. Skipped while Newspaper is active. The Newspaper folder in
     wp-content/themes stays; delete it in Appearance, Themes.
 
+19. **documents** (before `images`) copies the PDFs in the theme's
+    media/documents/ folder to /wp-content/uploads/ where they are missing.
+
 A site that ran an earlier version runs only the steps added since. Setup
-version 6: a site on version 5 runs `newspaper`; version 5: a site on
+version 7: every earlier version also runs `documents`. Setup version 6: a site on version 5 runs `newspaper`; version 5: a site on
 version 4 runs `staging` and `newspaper`; one on version 3 runs
 `spam`, `absorbed`, `tag_case`, `revisions`, `dates`, `abstracts` and
 `staging`.

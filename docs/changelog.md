@@ -84,7 +84,28 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   mega-menu fields on 36 menu items, Composer fields on articles and its
   settings (td_011 and its log, CSS and settings, theme_mods_Newspaper)
   go for good. None of it worked without Newspaper.
-- **New Site Setup steps run on sites set up before them**: setup version 6
+- **PDFs restored** (Site Setup step `documents`, `media/documents/`). Five
+  PDFs the articles and pages link to (WhoIsJesus, racism_and_slavery,
+  luxenberg_review, harvard_referencing, mawlawi) were missing from
+  uploads on the live site; they ship with the theme and are copied to
+  /wp-content/uploads/ when absent. The site's own links written with
+  http:// or www. now point at the current address. they_say.pdf was not
+  in the uploads archive and is still missing.
+- **The Qur'an in KFGQPC Hafs.** Every Qur'anic verse quoted in Arabic is
+  set in KFGQPC Hafs, inside or outside a Quranic Verse block
+  (`bismika_mark_ayat()`); hadith and other Arabic stay in Noto Naskh.
+  Arabic in a quotation box no longer switches to Hafs by itself.
+- **Transliteration letters in EB Garamond.** Bell MT stays the site's
+  face; the letters it lacks (ā ī ū ḥ ṣ ṭ ḍ ẓ ʿ ʾ and the like) come from
+  EB Garamond instead of Georgia, downloaded only when a page uses them.
+  ﷺ comes from Noto Naskh Arabic.
+- **A critic's words in Special Elite.** Polemical quotations, and the
+  Courier-marked quotations in older articles, use the Special Elite
+  typewriter face; nothing else does.
+- **Donate in the footer bar.** The button left the logo column and sits
+  in the page bar beside the back-to-top button, adding no height.
+- **New Site Setup steps run on sites set up before them**: setup version 7
+  runs `documents` on a site that ran version 6; setup version 6
   runs `newspaper` on a site that ran version 5; setup version 5
   runs `staging` on a site that ran version 4; setup version 4
   runs `spam`, `absorbed`, `tag_case`, `revisions`, `dates` and `abstracts`
