@@ -135,7 +135,14 @@ The new steps run in this order.
     response indexes under /responses/, and set the editor's featured
     image choices.
 
+21. **image_dupes**, **captions** (after `images`): merge pictures that the
+    images step had added to the Media Library twice (the old record keeps
+    its ID and takes the WebP file; the second record goes, its file stays)
+    and give the pictures in inc/data/captions.json their caption and
+    description where the library has none.
+
 A site that ran an earlier version runs only the steps added since. Setup
+version 9: every earlier version runs `image_dupes` and `captions`. Setup
 version 8: every earlier version runs `garbled`, `bylines`, `series` and
 `featured`. Setup version 7: every earlier version also runs `documents`. Setup version 6: a site on version 5 runs `newspaper`; version 5: a site on
 version 4 runs `staging` and `newspaper`; one on version 3 runs

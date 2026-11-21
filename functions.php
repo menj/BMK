@@ -83,6 +83,7 @@ require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia preview
 require BISMIKA_DIR . '/inc/contact/contact.php';           // Contact form and Messages (3.0.1).
 require BISMIKA_DIR . '/inc/toc.php';                     // Table of contents: WP TOC, built in (3.0.1).
 require BISMIKA_DIR . '/inc/images/images.php';         // Images in WebP and AVIF, pictures of words as text (3.0.1).
+require BISMIKA_DIR . '/inc/lightbox.php';              // Pictures in articles open full size over the page (3.0.1).
 require BISMIKA_DIR . '/inc/site-setup/site-setup.php';
 require BISMIKA_DIR . '/inc/integrity.php';               // Read-only check for the 2026 infection (3.0.1).
 require BISMIKA_DIR . '/inc/notices/notices.php';         // Branded 404, 500, 503 and server error pages (3.0.1).

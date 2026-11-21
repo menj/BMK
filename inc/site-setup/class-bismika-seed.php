@@ -141,7 +141,7 @@ class Bismika_Seed {
 			if ( ! $id && ! empty( $m['old_file'] ) ) {
 				// 3.0.1: the site already has this image under its old name;
 				// Site Setup's images step moves the record to the new file.
-				$id = $this->attachment_for( $m['old_file'] );
+				$id = class_exists( 'Bismika_Images' ) ? Bismika_Images::old_attachment( $m ) : $this->attachment_for( $m['old_file'] );
 			}
 			if ( $id ) {
 				$this->map['media'][ $m['id'] ] = $id;

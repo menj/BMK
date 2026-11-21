@@ -15,17 +15,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '8';
+const BISMIKA_SETUP_VERSION = '9';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
-	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
-	'2' => array( 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
-	'3' => array( 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper' ),
-	'4' => array( 'documents', 'garbled', 'bylines', 'series', 'featured', 'staging', 'newspaper' ),
-	'5' => array( 'documents', 'garbled', 'bylines', 'series', 'featured', 'newspaper' ),
-	'6' => array( 'documents', 'garbled', 'bylines', 'series', 'featured' ),
-	'7' => array( 'garbled', 'bylines', 'series', 'featured' ),
+	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
+	'2' => array( 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
+	'3' => array( 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper' ),
+	'4' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'staging', 'newspaper' ),
+	'5' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'newspaper' ),
+	'6' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured' ),
+	'7' => array( 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured' ),
+	'8' => array( 'image_dupes', 'captions' ),
 );
 
 require __DIR__ . '/data.php';

@@ -923,6 +923,37 @@ per block element; Akismet's privacy note moves into
 `comment_form_submit_field`; subject labels (`.is-style-primary`) are
 text with a gold bar; figures centre with captions under a gold rule.
 
+## 9y. Pictures: viewer, galleries, captions (3.0.1)
+
+**Viewer** (`inc/lightbox.php`, `assets/css/lightbox.css`,
+`assets/js/lightbox.js`; Theme Options, Articles, Pictures): pictures in
+articles at least `bismika_lightbox_min` pixels wide open in a modal
+dialog with caption, count, arrows, arrow keys and swipe; Esc, the close
+button or a press outside closes and returns focus. Pictures linking to a
+page keep their link; links to an image file open the viewer. The full
+file comes from `data-bm-full` (added by `wp_content_img_tag` priority 30
+and `wp_get_attachment_image_attributes`), else the link, else srcset.
+Small files are enlarged up to 2.5 times to fill the screen. Backdrop:
+the scheme's dark colour, black or the page colour.
+
+**Galleries**: `[gallery]` asks for the large size and links to the file;
+single.css lays them out at the article's own column count (two at most
+on phones), whole pictures, never cropped.
+
+**Doubled library records**: 205 records in inc/data/image-map.json name
+their old file without its year/month folder. `Bismika_Images::old_attachment()`
+matches those on the record's ID or the one file of that name; before it,
+the images step created a second record. Step `image_dupes`
+(`Bismika_Images::merge_duplicates()`) merges them, repointing featured
+images, `wp-image-N` classes, block `id`/`ids` and gallery `ids`; the
+journal's `post_deleted` entry restores a removed row on Undo.
+
+**Captions**: `bismika_auto_captions()` (the_content 13) gives a picture
+with none, in this order, the library caption, a written caption from
+inc/data/captions.json (by file name), or its alt text when that reads as
+a title (three words or more, capitalised; keyword-style alt text is
+passed over). Step `captions` writes the captions file into the library.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).
