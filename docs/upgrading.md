@@ -120,8 +120,16 @@ The new steps run in this order.
     installed, or one with no address to check, is left alone and listed.
     Take a database backup first: Undo cannot restore dropped tables.
 
+18. **newspaper** deletes for good what the Newspaper theme left: its
+    tagDiv Composer templates (post type `tdb_templates`) with revisions
+    and fields, `tdc_*`, `tdb_*` and `td_mega_menu_*` fields, and the
+    `td_011*`, `td_live_css_local_storage` and `theme_mods_Newspaper`
+    settings. Skipped while Newspaper is active. The Newspaper folder in
+    wp-content/themes stays; delete it in Appearance, Themes.
+
 A site that ran an earlier version runs only the steps added since. Setup
-version 5: a site on version 4 runs `staging`; one on version 3 runs
+version 6: a site on version 5 runs `newspaper`; version 5: a site on
+version 4 runs `staging` and `newspaper`; one on version 3 runs
 `spam`, `absorbed`, `tag_case`, `revisions`, `dates`, `abstracts` and
 `staging`.
 

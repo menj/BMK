@@ -79,7 +79,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   any WP Staging copy whose folder no longer holds WordPress, never the
   site's own, and removes the copy from WP Staging's list. Undo cannot
   bring them back.
-- **New Site Setup steps run on sites set up before them**: setup version 5
+- **Newspaper theme leftovers deleted** (Site Setup step `newspaper`). The
+  old theme's nine tagDiv Composer templates and their revisions, the
+  mega-menu fields on 36 menu items, Composer fields on articles and its
+  settings (td_011 and its log, CSS and settings, theme_mods_Newspaper)
+  go for good. None of it worked without Newspaper.
+- **New Site Setup steps run on sites set up before them**: setup version 6
+  runs `newspaper` on a site that ran version 5; setup version 5
   runs `staging` on a site that ran version 4; setup version 4
   runs `spam`, `absorbed`, `tag_case`, `revisions`, `dates` and `abstracts`
   on a site that ran version 3, and the version 3 list plus `absorbed`,
