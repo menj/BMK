@@ -15,7 +15,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   switches off. Messages are emailed to the editor and kept under Messages
   in the admin for 180 days. It stops spam with a hidden field, a signed
   timestamp and a rate limit, with no outside service and no file uploads.
-  The Contact page's old `[pirate_forms]` now shows it.
+  The Contact page's old `[pirate_forms]` now shows it. With the Akismet
+  plugin active, every message is also checked by Akismet like a comment;
+  spam is held under Messages, Spam, and "Not spam" emails it on and
+  teaches Akismet.
 - **Wikipedia previews, built in** (`inc/wiki-preview/`). Links to
   Wikipedia in an article open a card with the opening of the Wikipedia
   article, in the site's colours. Replaces the Wikipedia Preview plugin,
