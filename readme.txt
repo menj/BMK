@@ -268,6 +268,11 @@ Montserrat
   Copyright: Copyright 2011 The Montserrat Project Authors
   Usage:     UI and meta text (Latin subset, self-hosted, woff2)
 
+WP TOC 1.1.0
+  Licence:   GPL-3.0-or-later (based on work by Ikram Hawramani, MIT)
+  Source:    https://github.com/menj/wp-toc
+  Usage:     Table of contents in articles (inc/wp-toc/, needs PHP 8.4)
+
 imagesLoaded v5.0.0
   Licence:   MIT
   Source:    https://imagesloaded.desandro.com

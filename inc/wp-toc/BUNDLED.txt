@@ -1,0 +1,3 @@
+Bundled copy of WP TOC 1.1.0 (https://github.com/menj/wp-toc, commit 2f9153a).
+Runtime files only. Update by copying a newer release over this folder.
+The theme glue is inc/toc.php; see docs/ssot.md.
