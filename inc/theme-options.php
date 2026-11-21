@@ -146,6 +146,15 @@ function bismika_option_fields() {
 	$f['bismika_justify_broad']        = array( 'single', $ta, 'checkbox', __( 'Also justify text in other article layouts', 'bismika' ), 0, __( 'For content built outside the block editor.', 'bismika' ) );
 	$f['bismika_justify_exclude']      = array( 'single', $ta, 'selectors', __( 'Leave these alone (CSS selectors)', 'bismika' ), '', __( 'Comma-separated, for example .my-notice, .wp-block-verse', 'bismika' ) );
 
+	/* Articles: table of contents (WP TOC, built in; needs PHP 8.4) */
+	$toc = __( 'Table of contents', 'bismika' );
+	$f['bismika_toc_on']          = array( 'single', $toc, 'checkbox', __( 'Add a table of contents to long articles', 'bismika' ), 1, __( 'Built from the article’s headings, with a link to each section. A [toc] or [wp_toc] in an article puts it there instead. Needs PHP 8.4 or later.', 'bismika' ) );
+	$f['bismika_toc_min']         = array( 'single', $toc, 'number', __( 'Only when an article has at least this many headings', 'bismika' ), 3, '', array( 2, 20 ) );
+	$f['bismika_toc_position']    = array( 'single', $toc, 'select', __( 'Position', 'bismika' ), 'before_first_heading', '', array( 'before_first_heading' => __( 'Before the first heading', 'bismika' ), 'after_first_paragraph' => __( 'After the first paragraph', 'bismika' ), 'top' => __( 'At the top of the article', 'bismika' ) ) );
+	$f['bismika_toc_title']       = array( 'single', $toc, 'text', __( 'Title', 'bismika' ), 'Contents', '' );
+	$f['bismika_toc_levels']      = array( 'single', $toc, 'select', __( 'Headings listed', 'bismika' ), 'h2,h3', '', array( 'h2,h3' => __( 'Sections and subsections', 'bismika' ), 'h2' => __( 'Sections only', 'bismika' ) ) );
+	$f['bismika_toc_collapsible'] = array( 'single', $toc, 'checkbox', __( 'Readers can fold it away', 'bismika' ), 0, '' );
+
 	/* Articles: closing mark */
 	$cm = __( 'Closing mark', 'bismika' );
 	$f['bismika_mark_on']            = array( 'single', $cm, 'checkbox', __( 'Close each article with a mark', 'bismika' ), 1, __( 'A small sign after the last word, as printed journals do. It sits ahead of the notes and stays out of lists, tables and quotations.', 'bismika' ) );

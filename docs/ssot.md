@@ -182,6 +182,7 @@ All keys and defaults are in `bismika_option_fields()`. Groups:
 - Articles: `bismika_show_related`, `bismika_related_count`, `bismika_show_post_nav`,
   `bismika_comment_policy_url`, `bismika_comment_note`
 - Articles, Text alignment: `bismika_justify_{on,scope,hyphens,desktop_only,broad,exclude}`
+- Articles, Table of contents: `bismika_toc_{on,min,position,title,levels,collapsible}` (defaults on, 3, before_first_heading, Contents, h2,h3, off)
 - Articles, Closing mark: `bismika_mark_{on,post_types,type,symbol,custom,image,size,colour,gap,placement,selector,min_words,exclude_cats,exclude_tags,excluded,hide_mobile,schema,schema_type}`; post meta `_bismika_mark_off`
 - Citations: `bismika_cite_{auto,position,toggle,post_types,excluded,formats,switcher,et_al,exports,box_style,sharp,scheme,scholar,jsonld,og,stats,consent,cooldown,retention}`.
   `bismika_cite_settings()` maps them into the array the citation code reads
@@ -340,6 +341,39 @@ is false for an unconnected install (`\RankMath\Helper::is_invalid_registration(
 `bismika_seo_plugin_prints()` gates the theme's own head tags and graph.
 Image credit fields read attachment meta `_bismika_credit`, `_bismika_license`,
 `_bismika_source`, `_bismika_creator`.
+
+## 9g. Table of contents (3.0.1)
+
+The table is WP TOC 1.1.0 (https://github.com/menj/wp-toc), bundled
+in `inc/wp-toc/` as runtime files only (`BUNDLED.txt` names the commit),
+and loaded as theme code by `inc/toc.php`. Update it by copying a newer
+release over the folder, then regenerate `integrity.json`.
+
+- WP TOC needs PHP 8.4. On older PHP it does not load and shows its own
+  admin notice; `inc/toc.php` then only registers `[toc]`, `[wp_toc]`
+  and `[auto_toc]` as empty shortcodes, so the archive never shows them
+  as text, and tells Rank Math nothing.
+- If the WP TOC plugin is active it loads first and wins
+  (`WP_TOC_VERSION`); the theme still applies its settings to it.
+- Automatic table on posts only (`wp_toc_auto_insert`), from the Theme
+  Options keys in section 8. `wp_toc_default_atts` sets the title,
+  heading levels and folding for every table; `wp_toc_enabled` switches
+  all of it off with `bismika_toc_on`.
+- `[toc]` is an alias of `[wp_toc]`: 34 archive articles carry a bare
+  `[toc]` from the plugin the site used before, which no active plugin
+  handled.
+- Rank Math: its "Table of Contents" test checks only active plugins.
+  The theme adds itself to `assessor.hasTOCPlugin` through
+  `rank_math/metabox/post/values` (the filter Rank Math's own TOC block
+  uses), only when WP TOC is loaded and switched on.
+- Schema: WP TOC prints its own JSON-LD, a `WebPage` with `hasPart`
+  under Rank Math's `#webpage` @id, plus microdata
+  (`SiteNavigationElement`). The theme's graph adds no TOC node.
+- Colours: `assets/css/toc.css` loads after WP TOC's stylesheet and sets
+  its custom properties from the `--bm-*` tokens, so the box follows the
+  colour scheme. Hidden in print.
+- Content no longer needs Rank Math's TOC block; `md2wp` keeps a `::toc`
+  directive for it but new articles do not use it.
 
 ## 9a. Built-in features (3.0.1)
 

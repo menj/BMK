@@ -10,6 +10,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Table of contents, built in** (`inc/toc.php`, `inc/wp-toc/`,
+  `assets/css/toc.css`). WP TOC 1.1.0 is bundled and runs as theme code:
+  a table of the sections of every article with three or more headings,
+  in the site's colours, with its own schema.org data. Settings are in
+  Theme Options, Articles, Table of contents. Rank Math's "Table of
+  Contents" test now passes. Rank Math only looks for TOC plugins, so the
+  theme reports itself through the editor data Rank Math reads. The
+  `[toc]` shortcode left in 34 archive articles by an earlier plugin now
+  places the table. Needs PHP 8.4; on older PHP the shortcodes print
+  nothing and Rank Math is told there is no table.
+
 - **New article: "Is The 'Islamic Dilemma' Really A Dilemma?"** by Mohd
   Elfie Nieshaem Juferi (Polemical Rebuttals and Qur'an; seeded as a draft
   for review). About 3,500 words answering the four premises of the
@@ -272,6 +283,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   to Site Setup.
 
 ### Fixed
+
+- **Integrity manifest** (`integrity.json`) regenerated. It had not
+  been updated for the files changed since the images and schema work,
+  so the security scan would have reported the theme's own files as
+  altered.
 
 - **Structured data.** Rank Math's table-of-contents block put its anchors
   into the graph as a bare list; such lists are now spread into single
