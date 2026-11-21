@@ -33,6 +33,12 @@ Every page is built from core blocks:
 * Colour schemes in Theme Options and as style variations.
 * Site Setup: a one-time reorganisation on the first admin visit, with a
   report and a full Undo.
+* Citations, justified text, a closing mark and a table of contents, built
+  in and set in Theme Options.
+* Qur'an, hadith, Hebrew and Greek set as text in their own fonts, never
+  as pictures; images in WebP and AVIF.
+* A schema.org graph on every page, merged into Rank Math's.
+* Branded error and maintenance pages, and a security scan with alerts.
 
 == Installation ==
 
@@ -54,20 +60,24 @@ Appearance, Theme Options:
   descriptions, the book panel.
 * Colours & Type: colour scheme, custom colours, text sizes.
 * Social: profile links (footer icons and the Never Miss a Response band).
-* Articles: Latest Articles, the "Next in" panel, comment policy and note.
+* Articles: Latest Articles, the "Next in" panel, comment policy and note,
+  text alignment, table of contents, closing mark.
+* Citations: the citation box, styles, export files, search engine tags.
 * Ads: master switch, publisher ID, one ad unit per slot.
+* Notice Pages: error pages, maintenance mode and their wording.
 * Advanced: MyWOT badge, copy protection, glossary links, analytics,
-  head code, and a link to Site Setup.
+  head code, the security scan and a link to Site Setup.
 
 Menus: Appearance, Editor, Navigation. Templates: Appearance, Editor.
 Editor's Picks: make a post sticky.
 
-== Arabic Content ==
+== Arabic, Hebrew and Greek ==
 
 Qur'an verses use KFGQPC Hafs Uthmanic; hadith and other Arabic use Noto
-Naskh Arabic. Both download only on pages that contain Arabic script. The
-Qur'an Verse and Hadith Text blocks and the [quran], [hadith] and
-[citation] shortcodes remain available.
+Naskh Arabic; Hebrew uses Noto Serif Hebrew and Greek uses Gentium Plus,
+both cut down to their own letters. Each font downloads only on pages that
+contain its script. The Qur'an Verse and Hadith Text blocks and the
+[quran], [hadith] and [citation] shortcodes remain available.
 
 == Frequently Asked Questions ==
 
@@ -84,7 +94,16 @@ Make it sticky (Quick Edit, "Make this post sticky").
 Add the tag "Start here: Muslims" or "Start here: Christians".
 
 = Footnotes? =
-Footnotes come from the footnote plugin in use. The theme styles its output.
+New articles use WordPress's own Footnotes block. Older articles keep the
+footnote plugin's markup, which the theme styles.
+
+= Where is the table of contents set? =
+Appearance, Theme Options, Articles, Table of contents. It appears on
+articles with three or more headings and needs PHP 8.4. Rank Math's
+"Table of Contents" check recognises it.
+
+= The admin shows a security alert. What now? =
+Follow "Recovering an infected site" in SECURITY.md, in its order.
 
 = How do I change the colours? =
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
@@ -92,7 +111,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.1 =
-Citations, justified text and the closing mark are now part of the theme. Site Setup moves the settings of the separate plugins that did these jobs into Theme Options, keeps the citation statistics and switches those plugins off. Undo puts them back.
+Clean an infected server first (SECURITY.md), back up, and update WP Perf Shield to 1.4.165 before the theme. Site Setup restores missing content, removes 2026 spam, takes over from the citation, justification and closing-mark plugins, and moves the images to WebP and AVIF; Undo reverses all but the restored content and the deleted spam. The table of contents needs PHP 8.4. See docs/upgrading.md.
 
 = 3.0.0 =
 Block theme rebuild. Back up first and keep the folder name BMK. Site Setup runs once on the first admin visit and can be undone in Appearance, Site Setup. See docs/upgrading.md.
@@ -173,6 +192,12 @@ See docs/changelog.md for the full version history.
 * No shortlink in the page head; images without alt text take the Media Library description.
 * Site Setup takes over from the separate plugins that did these jobs, with Undo.
 * Theme analytics steps aside when Site Kit places the Google tag.
+* Images: renamed by subject, sorted into subject folders, served as WebP and AVIF; about a hundred pictures of Arabic, Hebrew and Greek words become text.
+* schema.org graph on every page (articles, images with credits, quotations, citations, breadcrumbs, navigation), merged into Rank Math's; head tags when Rank Math is unconnected.
+* Table of contents built in (WP TOC 1.1.0), recognised by Rank Math; the [toc] in 34 older articles now works.
+* Security scan twice a day with banner, Site Health and email alerts; linked with WP Perf Shield; the malicious-plugin layers now work from a theme.
+* The home page has an h1.
+* New article on the "Islamic Dilemma", as a draft for review.
 
 = 3.0.0 =
 * Rebuilt as a block theme: templates, template parts and PHP patterns from core blocks.
@@ -273,10 +298,14 @@ WP TOC 1.1.0
   Source:    https://github.com/menj/wp-toc
   Usage:     Table of contents in articles (inc/wp-toc/, needs PHP 8.4)
 
-imagesLoaded v5.0.0
-  Licence:   MIT
-  Source:    https://imagesloaded.desandro.com
+Noto Serif Hebrew (subset)
+  Licence:   SIL Open Font Licence 1.1
+  Source:    https://github.com/notofonts/hebrew
+  Copyright: Copyright 2022 The Noto Project Authors
+  Usage:     Hebrew set as text
 
-Infinite Scroll v5.0.0
-  Licence:   GPL-3.0
-  Source:    https://infinite-scroll.com
+Gentium Plus (Greek subset)
+  Licence:   SIL Open Font Licence 1.1
+  Source:    https://software.sil.org/gentium/
+  Copyright: Copyright (c) 2003-2022 SIL International
+  Usage:     Greek set as text

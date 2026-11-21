@@ -33,8 +33,11 @@ same release.
 | "Write to the Editor" goes to the Contact page | `bismika_contact_url()` |
 | No author avatar on the article page; metadata bar with clear spacing | `patterns/article-head.php`, `single.css` |
 | No empty or underused space: grids stretch cards to equal height, mobile hides extras | `home.css` |
-| Footnotes come from plugins; the theme only styles them | `single.css` (Footnotes section) |
+| Footnotes: new articles use WordPress's own Footnotes block; older articles keep their plugin markup, which the theme styles | `single.css` (Footnotes section) |
 | No 301 redirects for renamed pages | Site Setup renames and moves on |
+| Words and passages in Arabic, Hebrew and Greek are text, never pictures | `inc/images/images.php`, `assets/css/scripts.css` |
+| One schema.org graph per page, merged into Rank Math's when Rank Math prints | `inc/schema.php` |
+| A table of contents on long articles, built in | `inc/toc.php`, `inc/wp-toc/` |
 | The Masjid Kapitan Keling, George Town, is the design source: ivory lime-wash, finial gold, roof terracotta, the eight-point star, scalloped dome drum, parapet crown, portal arch, onion dome | `assets/css/kapitan.css`, `assets/images/motifs/` |
 | Every article closes with one mark, the Bismika seal (the tombstone's B tile in the emblem's crescent), as in Renovatio | `inc/closing-mark.php`, `assets/images/closing-mark.svg` |
 
@@ -45,6 +48,7 @@ BMK/
   style.css            theme header only
   theme.json           palette, fonts (fontFace), sizes, spacing, element styles, custom templates
   functions.php        constants and module loader
+  integrity.json       sha256 of every shipped file except itself and seed/ (section 9d)
   templates/           front-page, single, page, page-guide, page-wide, archive, category, tag, search, index, 404
   parts/               header.html, footer.html (each one pattern block)
   patterns/            masthead, footer, search-overlay, trending, home-oped, home-start,
@@ -64,27 +68,37 @@ BMK/
     block-bindings.php bismika/post and bismika/option
     shortcodes.php     pullquote, polemical, bismika_ad
     ads.php            AdSense slots
+    schema.php         schema.org graph, merged into Rank Math's (3.0.1, section 9f)
     head.php           analytics, head code, canonical, meta description, Open Graph
+    toc.php            table of contents set-up for the bundled WP TOC (3.0.1, section 9g)
+    wp-toc/            WP TOC 1.1.0, runtime files only; BUNDLED.txt names the commit
     arabic-fonts.php, glossary-linker.php, feed-redirector.php   carried from 2.x
+    images/images.php  WebP and AVIF, pictures of words as text, upload folders (3.0.1, section 9e)
+    data/              dropper-iocs.json (section 9d), image-map.json (section 9e)
     start-here/        content.php, class-bismika-start-here.php, start-here.php
     site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php,
-                       repairs.php and dead-links.php (step "links", 3.0.1)
+                       class-bismika-seed.php (step "seed"), repairs.php and dead-links.php (step "links")
     justify.php        justified article text (3.0.1)
     closing-mark.php   closing mark after the last word, [closing_mark], bismika/closing-mark (3.0.1)
     citations/         settings.php (always loaded), citations.php (runtime), formats.php,
                        metadata.php, statistics.php, screen.php (3.0.1)
     compat/absorbed.php  detection of separate plugins the theme replaces, take-over, notice
-    integrity.php      read-only check for the 2026 infection, Site Health (3.0.1)
+    integrity.php      security scan, WP Perf Shield link, Site Health (3.0.1)
     notices/notices.php  branded 404/400/401/403/500/502/503 pages, drop-ins, .htaccess, Site Health (3.0.1)
   assets/css/          base, header, footer, overlay, kapitan (mosque ornament), home, single, archive, print, ads,
-                       blocks-arabic, editor, admin-options, citations, citations-editor,
-                       closing-mark, notice
+                       blocks-arabic, scripts (Hebrew, Greek, inline Arabic), editor, admin-options,
+                       citations, citations-editor, closing-mark, notice, toc
   assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js, citations.js,
-                       citations-block.js, closing-mark-block.js
-  assets/fonts/        Bell MT (regular, bold), Montserrat (400/600/700), KFGQPC Hafs, Noto Naskh Arabic, Adobe Arabic
+                       citations-block.js, closing-mark-block.js, notice.js
+  assets/fonts/        Bell MT (regular, bold), Montserrat (400/600/700), KFGQPC Hafs, Noto Naskh Arabic,
+                       Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
   assets/images/       bg-site.avif (tile), logo-header.avif, logo-circle-white.webp,
                        logo-circle-navy.webp, site-icon.png, book-cover.webp,
-                       editor-portrait.webp, placeholder.svg, seasonal/
+                       editor-portrait.webp, placeholder.svg, closing-mark.svg, motifs/, seasonal/
+  media/images/        the site's article images by subject, WebP plus AVIF; copied to
+                       uploads/images/ by Site Setup, then deleted (section 9e)
+  seed/                content seed, JSON; deleted after import (section 9b)
+  docs/                readme.md, changelog.md, upgrading.md, ssot.md
 ```
 
 ## 4. Design tokens
@@ -114,7 +128,7 @@ phone below 700px. Content width 1360px with 16px to 40px side padding.
 
 ## 5. Home page order
 
-1. Masthead (part)
+1. Masthead (part); on the front page its site title is the page's h1
 2. Trending topics: tag cloud of the most used tags, Start Here tags left out
 3. 01 Opinions | Editorial: cover hero (newest opinion) and three cards
 4. New Here? Start Here.: three paths (two articles each from the starter
@@ -204,15 +218,40 @@ a site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_image_failed`, `bismika_setup_seen`. Cron hook
 `bismika_setup_images` on the `bismika_minute` schedule.
 
-Steps: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings, stored_templates, categories,
-tags, links, posts (details in `docs/upgrading.md`). Content decisions live in
+Steps, in order: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings,
+stored_templates, categories, tags, links, images, posts (details in `docs/upgrading.md`).
+A site that ran version 1 runs only `BISMIKA_SETUP_ADDED['1']`: seed, spam,
+absorbed, closing_marks, links, images. Content decisions live in
 `inc/site-setup/data.php` and `inc/start-here/content.php`.
 
 Journal entries: option, meta, post, term, term_deleted, post_created,
-term_created, table_renamed, plugin_deactivated. Undo order: restore options, meta and terms; delete created
+term_created, table_renamed, plugin_deactivated, post_raw (columns written
+with `$wpdb->update`, for fields `wp_update_post` will not set, such as
+`guid` and `post_mime_type`). Undo order: restore options, meta and terms; delete created
 posts and terms; restore post fields (template meta lifted for the save).
 Verified on a copy of the live export: after Undo, posts, terms, term
 relationships and post meta match the snapshot taken before setup.
+
+## 9a. Built-in features (3.0.1)
+
+`inc/compat/absorbed.php` is the one file that names the separate
+plugins the theme replaces (citations; justified text; closing mark), their options,
+table and cron hook. Detection: plugin constant, function or class on the
+request, and the plugin file name in `active_plugins` (site and network).
+While a plugin runs, `functions.php` skips the theme's `justify.php` or
+`citations/citations.php` on `after_setup_theme`, so nothing prints
+twice. `citations/settings.php` always loads, so Theme Options renders
+in either state.
+
+Citation statistics table: `{prefix}bismika_cite_analytics`, version
+option `bismika_cite_db_version`, cron `bismika_cite_daily_purge_event`,
+AJAX action `bismika_cite_track_analytics`. `Bismika_Journal::move_table()`
+renames a table and falls back to copy and drop where the database
+refuses a rename.
+
+Site Kit: `bismika_sitekit_analytics()` is true when Site Kit runs with
+the analytics, analytics-4 or tagmanager module active; theme analytics
+and its preconnect hints then stay out.
 
 ## 9b. Content seed (3.0.1)
 
@@ -226,6 +265,16 @@ Options: `bismika_seed_done` (never re-run), `bismika_seed_media_pending`
 Forum-derived articles: IDs 3000001-3000013, status draft, core
 footnotes (post meta `footnotes` plus the `core/footnotes` block), new
 tags 3100001 and up, `guest-author` "A. Rafee" on three of them.
+
+New articles written after the export: IDs 3000014 and up, built from
+Markdown in the build workspace. Their images are media records 3300001
+and up with `meta` (`_bismika_credit`, `_bismika_creator`,
+`_bismika_source`, `_bismika_license`), stored by `insert_media()`. A seed
+media ID of 1,000,000 or more gets a new ID on insert;
+`remap_media_ids()` points the image blocks (`"id":N`, `wp-image-N`) at it
+and gives root-relative `/wp-content/uploads/` paths the site's upload URL.
+Author: the user whose display name matches, else the administrator running
+Site Setup.
 
 ## 9c. Notice pages (3.0.1)
 
@@ -266,8 +315,9 @@ wp-content paths inside them; known patterns (`mu-plugins/wp-*.php`,
 functions.php), theme folders ending in `-` or `_` plus a ten-digit
 timestamp, and PHP files under themes, plugins, mu-plugins and uploads
 whose first line is `<!--xxxxxxxx-->` or that name Tiny File Manager. Site Health test `bismika_integrity` (critical) and an
-admin notice. Regenerate `integrity.json` with every release
-(`tools/manifest.py` in the build workspace).
+admin notice. Regenerate `integrity.json` whenever a shipped file changes
+(section 12, step 5); a stale manifest makes the scan report the theme's
+own files as altered.
 
 Notice files: `bismika_notice_tampered()` compares each drop-in carrying
 `BISMIKA_NOTICE_MARK` with `bismika_notice_dropin_code()` and each saved
@@ -375,27 +425,6 @@ release over the folder, then regenerate `integrity.json`.
 - Content no longer needs Rank Math's TOC block; `md2wp` keeps a `::toc`
   directive for it but new articles do not use it.
 
-## 9a. Built-in features (3.0.1)
-
-`inc/compat/absorbed.php` is the one file that names the separate
-plugins the theme replaces (citations; justified text; closing mark), their options,
-table and cron hook. Detection: plugin constant, function or class on the
-request, and the plugin file name in `active_plugins` (site and network).
-While a plugin runs, `functions.php` skips the theme's `justify.php` or
-`citations/citations.php` on `after_setup_theme`, so nothing prints
-twice. `citations/settings.php` always loads, so Theme Options renders
-in either state.
-
-Citation statistics table: `{prefix}bismika_cite_analytics`, version
-option `bismika_cite_db_version`, cron `bismika_cite_daily_purge_event`,
-AJAX action `bismika_cite_track_analytics`. `Bismika_Journal::move_table()`
-renames a table and falls back to copy and drop where the database
-refuses a rename.
-
-Site Kit: `bismika_sitekit_analytics()` is true when Site Kit runs with
-the analytics, analytics-4 or tagmanager module active; theme analytics
-and its preconnect hints then stay out.
-
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).
@@ -415,10 +444,38 @@ words (delve, realm, leverage, tapestry, underscores, genuinely, honestly,
 actually, vivid, navigate, practical), active voice. Arabic terms carry a
 transliteration and translation on first use.
 
+## 11b. Article standards (3.0.1)
+
+For every article the theme ships or Site Setup changes:
+
+- Sources for Islamic texts are checked on shamela.ws, dorar.net,
+  sunnah.com or hawramani.com. The Qur'an is quoted in A. Yusuf Ali's
+  translation, with the King Fahd Uthmani Arabic; the Bible in the ESV,
+  checked through the ESV API. Every citation is checked against the
+  source before it is used.
+- One featured image and at least one more in the text, two or more on
+  long articles. Sources: Wikimedia Commons, Flickr (licence permitting),
+  Pexels, Pixabay. Credit, creator, source page and licence are stored on
+  the image and printed in its caption. No pictures of the Prophet.
+- Rank Math: a focus keyword, an SEO title that starts with it, a meta
+  description of 130 characters or fewer with a call to action, the
+  keyword in the first tenth, a subheading and an image's alt text,
+  density above 1 per cent, internal and external links, no paragraph
+  over 120 words. The theme's table of contents passes the contents test.
+- Voice: the archive's own (editorial "we", the allegation stated first,
+  "(P)" after the prophets, Arabic terms transliterated and translated on
+  first use, titles of works in the notes only, Bible verse numbers in
+  the notes), under the writing rules in section 11.
+
 ## 12. Release checklist
 
 1. Version in `style.css`, `functions.php` (`BISMIKA_VERSION`), `readme.txt`.
 2. `docs/changelog.md`, `docs/upgrading.md`, `readme.txt`, this file.
 3. `php -l` on every PHP file; Site Editor shows no invalid blocks.
 4. Screens at 1440, 820 and 390 pixels: home, article, subject, guide, search.
-5. Regenerate `integrity.json`, then package as `BMK-{version}.zip` containing the folder `BMK/`.
+5. Regenerate `integrity.json`: the sha256 of every file in the folder except
+   `integrity.json` itself and `seed/`, sorted by path, under `version`.
+6. `php -l` on PHP 7.4 and 8.4 (`inc/wp-toc/` only on 8.4); run the security
+   scan on a test copy and confirm it reports no theme files.
+7. Package as `BMK-{version}.zip` containing the folder `BMK/`.
+8. Copy this file to the BMK project document (`claude/bmk-3.0.0-ssot.md`).

@@ -34,28 +34,82 @@ Out of scope (report to the upstream project instead):
 
 ## Built-in malware suppression
 
-The theme ships a three-layer defence in `inc/security.php` against the
-`wp-perf-analytics` dropper family. If a layer fires, an admin notice surfaces
-in `wp-admin` and a line is written to the PHP error log prefixed
-`[Bismika Security]`.
+`inc/security.php` defends against the `wp-perf-analytics` dropper family in
+three layers. WordPress loads every plugin before the theme, so the first two
+layers run when the theme loads (`after_setup_theme`, priority 0) and write
+the cleaned plugin list back to the database. A matched plugin therefore runs
+at most once: on the request that finds it.
 
-If you see one of these alerts:
+1. Layer 1 checks each active plugin's folder and file name against known
+   dropper names.
+2. Layer 2 reads each active plugin's main file for the dropper's obfuscation
+   pattern, which catches renamed copies. It reads the files only when the
+   plugin list or a plugin file changes (option `bismika_security_plugin_sig`).
+3. Layer 3 strips any script carrying the dropper's contract address from the
+   footer output, for the request on which layers 1 and 2 first find a plugin.
 
-1. **Note the layer that fired** (1, 2, or 3) and the plugin path or fingerprint
-   in the error log.
-2. **Do not reactivate** the flagged plugin. Inspect its source first.
-3. **Audit `wp-content/plugins/`** for unexpected directories — a fresh dropper
-   may have changed its slug to bypass Layer 1.
-4. **Search `wp_options`** for `active_plugins` and confirm only legitimate
-   entries remain.
-5. **Rotate any credentials and salts** if the dropper had time to execute
-   (Layer 3 is a last-resort filter; Layers 1–2 prevent execution).
-6. **Open an issue** describing the new variant so the signature list can be
-   updated.
+The indicators (names, code signatures, the contract fingerprint) live in
+`inc/data/dropper-iocs.json`. They must never go back into PHP as literals: a
+scanner reads a PHP file that contains them as infected, and WP Perf Shield
+1.4.163 once quarantined the whole theme over one.
 
-The intelligence behind these layers (contract address, RPC method, fingerprint
-strings) is documented in `inc/security.php` so the runbook stays close to the
-code.
+When a layer fires, the theme shows an admin notice, writes a line beginning
+`[Bismika Security]` to the PHP error log and, with WP Perf Shield active,
+records a critical event in its log.
+
+## Security scan
+
+`inc/integrity.php` runs a read-only scan twice a day, after a theme switch
+and on demand (Appearance, Theme Options, Advanced). It checks:
+
+- every theme file against `integrity.json`, the sha256 of each file the
+  release shipped;
+- the malware's timer and map options (`_track_` and `_sched_` followed by
+  six hex digits) and the files they name;
+- the dropper's known paths: `mu-plugins/wp-*.php`, plugin and theme files
+  named `wp-` plus six characters, PHP in `uploads`, and the include line it
+  adds to a theme's `functions.php`;
+- decoy theme folders (a name ending in `-` or `_` plus a ten-digit time),
+  Tiny File Manager web shells, and PHP hidden inside image files;
+- administrator accounts created since the last scan;
+- the theme's own error pages and drop-ins, against the hashes recorded when
+  they were built.
+
+Findings appear as an admin banner, a toolbar item, a critical Site Health
+test and one email to the site address whenever the list changes.
+
+With WP Perf Shield 1.4.163 or later, the theme sends its findings to the
+Shield's scanner (filter `wps_external_findings`) and, from 1.4.165, vouches
+for its own drop-ins by hash (`wps_vouched_drop_ins`), so the Shield never
+quarantines them. The Shield's critical and high findings show in the theme's
+banner in turn.
+
+## Recovering an infected site
+
+Work in this order. Replacing core files while the dropper is still on the
+server only gets them reinfected.
+
+1. Put the site into maintenance mode (Theme Options, Notice Pages) or take
+   it offline.
+2. Delete `wp-content/mu-plugins/wp-*.php`, every decoy theme folder, every
+   `.php` file inside `wp-content/uploads` and any plugin the scan names.
+3. Delete the timer options:
+   `DELETE FROM wp_options WHERE option_name REGEXP '^_(track|sched)_[0-9a-f]{6}$';`
+   (use your table prefix).
+4. Delete `wp-admin` and `wp-includes` entirely, then upload fresh copies from
+   wordpress.org with the root `.php` files. Uploading over the old folders
+   leaves injected extra files behind.
+5. Remove every `.htaccess` that denies `.php` except an allow-list of names
+   (the dropper's lock). `wp-admin` and `wp-includes` need no `.htaccess`, and
+   the site root needs only WordPress's own block.
+6. Change the database password and the salts in `wp-config.php`, and every
+   administrator password.
+7. Run the scan again. If the host runs Imunify360 or ImunifyAV, check that
+   its quarantine list stays empty for an hour: a core file that disappears
+   points to an injection still in place.
+
+If a variant gets past the layers, open an issue with the plugin path and the
+error log line, so the indicators can be updated.
 
 ## Responsible disclosure
 

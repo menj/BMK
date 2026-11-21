@@ -4,60 +4,89 @@
 
 ## Upgrading from 3.0.0 to 3.0.1
 
-Site Setup's new first step, "seed", reads the JSON files in the theme's
-`seed/` folder and adds what the site lacks. On bismikaallahuma.org that
-means the three January 2026 articles the live database does not hold,
-and the text of the six pages that went blank in October 2026. It also adds
-thirteen new articles written from the old forum's discussions, as
-drafts for review in Posts, Drafts. Image
-records wait until their files are in the uploads folder. The folder is
-deleted afterwards and the step never runs again.
+### Before you upload
 
-The second new step, "spam", deletes the casino and betting spam posts
-planted in 2026 and the page-speed records kept for their addresses.
+1. If the site was infected in 2026, clean the server first, in the order
+   given in `SECURITY.md` (Recovering an infected site). Site Setup imports
+   content into the database, and a dropper still on the server would
+   reach it.
+2. Back up the database.
+3. Check the PHP version. The theme needs 7.4 or later. The table of
+   contents needs 8.4; on older PHP the articles simply show none, and an
+   administrator sees a notice.
+4. Update WP Perf Shield to 1.4.165 or later before the theme, so it
+   recognises the theme's error-page files instead of quarantining them.
 
-The theme also saves its own error and maintenance pages to
-`wp-content/bismika-notices/` and adds three files to `wp-content`
-(maintenance.php, php-error.php, db-error.php). If a caching or security
-plugin already owns one of those files, the theme leaves it alone and says
-so in Appearance, Theme Options, Notice Pages.
+### Upload and run
 
-1. Back up the database.
-2. Upload `BMK-3.0.1.zip` with "Replace current with uploaded".
-3. Open the Dashboard as an administrator. Site Setup runs the new step
-   "Built-in features" once and adds its rows to the report in
-   Appearance, Site Setup.
+1. Upload `BMK-3.0.1.zip` with "Replace current with uploaded".
+2. Open the Dashboard as an administrator. Site Setup runs the steps new in
+   3.0.1 once and adds their rows to the report in Appearance, Site Setup.
+   The image files take a few minutes more: their sizes are made in the
+   background, five a minute.
 
-What the step does, for each separate plugin that handled citations,
-justified text or the closing mark on this site:
+### What Site Setup does
 
-- copies its settings into Theme Options (Citations; Articles, Text
-  alignment);
-- moves the recorded citation statistics into the theme's table;
-- removes its stored options and its daily clean-up job;
-- switches it off. Its files stay in the plugins folder; delete them from
-  Plugins when you are satisfied.
+The new steps run in this order.
 
-Existing `[cite]` and `[cite_bibliography]` shortcodes keep working with
-no edits to any article. Closing marks placed by hand with the old
-plugin's shortcode or block become `[closing_mark]` and the Closing mark
-block, and the per-article "no mark" switch carries across.
+1. **seed** reads the JSON files in the theme's `seed/` folder and adds what
+   the site lacks: on bismikaallahuma.org, the three January 2026 articles
+   the live database does not hold, the text of the six pages that went
+   blank in October 2026, thirteen articles written from the old forum's
+   discussions and the new article on the "Islamic Dilemma". The new
+   articles arrive as drafts for review in Posts, Drafts. Image records wait
+   until their files are in the uploads folder. The `seed/` folder is then
+   deleted, and the step never runs again. Seeded content stays when Undo
+   runs.
+2. **spam** deletes the casino and betting spam posts planted in 2026 and
+   the page-speed records kept for their addresses, for good.
+3. **Built-in features** takes over from each separate plugin that handled
+   citations, justified text or the closing mark: it copies the plugin's
+   settings into Theme Options, moves the recorded citation statistics into
+   the theme's table, removes the plugin's stored options and daily job, and
+   switches it off. Its files stay in the plugins folder; delete them from
+   Plugins when you are satisfied. Existing `[cite]` and
+   `[cite_bibliography]` shortcodes keep working unchanged.
+4. **closing_marks** replaces the hand-placed tombstone image at the end of
+   176 articles with `[closing_mark]`, which then follows Theme Options,
+   Articles, Closing mark.
+5. **links** repairs article text: images behind the old Jetpack image proxy,
+   links to this site written with http:// or www, links to old addresses
+   that now redirect, and dead outside sources, which now open their
+   Internet Archive copy.
+6. **images** copies the site's images, renamed by subject and converted to
+   WebP and AVIF, from the theme's `media/images/` folder into
+   `uploads/images/`, points the Media Library records and the article text
+   at them, and deletes the folder. About a hundred pictures of Arabic,
+   Hebrew and Greek words become text in the right fonts.
 
-A second new step, "closing_marks", replaces the hand-placed tombstone
-image at the end of 176 articles with `[closing_mark]`. The mark then
-follows Theme Options, Articles, Closing mark. Undo restores the images.
+Undo in Appearance, Site Setup reverses every step except two: seeded
+content stays, and the deleted spam stays deleted. Everything else goes back
+with the rest of the setup: plugins come back on with their
+settings and statistics, and the old images and links return.
 
-A third new step, "links", repairs article text: images behind the old
-Jetpack image proxy, links to this site written with http:// or www,
-links to old addresses that now redirect, and dead outside sources,
-which open their Internet Archive copy. Undo reverses it with the rest.
+### What changes without Site Setup
 
-Undo in Appearance, Site Setup reverses this step together with the rest
-of the setup: the plugins come back on with their settings and their
-statistics.
+- Error pages: the theme saves its own 404, 500, 502 and 503 pages to
+  `wp-content/bismika-notices/` and adds `maintenance.php`, `php-error.php`
+  and `db-error.php` to `wp-content`. If a caching or security plugin
+  already owns one of those files, the theme leaves it alone and says so in
+  Appearance, Theme Options, Notice Pages.
+- A security scan runs twice a day and raises an admin banner, a Site Health
+  warning and an email when it finds signs of the 2026 infection. Theme
+  Options, Advanced shows its last result and a Scan now button.
+- Structured data: every page carries a schema.org graph. With Rank Math
+  connected, the theme adds to Rank Math's graph; with Rank Math missing or
+  unconnected, the theme prints the graph and the meta tags itself.
+- A table of contents on every article with three or more headings (Theme
+  Options, Articles, Table of contents). The `[toc]` left in 34 older
+  articles now places it.
+- New uploads get lower-case file names, WebP sizes and a folder named
+  after the article's subject.
+- The home page has an h1: the site title in the masthead.
 
-If one of those plugins is switched on again later, the theme's version
-waits and a notice asks you to run Site Setup again.
+If one of the plugins the theme replaced is switched on again later, the
+theme's version waits and a notice asks you to run Site Setup again.
 
 ---
 
