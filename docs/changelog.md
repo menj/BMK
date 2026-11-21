@@ -72,7 +72,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   page rewrites such links to permalinks as it renders.
 - **Two og:type tags** on articles without an SEO plugin: the citation
   tags no longer print their own.
-- **New Site Setup steps run on sites set up before them**: setup version 4
+- **Abandoned staging copy deleted** (Site Setup step `staging`). The
+  database still held the 115 tables of a WP Staging copy made in July
+  2025 at /prometheus (prefix `wpstg0_`), with its own accounts, comments
+  and logs, though the copy's folder is gone. The step drops the tables of
+  any WP Staging copy whose folder no longer holds WordPress, never the
+  site's own, and removes the copy from WP Staging's list. Undo cannot
+  bring them back.
+- **New Site Setup steps run on sites set up before them**: setup version 5
+  runs `staging` on a site that ran version 4; setup version 4
   runs `spam`, `absorbed`, `tag_case`, `revisions`, `dates` and `abstracts`
   on a site that ran version 3, and the version 3 list plus `absorbed`,
   `tag_case` and `abstracts` on one that ran version 2.
