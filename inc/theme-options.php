@@ -156,6 +156,16 @@ function bismika_option_fields() {
 	$f['bismika_toc_levels']      = array( 'single', $toc, 'select', __( 'Headings listed', 'bismika' ), 'h2,h3', '', array( 'h2,h3' => __( 'Sections and subsections', 'bismika' ), 'h2' => __( 'Sections only', 'bismika' ) ) );
 	$f['bismika_toc_collapsible'] = array( 'single', $toc, 'checkbox', __( 'Readers can fold it away', 'bismika' ), 0, '' );
 
+	/* Articles: Wikipedia previews (3.0.1) */
+	$wk = __( 'Wikipedia previews', 'bismika' );
+	$f['bismika_wiki_on']         = array( 'single', $wk, 'checkbox', __( 'Preview Wikipedia articles in place', 'bismika' ), 1, __( 'Hovering over (or, on a phone, tapping) a link to Wikipedia shows the opening of the Wikipedia article and its picture, without leaving the page. Loads only on articles that have such a link.', 'bismika' ) );
+	$f['bismika_wiki_detect']     = array( 'single', $wk, 'checkbox', __( 'Every link to Wikipedia opens a preview', 'bismika' ), 1, __( 'Off: only words marked with data-wikipedia-preview do.', 'bismika' ) );
+	$f['bismika_wiki_post_types'] = array( 'single', $wk, 'posttypes', __( 'Content with previews', 'bismika' ), array( 'post', 'page' ), '' );
+	$f['bismika_wiki_lang']       = array( 'single', $wk, 'text', __( 'Wikipedia language for marked words', 'bismika' ), 'en', __( 'A language code, for example en, ar or ms. Links keep the language of their own address.', 'bismika' ) );
+	$f['bismika_wiki_scheme']     = array( 'single', $wk, 'select', __( 'Card colours', 'bismika' ), 'light', '', array( 'light' => __( 'Light, like the site', 'bismika' ), 'detect' => __( 'Follow the reader’s device', 'bismika' ), 'dark' => __( 'Dark', 'bismika' ) ) );
+	$f['bismika_wiki_mark']       = array( 'single', $wk, 'select', __( 'How a link with a preview looks', 'bismika' ), 'dotted', '', array( 'dotted' => __( 'Dotted underline', 'bismika' ), 'plain' => __( 'Like any other link', 'bismika' ) ) );
+	$f['bismika_wiki_excluded']   = array( 'single', $wk, 'idlist', __( 'Leave out these post IDs', 'bismika' ), '', __( 'Each article also has "No previews on this article" in the editor sidebar.', 'bismika' ) );
+
 	/* Articles: closing mark */
 	$cm = __( 'Closing mark', 'bismika' );
 	$f['bismika_mark_on']            = array( 'single', $cm, 'checkbox', __( 'Close each article with a mark', 'bismika' ), 1, __( 'A small sign after the last word, as printed journals do. It sits ahead of the notes and stays out of lists, tables and quotations.', 'bismika' ) );

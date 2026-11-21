@@ -10,6 +10,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Wikipedia previews, built in** (`inc/wiki-preview/`). Links to
+  Wikipedia in an article open a card with the opening of the Wikipedia
+  article, in the site's colours. Replaces the Wikipedia Preview plugin,
+  which the theme now detects and switches off.
+- **Plugins the theme replaces are switched off automatically.** If
+  CitePress, Auto Justify Content, Endmark or Wikipedia Preview is turned
+  on after Site Setup has run, the next administrator page moves its
+  settings into Theme Options and switches it off, with a notice and Undo.
 - **Duotone icons** (`inc/icons.php`, `assets/css/icons.css`). Nineteen
   icons drawn for the site, outline over a soft tint in the scheme's
   colours: one for each subject (a chain for Hadith, a mushaf on its stand

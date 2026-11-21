@@ -1,0 +1,40 @@
+/**
+ * Bismika Allahuma: wiki-preview.css (3.0.1)
+ *
+ * The preview cards in the scheme's colours, above the masthead, and a
+ * quiet sign on the words that open one.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.1
+ */
+
+:root {
+	--wikipediapreview-primary-background-color: #fff;
+	--wikipediapreview-secondary-background-color: var(--bm-light);
+	--wikipediapreview-primary-color: var(--bm-ink);
+	--wikipediapreview-cta-color: var(--bm-accent);
+	--wikipediapreview-cta-visited-color: var(--bm-navy);
+}
+
+.bismika-prose a[href*="wikipedia.org/wiki/"],
+[data-wikipedia-preview] {
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: .2em;
+	cursor: pointer;
+}
+[data-wikipedia-preview] { text-decoration-color: var(--bm-accent); }
+
+.wikipediapreview {
+	z-index: 100000 !important;
+	font-family: var(--bm-sans) !important;
+	border-radius: var(--bm-r-card) !important;
+	box-shadow: var(--bm-shadow-lift) !important;
+	overflow: hidden;
+}
+.wikipediapreview-header { border-bottom: 1px solid var(--bm-border); }
+.wikipediapreview-body p { font-family: var(--bm-serif); }
+
+@media print {
+	.wikipediapreview { display: none !important; }
+}

@@ -562,6 +562,36 @@ the head of each subject page. `bismika_p_head()` accepts an icon as its
 seventh argument, but no home section head uses one. Interface glyphs (search,
 close, arrows, social) stay single-line in `bismika_icon()`.
 
+## 9l. Wikipedia previews (3.0.1)
+
+`inc/wiki-preview/wiki-preview.php`, `assets/js/wiki-preview.js`,
+`assets/css/wiki-preview.css`, library in
+`assets/js/vendor/wikipedia-preview.js` (1.12.5, MIT; notice in
+`inc/wiki-preview/BUNDLED.txt`). Replaces the Wikipedia Preview plugin; its
+admin screens, banners, intro pages, images and editor button are left
+out. Theme Options, Articles, Wikipedia previews: `bismika_wiki_on`,
+`bismika_wiki_detect` (every Wikipedia link), `bismika_wiki_post_types`,
+`bismika_wiki_lang`, `bismika_wiki_scheme`, `bismika_wiki_mark`,
+`bismika_wiki_excluded`; per article `_bismika_wiki_off` (editor sidebar).
+
+Loads only on a singular page whose text has a `wikipedia.org/wiki/` link
+or a `data-wikipedia-preview` word, and only while the plugin is not
+running. Card colours come from the scheme through the library's
+`--wikipediapreview-*` properties. The cards carry Wikipedia's name and
+licence, which its content licence requires.
+
+## 9m. Absorbed plugins taken over automatically (3.0.1)
+
+`inc/compat/absorbed.php` now covers four add-ons: CitePress, Auto Justify
+Content, Endmark and Wikipedia Preview. Besides the Site Setup step, an
+administrator page load after setup runs the `absorbed` step alone when
+any of them is active again (priority 1 on `admin_init`, five-minute
+lock): settings move into Theme Options, per-article switches move to the
+theme's fields (`wikipediapreview_detectlinks` false becomes
+`_bismika_wiki_off`), the add-on's options go and it is switched off, all
+journaled. The administrator sees one notice; Undo stays in Appearance,
+Site Setup.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).
