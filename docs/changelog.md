@@ -328,6 +328,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **No sideways scrolling at any screen width.** The masthead title
+  overflowed between 1100px and 1365px and on tablets, the last dropdowns
+  ran past the right edge, the phone tag strip and the Topic Index heads
+  pushed 320px screens wide, and the Videos lead title was navy on navy.
+  Older Safari and Firefox get fallbacks for blended colours, the video
+  overlay and blurred backdrops.
+
 - The masthead menu keeps each item on one line, and the
   Op-Ed cards no longer push the home page 11px wider than a tablet screen.
 

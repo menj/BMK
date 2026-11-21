@@ -41,7 +41,12 @@
 }
 .bismika-contact select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--bm-navy) 50%), linear-gradient(135deg, var(--bm-navy) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
 .bismika-contact textarea { min-height: 180px; border-radius: 16px; resize: vertical; }
-.bismika-contact :is(input, select, textarea):focus { border-color: var(--bm-accent); outline: 3px solid color-mix(in srgb, var(--bm-accent) 22%, transparent); outline-offset: 0; }
+.bismika-contact input:focus,
+.bismika-contact select:focus,
+.bismika-contact textarea:focus { border-color: var(--bm-accent); outline: 3px solid rgba(66, 103, 178, .22); outline-offset: 0; }
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.bismika-contact :is(input, select, textarea):focus { outline-color: color-mix(in srgb, var(--bm-accent) 22%, transparent); }
+}
 .bismika-contact__consent { display: flex; align-items: flex-start; gap: 10px; }
 .bismika-contact__consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--bm-accent); }
 .bismika-contact__consent label { margin: 0; font: 400 15px/1.5 var(--bm-serif); letter-spacing: 0; color: var(--bm-text); }

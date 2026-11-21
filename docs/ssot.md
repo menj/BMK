@@ -614,6 +614,31 @@ Messages: private content type `bismika_message` (menu Messages, no "Add
 New"), meta `_bismika_msg_email`, `_bismika_msg_mailed`; deleted after
 `bismika_contact_keep` days by the daily `bismika_contact_purge` event.
 
+## 9o. Browsers and screen sizes (3.0.1)
+
+Supported: the current and previous two major versions of Chrome, Edge,
+Firefox, Safari (macOS and iOS) and Samsung Internet. Older browsers get
+a working page with plainer finishes:
+
+- `color-mix()` (Safari 16.2+, Firefox 113+, Chrome 111+): every use has
+  a fixed-colour fallback before it or sits inside `@supports`.
+- `<dialog>` with `showModal()` (Safari 15.4+): without it the video
+  overlay gets `.is-fallback` and draws its own backdrop.
+- `backdrop-filter`: written with the `-webkit-` prefix too; the search
+  overlay falls back to a solid band.
+- `:has()`: used only for refinements (empty ad slots, typewriter
+  paragraphs) whose absence changes nothing else.
+
+Checked with no horizontal scroll at 320, 360, 375, 414, 700, 768, 1024,
+1099, 1100, 1180, 1280, 1366, 1440, 1600, 1920 and 2560 pixels on the
+home page, an article, a subject page, search, 404, the Videos hub,
+Contact and About. Rules that came out of that check: the masthead title,
+tagline and padding scale with `clamp()` from 1100px up and on tablets;
+the masthead menu tightens between 1100px and 1365px; the last two
+dropdowns open leftwards (a hidden dropdown still widens the page); the
+phone tag strip scrolls inside the column with a fade at its edge; the
+Topic Index head lets "View all" shrink; iOS text inflation is off.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).

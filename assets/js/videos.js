@@ -179,6 +179,7 @@
 		if ( dialog.showModal ) {
 			dialog.showModal();
 		} else {
+			dialog.classList.add( 'is-fallback' );
 			dialog.setAttribute( 'open', '' );
 		}
 		dialog.querySelector( '.bm-lightbox__close' ).focus();

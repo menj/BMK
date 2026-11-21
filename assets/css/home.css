@@ -85,6 +85,7 @@
 	inset: 0;
 	z-index: 1;
 	border-radius: inherit;
+	background: linear-gradient(195deg, rgba(21, 39, 76, .1) 15%, rgba(21, 39, 76, .72) 52%, rgba(21, 39, 76, .96) 82%); /* Before color-mix (Safari < 16.2, Firefox < 113). */
 	background: linear-gradient(195deg, color-mix(in srgb, var(--bm-navy) 10%, transparent) 15%, color-mix(in srgb, var(--bm-navy) 72%, transparent) 52%, color-mix(in srgb, var(--bm-navy) 96%, transparent) 82%);
 	pointer-events: none;
 }
@@ -318,7 +319,8 @@
 .bismika-topic:hover { box-shadow: var(--bm-shadow); }
 .bismika-topic > * { margin: 0 !important; }
 .bismika-topic__head { align-items: baseline !important; padding-bottom: 10px; border-bottom: 1px solid var(--bm-border); }
-.bismika-topic__head > * { margin: 0 !important; }
+.bismika-topic__head > * { margin: 0 !important; min-width: 0; }
+.bismika-topic__head { gap: 8px; }
 .bismika-topic__name { font-size: 24px; text-transform: uppercase; }
 .bismika-topic__name a { color: var(--bm-navy); text-decoration: none; }
 .bismika-topic__name a:hover { color: var(--bm-accent); }
@@ -469,7 +471,7 @@
    --------------------------------------------------------------- */
 @media (max-width: 699px) {
 	.bismika-trending { flex-direction: column; align-items: flex-start; gap: 10px; }
-	.bismika-trending__tags { flex-wrap: nowrap; width: calc(100% + 16px); padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; }
+	.bismika-trending__tags { flex-wrap: nowrap; width: 100%; max-width: 100%; padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
 	.bismika-trending__tags::-webkit-scrollbar { display: none; }
 	.bismika-trending__tags a { flex: 0 0 auto; white-space: nowrap; }
 
