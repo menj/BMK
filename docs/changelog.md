@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.1] - Citations, justified text and the closing mark built in - 2026-11-20
+## [3.0.1] - Restored content, images, structured data and built-in features - 2026-11-21
 
 ### Added
 
@@ -325,6 +325,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   pixels, 3.9 KB instead of 9.6 KB).
 - Theme analytics step aside when Site Kit places the Google tag
   (Analytics or Tag Manager module), so no visit counts twice.
+- Documentation brought up to date: `SECURITY.md` describes the layers as
+  they now run, the security scan and the order for recovering an infected
+  site; `docs/upgrading.md` covers every 3.0.1 step; `docs/ssot.md` has a
+  current file map, the article standards and a fuller release checklist;
+  `readme.txt` drops the credits for two scripts the theme no longer ships
+  and adds the Hebrew and Greek fonts.
 - `BISMIKA_SETUP_VERSION` is now 2. Sites that ran version 1 run the new
   step alone and keep their 3.0.0 report rows.
 
