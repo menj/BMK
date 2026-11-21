@@ -35,7 +35,7 @@ $promises = array(
 <!-- wp:list {"ordered":true,"className":"bismika-follow__list"} -->
 <ol class="wp-block-list bismika-follow__list">
 <?php foreach ( $promises as $p ) : ?>
-<!-- wp:list-item --><li><?php echo bismika_duo( $p[2], 34 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><strong><?php echo esc_html( $p[0] ); ?></strong> <span><?php echo esc_html( $p[1] ); ?></span></li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong><?php echo esc_html( $p[0] ); ?></strong> <span><?php echo esc_html( $p[1] ); ?></span></li><!-- /wp:list-item -->
 <?php endforeach; ?>
 </ol>
 <!-- /wp:list -->

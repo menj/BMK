@@ -38,7 +38,7 @@ $portrait = get_theme_file_uri( 'assets/images/editor-portrait.webp' );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-start","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-start">
-<?php echo bismika_p_head( '', __( 'New Here? Start Here.', 'bismika' ), sprintf( /* translators: %d: years */ __( '%d years of responses is a lot to take in. Pick the path that fits you.', 'bismika' ), (int) gmdate( 'Y' ) - bismika_founded_year() ), '', '', 2, 'start' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo bismika_p_head( '', __( 'New Here? Start Here.', 'bismika' ), sprintf( /* translators: %d: years */ __( '%d years of responses is a lot to take in. Pick the path that fits you.', 'bismika' ), (int) gmdate( 'Y' ) - bismika_founded_year() )); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-start__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-start__grid">
 <?php foreach ( $paths as $path ) : $guide = bismika_page_url( $path['page'] ); ?>

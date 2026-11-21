@@ -37,13 +37,12 @@
 .bismika-picks,
 .bismika-site-footer,
 .bismika-closing,
-.is-style-navy-band,
-.wp-block-navigation__responsive-container.is-menu-open {
+.is-style-navy-band {
 	--bm-icon-tint: rgba(255, 255, 255, .16);
 	--bm-icon-line: #fff;
 }
 
-/* Section heads */
+/* Section heads (when a head is given an icon) */
 .bismika-head__title { display: flex; align-items: center; gap: 14px; }
 .bismika-head__icon {
 	display: grid;
@@ -65,22 +64,9 @@
 .bismika-path__icon { display: block; margin-bottom: 12px; }
 .bismika-path__icon .bismika-duo { width: 40px; height: 40px; }
 
-/* Never Miss a Response */
-.bismika-follow__list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; }
-.bismika-follow__list li > .bismika-duo { grid-row: span 2; width: 34px; height: 34px; margin-top: 2px; }
-
 /* Subject pages */
 .bismika-archive-head__icon { display: inline-grid; place-items: center; width: 64px; height: 64px; margin-bottom: 10px; border-radius: 18px; background: rgba(255, 255, 255, .5); }
 .bismika-archive-head__icon .bismika-duo { width: 40px; height: 40px; }
-
-/* Menus: icons in the phone menu and the footer; the desktop masthead row stays type only, so its nine subjects fit. */
-.bismika-nav-icon { width: 18px; height: 18px; margin-right: 8px; margin-top: -2px; }
-@media (min-width: 1100px) {
-	.bismika-site-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content .bismika-nav-icon,
-	.bismika-site-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-submenu__toggle .bismika-nav-icon { display: none; }
-}
-.bismika-site-header .bismika-nav-icon { --bm-icon-tint: color-mix(in srgb, var(--bm-accent) 22%, transparent); }
-.wp-block-navigation-item__content:hover .bismika-nav-icon { --bm-icon-line: var(--bm-accent); }
 
 @media (max-width: 1099px) {
 	.bismika-head__icon { width: 44px; height: 44px; border-radius: 13px; }

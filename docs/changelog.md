@@ -13,9 +13,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Duotone icons** (`inc/icons.php`, `assets/css/icons.css`). Nineteen
   icons drawn for the site, outline over a soft tint in the scheme's
   colours: one for each subject (a chain for Hadith, a mushaf on its stand
-  for the Qur'an, a dome for Muhammad), and others for the home page
-  sections, the Start Here paths, Never Miss a Response, subject pages and
-  the phone and footer menus.
+  for the Qur'an, a dome for Muhammad). Used sparingly: the Topic Index,
+  the Start Here paths and the head of each subject page.
 - **Videos section** (`inc/videos/`, `patterns/video-*.php`,
   `assets/css/videos.css`, `assets/js/videos.js`, Theme Options tab
   Videos). Replaces the Multimedia category. A hub at /videos/ in the

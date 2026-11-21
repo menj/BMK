@@ -21,7 +21,7 @@ $browse = bismika_page_url( 'sitemap' );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-topics","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-topics">
-<?php echo bismika_p_head( '05', bismika_section_title( 'topics' ), $desc, $browse ? __( 'Browse subjects', 'bismika' ) : '', $browse, 2, 'topics' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo bismika_p_head( '05', bismika_section_title( 'topics' ), $desc, $browse ? __( 'Browse subjects', 'bismika' ) : '', $browse ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-topics__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-topics__grid">
 <?php

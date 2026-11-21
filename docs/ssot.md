@@ -557,11 +557,9 @@ christianity (church), jesus (fish), muhammad (dome), history (hourglass),
 hadith (chain, for the isnad), oped (quill), polemics (shield), latest,
 picks, topics, start (compass), question, scales, video, bell, megaphone.
 
-Placed in: home section heads (`bismika_p_head()` takes an icon as its
-seventh argument), Topic Index names, Start Here paths, Never Miss a
-Response, subject page heads, the phone menu and footer menus (a
-`render_block` filter on navigation links; the desktop masthead row stays
-type only). Interface glyphs (search,
+Used sparingly: the Topic Index names, the three Start Here paths and
+the head of each subject page. `bismika_p_head()` accepts an icon as its
+seventh argument, but no home section head uses one. Interface glyphs (search,
 close, arrows, social) stay single-line in `bismika_icon()`.
 
 ## 10. Reader guides

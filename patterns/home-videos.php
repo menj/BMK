@@ -20,7 +20,7 @@ $hub = get_post_type_archive_link( BISMIKA_VIDEO );
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-home-videos","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-home-videos">
 <?php
-echo bismika_p_head( '', (string) bismika_opt( 'bismika_videos_home_title' ), (string) bismika_opt( 'bismika_videos_intro' ), __( 'All videos', 'bismika' ), $hub, 2, 'video' ); // phpcs:ignore WordPress.Security.EscapeOutput
+echo bismika_p_head( '', (string) bismika_opt( 'bismika_videos_home_title' ), (string) bismika_opt( 'bismika_videos_intro' ), __( 'All videos', 'bismika' ), $hub ); // phpcs:ignore WordPress.Security.EscapeOutput
 echo '<!-- wp:html -->' . bismika_video_rail( __( 'Newest videos', 'bismika' ), $videos ) . '<!-- /wp:html -->'; // phpcs:ignore WordPress.Security.EscapeOutput
 ?>
 </section>
