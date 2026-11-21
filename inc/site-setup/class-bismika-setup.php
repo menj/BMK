@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'nav_links', 'yoast', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'images', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1292,6 +1292,81 @@ class Bismika_Setup {
 		}
 		if ( $long ) {
 			self::row( 'Abstracts', __( 'Too long', 'bismika' ), sprintf( 'Shorten in the editor: %s', implode( '; ', $long ) ) );
+		}
+	}
+
+	/**
+	 * Abandoned WP Staging copies are deleted: the tables of a staging site
+	 * whose folder no longer exists, kept in the live database under their
+	 * own prefix (wpstg0_ and so on). On bismikaallahuma.org that is the July
+	 * 2025 copy at /prometheus, 115 tables with its own accounts, comments
+	 * and logs. A copy whose folder still holds a WordPress install is left
+	 * alone, and so is the site's own prefix. Deleted for good: Undo cannot
+	 * bring the tables back. The copy's entry in WP Staging's list goes too.
+	 */
+	private static function staging() {
+		global $wpdb;
+		$clones = get_option( 'wpstg_staging_sites', array() );
+		$clones = is_array( $clones ) ? $clones : array();
+		$want   = array(); // prefix => folder name.
+		foreach ( $clones as $key => $clone ) {
+			if ( is_array( $clone ) && ! empty( $clone['prefix'] ) ) {
+				$want[ (string) $clone['prefix'] ] = (string) ( $clone['directoryName'] ?? '' );
+			}
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names come from SHOW TABLES and are checked against [A-Za-z0-9_].
+		foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', 'wpstg%\_options' ) ) as $t ) {
+			if ( preg_match( '/^(wpstg\d+_)options$/', (string) $t, $m ) && ! isset( $want[ $m[1] ] ) ) {
+				$want[ $m[1] ] = '';
+			}
+		}
+		$dropped = 0;
+		$copies  = array();
+		$kept    = array();
+		foreach ( $want as $prefix => $folder ) {
+			if ( ! preg_match( '/^[A-Za-z0-9_]+_$/', $prefix ) || $prefix === $wpdb->prefix || 0 === strpos( $wpdb->prefix, $prefix ) ) {
+				continue;
+			}
+			$options = $prefix . 'options';
+			if ( $options !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $options ) ) ) ) {
+				continue;
+			}
+			/* Only a WP Staging copy: its own options say so. */
+			if ( 'true' !== (string) $wpdb->get_var( "SELECT option_value FROM `{$options}` WHERE option_name = 'wpstg_is_staging_site' LIMIT 1" ) ) {
+				continue;
+			}
+			if ( '' === $folder ) {
+				$folder = trim( (string) wp_parse_url( (string) $wpdb->get_var( "SELECT option_value FROM `{$options}` WHERE option_name = 'siteurl' LIMIT 1" ), PHP_URL_PATH ), '/' );
+			}
+			$folder = basename( $folder );
+			/* No folder to check, or a WordPress still in it: left alone. */
+			if ( '' === $folder || file_exists( trailingslashit( ABSPATH ) . $folder . '/wp-config.php' ) ) {
+				$kept[] = '' === $folder ? $prefix : '/' . $folder;
+				continue;
+			}
+			$n = 0;
+			foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $prefix ) . '%' ) ) as $t ) {
+				if ( 0 === strpos( (string) $t, $prefix ) && preg_match( '/^[A-Za-z0-9_]+$/', (string) $t ) ) {
+					$wpdb->query( "DROP TABLE IF EXISTS `{$t}`" );
+					$n++;
+				}
+			}
+			$dropped += $n;
+			$copies[] = '/' . $folder . ' (' . $n . ' tables, ' . $prefix . ')';
+			foreach ( $clones as $key => $clone ) {
+				if ( is_array( $clone ) && (string) ( $clone['prefix'] ?? '' ) === $prefix ) {
+					unset( $clones[ $key ] );
+				}
+			}
+		}
+		// phpcs:enable
+		if ( $copies ) {
+			self::$journal->record_option( 'wpstg_staging_sites' );
+			update_option( 'wpstg_staging_sites', $clones );
+			self::row( 'Database', __( 'Old staging copies', 'bismika' ), sprintf( 'Deleted for good: %s', implode( '; ', $copies ) ) );
+		}
+		if ( $kept ) {
+			self::row( 'Database', __( 'Staging copies kept', 'bismika' ), sprintf( 'Still installed, or no address to check; left alone: %s', implode( '; ', $kept ) ) );
 		}
 	}
 

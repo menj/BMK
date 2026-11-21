@@ -114,9 +114,16 @@ The new steps run in this order.
     of at most 100 words, using the seed's text where it has one, and lists
     any it could not shorten for the editor.
 
+17. **staging** deletes for good the tables of a WP Staging copy whose
+    folder no longer holds WordPress: on bismikaallahuma.org, the 115
+    `wpstg0_` tables of the July 2025 copy at /prometheus. A copy still
+    installed, or one with no address to check, is left alone and listed.
+    Take a database backup first: Undo cannot restore dropped tables.
+
 A site that ran an earlier version runs only the steps added since. Setup
-version 4: a site on version 3 runs `spam`, `absorbed`, `tag_case`,
-`revisions`, `dates` and `abstracts`.
+version 5: a site on version 4 runs `staging`; one on version 3 runs
+`spam`, `absorbed`, `tag_case`, `revisions`, `dates`, `abstracts` and
+`staging`.
 
 Undo in Appearance, Site Setup reverses every step except three: seeded
 content stays, the deleted spam stays deleted, and Yoast's data stays deleted. Everything else goes back

@@ -831,6 +831,17 @@ plus every Writer name (option `bismika_author_tags`, saved by step
 `bismika-dropcap`; notes in italics or bold, NB/Note/Editor/Update lines
 and lines under twelve words are passed over.
 
+## 9t. Old staging copies (3.0.1)
+
+Step `staging` (after `yoast`). Candidates: each prefix in WP Staging's
+`wpstg_staging_sites`, plus any `wpstgN_options` table. A prefix is
+dropped only when it is not the site's own, its options table says
+`wpstg_is_staging_site` = true, and its folder (the clone's
+`directoryName`, else the path of its `siteurl`) has no `wp-config.php`
+under ABSPATH. Only tables starting with that prefix go; the clone's entry
+leaves `wpstg_staging_sites` (journaled). Dropped tables are not
+journaled.
+
 ## 10. Reader guides
 
 - Tags `start-muslims` (12 articles) and `start-christians` (11 articles).
