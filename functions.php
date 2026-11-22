@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.21' );
+define( 'BISMIKA_VERSION', '3.0.22' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
