@@ -3,7 +3,7 @@
 Block child theme of Twenty Twenty-Five for
 [Bismika Allahuma: Muslim Responses to Anti-Islam Polemics](https://bismikaallahuma.org).
 
-Version 3.0.13. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
+Version 3.0.14. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
 or later; the built-in table of contents needs PHP 8.4. The folder name is
 `BMK`. Works with Rank Math (tested with 1.0.282), with or without a
 connected account.
@@ -23,7 +23,7 @@ connected account.
 
 | What | Where |
 |---|---|
-| DONATE link, footer text, editor card, book panel | Appearance, Theme Options |
+| DONATE, CONTRIBUTE and CONTACT links and colours, footer text, editor card, book panel | Appearance, Theme Options |
 | Colour scheme and text sizes | Theme Options, Colours & Type (or Editor, Styles) |
 | Section menu and footer menus | Appearance, Editor, Navigation |
 | Templates and template parts | Appearance, Editor, Templates |

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.13
+Stable tag: 3.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ with questions, Christians and the curious, and researchers.
 
 Every page is built from core blocks:
 
-* The original masthead and footer, with DONATE and the section menu.
+* The original masthead and footer, with DONATE, CONTRIBUTE and CONTACT and the section menu.
 * A home page that updates itself as articles are published: Opinions |
   Editorial hero, New Here? Start Here., Polemics, The Latest, Editor's
   Picks, Topic Index, Never Miss a Response, and the search and book
@@ -68,7 +68,7 @@ See docs/upgrading.md before upgrading from 2.x.
 
 Appearance, Theme Options:
 
-* General: DONATE link, seasonal icon, footer About text, copyright,
+* General: DONATE and CONTRIBUTE links (CONTACT uses the editor's contact link), seasonal icon, footer About text, copyright,
   the editor's card.
 * Homepage: article counts, subject categories, section titles and
   descriptions, the book panel.
@@ -132,6 +132,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.14 =
+The masthead gains CONTRIBUTE and CONTACT buttons below DONATE. Turn them off, or change their links and colours, in Theme Options (General; Colours). No Site Setup steps.
 
 = 3.0.13 =
 Site Setup publishes the new Op-Ed "Muslims Are Not Leaving Islam", with its featured image, four charts and tags, and adds a "Further reading" line to three related articles. Undo removes them.
@@ -232,6 +235,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.14 =
+* Added: CONTRIBUTE (green, pen) and CONTACT (blue, envelope) buttons stacked below DONATE in the masthead; side by side in the menu bar on tablets, icons beside DONATE on phones.
+* Added: a rollover for all three: the button lifts, its colour deepens and its icon nudges forward (no motion for readers who ask for less).
+* Added: Theme Options settings for the two buttons' links, colours and visibility.
 
 = 3.0.13 =
 * Added: a new Op-Ed, "Muslims Are Not Leaving Islam: What Pew's 2026 Data Really Say About Conversion", with four charts (one the featured image), four tables, 43 footnotes, nine tags and a Rank Math title, description and focus keywords.

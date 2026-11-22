@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.13. This file records how the theme is built and the decisions
+Version 3.0.14. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -240,7 +240,10 @@ rendered.
 All keys and defaults are in `bismika_option_fields()`; the screen has one
 tab per group, saved in one form. Groups:
 
-- General: `bismika_support_url` (DONATE), `bismika_seasonal_icon`,
+- General: `bismika_support_url` (DONATE), `bismika_masthead_more` (CONTRIBUTE
+  and CONTACT below DONATE, 3.0.14), `bismika_contribute_url` (empty: the
+  Contribute and Donate page; CONTACT uses `bismika_contact_url`),
+  `bismika_seasonal_icon`,
   `bismika_footer_description`, `bismika_copyright` (the site's name in it links
   home), `bismika_editor_name`, `bismika_editor_site`, `bismika_editor_text`
   (paragraphs split on a blank line), `bismika_contact_url`, `bismika_founded_year`
@@ -251,6 +254,7 @@ tab per group, saved in one form. Groups:
   `bismika_desc_{opinions,latest,picks}`, `bismika_picks_url`,
   `bismika_book_{on,title,subtitle,details,price,url,link2_label,link2_url,cover}`
 - Colours & Type: `bismika_color_scheme`, `bismika_color_{primary,dark,light_bg,text,donate}`,
+  `bismika_color_{contribute,contact}` (masthead buttons, any scheme, 3.0.14),
   `bismika_body_font_size`, `bismika_article_font_size`
 - Social: `bismika_social_{youtube,telegram,whatsapp,reddit,linkedin,facebook,twitter,threads,mastodon,pinterest}`
 - Articles: `bismika_show_related`, `bismika_related_count`, `bismika_show_post_nav`,

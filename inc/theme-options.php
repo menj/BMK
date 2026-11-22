@@ -80,6 +80,8 @@ function bismika_option_fields() {
 
 	/* General */
 	$f['bismika_support_url']        = array( 'general', __( 'Masthead and footer', 'bismika' ), 'url', __( 'DONATE button link', 'bismika' ), 'https://www.paypal.com/paypalme/menj', __( 'Leave empty to hide the DONATE buttons.', 'bismika' ) );
+	$f['bismika_masthead_more']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'checkbox', __( 'Show CONTRIBUTE and CONTACT below DONATE', 'bismika' ), 1, __( 'Stacked in the masthead on wide screens, side by side in the menu bar on smaller ones.', 'bismika' ) );
+	$f['bismika_contribute_url']     = array( 'general', __( 'Masthead and footer', 'bismika' ), 'url', __( 'CONTRIBUTE button link', 'bismika' ), '', __( 'Leave empty to use the Contribute and Donate page. CONTACT uses the “Write to the Editor” link below.', 'bismika' ) );
 	$f['bismika_seasonal_icon']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'select', __( 'Seasonal icon beside the site name', 'bismika' ), '', '', array( '' => __( 'None', 'bismika' ), 'ramadan' => __( 'Ramadan lantern', 'bismika' ), 'eid-fitri' => __( 'Eid al-Fitr', 'bismika' ), 'hijri' => __( 'Hijri New Year', 'bismika' ) ) );
 	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses To Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi and Robert Spencer, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
 	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; Muslim Responses To Anti-Islam Polemics, all rights reserved.', '' );
@@ -129,6 +131,8 @@ function bismika_option_fields() {
 	$f['bismika_color_light_bg']    = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'Light band', 'bismika' ), '#f0f3f9', '' );
 	$f['bismika_color_text']        = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'Muted text', 'bismika' ), '#4a5570', '' );
 	$f['bismika_color_donate']      = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'DONATE button', 'bismika' ), '#c62828', '' );
+	$f['bismika_color_contribute']  = array( 'colours', __( 'Masthead buttons', 'bismika' ), 'color', __( 'CONTRIBUTE button', 'bismika' ), '#2e7d32', __( 'DONATE takes the scheme’s red (or the custom one above).', 'bismika' ) );
+	$f['bismika_color_contact']     = array( 'colours', __( 'Masthead buttons', 'bismika' ), 'color', __( 'CONTACT button', 'bismika' ), '#1565c0', '' );
 	$f['bismika_body_font_size']    = array( 'colours', __( 'Type', 'bismika' ), 'number', __( 'Body text size (px)', 'bismika' ), 18, '', array( 15, 22 ) );
 	$f['bismika_article_font_size'] = array( 'colours', __( 'Type', 'bismika' ), 'number', __( 'Article text size (px)', 'bismika' ), 20, '', array( 16, 24 ) );
 

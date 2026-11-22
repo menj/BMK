@@ -62,6 +62,10 @@ function bismika_enqueue_assets() {
 	$body    = (int) bismika_opt( 'bismika_body_font_size' );
 	$article = (int) bismika_opt( 'bismika_article_font_size' );
 	wp_add_inline_style( 'bismika-base', sprintf( ':root{--bismika-body-size:%dpx;--bismika-article-size:%dpx}', max( 15, min( 22, $body ) ), max( 16, min( 24, $article ) ) ) );
+	/* Masthead buttons (3.0.14): CONTRIBUTE and CONTACT colours from Theme Options, Colours. */
+	$contribute = sanitize_hex_color( (string) bismika_opt( 'bismika_color_contribute' ) );
+	$contact    = sanitize_hex_color( (string) bismika_opt( 'bismika_color_contact' ) );
+	wp_add_inline_style( 'bismika-base', ':root{--bm-contribute:' . ( $contribute ? $contribute : '#2e7d32' ) . ';--bm-contact:' . ( $contact ? $contact : '#1565c0' ) . '}' );
 
 	wp_enqueue_script( 'bismika-theme', BISMIKA_URI . '/assets/js/theme.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
