@@ -27,6 +27,7 @@ echo bismika_article_cell( __( 'Written by', 'bismika' ), '<!-- wp:post-author-n
 echo bismika_article_cell( __( 'Published', 'bismika' ), '<!-- wp:post-date {"className":"bismika-metabar__value"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput
 echo bismika_article_cell( __( 'Updated', 'bismika' ), '<!-- wp:post-date {"displayType":"modified","className":"bismika-metabar__value"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput
 echo bismika_article_cell( __( 'Reading time', 'bismika' ), bismika_p_reading( 'bismika-metabar__value' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+echo bismika_article_cell( __( 'Share', 'bismika' ), '<!-- wp:shortcode -->[bismika_share]<!-- /wp:shortcode -->' ); // phpcs:ignore WordPress.Security.EscapeOutput -- 3.0.6
 ?>
 </div>
 <!-- /wp:group -->

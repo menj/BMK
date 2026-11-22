@@ -140,7 +140,7 @@ BMK/
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
   assets/images/       bg-site.avif, logo-header.avif, logo-circle-white.webp, logo-circle-navy.webp,
-                       site-icon.png, book-cover.webp, editor-portrait.webp, placeholder.svg,
+                       site-icon.png (the endmark), logo-512.png (the emblem), favicon.svg, book-cover.webp, editor-portrait.webp, placeholder.svg,
                        closing-mark.svg, motifs/, seasonal/
   media/images/        article images by subject, WebP plus AVIF; copied to uploads/images/ by
                        Site Setup (section 9e); media/documents/ the PDFs
@@ -1132,6 +1132,26 @@ plugin applies), and turning on the private sign-in address.
 Residual risk: administrators with `unfiltered_html` can still add any
 script, as WordPress intends; the citation counter can be inflated by a
 visitor who varies address and browser, which affects only statistics.
+
+## 9z. The reading page (3.0.6)
+
+`inc/article.php`: `render_block_core/post-title` splits "Title: Subtitle"
+into `.bismika-title__main` / `.bismika-title__sub` (option
+`bismika_title_split`; cards via body class `bismika-split-cards`).
+`render_block_core/post-content` wraps the article text in
+`.bismika-reading` (option `bismika_reading_column`) and, with
+`bismika_toc_rail`, puts a copy of the WP TOC nav in `aside.bismika-rail`
+(IDs suffixed `-rail`, schema attributes removed); CSS shows the rail at
+1,240px and up and hides the inline table there. `[bismika_share]` in the
+metadata bar (pattern article-head) prints the share links; shortcode
+blocks inside patterns are run at render (`render_block_core/shortcode`).
+The diamond drop cap wraps the first letter in `.bismika-dropcap__letter`
+(inc/blocks.php, option `bismika_dropcap_style`).
+
+Site icon: step `site_icon` sideloads assets/images/site-icon.png (the
+endmark) and marks it `_bismika_icon = endmark`; inc/closing-mark.php adds
+assets/images/favicon.svg and the PNG apple-touch icon while that icon is
+in place (option `bismika_endmark_icon`).
 
 ## 10. Reader guides
 

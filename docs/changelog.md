@@ -6,6 +6,39 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.6] - Reading page, endmark icon - 2026-11-22
+
+Features taken from the Hashiya and Renovatio journals, fitted to the
+existing design.
+
+### Added
+
+- **Reading column** (`inc/article.php`, `assets/css/article.css`): the
+  article text runs in a column of about 760 pixels instead of the full
+  1,360. From 1,240 pixels wide the table of contents sits beside it in a
+  framed box that stays in view, with the section being read marked by a
+  gold diamond (`assets/js/article.js`). Narrower screens keep the table in
+  the text.
+- **Subtitles**: a title written "Title: Subtitle" shows the subtitle on its
+  own line in a lighter face, in the article header and on cards. Titles
+  are not changed; colons inside quotations and verse numbers are left.
+- **Share links** in the metadata bar: copy link, X, Facebook, WhatsApp,
+  email. Plain links, no third-party scripts.
+- **Diamond drop cap**: the first letter in a gold diamond frame (Theme
+  Options can set it back to plain).
+- **Notes as references**: a serif heading, no rules between notes, and two
+  columns on wide screens when there are six notes or more.
+- Theme Options, Articles, Reading: a switch for each of these.
+
+### Changed
+
+- **The endmark is the site icon.** Site Setup step `site_icon` sets the
+  Bismika seal as the browser-tab and home-screen icon (undoable), and the
+  page head adds a drawn SVG favicon that lightens in dark browser themes.
+  Theme Options, General, Site icon switches it off to keep an icon of your
+  own. The circle emblem stays the organisation logo in structured data
+  and link previews (`assets/images/logo-512.png`). Setup version 12.
+
 ## [3.0.5] - One spelling for al Faruqi - 2026-11-22
 
 ### Fixed

@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1711,6 +1711,39 @@ class Bismika_Setup {
 		}
 	}
 
+	/**
+	 * 3.0.6: the site icon is the endmark, the Bismika seal that closes every
+	 * article (assets/images/site-icon.png). Replaces the icon set by an
+	 * earlier setup or carried over from the old site; Undo puts it back.
+	 * Switched off in Theme Options (General, Site icon) to keep an icon of
+	 * your own.
+	 */
+	private static function site_icon() {
+		if ( ! bismika_opt( 'bismika_endmark_icon' ) ) {
+			return;
+		}
+		$current = (int) get_option( 'site_icon' );
+		if ( $current && 'endmark' === get_post_meta( $current, '_bismika_icon', true ) ) {
+			return;
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$tmp = wp_tempnam( 'bismika-endmark.png' );
+		if ( ! $tmp || ! copy( BISMIKA_DIR . '/assets/images/site-icon.png', $tmp ) ) {
+			return;
+		}
+		$att = media_handle_sideload( array( 'name' => 'bismika-endmark.png', 'tmp_name' => $tmp ), 0, 'Bismika Allahuma' );
+		if ( is_wp_error( $att ) ) {
+			return;
+		}
+		self::$journal->created_post( $att );
+		update_post_meta( $att, '_bismika_icon', 'endmark' );
+		self::$journal->record_option( 'site_icon' );
+		update_option( 'site_icon', $att );
+		self::row( 'Settings', __( 'Site icon', 'bismika' ), 'set to the endmark, the Bismika seal' );
+	}
+
 	private static function images() {
 		if ( ! class_exists( 'Bismika_Images' ) ) {
 			return;
@@ -1875,22 +1908,6 @@ class Bismika_Setup {
 			}
 		}
 		self::row( 'Settings', __( 'Comments', 'bismika' ), 'threaded replies five deep, fifty per page, oldest first' );
-
-		if ( ! (int) get_option( 'site_icon' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			require_once ABSPATH . 'wp-admin/includes/media.php';
-			require_once ABSPATH . 'wp-admin/includes/image.php';
-			$tmp = wp_tempnam( 'bismika-site-icon.png' );
-			if ( $tmp && copy( BISMIKA_DIR . '/assets/images/site-icon.png', $tmp ) ) {
-				$att = media_handle_sideload( array( 'name' => 'bismika-site-icon.png', 'tmp_name' => $tmp ), 0, 'Bismika Allahuma' );
-				if ( ! is_wp_error( $att ) ) {
-					self::$journal->created_post( $att );
-					self::$journal->record_option( 'site_icon' );
-					update_option( 'site_icon', $att );
-					self::row( 'Settings', __( 'Site icon', 'bismika' ), 'set to the circle logo' );
-				}
-			}
-		}
 
 		$sticky = (array) get_option( 'sticky_posts', array() );
 		$added  = 0;
