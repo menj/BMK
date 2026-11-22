@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.9] - Card colophon - 2026-11-22
+
+### Changed
+
+- **The foot of every article card** (base.css) was a grey line,
+  "Writer, 14 min read". It is now a colophon: a hairline that opens with
+  the gold eight-point star of the section rules, the writer in navy small
+  capitals on the left (cut short with an ellipsis if long), the reading
+  time with a clock on the right. The same on the home page's Latest,
+  Latest Articles under each article, archives and search.
+
+### Fixed
+
+- A colon inside quotation marks split a title into a subtitle ("Ali
+  Sina’s “Understanding Muhammad: A Psychobiography”"); WordPress writes the
+  marks as HTML entities, which the check now reads.
+
 ## [3.0.8] - al Faruqi's years - 2026-11-22
 
 ### Changed
