@@ -34,6 +34,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Dates on cards**: every card's foot line shows the publication date
   beside the reading time ("22 Nov 2026 · 10 min read"); archive cards and
   Editor's Picks too.
+- **Editor's Picks is dynamic** (`bismika_picks_ids()` in inc/blocks.php):
+  drawn from the sticky posts and the Start here articles (about 30 on
+  the live site), shuffled on each visit, never repeating an article shown
+  elsewhere on the page; the Start Here paths and the Topic Index take part
+  in the same no-repeat rule. Theme Options, Homepage: `bismika_picks_pool`
+  (sticky and Start here, or sticky only) and `bismika_picks_order`
+  (random, or newest first).
+- **The footer bar carries all three buttons**: DONATE, CONTRIBUTE and
+  CONTACT in the masthead's colours, from one shared list
+  (`bismika_action_links()`), so the two never differ.
 - **Titles hover, subtitles do not** (base.css): on every card, row, list
   and pick, hovering a "Title: Subtitle" link colours and underlines the
   title only; the subtitle keeps its colour and takes no underline.

@@ -184,7 +184,9 @@ phone below 700px. Content width 1360px with 16px to 40px side padding.
 5. Polemics: panel with heading and newest rebuttal; a list of seven
 6. The Latest: six cards, excluding articles shown in 3 and 5
 7. Ad slot: home
-8. Editor's Picks: sticky posts on the navy band
+8. Editor's Picks: sticky posts and the Start here articles, shuffled on each
+   visit (3.0.16; Homepage options `bismika_picks_pool`, `bismika_picks_order`),
+   on the navy band
 9. Ad slot: home
 9a. Watch: a carousel of the newest videos with arrows at its edges; cards
     play in an overlay; hidden while there are no videos (3.0.1)

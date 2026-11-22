@@ -124,6 +124,19 @@
 .bismika-footer__donate:hover,
 .bismika-footer__donate:focus-visible { background: #a61f1f; color: #fff; }
 .bismika-footer__donate .bismika-icon { width: 16px; height: 16px; }
+/* CONTRIBUTE and CONTACT beside DONATE, in the masthead's colours (3.0.16). */
+.bismika-footer__action { --bm-btn: var(--bm-red, #c62828); background: var(--bm-btn); transition: background-color .15s ease, transform .15s ease; }
+.bismika-footer__action--contribute { --bm-btn: var(--bm-contribute, #2e7d32); }
+.bismika-footer__action--contact { --bm-btn: var(--bm-contact, #1565c0); }
+.bismika-footer__action:hover,
+.bismika-footer__action:focus-visible { background: color-mix(in srgb, var(--bm-btn) 82%, #000); color: #fff; transform: translateY(-1px); }
+.bismika-footer__action .bismika-icon { transition: transform .15s ease; }
+.bismika-footer__action:hover .bismika-icon { transform: translateX(2px) rotate(-8deg); }
+@media (max-width: 699px) {
+	.bismika-footer__actions { flex-wrap: wrap; justify-content: center; }
+	.bismika-footer__action { height: 34px; padding: 0 13px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .bismika-footer__action, .bismika-footer__action .bismika-icon { transition: none; transform: none !important; } }
 
 .bismika-totop {
 	display: inline-flex;

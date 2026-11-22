@@ -118,6 +118,32 @@ function bismika_p_title( $level = 3, $class = 'bismika-card__title' ) {
 }
 
 /** Excerpt. */
+/**
+ * DONATE, CONTRIBUTE and CONTACT, for the masthead and the footer
+ * (3.0.14; shared from 3.0.16). Each: label, address, icon, class.
+ *
+ * @return array[]
+ */
+function bismika_action_links() {
+	$out    = array();
+	$donate = (string) bismika_opt( 'bismika_support_url' );
+	if ( '' !== $donate ) {
+		$out[] = array( __( 'Donate', 'bismika' ), $donate, 'donate', 'bismika-donate' );
+	}
+	if ( bismika_opt( 'bismika_masthead_more' ) ) {
+		$contribute = (string) bismika_opt( 'bismika_contribute_url' );
+		if ( '' === $contribute ) {
+			$contribute = bismika_page_url( 'contribute-and-donate' );
+		}
+		if ( '' === $contribute ) {
+			$contribute = bismika_contact_url();
+		}
+		$out[] = array( __( 'Contribute', 'bismika' ), $contribute, 'contribute', 'bismika-action--contribute' );
+		$out[] = array( __( 'Contact', 'bismika' ), bismika_contact_url(), 'contact', 'bismika-action--contact' );
+	}
+	return $out;
+}
+
 /** Longest excerpt on a card, in characters, "Read on" included (3.0.16). */
 const BISMIKA_EXCERPT_CHARS = 150;
 

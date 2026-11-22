@@ -13,21 +13,7 @@ $donate   = (string) bismika_opt( 'bismika_support_url' );
 $seasonal = (string) bismika_opt( 'bismika_seasonal_icon' );
 
 /* DONATE, then CONTRIBUTE and CONTACT (3.0.14): label, link, icon, class. */
-$actions = array();
-if ( $donate ) {
-	$actions[] = array( __( 'Donate', 'bismika' ), $donate, 'donate', 'bismika-donate' );
-}
-if ( bismika_opt( 'bismika_masthead_more' ) ) {
-	$contribute = (string) bismika_opt( 'bismika_contribute_url' );
-	if ( '' === $contribute ) {
-		$contribute = bismika_page_url( 'contribute-and-donate' );
-	}
-	if ( '' === $contribute ) {
-		$contribute = bismika_contact_url();
-	}
-	$actions[] = array( __( 'Contribute', 'bismika' ), $contribute, 'contribute', 'bismika-action--contribute' );
-	$actions[] = array( __( 'Contact', 'bismika' ), bismika_contact_url(), 'contact', 'bismika-action--contact' );
-}
+$actions = bismika_action_links();
 ?>
 <!-- wp:group {"tagName":"div","className":"bismika-masthead","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-masthead">
