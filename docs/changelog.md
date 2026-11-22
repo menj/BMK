@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.4] - Start here paths - 2026-11-22
+
+### Fixed
+
+- **Empty space in "New here? Start here."**: each reader path now follows
+  its two articles with links to its reply indexes (Qur'an errors, Bible
+  contradictions, missionary deception, critics, book reviews); the
+  path rows are tightened to one line height.
+- **"Video Replies from The Muslim Apologist" linked to the website**; it
+  now links to the YouTube channel.
+
 ## [3.0.3] - Security audit - 2026-11-22
 
 ### Security

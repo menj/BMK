@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.3
+Stable tag: 3.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.4 =
+Home page only: the "New here? Start here." cards list each path's reply indexes, so they no longer stand half empty.
+
 = 3.0.3 =
 Security release. If the site is still on 3.0.1, this also carries everything in 3.0.2: back up first and see docs/upgrading.md. Additional head code in Theme Options can now be changed only by administrators allowed to post unfiltered HTML.
 
@@ -208,6 +211,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.4 =
+* Fixed: the reader paths in "New here? Start here." follow their articles with links to the reply indexes; rows tightened.
+* Fixed: "Video Replies from The Muslim Apologist" links to the YouTube channel.
 
 = 3.0.3 =
 * Security: Additional head code (Theme Options, Advanced) can be changed only by users with the unfiltered_html capability; others see it read-only.
