@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.4
+Stable tag: 3.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.5 =
+No setup needed. Pages show the scholar's name as Isma’il Raji al Faruqi wherever the archive spells it otherwise.
+
 = 3.0.4 =
 Home page only: the "New here? Start here." cards list each path's reply indexes, so they no longer stand half empty.
 
@@ -211,6 +214,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.5 =
+* Fixed: the name is shown as Isma’il Raji al Faruqi (not Isma'il Ragi A. al Faruqi, al-Faruqi or other spellings) in articles, footnotes, titles, bylines, tags, citations and SEO text.
 
 = 3.0.4 =
 * Fixed: the reader paths in "New here? Start here." follow their articles with links to the reply indexes; rows tightened.
