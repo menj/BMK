@@ -47,13 +47,20 @@ if ( bismika_opt( 'bismika_masthead_more' ) ) {
 <?php endif; ?>
 </div>
 <!-- /wp:group -->
+<?php if ( $actions ) : ?>
+<!-- wp:buttons {"className":"bismika-actions bismika-actions--band"} --><div class="wp-block-buttons bismika-actions bismika-actions--band">
+<?php foreach ( $actions as $a ) : ?>
+<!-- wp:button {"className":"bismika-action <?php echo esc_attr( $a[3] ); ?>"} --><div class="wp-block-button bismika-action <?php echo esc_attr( $a[3] ); ?>"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $a[1] ); ?>"<?php echo 'donate' === $a[2] ? ' rel="noopener"' : ''; ?>><span class="bismika-action__label"><?php echo esc_html( $a[0] ); ?></span><?php echo bismika_icon( $a[2], 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></div><!-- /wp:button -->
+<?php endforeach; ?>
+</div><!-- /wp:buttons -->
+<?php endif; ?>
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"tagName":"nav","className":"bismika-navband","ariaLabel":"<?php esc_attr_e( 'Sections', 'bismika' ); ?>","layout":{"type":"default"}} -->
 <nav class="wp-block-group bismika-navband" aria-label="<?php esc_attr_e( 'Sections', 'bismika' ); ?>">
 <!-- wp:navigation <?php echo bismika_nav_attrs( 'primary', array( 'className' => 'bismika-nav-primary', 'overlayMenu' => 'mobile', 'overlayBackgroundColor' => 'bismika-dark', 'overlayTextColor' => 'bismika-white', 'hasIcon' => true, 'icon' => 'menu', 'layout' => array( 'type' => 'flex', 'justifyContent' => 'center', 'flexWrap' => 'nowrap' ), 'ariaLabel' => __( 'Sections', 'bismika' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> /-->
 <?php if ( $actions ) : ?>
-<!-- wp:buttons {"className":"bismika-donate-wrap bismika-actions"} --><div class="wp-block-buttons bismika-donate-wrap bismika-actions">
+<!-- wp:buttons {"className":"bismika-donate-wrap bismika-actions bismika-actions--bar"} --><div class="wp-block-buttons bismika-donate-wrap bismika-actions bismika-actions--bar">
 <?php foreach ( $actions as $a ) : ?>
 <!-- wp:button {"className":"bismika-action <?php echo esc_attr( $a[3] ); ?>"} --><div class="wp-block-button bismika-action <?php echo esc_attr( $a[3] ); ?>"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $a[1] ); ?>"<?php echo 'donate' === $a[2] ? ' rel="noopener"' : ''; ?>><span class="bismika-action__label"><?php echo esc_html( $a[0] ); ?></span><?php echo bismika_icon( $a[2], 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></div><!-- /wp:button -->
 <?php endforeach; ?>

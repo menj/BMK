@@ -34,6 +34,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   `_bismika_frame` on the attachment and applied wherever the picture is
   drawn (`bismika_frame_style()`), so a portrait on a flat background shows
   whole and centred in the wide frames instead of being cut.
+- **The masthead as one centred group** (`assets/css/header.css`,
+  `patterns/masthead.php`): from 1100px the logo, the title and the
+  DONATE / CONTRIBUTE / CONTACT stack sit together, the title on the page
+  centre and the logo and buttons the same distance either side (28 to
+  52px), instead of the logo and buttons pinned to the far edges. The
+  buttons are drawn in the band on wide screens and in the menu bar below
+  1100px.
 - **Print or save as PDF** button in the article's share bar: it opens
   the browser's print dialog with the journal layout, where every major
   browser offers Save as PDF. Print rules adapted from Hartija and
