@@ -403,6 +403,32 @@ Styles: `assets/css/scripts.css` (fonts `noto-serif-hebrew-*`,
 `gentium-plus-greek-*`). Rebuild the map with the converter and
 `export.py` in the build workspace.
 
+## 9e-ii. Featured photographs (3.0.2)
+
+`inc/data/featured-images.json`, keyed by article slug: `file` (uploads-relative,
+`images/{subject}/{slug}-photo.webp`, AVIF beside it where smaller), `title`,
+`alt`, `credit` ("Photo by {name} on Pexels|Pixabay"), `creator`, `source` (the
+photo's page), `license` (the Pexels or Pixabay licence page), `width`,
+`height`, `photo_id`. 232 entries, one for every published article the seed of
+20 November 2026 left without a featured image (the Death of Muhammad keeps
+its own, below). The files ship in `media/images/`, 1280 px wide.
+
+Site Setup step `featured` runs `featured_photographs()` after the Death of
+Muhammad swap: it copies files the uploads folder lacks
+(`Bismika_Images::install_files()`), creates one library record per file with
+the caption set to the credit and the meta `_bismika_credit`,
+`_bismika_creator`, `_bismika_source` and `_bismika_license` (read by
+`inc/schema.php` for the ImageObject), queues the sizes, and sets the record
+as the featured image of an article that has none. An article with a featured
+image, chosen by an editor or by an earlier step, is skipped. Journaled:
+records as `post_created`, `_thumbnail_id` as meta. Setup version 10;
+`BISMIKA_SETUP_ADDED['9']` is `featured`.
+
+Choosing the photographs: places, objects, manuscripts, architecture and
+landscapes. No picture of a prophet, no devotional figure (crucifix, icon,
+statue, a re-enactment of Jesus), nothing immodest, no alcohol. Replace an
+entry by changing its record here and its file; the step only fills gaps.
+
 ## 9f. Structured data (3.0.1)
 
 `inc/schema.php`. `bismika_schema_build()` returns nodes keyed by role

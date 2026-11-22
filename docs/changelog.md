@@ -6,6 +6,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.2] - Featured photographs - 2026-11-22
+
+### Added
+
+- **A photograph for every article that had none** (Site Setup step
+  `featured`, `inc/data/featured-images.json`, `media/images/`). 232
+  articles opened with the logo panel. Each now has a photograph from
+  Pexels (199) or Pixabay (33), chosen for its subject: manuscripts,
+  places, buildings, objects and landscapes. None shows a prophet or a
+  devotional figure. Each record carries its credit, photographer, source
+  page and licence, which the caption and the ImageObject show. An article
+  whose featured image an editor set keeps it. Undo removes the records
+  and the links.
+
+### Changed
+
+- Site Setup version 10. A site at version 9 runs the `featured` step
+  alone.
+
+---
+
 ## [3.0.1] - Restored content, images, structured data and built-in features - 2026-11-21
 
 ### Added

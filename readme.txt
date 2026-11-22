@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.2 =
+Site Setup gives the 232 articles that showed only the logo a photograph from Pexels or Pixabay, with its credit and licence. An image an editor chose is kept. Undo removes the new images. See docs/upgrading.md.
+
 = 3.0.1 =
 Clean an infected server first (SECURITY.md), back up, and update WP Perf Shield to 1.4.165 before the theme. Site Setup restores missing content, removes 2026 spam, takes over from the citation, justification and closing-mark plugins, and moves the images to WebP and AVIF; Undo reverses all but the restored content and the deleted spam. The table of contents needs PHP 8.4. See docs/upgrading.md.
 
@@ -179,6 +182,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.2 =
+* Featured photographs for the 232 articles that had none, from Pexels and Pixabay, each credited with its photographer, source and licence.
 
 = 3.0.1 =
 * Content seed: the site's articles, pages, subjects, tags, image records, comments and menus as JSON; Site Setup imports only what the site lacks, then removes the seed.

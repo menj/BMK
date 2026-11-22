@@ -2,6 +2,23 @@
 
 ---
 
+## Upgrading from 3.0.1 to 3.0.2
+
+1. Back up the database.
+2. Upload `BMK-3.0.2.zip` with "Replace current with uploaded".
+3. Open the Dashboard as an administrator. Site Setup runs the `featured`
+   step once: it copies the 232 new photographs into `uploads/images/`,
+   adds them to the Media Library with their credits and sets each as the
+   featured image of its article, where the article has none. Their
+   smaller sizes are made in the background, five a minute.
+4. To change one, set another featured image on the article. Site Setup
+   never replaces an image that is already there.
+
+Undo in Appearance, Site Setup removes the new library records and the
+featured-image links.
+
+---
+
 ## Upgrading from 3.0.0 to 3.0.1
 
 ### Before you upload

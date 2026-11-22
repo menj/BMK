@@ -1112,6 +1112,80 @@ class Bismika_Setup {
 			set_post_thumbnail( $post, $att );
 			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%s: now the calligraphy of the Prophet’s name', get_the_title( $post ) ) );
 		}
+		self::featured_photographs();
+	}
+
+	/**
+	 * 3.0.2: a photograph for every article that had none
+	 * (inc/data/featured-images.json, keyed by article slug). Each file ships
+	 * under media/images/{subject}/, is added to the library once with its
+	 * credit, creator, source and licence, and becomes the featured image of
+	 * an article that still has none. An image an editor chose is never
+	 * replaced. Journaled.
+	 */
+	private static function featured_photographs() {
+		$path = BISMIKA_DIR . '/inc/data/featured-images.json';
+		$data = file_exists( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $data ) || ! $data || ! class_exists( 'Bismika_Images' ) ) {
+			return;
+		}
+		$files = is_dir( Bismika_Images::source_dir() ) ? Bismika_Images::install_files() : array( 'copied' => 0, 'failed' => 0 );
+		$base  = trailingslashit( wp_get_upload_dir()['basedir'] );
+		$queue = (array) get_option( Bismika_Images::QUEUE, array() );
+		$added = 0;
+		$set   = 0;
+		foreach ( $data as $slug => $img ) {
+			$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
+			if ( ! $post || has_post_thumbnail( $post ) || empty( $img['file'] ) ) {
+				continue;
+			}
+			$att = Bismika_Images::attachment_for( $img['file'] );
+			if ( ! $att && file_exists( $base . $img['file'] ) ) {
+				$att = wp_insert_attachment(
+					wp_slash( array(
+						'post_title'     => (string) $img['title'],
+						'post_name'      => sanitize_title( $slug . '-featured' ),
+						'post_excerpt'   => (string) $img['credit'],
+						'post_mime_type' => 'image/webp',
+						'post_status'    => 'inherit',
+						'guid'           => Bismika_Images::url( $img['file'] ),
+					) ),
+					false,
+					$post->ID,
+					true
+				);
+				if ( is_wp_error( $att ) ) {
+					continue;
+				}
+				$att = (int) $att;
+				self::$journal->created_post( $att );
+				update_post_meta( $att, '_wp_attached_file', $img['file'] );
+				update_post_meta( $att, '_wp_attachment_metadata', array( 'width' => (int) $img['width'], 'height' => (int) $img['height'], 'file' => $img['file'], 'sizes' => array(), 'image_meta' => array() ) );
+				update_post_meta( $att, '_wp_attachment_image_alt', wp_slash( (string) $img['alt'] ) );
+				foreach ( array( 'credit', 'creator', 'source', 'license' ) as $k ) {
+					update_post_meta( $att, '_bismika_' . $k, wp_slash( (string) ( $img[ $k ] ?? '' ) ) );
+				}
+				$queue[ $att ] = $att;
+				$added++;
+			}
+			if ( $att ) {
+				self::$journal->record_meta( $post->ID, '_thumbnail_id' );
+				set_post_thumbnail( $post, $att );
+				$set++;
+			}
+		}
+		if ( $queue ) {
+			update_option( Bismika_Images::QUEUE, $queue, false );
+			if ( ! wp_next_scheduled( Bismika_Images::HOOK ) ) {
+				wp_schedule_event( time() + 30, 'bismika_minute', Bismika_Images::HOOK );
+			}
+		}
+		if ( $set ) {
+			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%d articles that showed only the logo now open with a photograph (%d added to the library, each with its credit and licence)', $set, $added ) );
+		}
+		if ( $files['copied'] && ! $files['failed'] ) {
+			Bismika_Images::remove_source();
+		}
 	}
 
 	/**
