@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.21
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 20 publishes "Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?" with its picture, writer and links from four related articles), and clear any page cache.
+
 ## Upgrading to 3.0.20
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 19 updates the Contact page and the Privacy Policy), and clear any page cache.

@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '19';
+const BISMIKA_SETUP_VERSION = '20';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -31,11 +31,12 @@ const BISMIKA_SETUP_ADDED = array(
 	'11' => array( 'site_icon', 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages' ),
 	'12' => array( 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages' ),
 	'13' => array( 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages' ),
-	'14' => array( 'featured', 'writers', 'contribute_form', 'contact_pages' ),
-	'15' => array( 'featured', 'contact_pages' ),
-	'16' => array( 'featured', 'writers', 'contact_pages' ),
-	'17' => array( 'stored_templates', 'writers', 'contact_pages' ),
-	'18' => array( 'contact_pages' ),
+	'14' => array( 'featured', 'writers', 'contribute_form', 'contact_pages', 'articles' ),
+	'15' => array( 'featured', 'contact_pages', 'articles', 'writers' ),
+	'16' => array( 'featured', 'writers', 'contact_pages', 'articles' ),
+	'17' => array( 'stored_templates', 'writers', 'contact_pages', 'articles' ),
+	'18' => array( 'contact_pages', 'articles', 'writers' ),
+	'19' => array( 'articles', 'writers' ),
 	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects' ),
 );
 
