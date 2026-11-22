@@ -6,7 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.17] - Google preferred source, Trending topics on one row - 2026-11-22
+## [3.0.18] - Preferred source in the share bar - 2026-11-22
+
+### Added
+
+- **A "Google" chip in each article's share bar**, under the title: the
+  gold star icon and one word, in the share buttons' round outline, turning
+  accent on hover. It opens the same "Add as a preferred source" flow as the
+  panel after the article; its tooltip and screen-reader label say "Add
+  Bismika Allahuma as a preferred source on Google". Left out of print.
+  Theme Options, General, Google preferred source (`bismika_gps_share`).
+
+### Fixed
+
+- The share bar's buttons are all the same size (the links were 2px larger
+  than the copy and print buttons).
+
+ - Google preferred source, Trending topics on one row - 2026-11-22
 
 ### Added
 

@@ -132,6 +132,10 @@ add_shortcode( 'bismika_share', static function () {
 	}
 	/* Print, or Save as PDF from the browser's print dialog, in the journal layout (3.0.15). */
 	$out .= '<button type="button" class="bismika-share__btn bismika-share__print" data-bismika-print aria-label="' . esc_attr__( 'Print or save as PDF', 'bismika' ) . '" title="' . esc_attr__( 'Print or save as PDF', 'bismika' ) . '">' . bismika_share_icon( 'print' ) . '</button>';
+	/* Add as a preferred source on Google: the icon and one word (3.0.18, inc/preferred-source.php). */
+	if ( is_singular( 'post' ) && function_exists( 'bismika_gps_on' ) && bismika_gps_on( 'share' ) ) {
+		$out .= bismika_gps_chip();
+	}
 	return $out . '</span>';
 } );
 

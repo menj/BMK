@@ -88,6 +88,7 @@ function bismika_option_fields() {
 	$f['bismika_editor_name']        = array( 'general', __( 'The editor', 'bismika' ), 'text', __( 'Editor’s name', 'bismika' ), 'Mohd Elfie Nieshaem Juferi', __( 'Shown on the home page editor card.', 'bismika' ) );
 	$gp = __( 'Google preferred source', 'bismika' );
 	$f['bismika_gps_on']      = array( 'general', $gp, 'checkbox', __( 'Invite readers to add the site as a preferred source on Google', 'bismika' ), 1, __( 'Readers who choose the site see more of its articles in Google’s Top Stories, AI Mode and AI Overviews. The site must be listed in Google’s source preferences tool: search for it at google.com/preferences/source.', 'bismika' ) );
+	$f['bismika_gps_share']   = array( 'general', $gp, 'checkbox', __( 'In the share bar under each article’s title (the star icon and “Google”)', 'bismika' ), 1, '' );
 	$f['bismika_gps_article'] = array( 'general', $gp, 'checkbox', __( 'After each article', 'bismika' ), 1, '' );
 	$f['bismika_gps_home']    = array( 'general', $gp, 'checkbox', __( 'In the home page’s Never Miss a Response section', 'bismika' ), 1, '' );
 	$f['bismika_gps_theme']   = array( 'general', $gp, 'select', __( 'Google’s dialog', 'bismika' ), 'light', __( 'Google’s library loads only when a reader points at or focuses the button.', 'bismika' ), array( 'light' => __( 'Light', 'bismika' ), 'dark' => __( 'Dark', 'bismika' ) ) );
