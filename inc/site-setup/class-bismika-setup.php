@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1527,6 +1527,97 @@ class Bismika_Setup {
 			$done = '; the Sitemap page uses its shortcode';
 		}
 		self::row( 'Rank Math', __( 'HTML sitemap', 'bismika' ), ( $changed ? 'Switched on: articles, pages, videos and subjects, A to Z with dates' : 'Already set as the theme expects' ) . $done );
+	}
+
+	/**
+	 * 3.0.2: links to sites that moved (inc/data/domains.json), rewritten
+	 * everywhere the site stores them: article and page text and excerpts,
+	 * custom fields (menu links included), subject and tag fields, comments
+	 * and commenters' websites, and Theme Options. Every form of the old
+	 * address (http or https, with or without www) becomes the new one;
+	 * paths after it are kept. Serialised values are rewritten value by
+	 * value. Journaled.
+	 */
+	private static function domains() {
+		$file = BISMIKA_DIR . '/inc/data/domains.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['moves'] ) ) {
+			return;
+		}
+		global $wpdb;
+		foreach ( $data['moves'] as $move ) {
+			$from = strtolower( trim( (string) $move['from'] ) );
+			$to   = untrailingslashit( esc_url_raw( (string) $move['to'] ) );
+			if ( '' === $from || '' === $to ) {
+				continue;
+			}
+			$re   = '~(?:https?:)?//(?:www\.)?' . preg_quote( $from, '~' ) . '(?=[/?#"\'\s<)\]]|$)~i';
+			$swap = static function ( $value ) use ( $re, $to, &$swap ) {
+				if ( is_string( $value ) ) {
+					return preg_replace( $re, $to, $value );
+				}
+				if ( is_array( $value ) ) {
+					return array_map( $swap, $value );
+				}
+				return $value;
+			};
+			$like = '%' . $wpdb->esc_like( $from ) . '%';
+			$n    = array( 'posts' => 0, 'meta' => 0, 'terms' => 0, 'comments' => 0, 'options' => 0 );
+
+			foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_content, post_excerpt FROM {$wpdb->posts} WHERE post_type <> 'revision' AND ( post_content LIKE %s OR post_excerpt LIKE %s )", $like, $like ) ) as $r ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$c = $swap( $r->post_content );
+				$e = $swap( $r->post_excerpt );
+				if ( $c !== $r->post_content || $e !== $r->post_excerpt ) {
+					self::$journal->record_post_raw( (int) $r->ID, array( 'post_content', 'post_excerpt' ) );
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $c, 'post_excerpt' => $e ), array( 'ID' => (int) $r->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( (int) $r->ID );
+					$n['posts']++;
+				}
+			}
+			foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT post_id, meta_key FROM {$wpdb->postmeta} WHERE meta_value LIKE %s", $like ) ) as $r ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$old = get_post_meta( (int) $r->post_id, $r->meta_key, true );
+				$new = $swap( $old );
+				if ( $new !== $old ) {
+					self::$journal->record_meta( (int) $r->post_id, $r->meta_key );
+					update_post_meta( (int) $r->post_id, $r->meta_key, is_string( $new ) ? wp_slash( $new ) : $new );
+					$n['meta']++;
+				}
+			}
+			foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT term_id, meta_key FROM {$wpdb->termmeta} WHERE meta_value LIKE %s", $like ) ) as $r ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$old = get_term_meta( (int) $r->term_id, $r->meta_key, true );
+				$new = $swap( $old );
+				if ( $new !== $old ) {
+					self::$journal->record_term_meta( (int) $r->term_id, $r->meta_key );
+					update_term_meta( (int) $r->term_id, $r->meta_key, is_string( $new ) ? wp_slash( $new ) : $new );
+					$n['terms']++;
+				}
+			}
+			foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT term_taxonomy_id AS id, description FROM {$wpdb->term_taxonomy} WHERE description LIKE %s", $like ) ) as $r ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$tt = get_term_by( 'term_taxonomy_id', (int) $r->id );
+				if ( $tt ) {
+					self::$journal->record_term( $tt->term_id, $tt->taxonomy );
+					wp_update_term( $tt->term_id, $tt->taxonomy, array( 'description' => $swap( $r->description ) ) );
+					$n['terms']++;
+				}
+			}
+			foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT comment_ID, comment_content, comment_author_url FROM {$wpdb->comments} WHERE comment_content LIKE %s OR comment_author_url LIKE %s", $like, $like ) ) as $r ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				self::$journal->record_comment_raw( (int) $r->comment_ID );
+				$wpdb->update( $wpdb->comments, array( 'comment_content' => $swap( $r->comment_content ), 'comment_author_url' => $swap( $r->comment_author_url ) ), array( 'comment_ID' => (int) $r->comment_ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_comment_cache( (int) $r->comment_ID );
+				$n['comments']++;
+			}
+			$mods = 'theme_mods_' . get_stylesheet();
+			$old  = get_option( $mods );
+			if ( is_array( $old ) ) {
+				$new = $swap( $old );
+				if ( $new !== $old ) {
+					self::$journal->record_option( $mods );
+					update_option( $mods, $new );
+					$n['options']++;
+				}
+			}
+			self::row( 'Links', $from, sprintf( 'Now %1$s: %2$d articles and pages, %3$d fields, %4$d subject or tag records, %5$d comments, Theme Options %6$s', $to, $n['posts'], $n['meta'], $n['terms'], $n['comments'], $n['options'] ? 'updated' : 'already right' ) );
+		}
 	}
 
 	/**

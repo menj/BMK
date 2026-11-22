@@ -34,6 +34,7 @@
   one; links inside articles are updated.
 - `articles`: "al Faruqi on Christian Ethics" is published and linked from
   four related articles.
+- `domains`: links to apostleofdoom.com become https://apostleofdoom.org.
 - `html_sitemap`: Rank Math's HTML sitemap is switched on and the Sitemap
   page uses its shortcode.
 - `redirects`: the old addresses are written into Rank Math's

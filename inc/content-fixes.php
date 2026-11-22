@@ -435,3 +435,114 @@ function bismika_legacy_markup( $html ) {
 	return $html;
 }
 add_filter( 'the_content', 'bismika_legacy_markup', 98 ); // After the other repairs, which can leave a paragraph or item empty.
+
+/*
+ * Rank Math's HTML sitemap, drawn as the site's index (3.0.2). Rank Math
+ * supplies the entries (its settings decide what is listed); the theme
+ * arranges them: figures for each kind, a filter box, the articles A to Z
+ * under a letter bar, pages and videos as tiles, and each subject as a card
+ * with its sub-subjects. Styles: assets/css/single.css; filter:
+ * assets/js/sitemap.js.
+ */
+
+/** Entries of one Rank Math section: url, title, date. */
+function bismika_rm_sitemap_items( $html ) {
+	$items = array();
+	preg_match_all( '~<a href="([^"]+)" class="rank-math-html-sitemap__link">(.*?)</a>(?:\s*<span class="rank-math-html-sitemap__date">\s*\(?(.*?)\)?\s*</span>)?~s', (string) $html, $m, PREG_SET_ORDER );
+	foreach ( $m as $x ) {
+		$items[] = array( 'url' => html_entity_decode( $x[1], ENT_QUOTES, 'UTF-8' ), 'title' => trim( $x[2] ), 'date' => isset( $x[3] ) ? trim( $x[3] ) : '' );
+	}
+	return $items;
+}
+
+/** The letter a title files under: its first letter, ignoring quotes and marks; digits under #. */
+function bismika_rm_sitemap_letter( $title ) {
+	$plain = remove_accents( html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES, 'UTF-8' ) );
+	if ( preg_match( '/[A-Za-z0-9]/', $plain, $c ) ) {
+		return ctype_digit( $c[0] ) ? '#' : strtoupper( $c[0] );
+	}
+	return '#';
+}
+
+function bismika_rm_sitemap_entry( array $it, $with_date = true ) {
+	return '<li class="bm-index__item" data-title="' . esc_attr( strtolower( remove_accents( html_entity_decode( wp_strip_all_tags( $it['title'] ), ENT_QUOTES, 'UTF-8' ) ) ) ) . '"><a class="bm-index__link" href="' . esc_url( $it['url'] ) . '">' . wp_kses( $it['title'], array() ) . '</a>'
+		. ( $with_date && '' !== $it['date'] ? '<span class="bm-index__date">' . esc_html( $it['date'] ) . '</span>' : '' ) . '</li>';
+}
+
+function bismika_tidy_rm_sitemap( $html ) {
+	$html = (string) $html;
+	if ( false === strpos( $html, 'rank-math-html-sitemap__section' ) ) {
+		return $html;
+	}
+	preg_match_all( '~<div class="rank-math-html-sitemap__section ([^"]*)">\s*<h2 class="rank-math-html-sitemap__title">(.*?)</h2>(.*?)(?=<div class="rank-math-html-sitemap__section|</div>\s*$)~s', $html, $secs, PREG_SET_ORDER );
+	if ( ! $secs ) {
+		return $html;
+	}
+	$names = array(
+		'post'     => __( 'Articles', 'bismika' ),
+		'page'     => __( 'Pages', 'bismika' ),
+		'category' => __( 'Subjects', 'bismika' ),
+		'post_tag' => __( 'Tags', 'bismika' ),
+	);
+	$figures = '';
+	$body    = '';
+	foreach ( $secs as $sec ) {
+		$kind = preg_match( '~rank-math-html-sitemap__section--(?!post-type|taxonomy)([a-z0-9_-]+)~', $sec[1], $k ) ? $k[1] : sanitize_title( wp_strip_all_tags( $sec[2] ) );
+		$tax  = false !== strpos( $sec[1], '--taxonomy' );
+		$name = $names[ $kind ] ?? trim( wp_strip_all_tags( $sec[2] ) );
+		$id   = 'sitemap-' . sanitize_title( $name );
+		$n    = substr_count( $sec[3], 'rank-math-html-sitemap__item' );
+		$figures .= '<a class="bm-index__figure" href="#' . esc_attr( $id ) . '"><span class="bm-index__num">' . number_format_i18n( $n ) . '</span><span class="bm-index__label">' . esc_html( $name ) . '</span></a>';
+
+		$body .= '<section class="bm-index__section bm-index__section--' . esc_attr( $kind ) . '" id="' . esc_attr( $id ) . '"><h2 class="bm-index__title">' . esc_html( $name ) . '</h2>';
+		if ( $tax ) {
+			/* Subjects: each top-level item, with its sub-subjects, is a card. */
+			$tree = preg_replace( '~^\s*<ul class="rank-math-html-sitemap__list">|</ul>\s*$~', '', trim( $sec[3] ) );
+			$tree = str_replace( array( 'rank-math-html-sitemap__list', 'rank-math-html-sitemap__item', 'rank-math-html-sitemap__link' ), array( 'bm-index__sub', 'bm-index__subitem', 'bm-index__sublink' ), $tree );
+			$body .= '<ul class="bm-index__cards">' . $tree . '</ul>';
+		} elseif ( 'post' === $kind || $n > 40 ) {
+			$items = bismika_rm_sitemap_items( $sec[3] );
+			usort( $items, static function ( $a, $b ) {
+				$clean = static function ( $t ) {
+					return strtolower( preg_replace( '/^[^a-z0-9]+/i', '', remove_accents( html_entity_decode( wp_strip_all_tags( $t ), ENT_QUOTES, 'UTF-8' ) ) ) );
+				};
+				return strnatcmp( $clean( $a['title'] ), $clean( $b['title'] ) );
+			} );
+			$groups = array();
+			foreach ( $items as $it ) {
+				$groups[ bismika_rm_sitemap_letter( $it['title'] ) ][] = $it;
+			}
+			$letters = '<nav class="bm-index__letters" aria-label="' . esc_attr__( 'Titles by letter', 'bismika' ) . '">';
+			foreach ( array_merge( array( '#' ), range( 'A', 'Z' ) ) as $l ) {
+				$slug     = '#' === $l ? 'num' : strtolower( $l );
+				$letters .= isset( $groups[ $l ] ) ? '<a href="#' . esc_attr( $id . '-' . $slug ) . '">' . esc_html( $l ) . '</a>' : '<span aria-hidden="true">' . esc_html( $l ) . '</span>';
+			}
+			$body .= $letters . '</nav>';
+			if ( isset( $groups['#'] ) ) {
+				$groups = array( '#' => $groups['#'] ) + array_diff_key( $groups, array( '#' => 1 ) );
+			}
+			foreach ( $groups as $l => $list ) {
+				$body .= '<div class="bm-index__group" id="' . esc_attr( $id . '-' . ( '#' === $l ? 'num' : strtolower( $l ) ) ) . '"><span class="bm-index__letter" aria-hidden="true">' . esc_html( $l ) . '</span><ul class="bm-index__list">';
+				foreach ( $list as $it ) {
+					$body .= bismika_rm_sitemap_entry( $it );
+				}
+				$body .= '</ul></div>';
+			}
+		} else {
+			$body .= '<ul class="bm-index__tiles">';
+			foreach ( bismika_rm_sitemap_items( $sec[3] ) as $it ) {
+				$body .= bismika_rm_sitemap_entry( $it, false );
+			}
+			$body .= '</ul>';
+		}
+		$body .= '</section>';
+	}
+	wp_enqueue_script( 'bismika-sitemap', BISMIKA_URI . '/assets/js/sitemap.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$find = '<div class="bm-index__find"><label class="screen-reader-text" for="bm-index-q">' . esc_html__( 'Find a title', 'bismika' ) . '</label>'
+		. '<input id="bm-index-q" class="bm-index__q" type="search" placeholder="' . esc_attr__( 'Find a title, a verse, a critic…', 'bismika' ) . '" autocomplete="off">'
+		. '<p class="bm-index__none" hidden>' . esc_html__( 'No title matches. Try fewer words, or search the whole site.', 'bismika' ) . '</p></div>';
+	return '<div class="rank-math-html-sitemap bm-index"><div class="bm-index__head"><div class="bm-index__figures">' . $figures . '</div>' . $find . '</div>' . $body . '</div>';
+}
+add_filter( 'do_shortcode_tag', static function ( $out, $tag ) {
+	return in_array( $tag, array( 'rank_math_html_sitemap', 'wpseo_html_sitemap', 'bismika_sitemap' ), true ) ? bismika_tidy_rm_sitemap( $out ) : $out;
+}, 20, 2 );

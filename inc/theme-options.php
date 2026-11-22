@@ -85,7 +85,7 @@ function bismika_option_fields() {
 	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; Muslim Responses To Anti-Islam Polemics, all rights reserved.', '' );
 	$f['bismika_editor_name']        = array( 'general', __( 'The editor', 'bismika' ), 'text', __( 'Editor’s name', 'bismika' ), 'Mohd Elfie Nieshaem Juferi', __( 'Shown on the home page editor card.', 'bismika' ) );
 	$f['bismika_editor_site']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( 'Editor’s website', 'bismika' ), 'https://themuslimapologist.online', __( 'The Muslim Apologist. Linked from the home page and named in the structured data.', 'bismika' ) );
-	$f['bismika_editor_text']        = array( 'general', __( 'The editor', 'bismika' ), 'textarea', __( 'Editor card text', 'bismika' ), 'Every response on this site passes through my desk. If you have met a claim we have not yet answered, write to me.', '' );
+	$f['bismika_editor_text']        = array( 'general', __( 'The editor', 'bismika' ), 'textarea', __( 'Editor card text', 'bismika' ), "Bismika Allahuma is not one person's project: it is open to every Muslim who can answer a claim against Islam. Met a claim we have not answered, or written a response of your own? Send it in, and it is published under your name.", '' );
 	$f['bismika_contact_url']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( '“Write to the Editor” link', 'bismika' ), '', __( 'Leave empty to use the Contact page.', 'bismika' ) );
 	$f['bismika_founded_year']       = array( 'general', __( 'The editor', 'bismika' ), 'number', __( 'Year of the first response', 'bismika' ), 2003, __( 'Given to search engines only (structured data); not shown on the site.', 'bismika' ), array( 1990, 2100 ) );
 
@@ -743,7 +743,12 @@ add_filter( 'theme_mod_bismika_social_youtube', static function ( $url ) {
  * with a year range ("© 2003–2026 …") reads without it.
  */
 add_filter( 'theme_mod_bismika_copyright', static function ( $text ) {
-	return preg_replace( '/(&copy;|©)\s*(?:(?:19|20)\d{2}\s*(?:&ndash;|&#8211;|–|-)\s*)?(?:19|20)\d{2}\s*/u', '$1 ', (string) $text );
+	$text = preg_replace( '/(&copy;|©)\s*(?:(?:19|20)\d{2}\s*(?:&ndash;|&#8211;|–|-)\s*)?(?:19|20)\d{2}\s*/u', '$1 ', (string) $text );
+	/* 3.0.2: the site's name links to the home page, unless the line already links it. */
+	if ( is_admin() || false !== stripos( $text, '<a ' ) ) {
+		return $text;
+	}
+	return preg_replace( '/Muslim Responses To Anti-Islam Polemics/i', '<a class="bismika-footer__home" href="' . esc_url( home_url( '/' ) ) . '">$0</a>', $text, 1 );
 } );
 
 /*
@@ -757,6 +762,7 @@ foreach ( array(
 	'bismika_notice_404_text' => 'No original manuscript of any Gospel survives, and neither does this page. Unlike the Gospels, our archive has an index: search it, or start from the newest responses below.',
 	'bismika_notice_500_title' => 'An error, and we admit it',
 	'bismika_notice_500_text' => 'The page broke while it was being built. Unlike David Wood, we own our mistakes the moment they happen: this one is recorded under the reference below. Try again in a moment.',
+	'bismika_editor_text' => 'Every response on this site passes through my desk. If you have met a claim we have not yet answered, write to me.',
 	'bismika_notice_db_text' => 'Our server cannot reach the database that holds the articles. The sources are missing for now, which makes this page read like a Jihad Watch article, except that ours will be back. Please try again in a few minutes.',
 	) as $bismika_mod => $bismika_old ) {
 	add_filter( 'theme_mod_' . $bismika_mod, static function ( $value ) use ( $bismika_mod, $bismika_old ) {

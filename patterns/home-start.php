@@ -75,8 +75,21 @@ if ( $guide ) :
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"bismika-editor__text"} --><p class="bismika-editor__text"><?php echo wp_kses_post( bismika_opt( 'bismika_editor_text' ) ); ?></p><!-- /wp:paragraph -->
-<?php echo bismika_p_button( __( 'Write to the Editor', 'bismika' ), bismika_contact_url(), 'is-style-pill-white' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php foreach ( array_filter( array_map( 'trim', preg_split( '/\R{2,}/', (string) bismika_opt( 'bismika_editor_text' ) ) ) ) as $bismika_para ) : ?>
+<!-- wp:paragraph {"className":"bismika-editor__text"} --><p class="bismika-editor__text"><?php echo wp_kses_post( $bismika_para ); ?></p><!-- /wp:paragraph -->
+<?php endforeach; ?>
+<!-- wp:list {"className":"bismika-editor__ways"} -->
+<ul class="wp-block-list bismika-editor__ways"><!-- wp:list-item --><li><?php esc_html_e( 'Answer a claim not yet answered', 'bismika' ); ?></li><!-- /wp:list-item --><!-- wp:list-item --><li><?php esc_html_e( 'Correct or strengthen an article', 'bismika' ); ?></li><!-- /wp:list-item --><!-- wp:list-item --><li><?php esc_html_e( 'Translate a response for your community', 'bismika' ); ?></li><!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<?php
+echo bismika_p_buttons( // phpcs:ignore WordPress.Security.EscapeOutput
+	array(
+		array( __( 'Contribute a Response', 'bismika' ), bismika_page_url( 'contribute-and-donate' ) ? bismika_page_url( 'contribute-and-donate' ) : bismika_contact_url(), 'is-style-pill-white' ),
+		array( __( 'Write to the Editor', 'bismika' ), bismika_contact_url(), 'is-style-pill-outline bismika-editor__secondary' ),
+	),
+	'bismika-editor__actions'
+);
+?>
 </div>
 <!-- /wp:group -->
 </div>
