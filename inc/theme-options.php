@@ -754,11 +754,13 @@ add_filter( 'theme_mod_bismika_social_youtube', static function ( $url ) {
 } );
 
 /*
- * The site's founding years are not shown (3.0.1): a copyright line saved
- * with a year range ("© 2003–2026 …") reads without it.
+ * The copyright line carries the site's years (3.0.11): "© 2003–2026",
+ * the second year following the calendar. A line saved with other years,
+ * or with none, reads this way; a line without © is left as written.
  */
 add_filter( 'theme_mod_bismika_copyright', static function ( $text ) {
-	$text = preg_replace( '/(&copy;|©)\s*(?:(?:19|20)\d{2}\s*(?:&ndash;|&#8211;|–|-)\s*)?(?:19|20)\d{2}\s*/u', '$1 ', (string) $text );
+	$years = '2003–' . wp_date( 'Y' );
+	$text  = preg_replace( '/(?:&copy;|©)\s*(?:(?:19|20)\d{2}\s*(?:&ndash;|&#8211;|–|-)\s*)?(?:(?:19|20)\d{2}\s*)?/u', '&copy; ' . $years . ' ', (string) $text, 1 );
 	/* 3.0.2: the site's name links to the home page, unless the line already links it. */
 	if ( is_admin() || false !== stripos( $text, '<a ' ) ) {
 		return $text;
