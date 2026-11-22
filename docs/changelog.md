@@ -6,6 +6,40 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.13] - New Op-Ed: "Muslims Are Not Leaving Islam" - 2026-11-22
+
+### Added
+
+- **A new Op-Ed, "Muslims Are Not Leaving Islam: What Pew's 2026 Data Really Say About Conversion"** (`/muslims-not-leaving-islam-pew-2026/`,
+  Site Setup step `articles`,
+  `inc/data/articles/2026-11-muslims-not-leaving-islam.json`). Published by
+  Site Setup, so it is the newest Op-Ed. Categories Op-Ed and Islam;
+  Mohd Elfie Nieshaem Juferi as guest author. About 2,200 words, 43
+  footnotes, four tables and four charts. It answers the "mass exodus" and
+  "six million a year" claims from Pew Research Center's projections of 18
+  November 2026 and from sources outside Pew: Arab Barometer (2019, 2023),
+  the 2021 censuses of England and Wales, Canada and Australia, Scourfield
+  et al. (2012), Voas and Fleischmann (2012), Bullivant (2018), Miller and
+  Johnstone (2015), Garrison (2014), GAMAAN (2020), Brice (2011) and
+  Kaufmann (2010); the Qur'an in Yusuf Ali. Rank Math title, description
+  and focus keywords.
+- Nine tags: Christian Missionaries and ex-muslim, and seven new ones
+  (pew research center, religious switching, apostasy, conversion,
+  demographics, arab barometer, quran 2:256).
+- **Four charts** drawn for it (`media/images/op-ed/muslims-not-leaving-islam-*.webp`,
+  1600 px wide, alt text and a credit caption each); the net-switching
+  chart is the featured image.
+- A "Further reading" line to it in three related articles: "Some
+  Thoughts on Muslims Converting to Christianity and Vice-Versa",
+  "Missionary Activity in Kosovo" and the Nabeel Qureshi article.
+
+### Changed
+
+- Site Setup version 14 (`'13' => articles`). An article in
+  `inc/data/articles/` can carry `pictures`: images used inside its text,
+  each with the placeholder id its image block names; the step makes the
+  attachments (`Bismika_Setup::picture()`) and points the blocks at them.
+
 ## [3.0.12] - Four new articles - 2026-11-22
 
 ### Added
