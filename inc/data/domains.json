@@ -1,0 +1,6 @@
+{
+ "label": "Addresses of sites that moved (3.0.2)",
+ "moves": [
+  { "from": "apostleofdoom.com", "to": "https://apostleofdoom.org", "note": "Apostle of Doom, the companion site on Paul, moved from .com to .org." }
+ ]
+}

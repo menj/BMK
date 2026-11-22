@@ -49,7 +49,7 @@ function bismika_enqueue_assets() {
 	if ( is_front_page() ) {
 		bismika_style( 'home', 'home.css', array( 'bismika-base' ) );
 	}
-	if ( is_singular() || is_404() ) {
+	if ( is_singular() || is_404() || is_post_type_archive( 'glossary' ) ) { // The glossary page uses the index styles (3.0.2).
 		bismika_style( 'single', 'single.css', array( 'bismika-base' ) );
 		bismika_style( 'scripts', 'scripts.css', array( 'bismika-single' ) ); // Hebrew, Greek and inline Arabic text (3.0.1).
 	}

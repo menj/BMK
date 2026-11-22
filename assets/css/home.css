@@ -133,6 +133,7 @@
 .bismika-row:hover { box-shadow: var(--bm-shadow-lift); }
 .bismika-row > * { margin: 0 !important; }
 .bismika-row__img { align-self: stretch; }
+.bismika-row__img.is-fallback { aspect-ratio: auto !important; } /* Stretches with the card (align-self); its square ratio would make it wider than the column. */
 .bismika-row__img.is-fallback img { width: 56%; }
 .bismika-row__body { display: flex; flex-direction: column; gap: 6px; }
 .bismika-row__body > * { margin: 0 !important; }
@@ -194,15 +195,16 @@
 .bismika-editor__photo img { width: 64px !important; height: 64px !important; border: 2px solid #fff; border-radius: 50%; object-fit: cover; }
 .bismika-editor__who > * { margin: 0 !important; }
 .bismika-editor .bismika-kicker { color: rgba(255, 255, 255, .75); }
+/* The open-project card (3.0.2): two short paragraphs, three ways to take part, two actions. */
+.bismika-editor__text + .bismika-editor__text { margin-top: 10px !important; }
+.bismika-editor__ways { display: grid; gap: 8px; margin: 14px 0 0 !important; padding: 14px 0 0 !important; border-top: 1px solid rgba(255, 255, 255, .18); list-style: none; font-family: var(--bm-sans); font-size: 13.5px; line-height: 1.4; }
+.bismika-editor__ways li { position: relative; padding-left: 24px; }
+.bismika-editor__ways li::before { content: ""; position: absolute; left: 0; top: .2em; width: 14px; height: 14px; background: var(--bm-gold, #b8913a); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.bismika-editor__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto !important; padding-top: 18px; }
+.bismika-editor .bismika-editor__secondary .wp-block-button__link { border-color: rgba(255, 255, 255, .6); background: transparent; color: #fff; }
+.bismika-editor .bismika-editor__secondary .wp-block-button__link:hover { border-color: #fff; background: rgba(255, 255, 255, .08); color: #fff; }
 .bismika-editor__name { font-size: 20px; font-weight: 700; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; }
-.bismika-editor__text { font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, .92); }
-/* The editor's own channels, in the same rules as the reader paths. */
-.bismika-editor__links { flex: 1 1 auto; margin: 0; padding: 0; list-style: none; }
-.bismika-editor__links li { margin: 0 !important; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .22); font-size: 15.5px; line-height: 1.35; }
-.bismika-editor__links li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .22); }
-.bismika-editor__links a { color: #fff; text-decoration: none; }
-.bismika-editor__links a:hover { color: var(--bm-gold, #d8b65a); text-decoration: underline; }
-.bismika-editor__links small { display: block; margin-top: 2px; font-family: var(--bm-sans); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.bismika-editor__text { flex: 1 1 auto; font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, .92); }
 
 /* ---------------------------------------------------------------
    02 Polemics
@@ -437,7 +439,7 @@
 	.bismika-oped__side .bismika-row__img { aspect-ratio: 16 / 10 !important; }
 	.bismika-oped__side .bismika-row__img img { aspect-ratio: 16 / 10 !important; }
 	.bismika-oped__side .bismika-row > * { min-width: 0; max-width: 100%; }
-	.bismika-oped__side .bismika-row__img { width: 100% !important; margin: 0 !important; }
+	.bismika-oped__side .bismika-row__img { width: 100% !important; margin: 0 !important; align-self: start; } /* Stacked: the picture keeps its 16:10, panel or photograph. */
 
 	.bismika-start__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.bismika-polemics { grid-template-columns: minmax(0, 1fr); gap: 28px; }

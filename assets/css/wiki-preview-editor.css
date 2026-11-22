@@ -1,0 +1,12 @@
+/* assets/css/wiki-preview-editor.css: the "Wikipedia preview" picker and marked words in the editor (3.0.2). */
+.editor-styles-wrapper [data-wikipedia-preview] { text-decoration: underline dotted; text-underline-offset: 3px; }
+.bismika-wiki-pop .components-popover__content { width: 340px; max-width: calc(100vw - 32px); }
+.bismika-wiki-pop__body { padding: 12px; }
+.bismika-wiki-pop__search { display: grid; grid-template-columns: 1fr 64px; gap: 8px; align-items: end; }
+.bismika-wiki-pop__list { margin: 10px 0 0; padding: 0; list-style: none; max-height: 260px; overflow: auto; }
+.bismika-wiki-pop__item { display: block; width: 100%; padding: 8px; border: 0; border-radius: 4px; background: none; text-align: left; cursor: pointer; }
+.bismika-wiki-pop__item:hover, .bismika-wiki-pop__item:focus, .bismika-wiki-pop__item.is-current { background: #f0f6fc; }
+.bismika-wiki-pop__item strong { display: block; color: #1e1e1e; }
+.bismika-wiki-pop__item span { display: -webkit-box; overflow: hidden; color: #757575; font-size: 12px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bismika-wiki-pop__none { margin: 10px 0 0; color: #757575; }
+.bismika-wiki-pop__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e0e0e0; }

@@ -6,6 +6,194 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.4] - Start here paths - 2026-11-22
+
+### Fixed
+
+- **Empty space in "New here? Start here."**: each reader path now follows
+  its two articles with links to its reply indexes (Qur'an errors, Bible
+  contradictions, missionary deception, critics, book reviews); the
+  path rows are tightened to one line height.
+- **"Video Replies from The Muslim Apologist" linked to the website**; it
+  now links to the YouTube channel.
+
+## [3.0.3] - Security audit - 2026-11-22
+
+### Security
+
+- Theme Options: the "Additional `<head>` code" field is saved only for
+  users with `unfiltered_html`, closing a path from `edit_theme_options` to
+  site-wide script on multisite or where unfiltered HTML is disallowed;
+  others see the field read-only (`inc/theme-options.php`).
+- Front-end pages send `Content-Security-Policy: frame-ancestors 'self'`
+  against clickjacking; embed views are left frameable, and an existing
+  upstream policy is never overridden (`inc/security-headers.php`).
+
+### Changed
+
+- The notice-page builder's loopback fetch follows
+  `https_local_ssl_verify` instead of always turning off certificate
+  checks (`inc/notices/notices.php`).
+
+### Compatibility
+
+- No data or Site Setup changes. Single-site administrators are unaffected
+  by the head-code rule.
+
+---
+
+## [3.0.2] - Translations, unlisted articles, cookie consent, private sign-in, shorter addresses - 2026-11-22
+
+### Added
+
+- **Translations, told to search engines** (`inc/languages/`, Theme Options
+  tab Languages). A "Translations" box on articles and pages (and fields on
+  subjects and tags) lists versions in other languages; each page carries
+  `hreflang` links to them and to itself, with x-default. An article can
+  name its own language (`<html lang>`, right-to-left for Arabic, Urdu and
+  Persian). The same alternates go into Rank Math's XML sitemaps. The tab
+  checks every listed address (codes, x-default, the 100-alternate limit,
+  pairs that do not point back, an address claimed twice) and exports or
+  imports the whole list as CSV. Replaces the separate hreflang plugin.
+- **Unlisted articles** (`inc/unlisted/`). A published article or page kept
+  off every list, search result and sitemap, with noindex, but open at its
+  own address. Set in the sidebar, Quick Edit or Bulk Edit; an "Unlisted"
+  view on Posts and Pages; listed in Theme Options, Articles. Replaces
+  the separate unlisting plugin.
+- **Cookie consent** (`inc/consent/`, Theme Options tab Privacy). The shared
+  consent interface plugins ask before setting cookies (`wp_has_consent()`
+  and the rest, in PHP and JavaScript, standard cookies, filters and
+  events), so Site Kit and others work unchanged. With "Ask for consent"
+  on, a bar in the scheme's colours asks once, a panel chooses by
+  category, "Cookie settings" in the footer reopens it, the theme's Google
+  tags start in consent mode with storage denied, and comment cookies
+  follow the preference choice. Replaces the separate consent-interface
+  plugin.
+- **A private sign-in address** (`inc/sign-in/`, Theme Options tab
+  Sign-in). The sign-in screen answers only at the address chosen;
+  wp-login.php and wp-register.php answer as missing pages; visitors who
+  open /wp-admin/ go to a page chosen or the "not found" page; every
+  sign-in link and email follows. `define( 'BISMIKA_SIGNIN_OFF', true );`
+  in wp-config.php brings wp-login.php back. Replaces the separate
+  hide-login plugin.
+- **"Wikipedia preview" in the editor's text toolbar**: select a word,
+  search Wikipedia, pick the article; readers get the preview card. Words
+  marked before keep working (Site Setup step `absorbed` gives them the
+  theme's own class).
+- **al Faruqi on Christian Ethics** (Site Setup step `articles`,
+  `inc/data/articles/`). A new article setting out Isma'il al Faruqi's
+  *Christian Ethics* (1967): the ethic of intent Jesus taught, the case
+  against original sin ("peccatism") and a redemption already done
+  ("saviourism"), what Islam adds, and his call for a "second
+  Reformation". Seventeen notes. In the For Christians guide, and linked
+  from The Problem of Paul, Paul in Islam, the atonement article and Who
+  is Jesus.
+- **A privacy policy that says what the site does** (Site Setup step
+  `privacy`, `inc/data/pages/privacy-policy.json`). The live site had only
+  WordPress's unpublished template, so the footer and the cookie bar had
+  nothing to link to. The page covers reading, cookies (by category, with
+  Cookie settings), comments and Akismet, the contact form and its 180
+  days, YouTube's privacy-enhanced player, Wikipedia previews, citation
+  counts, Cloudflare and readers' rights. A policy already published is
+  left alone.
+- **Original Sin or Original Forgiveness? published** (revision batch
+  `2026-11-batch-03`). The completed version from batch 1 never applied
+  because the draft had been touched after the export; it now applies while
+  the article is still a draft, and the draft's text is kept as a WordPress
+  revision. Linked from al Faruqi on Christian Ethics.
+- **Core advisories answered** (`inc/hardening.php`). CVE-2022-3590
+  (blind SSRF through pingbacks): the pingback methods are removed,
+  XML-RPC and trackbacks answer 403 unless Jetpack needs XML-RPC (or
+  `BISMIKA_KEEP_XMLRPC`), no X-Pingback header, no pings sent or taken.
+  CVE-2017-14990 (sign-up keys stored as plain text): used keys are
+  cleared and stale sign-ups deleted daily. Both shown in Site Health.
+
+### Changed
+
+- **Addresses no longer than 60 characters** (Site Setup step `slugs`,
+  `inc/data/slugs.json`). The 35 article addresses over 60 characters
+  (the longest 115) are shortened, the longest now 50, keyword first;
+  "ottomon" corrected. Each old address gets a 301 through Rank Math's
+  Redirections (step `redirects`), and the 53 links to them inside other
+  articles point to the new ones.
+- **Featured images that are not the evidence** (`inc/data/featured.json`,
+  step `featured`). The Death of Muhammad opens on the Green Dome over the
+  Prophet's grave, not the anatomical plate it argues from. Six more
+  articles that led with the tract, chart or lexicon entry they examine
+  (Al Siratul Mustaqiim, Arabic Bible Calligraphy, Epimenides Paradox, the
+  reply on Ishmael, Musiʿūn in Qur'an 51:47, al-Fatihah and the "Straight
+  Path") lead with neutral photographs from Pexels, credited in the
+  caption; The State of Flux, which had none, has one.
+- **A picture is not shown twice.** When an article's own picture also
+  stands in its text (a book review's cover, a portrait), the article page
+  shows it once, where the author placed it; cards and previews keep it.
+- **Every picture has a description** (step `alts`, `inc/content-fixes.php`).
+  Library images with no alt text, or only a file name, get one from a
+  readable title or their descriptive file name; any image still without
+  one is given it as the article is drawn (179 articles were affected).
+- **1990s markup rewritten as articles are drawn**: `<font face="Courier
+  New">` (a critic's words) in the theme's critic face, `<font size=-1>` as
+  `<small>`, other `<font>` tags dropped, `<center>` as a centred block;
+  empty paragraphs, empty list items and the lists they leave empty are
+  removed (nested ones too).
+- **Tags** are set like the subject label: a gold bar, small capitals, then
+  plain links with gold dots between. No pills.
+- **Akismet's note** is one line of text with its shield, under the Post
+  Comment button; its link no longer breaks into a column of its own.
+- The take-over of separate plugins (`inc/compat/absorbed.php`) knows the
+  four plugins above: their settings and per-item data move into the theme
+  (journaled, so Undo reverses it), their options go, and they are
+  switched off.
+- Setup version 10.
+
+- **The Sitemap page is Rank Math's HTML sitemap, drawn as the site's
+  index** (Site Setup step `html_sitemap`, `bismika_tidy_rm_sitemap()`,
+  `assets/js/sitemap.js`). Rank Math's HTML sitemap was off, so the page
+  showed the older plugin's shortcode as text. The step switches it on in
+  shortcode mode (articles, pages, videos and subjects; tags and authors
+  off) and puts `[rank_math_html_sitemap]` on the page. Rank Math supplies
+  the entries; the theme arranges them: figures for each kind, a filter
+  box, the articles A to Z under a letter bar with each letter set large,
+  pages and videos as tiles, each subject as a card with its sub-subjects.
+  Unlisted articles stay out. The theme's own list is drawn only while
+  Rank Math's HTML sitemap is off. Setup version 11.
+- **The footer, redrawn**: one band in four columns (brand and social,
+  About, Subjects, The site) under small gold-ruled headings, the About
+  text no longer justified; one slim bar with the copyright, Donate and
+  back to top. The site's name in the copyright line links to the home
+  page.
+- **Notes, designed**: one look for the theme's notes, WordPress's
+  footnotes block and the old plugins' lists: a gold-ruled heading, figures
+  in the accent colour, hairlines, a round back-to-text button, the note
+  jumped to lit in gold, and the numbers in the text as small chips.
+- **The editor's card says the site is a shared work**: one paragraph
+  inviting any Muslim who can answer a claim to contribute, three ways to
+  take part, and Contribute a Response beside Write to the Editor. The old
+  "through my desk" wording, where saved, gives way to it.
+- **Moved sites, re-linked** (Site Setup step `domains`,
+  `inc/data/domains.json`): links to apostleofdoom.com, in any form, now
+  go to https://apostleofdoom.org, in articles, fields, subjects, comments
+  and Theme Options.
+- **Opinions cards line up**: an article without a picture shows the
+  logo panel at the same size as the photographs beside it.
+
+- **The glossary, written** (Site Setup step `glossary`,
+  `inc/data/glossary.json`, `templates/archive-glossary.html`,
+  `templates/single-glossary.html`). The Glossary type had stood empty
+  since 2.14, so /glossary/ said "No articles here yet". It now holds 45
+  terms in four kinds (Christian doctrine; the Bible and its text; missions
+  and polemic; the Islamic answer), each with a short definition, the
+  Muslim answer and links to the responses that argue it, those on Paul to
+  Apostle of Doom. The page is an A to Z index with a filter and the kinds
+  as buttons; each term has a plain page of its own.
+
+### Fixed
+
+- A "Further reading" line added by Site Setup never takes the drop cap or
+  the closing mark.
+
+---
+
 ## [3.0.1] - Restored content, images, structured data and built-in features - 2026-11-21
 
 ### Added
@@ -49,13 +237,6 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   not offered to visitors, and "Written by" links lead to the About page.
 
 ### Fixed
-
-- **Empty space in "New here? Start here."**: each reader path now follows
-  its two articles with links to its reply indexes (Qur'an errors, Bible
-  contradictions, missionary deception, critics, book reviews), and the
-  editor card lists the YouTube channel and website.
-- **"Video Replies from The Muslim Apologist" linked to the website**; it
-  now links to the YouTube channel.
 
 - **Doubled pictures in galleries**: 145 pictures had two Media Library
   records; Site Setup step `image_dupes` merges them.

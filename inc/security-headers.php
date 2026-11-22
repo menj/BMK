@@ -11,11 +11,13 @@
  *   - X-Content-Type-Options: nosniff
  *   - Referrer-Policy: strict-origin-when-cross-origin
  *   - Permissions-Policy: a small deny-list of features the theme does not use
+ *   - Content-Security-Policy: frame-ancestors 'self' (3.0.3), so other sites
+ *     cannot frame the pages; WordPress's own /embed/ views stay frameable.
+ *     It limits who frames this site, not what this site embeds.
  *
  * Deliberately NOT emitted from a theme (too site-specific, too easy to break):
- *   - Content-Security-Policy
+ *   - A full Content-Security-Policy (scripts, styles, images)
  *   - Strict-Transport-Security (must be set on the HTTPS response anyway)
- *   - X-Frame-Options / frame-ancestors (set per-page; conflicts with embeds)
  *
  * Each emission can be filtered or disabled:
  *   add_filter( 'bismika_security_headers', '__return_empty_array' );
@@ -28,7 +30,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 add_action( 'send_headers', 'bismika_send_security_headers' );
 
-function bismika_send_security_headers() {
+/**
+ * @param WP|null $wp The request, parsed (send_headers runs before the query).
+ */
+function bismika_send_security_headers( $wp = null ) {
 	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
 	}
@@ -41,6 +46,11 @@ function bismika_send_security_headers() {
 		'Referrer-Policy'        => 'strict-origin-when-cross-origin',
 		'Permissions-Policy'     => 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()',
 	];
+	/* Embeds of this site's posts on other sites must stay frameable. */
+	$is_embed = $wp instanceof WP && ! empty( $wp->query_vars['embed'] );
+	if ( ! $is_embed ) {
+		$defaults['Content-Security-Policy'] = "frame-ancestors 'self'";
+	}
 
 	/**
 	 * Filter the headers emitted by the theme.

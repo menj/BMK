@@ -3,7 +3,8 @@
  * inc/compat/absorbed.php: detection of the separate add-ons whose work
  * the theme now does itself (citations, justified text, closing mark,
  * Wikipedia previews, the contact form, the abstract box, writers' names,
- * footnotes).
+ * footnotes; and from 3.0.2 translations (hreflang), unlisted articles,
+ * cookie consent and the private sign-in address).
  *
  * This is the only file that knows the add-ons' own names, options and
  * table. It does three things:
@@ -134,7 +135,59 @@ function bismika_absorbed_definitions() {
 			'table'    => '',
 			'cron'     => '',
 		),
+		'languages'    => array(
+			'label'    => __( 'Translations (hreflang)', 'bismika' ),
+			'basename' => 'hrefmaster.php',
+			'loaded'   => static function () {
+				return defined( 'HREFMASTER_VERSION' ) || function_exists( 'hrefmaster_output_tags' );
+			},
+			'options'  => array( 'hrefmaster_post_types', 'hrefmaster_enable_admin_bar', 'hrefmaster_enable_html_lang', 'hrefmaster_woo_shop_page', 'hrefmaster_color_scheme', 'hrefmaster_front_page_tags', 'hrefmaster_rankmath_sitemap', 'hrefmaster_bulk_per_page', 'hrefmaster_meta_key_migrated', 'hreflang_post_types', 'hreflang-enable-admin-menu' ),
+			'prefix'   => 'hrefmaster_',
+			'table'    => '',
+			'cron'     => '',
+		),
+		'unlisted'     => array(
+			'label'    => __( 'Unlisted articles', 'bismika' ),
+			'basename' => 'unlist-posts.php',
+			'loaded'   => static function () {
+				return defined( 'UNLIST_POSTS_VER' ) || class_exists( 'Unlist_Posts', false );
+			},
+			'options'  => array( 'unlist_posts' ),
+			'prefix'   => '',
+			'table'    => '',
+			'cron'     => '',
+		),
+		'consent'      => array(
+			'label'    => __( 'Cookie consent', 'bismika' ),
+			'basename' => 'wp-consent-api.php',
+			'loaded'   => static function () {
+				/* WP_CONSENT_API_VERSION alone is not the plugin: the theme defines it too. */
+				return defined( 'WP_CONSENT_API_PLUGIN' ) || class_exists( 'WP_Consent_API', false );
+			},
+			'options'  => array(),
+			'prefix'   => '',
+			'table'    => '',
+			'cron'     => '',
+		),
+		'signin'       => array(
+			'label'    => __( 'Sign-in address', 'bismika' ),
+			'basename' => 'wps-hide-login.php',
+			'loaded'   => 'bismika_absorbed_signin_running',
+			'options'  => array( 'whl_page', 'whl_redirect_admin', 'whl_redirect' ),
+			'prefix'   => 'whl_',
+			'table'    => '',
+			'cron'     => '',
+		),
 	);
+}
+
+/**
+ * Whether the separate sign-in plugin runs. Named on its own because
+ * inc/sign-in/sign-in.php asks while the theme loads, before translations
+ * may be read (the definitions carry translated labels).
+ */
+function bismika_absorbed_signin_running() {
+	return defined( 'WPS_HIDE_LOGIN_BASENAME' ) || class_exists( '\\WPS\\WPS_Hide_Login\\Plugin', false );
 }
 
 /**
@@ -172,6 +225,51 @@ function bismika_absorbed_active_files( $basename ) {
  */
 function bismika_absorbed_copy_settings( $key ) {
 	$n = 0;
+	if ( 'languages' === $key ) {
+		$types = get_option( 'hrefmaster_post_types', get_option( 'hreflang_post_types', false ) );
+		if ( is_array( $types ) ) {
+			$types = array_values( array_filter( $types, 'post_type_exists' ) );
+			if ( $types ) {
+				set_theme_mod( 'bismika_alt_post_types', $types );
+				$n++;
+			}
+		}
+		foreach ( array( 'hrefmaster_enable_html_lang' => 'bismika_alt_html_lang', 'hrefmaster_rankmath_sitemap' => 'bismika_alt_sitemap' ) as $from => $to ) {
+			$v = get_option( $from, null );
+			if ( null !== $v ) {
+				set_theme_mod( $to, 'true' === (string) $v || true === $v || '1' === (string) $v ? 1 : 0 );
+				$n++;
+			}
+		}
+		$front = get_option( 'hrefmaster_front_page_tags', array() );
+		if ( is_array( $front ) && $front ) {
+			$lines = array();
+			foreach ( $front as $code => $url ) {
+				$code = function_exists( 'bismika_alt_code' ) ? bismika_alt_code( $code ) : sanitize_text_field( $code );
+				if ( '' !== $code && '' !== (string) $url ) {
+					$lines[] = $code . ' ' . esc_url_raw( (string) $url );
+				}
+			}
+			if ( $lines ) {
+				set_theme_mod( 'bismika_alt_front', implode( "\n", $lines ) );
+				$n++;
+			}
+		}
+		return $n;
+	}
+	if ( 'signin' === $key ) {
+		$slug = sanitize_title( (string) get_option( 'whl_page', '' ) );
+		if ( '' !== $slug ) {
+			set_theme_mod( 'bismika_signin_slug', $slug );
+			$n++;
+		}
+		$away = sanitize_title( (string) get_option( 'whl_redirect_admin', '' ) );
+		if ( '' !== $away ) {
+			set_theme_mod( 'bismika_signin_away', '404' === $away ? '' : $away );
+			$n++;
+		}
+		return $n;
+	}
 	if ( 'abstract' === $key ) {
 		$old = get_option( 'abstract_box_options' );
 		if ( ! is_array( $old ) ) {
@@ -435,9 +533,92 @@ function bismika_absorbed_content( $key, $journal ) {
 		}
 		return $n;
 	}
+	if ( 'languages' === $key ) {
+		/* Per-item translations (hreflang-{code}) and an article's own language. */
+		$n    = 0;
+		$rows = $wpdb->get_results( "SELECT post_id AS id, meta_key AS k, meta_value AS v FROM {$wpdb->postmeta} WHERE meta_key LIKE 'hreflang-%' OR meta_key = '_hrefmaster_html_lang'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$by   = array();
+		foreach ( $rows as $r ) {
+			$by[ (int) $r->id ][ $r->k ] = $r->v;
+		}
+		foreach ( $by as $id => $meta ) {
+			$alts = array();
+			foreach ( $meta as $k => $v ) {
+				if ( 0 === strpos( $k, 'hreflang-' ) ) {
+					$code = bismika_alt_code( substr( $k, 9 ) );
+					$url  = esc_url_raw( (string) $v, array( 'http', 'https' ) );
+					if ( '' !== $code && '' !== $url ) {
+						$alts[ $code ] = $url;
+					}
+					$journal->record_meta( $id, $k );
+					delete_post_meta( $id, $k );
+				}
+			}
+			if ( $alts ) {
+				$journal->record_meta( $id, BISMIKA_ALT_META );
+				update_post_meta( $id, BISMIKA_ALT_META, array_merge( bismika_alt_get( $id ), $alts ) );
+			}
+			if ( isset( $meta['_hrefmaster_html_lang'] ) ) {
+				$own = bismika_alt_code( (string) $meta['_hrefmaster_html_lang'] );
+				$journal->record_meta( $id, '_hrefmaster_html_lang' );
+				$journal->record_meta( $id, BISMIKA_LANG_META );
+				if ( '' !== $own && 'x-default' !== $own ) {
+					update_post_meta( $id, BISMIKA_LANG_META, $own );
+				}
+				delete_post_meta( $id, '_hrefmaster_html_lang' );
+			}
+			$n++;
+		}
+		$rows = $wpdb->get_results( "SELECT term_id AS id, meta_key AS k, meta_value AS v FROM {$wpdb->termmeta} WHERE meta_key LIKE 'hreflang-%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$by   = array();
+		foreach ( $rows as $r ) {
+			$by[ (int) $r->id ][ $r->k ] = $r->v;
+		}
+		foreach ( $by as $id => $meta ) {
+			$alts = array();
+			foreach ( $meta as $k => $v ) {
+				$code = bismika_alt_code( substr( $k, 9 ) );
+				$url  = esc_url_raw( (string) $v, array( 'http', 'https' ) );
+				if ( '' !== $code && '' !== $url ) {
+					$alts[ $code ] = $url;
+				}
+				$journal->record_term_meta( $id, $k );
+				delete_term_meta( $id, $k );
+			}
+			if ( $alts ) {
+				$journal->record_term_meta( $id, BISMIKA_ALT_META );
+				update_term_meta( $id, BISMIKA_ALT_META, array_merge( bismika_alt_get( $id, 'term' ), $alts ) );
+			}
+			$n++;
+		}
+		return $n;
+	}
+	if ( 'unlisted' === $key ) {
+		/* The add-on kept one list of IDs; each item gets the theme's field. */
+		$ids = array_filter( array_map( 'absint', (array) maybe_unserialize( get_option( 'unlist_posts', array() ) ) ) );
+		if ( ! $ids ) {
+			return 0;
+		}
+		$journal->record_option( BISMIKA_UNLISTED_OPTION );
+		foreach ( $ids as $id ) {
+			if ( get_post( $id ) ) {
+				$journal->record_meta( $id, BISMIKA_UNLISTED_META );
+				update_post_meta( $id, BISMIKA_UNLISTED_META, 1 );
+			}
+		}
+		return count( bismika_unlisted_rebuild() );
+	}
 	if ( 'wikipedia' === $key ) {
+		$n = 0;
+		/* Words the add-on's editor button marked carry its class: they get the theme's (3.0.2). */
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s AND post_type NOT IN ('revision')", '%' . $wpdb->esc_like( 'wmf-wp-with-preview' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			$journal->record_post_raw( (int) $id, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => str_replace( 'wmf-wp-with-preview', 'bismika-wiki-word', (string) get_post_field( 'post_content', (int) $id, 'raw' ) ) ), array( 'ID' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $id );
+			$n++;
+		}
 		/* Articles where the add-on's per-article switch turned link previews off. */
-		$n   = 0;
 		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", 'wikipediapreview_detectlinks' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $ids as $id ) {
 			$journal->record_meta( $id, 'wikipediapreview_detectlinks' );

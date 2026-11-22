@@ -346,6 +346,8 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	box-sizing: border-box;
 }
 .wp-block-post-featured-image.is-fallback a { display: contents; }
+/* The panel keeps to its column like a photograph does (3.0.2): never wider than its track, even where it stretches to the card's height. */
+.wp-block-post-featured-image.is-fallback { width: 100%; max-width: 100%; min-width: 0; }
 .wp-block-post-featured-image.is-fallback img { width: 38%; height: auto; max-width: 160px; object-fit: contain; opacity: .85; }
 
 .bismika-card {

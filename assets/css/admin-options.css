@@ -222,3 +222,17 @@
 	.ba-tiles { grid-template-columns: minmax(0, 1fr); }
 	.ba-checks { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Panels above a tab's fields: sign-in address, translations check, unlisted items (3.0.2). */
+.ba-callout { margin: 20px 0 18px; padding: 16px 18px; border-left: 3px solid var(--ba-accent); border-radius: 0 12px 12px 0; background: var(--ba-light); font-size: 13px; color: var(--ba-text); }
+.ba-callout h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ba-deep); }
+.ba-callout p { margin: 0 0 8px; }
+.ba-callout p:last-child { margin-bottom: 0; }
+.ba-callout code { padding: 2px 6px; border-radius: 6px; background: #fff; }
+.ba-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.ba-list li { padding: 6px 0; border-top: 1px solid var(--ba-border); }
+.ba-list li:first-child { border-top: 0; }
+.ba-muted { color: var(--ba-text); opacity: .7; }
+.ba-issues li { padding-left: 14px; position: relative; }
+.ba-issues li::before { content: ""; position: absolute; left: 0; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: #c99a1a; }
+.ba-issues li.is-error::before { background: #c62828; }
