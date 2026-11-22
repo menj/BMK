@@ -34,6 +34,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   `_bismika_frame` on the attachment and applied wherever the picture is
   drawn (`bismika_frame_style()`), so a portrait on a flat background shows
   whole and centred in the wide frames instead of being cut.
+- **Print or save as PDF** button in the article's share bar: it opens
+  the browser's print dialog with the journal layout, where every major
+  browser offers Save as PDF. Print rules adapted from Hartija and
+  web2print (both MIT): abbreviations with their meaning, table headers
+  repeated on each page, rows never split, code in a typewriter face,
+  mirrored margins for double-sided printing. PhpChromeToPdf was not
+  bundled: it needs Chrome on the server and runs it by shell command for
+  each PDF, which most hosts cannot do and which would let anyone load the
+  server; the browser makes the same PDF with the same engine.
 - **Caption under the article's own picture**, set like the text's
   captions (credit in small capitals), on screen and in print.
 - **Social marks** from the Minimalist Social Icons Pack

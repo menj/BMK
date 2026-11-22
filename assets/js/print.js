@@ -65,6 +65,15 @@
 	}
 
 	window.addEventListener( 'beforeprint', prepare );
+	/* The Print button in the share bar (inc/article.php): the browser's dialog offers Save as PDF. */
+	document.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest && e.target.closest( '[data-bismika-print]' );
+		if ( b ) {
+			e.preventDefault();
+			prepare();
+			window.print();
+		}
+	} );
 	if ( window.matchMedia ) {
 		var mq = window.matchMedia( 'print' );
 		var on = function ( e ) {

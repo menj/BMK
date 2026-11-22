@@ -327,3 +327,18 @@ a { color: inherit !important; text-decoration: none !important; }
 /* The caption under the article's own picture. */
 .bismika-article__caption { margin: -4mm 0 6mm !important; font: italic 8.5pt/1.35 var(--bm-serif) !important; color: #333 !important; }
 .bismika-article__caption .bismika-fig__credit { font: 600 6.5pt/1.4 var(--bm-sans) !important; letter-spacing: .1em; text-transform: uppercase; color: #666 !important; font-style: normal !important; }
+
+/* From Hartija (Vladimir Carrer, MIT) and web2print (Jonathan Lurie, MIT),
+   adapted (3.0.15): abbreviations print with their meaning; a long table
+   repeats its header on each page and never splits a row; code is set in a
+   typewriter face and wraps; on double-sided printing the inner margin is
+   the wider one, for binding. */
+.bismika-prose abbr[title]::after { content: " (" attr(title) ")"; font-size: .9em; }
+.bismika-prose thead { display: table-header-group; }
+.bismika-prose tfoot { display: table-footer-group; font-style: italic; }
+.bismika-prose tr, .bismika-prose img { break-inside: avoid; page-break-inside: avoid; }
+.bismika-prose code, .bismika-prose pre, .bismika-prose kbd { font: 8.5pt/1.4 "Courier New", Courier, monospace; }
+.bismika-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 2mm 0; border-top: .3pt solid #999; border-bottom: .3pt solid #999; background: none !important; }
+@page :left { margin-left: 16mm; margin-right: 20mm; }
+@page :right { margin-left: 20mm; margin-right: 16mm; }
+.bismika-metabar__cell:has(+ .bismika-metabar__cell .bismika-share) { border-right: 0 !important; margin-right: 0 !important; }

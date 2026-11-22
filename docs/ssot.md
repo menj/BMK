@@ -1139,7 +1139,13 @@ with a label: Source, About the author, First published or Note.
 title block, two justified columns (`bismika_print_columns`, Articles,
 Print: 2 or 1), numbered figures, notes in small type, the outside links
 numbered and listed at the end, "Cite this article"; page numbers and the
-site name in the page margins. `.bismika-print-only` is hidden on screen.
+site name in the page margins; mirrored margins on double-sided printing;
+abbreviations expanded, table headers repeated (rules adapted from Hartija
+and web2print, MIT). The share bar's Print button (`[data-bismika-print]`,
+inc/article.php) calls `window.print()`; the browser's dialog saves a PDF.
+Server-side PDF (PhpChromeToPdf) was considered and refused: it needs
+Chrome on the host and a shell command per request. `.bismika-print-only`
+is hidden on screen.
 
 **Social marks** (`assets/images/social/*.svg`, the Minimalist Social Icons
 Pack, GPL; LinkedIn from Font Awesome Free, CC BY 4.0, credited in the
