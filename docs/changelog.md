@@ -50,6 +50,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **Empty space in "New here? Start here."**: each reader path now follows
+  its two articles with links to its reply indexes (Qur'an errors, Bible
+  contradictions, missionary deception, critics, book reviews), and the
+  editor card lists the YouTube channel and website.
+- **"Video Replies from The Muslim Apologist" linked to the website**; it
+  now links to the YouTube channel.
+
 - **Doubled pictures in galleries**: 145 pictures had two Media Library
   records; Site Setup step `image_dupes` merges them.
 - **Gallery thumbnails were 150 pixels**: galleries now use large files at

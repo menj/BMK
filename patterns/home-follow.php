@@ -20,7 +20,7 @@ if ( ! $has ) {
 $promises = array(
 	array( __( 'New Responses As They Appear', 'bismika' ), __( 'Each new article reaches the channels on the day it is published.', 'bismika' ), 'bell' ),
 	array( __( 'Answers to the Claims in Circulation', 'bismika' ), __( 'When a polemic spreads, the response follows it to the same places.', 'bismika' ), 'megaphone' ),
-	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ), 'video', (string) bismika_opt( 'bismika_editor_site' ) ),
+	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ), 'video', (string) ( bismika_opt( 'bismika_social_youtube' ) ?: bismika_opt( 'bismika_editor_site' ) ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-follow","layout":{"type":"default"}} -->
