@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '11';
+const BISMIKA_SETUP_VERSION = '12';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -27,7 +27,8 @@ const BISMIKA_SETUP_ADDED = array(
 	'6' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'html_sitemap', 'redirects' ),
 	'7' => array( 'absorbed', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'html_sitemap', 'redirects' ),
 	'8' => array( 'absorbed', 'image_dupes', 'captions', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'html_sitemap', 'redirects' ),
-	'10' => array( 'domains', 'glossary', 'html_sitemap' ),
+	'11' => array( 'articles' ),
+	'10' => array( 'domains', 'glossary', 'articles', 'html_sitemap' ),
 	'9' => array( 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'html_sitemap', 'redirects' ),
 );
 
