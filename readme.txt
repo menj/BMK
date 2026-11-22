@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.7
+Stable tag: 3.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.8 =
+No setup needed. The first mention of Isma’il Raji al Faruqi in an article gives his years, 1921–1986.
+
 = 3.0.7 =
 The article's new reading features take the Kapitan Keling ornament: star drop cap, lattice band on the contents, gold star over the notes.
 
@@ -220,6 +223,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.8 =
+* Changed: the first mention of Isma’il Raji al Faruqi in an article's text, and his tag page heading, give his years (1921–1986).
 
 = 3.0.7 =
 * Changed: the drop cap sits in a gold eight-point star; the contents box opens with a navy band in the star lattice with the scalloped dome-drum edge, and marks the current section with a gold star; a gold star sits on the rule above the notes.
