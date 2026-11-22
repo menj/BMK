@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.11] - Copyright years - 2026-11-22
+
+### Changed
+
+- The footer's copyright line reads "© 2003–2026 Muslim Responses To
+  Anti-Islam Polemics, all rights reserved." The second year follows the
+  calendar. 3.0.1 had removed the years; a line saved with other years, or
+  none, now shows these.
+
 ## [3.0.10] - Larger names on cards - 2026-11-22
 
 ### Changed
