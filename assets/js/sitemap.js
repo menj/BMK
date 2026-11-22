@@ -1,7 +1,9 @@
 /**
- * assets/js/sitemap.js: the filter box on the Sitemap page (3.0.2).
- * Hides titles that do not contain every word typed, and letters and
- * sections left empty. Markup: bismika_tidy_rm_sitemap() in inc/content-fixes.php.
+ * assets/js/sitemap.js: the filter box on the Sitemap and Glossary pages (3.0.2).
+ * Hides entries that do not contain every word typed (and, on the
+ * glossary, that are not of the kind picked), and letters and sections
+ * left empty. Markup: bismika_tidy_rm_sitemap() in inc/content-fixes.php
+ * and patterns/glossary-index.php.
  */
 ( function () {
 	'use strict';
@@ -22,15 +24,17 @@
 		}
 	} );
 	var timer;
+	var kind = '';
 	function run() {
 		var words = norm( box.value ).split( /\s+/ ).filter( Boolean );
 		var shown = 0;
-		root.classList.toggle( 'is-filtering', words.length > 0 );
+		var on = words.length > 0 || kind !== '';
+		root.classList.toggle( 'is-filtering', on );
 		items.forEach( function ( li ) {
 			var t = li.getAttribute( 'data-title' );
 			var ok = words.every( function ( w ) {
 				return t.indexOf( w ) !== -1;
-			} );
+			} ) && ( ! kind || li.getAttribute( 'data-kind' ) === kind );
 			li.hidden = ! ok;
 			if ( ok ) {
 				shown++;
@@ -43,10 +47,20 @@
 			}
 		} );
 		root.querySelectorAll( '.bm-index__group, .bm-index__section' ).forEach( function ( g ) {
-			g.hidden = words.length > 0 && ! g.querySelector( '.bm-index__item:not([hidden]), .bm-index__subitem:not([hidden])' );
+			g.hidden = on && ! g.querySelector( '.bm-index__item:not([hidden]), .bm-index__subitem:not([hidden])' );
 		} );
-		none.hidden = shown > 0 || ! words.length;
+		none.hidden = shown > 0 || ! on;
 	}
+	/* Glossary: the figures pick one kind of term; a second press shows all again. */
+	root.querySelectorAll( '.bm-gloss__kind' ).forEach( function ( btn ) {
+		btn.addEventListener( 'click', function () {
+			kind = kind === btn.getAttribute( 'data-kind' ) ? '' : btn.getAttribute( 'data-kind' );
+			root.querySelectorAll( '.bm-gloss__kind' ).forEach( function ( b ) {
+				b.setAttribute( 'aria-pressed', b.getAttribute( 'data-kind' ) === kind ? 'true' : 'false' );
+			} );
+			run();
+		} );
+	} );
 	box.addEventListener( 'input', function () {
 		clearTimeout( timer );
 		timer = setTimeout( run, 120 );

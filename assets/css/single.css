@@ -879,3 +879,44 @@
 }
 .bismika-further-line strong { color: var(--bm-navy); font-weight: 600; letter-spacing: .02em; }
 .bismika-further-line a { color: var(--bm-link, var(--bm-accent)); }
+
+/*
+ * The Glossary (3.0.2, patterns/glossary-index.php): the index styles
+ * above, with entries set as definitions. The figures pick a kind of term.
+ */
+.bismika-glossary-main .bismika-page__lead { max-width: 62ch; margin: .6em 0 0; font-size: 18px; line-height: 1.5; color: var(--bm-meta); }
+.bm-gloss { margin-top: 28px; }
+button.bm-index__figure.bm-gloss__kind { border: 0; cursor: pointer; text-align: left; font: inherit; }
+.bismika-prose button.bm-gloss__kind { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: var(--bm-r-card, 12px); background: var(--bm-navy); color: #fff; transition: transform .15s, box-shadow .15s, background-color .15s; }
+.bismika-prose button.bm-gloss__kind:hover { transform: translateY(-2px); box-shadow: var(--bm-shadow-lift); }
+.bismika-prose button.bm-gloss__kind[aria-pressed="true"] { background: var(--bm-accent); box-shadow: inset 0 0 0 2px var(--bm-gold, #b8913a); }
+.bismika-prose .bm-gloss__list { display: grid; gap: 0; margin: 0; }
+.bismika-prose .bm-gloss__entry { display: block; padding: 14px 0 16px; border-bottom: 1px solid var(--bm-border); scroll-margin-top: 120px; }
+.bismika-prose .bm-gloss__entry:last-child { border-bottom: 0; }
+.bismika-prose .bm-gloss__entry:target { margin: 0 -12px; padding: 14px 12px 16px; border-radius: 8px; background: color-mix(in srgb, var(--bm-gold, #b8913a) 12%, transparent); }
+.bismika-prose .bm-gloss__term { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 6px; font-family: var(--bm-serif); font-size: 21px; font-weight: 600; line-height: 1.25; }
+.bismika-prose .bm-gloss__term a { color: var(--bm-navy); text-decoration: none; }
+.bismika-prose .bm-gloss__term a:hover { color: var(--bm-accent); }
+.bm-gloss__kindtag { font-family: var(--bm-sans); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bm-meta); }
+.bismika-prose .bm-gloss__def { margin: 0; }
+.bismika-prose .bm-gloss__def p { margin: 0; max-width: 72ch; font-size: 16.5px; line-height: 1.6; text-align: left; hyphens: manual; }
+.bismika-prose ul.bismika-gloss__read { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0 !important; padding: 0 !important; list-style: none; font-family: var(--bm-sans); font-size: 13px; }
+.bismika-prose ul.bismika-gloss__read li { margin: 0; list-style: none; }
+.bismika-prose ul.bismika-gloss__read li::marker { content: none; }
+.bismika-prose ul.bismika-gloss__read a { color: var(--bm-accent); text-decoration: none; }
+.bismika-prose ul.bismika-gloss__read a::before { content: "→ "; color: var(--bm-gold, #b8913a); }
+.bismika-prose ul.bismika-gloss__read a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bm-gloss .bm-index__group { grid-template-columns: 64px minmax(0, 1fr); }
+@media (max-width: 600px) {
+	.bm-gloss .bm-index__group { grid-template-columns: 34px minmax(0, 1fr); }
+	.bismika-prose .bm-gloss__term { font-size: 19px; }
+}
+
+/* One glossary term (3.0.2, patterns/glossary-term.php) */
+.bismika-gloss-term__head .bismika-kicker { margin: 0 0 6px; }
+.bismika-gloss-term__body { max-width: 72ch; }
+.bismika-gloss-term__body p { font-size: 19px; line-height: 1.65; text-align: left; }
+.bismika-prose.bismika-gloss-term__body ul.bismika-gloss__read { display: grid; gap: 8px; margin-top: 22px !important; padding-top: 18px !important; border-top: 1px solid var(--bm-border); font-size: 14px; }
+.bismika-gloss-term__back { margin-top: 32px !important; font-family: var(--bm-sans); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.bismika-gloss-term__back a { color: var(--bm-accent); text-decoration: none; }
+.bismika-gloss-term__back a:hover { text-decoration: underline; text-underline-offset: 3px; }

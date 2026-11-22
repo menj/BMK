@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1618,6 +1618,45 @@ class Bismika_Setup {
 			}
 			self::row( 'Links', $from, sprintf( 'Now %1$s: %2$d articles and pages, %3$d fields, %4$d subject or tag records, %5$d comments, Theme Options %6$s', $to, $n['posts'], $n['meta'], $n['terms'], $n['comments'], $n['options'] ? 'updated' : 'already right' ) );
 		}
+	}
+
+	/**
+	 * 3.0.2: the glossary (inc/data/glossary.json). The Glossary Terms type
+	 * existed since 2.14 with no terms, so /glossary/ was an empty archive.
+	 * Each term the site does not have yet is published, with its kind
+	 * (_bismika_gloss_group); terms already there are left as they are.
+	 * Journaled.
+	 */
+	private static function glossary() {
+		$file = BISMIKA_DIR . '/inc/data/glossary.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['terms'] ) || ! post_type_exists( 'glossary' ) ) {
+			return;
+		}
+		$made = 0;
+		$kept = 0;
+		foreach ( $data['terms'] as $t ) {
+			if ( get_page_by_path( $t['slug'], OBJECT, 'glossary' ) ) {
+				$kept++;
+				continue;
+			}
+			$id = wp_insert_post( wp_slash( array(
+				'post_type'    => 'glossary',
+				'post_status'  => 'publish',
+				'post_title'   => $t['title'],
+				'post_name'    => $t['slug'],
+				'post_excerpt' => $t['excerpt'] ?? '',
+				'post_content' => $t['content'],
+			) ), true );
+			if ( is_wp_error( $id ) || ! $id ) {
+				continue;
+			}
+			self::$journal->created_post( (int) $id );
+			update_post_meta( (int) $id, '_bismika_gloss_group', sanitize_key( $t['group'] ?? '' ) );
+			$made++;
+		}
+		delete_transient( defined( 'BISMIKA_GLOSSARY_CACHE_KEY' ) ? BISMIKA_GLOSSARY_CACHE_KEY : 'bismika_glossary_terms_v1' );
+		self::row( 'Glossary', __( 'Terms', 'bismika' ), sprintf( '%1$d terms published at /glossary/; %2$d already there', $made, $kept ) );
 	}
 
 	/**

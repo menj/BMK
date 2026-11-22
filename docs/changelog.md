@@ -141,6 +141,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Opinions cards line up**: an article without a picture shows the
   logo panel at the same size as the photographs beside it.
 
+- **The glossary, written** (Site Setup step `glossary`,
+  `inc/data/glossary.json`, `templates/archive-glossary.html`,
+  `templates/single-glossary.html`). The Glossary type had stood empty
+  since 2.14, so /glossary/ said "No articles here yet". It now holds 45
+  terms in four kinds (Christian doctrine; the Bible and its text; missions
+  and polemic; the Islamic answer), each with a short definition, the
+  Muslim answer and links to the responses that argue it, those on Paul to
+  Apostle of Doom. The page is an A to Z index with a filter and the kinds
+  as buttons; each term has a plain page of its own.
+
 ### Fixed
 
 - A "Further reading" line added by Site Setup never takes the drop cap or
