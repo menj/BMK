@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.5] - One spelling for al Faruqi - 2026-11-22
+
+### Fixed
+
+- **Isma’il Raji al Faruqi**, spelled one way across the site
+  (`inc/names.php`). The archive had "Isma'il Ragi A. al Faruqi" (the new
+  Christian Ethics article's footnote), "Isma'il Raji al-Faruqi",
+  "Ismail R Al Faruqi", "Isma'il al-Faruqi" and "Ismail Faruqi"; all show
+  as "Isma’il Raji al Faruqi", and "al-Faruqi" alone as "al Faruqi". Made
+  as pages are shown (articles, footnotes, titles, excerpts, bylines, tag
+  names, citations, Rank Math titles and descriptions), so guest articles
+  are not edited; text inside HTML tags and addresses is left alone. The
+  article and seed source files use the same spelling.
+
 ## [3.0.4] - Start here paths - 2026-11-22
 
 ### Fixed
