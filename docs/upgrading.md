@@ -4,7 +4,7 @@
 
 ## Upgrading to 3.0.16
 
-Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 18 sets the Op-Ed's new picture and the writer of the four debate articles), and clear any page cache.
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 18 sets the Op-Ed's new picture and the writer of the four debate articles, and sets aside any Site Editor copy of the home template so the new section order applies), and clear any page cache.
 
 - Card excerpts now follow Theme Options, Homepage, "Excerpt length (characters)" (150). The old word count is no longer read.
 - Parallax is on (strong) by default: Theme Options, General, Motion.

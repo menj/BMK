@@ -34,6 +34,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Dates on cards**: every card's foot line shows the publication date
   beside the reading time ("22 Nov 2026 · 10 min read"); archive cards and
   Editor's Picks too.
+- **The home page tells a story** (templates/front-page.html): the voice
+  (Opinions), the work (Polemics), the proof (Editor's Picks), the life
+  (The Latest), the range (Trending topics and the Topic Index), another
+  voice (Watch), the way in and the invitation (Start Here and the
+  editor card), the follow (Never Miss a Response). The ads sit after The
+  Latest and after Watch, clear of the opening run. No article shows twice
+  on the page. Site Setup version 18 sets aside any Site Editor copy of the
+  home template so the new order applies.
 - **Editor's Picks is dynamic** (`bismika_picks_ids()` in inc/blocks.php):
   drawn from the sticky posts and the Start here articles (about 30 on
   the live site), shuffled on each visit, never repeating an article shown

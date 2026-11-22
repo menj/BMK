@@ -243,6 +243,7 @@ See docs/changelog.md for the full version history.
 * Fixed: the four debate articles name their writer, Mohd Elfie Nieshaem Juferi.
 * Added: parallax on the large pictures (Theme Options, General, Motion: strong, gentle or off).
 * Changed: card excerpts are at most 150 characters with a "Read on" link, and every card shows its date.
+* Changed: the home page is arranged as a story: Opinions, Polemics, Editor's Picks, The Latest, the Topic Index, Watch, Start Here, Follow.
 * Changed: Editor's Picks draws from the sticky posts and the Start here articles, shuffled on each visit.
 * Changed: the footer bar has DONATE, CONTRIBUTE and CONTACT, like the masthead.
 * Changed: on every title with a subtitle, only the title answers the hover; the Opinions feature headline's hover is a gold rule under the title.

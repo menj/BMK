@@ -176,24 +176,34 @@ phone below 700px. Content width 1360px with 16px to 40px side padding.
 
 ## 5. Home page order
 
+From 3.0.16 the home page is arranged as a story that shows, rather than
+tells, what the site offers (templates/front-page.html):
+
 1. Masthead (part); on the front page its site title is the page's h1
-2. Trending topics: tag cloud of the most used tags, Start Here tags left out
-3. Opinions | Editorial: cover hero (newest opinion) and three cards
-4. New Here? Start Here.: three paths (two articles each from the starter
-   tags) and the editor card
-5. Polemics: panel with heading and newest rebuttal; a list of seven
-6. The Latest: six cards, excluding articles shown in 3 and 5
-7. Ad slot: home
-8. Editor's Picks: sticky posts and the Start here articles, shuffled on each
-   visit (3.0.16; Homepage options `bismika_picks_pool`, `bismika_picks_order`),
-   on the navy band
+2. **The voice.** Opinions | Editorial: cover hero (newest opinion) and three cards
+3. **The work.** Polemics: panel with heading and newest rebuttal; a list of seven
+4. **The proof.** Editor's Picks: sticky posts and the Start here articles,
+   shuffled on each visit (3.0.16; Homepage options `bismika_picks_pool`,
+   `bismika_picks_order`), on the navy band
+5. **The life.** The Latest: six cards, excluding articles shown above
+6. Ad slot: home
+7. **The range.** Trending topics (the tag cloud, Start Here tags left out),
+   then the Topic Index: Islam, Christianity, History, Bible, Muhammad,
+   Qur'an, Hadith, Jesus; three headlines each
+8. **Another voice.** Watch: a carousel of the newest videos with arrows at
+   its edges; cards play in an overlay; hidden while there are no videos
 9. Ad slot: home
-9a. Watch: a carousel of the newest videos with arrows at its edges; cards
-    play in an overlay; hidden while there are no videos (3.0.1)
-10. Topic Index: Islam, Christianity, History, Bible, Muhammad, Qur'an,
-    Hadith, Jesus; three headlines each
-11. Never Miss a Response: Telegram, YouTube, WhatsApp (shown when set);
-    "Video Replies from The Muslim Apologist" links to the editor's website
+10. **The way in, and the invitation.** New Here? Start Here.: three reader
+    paths and the editor card (Contribute a Response, Write to the Editor)
+11. **The follow.** Never Miss a Response: Telegram, YouTube, WhatsApp (shown
+    when set); "Video Replies from The Muslim Apologist" links to the
+    editor's website
+12. Search panel beside the book panel, on a navy band
+13. Footer (part) and the search overlay
+
+No article appears twice: sections that show articles record them
+(`bismikaCollect`) and later sections leave them out (`bismikaExclude`),
+including each Topic Index column and the reader paths.
 
 Section headings carry no numbers and the lists no counters (3.0.1).
 YouTube is https://www.youtube.com/c/TheMuslimApologist; the editor's
@@ -201,8 +211,6 @@ website (Theme Options, General, The editor) is
 https://themuslimapologist.online and is the founder's `url` in the
 structured data. A YouTube field still holding the website reads as the
 channel.
-12. Search panel beside the book panel, on a navy band
-13. Footer (part) and the search overlay
 
 ## 6. Block filters (`inc/blocks.php`)
 

@@ -63,7 +63,7 @@ $portrait = get_theme_file_uri( 'assets/images/editor-portrait.webp' );
 <!-- wp:paragraph {"className":"bismika-path__text"} --><p class="bismika-path__text"><?php echo esc_html( $path['text'] ); ?></p><!-- /wp:paragraph -->
 <?php
 if ( $path['tag'] && get_term_by( 'slug', $path['tag'], 'post_tag' ) ) {
-	echo bismika_p_query( array( 'perPage' => 2, 'bismikaTagSlug' => $path['tag'], 'bismikaCollect' => true ), bismika_p_title( 4, 'bismika-path__link' ), 'bismika-path__list' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	echo bismika_p_query( array( 'perPage' => 2, 'bismikaTagSlug' => $path['tag'], 'bismikaExclude' => true, 'bismikaCollect' => true ), bismika_p_title( 4, 'bismika-path__link' ), 'bismika-path__list' ); // phpcs:ignore WordPress.Security.EscapeOutput
 }
 /* Fixed links: search and the year list for researchers, then the reply indexes that exist. */
 $links = array();

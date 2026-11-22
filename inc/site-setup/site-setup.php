@@ -34,7 +34,7 @@ const BISMIKA_SETUP_ADDED = array(
 	'14' => array( 'featured', 'writers', 'contribute_form' ),
 	'15' => array( 'featured' ),
 	'16' => array( 'featured', 'writers' ),
-	'17' => array( 'writers' ),
+	'17' => array( 'stored_templates', 'writers' ),
 	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
 );
 
