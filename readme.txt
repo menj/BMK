@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.15
+Stable tag: 3.0.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -238,6 +238,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.16 =
+* Fixed: on wide screens the caption under an article's own picture sat at the far left instead of under the picture.
 
 = 3.0.15 =
 * Added: on the Contribute and Donate page, readers choose to write to the editor or to submit a response as a PDF, a Word (.docx) file or a Google Docs link. Files are checked by type and content (no scripts, no macros), capped in size, kept under random names in a folder closed to the web, and downloaded by the editor from Messages.

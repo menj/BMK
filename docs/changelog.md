@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.16] - Lead-picture caption alignment - 2026-11-22
+
+### Fixed
+
+- The caption under an article's own picture kept a zero side margin,
+  which overrode the article column's automatic centring: on screens wide
+  enough for the column to stop at its maximum width, the caption sat at
+  the far left while the picture stayed centred
+  (`.bismika-article__caption`, single.css).
+
+---
+
 ## [3.0.15] - Submissions, journal captions and notes, print - 2026-11-22
 
 ### Added

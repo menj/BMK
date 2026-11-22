@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.16
+
+A style fix only. Upload as before (folder named `BMK`) and clear any page cache.
+
 ## Upgrading to 3.0.15
 
 Upload as before (folder named `BMK`) and open the Dashboard as an
