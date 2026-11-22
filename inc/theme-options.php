@@ -33,6 +33,9 @@ function bismika_option_tabs() {
 		'contact'   => __( 'Contact', 'bismika' ),
 		'ads'       => __( 'Ads', 'bismika' ),
 		'notices'   => __( 'Notice Pages', 'bismika' ),
+		'languages' => __( 'Languages', 'bismika' ),
+		'privacy'   => __( 'Privacy', 'bismika' ),
+		'signin'    => __( 'Sign-in', 'bismika' ),
 		'advanced' => __( 'Advanced', 'bismika' ),
 	);
 }
@@ -357,6 +360,26 @@ function bismika_option_fields() {
 	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page could not be built. The fault is recorded under the reference below. Please try again in a moment.', '' );
 	$f['bismika_notice_db_title']  = array( 'notices', $nw, 'text', __( 'Database outage: heading', 'bismika' ), 'The archive is out of reach', '' );
 	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. Please try again in a few minutes.', '' );
+
+	/* Languages: translations told to search engines (3.0.2, inc/languages/languages.php) */
+	$lg = __( 'Translations', 'bismika' );
+	$f['bismika_alt_post_types'] = array( 'languages', $lg, 'posttypes', __( 'Show the Translations box on', 'bismika' ), array( 'post', 'page' ), __( 'Subjects and tags have the same fields on their edit screens.', 'bismika' ) );
+	$f['bismika_alt_html_lang']  = array( 'languages', $lg, 'checkbox', __( 'Let an article name its own language', 'bismika' ), 1, __( 'For an article written in another language than the site’s: sets the page’s language (and right-to-left for Arabic, Urdu and Persian).', 'bismika' ) );
+	$f['bismika_alt_sitemap']    = array( 'languages', $lg, 'checkbox', __( 'List translations in the XML sitemaps', 'bismika' ), 1, __( 'Adds the same alternates to Rank Math’s sitemaps.', 'bismika' ) );
+	$f['bismika_alt_front']      = array( 'languages', __( 'Front page', 'bismika' ), 'textarea', __( 'Translations of the home page', 'bismika' ), '', __( 'One per line: a language code, a space, the address. For example: ms https://example.my/ — and x-default for everyone else.', 'bismika' ) );
+	$f['bismika_alt_import']     = array( 'languages', __( 'Import', 'bismika' ), 'textarea', __( 'Paste CSV to import', 'bismika' ), '', __( 'The columns of the download above: kind, id, page, language, translation. Each item named gets exactly the rows given; the field empties after saving.', 'bismika' ) );
+
+	/* Privacy: cookie consent (3.0.2, inc/consent/consent.php) */
+	$pc = __( 'Cookie consent', 'bismika' );
+	$f['bismika_consent_mode']  = array( 'privacy', $pc, 'select', __( 'Ask for consent', 'bismika' ), '', __( 'Off: no bar, and plugins are told every cookie is allowed. Ask first: statistics and advertising wait for the reader (required for readers in the EU and UK). Until declined: cookies are set unless the reader says no.', 'bismika' ), array( '' => __( 'Off', 'bismika' ), 'optin' => __( 'Ask first (opt-in)', 'bismika' ), 'optout' => __( 'Until declined (opt-out)', 'bismika' ) ) );
+	$f['bismika_consent_title'] = array( 'privacy', $pc, 'text', __( 'Bar: heading', 'bismika' ), 'Cookies on this site', '' );
+	$f['bismika_consent_text']  = array( 'privacy', $pc, 'textarea', __( 'Bar: message', 'bismika' ), 'We use a few cookies to count our readers and to show the ads that keep these answers free. Choose what you allow; you can change it at any time from the link at the foot of each page.', __( 'The privacy policy page (Settings, Privacy) is linked after it.', 'bismika' ) );
+	$f['bismika_consent_days']  = array( 'privacy', $pc, 'number', __( 'Remember a choice for (days)', 'bismika' ), 180, '', array( 1, 395 ) );
+
+	/* Sign-in: a private address (3.0.2, inc/sign-in/sign-in.php) */
+	$si = __( 'Sign-in address', 'bismika' );
+	$f['bismika_signin_slug'] = array( 'signin', $si, 'text', __( 'Sign in at', 'bismika' ), '', __( 'One word or a few joined by hyphens, for example “editors-desk”. The sign-in screen moves there and wp-login.php answers as a missing page. Leave empty to keep wp-login.php.', 'bismika' ) );
+	$f['bismika_signin_away'] = array( 'signin', $si, 'text', __( 'Visitors who open /wp-admin/ go to', 'bismika' ), '', __( 'A page’s address (for example “contact”). Leave empty for the “not found” page.', 'bismika' ) );
 
 	/* Advanced */
 	$f['bismika_show_mywot']        = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Show the MyWOT trust badge', 'bismika' ), 1, '' );

@@ -1,0 +1,110 @@
+/*
+ * assets/css/consent.css: the cookie consent bar and panel (3.0.2).
+ * Colours are the active scheme's (--bm-*), so every colour scheme and
+ * style variation dresses it. Markup: assets/js/consent.js.
+ */
+
+.bismika-consent {
+	position: fixed;
+	inset: auto 16px 16px;
+	z-index: 99990;
+	display: flex;
+	justify-content: center;
+	pointer-events: none;
+	animation: bismika-consent-in .25s ease-out both;
+}
+.bismika-consent__card {
+	pointer-events: auto;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 720px;
+	padding: 20px 24px;
+	border: 1px solid var(--bm-border, #d9dfeb);
+	border-top: 3px solid var(--bm-gold, #b8913a);
+	border-radius: var(--bm-r-card, 12px);
+	background: var(--bm-surface, #fff);
+	box-shadow: var(--bm-shadow-lift, 0 12px 32px rgba(21, 39, 76, .18));
+	color: var(--bm-text, #333);
+	font-family: var(--bm-sans, Montserrat, sans-serif);
+	font-size: 14px;
+	line-height: 1.55;
+}
+.bismika-consent__title {
+	margin: 0 0 6px;
+	font-family: var(--bm-serif, Georgia, serif);
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--bm-navy, #15274c);
+}
+.bismika-consent__text { margin: 0; color: var(--bm-meta, #5b6478); }
+.bismika-consent__text a { color: var(--bm-link, var(--bm-accent)); text-underline-offset: 2px; }
+
+.bismika-consent__panel {
+	display: grid;
+	gap: 2px;
+	margin: 16px 0 0;
+	padding: 0;
+	border: 0;
+	border-top: 1px solid var(--bm-border, #d9dfeb);
+}
+.bismika-consent__panel[hidden] { display: none; }
+.bismika-consent__row {
+	display: grid;
+	grid-template-columns: 18px 1fr;
+	gap: 12px;
+	align-items: start;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--bm-border, #d9dfeb);
+	cursor: pointer;
+}
+.bismika-consent__row input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--bm-accent, #4267b2); }
+.bismika-consent__row input:disabled + .bismika-consent__words { opacity: .75; }
+.bismika-consent__words strong { display: block; color: var(--bm-navy, #15274c); font-weight: 600; }
+.bismika-consent__words span { display: block; color: var(--bm-meta, #5b6478); font-size: 13px; }
+
+.bismika-consent__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+.bismika-consent__btn {
+	min-height: 40px;
+	padding: 8px 18px;
+	border: 1px solid var(--bm-navy, #15274c);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--bm-navy, #15274c);
+	font: 600 12px/1 var(--bm-sans, Montserrat, sans-serif);
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color .15s, color .15s, border-color .15s;
+}
+.bismika-consent__btn:hover,
+.bismika-consent__btn:focus-visible { background: var(--bm-light, #f0f3f9); }
+.bismika-consent__btn.is-primary { border-color: var(--bm-accent, #4267b2); background: var(--bm-accent, #4267b2); color: #fff; }
+.bismika-consent__btn.is-primary:hover,
+.bismika-consent__btn.is-primary:focus-visible { border-color: var(--bm-navy, #15274c); background: var(--bm-navy, #15274c); }
+.bismika-consent__btn:focus-visible { outline: 2px solid var(--bm-accent, #4267b2); outline-offset: 2px; }
+
+/* Equal choice: on phones the three buttons share the row. */
+@media (max-width: 560px) {
+	.bismika-consent { inset: auto 8px 8px; }
+	.bismika-consent__card { padding: 16px; }
+	.bismika-consent__actions { display: grid; grid-template-columns: 1fr 1fr; }
+	.bismika-consent__btn.is-primary { grid-column: 1 / -1; order: -1; }
+}
+
+.bismika-consent-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.bismika-footer__sep { margin: 0 6px; opacity: .6; }
+
+html[data-theme="dark"] .bismika-consent__btn.is-quiet { border-color: currentColor; }
+
+@keyframes bismika-consent-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .bismika-consent { animation: none; } }
+@media print { .bismika-consent { display: none !important; } }

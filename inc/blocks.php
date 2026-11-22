@@ -591,7 +591,8 @@ function bismika_dropcap( $html ) {
 		}
 		$note = preg_match( '#^(?:N\.?\s?B\.?\b|Note\b|Editor|Update\b|\[|\()#i', $text )
 			|| ( preg_match( '#^<(em|i|strong|b)\b[^>]*>.*</\1>[\s.,;:]*$#is', $inner ) && '' === trim( wp_strip_all_tags( preg_replace( '#<(em|i|strong|b)\b[^>]*>.*?</\1>#is', '', $inner ) ), " \t\n\r\0\x0B.,;:" ) )
-			|| str_word_count( $text ) < 12;
+			|| str_word_count( $text ) < 12
+			|| false !== strpos( (string) $m[1][ $i ][0], 'bismika-further-line' ); // 3.0.2: a "Further reading" line added by Site Setup.
 		if ( $note ) {
 			continue;
 		}

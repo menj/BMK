@@ -175,6 +175,10 @@ function bismika_mark_last_paragraph( $content, $notes, $protected ) {
 		if ( ( false !== $notes && $end > $notes ) || bismika_mark_in( $start, $protected ) || bismika_mark_inside_container( $content, $start ) ) {
 			continue;
 		}
+		/* 3.0.2: a "Further reading" line follows the article; the mark ends the article itself. */
+		if ( false !== strpos( substr( $p[0], 0, (int) strpos( $p[0], '>' ) ), 'bismika-further-line' ) ) {
+			continue;
+		}
 		if ( '' !== trim( wp_strip_all_tags( str_replace( '&nbsp;', '', preg_replace( '/<br\s*\/?>/i', '', $m[1][ $i ][0] ) ) ) ) ) {
 			$found = $end - 4;
 		}

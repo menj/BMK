@@ -2,6 +2,54 @@
 
 ---
 
+## Upgrading from 3.0.1 to 3.0.2
+
+### Before you upload
+
+1. Back up the database.
+2. If a plugin hides the sign-in page, note its address: the theme keeps it
+   (Theme Options, Sign-in), so bookmark it before you start.
+
+### Upload and run
+
+1. Upload `BMK-3.0.2.zip` with "Replace current with uploaded".
+2. Open the Dashboard as an administrator. Site Setup runs the 3.0.2 steps
+   once and adds their rows to the report in Appearance, Site Setup.
+
+### What Site Setup does
+
+- `absorbed`: if a separate plugin for translations (hreflang), unlisted
+  posts, the consent interface or a hidden sign-in page is installed, its
+  settings and per-item data move into Theme Options and the theme's
+  fields, its options are removed and the plugin is switched off. Delete
+  the plugins afterwards.
+- `revisions`: Original Sin or Original Forgiveness? is published (if it is
+  still a draft; the draft's text stays in its revisions).
+- `featured`: eight articles get new featured images (the Green Dome for
+  The Death of Muhammad; Pexels photographs for seven others).
+- `alts`: library images without a description get one.
+- `privacy`: the Privacy Policy is published and set in Settings, Privacy,
+  unless one is already published. Read it and adjust it to your hosting.
+- `slugs`: 35 long addresses are shortened, each with a 301 from the old
+  one; links inside articles are updated.
+- `articles`: "al Faruqi on Christian Ethics" is published and linked from
+  four related articles.
+- `redirects`: the old addresses are written into Rank Math's
+  Redirections.
+
+### After the run
+
+- Check Rank Math, Redirections: the old long addresses are listed.
+- Resubmit the sitemap in Google Search Console.
+- Cookie consent is off until you turn it on (Theme Options, Privacy).
+  Readers in the EU and UK need it on ("Ask first").
+- If you use the Jetpack app or another XML-RPC client without Jetpack,
+  add `define( 'BISMIKA_KEEP_XMLRPC', true );` to wp-config.php.
+
+Undo (Appearance, Site Setup) reverses every step above.
+
+---
+
 ## Upgrading from 3.0.0 to 3.0.1
 
 ### Before you upload

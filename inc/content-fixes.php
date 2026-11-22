@@ -276,3 +276,160 @@ function bismika_symbol_font( $html ) {
 	}, (string) $html );
 }
 add_filter( 'the_content', 'bismika_symbol_font', 9 );
+
+/*
+ * A picture shown twice (3.0.2). When an article's own picture also stands
+ * in its text (a book review's cover, a portrait of the person written
+ * about), the article page shows it once, where the author placed it, and
+ * the frame at the top is left out. Cards, the home page and social
+ * previews keep the picture.
+ */
+function bismika_featured_in_text( $post_id ) {
+	$thumb = (int) get_post_thumbnail_id( $post_id );
+	if ( ! $thumb ) {
+		return false;
+	}
+	$file = (string) get_post_meta( $thumb, '_wp_attached_file', true );
+	if ( '' === $file ) {
+		return false;
+	}
+	$stem    = preg_replace( '/\.(webp|avif|jpe?g|png|gif)$/i', '', basename( $file ) );
+	$content = (string) get_post_field( 'post_content', $post_id, 'raw' );
+	return false !== strpos( $content, 'wp-image-' . $thumb . '"' )
+		|| false !== strpos( $content, '"id":' . $thumb . ',' ) || false !== strpos( $content, '"id":' . $thumb . '}' )
+		|| (bool) preg_match( '~/' . preg_quote( $stem, '~' ) . '(?:-\d+x\d+)?\.(?:webp|avif|jpe?g|png|gif)~i', $content );
+}
+add_filter( 'render_block_core/post-featured-image', static function ( $html, $block, $instance = null ) {
+	if ( is_admin() || ! is_singular( 'post' ) || false === strpos( (string) ( $block['attrs']['className'] ?? '' ), 'bismika-article__image' ) ) {
+		return $html;
+	}
+	$id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : get_queried_object_id();
+	return ( $id === get_queried_object_id() && bismika_featured_in_text( $id ) ) ? '' : $html;
+}, 10, 3 );
+
+/*
+ * Pictures without a description (3.0.2). Screen readers and search
+ * engines read an image's alt text; 179 articles had pictures with none.
+ * The library record's own text is used first, then its title when the
+ * title reads as words, then the file's name, which 3.0.1 made
+ * descriptive ("thoracic-aorta-viewed-from-the-left"). Site Setup step
+ * "alts" writes the same into the library so cards and previews have it.
+ */
+function bismika_alt_words_from_file( $file ) {
+	$stem = preg_replace( '/\.(webp|avif|jpe?g|png|gif|svg)$/i', '', basename( (string) $file ) );
+	$stem = preg_replace( '/-(?:\d+x\d+|scaled|\d{1,2})$/', '', $stem );
+	$stem = preg_replace( '/-(?:\d+x\d+|scaled|\d{1,2})$/', '', $stem );
+	$text = trim( preg_replace( '/[\s_-]+/', ' ', $stem ) );
+	if ( '' === $text || ! preg_match( '/[a-z]{3}/i', $text ) || preg_match( '/^(?:img|dsc|image|screenshot|photo|maxresdefault|untitled)\b/i', $text ) ) {
+		return '';
+	}
+	return ucfirst( $text );
+}
+
+/** Whether a description is only a file name ("sura-fatiha.png", "rp_aqsa1"). */
+function bismika_alt_is_filename( $alt ) {
+	$alt = trim( (string) $alt );
+	return (bool) preg_match( '/\.(?:jpe?g|png|gif|webp|avif|svg)$/i', $alt ) || (bool) preg_match( '/^(?:rp_|img_|dsc_?|image\d|screenshot)/i', $alt ) || false !== strpos( $alt, '_' ) || ( false === strpos( $alt, ' ' ) && (bool) preg_match( '/[-\d]/', $alt ) );
+}
+
+/** Whether a library title reads as words rather than a file name. */
+function bismika_alt_title_usable( $title ) {
+	$title = trim( wp_strip_all_tags( (string) $title ) );
+	return '' !== $title && false !== strpos( $title, ' ' ) && false === strpos( $title, '_' ) && ! preg_match( '/\.(?:jpe?g|png|gif|webp|avif)$/i', $title ) && ! preg_match( '/^(?:rp_|img|dsc|image|screenshot|cropped)/i', $title );
+}
+
+/** The description for a library image: its alt, a readable title, or its file's name. */
+function bismika_alt_for_attachment( $id ) {
+	$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+	if ( '' !== $alt && ! bismika_alt_is_filename( $alt ) ) {
+		return $alt;
+	}
+	$title = get_the_title( $id );
+	if ( bismika_alt_title_usable( $title ) ) {
+		return trim( wp_strip_all_tags( $title ) );
+	}
+	return bismika_alt_words_from_file( (string) get_post_meta( $id, '_wp_attached_file', true ) );
+}
+
+add_filter( 'wp_get_attachment_image_attributes', static function ( $attr, $attachment ) {
+	if ( ( ! isset( $attr['alt'] ) || '' === trim( (string) $attr['alt'] ) ) && $attachment instanceof WP_Post ) {
+		$alt = bismika_alt_for_attachment( $attachment->ID );
+		if ( '' !== $alt ) {
+			$attr['alt'] = $alt;
+		}
+	}
+	return $attr;
+}, 20, 2 );
+
+add_filter( 'the_content', static function ( $html ) {
+	if ( false === stripos( (string) $html, '<img' ) ) {
+		return $html;
+	}
+	return preg_replace_callback( '~<img\b[^>]*>~i', static function ( $m ) {
+		$tag = $m[0];
+		if ( preg_match( '~\balt=(["\'])\s*([^"\']*\S[^"\']*)\1~i', $tag, $has ) && ! bismika_alt_is_filename( html_entity_decode( $has[2] ) ) ) {
+			return $tag;
+		}
+		$alt = '';
+		if ( preg_match( '~wp-image-(\d+)~', $tag, $id ) ) {
+			$alt = bismika_alt_for_attachment( (int) $id[1] );
+		}
+		if ( '' === $alt && preg_match( '~\bsrc=(["\'])([^"\']+)\1~i', $tag, $src ) ) {
+			$alt = bismika_alt_words_from_file( wp_parse_url( $src[2], PHP_URL_PATH ) );
+		}
+		if ( '' === $alt ) {
+			return $tag;
+		}
+		$tag = preg_replace( '~\s+alt=(["\'])[^"\']*\1~i', '', $tag );
+		return preg_replace( '~^<img\b~i', '<img alt="' . esc_attr( $alt ) . '"', $tag );
+	}, (string) $html );
+}, 999 ); // Last: the image and lightbox filters rebuild tags.
+
+/*
+ * Markup from the 1990s site (3.0.2), rewritten as the article is drawn:
+ * - <font face="Courier New"> marked a critic's words: the theme's critic
+ *   face (Special Elite), as span.bismika-critic;
+ * - <font size=-1> is <small>; other <font> tags (size, colour) are dropped
+ *   and their words kept (Symbol was handled by bismika_symbol_font());
+ * - <center> is div.bismika-center, and the paragraph wrapped around it
+ *   by the old editor is opened and closed around it instead;
+ * - empty paragraphs and empty list items (left by converters) go, and a
+ *   list left with no items goes with them.
+ */
+function bismika_legacy_markup( $html ) {
+	$html = (string) $html;
+	if ( false !== stripos( $html, '<font' ) ) {
+		$html = preg_replace_callback( '~<font\b([^>]*)>(.*?)</font>~is', static function ( $m ) {
+			$attrs = $m[1];
+			if ( preg_match( '~face\s*=\s*["\']?[^"\'>]*courier~i', $attrs ) ) {
+				return '<span class="bismika-critic">' . $m[2] . '</span>';
+			}
+			if ( preg_match( '~size\s*=\s*["\']?-\d~i', $attrs ) ) {
+				return '<small>' . $m[2] . '</small>';
+			}
+			return $m[2];
+		}, $html );
+		/* Nested or unclosed tags left over. */
+		$html = preg_replace( '~</?font\b[^>]*>~i', '', $html );
+	}
+	if ( false !== stripos( $html, '<center' ) ) {
+		$html = preg_replace( '~<p\b[^>]*>\s*(<center\b)~i', '$1', $html );
+		$html = preg_replace( '~(</center>)\s*</p>~i', '$1', $html );
+		$html = preg_replace( '~<center\b[^>]*>~i', '<div class="bismika-center">', $html );
+		$html = str_ireplace( '</center>', '</div>', $html );
+		$html = preg_replace( '~(<div class="bismika-center">)\s*(?:</p>|<br\s*/?>)+~i', '$1', $html );
+	}
+	$blank = '(?:\s|&nbsp;|&#160;|&#xA0;|<br\s*/?>|\x{00A0})*';
+	/* Repeated: a nested list emptied in one pass leaves its parent item empty for the next. */
+	for ( $i = 0; $i < 4; $i++ ) {
+		$before = $html;
+		$html   = preg_replace( '~<p\b[^>]*>' . $blank . '</p>~iu', '', $html );
+		$html   = preg_replace( '~<li\b[^>]*>' . $blank . '</li>~iu', '', $html );
+		$html   = preg_replace( '~<(ul|ol)\b[^>]*>\s*</\1>~i', '', $html );
+		if ( $before === $html ) {
+			break;
+		}
+	}
+	return $html;
+}
+add_filter( 'the_content', 'bismika_legacy_markup', 98 ); // After the other repairs, which can leave a paragraph or item empty.

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ Every page is built from core blocks:
 == Installation ==
 
 1. Install and keep Twenty Twenty-Five (the parent theme).
-2. Upload BMK-3.0.1.zip in Appearance, Themes, Add New, and activate it.
+2. Upload BMK-3.0.2.zip in Appearance, Themes, Add New, and activate it.
    When replacing 2.x, choose "Replace current with uploaded".
 3. Visit the Dashboard as an administrator. Site Setup runs once.
 4. Review Appearance, Site Setup and Appearance, Theme Options.
@@ -65,6 +65,10 @@ Appearance, Theme Options:
 * Citations: the citation box, styles, export files, search engine tags.
 * Ads: master switch, publisher ID, one ad unit per slot.
 * Notice Pages: error pages, maintenance mode and their wording.
+* Languages: translations of articles told to search engines (hreflang),
+  their check, CSV export and import.
+* Privacy: cookie consent (the shared consent interface and the bar).
+* Sign-in: a private sign-in address in place of wp-login.php.
 * Advanced: MyWOT badge, copy protection, glossary links, analytics,
   head code, the security scan and a link to Site Setup.
 
@@ -109,6 +113,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.2 =
+Back up first. Site Setup shortens 35 long addresses (each with a 301 through Rank Math), publishes "al Faruqi on Christian Ethics", and takes over from separate plugins for hreflang, unlisting, consent and a hidden sign-in page if they are installed (bookmark your sign-in address first). Undo reverses it all. See docs/upgrading.md.
 
 = 3.0.1 =
 Clean an infected server first (SECURITY.md), back up, and update WP Perf Shield to 1.4.165 before the theme. Site Setup restores missing content, removes 2026 spam, takes over from the citation, justification and closing-mark plugins, and moves the images to WebP and AVIF; Undo reverses all but the restored content and the deleted spam. The table of contents needs PHP 8.4. See docs/upgrading.md.
