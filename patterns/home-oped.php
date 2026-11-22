@@ -23,7 +23,7 @@ $hero  = '<!-- wp:cover {"useFeaturedImage":true,"dimRatio":0,"isUserOverlayColo
 $hero .= '<div class="wp-block-cover has-custom-content-position is-position-bottom-left bismika-hero" style="min-height:560px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">';
 $hero .= $label_pill( 'bismika-hero__pill' );
 $hero .= bismika_p_title( 3, 'bismika-hero__title' );
-$hero .= bismika_p_excerpt( 34, 'bismika-hero__excerpt' );
+$hero .= bismika_p_excerpt( 26, 'bismika-hero__excerpt' );
 $hero .= '<!-- wp:group {"className":"bismika-hero__actions","layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group bismika-hero__actions">';
 $hero .= '<!-- wp:read-more {"content":"' . esc_attr__( 'Read the Article', 'bismika' ) . '","className":"bismika-hero__read"} /-->';
 $hero .= bismika_p_button( __( 'More Opinions', 'bismika' ), $url, 'is-style-pill-outline bismika-hero__more' );

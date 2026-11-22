@@ -6,6 +6,9 @@
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 17 sets the Op-Ed's new picture), and clear any page cache.
 
+- Card excerpts now follow Theme Options, Homepage, "Excerpt length (characters)" (150). The old word count is no longer read.
+- Parallax is on (strong) by default: Theme Options, General, Motion.
+
 ## Upgrading to 3.0.15
 
 Upload as before (folder named `BMK`) and open the Dashboard as an

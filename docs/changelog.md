@@ -6,9 +6,30 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.16] - Lead-picture caption alignment, Op-Ed picture - 2026-11-22
+## [3.0.16] - Card excerpts and dates, headline hover, parallax - 2026-11-22
+
+### Added
+
+- **Parallax** on the large pictures (`assets/js/parallax.js`): the
+  Opinions feature photo, each article's own picture and cover pictures
+  move more slowly than the page as it scrolls. Theme Options, General,
+  Motion (`bismika_parallax`: strong, the default; gentle; off). Half as
+  strong on phones; a picture shown whole on a flat background stays
+  still; nothing moves under `prefers-reduced-motion`.
 
 ### Changed
+
+- **Card excerpts** are at most 150 characters, cut at a whole word, and
+  end with a quiet "Read on →" link counted in the 150
+  (the `render_block_core/post-excerpt` filter in inc/content-fixes.php; Theme Options,
+  Homepage, `bismika_excerpt_chars`, 80 to 150). The summary under an
+  article's own title is left whole.
+- **Dates on cards**: every card's foot line shows the publication date
+  beside the reading time ("22 Nov 2026 · 10 min read"); archive cards and
+  Editor's Picks too.
+- **The Opinions feature headline** on hover: no underline; a gold rule
+  draws in under the title (the subtitle stays as it is), the picture
+  zooms a little, the shade deepens and the Read button lights.
 
 - "Muslims Are Not Leaving Islam" leads with a photograph of a vast
   congregation in prostration (Kafeel Ahmed / Pexels) instead of one of

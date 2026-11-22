@@ -730,3 +730,49 @@ add_filter( 'render_block_core/post-featured-image', static function ( $html, $b
 	}
 	return $html;
 }, 10, 3 );
+
+/**
+ * Card excerpts (3.0.16): at most 150 characters (Theme Options, Homepage,
+ * 80 to 150), the "Read on" link included, cut at a whole word with an
+ * ellipsis. Applies to every excerpt drawn by bismika_p_excerpt() (cards,
+ * rows, the Opinions feature, the Polemics lead, archives, search, related
+ * articles); the summary under an article's own title is left whole.
+ *
+ * @param string $text  Plain text of the excerpt.
+ * @param string $more  The link text.
+ * @param int    $limit Characters in all.
+ * @return string Plain text, cut to fit with the link (no ellipsis when it already fits).
+ */
+function bismika_excerpt_cut( $text, $more, $limit ) {
+	$text = trim( preg_replace( '/\s+/u', ' ', $text ) );
+	$room = $limit - mb_strlen( ' ' . $more );
+	if ( mb_strlen( $text ) <= $room ) {
+		return $text;
+	}
+	$room -= 1; // The ellipsis.
+	$cut   = mb_substr( $text, 0, $room + 1 );
+	$cut   = preg_replace( '/\s+\S*$/u', '', $cut ); // Back to the last whole word.
+	$cut   = rtrim( $cut, " ,;:—–-" );
+	return $cut . '…';
+}
+
+add_filter( 'render_block_core/post-excerpt', static function ( $html, $block, $instance = null ) {
+	$class = (string) ( $block['attrs']['className'] ?? '' );
+	if ( false === strpos( $class, 'bismika-excerpt' ) ) {
+		return $html;
+	}
+	$post_id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : (int) get_the_ID();
+	if ( ! $post_id || ! preg_match( '~<p class="wp-block-post-excerpt__excerpt">(.*?)</p>~s', $html, $m ) ) {
+		return $html;
+	}
+	$limit = max( 80, min( BISMIKA_EXCERPT_CHARS, (int) bismika_opt( 'bismika_excerpt_chars' ) ?: BISMIKA_EXCERPT_CHARS ) );
+	$more  = __( 'Read on', 'bismika' );
+	$text  = html_entity_decode( wp_strip_all_tags( preg_replace( '~<a\b[^>]*class="wp-block-post-excerpt__more-link"[^>]*>.*?</a>~s', '', $m[1] ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text  = rtrim( preg_replace( '/(\s*(\[…\]|\[&hellip;\]|&hellip;|…|\.\.\.))+$/u', '', $text ) );
+	if ( '' === $text ) {
+		return $html;
+	}
+	$cut  = bismika_excerpt_cut( $text, $more, $limit );
+	$link = '<a class="bismika-readon" href="' . esc_url( get_permalink( $post_id ) ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: article title */ __( 'Read on: %s', 'bismika' ), wp_strip_all_tags( get_the_title( $post_id ) ) ) ) . '">' . esc_html( $more ) . '</a>';
+	return str_replace( $m[0], '<p class="wp-block-post-excerpt__excerpt">' . wptexturize( esc_html( $cut ) ) . ' ' . $link . '</p>', $html );
+}, 10, 3 );

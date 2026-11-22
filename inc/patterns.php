@@ -118,8 +118,18 @@ function bismika_p_title( $level = 3, $class = 'bismika-card__title' ) {
 }
 
 /** Excerpt. */
+/** Longest excerpt on a card, in characters, "Read on" included (3.0.16). */
+const BISMIKA_EXCERPT_CHARS = 150;
+
+/**
+ * A card's excerpt. From 3.0.16 every card excerpt is cut to 150
+ * characters (Theme Options, Homepage, `bismika_excerpt_chars`; the old
+ * word count `bismika_excerpt_length` is no longer read) at a whole word, "Read on" link
+ * included, by bismika_card_excerpt() in inc/content-fixes.php; the block
+ * only fetches enough words for that. $words is kept for older callers.
+ */
 function bismika_p_excerpt( $words = 26, $class = 'bismika-card__excerpt' ) {
-	return '<!-- wp:post-excerpt {"excerptLength":' . (int) $words . ',"className":"' . esc_attr( $class ) . '"} /-->';
+	return '<!-- wp:post-excerpt {"excerptLength":60,"className":"' . esc_attr( trim( $class . ' bismika-excerpt' ) ) . '"} /-->';
 }
 
 /** Reading time paragraph bound to bismika/post. */
@@ -139,7 +149,7 @@ function bismika_p_byline( $second = 'date', $class = 'bismika-byline' ) {
 		$out .= '<!-- wp:post-author-name {"className":"bismika-byline__author"} /-->';
 	}
 	if ( in_array( $second, array( 'date', 'both', 'date-reading' ), true ) ) {
-		$out .= '<!-- wp:post-date {"className":"bismika-byline__date"} /-->';
+		$out .= 'both' === $second ? '<!-- wp:post-date {"format":"j M Y","className":"bismika-byline__date"} /-->' : '<!-- wp:post-date {"className":"bismika-byline__date"} /-->';
 	}
 	if ( in_array( $second, array( 'reading', 'both', 'date-reading' ), true ) ) {
 		$out .= bismika_p_reading( 'bismika-byline__time' );
@@ -162,10 +172,11 @@ function bismika_p_card( $meta = 'icons', $words = 26 ) {
 	if ( 'icons' === $meta ) {
 		$out .= '<!-- wp:group {"className":"bismika-card__meta","layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group bismika-card__meta">'
 			. '<!-- wp:post-author-name {"className":"bismika-meta-author"} /-->'
+			. '<!-- wp:post-date {"format":"j M Y","className":"bismika-meta-date"} /-->'
 			. bismika_p_reading( 'bismika-meta-time' )
 			. '</div><!-- /wp:group -->';
 	} else {
-		$out .= bismika_p_byline( 'reading', 'bismika-byline bismika-card__byline' );
+		$out .= bismika_p_byline( 'both', 'bismika-byline bismika-card__byline' );
 	}
 	return $out . '</article><!-- /wp:group -->';
 }
@@ -178,8 +189,8 @@ function bismika_p_archive_card() {
 	$out .= bismika_p_pill( 'bismika-card__pill' );
 	$out .= '<!-- wp:paragraph {"className":"bismika-kicker bismika-card__lead-kicker"} --><p class="bismika-kicker bismika-card__lead-kicker">' . esc_html__( 'Newest here', 'bismika' ) . '</p><!-- /wp:paragraph -->';
 	$out .= bismika_p_title();
-	$out .= bismika_p_excerpt( 30 );
-	$out .= bismika_p_byline( 'reading', 'bismika-byline bismika-card__byline' );
+	$out .= bismika_p_excerpt( 26 );
+	$out .= bismika_p_byline( 'both', 'bismika-byline bismika-card__byline' );
 	$out .= '</div><!-- /wp:group -->';
 	return $out . '</article><!-- /wp:group -->';
 }

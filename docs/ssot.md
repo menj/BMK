@@ -136,7 +136,7 @@ BMK/
                        authors-editor.js, footnotes.js, series.js, videos.js, lightbox.js,
                        wiki-preview.js, wiki-preview-editor.js, vendor/ (the Wikipedia Preview
                        library), consent.js, languages-admin.js, unlisted-admin.js,
-                       sitemap.js (3.0.2), contact.js and print.js (3.0.15)
+                       sitemap.js (3.0.2), contact.js and print.js (3.0.15), parallax.js (3.0.16)
   assets/images/social/  brand marks for the social links (3.0.15; README: licence)
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
@@ -241,7 +241,7 @@ rendered.
 All keys and defaults are in `bismika_option_fields()`; the screen has one
 tab per group, saved in one form. Groups:
 
-- General: `bismika_support_url` (DONATE), `bismika_masthead_more` (CONTRIBUTE
+- General: `bismika_parallax` (strong, gentle, off; 3.0.16), `bismika_support_url` (DONATE), `bismika_masthead_more` (CONTRIBUTE
   and CONTACT below DONATE, 3.0.14), `bismika_contribute_url` (empty: the
   Contribute and Donate page; CONTACT uses `bismika_contact_url`),
   `bismika_seasonal_icon`,
@@ -250,7 +250,9 @@ tab per group, saved in one form. Groups:
   (paragraphs split on a blank line), `bismika_contact_url`, `bismika_founded_year`
   (structured data only)
 - Homepage: `bismika_count_{opinions,polemics,latest,picks}`,
-  `bismika_topic_row_count`, `bismika_trending_count`, `bismika_excerpt_length`,
+  `bismika_topic_row_count`, `bismika_trending_count`, `bismika_excerpt_chars`
+  (card excerpts, 80 to 150 characters with "Read on"; 3.0.16, replacing the
+  word count `bismika_excerpt_length`),
   `bismika_cat_{section}` (0 = by slug), `bismika_title_{section}`,
   `bismika_desc_{opinions,latest,picks}`, `bismika_picks_url`,
   `bismika_book_{on,title,subtitle,details,price,url,link2_label,link2_url,cover}`

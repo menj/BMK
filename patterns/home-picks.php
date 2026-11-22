@@ -16,7 +16,7 @@ $about = (string) bismika_opt( 'bismika_picks_url' );
 
 $item  = '<!-- wp:group {"tagName":"article","className":"bismika-pick","layout":{"type":"default"}} --><article class="wp-block-group bismika-pick">';
 $item .= bismika_p_title( 3, 'bismika-pick__title' );
-$item .= bismika_p_byline( 'reading' );
+$item .= bismika_p_byline( 'both' );
 $item .= '</article><!-- /wp:group -->';
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-picks","layout":{"type":"default"}} -->

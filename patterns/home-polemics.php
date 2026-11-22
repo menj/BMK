@@ -15,7 +15,7 @@ $count = max( 3, min( 10, (int) bismika_opt( 'bismika_count_polemics' ) ) );
 $lead  = '<!-- wp:group {"tagName":"article","className":"bismika-lead","layout":{"type":"default"}} --><article class="wp-block-group bismika-lead">';
 $lead .= bismika_p_image( '16/9', 'bismika-lead__img', 'bismika-featured-large' );
 $lead .= bismika_p_title( 3, 'bismika-lead__title' );
-$lead .= bismika_p_excerpt( 40, 'bismika-lead__excerpt' );
+$lead .= bismika_p_excerpt( 26, 'bismika-lead__excerpt' );
 $lead .= '<!-- wp:group {"className":"bismika-byline bismika-lead__meta","layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group bismika-byline bismika-lead__meta"><!-- wp:post-date {"className":"bismika-byline__date"} /-->' . bismika_p_pill( 'bismika-byline__term' ) . bismika_p_reading( 'bismika-byline__time' ) . '</div><!-- /wp:group -->';
 $lead .= '</article><!-- /wp:group -->';
 
