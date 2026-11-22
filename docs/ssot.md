@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.18. This file records how the theme is built and the decisions
+Version 3.0.19. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1160,8 +1160,9 @@ button. Each button is an `<a data-bismika-gps>` to
 `preferred-sources-control="manual"` on the first pointerenter, touchstart or
 focus, never on page load; once ready, a click calls
 `ps.addPreferredSource()`. The share bar (`[bismika_share]`, inc/article.php) ends with
-`bismika_gps_chip()` on posts (3.0.18): the star icon and "Google", the full
-invitation in `aria-label` and `title`. The panel follows `.bismika-prose`
+`bismika_gps_chip()` on posts (3.0.18): Google's G and "Google", the full
+invitation in `aria-label` and `title`. Every button carries `bismika_gps_g()` (3.0.19): Google's G as inline SVG
+in its own colours on a white disc. The panel follows `.bismika-prose`
 (`render_block_core/post-content`, priority 20); the home pill is in
 patterns/home-follow.php. Hidden in print.
 

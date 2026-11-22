@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.18
+Stable tag: 3.0.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -238,6 +238,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.19 =
+* Changed: the preferred-source buttons carry Google's G instead of a star.
 
 = 3.0.18 =
 * Added: a small starred "Google" chip in each article's share bar, to add the site as a preferred source (Theme Options, General, Google preferred source).

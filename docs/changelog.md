@@ -6,7 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.18] - Preferred source in the share bar - 2026-11-22
+## [3.0.19] - Google's G on the preferred-source buttons - 2026-11-22
+
+### Changed
+
+- **Google's G** in its four colours replaces the star on every "Add as a
+  preferred source" button: the share-bar chip, the panel after each
+  article (a white disc in place of the navy one) and the home page's
+  "Prefer us on Google" pill. Inline SVG on a small white disc, so it reads
+  on the navy and accent fills (`bismika_gps_g()`, inc/preferred-source.php).
+
+ - Preferred source in the share bar - 2026-11-22
 
 ### Added
 
