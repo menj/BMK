@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.12. This file records how the theme is built and the decisions
+Version 3.0.13. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -291,7 +291,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "13"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "14"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -1076,6 +1076,15 @@ Site Setup at 3.0.12 (version 13) runs `articles` again for
 Die?", "Paul, Jesus And Meat Sacrificed To Idols", "Haman In The Qur'an",
 "Did Abraham Call God \"Father\"?"), sources in KJV and Yusuf Ali, each
 with its own Pexels picture and Rank Math focus keyword.
+
+Site Setup at 3.0.13 (version 14) runs `articles` again for
+`inc/data/articles/2026-11-muslims-not-leaving-islam.json`: the Op-Ed
+"Muslims Are Not Leaving Islam" (Op-Ed and Islam, `guest-author`), its
+featured chart and three charts in the text. An article's `pictures` list
+names each image block's placeholder id (`"id":N`, `wp-image-N`); the step
+makes the attachment and replaces the id and the `/wp-content/uploads/`
+address. Each citation is its own core footnote: the first gives the full
+reference, later ones a short form, a repeat of the note before it "Ibid.".
 
 ## 9za. Security audit (3.0.3)
 

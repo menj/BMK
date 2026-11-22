@@ -2,6 +2,20 @@
 
 ---
 
+## Upgrading to 3.0.13
+
+Content release. Upload as before (folder named `BMK`) and open the
+Dashboard as an administrator. Site Setup (version 14) runs one step:
+
+- `articles` publishes the Op-Ed "Muslims Are Not Leaving Islam" with its
+  featured image, three more charts in the text and nine tags, and adds a
+  "Further reading" line to three related articles. An address already in
+  use is left alone. Appearance, Site Setup lists it.
+
+Undo in Appearance, Site Setup removes the article, its pictures and the
+"Further reading" lines. A site on an earlier version runs this with the
+steps it has not run yet (below).
+
 ## Upgrading to 3.0.12
 
 Content release. Upload as before (folder named `BMK`) and open the

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.12
+Stable tag: 3.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.13 =
+Site Setup publishes the new Op-Ed "Muslims Are Not Leaving Islam", with its featured image, four charts and tags, and adds a "Further reading" line to three related articles. Undo removes them.
+
 = 3.0.12 =
 Site Setup publishes four new articles (Can God Die?; Paul, Jesus And Meat Sacrificed To Idols; Haman In The Qur'an; Did Abraham Call God "Father"?), each with its own picture, and adds a "Further reading" line to 14 related articles. Undo removes them.
 
@@ -229,6 +232,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.13 =
+* Added: a new Op-Ed, "Muslims Are Not Leaving Islam: What Pew's 2026 Data Really Say About Conversion", with four charts (one the featured image), four tables, 43 footnotes, nine tags and a Rank Math title, description and focus keywords.
+* Changed: Site Setup version 14; the articles step can ship pictures used inside an article's text.
 
 = 3.0.12 =
 * Added: four new articles, each over 2,500 words with full references: "Can God Die? The Immortal God Of The Bible And The Missionary Paradox Of The Cross", "Paul, Jesus And Meat Sacrificed To Idols: Whose Ruling Stands?", "Haman In The Qur'an: A Persian Courtier In Pharaoh's Egypt?" and "Did Abraham Call God "Father"? The Fatherhood Of God In The Bible And The Qur'an". Each has a Rank Math title, description and focus keyword, and a picture of its own.

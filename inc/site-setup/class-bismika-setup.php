@@ -1376,6 +1376,34 @@ class Bismika_Setup {
 					}
 				}
 
+				/*
+				 * 3.0.13: pictures inside the text, shipped in media/. Each
+				 * names the placeholder id its image block carries ("id":N,
+				 * wp-image-N); the block is pointed at the attachment made
+				 * for it, and its address at the site's uploads folder.
+				 */
+				if ( ! empty( $r['pictures'] ) ) {
+					$content = (string) get_post_field( 'post_content', $id );
+					$baseurl = trailingslashit( wp_get_upload_dir()['baseurl'] );
+					foreach ( (array) $r['pictures'] as $w ) {
+						if ( empty( $w['file'] ) || empty( $w['id'] ) ) {
+							continue;
+						}
+						$att = self::picture( $w, (int) $id );
+						if ( ! $att ) {
+							continue;
+						}
+						$old     = (int) $w['id'];
+						$content = str_replace(
+							array( '"id":' . $old . ',', 'wp-image-' . $old . '"', '/wp-content/uploads/' . $w['file'] ),
+							array( '"id":' . $att . ',', 'wp-image-' . $att . '"', $baseurl . $w['file'] ),
+							$content
+						);
+					}
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( $id );
+				}
+
 				/* "Further reading" in the related articles, before their notes. */
 				$linked = 0;
 				$url    = (string) get_permalink( $id );
