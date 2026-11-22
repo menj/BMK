@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.8
+Stable tag: 3.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.9 =
+No setup needed. Article cards end with a new colophon: the writer in small capitals, the reading time, and a gold star on the rule.
+
 = 3.0.8 =
 No setup needed. The first mention of Isma’il Raji al Faruqi in an article gives his years, 1921–1986.
 
@@ -223,6 +226,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.9 =
+* Changed: the foot of every article card: a hairline opening with the gold eight-point star, the writer in navy small capitals on the left, the reading time with a clock on the right.
+* Fixed: a colon inside quotation marks no longer splits a title into a subtitle.
 
 = 3.0.8 =
 * Changed: the first mention of Isma’il Raji al Faruqi in an article's text, and his tag page heading, give his years (1921–1986).

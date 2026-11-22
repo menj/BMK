@@ -45,7 +45,7 @@ function bismika_title_parts( $html ) {
 		static function ( $m ) {
 			$main = $m[1];
 			$sub  = $m[2];
-			$open = preg_match_all( '/["“”]/u', $main ) % 2;
+			$open = preg_match_all( '/["“”]/u', html_entity_decode( $main, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) % 2; // wptexturize writes the marks as entities.
 			if ( $open || str_word_count( wp_strip_all_tags( $sub ) ) < 2 || mb_strlen( trim( $main ) ) < 3 ) {
 				return $m[0];
 			}
