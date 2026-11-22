@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.5
+Stable tag: 3.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.6 =
+Articles get a reading column with the contents beside it, subtitles, share links and a diamond drop cap. Site Setup makes the endmark the site icon (Theme Options, General, to keep your own).
+
 = 3.0.5 =
 No setup needed. Pages show the scholar's name as Isma’il Raji al Faruqi wherever the archive spells it otherwise.
 
@@ -214,6 +217,13 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.6 =
+* Added: reading column (about 760px) for articles, with the table of contents beside it on wide screens and the current section marked.
+* Added: "Title: Subtitle" set as a title and a subtitle line, on articles and cards.
+* Added: share links (copy link, X, Facebook, WhatsApp, email) in the article's metadata bar.
+* Added: diamond drop cap; notes set as a references section, in two columns on wide screens.
+* Changed: the endmark (the Bismika seal) is the site icon and favicon.
 
 = 3.0.5 =
 * Fixed: the name is shown as Isma’il Raji al Faruqi (not Isma'il Ragi A. al Faruqi, al-Faruqi or other spellings) in articles, footnotes, titles, bylines, tags, citations and SEO text.

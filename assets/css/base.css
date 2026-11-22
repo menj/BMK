@@ -507,3 +507,15 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	box-sizing: border-box;
 }
 .bismika-years a:hover { border-color: var(--bm-accent); background: var(--bm-surface); }
+
+/* 3.0.6: "Title: Subtitle" on cards (inc/article.php; Theme Options, Articles, Reading). */
+.bismika-split-cards :is(.bismika-card__title, .bismika-row__title, .bismika-lead__title, .bismika-pick__title, .bismika-numbered__title, .bismika-hero__title) .bismika-title__colon { display: none; }
+.bismika-split-cards :is(.bismika-card__title, .bismika-row__title, .bismika-lead__title, .bismika-pick__title, .bismika-numbered__title, .bismika-hero__title) .bismika-title__sub {
+	display: block;
+	margin-top: .22em;
+	font-size: .74em;
+	font-weight: 400;
+	line-height: 1.28;
+	color: inherit;
+	opacity: .78;
+}

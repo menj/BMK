@@ -161,7 +161,7 @@ add_action( 'wp_head', function() {
     if ( bismika_seo_plugin_prints() ) return;
 
     $title = wp_get_document_title();
-    $image   = BISMIKA_URI . "/assets/images/site-icon.png";
+    $image   = BISMIKA_URI . "/assets/images/logo-512.png";
     $image_w = 512;
     $image_h = 512;
     $type  = 'website';

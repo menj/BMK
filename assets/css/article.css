@@ -1,0 +1,231 @@
+/**
+ * Bismika Allahuma: article.css (3.0.6)
+ *
+ * The article as a reading page (inc/article.php): title and subtitle,
+ * share links in the metadata bar, the reading column with the contents
+ * beside it, the diamond drop cap and the notes as a references section.
+ * Loads after single.css on articles only.
+ */
+
+/* ---------------------------------------------------------------
+   Title and subtitle
+   --------------------------------------------------------------- */
+.bismika-article__title .bismika-title__colon { display: none; }
+.bismika-article__title .bismika-title__sub {
+	display: block;
+	margin-top: .3em;
+	font-size: .56em;
+	font-weight: 400;
+	line-height: 1.25;
+	letter-spacing: 0;
+	color: var(--bm-text);
+}
+
+/* ---------------------------------------------------------------
+   Metadata bar: five cells, the last one the share links
+   --------------------------------------------------------------- */
+.bismika-metabar { grid-template-columns: repeat(5, auto); }
+.bismika-metabar__cell p:has(> .bismika-share) { margin: 0; }
+.bismika-share { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: 1px; }
+.bismika-share__btn {
+	display: inline-grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 1px solid var(--bm-border);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--bm-navy);
+	cursor: pointer;
+	transition: background-color .15s, border-color .15s, color .15s;
+}
+.bismika-share__btn svg { width: 15px; height: 15px; }
+.bismika-share__btn:hover,
+.bismika-share__btn:focus-visible { border-color: var(--bm-accent); background: var(--bm-accent); color: #fff; }
+.bismika-share__btn:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 2px; }
+.bismika-share__copy.is-done { border-color: var(--bm-gold, #b8913a); background: var(--bm-gold, #b8913a); color: #fff; }
+
+/* ---------------------------------------------------------------
+   Reading column, with the contents beside it on wide screens
+   --------------------------------------------------------------- */
+.bismika-reading { --bm-measure: 760px; --bm-rail: 264px; --bm-rail-gap: 64px; }
+.bismika-reading > .bismika-prose { max-width: var(--bm-measure); }
+.bismika-rail { display: none; }
+
+@media (min-width: 1240px) {
+	.bismika-reading.has-rail {
+		display: grid;
+		grid-template-columns: var(--bm-rail) minmax(0, var(--bm-measure));
+		column-gap: var(--bm-rail-gap);
+		align-items: start;
+	}
+	.bismika-reading.has-rail > .bismika-prose { grid-column: 2; grid-row: 1; margin-block-start: 36px !important; }
+	.bismika-reading.has-rail .bismika-prose .wp-toc { display: none; }
+	.bismika-rail {
+		display: block;
+		grid-column: 1;
+		grid-row: 1;
+		position: sticky;
+		top: 24px;
+		margin-top: 36px;
+		max-height: calc(100vh - 48px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+	}
+	.admin-bar .bismika-rail { top: 56px; max-height: calc(100vh - 80px); }
+
+	/* The box: a hairline frame, the title as a small heading, the list in the serif. */
+	.bismika-rail .wp-toc {
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--bm-border);
+		border-radius: var(--bm-r-card, 10px);
+		background: #fff;
+		font-family: var(--bm-serif);
+		font-size: 15px;
+	}
+	.bismika-rail .wp-toc-title {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0;
+		padding: 14px 18px;
+		border-bottom: 1px solid var(--bm-border);
+		font-family: var(--bm-sans);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: .12em;
+	}
+	.bismika-rail .wp-toc-title::before {
+		content: "";
+		width: 14px;
+		height: 10px;
+		background: linear-gradient(currentColor, currentColor) 0 0 / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) 0 50% / 70% 1.6px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 85% 1.6px no-repeat;
+		opacity: .8;
+	}
+	.bismika-rail .wp-toc-list { margin: 0; padding: 10px 0 12px; list-style: none; counter-reset: none; }
+	.bismika-rail .wp-toc-list > li { counter-increment: none; }
+	.bismika-rail .wp-toc-list li { margin: 0; }
+	.bismika-rail .wp-toc-list a {
+		position: relative;
+		display: block;
+		padding: 7px 18px 7px 30px;
+		border: 0;
+		font-size: 15px;
+		line-height: 1.35;
+		color: var(--bm-text);
+		text-decoration: none;
+	}
+	.bismika-rail .wp-toc-list > li > a::before { content: none; }
+	.bismika-rail .wp-toc-list ul { margin: 0; padding: 0; list-style: none; }
+	.bismika-rail .wp-toc-list ul a { padding-left: 44px; font-size: 14px; color: var(--bm-meta); }
+	.bismika-rail .wp-toc-list a:hover { color: var(--bm-accent); }
+	/* The section being read: a gold diamond and the accent colour. */
+	.bismika-rail .wp-toc-list a.is-current { color: var(--bm-navy); font-weight: 700; }
+	.bismika-rail .wp-toc-list a.is-current::after {
+		content: "";
+		position: absolute;
+		left: 14px;
+		top: calc(7px + .67em - 3.5px);
+		width: 7px;
+		height: 7px;
+		background: var(--bm-gold, #b8913a);
+		transform: rotate(45deg);
+	}
+	/* WP TOC's own show/hide button, if switched on, stays usable in the box. */
+	.bismika-rail .wp-toc button { font: inherit; }
+}
+
+/* ---------------------------------------------------------------
+   Drop cap in a diamond
+   --------------------------------------------------------------- */
+.bismika-prose p.bismika-dropcap.has-letter::first-letter {
+	float: none;
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	color: inherit;
+}
+.bismika-dropcap__letter {
+	position: relative;
+	float: left;
+	display: grid;
+	place-items: center;
+	width: 1.8em;
+	height: 1.8em;
+	margin: .08em .42em .05em .04em;
+	font-size: 2.5em;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--bm-accent);
+}
+.bismika-dropcap__letter::before {
+	content: "";
+	position: absolute;
+	inset: 15%;
+	border: 1.5px solid var(--bm-gold, #b8913a);
+	transform: rotate(45deg);
+}
+@media (max-width: 699px) {
+	.bismika-dropcap__letter { font-size: 2.2em; margin-right: .32em; }
+}
+
+/* ---------------------------------------------------------------
+   Notes as a references section
+   --------------------------------------------------------------- */
+.bismika-prose .wp-block-footnotes {
+	margin-top: 3em !important;
+	padding: 0 !important;
+	font-size: .78em;
+	list-style-position: outside;
+}
+.bismika-prose .wp-block-footnotes::before {
+	content: "Notes";
+	display: block;
+	margin: 0 0 1em;
+	padding: 1.1em 0 0;
+	border-top: 1px solid var(--bm-border);
+	background: none;
+	font-family: var(--bm-serif);
+	font-size: 2.05em;
+	font-weight: 700;
+	letter-spacing: 0;
+	line-height: 1.15;
+	text-transform: none;
+	color: var(--bm-navy);
+	column-span: all;
+}
+.bismika-prose .wp-block-footnotes > li {
+	margin: 0 0 0 2.1em !important;
+	padding: .3em 0 .7em .2em;
+	border-bottom: 0;
+	break-inside: avoid;
+}
+.bismika-prose .wp-block-footnotes > li::marker { font-size: .78em; }
+@media (min-width: 900px) {
+	/* Long lists in two columns, as in a printed journal. */
+	.bismika-prose .wp-block-footnotes:has(> li:nth-child(6)) { column-count: 2; column-gap: 40px; }
+}
+
+/* ---------------------------------------------------------------
+   Smaller screens
+   --------------------------------------------------------------- */
+@media (max-width: 1099px) {
+	.bismika-metabar { grid-template-columns: repeat(3, auto); }
+	.bismika-metabar__cell:nth-child(4) { padding-left: 0; border-left: 0; }
+	.bismika-metabar__cell:nth-child(n+4) { border-top: 1px solid var(--bm-border); }
+}
+@media (max-width: 699px) {
+	.bismika-metabar { grid-template-columns: 1fr 1fr; }
+	.bismika-metabar__cell:nth-child(4) { padding-left: 14px; border-left: 1px solid var(--bm-border); }
+	.bismika-metabar__cell:last-child:nth-child(odd) { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+}
+
+@media print {
+	.bismika-share,
+	.bismika-rail { display: none !important; }
+	.bismika-reading > .bismika-prose { max-width: none; }
+}
