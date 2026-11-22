@@ -1083,7 +1083,7 @@ Site Setup at 3.0.2 (version 11):
 | Findings | 2 confirmed (fixed), 1 hardening (fixed), 0 open in code |
 | Proposed (outside the theme) | 5, see below |
 | False positives | 6, see below |
-| Tests | 14 anonymous HTTP checks and 13 role checks, all passing |
+| Tests | 14 anonymous HTTP checks and 12 role checks, all passing |
 | Release readiness | Version bumped in `style.css`, `BISMIKA_VERSION`, `readme.txt`; changelog, upgrade guide, readme and SECURITY.md updated |
 
 Attack surface: 1 AJAX action open to visitors (citation counter), no REST
