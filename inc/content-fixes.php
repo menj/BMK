@@ -652,3 +652,81 @@ function bismika_author_notes( $html ) {
 	return $html;
 }
 add_filter( 'the_content', 'bismika_author_notes', 8 );
+
+/**
+ * How a featured picture sits in the theme's frames (3.0.15). An attachment
+ * may carry _bismika_frame: fit ("cover" or "contain"), position (CSS
+ * object-position, such as "50% 100%") and background (a hex colour shown
+ * around a contained picture). A portrait on a flat background, for
+ * instance, is shown whole and centred in the wide frames instead of being
+ * cut. Set by Site Setup from inc/data/featured.json.
+ *
+ * @param array $f Raw frame.
+ * @return array Clean frame, or empty.
+ */
+function bismika_frame_clean( $f ) {
+	$f   = (array) $f;
+	$out = array();
+	if ( isset( $f['fit'] ) && in_array( $f['fit'], array( 'cover', 'contain' ), true ) ) {
+		$out['fit'] = $f['fit'];
+	}
+	if ( isset( $f['position'] ) && preg_match( '~^\d{1,3}% \d{1,3}%$~', (string) $f['position'] ) ) {
+		$out['position'] = (string) $f['position'];
+	}
+	if ( isset( $f['background'] ) && sanitize_hex_color( (string) $f['background'] ) ) {
+		$out['background'] = sanitize_hex_color( (string) $f['background'] );
+	}
+	return $out;
+}
+
+/** The inline style for an attachment's frame, or "". */
+function bismika_frame_style( $attachment_id ) {
+	$f = bismika_frame_clean( get_post_meta( (int) $attachment_id, '_bismika_frame', true ) );
+	$s = '';
+	if ( isset( $f['fit'] ) ) {
+		$s .= 'object-fit:' . $f['fit'] . ';';
+	}
+	if ( isset( $f['position'] ) ) {
+		$s .= 'object-position:' . $f['position'] . ';';
+	}
+	if ( isset( $f['background'] ) ) {
+		$s .= 'background-color:' . $f['background'] . ';';
+	}
+	return $s;
+}
+
+/* Featured pictures: the frame on the <img>; under the article's own picture, its caption. */
+add_filter( 'render_block_core/post-featured-image', static function ( $html, $block, $instance = null ) {
+	$post_id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : (int) get_the_ID();
+	$att     = $post_id ? (int) get_post_thumbnail_id( $post_id ) : 0;
+	if ( ! $att || '' === (string) $html ) {
+		return $html;
+	}
+	$style = bismika_frame_style( $att );
+	if ( '' !== $style ) {
+		$html = preg_replace_callback( '~<img\b([^>]*)>~i', static function ( $m ) use ( $style ) {
+			$a = $m[1];
+			if ( preg_match( '~\sstyle="([^"]*)"~i', $a ) ) {
+				$a = preg_replace( '~\sstyle="([^"]*)"~i', ' style="$1;' . esc_attr( $style ) . '"', $a, 1 );
+			} else {
+				$a .= ' style="' . esc_attr( $style ) . '"';
+			}
+			return '<img' . $a . '>';
+		}, $html );
+		$bg = bismika_frame_clean( get_post_meta( $att, '_bismika_frame', true ) );
+		if ( ! empty( $bg['background'] ) ) {
+			$html = preg_replace( '~^(<figure\b[^>]*?)(\sstyle="([^"]*)")?>~i', '$1 style="$3;background-color:' . esc_attr( $bg['background'] ) . '">', $html, 1 );
+		}
+	}
+	$class = (string) ( $block['attrs']['className'] ?? '' );
+	if ( false !== strpos( $class, 'bismika-article__image' ) && is_singular() && $post_id === get_queried_object_id() ) {
+		$caption = trim( (string) wp_get_attachment_caption( $att ) );
+		if ( '' !== $caption ) {
+			/* After the frame, which has a fixed shape: a caption inside it would be cut. */
+			$cap  = bismika_caption_credits( '<figcaption class="wp-element-caption">' . wp_kses_post( $caption ) . '</figcaption>' );
+			$cap  = preg_replace( '~^<figcaption class="wp-element-caption">(.*)</figcaption>$~s', '<p class="bismika-article__caption">$1</p>', $cap );
+			$html = $html . $cap;
+		}
+	}
+	return $html;
+}, 10, 3 );

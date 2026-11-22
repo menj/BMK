@@ -1008,3 +1008,24 @@ button.bm-index__figure.bm-gloss__kind { border: 0; cursor: pointer; text-align:
 	background: var(--bm-light);
 }
 .bismika-prose .bismika-note-card--author + .bismika-note-card--author { margin-top: -.6em; }
+
+/* The caption under an article's own picture (3.0.15): ragged, in the text
+   face, with the credit in small capitals; no figure number. */
+.bismika-article__caption {
+	max-width: 760px;
+	margin: 10px 0 0 !important;
+	padding: 0;
+	font: 400 15px/1.5 var(--bm-serif);
+	color: var(--bm-text);
+	text-wrap: pretty;
+}
+.bismika-article__caption .bismika-fig__credit {
+	display: inline;
+	margin-left: .5em;
+	font: 600 10.5px/1.5 var(--bm-sans);
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--bm-meta);
+}
+.bismika-article__caption:not(:has(.bismika-fig__text)) .bismika-fig__credit { margin-left: 0; }
+.bismika-article__caption a { color: inherit; text-decoration-color: var(--bm-border); }

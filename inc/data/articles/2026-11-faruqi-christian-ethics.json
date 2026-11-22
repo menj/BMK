@@ -30,7 +30,6 @@
     "rank_math_title": "al Faruqi on Christian Ethics: Jesus vs Original Sin %sep% %sitename%",
     "rank_math_description": "Isma'il Raji al Faruqi argued that Christian doctrine departed from the ethic Jesus taught. His case against original sin and saviourism, and what Islam adds.",
     "rank_math_focus_keyword": "al Faruqi Christian ethics",
-    "_bismika_thumb_slug": "quill-and-ink-on-hebrew-manuscript",
     "guest-author": "Mohd Elfie Nieshaem Juferi"
    },
    "crosslinks": {
@@ -39,6 +38,17 @@
     "crucifixion-of-jesus-as-atonement-invalid": "For a reasoned Muslim account of why redemption became the centre of Christian doctrine, and what Islam offers instead, read <a href=\"/al-faruqi-christian-ethics/\">al Faruqi on Christian Ethics</a>.",
     "paul-in-islam": "Isma'il Raji al Faruqi traces how the religion of Jesus became a religion about him, from Paul to Augustine: <a href=\"/al-faruqi-christian-ethics/\">al Faruqi on Christian Ethics</a>.",
     "the-problem-of-paul": "Isma'il Raji al Faruqi traces how the religion of Jesus became a religion about him, from Paul to Augustine: <a href=\"/al-faruqi-christian-ethics/\">al Faruqi on Christian Ethics</a>."
+   },
+   "featured": {
+    "file": "images/christianity/ismail-raji-al-faruqi.webp",
+    "title": "Isma'il Raji al Faruqi",
+    "alt": "Black-and-white portrait of Isma'il Raji al Faruqi in a dark suit, looking at the camera.",
+    "caption": "Isma'il Raji al Faruqi (1921–1986)",
+    "frame": {
+     "fit": "contain",
+     "position": "50% 100%",
+     "background": "#d9d9d9"
+    }
    }
   }
  ]

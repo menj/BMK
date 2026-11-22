@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '15';
+const BISMIKA_SETUP_VERSION = '16';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -27,11 +27,12 @@ const BISMIKA_SETUP_ADDED = array(
 	'6' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
 	'7' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
 	'8' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
-	'10' => array( 'site_icon', 'domains', 'glossary', 'articles', 'writers', 'contribute_form', 'html_sitemap' ),
-	'11' => array( 'site_icon', 'articles', 'writers', 'contribute_form' ),
-	'12' => array( 'articles', 'writers', 'contribute_form' ),
-	'13' => array( 'articles', 'writers', 'contribute_form' ),
-	'14' => array( 'writers', 'contribute_form' ),
+	'10' => array( 'site_icon', 'domains', 'glossary', 'featured', 'articles', 'writers', 'contribute_form', 'html_sitemap' ),
+	'11' => array( 'site_icon', 'featured', 'articles', 'writers', 'contribute_form' ),
+	'12' => array( 'featured', 'articles', 'writers', 'contribute_form' ),
+	'13' => array( 'featured', 'articles', 'writers', 'contribute_form' ),
+	'14' => array( 'featured', 'writers', 'contribute_form' ),
+	'15' => array( 'featured' ),
 	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
 );
 

@@ -245,6 +245,7 @@ See docs/changelog.md for the full version history.
 * Changed: picture captions are set like a journal's: a numbered figure label, the caption at the picture's width, the credit in small capitals.
 * Changed: notes about the writer or the source (in 32 older articles) are set as a source line under the title or an author note after the text.
 * Fixed: "al Faruqi on Christian Ethics" names its writer, Mohd Elfie Nieshaem Juferi.
+* Added: a portrait of Isma'il Raji al Faruqi on his article, and captions under articles' own pictures; a featured picture can keep its subject whole and centred in every frame.
 * Changed: social links in the footer and the home page's Follow buttons use the Minimalist Social Icons Pack; Theme Options, Social offers nine more networks.
 
 = 3.0.14 =

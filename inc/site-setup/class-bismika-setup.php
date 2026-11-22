@@ -1194,6 +1194,14 @@ class Bismika_Setup {
 				) );
 			}
 		}
+		/* 3.0.15: how the picture sits in the theme's frames (fit, focus, background). */
+		if ( $att && ! empty( $w['frame'] ) && is_array( $w['frame'] ) ) {
+			$frame = function_exists( 'bismika_frame_clean' ) ? bismika_frame_clean( $w['frame'] ) : array();
+			if ( $frame && get_post_meta( $att, '_bismika_frame', true ) !== $frame ) {
+				self::$journal->record_meta( $att, '_bismika_frame' );
+				update_post_meta( $att, '_bismika_frame', $frame );
+			}
+		}
 		return $att;
 	}
 

@@ -25,6 +25,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   and listed at the end, "Cite this article", page numbers. Pictures load
   before printing.
 - Site Setup step `writers` (`inc/data/writers.json`).
+- **A portrait of Isma'il Raji al Faruqi** for "al Faruqi on Christian
+  Ethics", cropped to head and shoulders and centred
+  (`media/images/christianity/ismail-raji-al-faruqi.*`, `featured` step;
+  Site Setup version 16).
+- **Picture frames**: a featured picture can carry `frame` (fit, focus
+  position, background) in `inc/data/featured.json`, kept as
+  `_bismika_frame` on the attachment and applied wherever the picture is
+  drawn (`bismika_frame_style()`), so a portrait on a flat background shows
+  whole and centred in the wide frames instead of being cut.
+- **Caption under the article's own picture**, set like the text's
+  captions (credit in small capitals), on screen and in print.
 - **Social marks** from the Minimalist Social Icons Pack
   (`assets/images/social/`, GPL; its README kept there) for the footer's
   profile links and the home page's Follow buttons, inlined by

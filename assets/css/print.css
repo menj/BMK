@@ -323,3 +323,7 @@ a { color: inherit !important; text-decoration: none !important; }
 .bismika-print-links li { text-align: left !important; text-indent: 0 !important; hyphens: manual; }
 .bismika-metabar__cell:has(.bismika-share),
 .bismika-metabar__cell:empty { display: none !important; }
+
+/* The caption under the article's own picture. */
+.bismika-article__caption { margin: -4mm 0 6mm !important; font: italic 8.5pt/1.35 var(--bm-serif) !important; color: #333 !important; }
+.bismika-article__caption .bismika-fig__credit { font: 600 6.5pt/1.4 var(--bm-sans) !important; letter-spacing: .1em; text-transform: uppercase; color: #666 !important; font-style: normal !important; }

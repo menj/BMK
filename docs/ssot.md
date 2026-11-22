@@ -296,7 +296,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "15"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "16"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -1151,7 +1151,17 @@ youtube, telegram, whatsapp, reddit, linkedin, facebook, twitter (X),
 threads, mastodon, pinterest, instagram, tiktok, bluesky, substack, medium,
 discord, spotify, soundcloud, academia.
 
-Site Setup at 3.0.15 (version 15) runs `writers` and `contribute_form`.
+**Picture frames** (`bismika_frame_clean()`, `bismika_frame_style()` in
+inc/content-fixes.php; `Bismika_Setup::picture()` stores them): an entry in
+featured.json may carry `frame` {fit: cover|contain, position: "x% y%",
+background: #hex}, saved as `_bismika_frame` on the attachment and added to
+the `<img>` of every featured-image block (and the background to its
+figure). The article's own picture also shows its caption after the frame
+(`.bismika-article__caption`, credit split as in the text).
+
+Site Setup at 3.0.15 (version 16; version 15 was the first build of this
+release) runs `writers`, `contribute_form` and `featured` (the al Faruqi
+portrait).
 
 ## 9za. Security audit (3.0.3)
 
