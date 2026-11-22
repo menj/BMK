@@ -243,7 +243,7 @@ See docs/changelog.md for the full version history.
 * Fixed: the four debate articles name their writer, Mohd Elfie Nieshaem Juferi.
 * Added: parallax on the large pictures (Theme Options, General, Motion: strong, gentle or off).
 * Changed: card excerpts are at most 150 characters with a "Read on" link, and every card shows its date.
-* Changed: the Opinions feature headline's hover is a gold rule under the title.
+* Changed: on every title with a subtitle, only the title answers the hover; the Opinions feature headline's hover is a gold rule under the title.
 * Changed: "Muslims Are Not Leaving Islam" leads with a photograph instead of one of its charts.
 * Fixed: on wide screens the caption under an article's own picture sat at the far left instead of under the picture.
 

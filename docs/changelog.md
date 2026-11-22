@@ -34,6 +34,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Dates on cards**: every card's foot line shows the publication date
   beside the reading time ("22 Nov 2026 · 10 min read"); archive cards and
   Editor's Picks too.
+- **Titles hover, subtitles do not** (base.css): on every card, row, list
+  and pick, hovering a "Title: Subtitle" link colours and underlines the
+  title only; the subtitle keeps its colour and takes no underline.
 - **The Opinions feature headline** on hover: no underline; a gold rule
   draws in under the title (the subtitle stays as it is), the picture
   zooms a little, the shade deepens and the Read button lights.
