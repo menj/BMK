@@ -6,7 +6,32 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.23] - Subject pages: redirect loop fixed, /category/ stripped - 2026-11-22
+## [3.0.24] - New article: Mariyah al-Qibtiyyah - 2026-11-22
+
+### Added
+
+- **"Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of
+  Muhammad?"** by Mohd Elfie Nieshaem Juferi
+  (`inc/data/articles/2026-11-mariyah.json`; 2,594 words, 29 notes). Her
+  arrival as a gift from al-Muqawqis, her son Ibrahim, her funeral, her
+  village spared the land tax; her status as <em>umm walad</em>, stated as
+  the early sources give it; the two occasions of Qur'an 66:1; and the
+  women of the prophets' households in the Bible (Hagar, Bilhah, Zilpah,
+  Keturah, David's and Solomon's concubines, Exodus 21:7–11, Leviticus
+  25:44–46).
+- **Bible references from The Bible Exposed.** Bible quotations are the
+  ESV as printed at thebible.exposed, and each is linked to its verse there
+  (`/bible/<book>/<chapter>/#v<verse>`; 23 links, all checked), with three
+  of its commentary notes (Keturah, polygamy, slavery). Galatians is
+  framed with F. Bertram Clogg, <em>An Introduction to the New
+  Testament</em> (3rd ed., 1948), pp. 42–44.
+- Focus keyword "Mariyah al-Qibtiyyah". The Prophet; Polemical Rebuttals.
+  Photo: a felucca on the Nile (Michelle Chadwick / Pexels). "Further
+  reading" links to it from four related articles, including "Was Keturah
+  the Wife or the Concubine of Abraham?".
+- Site Setup version 23 publishes it (steps `articles`, `writers`).
+
+ - Subject pages: redirect loop fixed, /category/ stripped - 2026-11-22
 
 ### Fixed
 

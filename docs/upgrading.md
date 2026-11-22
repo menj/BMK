@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.24
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 23 publishes "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?"; a site still at version 19 to 22 also gets the earlier steps it has not run), and clear any page cache.
+
 ## Upgrading to 3.0.23
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 22 rewrites the menu's subject links without /category/, keeps Rank Math's Strip Category Base on, and removes the redirect rule that made subject pages loop), and clear any page cache, including Cloudflare's.
