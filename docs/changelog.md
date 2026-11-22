@@ -6,7 +6,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.21] - New article: Deuteronomy 22:28-29 - 2026-11-22
+## [3.0.22] - New article: Deuteronomy 21:10-14 - 2026-11-22
+
+### Added
+
+- **"Deuteronomy 21:10-14: Was The Captive Bride Law Humane?"** by Mohd
+  Elfie Nieshaem Juferi (`inc/data/articles/2026-11-deuteronomy-captive.json`;
+  2,713 words, 28 notes). It answers the missionary claim that the law of
+  the captive woman was humane and Islam's rules were not: the law's own
+  words and the verb <em>ʿinnâ</em>; where the captive came from
+  (Deuteronomy 20:13–17, Numbers 31:17–18, Judges 21); Rashi, the Talmud
+  (Kiddushin 21b–22a) and Maimonides on the "first intercourse"; and
+  Islam's rules on captives, including classical concubinage, stated
+  plainly with its limits (waiting period, mother and child, <em>umm
+  walad</em>, manumission) and the scholars' 2014 letter on abolition.
+  Focus keyword "Deuteronomy 21:10-14". Bible Commentary, The Bible; photo:
+  ruined stone walls (Roman Odintsov / Pexels). "Further reading" links to
+  it from four related articles, including the Deuteronomy 22:28-29 article.
+- Site Setup version 21 publishes it (steps `articles`, `writers`).
+
+ - New article: Deuteronomy 22:28-29 - 2026-11-22
 
 ### Added
 

@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.22
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 21 publishes "Deuteronomy 21:10-14: Was The Captive Bride Law Humane?"; a site still at version 19 publishes this and the Deuteronomy 22:28-29 article together), and clear any page cache.
+
 ## Upgrading to 3.0.21
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 20 publishes "Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?" with its picture, writer and links from four related articles), and clear any page cache.
