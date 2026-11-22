@@ -180,7 +180,7 @@ function bismika_option_fields() {
 	$f['bismika_title_split']       = array( 'single', $rd, 'checkbox', __( 'Set the part of a title after a colon as a subtitle', 'bismika' ), 1, __( '“Title: Subtitle” shows the subtitle on its own line, in a lighter face, under the article title.', 'bismika' ) );
 	$f['bismika_title_split_cards'] = array( 'single', $rd, 'checkbox', __( 'Do the same on article cards', 'bismika' ), 1, __( 'Cards on the home page, in archives and in search results.', 'bismika' ) );
 	$f['bismika_share_on']          = array( 'single', $rd, 'checkbox', __( 'Share links in the article header', 'bismika' ), 1, __( 'Copy link, X, Facebook, WhatsApp and email. Plain links: no third-party scripts or tracking.', 'bismika' ) );
-	$f['bismika_dropcap_style']     = array( 'single', $rd, 'select', __( 'Large first letter', 'bismika' ), 'diamond', '', array( 'diamond' => __( 'In a diamond frame', 'bismika' ), 'plain' => __( 'Plain', 'bismika' ) ) );
+	$f['bismika_dropcap_style']     = array( 'single', $rd, 'select', __( 'Large first letter', 'bismika' ), 'star', __( 'The eight-point star is the one on the Kapitan Keling minaret base, used across the site’s rules and bands.', 'bismika' ), array( 'star' => __( 'In a gold eight-point star', 'bismika' ), 'diamond' => __( 'In a diamond', 'bismika' ), 'plain' => __( 'Plain', 'bismika' ) ) );
 	$f['bismika_dropcap'] = array( 'single', __( 'Discussion', 'bismika' ), 'checkbox', __( 'Large first letter on the first paragraph', 'bismika' ), 1, __( 'Goes on the article’s first paragraph of prose; a note at the top (in italics, or starting NB, Note or Editor’s note) is passed over.', 'bismika' ) );
 
 	/* Articles: abstract box (3.0.1) */
