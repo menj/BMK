@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.8] - al Faruqi's years - 2026-11-22
+
+### Changed
+
+- **Isma’il Raji al Faruqi (1921–1986)**: the first mention of his full name
+  in an article's text gives his years, and so does the heading of his tag
+  page (`inc/names.php`). Notes keep the plain name as a citation; titles,
+  page titles and structured data are unchanged; a possessive mention
+  ("al Faruqi’s") waits for the next plain one; years already written after
+  the name are not repeated. Fixed with it: the name was not matched where
+  WordPress had written its apostrophe as an HTML entity.
+
 ## [3.0.7] - The site's own ornament on the reading page - 2026-11-22
 
 ### Changed
