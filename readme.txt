@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.11
+Stable tag: 3.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.12 =
+Content only. Adds the Op-Ed "Muslims Are Not Leaving Islam" to the content seed, with its featured image, four charts and tags. A site imports it when Site Setup runs the seed step.
+
 = 3.0.9 =
 No setup needed. Article cards end with a new colophon: the writer in small capitals, the reading time, and a gold star on the rule.
 
@@ -226,6 +229,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.12 =
+* Added: Op-Ed "Muslims Are Not Leaving Islam: What Pew's 2026 Data Really Say About Conversion" in the content seed, with a featured image, four charts, four tables, 43 footnotes and nine tags; published when Site Setup imports it.
 
 = 3.0.11 =
 * Changed: the footer's copyright line reads "© 2003–2026", the second year following the calendar.

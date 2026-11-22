@@ -370,6 +370,14 @@ Site Setup. A record's `release` ({"after_days": N, "time": "09:00"}) sets
 when it appears: `release_dates()` publishes it at once for 0, or schedules it
 (`future`) N days after the import at that site time. The Markdown front matter
 key `release_after_days` writes it.
+3.0.12 adds ID 3000015, the Op-Ed "Muslims Are Not Leaving Islam"
+(categories Op-Ed and Islam, `author` "Bismika Allahuma Team" with
+`guest-author`, `release` 0), its charts as media 3300005-3300008 under
+`media/images/op-ed/` (WebP, 1600 px wide, `_bismika_credit` and
+`_bismika_source`; 3300005 is the featured image), and tags
+3100079-3100085. Each citation is its own core footnote: the first gives the
+full reference, later ones a short form, and a repeat of the note just
+before it "Ibid.".
 
 ## 9c. Notice pages (3.0.1)
 

@@ -6439,5 +6439,109 @@
    "_bismika_source": "https://pixabay.com/photos/book-old-book-first-testament-1157916/",
    "_bismika_license": "https://pixabay.com/service/license-summary/"
   }
+ },
+ {
+  "id": 3300005,
+  "title": "Chart: net change through religious switching, 2020 to 2070",
+  "slug": "muslims-not-leaving-islam-net-switching",
+  "caption": "Chart by Bismika Allahuma. Data: Pew Research Center (2026)",
+  "description": "",
+  "mime": "image/webp",
+  "date": "2026-11-22 09:00:00",
+  "date_gmt": "2026-11-22 01:00:00",
+  "parent": 3000015,
+  "file": "images/op-ed/muslims-not-leaving-islam-net-switching.webp",
+  "alt": "Bar chart of projected net change through religious switching from 2020 to 2070: Christians minus 105 million, Muslims minus 8 million, religiously unaffiliated plus 117 million",
+  "metadata": {
+   "width": 1600,
+   "height": 720,
+   "file": "images/op-ed/muslims-not-leaving-islam-net-switching.webp",
+   "filesize": 38122,
+   "sizes": {},
+   "image_meta": {}
+  },
+  "meta": {
+   "_bismika_credit": "Chart by Bismika Allahuma. Data: Pew Research Center (2026)",
+   "_bismika_creator": "Bismika Allahuma",
+   "_bismika_source": "https://www.pewresearch.org/religion/2026/11/18/key-factors-shaping-the-global-future-of-religions/"
+  }
+ },
+ {
+  "id": 3300006,
+  "title": "Chart: what people raised Muslim and raised Christian identify as now",
+  "slug": "muslims-not-leaving-islam-retention",
+  "caption": "Chart by Bismika Allahuma. Data: Pew Research Center (2026)",
+  "description": "",
+  "mime": "image/webp",
+  "date": "2026-11-22 09:00:00",
+  "date_gmt": "2026-11-22 01:00:00",
+  "parent": 3000015,
+  "file": "images/op-ed/muslims-not-leaving-islam-retention.webp",
+  "alt": "Stacked bar chart: 99% of people raised Muslim remain Muslim and 1% have left; 85% of people raised Christian remain Christian, 13% are unaffiliated and 2% follow another religion",
+  "metadata": {
+   "width": 1600,
+   "height": 680,
+   "file": "images/op-ed/muslims-not-leaving-islam-retention.webp",
+   "filesize": 45868,
+   "sizes": {},
+   "image_meta": {}
+  },
+  "meta": {
+   "_bismika_credit": "Chart by Bismika Allahuma. Data: Pew Research Center (2026)",
+   "_bismika_creator": "Bismika Allahuma",
+   "_bismika_source": "https://www.pewresearch.org/religion/2026/11/18/key-factors-shaping-the-global-future-of-religions/"
+  }
+ },
+ {
+  "id": 3300007,
+  "title": "Chart: Christian, no religion and Muslim shares in the censuses of England and Wales, Canada and Australia",
+  "slug": "muslims-not-leaving-islam-census",
+  "caption": "Chart by Bismika Allahuma. Data: ONS, Statistics Canada, Australian Bureau of Statistics",
+  "description": "",
+  "mime": "image/webp",
+  "date": "2026-11-22 09:00:00",
+  "date_gmt": "2026-11-22 01:00:00",
+  "parent": 3000015,
+  "file": "images/op-ed/muslims-not-leaving-islam-census.webp",
+  "alt": "Dot chart of census shares: in England and Wales, Canada and Australia the Christian share fell by 13 to 24 points, no religion rose by 12 to 18 points and the Muslim share rose by 1 to 3 points",
+  "metadata": {
+   "width": 1600,
+   "height": 1120,
+   "file": "images/op-ed/muslims-not-leaving-islam-census.webp",
+   "filesize": 74962,
+   "sizes": {},
+   "image_meta": {}
+  },
+  "meta": {
+   "_bismika_credit": "Chart by Bismika Allahuma. Data: ONS, Statistics Canada, Australian Bureau of Statistics",
+   "_bismika_creator": "Bismika Allahuma",
+   "_bismika_source": "https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021"
+  }
+ },
+ {
+  "id": 3300008,
+  "title": "Chart: the six-million-a-year claim set against the counts of Muslim-background Christians",
+  "slug": "muslims-not-leaving-islam-six-million-claim",
+  "caption": "Chart by Bismika Allahuma. Data: Miller and Johnstone (2015); Garrison (2014)",
+  "description": "",
+  "mime": "image/webp",
+  "date": "2026-11-22 09:00:00",
+  "date_gmt": "2026-11-22 01:00:00",
+  "parent": 3000015,
+  "file": "images/op-ed/muslims-not-leaving-islam-six-million-claim.webp",
+  "alt": "Bar chart: six million a year from 2000 to 2026 implies 156 million converts, while Miller and Johnstone counted about 10.3 million (5 to 16 million) and Garrison 2 to 7 million",
+  "metadata": {
+   "width": 1600,
+   "height": 840,
+   "file": "images/op-ed/muslims-not-leaving-islam-six-million-claim.webp",
+   "filesize": 63740,
+   "sizes": {},
+   "image_meta": {}
+  },
+  "meta": {
+   "_bismika_credit": "Chart by Bismika Allahuma. Data: Miller and Johnstone (2015); Garrison (2014)",
+   "_bismika_creator": "Bismika Allahuma",
+   "_bismika_source": "https://www.religjournal.com/pdf/ijrr11010.pdf"
+  }
  }
 ]

@@ -4,10 +4,10 @@
  "generated": "2026-11-20T10:30:35Z",
  "latest_article": "2026-01-21 12:34:47",
  "counts": {
-  "terms": 978,
-  "posts": 370,
+  "terms": 985,
+  "posts": 371,
   "pages": 6,
-  "media": 213,
+  "media": 217,
   "comments": 1272,
   "menus": 3
  },
@@ -20,5 +20,5 @@
   "menus.json"
  ],
  "excluded": "users, passwords, email and IP addresses, user agents, revisions, trash, plugin caches",
- "drafts_added": "13 forum-derived articles and the Islamic Dilemma article (drafts), ids 3000001-3000014"
+ "drafts_added": "13 forum-derived articles and the Islamic Dilemma article (drafts), ids 3000001-3000014; the op-ed \"Muslims Are Not Leaving Islam\", id 3000015"
 }

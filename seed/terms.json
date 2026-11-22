@@ -7822,5 +7822,61 @@
   "slug": "people-of-the-book",
   "description": "",
   "parent": 0
+ },
+ {
+  "id": 3100079,
+  "taxonomy": "post_tag",
+  "name": "pew research center",
+  "slug": "pew-research-center",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100080,
+  "taxonomy": "post_tag",
+  "name": "religious switching",
+  "slug": "religious-switching",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100081,
+  "taxonomy": "post_tag",
+  "name": "apostasy",
+  "slug": "apostasy",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100082,
+  "taxonomy": "post_tag",
+  "name": "conversion",
+  "slug": "conversion",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100083,
+  "taxonomy": "post_tag",
+  "name": "demographics",
+  "slug": "demographics",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100084,
+  "taxonomy": "post_tag",
+  "name": "arab barometer",
+  "slug": "arab-barometer",
+  "description": "",
+  "parent": 0
+ },
+ {
+  "id": 3100085,
+  "taxonomy": "post_tag",
+  "name": "quran 2:256",
+  "slug": "quran-2-256",
+  "description": "",
+  "parent": 0
  }
 ]

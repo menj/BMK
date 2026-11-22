@@ -6,6 +6,39 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.12] - New Op-Ed: "Muslims Are Not Leaving Islam" - 2026-11-22
+
+### Added
+
+- **New Op-Ed in the seed: "Muslims Are Not Leaving Islam: What Pew's 2026
+  Data Really Say About Conversion"** (`seed/posts.json`, ID 3000015).
+  Categories Op-Ed and Islam; byline Bismika Allahuma Team with Mohd Elfie
+  Nieshaem Juferi as `guest-author`; `release` 0, so Site Setup publishes it
+  at the moment of import and it becomes the newest Op-Ed. About 2,200 words,
+  43 footnotes, four tables and four charts. It answers the "mass exodus"
+  and "six million a year" claims from Pew Research Center's projections of
+  18 November 2026 and from sources outside Pew: Arab Barometer (2019,
+  2023), the 2021 censuses of England and Wales, Canada and Australia,
+  Scourfield et al. (2012), Voas and Fleischmann (2012), Bullivant (2018),
+  Miller and Johnstone (2015), Garrison (2014), GAMAAN (2020), Brice (2011)
+  and Kaufmann (2010). The Qur'an is quoted in Yusuf Ali. Rank Math title,
+  description and focus keywords are set.
+- **Four charts** (`media/images/op-ed/muslims-not-leaving-islam-*.webp`,
+  seed media 3300005 to 3300008): net switching 2020-2070 (the featured
+  image), retention of those raised Muslim and Christian, census shares, and
+  the "six million a year" claim against the published counts. Each has
+  alt text, a caption linking its data source, and `_bismika_credit` and
+  `_bismika_source`.
+- **Seven tags** (seed terms 3100079 to 3100085): pew research center,
+  religious switching, apostasy, conversion, demographics, arab barometer,
+  quran 2:256; with the existing christian missionaries and ex-muslim.
+
+### Compatibility
+
+- No code changes. The seed step runs once per site: a site whose Site
+  Setup has already imported the seed (`bismika_seed_done`) does not
+  receive the article from this release.
+
 ## [3.0.11] - Copyright years - 2026-11-22
 
 ### Changed
