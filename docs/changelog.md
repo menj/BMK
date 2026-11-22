@@ -6,7 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.16] - Lead-picture caption alignment - 2026-11-22
+## [3.0.16] - Lead-picture caption alignment, Op-Ed picture - 2026-11-22
+
+### Changed
+
+- "Muslims Are Not Leaving Islam" leads with a photograph of a vast
+  congregation in prostration (Kafeel Ahmed / Pexels) instead of one of
+  its own charts, which stay in the text (`inc/data/featured.json`; Site
+  Setup version 17 runs `featured` again).
 
 ### Fixed
 

@@ -240,6 +240,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.16 =
+* Changed: "Muslims Are Not Leaving Islam" leads with a photograph instead of one of its charts.
 * Fixed: on wide screens the caption under an article's own picture sat at the far left instead of under the picture.
 
 = 3.0.15 =

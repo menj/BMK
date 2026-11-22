@@ -4,7 +4,7 @@
 
 ## Upgrading to 3.0.16
 
-A style fix only. Upload as before (folder named `BMK`) and clear any page cache.
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 17 sets the Op-Ed's new picture), and clear any page cache.
 
 ## Upgrading to 3.0.15
 
