@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.10] - Larger names on cards - 2026-11-22
+
+### Changed
+
+- The writer's name in the card colophon is larger (13px, from 11px), the
+  reading time with it (12.5px); on phones the name wraps to a second line
+  instead of ending in an ellipsis.
+
 ## [3.0.9] - Card colophon - 2026-11-22
 
 ### Changed

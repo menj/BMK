@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.9
+Stable tag: 3.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.10 =
+* Changed: the writer's name on article cards is larger (13px); on phones it wraps instead of being cut short.
 
 = 3.0.9 =
 * Changed: the foot of every article card: a hairline opening with the gold eight-point star, the writer in navy small capitals on the left, the reading time with a clock on the right.
