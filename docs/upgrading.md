@@ -26,7 +26,7 @@
 - `featured`: The Death of Muhammad gets the Green Dome picture.
 - `slugs`: 35 long addresses are shortened, each with a 301 from the old
   one; links inside articles are updated.
-- `articles`: "Al-Faruqi on Christian Ethics" is published and linked from
+- `articles`: "al Faruqi on Christian Ethics" is published and linked from
   four related articles.
 - `redirects`: the old addresses are written into Rank Math's
   Redirections.

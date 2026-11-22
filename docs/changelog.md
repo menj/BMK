@@ -44,8 +44,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   search Wikipedia, pick the article; readers get the preview card. Words
   marked before keep working (Site Setup step `absorbed` gives them the
   theme's own class).
-- **Al-Faruqi on Christian Ethics** (Site Setup step `articles`,
-  `inc/data/articles/`). A new article setting out Isma'il al-Faruqi's
+- **al Faruqi on Christian Ethics** (Site Setup step `articles`,
+  `inc/data/articles/`). A new article setting out Isma'il al Faruqi's
   *Christian Ethics* (1967): the ethic of intent Jesus taught, the case
   against original sin ("peccatism") and a redemption already done
   ("saviourism"), what Islam adds, and his call for a "second
