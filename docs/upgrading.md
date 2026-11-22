@@ -2,6 +2,12 @@
 
 ---
 
+## Upgrading to 3.0.20
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 19 updates the Contact page and the Privacy Policy), and clear any page cache.
+
+- If you changed "Delete kept messages after (days)" in Theme Options, Contact, from 180, change the number in the Privacy Policy's "Sending us a response" and "Writing to us" to match.
+
 ## Upgrading to 3.0.19
 
 Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.

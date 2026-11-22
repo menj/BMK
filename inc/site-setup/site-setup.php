@@ -15,27 +15,28 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '18';
+const BISMIKA_SETUP_VERSION = '19';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
-	'1' => array( 'site_icon', 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
-	'2' => array( 'site_icon', 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
-	'3' => array( 'site_icon', 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
-	'4' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
-	'5' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'newspaper', 'html_sitemap', 'redirects' ),
-	'6' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
-	'7' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
-	'8' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
-	'10' => array( 'site_icon', 'domains', 'glossary', 'featured', 'articles', 'writers', 'contribute_form', 'html_sitemap' ),
-	'11' => array( 'site_icon', 'featured', 'articles', 'writers', 'contribute_form' ),
-	'12' => array( 'featured', 'articles', 'writers', 'contribute_form' ),
-	'13' => array( 'featured', 'articles', 'writers', 'contribute_form' ),
-	'14' => array( 'featured', 'writers', 'contribute_form' ),
-	'15' => array( 'featured' ),
-	'16' => array( 'featured', 'writers' ),
-	'17' => array( 'stored_templates', 'writers' ),
-	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'html_sitemap', 'redirects' ),
+	'1' => array( 'site_icon', 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
+	'2' => array( 'site_icon', 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
+	'3' => array( 'site_icon', 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
+	'4' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
+	'5' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'newspaper', 'html_sitemap', 'redirects' ),
+	'6' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects' ),
+	'7' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects' ),
+	'8' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects' ),
+	'10' => array( 'site_icon', 'domains', 'glossary', 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap' ),
+	'11' => array( 'site_icon', 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages' ),
+	'12' => array( 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages' ),
+	'13' => array( 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages' ),
+	'14' => array( 'featured', 'writers', 'contribute_form', 'contact_pages' ),
+	'15' => array( 'featured', 'contact_pages' ),
+	'16' => array( 'featured', 'writers', 'contact_pages' ),
+	'17' => array( 'stored_templates', 'writers', 'contact_pages' ),
+	'18' => array( 'contact_pages' ),
+	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects' ),
 );
 
 require __DIR__ . '/data.php';
