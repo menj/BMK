@@ -84,6 +84,26 @@ for its own drop-ins by hash (`wps_vouched_drop_ins`), so the Shield never
 quarantines them. The Shield's critical and high findings show in the theme's
 banner in turn.
 
+## Hardening (3.0.3)
+
+- **Head code needs unfiltered HTML.** Theme Options, Advanced, "Additional
+  `<head>` code" runs on every page, so only users with the `unfiltered_html`
+  capability can change it. On a multisite network, or with
+  `DISALLOW_UNFILTERED_HTML`, other administrators see it read-only.
+- **Framing.** Front-end pages send `Content-Security-Policy:
+  frame-ancestors 'self'` unless a server, CDN or plugin already sends a
+  Content-Security-Policy. WordPress's `/embed/` views stay frameable so
+  posts can still be embedded elsewhere. Turn it off with the
+  `bismika_security_headers` filter.
+- **Loopback certificate checks.** The notice-page builder fetches the
+  site's own pages with the same certificate setting WordPress uses for
+  its loopback requests (`https_local_ssl_verify`).
+
+Set these at the server or CDN, not in the theme: `Strict-Transport-Security`,
+a full Content-Security-Policy, hiding the `Server` and `X-Powered-By`
+versions, turning off directory listing (`Options -Indexes`), and blocking
+PHP execution in `wp-content/uploads`.
+
 ## Hardening (3.0.2)
 
 - **CVE-2022-3590** (unauthenticated blind SSRF through pingbacks):

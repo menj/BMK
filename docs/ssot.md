@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.2. This file records how the theme is built and the decisions
+Version 3.0.3. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -71,6 +71,7 @@ BMK/
   styles/              emerald.json, burgundy.json, slate.json; parent-hidden/ (see its README)
   inc/
     security.php, security-headers.php   loaded first; malware suppression, header fallbacks
+                                         (nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors 'self')
     privacy.php        user accounts kept out of public view
     theme-options.php  field schema, bismika_opt(), the tabbed screen, save handler, old-wording map
     colours.php        schemes, palette sync into theme.json
@@ -1069,6 +1070,68 @@ Site Setup at 3.0.2 (version 11):
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles |
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |
+
+## 9za. Security audit (3.0.3)
+
+| Field | Value |
+|---|---|
+| Current version | 3.0.3 (patch) |
+| Previous version | 3.0.2 |
+| Audit date | 2026-11-22 |
+| Scope | All theme PHP in `inc/`, `functions.php`, `patterns/`; all JS in `assets/js/` (vendor files read for DOM sinks only); package contents |
+| Environment | WordPress 7.1.5, PHP 8.3.6, SQLite, PHP built-in server; theme only, plus Rank Math 1.0.282 |
+| Findings | 2 confirmed (fixed), 1 hardening (fixed), 0 open in code |
+| Proposed (outside the theme) | 5, see below |
+| False positives | 6, see below |
+| Tests | 14 anonymous HTTP checks and 13 role checks, all passing |
+| Release readiness | Version bumped in `style.css`, `BISMIKA_VERSION`, `readme.txt`; changelog, upgrade guide, readme and SECURITY.md updated |
+
+Attack surface: 1 AJAX action open to visitors (citation counter), no REST
+routes, 20 shortcodes, 3 admin screens (Theme Options, Site Setup, Citation
+Statistics), 6 `admin-post` actions, 1 front-end form (contact), 1 remote
+fetch (notice-page loopback), file writes only in the notice builder and
+Site Setup's media copy.
+
+Changes:
+
+| ID | Category | File, function | Control added | Test |
+|---|---|---|---|---|
+| SEC-20261122-001 | access control | `inc/theme-options.php`, options save handler and field render | `code` fields need `unfiltered_html`; read-only otherwise | admin without `unfiltered_html` cannot change head code (fails with the fix reverted); admin with it can; subscriber, editor and forged nonce refused |
+| SEC-20261122-002 | clickjacking | `inc/security-headers.php`, `bismika_send_security_headers()` | `frame-ancestors 'self'`, skipped for embed requests and when a policy is already sent | header present on pages, absent on `?embed=true` |
+| HARDEN-20261122-001 | transport | `inc/notices/notices.php`, `bismika_notice_build()` | loopback follows `https_local_ssl_verify` | builder still saves pages on the test site |
+| DOC-20261122-001 | documentation | readme.txt, docs/readme.md, docs/upgrading.md, docs/changelog.md, SECURITY.md, this section | | |
+
+Checked and found sound (no change): nonce and capability checks on every
+state-changing handler (Theme Options, Site Setup, citation purge, security
+scan, known-admin, notice rebuild, hreflang export and import, message
+marking, every meta box, Quick and Bulk Edit); `$wpdb` queries prepared or
+on fixed table names; every redirect through `wp_safe_redirect`; shortcode
+attributes escaped (tested with script, `javascript:` and attribute-breaking
+values); `ABSPATH` guard in every PHP file; no secrets, backups or logs in
+the package; XML-RPC pingbacks refused; anonymous REST user listing and
+`?author=` enumeration closed (`inc/privacy.php`).
+
+False positives: `maybe_unserialize()` in `inc/integrity.php`,
+`inc/languages/languages.php` and `inc/compat/absorbed.php` reads WordPress
+options and meta, not visitor input; the nonce-free citation counter writes
+only validated counters, rate-limited (by design, for page caches); the
+contact form's signed timestamp stands in for a nonce (by design, for page
+caches); `innerHTML` in `assets/js/citations.js` receives a template from
+Theme Options with every reader-facing value escaped; the head-code output
+is admin-entered by design, now limited as above; `file_put_contents()` in
+the notice builder writes fixed names in its own folder.
+
+Proposed outside the theme (owner: hosting or CDN): HSTS; a full
+Content-Security-Policy; hiding `Server` and `X-Powered-By` versions;
+`Options -Indexes` (the theme's folders have no `index.php` placeholders,
+and directory listing is a server setting); no PHP execution in
+`wp-content/uploads`. Owner WordPress admin: two-factor sign-in for
+administrators through a plugin (the theme uses core sign-in, so any such
+plugin applies), and turning on the private sign-in address.
+
+Residual risk: administrators with `unfiltered_html` can still add any
+script, as WordPress intends; the citation counter can be inflated by a
+visitor who varies address and browser, which affects only statistics.
 
 ## 10. Reader guides
 

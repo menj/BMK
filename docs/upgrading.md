@@ -2,6 +2,34 @@
 
 ---
 
+## Upgrading from 3.0.2 to 3.0.3
+
+Security release; no Site Setup steps, no data changes. A site still on
+3.0.1 gets all of 3.0.2 with it: follow the 3.0.1 to 3.0.2 steps below.
+
+### Required actions
+
+1. Upload as for 3.0.2 (the folder must be named `BMK`), then check that
+   Appearance, Themes shows 3.0.3.
+2. Clear any page cache, so pages carry the new header.
+3. If the site uses a CDN or security plugin that already sends a
+   Content-Security-Policy, add `frame-ancestors 'self'` to it there; the
+   theme leaves an existing policy alone.
+
+### Compatibility
+
+- Additional head code (Theme Options, Advanced) is read-only for users
+  without `unfiltered_html`. Single-site administrators have it, so nothing
+  changes for them.
+- Pages can no longer be framed by other sites. Posts embedded elsewhere
+  through WordPress's embed feature are not affected.
+- To restore the previous headers:
+  `add_filter( 'bismika_security_headers', function ( $h ) { unset( $h['Content-Security-Policy'] ); return $h; } );`
+
+### Rollback
+
+Upload 3.0.2. Nothing is stored that 3.0.2 cannot read.
+
 ## Upgrading from 3.0.1 to 3.0.2
 
 ### Before you upload
