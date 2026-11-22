@@ -2,6 +2,13 @@
 
 ---
 
+## Upgrading to 3.0.17
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
+- Google shows the preferred-source choice only for sites listed in its tool: search for the site at google.com/preferences/source. If it is not listed, switch the buttons off in Theme Options, General, Google preferred source.
+- Trending topics leaves out the tags in Theme Options, Homepage, "Trending topics: tags to leave out" (Sam Shamoun by default).
+
 ## Upgrading to 3.0.16
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 18 sets the Op-Ed's new picture and the writer of the four debate articles, and sets aside any Site Editor copy of the home template so the new section order applies), and clear any page cache.

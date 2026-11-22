@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.16. This file records how the theme is built and the decisions
+Version 3.0.17. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -130,13 +130,14 @@ BMK/
                        admin-options, login, icons, notice, toc, closing-mark, citations,
                        citations-editor, abstract, abstract-editor, footnotes, contact, series,
                        videos, lightbox, wiki-preview, wiki-preview-editor,
-                       consent, languages-admin, unlisted-admin (3.0.2)
+                       consent, languages-admin, unlisted-admin (3.0.2), preferred-source (3.0.17)
   assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js, citations.js,
                        citations-block.js, closing-mark-block.js, notice.js, abstract-editor.js,
                        authors-editor.js, footnotes.js, series.js, videos.js, lightbox.js,
                        wiki-preview.js, wiki-preview-editor.js, vendor/ (the Wikipedia Preview
                        library), consent.js, languages-admin.js, unlisted-admin.js,
-                       sitemap.js (3.0.2), contact.js and print.js (3.0.15), parallax.js (3.0.16)
+                       sitemap.js (3.0.2), contact.js and print.js (3.0.15), parallax.js (3.0.16),
+                       preferred-source.js and trending.js (3.0.17)
   assets/images/social/  brand marks for the social links (3.0.15; README: licence)
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
@@ -251,7 +252,8 @@ rendered.
 All keys and defaults are in `bismika_option_fields()`; the screen has one
 tab per group, saved in one form. Groups:
 
-- General: `bismika_parallax` (strong, gentle, off; 3.0.16), `bismika_support_url` (DONATE), `bismika_masthead_more` (CONTRIBUTE
+- General: `bismika_gps_{on,article,home,theme}` (Google preferred source; 3.0.17),
+  `bismika_parallax` (strong, gentle, off; 3.0.16), `bismika_support_url` (DONATE), `bismika_masthead_more` (CONTRIBUTE
   and CONTACT below DONATE, 3.0.14), `bismika_contribute_url` (empty: the
   Contribute and Donate page; CONTACT uses `bismika_contact_url`),
   `bismika_seasonal_icon`,
@@ -260,7 +262,8 @@ tab per group, saved in one form. Groups:
   (paragraphs split on a blank line), `bismika_contact_url`, `bismika_founded_year`
   (structured data only)
 - Homepage: `bismika_count_{opinions,polemics,latest,picks}`,
-  `bismika_topic_row_count`, `bismika_trending_count`, `bismika_excerpt_chars`
+  `bismika_topic_row_count`, `bismika_trending_count`, `bismika_trending_hide`
+  (tags left out of Trending topics; 3.0.17), `bismika_excerpt_chars`
   (card excerpts, 80 to 150 characters with "Read on"; 3.0.16, replacing the
   word count `bismika_excerpt_length`),
   `bismika_cat_{section}` (0 = by slug), `bismika_title_{section}`,
@@ -1146,6 +1149,24 @@ a link. Block-gallery pictures are left out of the numbering.
 `<div class="author">` (31 articles) and an italic writer line after
 `[closing_mark]` become `<aside class="bismika-note-card --source|--author">`
 with a label: Source, About the author, First published or Note.
+
+**Google preferred source** (3.0.17; `inc/preferred-source.php`,
+preferred-source.css and .js): Google's "advanced" method with the theme's own
+button. Each button is an `<a data-bismika-gps>` to
+`https://www.google.com/preferences/source?q=<host without www>` (the
+"deeplink" method, so it works without JavaScript). The script queues
+`ps.init({theme, lang})` on `self.PREFERRED_SOURCE` and loads
+`news.google.com/swg/js/v1/publisher.js` with
+`preferred-sources-control="manual"` on the first pointerenter, touchstart or
+focus, never on page load; once ready, a click calls
+`ps.addPreferredSource()`. The panel follows `.bismika-prose`
+(`render_block_core/post-content`, priority 20); the home pill is in
+patterns/home-follow.php. Hidden in print.
+
+**Trending topics** (3.0.17): `bismika_trending_exclude()` (inc/blocks.php)
+also drops tags named or slugged in `bismika_trending_hide`;
+assets/js/trending.js hides tags that would wrap past the first row on wide
+screens; phones scroll the row sideways.
 
 **Print** (`inc/print.php`, `assets/js/print.js`, print.css): running head,
 title block, two justified columns (`bismika_print_columns`, Articles,

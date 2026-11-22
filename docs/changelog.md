@@ -6,6 +6,29 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.17] - Google preferred source, Trending topics on one row - 2026-11-22
+
+### Added
+
+- **"Add as a preferred source" on Google** (`inc/preferred-source.php`,
+  `assets/css/preferred-source.css`, `assets/js/preferred-source.js`): a
+  panel after each article, in the light band with a gold-starred navy mark
+  and a navy pill, and a "Prefer us on Google" pill in the home page's Never
+  Miss a Response section. Each button is a link to Google's preferences
+  page for the site, so it works without JavaScript; Google's library loads
+  only when a reader points at, touches or focuses a button (never on page
+  load), in manual mode, and then opens Google's in-page flow. Left out of
+  print. Theme Options, General, Google preferred source
+  (`bismika_gps_on`, `bismika_gps_article`, `bismika_gps_home`,
+  `bismika_gps_theme`: light or dark dialog).
+
+### Changed
+
+- **Trending topics** fit one row on wide screens: tags that would wrap are
+  hidden (`assets/js/trending.js`); on phones the row scrolls sideways.
+  Tags named in Theme Options, Homepage, "Trending topics: tags to leave out"
+  (`bismika_trending_hide`, default "Sam Shamoun") are never shown.
+
 ## [3.0.16] - Card excerpts and dates, headline hover, parallax - 2026-11-22
 
 ### Added
