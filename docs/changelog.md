@@ -17,6 +17,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   strong on phones; a picture shown whole on a flat background stays
   still; nothing moves under `prefers-reduced-motion`.
 
+### Fixed
+
+- The four debate articles ("Can God Die?", "Paul, Jesus And Meat
+  Sacrificed To Idols", "Haman In The Qur'an", "Did Abraham Call God
+  \"Father\"?") name their writer, Mohd Elfie Nieshaem Juferi, instead of the
+  publishing account (`inc/data/writers.json`; Site Setup version 18).
+
 ### Changed
 
 - **Card excerpts** are at most 150 characters, cut at a whole word, and

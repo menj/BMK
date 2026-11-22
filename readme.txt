@@ -240,6 +240,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.16 =
+* Fixed: the four debate articles name their writer, Mohd Elfie Nieshaem Juferi.
 * Added: parallax on the large pictures (Theme Options, General, Motion: strong, gentle or off).
 * Changed: card excerpts are at most 150 characters with a "Read on" link, and every card shows its date.
 * Changed: the Opinions feature headline's hover is a gold rule under the title.
