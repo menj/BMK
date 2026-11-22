@@ -599,9 +599,10 @@ function bismika_dropcap( $html ) {
 		$attrs = (string) $m[1][ $i ][0];
 		/* 3.0.6: the diamond drop cap needs the letter in its own element; ::first-letter cannot be sized. */
 		$cls     = 'bismika-dropcap';
-		$letter  = 'diamond' === bismika_opt( 'bismika_dropcap_style' ) && preg_match( '#^((?:\s|<(?!/)[^>]+>)*)([\p{L}\p{N}])#u', $inner );
+		$style   = (string) bismika_opt( 'bismika_dropcap_style' );
+		$letter  = in_array( $style, array( 'star', 'diamond' ), true ) && preg_match( '#^((?:\s|<(?!/)[^>]+>)*)([\p{L}\p{N}])#u', $inner );
 		if ( $letter ) {
-			$cls .= ' has-letter';
+			$cls .= ' has-letter bismika-dropcap--' . $style;
 		}
 		if ( preg_match( '#class=(["\'])(.*?)\1#i', $attrs ) ) {
 			$tag = '<p' . preg_replace( '#class=(["\'])(.*?)\1#i', 'class=$1$2 ' . $cls . '$1', $attrs, 1 ) . '>';

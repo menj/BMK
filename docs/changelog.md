@@ -6,6 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.7] - The site's own ornament on the reading page - 2026-11-22
+
+### Changed
+
+- The features taken from other journals in 3.0.6 now carry the Masjid
+  Kapitan Keling ornament the theme is built on (kapitan.css), so they read
+  as this site's own:
+  - **Drop cap** in a gold eight-point star, the khatam of the minaret base
+    (Theme Options, Articles, Reading: star, diamond or plain; star by
+    default).
+  - **Contents box** opens with a navy band in the star lattice, a gold
+    star before "Contents" and the scalloped dome-drum edge that runs under
+    the menu; the section being read is marked with a gold star.
+  - **Notes** open with the gold star on the rule, as on the home page's
+    section rules.
+
 ## [3.0.6] - Reading page, endmark icon - 2026-11-22
 
 Features taken from the Hashiya and Renovatio journals, fitted to the

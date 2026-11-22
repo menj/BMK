@@ -86,26 +86,47 @@
 		font-family: var(--bm-serif);
 		font-size: 15px;
 	}
+	/* The box opens with a navy band in the star lattice of the minaret
+	   base, fringed with the scalloped dome drum that runs under the menu. */
+	.bismika-rail .wp-toc { overflow: hidden; }
 	.bismika-rail .wp-toc-title {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 10px;
 		margin: 0;
-		padding: 14px 18px;
-		border-bottom: 1px solid var(--bm-border);
+		padding: 14px 18px 15px;
+		background-color: var(--bm-navy);
+		background-image: var(--bm-motif-lattice);
+		background-size: 56px 56px;
+		background-position: center;
 		font-family: var(--bm-sans);
 		font-size: 11px;
 		font-weight: 700;
-		letter-spacing: .12em;
+		letter-spacing: .14em;
+		color: #fff;
 	}
 	.bismika-rail .wp-toc-title::before {
 		content: "";
-		width: 14px;
-		height: 10px;
-		background: linear-gradient(currentColor, currentColor) 0 0 / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) 0 50% / 70% 1.6px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 85% 1.6px no-repeat;
-		opacity: .8;
+		flex: 0 0 13px;
+		width: 13px;
+		height: 13px;
+		background: var(--bm-gold-soft, #c9a24a);
+		-webkit-mask: var(--bm-motif-star) center / contain no-repeat;
+		mask: var(--bm-motif-star) center / contain no-repeat;
 	}
-	.bismika-rail .wp-toc-list { margin: 0; padding: 10px 0 12px; list-style: none; counter-reset: none; }
+	.bismika-rail .wp-toc-title::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -6px;
+		height: 6px;
+		background: var(--bm-navy);
+		-webkit-mask: var(--bm-motif-scallop) repeat-x 0 0 / 16px 6px;
+		mask: var(--bm-motif-scallop) repeat-x 0 0 / 16px 6px;
+	}
+	.bismika-rail .wp-toc-list { margin: 0; padding: 16px 0 12px; list-style: none; counter-reset: none; }
 	.bismika-rail .wp-toc-list > li { counter-increment: none; }
 	.bismika-rail .wp-toc-list li { margin: 0; }
 	.bismika-rail .wp-toc-list a {
@@ -122,24 +143,26 @@
 	.bismika-rail .wp-toc-list ul { margin: 0; padding: 0; list-style: none; }
 	.bismika-rail .wp-toc-list ul a { padding-left: 44px; font-size: 14px; color: var(--bm-meta); }
 	.bismika-rail .wp-toc-list a:hover { color: var(--bm-accent); }
-	/* The section being read: a gold diamond and the accent colour. */
+	/* The section being read: a gold eight-point star and the navy. */
 	.bismika-rail .wp-toc-list a.is-current { color: var(--bm-navy); font-weight: 700; }
 	.bismika-rail .wp-toc-list a.is-current::after {
 		content: "";
 		position: absolute;
-		left: 14px;
-		top: calc(7px + .67em - 3.5px);
-		width: 7px;
-		height: 7px;
+		left: 11px;
+		top: calc(7px + .67em - 5.5px);
+		width: 11px;
+		height: 11px;
 		background: var(--bm-gold, #b8913a);
-		transform: rotate(45deg);
+		-webkit-mask: var(--bm-motif-star) center / contain no-repeat;
+		mask: var(--bm-motif-star) center / contain no-repeat;
 	}
 	/* WP TOC's own show/hide button, if switched on, stays usable in the box. */
 	.bismika-rail .wp-toc button { font: inherit; }
 }
 
 /* ---------------------------------------------------------------
-   Drop cap in a diamond
+   Drop cap: the letter in a gold eight-point star (the khatam of the
+   Kapitan Keling minaret base), or in a diamond (Theme Options)
    --------------------------------------------------------------- */
 .bismika-prose p.bismika-dropcap.has-letter::first-letter {
 	float: none;
@@ -151,6 +174,7 @@
 }
 .bismika-dropcap__letter {
 	position: relative;
+	z-index: 0;
 	float: left;
 	display: grid;
 	place-items: center;
@@ -162,13 +186,20 @@
 	line-height: 1;
 	color: var(--bm-accent);
 }
-.bismika-dropcap__letter::before {
+.bismika-dropcap__letter::before,
+.bismika-dropcap__letter::after {
 	content: "";
 	position: absolute;
+	z-index: -1;
 	inset: 15%;
 	border: 1.5px solid var(--bm-gold, #b8913a);
 	transform: rotate(45deg);
 }
+/* The star: a second square, square to the page, over the diamond; the
+   faint gold wash inside reads as gilding without crowding the letter. */
+.bismika-dropcap--star .bismika-dropcap__letter::before { background: color-mix(in srgb, var(--bm-gold, #b8913a) 7%, transparent); }
+.bismika-dropcap--star .bismika-dropcap__letter::after { transform: none; }
+.bismika-dropcap--diamond .bismika-dropcap__letter::after { display: none; }
 @media (max-width: 699px) {
 	.bismika-dropcap__letter { font-size: 2.2em; margin-right: .32em; }
 }
@@ -197,6 +228,21 @@
 	text-transform: none;
 	color: var(--bm-navy);
 	column-span: all;
+}
+/* The gold star on the rule above the notes, as on the home page's section rules. */
+.bismika-prose .wp-block-footnotes { position: relative; }
+.bismika-prose .wp-block-footnotes::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 16px;
+	height: 16px;
+	box-shadow: 0 0 0 5px var(--bm-ivory, #fbf9f3);
+	background: var(--bm-gold, #b8913a);
+	-webkit-mask: var(--bm-motif-star) center / contain no-repeat;
+	mask: var(--bm-motif-star) center / contain no-repeat;
+	transform: translateY(-50%);
 }
 .bismika-prose .wp-block-footnotes > li {
 	margin: 0 0 0 2.1em !important;
