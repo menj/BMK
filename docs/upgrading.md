@@ -2,18 +2,18 @@
 
 ---
 
-## Upgrading from 3.0.3 to 3.0.4
+## Upgrading to 3.0.12
 
 Content release. Upload as before (folder named `BMK`) and open the
-Dashboard as an administrator. Site Setup (version 12) runs one step:
+Dashboard as an administrator. Site Setup (version 13) runs one step:
 
 - `articles` publishes four new articles with their pictures and adds a
   "Further reading" line to 14 related articles. An address already in use
   is left alone. Appearance, Site Setup lists each one.
 
 Undo in Appearance, Site Setup removes the articles, their pictures and
-the "Further reading" lines. A site still on 3.0.1 or 3.0.2 runs this with
-the earlier steps below.
+the "Further reading" lines. A site on an earlier version runs this with
+the steps it has not run yet (below).
 
 ## Upgrading from 3.0.2 to 3.0.3
 

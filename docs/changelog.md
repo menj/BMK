@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.4] - Four new articles - 2026-11-22
+## [3.0.12] - Four new articles - 2026-11-22
 
 ### Added
 
@@ -30,12 +30,132 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Site Setup version 12 (`'11' => articles`; `articles` added to the
-  version 10 list). An article in `inc/data/articles/` can carry a
+- Site Setup version 13 (`'12' => articles`; `articles` added to the
+  version 10 and 11 lists). An article in `inc/data/articles/` can carry a
   `featured` picture (file, title, alt, caption), set up by the new
   `Bismika_Setup::picture()`, which `featured` now uses too.
 
 ---
+
+## [3.0.11] - Copyright years - 2026-11-22
+
+### Changed
+
+- The footer's copyright line reads "© 2003–2026 Muslim Responses To
+  Anti-Islam Polemics, all rights reserved." The second year follows the
+  calendar. 3.0.1 had removed the years; a line saved with other years, or
+  none, now shows these.
+
+## [3.0.10] - Larger names on cards - 2026-11-22
+
+### Changed
+
+- The writer's name in the card colophon is larger (13px, from 11px), the
+  reading time with it (12.5px); on phones the name wraps to a second line
+  instead of ending in an ellipsis.
+
+## [3.0.9] - Card colophon - 2026-11-22
+
+### Changed
+
+- **The foot of every article card** (base.css) was a grey line,
+  "Writer, 14 min read". It is now a colophon: a hairline that opens with
+  the gold eight-point star of the section rules, the writer in navy small
+  capitals on the left (cut short with an ellipsis if long), the reading
+  time with a clock on the right. The same on the home page's Latest,
+  Latest Articles under each article, archives and search.
+
+### Fixed
+
+- A colon inside quotation marks split a title into a subtitle ("Ali
+  Sina’s “Understanding Muhammad: A Psychobiography”"); WordPress writes the
+  marks as HTML entities, which the check now reads.
+
+## [3.0.8] - al Faruqi's years - 2026-11-22
+
+### Changed
+
+- **Isma’il Raji al Faruqi (1921–1986)**: the first mention of his full name
+  in an article's text gives his years, and so does the heading of his tag
+  page (`inc/names.php`). Notes keep the plain name as a citation; titles,
+  page titles and structured data are unchanged; a possessive mention
+  ("al Faruqi’s") waits for the next plain one; years already written after
+  the name are not repeated. Fixed with it: the name was not matched where
+  WordPress had written its apostrophe as an HTML entity.
+
+## [3.0.7] - The site's own ornament on the reading page - 2026-11-22
+
+### Changed
+
+- The features taken from other journals in 3.0.6 now carry the Masjid
+  Kapitan Keling ornament the theme is built on (kapitan.css), so they read
+  as this site's own:
+  - **Drop cap** in a gold eight-point star, the khatam of the minaret base
+    (Theme Options, Articles, Reading: star, diamond or plain; star by
+    default).
+  - **Contents box** opens with a navy band in the star lattice, a gold
+    star before "Contents" and the scalloped dome-drum edge that runs under
+    the menu; the section being read is marked with a gold star.
+  - **Notes** open with the gold star on the rule, as on the home page's
+    section rules.
+
+## [3.0.6] - Reading page, endmark icon - 2026-11-22
+
+Features taken from the Hashiya and Renovatio journals, fitted to the
+existing design.
+
+### Added
+
+- **Reading column** (`inc/article.php`, `assets/css/article.css`): the
+  article text runs in a column of about 760 pixels instead of the full
+  1,360. From 1,240 pixels wide the table of contents sits beside it in a
+  framed box that stays in view, with the section being read marked by a
+  gold diamond (`assets/js/article.js`). Narrower screens keep the table in
+  the text.
+- **Subtitles**: a title written "Title: Subtitle" shows the subtitle on its
+  own line in a lighter face, in the article header and on cards. Titles
+  are not changed; colons inside quotations and verse numbers are left.
+- **Share links** in the metadata bar: copy link, X, Facebook, WhatsApp,
+  email. Plain links, no third-party scripts.
+- **Diamond drop cap**: the first letter in a gold diamond frame (Theme
+  Options can set it back to plain).
+- **Notes as references**: a serif heading, no rules between notes, and two
+  columns on wide screens when there are six notes or more.
+- Theme Options, Articles, Reading: a switch for each of these.
+
+### Changed
+
+- **The endmark is the site icon.** Site Setup step `site_icon` sets the
+  Bismika seal as the browser-tab and home-screen icon (undoable), and the
+  page head adds a drawn SVG favicon that lightens in dark browser themes.
+  Theme Options, General, Site icon switches it off to keep an icon of your
+  own. The circle emblem stays the organisation logo in structured data
+  and link previews (`assets/images/logo-512.png`). Setup version 12.
+
+## [3.0.5] - One spelling for al Faruqi - 2026-11-22
+
+### Fixed
+
+- **Isma’il Raji al Faruqi**, spelled one way across the site
+  (`inc/names.php`). The archive had "Isma'il Ragi A. al Faruqi" (the new
+  Christian Ethics article's footnote), "Isma'il Raji al-Faruqi",
+  "Ismail R Al Faruqi", "Isma'il al-Faruqi" and "Ismail Faruqi"; all show
+  as "Isma’il Raji al Faruqi", and "al-Faruqi" alone as "al Faruqi". Made
+  as pages are shown (articles, footnotes, titles, excerpts, bylines, tag
+  names, citations, Rank Math titles and descriptions), so guest articles
+  are not edited; text inside HTML tags and addresses is left alone. The
+  article and seed source files use the same spelling.
+
+## [3.0.4] - Start here paths - 2026-11-22
+
+### Fixed
+
+- **Empty space in "New here? Start here."**: each reader path now follows
+  its two articles with links to its reply indexes (Qur'an errors, Bible
+  contradictions, missionary deception, critics, book reviews); the
+  path rows are tightened to one line height.
+- **"Video Replies from The Muslim Apologist" linked to the website**; it
+  now links to the YouTube channel.
 
 ## [3.0.3] - Security audit - 2026-11-22
 

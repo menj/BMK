@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.4. This file records how the theme is built and the decisions
+Version 3.0.12. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -140,7 +140,7 @@ BMK/
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
   assets/images/       bg-site.avif, logo-header.avif, logo-circle-white.webp, logo-circle-navy.webp,
-                       site-icon.png, book-cover.webp, editor-portrait.webp, placeholder.svg,
+                       site-icon.png (the endmark), logo-512.png (the emblem), favicon.svg, book-cover.webp, editor-portrait.webp, placeholder.svg,
                        closing-mark.svg, motifs/, seasonal/
   media/images/        article images by subject, WebP plus AVIF; copied to uploads/images/ by
                        Site Setup (section 9e); media/documents/ the PDFs
@@ -291,7 +291,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "12"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "13"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -1067,11 +1067,11 @@ Site Setup at 3.0.2 (version 11):
 | `domains` | `inc/data/domains.json` | links to moved sites rewritten in posts, fields, terms, comments, Theme Options |
 | `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
 | `slugs` | `inc/data/slugs.json` | addresses over 60 characters shortened; old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |
-| `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.4 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
+| `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |
 
-Site Setup at 3.0.4 (version 12) runs `articles` again for
+Site Setup at 3.0.12 (version 13) runs `articles` again for
 `inc/data/articles/2026-11-debate-answers.json`: four articles ("Can God
 Die?", "Paul, Jesus And Meat Sacrificed To Idols", "Haman In The Qur'an",
 "Did Abraham Call God \"Father\"?"), sources in KJV and Yusuf Ali, each
@@ -1138,6 +1138,26 @@ plugin applies), and turning on the private sign-in address.
 Residual risk: administrators with `unfiltered_html` can still add any
 script, as WordPress intends; the citation counter can be inflated by a
 visitor who varies address and browser, which affects only statistics.
+
+## 9z. The reading page (3.0.6)
+
+`inc/article.php`: `render_block_core/post-title` splits "Title: Subtitle"
+into `.bismika-title__main` / `.bismika-title__sub` (option
+`bismika_title_split`; cards via body class `bismika-split-cards`).
+`render_block_core/post-content` wraps the article text in
+`.bismika-reading` (option `bismika_reading_column`) and, with
+`bismika_toc_rail`, puts a copy of the WP TOC nav in `aside.bismika-rail`
+(IDs suffixed `-rail`, schema attributes removed); CSS shows the rail at
+1,240px and up and hides the inline table there. `[bismika_share]` in the
+metadata bar (pattern article-head) prints the share links; shortcode
+blocks inside patterns are run at render (`render_block_core/shortcode`).
+The diamond drop cap wraps the first letter in `.bismika-dropcap__letter`
+(inc/blocks.php, option `bismika_dropcap_style`).
+
+Site icon: step `site_icon` sideloads assets/images/site-icon.png (the
+endmark) and marks it `_bismika_icon = endmark`; inc/closing-mark.php adds
+assets/images/favicon.svg and the PNG apple-touch icon while that icon is
+in place (option `bismika_endmark_icon`).
 
 ## 10. Reader guides
 

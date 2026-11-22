@@ -597,10 +597,21 @@ function bismika_dropcap( $html ) {
 			continue;
 		}
 		$attrs = (string) $m[1][ $i ][0];
+		/* 3.0.6: the diamond drop cap needs the letter in its own element; ::first-letter cannot be sized. */
+		$cls     = 'bismika-dropcap';
+		$style   = (string) bismika_opt( 'bismika_dropcap_style' );
+		$letter  = in_array( $style, array( 'star', 'diamond' ), true ) && preg_match( '#^((?:\s|<(?!/)[^>]+>)*)([\p{L}\p{N}])#u', $inner );
+		if ( $letter ) {
+			$cls .= ' has-letter bismika-dropcap--' . $style;
+		}
 		if ( preg_match( '#class=(["\'])(.*?)\1#i', $attrs ) ) {
-			$tag = '<p' . preg_replace( '#class=(["\'])(.*?)\1#i', 'class=$1$2 bismika-dropcap$1', $attrs, 1 ) . '>';
+			$tag = '<p' . preg_replace( '#class=(["\'])(.*?)\1#i', 'class=$1$2 ' . $cls . '$1', $attrs, 1 ) . '>';
 		} else {
-			$tag = '<p class="bismika-dropcap"' . $attrs . '>';
+			$tag = '<p class="' . $cls . '"' . $attrs . '>';
+		}
+		if ( $letter ) {
+			$wrapped = preg_replace( '#^((?:\s|<(?!/)[^>]+>)*)([\p{L}\p{N}])#u', '$1<span class="bismika-dropcap__letter">$2</span>', $inner, 1 );
+			return substr_replace( $html, $tag . $wrapped . '</p>', $p[1], strlen( $p[0] ) );
 		}
 		return substr_replace( $html, $tag, $p[1], strpos( $p[0], '>' ) + 1 );
 	}

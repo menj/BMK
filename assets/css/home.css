@@ -164,10 +164,13 @@
 .bismika-editor > * { margin: 0 !important; }
 .bismika-path__title { font-size: 23px; line-height: 1.05; text-transform: uppercase; color: var(--bm-navy); }
 .bismika-path__text { font-size: 15.5px; line-height: 1.5; color: var(--bm-text); }
-.bismika-path__list { flex: 1 1 auto; }
+.bismika-path__list { flex: 0 0 auto; }
+/* Tagged articles, then the fixed links, read as one list. */
+.bismika-path > .wp-block-query + .bismika-path__static { margin-top: -12px !important; }
+.bismika-path > .wp-block-query:has(+ .bismika-path__static) li:last-child { border-bottom: 0; }
 .bismika-path__list,
 .bismika-path__list.wp-block-list { margin: 0; padding: 0; list-style: none; }
-.bismika-path__list li { padding: 10px 0; border-top: 1px solid var(--bm-border); }
+.bismika-path__list li { margin: 0 !important; padding: 10px 0; border-top: 1px solid var(--bm-border); font-size: 15.5px; line-height: 1.35; }
 .bismika-path__list li:last-child { border-bottom: 1px solid var(--bm-border); }
 .bismika-path__link,
 .bismika-path__static a { font-size: 15.5px; font-weight: 400; line-height: 1.35; color: var(--bm-ink); }

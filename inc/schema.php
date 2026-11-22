@@ -50,7 +50,7 @@ function bismika_schema_home() {
 function bismika_schema_site_nodes() {
 	$home  = bismika_schema_home();
 	$name  = get_bloginfo( 'name' );
-	$logo  = get_site_icon_url( 512 ) ? get_site_icon_url( 512 ) : BISMIKA_URI . '/assets/images/site-icon.png';
+	$logo  = BISMIKA_URI . '/assets/images/logo-512.png'; // The emblem names the organisation; the site icon is the endmark (3.0.6).
 	$same  = array();
 	foreach ( array( 'youtube', 'telegram', 'whatsapp', 'reddit', 'linkedin', 'facebook', 'twitter', 'threads', 'mastodon', 'pinterest' ) as $net ) {
 		$url = function_exists( 'bismika_opt' ) ? (string) bismika_opt( 'bismika_social_' . $net ) : '';
