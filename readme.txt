@@ -14,7 +14,7 @@ Block child theme of Twenty Twenty-Five for Bismika Allahuma: Muslim Responses t
 == Description ==
 
 Bismika Allahuma answers the claims made against Islam. The theme presents
-more than twenty years of responses for English-speaking readers: Muslims
+the archive of responses for English-speaking readers: Muslims
 with questions, Christians and the curious, and researchers.
 
 Every page is built from core blocks:

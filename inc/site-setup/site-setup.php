@@ -15,19 +15,20 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '10';
+const BISMIKA_SETUP_VERSION = '11';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
-	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
-	'2' => array( 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' ),
-	'3' => array( 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'redirects' ),
-	'4' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'staging', 'newspaper', 'redirects' ),
-	'5' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'newspaper', 'redirects' ),
-	'6' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'redirects' ),
-	'7' => array( 'absorbed', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'redirects' ),
-	'8' => array( 'absorbed', 'image_dupes', 'captions', 'revisions', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'redirects' ),
-	'9' => array( 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'redirects' ),
+	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
+	'2' => array( 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
+	'3' => array( 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
+	'4' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'staging', 'newspaper', 'html_sitemap', 'redirects' ),
+	'5' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'newspaper', 'html_sitemap', 'redirects' ),
+	'6' => array( 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'html_sitemap', 'redirects' ),
+	'7' => array( 'absorbed', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'html_sitemap', 'redirects' ),
+	'8' => array( 'absorbed', 'image_dupes', 'captions', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'html_sitemap', 'redirects' ),
+	'10' => array( 'domains', 'glossary', 'html_sitemap' ),
+	'9' => array( 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'html_sitemap', 'redirects' ),
 );
 
 require __DIR__ . '/data.php';

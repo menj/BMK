@@ -88,7 +88,7 @@ add_filter( 'body_class', function ( $classes ) {
 add_action( 'init', function () {
 	register_post_type( 'glossary', array(
 		'labels'       => array(
-			'name'          => __( 'Glossary Terms', 'bismika' ),
+			'name'          => __( 'Glossary', 'bismika' ),
 			'singular_name' => __( 'Glossary Term', 'bismika' ),
 			'add_new_item'  => __( 'Add New Term', 'bismika' ),
 			'edit_item'     => __( 'Edit Term', 'bismika' ),

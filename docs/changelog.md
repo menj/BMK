@@ -110,6 +110,47 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   switched off.
 - Setup version 10.
 
+- **The Sitemap page is Rank Math's HTML sitemap, drawn as the site's
+  index** (Site Setup step `html_sitemap`, `bismika_tidy_rm_sitemap()`,
+  `assets/js/sitemap.js`). Rank Math's HTML sitemap was off, so the page
+  showed the older plugin's shortcode as text. The step switches it on in
+  shortcode mode (articles, pages, videos and subjects; tags and authors
+  off) and puts `[rank_math_html_sitemap]` on the page. Rank Math supplies
+  the entries; the theme arranges them: figures for each kind, a filter
+  box, the articles A to Z under a letter bar with each letter set large,
+  pages and videos as tiles, each subject as a card with its sub-subjects.
+  Unlisted articles stay out. The theme's own list is drawn only while
+  Rank Math's HTML sitemap is off. Setup version 11.
+- **The footer, redrawn**: one band in four columns (brand and social,
+  About, Subjects, The site) under small gold-ruled headings, the About
+  text no longer justified; one slim bar with the copyright, Donate and
+  back to top. The site's name in the copyright line links to the home
+  page.
+- **Notes, designed**: one look for the theme's notes, WordPress's
+  footnotes block and the old plugins' lists: a gold-ruled heading, figures
+  in the accent colour, hairlines, a round back-to-text button, the note
+  jumped to lit in gold, and the numbers in the text as small chips.
+- **The editor's card says the site is a shared work**: one paragraph
+  inviting any Muslim who can answer a claim to contribute, three ways to
+  take part, and Contribute a Response beside Write to the Editor. The old
+  "through my desk" wording, where saved, gives way to it.
+- **Moved sites, re-linked** (Site Setup step `domains`,
+  `inc/data/domains.json`): links to apostleofdoom.com, in any form, now
+  go to https://apostleofdoom.org, in articles, fields, subjects, comments
+  and Theme Options.
+- **Opinions cards line up**: an article without a picture shows the
+  logo panel at the same size as the photographs beside it.
+
+- **The glossary, written** (Site Setup step `glossary`,
+  `inc/data/glossary.json`, `templates/archive-glossary.html`,
+  `templates/single-glossary.html`). The Glossary type had stood empty
+  since 2.14, so /glossary/ said "No articles here yet". It now holds 45
+  terms in four kinds (Christian doctrine; the Bible and its text; missions
+  and polemic; the Islamic answer), each with a short definition, the
+  Muslim answer and links to the responses that argue it, those on Paul to
+  Apostle of Doom. The page is an A to Z index with a filter and the kinds
+  as buttons; each term has a plain page of its own.
+
 ### Fixed
 
 - A "Further reading" line added by Site Setup never takes the drop cap or
