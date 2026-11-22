@@ -1126,7 +1126,6 @@ class Bismika_Setup {
 	 * of its argument does not lead with that figure. Journaled.
 	 */
 	private static function featured() {
-		global $wpdb;
 		/*
 		 * 3.0.2: the choices are in inc/data/featured.json. An article whose
 		 * picture is evidence in its argument (a tract, a chart, a lexicon
@@ -1138,43 +1137,12 @@ class Bismika_Setup {
 		 */
 		$data = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/featured.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$want = isset( $data['posts'] ) && is_array( $data['posts'] ) ? $data['posts'] : array();
-		$base = trailingslashit( wp_get_upload_dir()['basedir'] );
 		foreach ( $want as $slug => $w ) {
 			$post = get_page_by_path( $slug, OBJECT, 'post' );
 			if ( ! $post ) {
 				continue;
 			}
-			/* The picture and its AVIF twin, from the theme's media/ folder when uploads lacks them. */
-			foreach ( array( $w['file'], preg_replace( '/\.webp$/', '.avif', $w['file'] ) ) as $rel ) {
-				$from = BISMIKA_DIR . '/media/' . $rel;
-				if ( ! file_exists( $base . $rel ) && file_exists( $from ) ) {
-					wp_mkdir_p( dirname( $base . $rel ) );
-					@copy( $from, $base . $rel ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
-				}
-			}
-			$att = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1", $w['file'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			if ( ! $att && file_exists( $base . $w['file'] ) ) {
-				$size = wp_getimagesize( $base . $w['file'] );
-				$att  = (int) wp_insert_attachment( wp_slash( array(
-					'post_title'     => $w['title'],
-					'post_excerpt'   => $w['caption'] ?? '',
-					'post_name'      => sanitize_title( basename( $w['file'], '.webp' ) ),
-					'post_mime_type' => 'image/webp',
-					'post_status'    => 'inherit',
-					'guid'           => trailingslashit( wp_get_upload_dir()['baseurl'] ) . $w['file'],
-				) ), false, $post->ID, false );
-				if ( $att ) {
-					self::$journal->created_post( $att );
-					update_post_meta( $att, '_wp_attached_file', $w['file'] );
-					update_post_meta( $att, '_wp_attachment_image_alt', wp_slash( $w['alt'] ) );
-					update_post_meta( $att, '_wp_attachment_metadata', array(
-						'width'  => $size ? (int) $size[0] : 0,
-						'height' => $size ? (int) $size[1] : 0,
-						'file'   => $w['file'],
-						'sizes'  => array(),
-					) );
-				}
-			}
+			$att = self::picture( $w, (int) $post->ID );
 			if ( ! $att || (int) get_post_thumbnail_id( $post ) === $att ) {
 				continue;
 			}
@@ -1182,6 +1150,51 @@ class Bismika_Setup {
 			set_post_thumbnail( $post, $att );
 			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%1$s: now “%2$s”', get_the_title( $post ), $w['title'] ) );
 		}
+	}
+
+	/**
+	 * A picture shipped in media/ (WebP with an AVIF twin): copied into
+	 * uploads when missing, and given a library record when it has none.
+	 * Used by "featured" and, from 3.0.3, by "articles". Journaled.
+	 *
+	 * @param array $w      file (relative to media/), title, alt, caption.
+	 * @param int   $parent Post a new record is attached to.
+	 * @return int Attachment ID; 0 when the file is missing.
+	 */
+	private static function picture( array $w, $parent ) {
+		global $wpdb;
+		$base = trailingslashit( wp_get_upload_dir()['basedir'] );
+		foreach ( array( $w['file'], preg_replace( '/\.webp$/', '.avif', $w['file'] ) ) as $rel ) {
+			$from = BISMIKA_DIR . '/media/' . $rel;
+			if ( ! file_exists( $base . $rel ) && file_exists( $from ) ) {
+				wp_mkdir_p( dirname( $base . $rel ) );
+				@copy( $from, $base . $rel ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			}
+		}
+		$att = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1", $w['file'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( ! $att && file_exists( $base . $w['file'] ) ) {
+			$size = wp_getimagesize( $base . $w['file'] );
+			$att  = (int) wp_insert_attachment( wp_slash( array(
+				'post_title'     => $w['title'],
+				'post_excerpt'   => $w['caption'] ?? '',
+				'post_name'      => sanitize_title( basename( $w['file'], '.webp' ) ),
+				'post_mime_type' => 'image/webp',
+				'post_status'    => 'inherit',
+				'guid'           => trailingslashit( wp_get_upload_dir()['baseurl'] ) . $w['file'],
+			) ), false, (int) $parent, false );
+			if ( $att ) {
+				self::$journal->created_post( $att );
+				update_post_meta( $att, '_wp_attached_file', $w['file'] );
+				update_post_meta( $att, '_wp_attachment_image_alt', wp_slash( $w['alt'] ) );
+				update_post_meta( $att, '_wp_attachment_metadata', array(
+					'width'  => $size ? (int) $size[0] : 0,
+					'height' => $size ? (int) $size[1] : 0,
+					'file'   => $w['file'],
+					'sizes'  => array(),
+				) );
+			}
+		}
+		return $att;
 	}
 
 	/**
@@ -1352,6 +1365,14 @@ class Bismika_Setup {
 					}
 					if ( '' !== $value ) {
 						update_post_meta( $id, $key, wp_slash( $value ) );
+					}
+				}
+
+				/* 3.0.3: a picture of its own, shipped in media/. */
+				if ( ! empty( $r['featured']['file'] ) ) {
+					$att = self::picture( $r['featured'], (int) $id );
+					if ( $att ) {
+						set_post_thumbnail( $id, $att );
 					}
 				}
 

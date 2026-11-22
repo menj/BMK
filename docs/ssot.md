@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.3. This file records how the theme is built and the decisions
+Version 3.0.12. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -291,7 +291,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "11"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "13"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -1067,9 +1067,15 @@ Site Setup at 3.0.2 (version 11):
 | `domains` | `inc/data/domains.json` | links to moved sites rewritten in posts, fields, terms, comments, Theme Options |
 | `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
 | `slugs` | `inc/data/slugs.json` | addresses over 60 characters shortened; old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |
-| `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles |
+| `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |
+
+Site Setup at 3.0.12 (version 13) runs `articles` again for
+`inc/data/articles/2026-11-debate-answers.json`: four articles ("Can God
+Die?", "Paul, Jesus And Meat Sacrificed To Idols", "Haman In The Qur'an",
+"Did Abraham Call God \"Father\"?"), sources in KJV and Yusuf Ali, each
+with its own Pexels picture and Rank Math focus keyword.
 
 ## 9za. Security audit (3.0.3)
 

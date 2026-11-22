@@ -6,6 +6,37 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.12] - Four new articles - 2026-11-22
+
+### Added
+
+- Four articles from arguments raised in a Muslim-Christian street debate
+  (Site Setup step `articles`, `inc/data/articles/2026-11-debate-answers.json`),
+  each over 2,500 words, every quotation referenced (King James Version,
+  Yusuf Ali), with a Rank Math title, description and focus keyword:
+  - "Can God Die? The Immortal God Of The Bible And The Missionary Paradox
+    Of The Cross" (`/can-god-die/`, focus "can God die");
+  - "Paul, Jesus And Meat Sacrificed To Idols: Whose Ruling Stands?"
+    (`/paul-meat-sacrificed-to-idols/`, focus "meat sacrificed to idols"),
+    linking to the Apostle of Doom chapters on the Jerusalem council;
+  - "Haman In The Qur'an: A Persian Courtier In Pharaoh's Egypt?"
+    (`/haman-in-the-quran/`, focus "Haman in the Qur'an");
+  - "Did Abraham Call God \"Father\"? The Fatherhood Of God In The Bible And
+    The Qur'an" (`/abraham-and-the-fatherhood-of-god/`, focus "fatherhood
+    of God").
+- A "Further reading" line to them in 14 related articles.
+- Four photographs from Pexels in `media/images/`, credited in their
+  captions.
+
+### Changed
+
+- Site Setup version 13 (`'12' => articles`; `articles` added to the
+  version 10 and 11 lists). An article in `inc/data/articles/` can carry a
+  `featured` picture (file, title, alt, caption), set up by the new
+  `Bismika_Setup::picture()`, which `featured` now uses too.
+
+---
+
 ## [3.0.11] - Copyright years - 2026-11-22
 
 ### Changed
