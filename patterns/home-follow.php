@@ -13,6 +13,10 @@ $buttons = array(
 	array( bismika_brand_icon( 'youtube', 18 ) . esc_html__( 'Watch on YouTube', 'bismika' ), bismika_opt( 'bismika_social_youtube' ), 'is-style-pill-red' ),
 	array( bismika_brand_icon( 'whatsapp', 18 ) . esc_html__( 'Follow on WhatsApp', 'bismika' ), bismika_opt( 'bismika_social_whatsapp' ), '' ),
 );
+/* Add as a preferred source on Google (3.0.17, inc/preferred-source.php). */
+if ( function_exists( 'bismika_gps_on' ) && bismika_gps_on( 'home' ) ) {
+	$buttons[] = array( bismika_icon( 'preferred', 18 ) . esc_html__( 'Prefer us on Google', 'bismika' ), bismika_gps_url(), 'is-style-pill-gps' );
+}
 $has = array_filter( wp_list_pluck( $buttons, 1 ) );
 if ( ! $has ) {
 	return;

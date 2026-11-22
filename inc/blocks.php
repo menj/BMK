@@ -133,6 +133,16 @@ function bismika_trending_exclude( $args, $taxonomies ) {
 				$ids[] = (int) $t->term_id;
 			}
 		}
+		/* 3.0.17: tags the editor leaves out (Theme Options, Homepage), by name or slug. */
+		foreach ( array_filter( array_map( 'trim', explode( ',', (string) bismika_opt( 'bismika_trending_hide' ) ) ) ) as $name ) {
+			$t = get_term_by( 'slug', sanitize_title( $name ), 'post_tag' );
+			if ( ! $t ) {
+				$t = get_term_by( 'name', $name, 'post_tag' );
+			}
+			if ( $t ) {
+				$ids[] = (int) $t->term_id;
+			}
+		}
 		if ( $ids ) {
 			$args['exclude'] = array_merge( (array) ( $args['exclude'] ?? array() ), $ids );
 		}

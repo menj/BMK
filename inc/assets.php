@@ -48,6 +48,7 @@ function bismika_enqueue_assets() {
 
 	if ( is_front_page() ) {
 		bismika_style( 'home', 'home.css', array( 'bismika-base' ) );
+		wp_enqueue_script( 'bismika-trending', BISMIKA_URI . '/assets/js/trending.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) ); // One line of tags (3.0.17).
 	}
 	if ( is_singular() || is_404() || is_post_type_archive( 'glossary' ) ) { // The glossary page uses the index styles (3.0.2).
 		bismika_style( 'single', 'single.css', array( 'bismika-base' ) );

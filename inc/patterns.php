@@ -281,6 +281,7 @@ function bismika_icon( $name, $size = 20 ) {
 		'up'       => '<path d="m6 15 6-6 6 6"/>',
 		'donate'   => '<circle cx="15" cy="7.5" r="4.5"/><path d="M15 5.6v3.8M13.6 6.6h2.1a.9.9 0 0 1 0 1.8h-1.4a.9.9 0 0 0 0 1.8H16.4"/><path d="M2 15.5h3l3.5-1.5h4a1.5 1.5 0 0 1 0 3H9.5"/><path d="M5 20.5l2-1.5h6l6-4a1.4 1.4 0 0 0-1.8-2.1L13 15.5"/>',
 		'contribute' => '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 8 3 3"/><path d="M13 20h7"/>',
+		'preferred' => '<path d="M10.5 3.8l2 4.1 4.5.7-3.3 3.2.8 4.5-4-2.1-4 2.1.8-4.5L4 8.6l4.5-.7z"/><path d="M19 14.5v6M16 17.5h6"/>',
 		'contact'  => '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
 		'about'    => '<circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 9-5.2"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.5v.01M17.5 17.5v2"/>',
 		'telegram' => '<path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>',

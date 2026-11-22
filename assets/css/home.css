@@ -35,6 +35,18 @@
 }
 .bismika-trending__label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--bm-red); }
 .bismika-trending__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+/* One line only (3.0.17): on wide screens assets/js/trending.js hides the
+   tags that would wrap, so no chip is cut; on phones the line scrolls. */
+.bismika-trending { min-width: 0; }
+.bismika-trending__tags { flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+.bismika-trending__tags a { flex: 0 0 auto; }
+.bismika-trending__tags a.is-off { display: none; }
+@media (max-width: 699px) {
+	.bismika-trending__tags { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+	.bismika-trending__tags::-webkit-scrollbar { display: none; }
+	.bismika-trending__tags a { scroll-snap-align: start; }
+	.bismika-trending__tags a.is-off { display: inline-flex; }
+}
 .bismika-trending__tags a {
 	display: inline-flex;
 	align-items: center;
