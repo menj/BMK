@@ -39,13 +39,27 @@ Every page is built from core blocks:
   as pictures; images in WebP and AVIF.
 * A schema.org graph on every page, merged into Rank Math's.
 * Branded error and maintenance pages, and a security scan with alerts.
+* Footnotes, an abstract box, writers' names, a contact form with
+  Messages, a Videos section and response indexes, built in.
+* Pictures that open full size, with captions and a description for every
+  image.
+* Wikipedia previews on links and on words marked in the editor.
+* Translations told to search engines (hreflang), unlisted articles,
+  cookie consent with the shared consent interface, and a private sign-in
+  address, built in; the separate plugins for these are taken over.
+* The Sitemap page drawn as an index of Rank Math's HTML sitemap, and a
+  glossary of the terms of the debate at /glossary/.
+* Answers to two WordPress core advisories (pingback SSRF, sign-up keys).
 
 == Installation ==
 
 1. Install and keep Twenty Twenty-Five (the parent theme).
-2. Upload BMK-3.0.2.zip in Appearance, Themes, Add New, and activate it.
-   When replacing 2.x, choose "Replace current with uploaded".
-3. Visit the Dashboard as an administrator. Site Setup runs once.
+2. Upload a zip whose folder is BMK in Appearance, Themes, Add New, and
+   choose "Replace current with uploaded". GitHub's "Download ZIP" unpacks
+   to BMK-main: rename that folder to BMK and zip it again, or WordPress
+   installs it as a second theme and the live site does not change.
+3. Visit the Dashboard as an administrator. Site Setup runs the new steps
+   once.
 4. Review Appearance, Site Setup and Appearance, Theme Options.
 
 See docs/upgrading.md before upgrading from 2.x.
@@ -61,8 +75,13 @@ Appearance, Theme Options:
 * Colours & Type: colour scheme, custom colours, text sizes.
 * Social: profile links (footer icons and the Never Miss a Response band).
 * Articles: Latest Articles, the "Next in" panel, comment policy and note,
-  text alignment, table of contents, closing mark.
+  text alignment, table of contents, drop cap, abstract box, pictures,
+  Wikipedia previews, closing mark, and the list of unlisted articles.
+* Authors: writers' names and bylines.
+* Footnotes: numbers, the list of notes, previews.
 * Citations: the citation box, styles, export files, search engine tags.
+* Videos: the Videos section and the home page row.
+* Contact: the contact form, Akismet and kept messages.
 * Ads: master switch, publisher ID, one ad unit per slot.
 * Notice Pages: error pages, maintenance mode and their wording.
 * Languages: translations of articles told to search engines (hreflang),

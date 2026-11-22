@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.1. This file records how the theme is built and the decisions
+Version 3.0.2. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -10,7 +10,9 @@ same release.
 
 - Block child theme of Twenty Twenty-Five (Template: `twentytwentyfive`).
 - Folder name `BMK`. Theme Options are theme mods in `theme_mods_BMK`, so
-  the folder name must stay the same across releases.
+  the folder name must stay the same across releases. A package must unpack
+  to `BMK/`: GitHub's "Download ZIP" unpacks to `BMK-main/`, which WordPress
+  installs as a second theme beside the live one (section 12).
 - Every front-end view is core blocks: templates in `templates/`, parts in
   `parts/`, PHP patterns in `patterns/`. PHP outside patterns is limited to
   what core blocks cannot do: ads, Theme Options, Site Setup, a few block
@@ -43,68 +45,104 @@ same release.
 
 ## 3. File map
 
+Updated for 3.0.2. Every file is listed by folder; a module's section in
+this document is named after it.
+
 ```
 BMK/
-  style.css            theme header only (Text Domain bismika, Domain Path /languages)
+  style.css            theme header only (Version, Text Domain bismika, Domain Path /languages)
   theme.json           palette, fonts (fontFace), sizes, spacing, element styles, custom templates
-  functions.php        constants and module loader
+  functions.php        constants (BISMIKA_VERSION) and the module loader, in load order
   integrity.json       sha256 of every shipped file except itself and seed/ (section 9d)
   screenshot.png       1200 x 900, shown in Appearance, Themes
-  readme.txt, SECURITY.md   summary and credits; malware layers, scan and recovery
+  readme.txt, SECURITY.md   summary and credits; malware layers, hardening, scan and recovery
   .distignore, .gitattributes   development files left out of the package (section 12)
   languages/           bismika.pot, the translation template; translations go beside it
-  templates/           front-page, single, page, page-guide, page-wide, archive, category, tag, search, index, 404
+  templates/           front-page, single, page, page-guide, page-wide, archive, category, tag,
+                       search, index, 404, archive-bismika_video, single-bismika_video,
+                       archive-glossary, single-glossary (3.0.2)
   parts/               header.html, footer.html (each one pattern block)
-  patterns/            masthead, footer, search-overlay, trending, home-oped, home-start,
-                       home-polemics, home-latest, home-picks, home-topics, home-follow,
-                       home-closing, article-head, related, comments, archive-head, notice,
-                       archive-loop, guide-head
+  patterns/            masthead, footer, search-overlay, trending, notice,
+                       home-oped, home-start, home-polemics, home-latest, home-picks, home-videos,
+                       home-topics, home-follow, home-closing,
+                       article-head, related, comments, archive-head, archive-loop, guide-head,
+                       video-hub, video-theatre, video-more,
+                       glossary-index, glossary-term (3.0.2)
   styles/              emerald.json, burgundy.json, slate.json; parent-hidden/ (see its README)
   inc/
-    security.php, security-headers.php   carried from 2.x (security.php loads first)
-    theme-options.php  field schema, bismika_opt(), tabbed screen, save handler
+    security.php, security-headers.php   loaded first; malware suppression, header fallbacks
+    privacy.php        user accounts kept out of public view
+    theme-options.php  field schema, bismika_opt(), the tabbed screen, save handler, old-wording map
     colours.php        schemes, palette sync into theme.json
-    setup.php          supports, image sizes, glossary type, excerpt, 3.0.0 settings move
+    setup.php          supports, image sizes, the Glossary type, excerpt, 3.0.0 settings move
     helpers.php        section terms, primary category, reading time, archive figures
-    patterns.php       markup builders shared by patterns
-    assets.php         per-view stylesheets, theme.js, editor styles
-    blocks.php         block filters (see section 6)
-    block-bindings.php bismika/post and bismika/option
+    patterns.php       markup builders shared by the patterns
+    icons.php          duotone icons for sections, subjects and menus
+    assets.php         per-view stylesheets and scripts, editor styles
+    redirects.php      every 301 through Rank Math's Redirections (section 9q)
+    feed-redirector.php  feeds off, robots.txt
+    arabic-fonts.php   Qur'an and hadith blocks and shortcodes
     shortcodes.php     pullquote, polemical, bismika_ad
-    ads.php            AdSense slots
-    schema.php         schema.org graph, merged into Rank Math's (3.0.1, section 9f)
+    glossary-linker.php  opt-in linking of glossary terms in articles
+    ads.php            AdSense slots (section 7)
+    schema.php         schema.org graph, merged into Rank Math's (sections 9f, 9h)
     head.php           analytics, head code, canonical, meta description, Open Graph
-    toc.php            table of contents set-up for the bundled WP TOC (3.0.1, section 9g)
-    wp-toc/            WP TOC 1.1.0, runtime files only; BUNDLED.txt names the commit
-    arabic-fonts.php, glossary-linker.php, feed-redirector.php   carried from 2.x
-    images/images.php  WebP and AVIF, pictures of words as text, upload folders (3.0.1, section 9e)
-    data/              dropper-iocs.json (dropper indicators and the scan's code patterns,
-                       section 9d), image-map.json (section 9e), revisions/ (section 9i),
-                       optimise/ (section 9p)
-    redirects.php, links.php, privacy.php   section 9q (3.0.1)
-    start-here/        content.php, class-bismika-start-here.php, start-here.php
-    site-setup/        data.php, class-bismika-journal.php, class-bismika-setup.php, site-setup.php,
-                       class-bismika-seed.php (step "seed"), repairs.php and dead-links.php (step "links"),
-                       optimise.php (step "optimise")
-    justify.php        justified article text (3.0.1)
-    closing-mark.php   closing mark after the last word, [closing_mark], bismika/closing-mark (3.0.1)
-    citations/         settings.php (always loaded), citations.php (runtime), formats.php,
-                       metadata.php, statistics.php, screen.php (3.0.1)
-    compat/absorbed.php  detection of separate plugins the theme replaces, take-over, notice
-    integrity.php      security scan, WP Perf Shield link, Site Health (3.0.1)
-    notices/notices.php  branded 404/400/401/403/500/502/503 pages, drop-ins, .htaccess, Site Health (3.0.1)
-  assets/css/          base, header, footer, overlay, kapitan (mosque ornament), home, single, archive, print, ads,
-                       blocks-arabic, scripts (Hebrew, Greek, inline Arabic), editor, admin-options,
-                       citations, citations-editor, closing-mark, notice, toc
+    links.php          internal links on the site's permalinks
+    content-fixes.php  repairs as articles are drawn: BCE/CE, stored tags, ʿayn backticks, code as
+                       quotations, the HTML sitemap (Rank Math's, drawn as an index), working tags,
+                       the Akismet note, unclosed italics, Symbol-font signs, alt text, 1990s markup,
+                       a picture shown once
+    login.php          the sign-in screen in the site's dress
+    blocks.php         block filters (section 6)
+    block-bindings.php bismika/post and bismika/option
+    justify.php, closing-mark.php   justified text; the closing mark
+    toc.php, wp-toc/   table of contents (bundled WP TOC, BUNDLED.txt names the commit)
+    lightbox.php       pictures open full size
+    hardening.php      CVE-2022-3590 (pingbacks, XML-RPC), CVE-2017-14990 (sign-up keys) (3.0.2)
+    integrity.php      security scan, Site Health (section 9d)
+    abstract/          abstract box
+    authors/           writers' names (bylines)
+    citations/         settings.php (always loaded), citations.php, formats.php, metadata.php,
+                       statistics.php, screen.php
+    compat/absorbed.php  the separate plugins the theme replaces: detection, take-over, notices
+    consent/           cookie consent: the shared consent interface and the reader's bar (3.0.2)
+    contact/           contact form and Messages
+    footnotes/         footnotes
+    images/            WebP and AVIF, pictures of words as text (section 9e)
+    languages/         translations told to search engines, hreflang (3.0.2)
+    notices/           branded error and maintenance pages, drop-ins
+    series/            response indexes at /responses/
+    sign-in/           a private sign-in address (3.0.2)
+    site-setup/        site-setup.php (version, steps per version), class-bismika-setup.php (steps),
+                       class-bismika-journal.php (Undo), class-bismika-seed.php, data.php,
+                       repairs.php, dead-links.php, optimise.php
+    start-here/        reader guides: content.php, class-bismika-start-here.php, start-here.php
+    unlisted/          articles kept off every list (3.0.2)
+    videos/            the Videos section: videos.php, admin.php
+    wiki-preview/      Wikipedia previews; BUNDLED.txt
+    data/              dropper-iocs.json (9d), image-map.json (9e), captions.json, garbled.json,
+                       author-tags.json, revisions/ (9i), optimise/ (9p), and at 3.0.2:
+                       slugs.json, featured.json, domains.json, glossary.json,
+                       articles/, pages/ (section 9z)
+  assets/css/          base, header, footer, overlay, kapitan (mosque ornament), home, single, archive,
+                       print, ads, blocks-arabic, scripts (Hebrew, Greek, inline Arabic), editor,
+                       admin-options, login, icons, notice, toc, closing-mark, citations,
+                       citations-editor, abstract, abstract-editor, footnotes, contact, series,
+                       videos, lightbox, wiki-preview, wiki-preview-editor,
+                       consent, languages-admin, unlisted-admin (3.0.2)
   assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js, citations.js,
-                       citations-block.js, closing-mark-block.js, notice.js
-  assets/fonts/        Bell MT (regular, bold), Montserrat (400/600/700), KFGQPC Hafs, Noto Naskh Arabic,
-                       Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
-  assets/images/       bg-site.avif (tile), logo-header.avif, logo-circle-white.webp,
-                       logo-circle-navy.webp, site-icon.png, book-cover.webp,
-                       editor-portrait.webp, placeholder.svg, closing-mark.svg, motifs/, seasonal/
-  media/images/        the site's article images by subject, WebP plus AVIF; copied to
-                       uploads/images/ by Site Setup, then deleted (section 9e)
+                       citations-block.js, closing-mark-block.js, notice.js, abstract-editor.js,
+                       authors-editor.js, footnotes.js, series.js, videos.js, lightbox.js,
+                       wiki-preview.js, wiki-preview-editor.js, vendor/ (the Wikipedia Preview
+                       library), consent.js, languages-admin.js, unlisted-admin.js,
+                       sitemap.js (3.0.2)
+  assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
+                       Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
+  assets/images/       bg-site.avif, logo-header.avif, logo-circle-white.webp, logo-circle-navy.webp,
+                       site-icon.png, book-cover.webp, editor-portrait.webp, placeholder.svg,
+                       closing-mark.svg, motifs/, seasonal/
+  media/images/        article images by subject, WebP plus AVIF; copied to uploads/images/ by
+                       Site Setup (section 9e); media/documents/ the PDFs
   seed/                content seed, JSON; deleted after import (section 9b)
   docs/                readme.md, changelog.md, upgrading.md, ssot.md
 ```
@@ -198,30 +236,53 @@ rendered.
 
 ## 8. Theme Options keys
 
-All keys and defaults are in `bismika_option_fields()`. Groups:
+All keys and defaults are in `bismika_option_fields()`; the screen has one
+tab per group, saved in one form. Groups:
 
-- General: `bismika_support_url` (DONATE, default PayPal), `bismika_seasonal_icon`,
-  `bismika_footer_description`, `bismika_copyright`, `bismika_editor_name`,
-  `bismika_editor_text`, `bismika_contact_url`, `bismika_founded_year` (2003)
+- General: `bismika_support_url` (DONATE), `bismika_seasonal_icon`,
+  `bismika_footer_description`, `bismika_copyright` (the site's name in it links
+  home), `bismika_editor_name`, `bismika_editor_site`, `bismika_editor_text`
+  (paragraphs split on a blank line), `bismika_contact_url`, `bismika_founded_year`
+  (structured data only)
 - Homepage: `bismika_count_{opinions,polemics,latest,picks}`,
   `bismika_topic_row_count`, `bismika_trending_count`, `bismika_excerpt_length`,
-  `bismika_cat_{opinions,polemics,islam,christianity,history,bible,muhammad,quran,hadith,jesus}`
-  (0 = by slug), `bismika_title_*`, `bismika_desc_{opinions,latest,picks}`,
-  `bismika_picks_url`, `bismika_book_*`
+  `bismika_cat_{section}` (0 = by slug), `bismika_title_{section}`,
+  `bismika_desc_{opinions,latest,picks}`, `bismika_picks_url`,
+  `bismika_book_{on,title,subtitle,details,price,url,link2_label,link2_url,cover}`
 - Colours & Type: `bismika_color_scheme`, `bismika_color_{primary,dark,light_bg,text,donate}`,
   `bismika_body_font_size`, `bismika_article_font_size`
 - Social: `bismika_social_{youtube,telegram,whatsapp,reddit,linkedin,facebook,twitter,threads,mastodon,pinterest}`
 - Articles: `bismika_show_related`, `bismika_related_count`, `bismika_show_post_nav`,
-  `bismika_comment_policy_url`, `bismika_comment_note`
-- Articles, Text alignment: `bismika_justify_{on,scope,hyphens,desktop_only,broad,exclude}`
-- Articles, Table of contents: `bismika_toc_{on,min,position,title,levels,collapsible}` (defaults on, 3, before_first_heading, Contents, h2,h3, off)
-- Articles, Closing mark: `bismika_mark_{on,post_types,type,symbol,custom,image,size,colour,gap,placement,selector,min_words,exclude_cats,exclude_tags,excluded,hide_mobile,schema,schema_type}`; post meta `_bismika_mark_off`
+  `bismika_comment_policy_url`, `bismika_comment_note`, `bismika_dropcap`;
+  text alignment `bismika_justify_{on,scope,hyphens,desktop_only,broad,exclude}`;
+  table of contents `bismika_toc_{on,min,position,title,levels,collapsible}`;
+  abstract box `bismika_abstract_{on,style,title,words,hover,radius,schema}`;
+  pictures `bismika_lightbox_{on,browse,featured,min,backdrop}`, `bismika_captions_alt`;
+  Wikipedia previews `bismika_wiki_{on,detect,post_types,lang,scheme,mark,excluded}`;
+  closing mark `bismika_mark_{on,post_types,type,symbol,custom,image,size,colour,gap,placement,selector,min_words,exclude_cats,exclude_tags,excluded,hide_mobile,schema,schema_type}`
+  (post meta `_bismika_mark_off`). The tab also lists unlisted articles.
+- Authors: `bismika_authors_{on,default,types,join,where,schema,column}`
+- Footnotes: `bismika_fn_{on,superscript,style,tooltips,combine,heading,backlink,brackets,backlink_at,hide,excluded,open,close}`
 - Citations: `bismika_cite_{auto,position,toggle,post_types,excluded,formats,switcher,et_al,exports,box_style,sharp,scheme,scholar,jsonld,og,stats,consent,cooldown,retention}`.
   `bismika_cite_settings()` maps them into the array the citation code reads
   (filter `bismika_cite_settings`).
-- Ads: `bismika_ads_*`
+- Videos: `bismika_videos_{on,slug,title,intro,lightbox,band,upnext,shorts,rail,topics,per_page,home,home_title,home_count,in_article}`
+- Contact: `bismika_contact_{email,topics,thanks,akismet,consent,store,keep}`
+- Ads: `bismika_ads_{enabled,client,label,hide_editors,incontent_after,incontent_repeat,incontent_max,archive_after}`
+  and per slot `{key}_on`, `{key}_slot`, `{key}_format`
+- Notice Pages: `bismika_notice_{on,htaccess,404_title,404_text,500_title,500_text,db_title,db_text}`,
+  `bismika_maint_{on,title,text,when}`
+- Languages (3.0.2): `bismika_alt_{post_types,html_lang,sitemap,front,import}` (the import
+  field empties after saving); post and term meta `_bismika_alternates`, post meta `_bismika_html_lang`
+- Privacy (3.0.2): `bismika_consent_{mode,title,text,days}` (mode '' = off, optin, optout)
+- Sign-in (3.0.2): `bismika_signin_slug`, `bismika_signin_away`; `BISMIKA_SIGNIN_OFF`
+  in wp-config.php switches the private address off
 - Advanced: `bismika_show_mywot`, `bismika_copy_protect`, `bismika_glossary_autolink`,
   `bismika_analytics_id`, `bismika_head_code`
+
+Outside Theme Options: `BISMIKA_KEEP_XMLRPC` keeps XML-RPC open (Jetpack does
+so by itself); post meta `_bismika_unlisted` with the ID list in option
+`bismika_unlisted_ids`; glossary term meta `_bismika_gloss_group`.
 
 Section categories resolve by slug: op-ed, polemical-rebuttals, islam,
 christianity, history, bible, muhammad, quran, hadith, jesus.
@@ -229,27 +290,33 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "2"; `BISMIKA_SETUP_ADDED` lists the steps
-a site at an older version runs alone), behind a ten-minute lock. Options:
-`bismika_setup_state` ("2" or "undone"), `bismika_setup_journal`,
+`BISMIKA_SETUP_VERSION` (now "11"; `BISMIKA_SETUP_ADDED` lists the steps a
+site at an older version runs alone), behind a ten-minute lock. Options:
+`bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
-`bismika_setup_image_failed`, `bismika_setup_seen`. Cron hook
-`bismika_setup_images` on the `bismika_minute` schedule.
+`bismika_setup_image_failed`, `bismika_setup_seen`, and the once-only lists
+`bismika_revisions_applied`, `bismika_optimise_applied`,
+`bismika_articles_applied`. Cron hook `bismika_setup_images` on the
+`bismika_minute` schedule.
 
-Steps, in order: seed, spam, absorbed, closing_marks, start_here, pages, menus, settings,
-stored_templates, categories, tags, links, images, revisions, videos, posts, optimise, nav_links, yoast,
-redirects, with permalinks first (details in `docs/upgrading.md`). Setup version 3.
+Steps, in order (`Bismika_Setup::STEPS`): permalinks, seed, spam, absorbed,
+closing_marks, start_here, pages, menus, settings, stored_templates,
+categories, tags, tag_case, links, documents, images, image_dupes, captions,
+garbled, bylines, revisions, dates, videos, posts, optimise, abstracts,
+series, featured, alts, privacy, domains, glossary, slugs, articles,
+nav_links, yoast, staging, newspaper, html_sitemap, redirects. What each does
+is in `docs/upgrading.md`; the 3.0.2 steps are in section 9z.
 Step `spam` also deletes WordPress's samples: `hello-world` (post) and
 `sample-page` (page) when `post_modified_gmt` equals `post_date_gmt`, and
 comments from `wapuu@wordpress.example` or "A WordPress Commenter". Not undone.
-A site that ran version 1 runs only `BISMIKA_SETUP_ADDED['1']`; one that ran
-version 2 runs `BISMIKA_SETUP_ADDED['2']`: permalinks, spam, revisions, optimise,
-nav_links, yoast, redirects. Content decisions live in
-`inc/site-setup/data.php` and `inc/start-here/content.php`.
+A site at version N runs only `BISMIKA_SETUP_ADDED[N]`; a site at 10 runs
+domains, glossary and html_sitemap. Content decisions live in
+`inc/site-setup/data.php`, `inc/start-here/content.php` and `inc/data/`.
 
-Journal entries: option, meta, post, term, term_deleted, post_created,
-term_created, table_renamed, plugin_deactivated, post_terms (a post's term ids per
-taxonomy, set back on Undo), post_raw (columns written
+Journal entries: option, meta, term_meta (3.0.2), post, term, term_deleted,
+post_created, post_deleted, term_created, table_renamed, plugin_deactivated,
+rm_redirect_created, comment_raw (a comment's text and website, 3.0.2),
+post_terms (a post's term ids per taxonomy, set back on Undo), post_raw (columns written
 with `$wpdb->update`, for fields `wp_update_post` will not set, such as
 `guid` and `post_mime_type`). Undo order: restore options, meta and terms; delete created
 posts and terms; restore post fields (template meta lifted for the save).
@@ -608,8 +675,12 @@ licence, which its content licence requires.
 
 ## 9m. Absorbed plugins taken over automatically (3.0.1)
 
-`inc/compat/absorbed.php` now covers six add-ons: CitePress, Auto Justify
-Content, Endmark, Wikipedia Preview, Contact Form 7 and Pirate Forms. Besides the Site Setup step, an
+`inc/compat/absorbed.php` covers the add-ons the theme replaces: CitePress,
+Auto Justify Content, Endmark, Wikipedia Preview, Contact Form 7, Pirate
+Forms, Abstract Box, Custom Guest Authors and Footnotes Made Easy (3.0.1),
+and from 3.0.2 the hreflang, unlisting, consent-interface and hide-login
+plugins (keys `languages`, `unlisted`, `consent`, `signin`; it is the only
+file that names them). Besides the Site Setup step, an
 administrator page load after setup runs the `absorbed` step alone when
 any of them is active again (priority 1 on `admin_init`, five-minute
 lock): settings move into Theme Options, per-article switches move to the
@@ -954,36 +1025,50 @@ inc/data/captions.json (by file name), or its alt text when that reads as
 a title (three words or more, capitalised; keyword-style alt text is
 passed over). Step `captions` writes the captions file into the library.
 
-## 9z. Built in at 3.0.2: translations, unlisted, consent, sign-in, hardening
+## 9z. 3.0.2: built-in features, content steps, the sitemap and the glossary
 
 | Feature | Files | Stored as | Theme Options |
 |---|---|---|---|
 | Translations (hreflang) | `inc/languages/languages.php`, `assets/js/languages-admin.js`, `assets/css/languages-admin.css` | `_bismika_alternates` (code => URL) on posts and terms; `_bismika_html_lang` on posts | Languages |
-| Unlisted articles | `inc/unlisted/unlisted.php`, `assets/js/unlisted-admin.js`, `assets/css/unlisted-admin.css` | `_bismika_unlisted` on the post; ID list in `bismika_unlisted_ids` | Articles (the list) |
+| Unlisted articles | `inc/unlisted/unlisted.php`, `assets/js/unlisted-admin.js`, `assets/css/unlisted-admin.css` | `_bismika_unlisted`; ID list in `bismika_unlisted_ids` | Articles (the list) |
 | Cookie consent | `inc/consent/consent.php`, `assets/js/consent.js`, `assets/css/consent.css` | the standard `wp_consent_{category}` and `wp_consent_consented_services` cookies | Privacy |
 | Private sign-in address | `inc/sign-in/sign-in.php` | theme mods `bismika_signin_slug`, `bismika_signin_away` | Sign-in |
 | Wikipedia preview button | `assets/js/wiki-preview-editor.js`, `assets/css/wiki-preview-editor.css` | `<span class="bismika-wiki-word" data-wikipedia-preview data-wp-title data-wp-lang>` | Articles |
 | Core advisories | `inc/hardening.php` | cron `bismika_signups_tidy` | none (Site Health) |
+| Sitemap page | `bismika_tidy_rm_sitemap()` in `inc/content-fixes.php`, `assets/js/sitemap.js` | Rank Math's `rank-math-options-sitemap` (`html_sitemap*`, `pt_*_html_sitemap`, `tax_*_html_sitemap`) | Rank Math, Sitemap Settings |
+| Glossary | `inc/data/glossary.json`, `templates/archive-glossary.html`, `templates/single-glossary.html`, `patterns/glossary-index.php`, `patterns/glossary-term.php` | posts of type `glossary`, meta `_bismika_gloss_group` (doctrine, scripture, mission, islam) | Posts, Glossary |
 
 - The consent functions keep the shared interface's own names
   (`wp_has_consent()`, `wp_set_consent()` and the rest, `WP_CONSENT_API_VERSION`,
   the `wp_consent` cookie prefix, the `wp_listen_for_consent_change` event):
-  they are a contract other plugins read, not a plugin's identity. They are
-  defined only when nothing else defines them.
+  they are a contract other plugins read. They are defined only when nothing
+  else defines them.
 - The sign-in request is recognised while `functions.php` loads (a theme
-  loads after `plugins_loaded`), and the sign-in screen is served on
-  `wp_loaded`. `BISMIKA_SIGNIN_OFF` in wp-config.php switches it off.
-- `inc/compat/absorbed.php` is the only file that names the separate
-  plugins these replace; keys `languages`, `unlisted`, `consent`, `signin`.
+  loads after `plugins_loaded`) and served on `wp_loaded`; taken addresses
+  are read straight from the posts table because post types do not exist yet.
 - XML-RPC stays open with Jetpack or `BISMIKA_KEEP_XMLRPC`.
+- The Sitemap page: Rank Math builds its HTML sitemap only with
+  `sitemap.html_sitemap` on, and registers `[rank_math_html_sitemap]` only in
+  shortcode mode; it reads these as it loads, so a change shows from the next
+  page view. Its module check is `Helper::is_module_active( 'sitemap', false )`
+  (the option alone). The theme keeps Rank Math's entries and redraws them;
+  unlisted articles leave through `rank_math/html_sitemap/get_posts/where`.
+- The glossary page loads `single.css` (the index styles) though it is an
+  archive.
 
-Site Setup at 3.0.2 (version 11; `html_sitemap` added at 11, switching on Rank Math's HTML sitemap for the Sitemap page): `featured` (`inc/data/featured.json`),
-`alts`, `privacy` (`inc/data/pages/privacy-policy.json`), revision batch 3
-(`only_if_status`: applied while the article is still a draft), `slugs` (`inc/data/slugs.json`, every
-address 60 characters or fewer, old ones kept as `_wp_old_slug` for the
-Rank Math 301s), `articles` (`inc/data/articles/*.json`, new articles with
-"Further reading" links in related ones), and `featured` (the Green Dome for
-The Death of Muhammad).
+Site Setup at 3.0.2 (version 11):
+
+| Step | Data | Does |
+|---|---|---|
+| `featured` | `inc/data/featured.json` | featured images that are not the evidence an article argues from; creates the library record and copies the file from `media/` |
+| `alts` | (none) | a description for every library image with none or only a file name |
+| `privacy` | `inc/data/pages/privacy-policy.json` | publishes the Privacy Policy unless one is published; sets Settings, Privacy |
+| `domains` | `inc/data/domains.json` | links to moved sites rewritten in posts, fields, terms, comments, Theme Options |
+| `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
+| `slugs` | `inc/data/slugs.json` | addresses over 60 characters shortened; old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |
+| `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles |
+| `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
+| `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |
 
 ## 10. Reader guides
 
@@ -1040,7 +1125,8 @@ For every article the theme ships or Site Setup changes:
    path, under `version`.
 6. `php -l` on PHP 7.4 and 8.4 (`inc/wp-toc/` only on 8.4); run the security
    scan on a test copy and confirm it reports no theme files.
-7. Package as `BMK-{version}.zip` containing the folder `BMK/`, without the
+7. Package as `BMK-{version}.zip` containing the folder `BMK/` (never GitHub's
+   "Download ZIP", which unpacks to `BMK-main/`), without the
    development files: `git archive --prefix=BMK/ -o BMK-{version}.zip HEAD`
    (reads `.gitattributes`) or `wp dist-archive . BMK-{version}.zip` (reads
    `.distignore`). Run Theme Check on the package: the only findings left

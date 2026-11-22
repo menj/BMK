@@ -12,9 +12,17 @@
 
 ### Upload and run
 
-1. Upload `BMK-3.0.2.zip` with "Replace current with uploaded".
-2. Open the Dashboard as an administrator. Site Setup runs the 3.0.2 steps
-   once and adds their rows to the report in Appearance, Site Setup.
+1. Make sure the zip unpacks to a folder named `BMK`. GitHub's "Download
+   ZIP" unpacks to `BMK-main`: unzip it, rename the folder to `BMK`, zip it
+   again. With any other folder name WordPress installs a second theme and
+   the live site keeps the old one.
+2. Upload it in Appearance, Themes, Add New, with "Replace current with
+   uploaded".
+3. Check that Appearance, Themes shows Bismika Allahuma 3.0.2 as active.
+4. Open the Dashboard as an administrator. Site Setup runs the steps the
+   site has not run yet, once, and adds their rows to the report in
+   Appearance, Site Setup. A site still on an earlier 3.0.1 build also runs
+   that build's missing steps.
 
 ### What Site Setup does
 
@@ -33,7 +41,7 @@
 - `slugs`: 35 long addresses are shortened, each with a 301 from the old
   one; links inside articles are updated.
 - `articles`: "al Faruqi on Christian Ethics" is published and linked from
-  four related articles.
+  five related articles.
 - `glossary`: 45 glossary terms are published at /glossary/.
 - `domains`: links to apostleofdoom.com become https://apostleofdoom.org.
 - `html_sitemap`: Rank Math's HTML sitemap is switched on and the Sitemap
@@ -41,7 +49,12 @@
 - `redirects`: the old addresses are written into Rank Math's
   Redirections.
 
+They run in this order: absorbed, revisions, featured, alts, privacy,
+domains, glossary, slugs, articles, html_sitemap, redirects.
+
 ### After the run
+
+- Open /sitemap/ and /glossary/: both should be full.
 
 - Check Rank Math, Redirections: the old long addresses are listed.
 - Resubmit the sitemap in Google Search Console.
