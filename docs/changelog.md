@@ -6,7 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.19] - Google's G on the preferred-source buttons - 2026-11-22
+## [3.0.20] - Contact page and Privacy Policy follow the submission form - 2026-11-22
+
+### Changed
+
+- **Contact page**: "Contributing Articles" no longer asks for .html or .txt
+  files by email; it points to the form on the Contribute and Donate page
+  (PDF, Word or a Google Docs link). "Havard" is spelt Harvard, and the empty
+  "let us know" link goes to the form.
+- **Privacy Policy**: a new section, "Sending us a response", says what the
+  submission form keeps (the file or link, its title, name and email), where
+  (a folder closed to the web, opened only by the editor), and for how long
+  (deleted with its message after 180 days, or sooner on request). The date
+  at the foot is updated. Also in `inc/data/pages/privacy-policy.json` for
+  new sites.
+- Site Setup version 19, step `contact_pages`. Each change is made once and
+  journaled, so Undo restores both pages.
+
+ - Google's G on the preferred-source buttons - 2026-11-22
 
 ### Changed
 

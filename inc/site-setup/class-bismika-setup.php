@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1608,6 +1608,67 @@ class Bismika_Setup {
 		$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $page->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		clean_post_cache( (int) $page->ID );
 		self::row( 'Pages', __( 'Contribute and Donate', 'bismika' ), 'The form for messages and submitted responses (PDF, Word or Google Docs) is on the page, under Contributing Articles' );
+	}
+
+	/**
+	 * 3.0.20: the Contact page and the Privacy Policy follow the submission
+	 * form (3.0.15).
+	 *
+	 * Contact: "send your submission as an .html or .txt file to
+	 * articles[at]..." becomes a pointer to the form on the Contribute and
+	 * Donate page (PDF, Word or Google Docs); "Havard" is spelt Harvard; the
+	 * empty "let us know" link goes to the form.
+	 *
+	 * Privacy Policy: the section "Sending us a response" from
+	 * inc/data/pages/privacy-policy.json goes in after "Writing to us", and
+	 * the date at the foot is today's. A policy that has the section is left
+	 * as it is. Journaled.
+	 */
+	private static function contact_pages() {
+		global $wpdb;
+
+		$page = get_page_by_path( 'contact', OBJECT, 'page' );
+		if ( $page ) {
+			$old    = (string) $page->post_content;
+			$blocks = false !== strpos( $old, '<!-- wp:' );
+			$say    = '<p>Send your article through the form on the <a href="/contribute-and-donate/#contact-form">Contribute and Donate</a> page, as a PDF, a Word (.docx) file or a Google Docs link.</p>';
+			$say    = $blocks ? "<!-- wp:paragraph -->\n" . $say . "\n<!-- /wp:paragraph -->" : $say;
+			$new    = preg_replace( '~(?:<!-- wp:paragraph[^>]*-->\s*)?<p[^>]*>\s*You may send your submission.*?difficulty in editing\.?\s*</p>(?:\s*<!-- /wp:paragraph -->)?~is', $say, $old, 1 );
+			$new    = str_replace( 'Havard Referencing', 'Harvard Referencing', (string) $new );
+			$new    = preg_replace( '~<a href="#">(let us know)</a>~i', '<a href="#contact-form">$1</a>', $new );
+			if ( $new && $new !== $old ) {
+				self::$journal->record_post_raw( (int) $page->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $page->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $page->ID );
+				self::row( 'Pages', __( 'Contact', 'bismika' ), 'Contributing Articles points to the submission form (PDF, Word or Google Docs) instead of .html or .txt files by email' );
+			} else {
+				self::row( 'Pages', __( 'Contact', 'bismika' ), 'Nothing to change' );
+			}
+		}
+
+		$file = BISMIKA_DIR . '/inc/data/pages/privacy-policy.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$id   = (int) get_option( 'wp_page_for_privacy_policy' );
+		$pol  = $id ? get_post( $id ) : null;
+		if ( empty( $data['content'] ) || ! $pol || 'publish' !== $pol->post_status || ! preg_match( '~<!-- wp:heading \{"anchor":"sending-a-response"\} -->.*?(?=<!-- wp:heading)~s', $data['content'], $m ) ) {
+			return;
+		}
+		$old = (string) $pol->post_content;
+		if ( false !== strpos( $old, 'sending-a-response' ) ) {
+			self::row( 'Pages', __( 'Privacy Policy', 'bismika' ), 'Already covers submitted responses; left as it is' );
+			return;
+		}
+		$at = strpos( $old, '<!-- wp:heading {"anchor":"embedded-content"} -->' );
+		if ( false === $at && preg_match( '~<h2[^>]*>\s*(?:Videos|Changes)~i', $old, $h, PREG_OFFSET_CAPTURE ) ) {
+			$at = $h[0][1];
+		}
+		$add = false !== strpos( $old, '<!-- wp:' ) ? $m[0] : trim( preg_replace( '~<!-- /?wp:[^>]*-->\s*~', '', $m[0] ) ) . "\n\n";
+		$new = false === $at ? rtrim( $old ) . "\n\n" . $add : substr( $old, 0, $at ) . $add . substr( $old, $at );
+		$new = preg_replace( '~Last updated: [^<.]+~', 'Last updated: ' . wp_date( 'j F Y' ), $new, 1 );
+		self::$journal->record_post_raw( (int) $pol->ID, array( 'post_content' ) );
+		$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $pol->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		clean_post_cache( (int) $pol->ID );
+		self::row( 'Pages', __( 'Privacy Policy', 'bismika' ), 'Added "Sending us a response": what the submission form keeps, where, and for how long' );
 	}
 
 	private static function html_sitemap() {

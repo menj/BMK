@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.19
+Stable tag: 3.0.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -238,6 +238,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.20 =
+* Changed: the Contact page points writers to the submission form instead of asking for .html or .txt files by email.
+* Changed: the Privacy Policy says what the submission form keeps, where, and for how long.
 
 = 3.0.19 =
 * Changed: the preferred-source buttons carry Google's G instead of a star.

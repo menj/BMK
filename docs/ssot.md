@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.19. This file records how the theme is built and the decisions
+Version 3.0.20. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -311,7 +311,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "16"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "19"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -324,7 +324,9 @@ Steps, in order (`Bismika_Setup::STEPS`): permalinks, seed, spam, absorbed,
 closing_marks, start_here, pages, menus, settings, stored_templates,
 categories, tags, tag_case, links, documents, images, image_dupes, captions,
 garbled, bylines, revisions, dates, videos, posts, optimise, abstracts,
-series, featured, alts, privacy, domains, glossary, slugs, articles,
+series, featured, alts, privacy, domains, glossary, slugs, articles, writers,
+contribute_form, contact_pages (3.0.20: the Contact page points writers to the
+submission form; the Privacy Policy gains "Sending us a response"),
 nav_links, yoast, staging, newspaper, html_sitemap, redirects. What each does
 is in `docs/upgrading.md`; the 3.0.2 steps are in section 9z.
 Step `spam` also deletes WordPress's samples: `hello-world` (post) and
