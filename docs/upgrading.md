@@ -2,6 +2,15 @@
 
 ---
 
+## Upgrading to 3.0.14
+
+Upload as before (folder named `BMK`). No Site Setup steps. The masthead
+shows CONTRIBUTE and CONTACT below DONATE straight away; turn them off or
+change their links in Theme Options, General, and their colours in Theme
+Options, Colours. Clear any page cache. The saved notice pages (404, 500,
+503) are rebuilt with the new masthead the next time an administrator
+opens the dashboard.
+
 ## Upgrading to 3.0.13
 
 Content release. Upload as before (folder named `BMK`) and open the

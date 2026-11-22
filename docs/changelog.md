@@ -6,6 +6,35 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.14] - CONTRIBUTE and CONTACT in the masthead - 2026-11-22
+
+### Added
+
+- **CONTRIBUTE and CONTACT buttons** below DONATE (`patterns/masthead.php`).
+  On wide screens the three stack at one width, centred in the band (a
+  compact stack and a slightly smaller title from 1100px to 1439px, so
+  they never meet the site name); on tablets they sit side by side in the
+  menu bar; on phones CONTRIBUTE and CONTACT become icon buttons beside
+  DONATE, their names kept for screen readers. New icons `contribute`
+  (pen) and `contact` (envelope) in `bismika_icon()`.
+- **Rollover** for all three (`assets/css/base.css`, `.bismika-action`):
+  the button lifts 2px, its colour deepens, its shadow grows and its icon
+  nudges forward; the same on keyboard focus, with a focus ring; no motion
+  under `prefers-reduced-motion`.
+- **Theme Options**: General, `bismika_masthead_more` (show the two
+  buttons, on by default) and `bismika_contribute_url` (empty: the
+  Contribute and Donate page, else the contact link); Colours, a
+  "Masthead buttons" group with `bismika_color_contribute` (#2e7d32) and
+  `bismika_color_contact` (#1565c0), output as `--bm-contribute` and
+  `--bm-contact`. DONATE keeps the scheme's red.
+
+### Changed
+
+- The DONATE button's styles moved from `.bismika-donate` to the shared
+  `.bismika-action` class; the `bismika-donate` class stays on the button.
+
+---
+
 ## [3.0.13] - New Op-Ed: "Muslims Are Not Leaving Islam" - 2026-11-22
 
 ### Added

@@ -267,20 +267,51 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 .is-style-view-all .wp-block-button__link:hover { background: #fff; color: var(--bm-navy); border-color: var(--bm-navy); }
 .is-style-view-all .wp-block-button__link:hover::after { transform: rotate(45deg); }
 
-/* DONATE */
-.bismika-donate .wp-block-button__link {
+/* Masthead buttons: DONATE, CONTRIBUTE, CONTACT (3.0.14).
+   One shape, one colour each (Theme Options, Colours); on hover the
+   button lifts, its colour deepens and its icon nudges forward. */
+.bismika-action { --bm-btn: var(--bm-red); }
+.bismika-action--contribute { --bm-btn: var(--bm-contribute, #2e7d32); }
+.bismika-action--contact { --bm-btn: var(--bm-contact, #1565c0); }
+.bismika-action .wp-block-button__link {
+	position: relative;
 	gap: 8px;
 	min-height: 44px;
 	padding: 0 18px;
 	border-radius: 6px;
-	background: var(--bm-red);
-	box-shadow: 0 3px 10px rgba(198, 40, 40, .3);
+	background: var(--bm-btn);
+	box-shadow: 0 3px 10px color-mix(in srgb, var(--bm-btn) 30%, transparent);
+	color: #fff;
 	font-family: var(--bm-serif);
 	font-size: 19px;
 	font-weight: 400;
 	letter-spacing: .06em;
+	text-decoration: none;
+	transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
-.bismika-donate .wp-block-button__link:hover { background: #a61f1f; }
+.bismika-action .bismika-icon { transition: transform .18s ease; }
+.bismika-action .wp-block-button__link:hover,
+.bismika-action .wp-block-button__link:focus-visible {
+	background: color-mix(in srgb, var(--bm-btn) 82%, #000);
+	box-shadow: 0 8px 18px color-mix(in srgb, var(--bm-btn) 38%, transparent);
+	color: #fff;
+	transform: translateY(-2px);
+}
+.bismika-action .wp-block-button__link:hover .bismika-icon,
+.bismika-action .wp-block-button__link:focus-visible .bismika-icon { transform: translateX(2px) rotate(-8deg); }
+.bismika-action .wp-block-button__link:active {
+	box-shadow: 0 2px 6px color-mix(in srgb, var(--bm-btn) 30%, transparent);
+	transform: translateY(0);
+}
+.bismika-action .wp-block-button__link:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+@media (prefers-reduced-motion: reduce) {
+	.bismika-action .wp-block-button__link,
+	.bismika-action .bismika-icon { transition: none; }
+	.bismika-action .wp-block-button__link:hover,
+	.bismika-action .wp-block-button__link:focus-visible,
+	.bismika-action .wp-block-button__link:hover .bismika-icon,
+	.bismika-action .wp-block-button__link:focus-visible .bismika-icon { transform: none; }
+}
 
 .bismika-icon { flex: 0 0 auto; }
 
