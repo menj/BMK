@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.22
+Stable tag: 3.0.23
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -238,6 +238,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.23 =
+* Fixed: subject pages (/christianity/, /bible/bible-commentary/ and the rest) no longer loop between two redirects.
+* Changed: subject links never use /category/; Site Setup rewrites the menu and keeps Rank Math's Strip Category Base on.
 
 = 3.0.22 =
 * Added: a new article, "Deuteronomy 21:10-14: Was The Captive Bride Law Humane?", published by Site Setup.

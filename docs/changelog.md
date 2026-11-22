@@ -6,7 +6,29 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.22] - New article: Deuteronomy 21:10-14 - 2026-11-22
+## [3.0.23] - Subject pages: redirect loop fixed, /category/ stripped - 2026-11-22
+
+### Fixed
+
+- **Every subject page was a redirect loop** (all 38: /christianity/,
+  /christianity/christian-doctrines/, /bible/bible-commentary/ and the
+  rest). The theme's redirect rule for old subject addresses sent
+  /christianity/ to /category/christianity/, written into Rank Math in
+  3.0.1, while Rank Math's "Strip Category Base" sent
+  /category/christianity/ back to /christianity/. The rule is no longer made
+  when the base is stripped (`bismika_category_base_stripped()`), and the
+  next sync removes it from Rank Math.
+
+### Changed
+
+- **/category/ is stripped everywhere.** Links to /category/<subject>/ in
+  the navigation, templates, patterns and articles become /<subject>/ as
+  pages render (`bismika_category_base_links()`, inc/links.php), and Site
+  Setup version 22 (step `category_base`) rewrites the stored menu,
+  templates and patterns, and keeps Rank Math's Strip Category Base on.
+  Journaled.
+
+ - New article: Deuteronomy 21:10-14 - 2026-11-22
 
 ### Added
 

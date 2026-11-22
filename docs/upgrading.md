@@ -2,6 +2,12 @@
 
 ---
 
+## Upgrading to 3.0.23
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 22 rewrites the menu's subject links without /category/, keeps Rank Math's Strip Category Base on, and removes the redirect rule that made subject pages loop), and clear any page cache, including Cloudflare's.
+
+- Until the update is in, the loop can be stopped by hand: Rank Math, Redirections, find the regex rule whose destination is `/category/$1/` and deactivate or delete it.
+
 ## Upgrading to 3.0.22
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 21 publishes "Deuteronomy 21:10-14: Was The Captive Bride Law Humane?"; a site still at version 19 publishes this and the Deuteronomy 22:28-29 article together), and clear any page cache.

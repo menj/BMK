@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -728,6 +728,58 @@ class Bismika_Setup {
 		if ( $fixed ) {
 			self::row( 'Menus', 'Links on plain addresses', 'Now on permalinks: ' . implode( '; ', $fixed ) );
 		}
+	}
+
+	/**
+	 * 3.0.23: subject pages without the /category/ base. Rank Math's "Strip
+	 * Category Base" stays on; menus, templates, template parts and patterns
+	 * that still link to /category/… are rewritten to the stripped address
+	 * (inc/links.php does the same as pages render); and the redirects step
+	 * that follows drops the old rule that sent /christianity/ back to
+	 * /category/christianity/, which made every subject page a loop.
+	 * Journaled.
+	 */
+	private static function category_base() {
+		if ( class_exists( '\RankMath\Helper' ) ) {
+			$opts = get_option( 'rank-math-options-general', array() );
+			$opts = is_array( $opts ) ? $opts : array();
+			if ( 'on' !== ( $opts['strip_category_base'] ?? '' ) ) {
+				self::$journal->record_option( 'rank-math-options-general' );
+				$opts['strip_category_base'] = 'on';
+				update_option( 'rank-math-options-general', $opts );
+				self::row( 'Rank Math', __( 'Strip Category Base', 'bismika' ), 'Switched on: subject pages at /christianity/ rather than /category/christianity/' );
+			}
+		}
+		if ( ! function_exists( 'bismika_category_base_links' ) || ! bismika_category_base_stripped() ) {
+			self::row( 'Settings', __( 'Category base', 'bismika' ), 'Not stripped (Rank Math is off): subject pages stay under /category/' );
+			return;
+		}
+		global $wpdb;
+		$fixed = array();
+		$rows  = $wpdb->get_results( "SELECT ID, post_title, post_type, post_content FROM {$wpdb->posts} WHERE post_type IN ('wp_navigation','wp_template','wp_template_part','wp_block') AND post_status <> 'trash'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $rows as $r ) {
+			$new = bismika_category_base_links( $r->post_content );
+			if ( $new === $r->post_content ) {
+				continue;
+			}
+			self::$journal->record_post_raw( (int) $r->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $r->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $r->ID );
+			$fixed[] = '' !== $r->post_title ? $r->post_title : $r->post_type . ' ' . $r->ID;
+		}
+		/* Classic menu items with a typed address. */
+		$items = $wpdb->get_results( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_menu_item_url' AND meta_value LIKE '%/category/%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $items as $i ) {
+			$new = bismika_category_base_links( 'href="' . $i->meta_value . '"' );
+			$new = substr( $new, 6, -1 );
+			if ( $new !== $i->meta_value ) {
+				self::$journal->record_meta( (int) $i->post_id, '_menu_item_url' );
+				update_post_meta( (int) $i->post_id, '_menu_item_url', $new );
+				$fixed[] = 'menu item ' . $i->post_id;
+			}
+		}
+		delete_transient( 'bismika_redirect_rules' );
+		self::row( 'Menus', __( 'Subject links', 'bismika' ), $fixed ? 'Without /category/: ' . implode( '; ', $fixed ) : 'Already without /category/' );
 	}
 
 	/**

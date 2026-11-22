@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.22. This file records how the theme is built and the decisions
+Version 3.0.23. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -311,7 +311,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "21"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "22"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -327,7 +327,8 @@ garbled, bylines, revisions, dates, videos, posts, optimise, abstracts,
 series, featured, alts, privacy, domains, glossary, slugs, articles, writers,
 contribute_form, contact_pages (3.0.20: the Contact page points writers to the
 submission form; the Privacy Policy gains "Sending us a response"),
-nav_links, yoast, staging, newspaper, html_sitemap, redirects. What each does
+nav_links, category_base (3.0.23: subject pages without /category/; see
+section 9 on redirects), yoast, staging, newspaper, html_sitemap, redirects. What each does
 is in `docs/upgrading.md`; the 3.0.2 steps are in section 9z.
 Step `spam` also deletes WordPress's samples: `hello-world` (post) and
 `sample-page` (page) when `post_modified_gmt` equals `post_date_gmt`, and
@@ -1151,6 +1152,17 @@ a link. Block-gallery pictures are left out of the numbering.
 `<div class="author">` (31 articles) and an italic writer line after
 `[closing_mark]` become `<aside class="bismika-note-card --source|--author">`
 with a label: Source, About the author, First published or Note.
+
+**Subject pages without /category/** (3.0.23): the site's subject pages are
+/christianity/ and /bible/bible-commentary/ (Rank Math, "Strip Category
+Base", kept on by Site Setup step `category_base`).
+`bismika_category_base_stripped()` (inc/redirects.php) is true when Rank Math
+strips the base or term links lack it; the `category-bases` rule (old
+/x/ to /category/x/) is then not made, since with the base stripped it
+looped against Rank Math's own /category/x/ to /x/ redirect.
+`bismika_category_base_links()` (inc/links.php) rewrites links to
+/category/<subject>/ as blocks and content render; the step does the same to
+stored navigation, templates, parts, patterns and classic menu items.
 
 **Google preferred source** (3.0.17; `inc/preferred-source.php`,
 preferred-source.css and .js): Google's "advanced" method with the theme's own
