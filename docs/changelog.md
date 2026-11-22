@@ -52,6 +52,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   Reformation". Seventeen notes. In the For Christians guide, and linked
   from The Problem of Paul, Paul in Islam, the atonement article and Who
   is Jesus.
+- **A privacy policy that says what the site does** (Site Setup step
+  `privacy`, `inc/data/pages/privacy-policy.json`). The live site had only
+  WordPress's unpublished template, so the footer and the cookie bar had
+  nothing to link to. The page covers reading, cookies (by category, with
+  Cookie settings), comments and Akismet, the contact form and its 180
+  days, YouTube's privacy-enhanced player, Wikipedia previews, citation
+  counts, Cloudflare and readers' rights. A policy already published is
+  left alone.
+- **Original Sin or Original Forgiveness? published** (revision batch
+  `2026-11-batch-03`). The completed version from batch 1 never applied
+  because the draft had been touched after the export; it now applies while
+  the article is still a draft, and the draft's text is kept as a WordPress
+  revision. Linked from al Faruqi on Christian Ethics.
 - **Core advisories answered** (`inc/hardening.php`). CVE-2022-3590
   (blind SSRF through pingbacks): the pingback methods are removed,
   XML-RPC and trackbacks answer 403 unless Jetpack needs XML-RPC (or
@@ -67,9 +80,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   "ottomon" corrected. Each old address gets a 301 through Rank Math's
   Redirections (step `redirects`), and the 53 links to them inside other
   articles point to the new ones.
-- **The Death of Muhammad** opens on the Green Dome over the Prophet's
-  grave, not the anatomical plate it argues from. (3.0.1's calligraphy
-  roundel lost its letters in the 21:9 frame.)
+- **Featured images that are not the evidence** (`inc/data/featured.json`,
+  step `featured`). The Death of Muhammad opens on the Green Dome over the
+  Prophet's grave, not the anatomical plate it argues from. Six more
+  articles that led with the tract, chart or lexicon entry they examine
+  (Al Siratul Mustaqiim, Arabic Bible Calligraphy, Epimenides Paradox, the
+  reply on Ishmael, Musiʿūn in Qur'an 51:47, al-Fatihah and the "Straight
+  Path") lead with neutral photographs from Pexels, credited in the
+  caption; The State of Flux, which had none, has one.
+- **A picture is not shown twice.** When an article's own picture also
+  stands in its text (a book review's cover, a portrait), the article page
+  shows it once, where the author placed it; cards and previews keep it.
+- **Every picture has a description** (step `alts`, `inc/content-fixes.php`).
+  Library images with no alt text, or only a file name, get one from a
+  readable title or their descriptive file name; any image still without
+  one is given it as the article is drawn (179 articles were affected).
+- **1990s markup rewritten as articles are drawn**: `<font face="Courier
+  New">` (a critic's words) in the theme's critic face, `<font size=-1>` as
+  `<small>`, other `<font>` tags dropped, `<center>` as a centred block;
+  empty paragraphs, empty list items and the lists they leave empty are
+  removed (nested ones too).
 - **Tags** are set like the subject label: a gold bar, small capitals, then
   plain links with gold dots between. No pills.
 - **Akismet's note** is one line of text with its shield, under the Post

@@ -110,7 +110,8 @@
 .bismika-prose h6 { margin-block: 1.4em .4em; font-size: 1em; color: var(--bm-navy); }
 
 /* Older articles mark a critic's words with Courier spans: the polemical panel and the critic's face. */
-.bismika-prose span[style*="Courier"] { font-family: var(--wp--preset--font-family--critic, "Special Elite", "Courier New", monospace) !important; }
+.bismika-prose span[style*="Courier"],
+.bismika-prose .bismika-critic { font-family: var(--wp--preset--font-family--critic, "Special Elite", "Courier New", monospace) !important; }
 .bismika-prose p:has(> span[style*="Courier"]:first-child) {
 	padding: 18px 24px;
 	border-left: 5px solid var(--bm-red);
@@ -194,8 +195,11 @@
 
 /* Older articles centred pictures and their captions with <center>. */
 .bismika-prose center { display: block; margin: 1.6em auto; text-align: center; }
-.bismika-prose center img { display: block; margin: 0 auto 10px; }
-.bismika-prose center > :not(img):not(picture):not(br) { font-family: var(--bm-sans); font-size: 13px; color: var(--bm-meta); }
+.bismika-prose center img,
+.bismika-prose .bismika-center img { display: block; margin: 0 auto 10px; }
+.bismika-prose .bismika-center { margin: 1.5em 0; text-align: center; }
+.bismika-prose center > :not(img):not(picture):not(br),
+.bismika-prose .bismika-center > :not(img):not(picture):not(br):not(figure) { font-family: var(--bm-sans); font-size: 13px; color: var(--bm-meta); }
 .bismika-prose hr { margin: 2em 0; border: 0; border-top: 1px solid var(--bm-border); }
 .bismika-prose table { width: 100%; border-collapse: collapse; font-size: .85em; }
 .bismika-prose th,

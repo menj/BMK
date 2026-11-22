@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -393,6 +393,7 @@ class Bismika_Setup {
 	}
 
 	private static function revisions() {
+		global $wpdb;
 		$dir   = BISMIKA_DIR . '/inc/data/revisions';
 		$files = is_dir( $dir ) ? glob( $dir . '/*.json' ) : array();
 		if ( ! $files ) {
@@ -425,7 +426,13 @@ class Bismika_Setup {
 					$missing[] = $r['title'];
 					continue;
 				}
-				if ( ! empty( $r['base_modified_gmt'] ) && $post->post_modified_gmt !== $r['base_modified_gmt'] ) {
+				if ( ! empty( $r['only_if_status'] ) ) {
+					/* 3.0.2: applied while the article is still in this state (a draft); WordPress keeps the draft's text as a revision. */
+					if ( $post->post_status !== $r['only_if_status'] ) {
+						$kept[] = get_the_title( $post );
+						continue;
+					}
+				} elseif ( ! empty( $r['base_modified_gmt'] ) && $post->post_modified_gmt !== $r['base_modified_gmt'] ) {
 					$kept[] = get_the_title( $post );
 					continue;
 				}
@@ -434,7 +441,19 @@ class Bismika_Setup {
 				$map = array();
 				foreach ( (array) ( $r['media'] ?? array() ) as $m ) {
 					$path = $base_dir . $m['file'];
+					/* 3.0.2: a picture not yet in uploads is copied from the theme's media/ folder. */
+					foreach ( array( $m['file'], preg_replace( '/\.webp$/', '.avif', $m['file'] ) ) as $rel ) {
+						if ( ! file_exists( $base_dir . $rel ) && file_exists( BISMIKA_DIR . '/media/' . $rel ) ) {
+							wp_mkdir_p( dirname( $base_dir . $rel ) );
+							@copy( BISMIKA_DIR . '/media/' . $rel, $base_dir . $rel ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+						}
+					}
 					if ( ! file_exists( $path ) ) {
+						continue;
+					}
+					$have = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1", $m['file'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					if ( $have ) {
+						$map[ (int) $m['id'] ] = $have;
 						continue;
 					}
 					$size = wp_getimagesize( $path );
@@ -484,6 +503,10 @@ class Bismika_Setup {
 
 				// The columns as they were, then the new ones.
 				self::$journal->record_post_raw( $post->ID, array( 'post_title', 'post_content', 'post_excerpt', 'post_status', 'post_date', 'post_date_gmt', 'post_modified', 'post_modified_gmt' ) );
+				/* 3.0.2: what was there stays in the article's revisions, so no draft text is lost. */
+				if ( wp_revisions_enabled( $post ) ) {
+					wp_save_post_revision( $post->ID );
+				}
 				$args = array(
 					'ID'           => $post->ID,
 					'post_title'   => $r['title'],
@@ -873,6 +896,11 @@ class Bismika_Setup {
 		foreach ( $want as $slug => $when ) {
 			$post = get_page_by_path( $slug, OBJECT, 'post' );
 			if ( ! $post ) {
+				/* Renamed by the slugs step on an earlier run. */
+				$id   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$post = $id ? get_post( $id ) : null;
+			}
+			if ( ! $post ) {
 				continue;
 			}
 			$waiting = 'future' === $post->post_status;
@@ -1095,26 +1123,21 @@ class Bismika_Setup {
 
 	/**
 	 * Featured images chosen by the editor: an article whose figure is part
-	 * of its argument does not lead with that figure. The Death of Muhammad
-	 * opened with the anatomical plate of the aorta it argues from; it now
-	 * opens with the calligraphy of the Prophet's name. Journaled.
+	 * of its argument does not lead with that figure. Journaled.
 	 */
 	private static function featured() {
 		global $wpdb;
 		/*
-		 * 3.0.2: the calligraphy roundel was square and lost its letters in
-		 * the 21:9 frame; the article now opens on the Green Dome, which
-		 * stands over the Prophet's grave. The picture ships in media/ and is
-		 * given a library record here when it has none.
+		 * 3.0.2: the choices are in inc/data/featured.json. An article whose
+		 * picture is evidence in its argument (a tract, a chart, a lexicon
+		 * entry) leads with a neutral picture instead: The Death of Muhammad
+		 * with the Green Dome over the Prophet's grave, six others with
+		 * photographs from Pexels, credited in the caption. The State of Flux,
+		 * which had none, gets one. Pictures ship in media/ and are given a
+		 * library record here when they have none.
 		 */
-		$want = array(
-			'death-of-muhammad' => array(
-				'file'  => 'images/muhammad/green-dome-over-the-prophets-grave.webp',
-				'title' => 'The Green Dome over the Prophet’s grave, Madinah',
-				'alt'   => 'The Green Dome of the Prophet’s Mosque in Madinah, which stands over the Prophet’s grave.',
-				'note'  => 'now the Green Dome over the Prophet’s grave',
-			),
-		);
+		$data = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/featured.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$want = isset( $data['posts'] ) && is_array( $data['posts'] ) ? $data['posts'] : array();
 		$base = trailingslashit( wp_get_upload_dir()['basedir'] );
 		foreach ( $want as $slug => $w ) {
 			$post = get_page_by_path( $slug, OBJECT, 'post' );
@@ -1134,6 +1157,7 @@ class Bismika_Setup {
 				$size = wp_getimagesize( $base . $w['file'] );
 				$att  = (int) wp_insert_attachment( wp_slash( array(
 					'post_title'     => $w['title'],
+					'post_excerpt'   => $w['caption'] ?? '',
 					'post_name'      => sanitize_title( basename( $w['file'], '.webp' ) ),
 					'post_mime_type' => 'image/webp',
 					'post_status'    => 'inherit',
@@ -1156,7 +1180,7 @@ class Bismika_Setup {
 			}
 			self::$journal->record_meta( $post->ID, '_thumbnail_id' );
 			set_post_thumbnail( $post, $att );
-			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%1$s: %2$s', get_the_title( $post ), $w['note'] ) );
+			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%1$s: now “%2$s”', get_the_title( $post ), $w['title'] ) );
 		}
 	}
 
@@ -1363,6 +1387,90 @@ class Bismika_Setup {
 			$applied[] = $batch;
 		}
 		update_option( 'bismika_articles_applied', array_values( array_unique( $applied ) ), false );
+	}
+
+	/**
+	 * 3.0.2: every library image gets a description (alt text) when it has
+	 * none or only a file name: a title that reads as words, or the file's
+	 * descriptive name
+	 * (bismika_alt_for_attachment()). Journaled.
+	 */
+	private static function alts() {
+		global $wpdb;
+		$rows = $wpdb->get_results( "SELECT p.ID AS id, m.meta_value AS alt FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_wp_attachment_image_alt' WHERE p.post_type = 'attachment' AND p.post_mime_type LIKE 'image/%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$ids  = array();
+		foreach ( $rows as $r ) {
+			/* None, or only a file name ("sura-fatiha.png"). */
+			if ( null === $r->alt || '' === trim( (string) $r->alt ) || ( function_exists( 'bismika_alt_is_filename' ) && bismika_alt_is_filename( $r->alt ) ) ) {
+				$ids[] = (int) $r->id;
+			}
+		}
+		$n = 0;
+		foreach ( $ids as $id ) {
+			$alt = function_exists( 'bismika_alt_for_attachment' ) ? bismika_alt_for_attachment( (int) $id ) : '';
+			if ( '' === $alt ) {
+				continue;
+			}
+			self::$journal->record_meta( (int) $id, '_wp_attachment_image_alt' );
+			update_post_meta( (int) $id, '_wp_attachment_image_alt', wp_slash( $alt ) );
+			$n++;
+		}
+		self::row( 'Images', __( 'Descriptions', 'bismika' ), sprintf( '%1$d pictures given a description (alt text); %2$d left without one', $n, count( $ids ) - $n ) );
+	}
+
+	/**
+	 * 3.0.2: the Privacy Policy page (inc/data/pages/privacy-policy.json).
+	 * The live site had only WordPress's unpublished template, so the
+	 * footer and the cookie bar had nothing to link to. A missing page is
+	 * created; a draft, or WordPress's own template, is replaced. A policy
+	 * already published is left as it is. The page is set as the site's
+	 * policy (Settings, Privacy). Journaled.
+	 */
+	private static function privacy() {
+		$file = BISMIKA_DIR . '/inc/data/pages/privacy-policy.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['content'] ) ) {
+			return;
+		}
+		$id   = (int) get_option( 'wp_page_for_privacy_policy' );
+		$page = $id ? get_post( $id ) : null;
+		if ( ! $page || 'page' !== $page->post_type || 'trash' === $page->post_status ) {
+			$page = get_page_by_path( $data['slug'], OBJECT, 'page' );
+		}
+		$template = $page && false !== strpos( (string) $page->post_content, 'wp-block-privacy-policy-guide' ) || ( $page && false !== strpos( (string) $page->post_content, 'Suggested text:' ) );
+		if ( $page && 'publish' === $page->post_status && ! $template ) {
+			if ( (int) get_option( 'wp_page_for_privacy_policy' ) !== (int) $page->ID ) {
+				self::$journal->record_option( 'wp_page_for_privacy_policy' );
+				update_option( 'wp_page_for_privacy_policy', (int) $page->ID );
+			}
+			self::row( 'Pages', __( 'Privacy Policy', 'bismika' ), 'Already published; left as it is' );
+			return;
+		}
+		$args = array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => $data['title'],
+			'post_name'    => $data['slug'],
+			'post_excerpt' => $data['excerpt'] ?? '',
+			'post_content' => $data['content'],
+		);
+		if ( $page ) {
+			self::$journal->record_post( $page->ID );
+			$args['ID'] = $page->ID;
+			$saved      = wp_update_post( wp_slash( $args ), true );
+		} else {
+			$saved = wp_insert_post( wp_slash( $args ), true );
+			if ( ! is_wp_error( $saved ) && $saved ) {
+				self::$journal->created_post( (int) $saved );
+			}
+		}
+		if ( is_wp_error( $saved ) || ! $saved ) {
+			self::row( 'Pages', __( 'Privacy Policy', 'bismika' ), 'Not saved' );
+			return;
+		}
+		self::$journal->record_option( 'wp_page_for_privacy_policy' );
+		update_option( 'wp_page_for_privacy_policy', (int) $saved );
+		self::row( 'Pages', __( 'Privacy Policy', 'bismika' ), sprintf( 'Published at %s: what the site collects (comments, the contact form, cookies, Google, Akismet, Cloudflare), for how long, and readers\' rights. Read it and adjust it to your hosting.', get_permalink( (int) $saved ) ) );
 	}
 
 	/**

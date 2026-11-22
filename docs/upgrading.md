@@ -23,7 +23,13 @@
   settings and per-item data move into Theme Options and the theme's
   fields, its options are removed and the plugin is switched off. Delete
   the plugins afterwards.
-- `featured`: The Death of Muhammad gets the Green Dome picture.
+- `revisions`: Original Sin or Original Forgiveness? is published (if it is
+  still a draft; the draft's text stays in its revisions).
+- `featured`: eight articles get new featured images (the Green Dome for
+  The Death of Muhammad; Pexels photographs for seven others).
+- `alts`: library images without a description get one.
+- `privacy`: the Privacy Policy is published and set in Settings, Privacy,
+  unless one is already published. Read it and adjust it to your hosting.
 - `slugs`: 35 long addresses are shortened, each with a 301 from the old
   one; links inside articles are updated.
 - `articles`: "al Faruqi on Christian Ethics" is published and linked from

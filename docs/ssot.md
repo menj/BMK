@@ -977,7 +977,9 @@ passed over). Step `captions` writes the captions file into the library.
   plugins these replace; keys `languages`, `unlisted`, `consent`, `signin`.
 - XML-RPC stays open with Jetpack or `BISMIKA_KEEP_XMLRPC`.
 
-Site Setup at 3.0.2 (version 10): `slugs` (`inc/data/slugs.json`, every
+Site Setup at 3.0.2 (version 10): `featured` (`inc/data/featured.json`),
+`alts`, `privacy` (`inc/data/pages/privacy-policy.json`), revision batch 3
+(`only_if_status`: applied while the article is still a draft), `slugs` (`inc/data/slugs.json`, every
 address 60 characters or fewer, old ones kept as `_wp_old_slug` for the
 Rank Math 301s), `articles` (`inc/data/articles/*.json`, new articles with
 "Further reading" links in related ones), and `featured` (the Green Dome for
