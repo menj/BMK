@@ -124,11 +124,13 @@ add_filter( 'the_title', static function ( $title, $id = 0 ) {
 }, 20, 2 );
 
 /**
- * The Sitemap page still carries the shortcode of the SEO plugin the site
- * used before Rank Math ([wpseo_html_sitemap]). It now draws the site's
- * own map: the pages, then every subject with its articles, A to Z.
- * Rank Math's HTML sitemap is used instead when it is switched on and
- * has something to show.
+ * The Sitemap page is Rank Math's HTML sitemap ([rank_math_html_sitemap];
+ * Site Setup step "html_sitemap" switches it on and puts the shortcode on
+ * the page). The shortcode of the SEO plugin used before Rank Math
+ * ([wpseo_html_sitemap]) draws Rank Math's map too. Only while Rank Math,
+ * its Sitemap module or its HTML sitemap is off does the theme draw its own
+ * list (pages, then every subject with its articles, A to Z), so the page
+ * is never empty. 3.0.2.
  */
 function bismika_html_sitemap() {
 	if ( shortcode_exists( 'rank_math_html_sitemap' ) ) {

@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1471,6 +1471,62 @@ class Bismika_Setup {
 		self::$journal->record_option( 'wp_page_for_privacy_policy' );
 		update_option( 'wp_page_for_privacy_policy', (int) $saved );
 		self::row( 'Pages', __( 'Privacy Policy', 'bismika' ), sprintf( 'Published at %s: what the site collects (comments, the contact form, cookies, Google, Akismet, Cloudflare), for how long, and readers\' rights. Read it and adjust it to your hosting.', get_permalink( (int) $saved ) ) );
+	}
+
+	/**
+	 * 3.0.2: the Sitemap page uses Rank Math's HTML sitemap. Rank Math draws
+	 * one only when "HTML Sitemap" is on (Sitemap Settings, HTML Sitemap),
+	 * and the live site had it off, so the page showed the code of the SEO
+	 * plugin used before Rank Math. This step switches it on in shortcode
+	 * mode with articles, pages, videos and subjects, A to Z with dates,
+	 * and puts [rank_math_html_sitemap] on the Sitemap page. Rank Math reads
+	 * its settings as it loads, so the map appears from the next page view.
+	 * Journaled.
+	 */
+	private static function html_sitemap() {
+		if ( ! class_exists( '\RankMath\Helper' ) || ! \RankMath\Helper::is_module_active( 'sitemap', false ) ) {
+			self::row( 'Rank Math', __( 'HTML sitemap', 'bismika' ), 'Rank Math or its Sitemap module is off: the Sitemap page shows the theme’s own list until it is on' );
+			return;
+		}
+		$opts = get_option( 'rank-math-options-sitemap', array() );
+		$opts = is_array( $opts ) ? $opts : array();
+		$want = array(
+			'html_sitemap'              => 'on',
+			'html_sitemap_display'      => 'shortcode',
+			'html_sitemap_sort'         => 'alphabetical',
+			'html_sitemap_show_dates'   => 'on',
+			'html_sitemap_seo_titles'   => 'titles',
+			'pt_post_html_sitemap'      => 'on',
+			'pt_page_html_sitemap'      => 'on',
+			'tax_category_html_sitemap' => 'on',
+			/* 940 tags would bury the subjects; one writer needs no author list. */
+			'tax_post_tag_html_sitemap' => 'off',
+			'authors_html_sitemap'      => 'off',
+		);
+		if ( post_type_exists( 'bismika_video' ) ) {
+			$want['pt_bismika_video_html_sitemap'] = 'on';
+		}
+		$changed = array_diff_assoc( $want, array_intersect_key( $opts, $want ) );
+		if ( $changed ) {
+			self::$journal->record_option( 'rank-math-options-sitemap' );
+			update_option( 'rank-math-options-sitemap', array_merge( $opts, $want ) );
+		}
+
+		/* The Sitemap page carries Rank Math's shortcode, in place of the older plugin's. */
+		$page = get_page_by_path( 'sitemap', OBJECT, 'page' );
+		$done = '';
+		if ( $page && false === strpos( (string) $page->post_content, '[rank_math_html_sitemap]' ) ) {
+			$content = preg_replace( '~\[(?:wpseo_html_sitemap|bismika_sitemap|aioseo_html_sitemap)[^\]]*\]~', '[rank_math_html_sitemap]', (string) $page->post_content, -1, $n );
+			if ( ! $n ) {
+				$content = rtrim( $content ) . "\n\n<!-- wp:shortcode -->\n[rank_math_html_sitemap]\n<!-- /wp:shortcode -->";
+			}
+			self::$journal->record_post_raw( $page->ID, array( 'post_content' ) );
+			global $wpdb;
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $page->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $page->ID );
+			$done = '; the Sitemap page uses its shortcode';
+		}
+		self::row( 'Rank Math', __( 'HTML sitemap', 'bismika' ), ( $changed ? 'Switched on: articles, pages, videos and subjects, A to Z with dates' : 'Already set as the theme expects' ) . $done );
 	}
 
 	/**

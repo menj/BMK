@@ -145,6 +145,11 @@ add_filter( 'rank_math/frontend/robots', static function ( $robots ) {
 add_filter( 'rank_math/sitemap/posts_to_exclude', static function ( $ids ) {
 	return bismika_unlisted_on() ? array_merge( (array) $ids, bismika_unlisted_ids() ) : $ids;
 } );
+/* Rank Math's HTML sitemap runs its own query; this is its WHERE hook. */
+add_filter( 'rank_math/html_sitemap/get_posts/where', static function ( $where ) {
+	$ids = bismika_unlisted_on() ? bismika_unlisted_ids() : array();
+	return $ids ? $where . ' AND p.ID NOT IN (' . implode( ',', array_map( 'absint', $ids ) ) . ')' : $where;
+} );
 add_filter( 'wp_sitemaps_posts_query_args', static function ( $args ) {
 	if ( bismika_unlisted_on() && bismika_unlisted_ids() ) {
 		$args['post__not_in'] = array_merge( (array) ( $args['post__not_in'] ?? array() ), bismika_unlisted_ids() );

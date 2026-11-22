@@ -110,6 +110,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   switched off.
 - Setup version 10.
 
+- **The Sitemap page is Rank Math's HTML sitemap** (Site Setup step
+  `html_sitemap`). Rank Math's HTML sitemap was off, so the page showed the
+  older plugin's shortcode as text. The step switches it on in shortcode
+  mode (articles, pages, videos and subjects, A to Z with dates; tags and
+  authors off) and puts `[rank_math_html_sitemap]` on the page; the old
+  shortcode draws Rank Math's map too. Unlisted articles stay out of it.
+  The theme's own list is drawn only while Rank Math, its Sitemap module or
+  its HTML sitemap is off. Styled in the theme's dress. Setup version 11.
+
 ### Fixed
 
 - A "Further reading" line added by Site Setup never takes the drop cap or
