@@ -9,9 +9,9 @@
 defined( 'ABSPATH' ) || exit;
 
 $buttons = array(
-	array( bismika_icon( 'telegram', 18 ) . esc_html__( 'Join on Telegram', 'bismika' ), bismika_opt( 'bismika_social_telegram' ), 'is-style-pill-navy' ),
-	array( bismika_icon( 'youtube', 18 ) . esc_html__( 'Watch on YouTube', 'bismika' ), bismika_opt( 'bismika_social_youtube' ), 'is-style-pill-red' ),
-	array( bismika_icon( 'whatsapp', 18 ) . esc_html__( 'Follow on WhatsApp', 'bismika' ), bismika_opt( 'bismika_social_whatsapp' ), '' ),
+	array( bismika_brand_icon( 'telegram', 18 ) . esc_html__( 'Join on Telegram', 'bismika' ), bismika_opt( 'bismika_social_telegram' ), 'is-style-pill-navy' ),
+	array( bismika_brand_icon( 'youtube', 18 ) . esc_html__( 'Watch on YouTube', 'bismika' ), bismika_opt( 'bismika_social_youtube' ), 'is-style-pill-red' ),
+	array( bismika_brand_icon( 'whatsapp', 18 ) . esc_html__( 'Follow on WhatsApp', 'bismika' ), bismika_opt( 'bismika_social_whatsapp' ), '' ),
 );
 $has = array_filter( wp_list_pluck( $buttons, 1 ) );
 if ( ! $has ) {

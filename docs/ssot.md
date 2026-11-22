@@ -137,6 +137,7 @@ BMK/
                        wiki-preview.js, wiki-preview-editor.js, vendor/ (the Wikipedia Preview
                        library), consent.js, languages-admin.js, unlisted-admin.js,
                        sitemap.js (3.0.2), contact.js and print.js (3.0.15)
+  assets/images/social/  brand marks for the social links (3.0.15; README: licence)
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
   assets/images/       bg-site.avif, logo-header.avif, logo-circle-white.webp, logo-circle-navy.webp,
@@ -1139,6 +1140,16 @@ title block, two justified columns (`bismika_print_columns`, Articles,
 Print: 2 or 1), numbered figures, notes in small type, the outside links
 numbered and listed at the end, "Cite this article"; page numbers and the
 site name in the page margins. `.bismika-print-only` is hidden on screen.
+
+**Social marks** (`assets/images/social/*.svg`, the Minimalist Social Icons
+Pack, GPL; LinkedIn from Font Awesome Free, CC BY 4.0, credited in the
+footer when a LinkedIn profile is set): `bismika_brand_icon( $key, $size )`
+inlines a mark with `fill="currentColor"` (title and fills stripped);
+`bismika_brand_needs_credit()`. Used by patterns/footer.php (a plain list,
+`.bismika-footer__social`) and patterns/home-follow.php. Social keys:
+youtube, telegram, whatsapp, reddit, linkedin, facebook, twitter (X),
+threads, mastodon, pinterest, instagram, tiktok, bluesky, substack, medium,
+discord, spotify, soundcloud, academia.
 
 Site Setup at 3.0.15 (version 15) runs `writers` and `contribute_form`.
 

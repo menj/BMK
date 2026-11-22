@@ -148,6 +148,15 @@ function bismika_option_fields() {
 		'threads'   => 'Threads',
 		'mastodon'  => 'Mastodon',
 		'pinterest' => 'Pinterest',
+		'instagram' => 'Instagram',
+		'tiktok'    => 'TikTok',
+		'bluesky'   => 'Bluesky',
+		'substack'  => 'Substack',
+		'medium'    => 'Medium',
+		'discord'   => 'Discord',
+		'spotify'   => 'Spotify',
+		'soundcloud' => 'SoundCloud',
+		'academia'  => 'Academia.edu',
 	);
 	foreach ( $networks as $key => $label ) {
 		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, 'youtube' === $key ? 'https://www.youtube.com/c/TheMuslimApologist' : '', '' );

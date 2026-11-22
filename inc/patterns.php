@@ -205,6 +205,36 @@ function bismika_contact_url() {
 }
 
 /** Inline SVG icons used by patterns. */
+/**
+ * A brand mark from assets/images/social/ (the Minimalist Social Icons
+ * Pack, GPL; LinkedIn and Scribd from Font Awesome Free, CC BY 4.0: see the
+ * README there), inlined so it takes the colour of the text around it.
+ *
+ * @param string $name Network key, as in Theme Options, Social ("twitter" is X).
+ * @param int    $size Pixels.
+ * @return string SVG, or "" when the pack has no mark for it.
+ * @since 3.0.15
+ */
+function bismika_brand_icon( $name, $size = 20 ) {
+	static $cache = array();
+	$name = 'twitter' === $name ? 'x' : sanitize_key( $name );
+	if ( ! isset( $cache[ $name ] ) ) {
+		$file = BISMIKA_DIR . '/assets/images/social/' . $name . '.svg';
+		$svg  = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$svg  = preg_replace( array( '~<title>.*?</title>~s', '~\s(fill|role|width|height|class|aria-[a-z]+)="[^"]*"~' ), '', $svg );
+		$cache[ $name ] = preg_match( '~^<svg\b~', (string) $svg ) ? (string) $svg : '';
+	}
+	if ( '' === $cache[ $name ] ) {
+		return '';
+	}
+	return preg_replace( '~^<svg\b~', '<svg class="bismika-icon bismika-brand bismika-brand--' . esc_attr( $name ) . '" width="' . (int) $size . '" height="' . (int) $size . '" fill="currentColor" aria-hidden="true" focusable="false"', $cache[ $name ], 1 );
+}
+
+/** Whether a network's mark needs the Font Awesome credit (CC BY 4.0). */
+function bismika_brand_needs_credit( $name ) {
+	return in_array( $name, array( 'linkedin', 'scribd' ), true );
+}
+
 function bismika_icon( $name, $size = 20 ) {
 	$paths = array(
 		'arrow-ne' => '<path d="M7 17 17 7M9 7h8v8"/>',

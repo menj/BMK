@@ -25,6 +25,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   and listed at the end, "Cite this article", page numbers. Pictures load
   before printing.
 - Site Setup step `writers` (`inc/data/writers.json`).
+- **Social marks** from the Minimalist Social Icons Pack
+  (`assets/images/social/`, GPL; its README kept there) for the footer's
+  profile links and the home page's Follow buttons, inlined by
+  `bismika_brand_icon()` in the text colour, with a hover. Theme Options,
+  Social adds Instagram, TikTok, Bluesky, Substack, Medium, Discord,
+  Spotify, SoundCloud and Academia.edu. The LinkedIn mark is Font Awesome
+  Free (CC BY 4.0): when a LinkedIn profile is set, the footer's legal line
+  carries the credit.
 
 ### Changed
 
