@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.14
+Stable tag: 3.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.15 =
+The Contribute and Donate page gets a form that takes a message or a submitted response (a PDF or Word file, or a Google Docs link), kept privately under Messages. On Nginx, add the rule in docs/upgrading.md so the submissions folder is closed to the web. Captions, author notes and printed articles are set like a journal's.
+
 = 3.0.14 =
 The masthead gains CONTRIBUTE and CONTACT buttons below DONATE. Turn them off, or change their links and colours, in Theme Options (General; Colours). No Site Setup steps.
 
@@ -235,6 +238,17 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.15 =
+* Added: on the Contribute and Donate page, readers choose to write to the editor or to submit a response as a PDF, a Word (.docx) file or a Google Docs link. Files are checked by type and content (no scripts, no macros), capped in size, kept under random names in a folder closed to the web, and downloaded by the editor from Messages.
+* Added: articles print like a journal article: running head, two justified columns, numbered figures, notes, the links listed at the end and "Cite this article"; menus, buttons, ads and comments are left out.
+* Changed: picture captions are set like a journal's: a numbered figure label, the caption at the picture's width, the credit in small capitals.
+* Changed: notes about the writer or the source (in 32 older articles) are set as a source line under the title or an author note after the text.
+* Fixed: "al Faruqi on Christian Ethics" names its writer, Mohd Elfie Nieshaem Juferi.
+* Changed: the masthead's logo, title and buttons sit together as one centred group on wide screens.
+* Added: a Print / Save as PDF button on articles, using the journal print layout.
+* Added: a portrait of Isma'il Raji al Faruqi on his article, and captions under articles' own pictures; a featured picture can keep its subject whole and centred in every frame.
+* Changed: social links in the footer and the home page's Follow buttons use the Minimalist Social Icons Pack; Theme Options, Social offers nine more networks.
 
 = 3.0.14 =
 * Added: CONTRIBUTE (green, pen) and CONTACT (blue, envelope) buttons stacked below DONATE in the masthead; side by side in the menu bar on tablets, icons beside DONATE on phones.

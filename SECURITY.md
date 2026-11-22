@@ -84,6 +84,17 @@ for its own drop-ins by hash (`wps_vouched_drop_ins`), so the Shield never
 quarantines them. The Shield's critical and high findings show in the theme's
 banner in turn.
 
+## Submitted files (3.0.15)
+
+Readers can send a response as a PDF or a Word (.docx) file. The theme
+accepts only those two types through WordPress's upload handler, checks
+the bytes (a PDF with scripts or launch actions and a Word file with macros
+are refused), caps the size, stores each file under a random name in a
+folder that refuses web requests (Apache, LiteSpeed, IIS; Nginx needs the
+rule in docs/upgrading.md), and serves it only to an editor of the message,
+with a nonce, as a download. Deleting the message deletes the file. Open
+submitted files with the care due to any email attachment.
+
 ## Hardening (3.0.3)
 
 - **Head code needs unfiltered HTML.** Theme Options, Advanced, "Additional

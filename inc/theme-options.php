@@ -148,6 +148,15 @@ function bismika_option_fields() {
 		'threads'   => 'Threads',
 		'mastodon'  => 'Mastodon',
 		'pinterest' => 'Pinterest',
+		'instagram' => 'Instagram',
+		'tiktok'    => 'TikTok',
+		'bluesky'   => 'Bluesky',
+		'substack'  => 'Substack',
+		'medium'    => 'Medium',
+		'discord'   => 'Discord',
+		'spotify'   => 'Spotify',
+		'soundcloud' => 'SoundCloud',
+		'academia'  => 'Academia.edu',
 	);
 	foreach ( $networks as $key => $label ) {
 		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, 'youtube' === $key ? 'https://www.youtube.com/c/TheMuslimApologist' : '', '' );
@@ -185,6 +194,7 @@ function bismika_option_fields() {
 	$f['bismika_title_split_cards'] = array( 'single', $rd, 'checkbox', __( 'Do the same on article cards', 'bismika' ), 1, __( 'Cards on the home page, in archives and in search results.', 'bismika' ) );
 	$f['bismika_share_on']          = array( 'single', $rd, 'checkbox', __( 'Share links in the article header', 'bismika' ), 1, __( 'Copy link, X, Facebook, WhatsApp and email. Plain links: no third-party scripts or tracking.', 'bismika' ) );
 	$f['bismika_dropcap_style']     = array( 'single', $rd, 'select', __( 'Large first letter', 'bismika' ), 'star', __( 'The eight-point star is the one on the Kapitan Keling minaret base, used across the site’s rules and bands.', 'bismika' ), array( 'star' => __( 'In a gold eight-point star', 'bismika' ), 'diamond' => __( 'In a diamond', 'bismika' ), 'plain' => __( 'Plain', 'bismika' ) ) );
+	$f['bismika_print_columns']     = array( 'single', __( 'Print', 'bismika' ), 'select', __( 'Printed articles', 'bismika' ), '2', __( 'How an article looks on paper: a running head, the title block, the text, the notes, the links listed at the end and “Cite this article”. Menus, buttons, ads and comments are left out.', 'bismika' ), array( '2' => __( 'Two columns, like a journal', 'bismika' ), '1' => __( 'One column', 'bismika' ) ) );
 	$f['bismika_dropcap'] = array( 'single', __( 'Discussion', 'bismika' ), 'checkbox', __( 'Large first letter on the first paragraph', 'bismika' ), 1, __( 'Goes on the article’s first paragraph of prose; a note at the top (in italics, or starting NB, Note or Editor’s note) is passed over.', 'bismika' ) );
 
 	/* Articles: abstract box (3.0.1) */
@@ -327,6 +337,10 @@ function bismika_option_fields() {
 	$f['bismika_contact_akismet'] = array( 'contact', $cf, 'checkbox', __( 'Check each message with Akismet', 'bismika' ), 1, __( 'Uses the Akismet plugin and its key, as the comments do. Spam is kept under Messages, Spam, and not emailed; mark a message "Not spam" to have it emailed and to teach Akismet. Without Akismet the form’s own defences still apply.', 'bismika' ) );
 	$f['bismika_contact_consent'] = array( 'contact', $cf, 'checkbox', __( 'Ask readers to agree to how messages are handled', 'bismika' ), 1, __( 'Links to the privacy policy page when one is set.', 'bismika' ) );
 	$ck = __( 'Keeping messages', 'bismika' );
+	$cs = __( 'Submitted responses', 'bismika' );
+	$f['bismika_contact_files']   = array( 'contact', $cs, 'checkbox', __( 'Let readers submit a response on the Contribute and Donate page', 'bismika' ), 1, __( 'The form there offers a choice: write to the editor, or send a response as a PDF or Word (.docx) file or a Google Docs link. Files are checked for type, scripts and macros, and kept privately under Messages.', 'bismika' ) );
+	$f['bismika_contact_max_mb']  = array( 'contact', $cs, 'number', __( 'Largest file (MB)', 'bismika' ), 10, __( 'Never more than the server accepts for an upload.', 'bismika' ), array( 1, 20 ) );
+	$f['bismika_contact_attach']  = array( 'contact', $cs, 'checkbox', __( 'Attach the file to the email', 'bismika' ), 1, __( 'Off: the email says a file came, and you download it from Messages.', 'bismika' ) );
 	$f['bismika_contact_store']   = array( 'contact', $ck, 'checkbox', __( 'Keep a copy of each message in the admin (Messages)', 'bismika' ), 1, __( 'So nothing is lost if the site’s email fails.', 'bismika' ) );
 	$f['bismika_contact_keep']    = array( 'contact', $ck, 'number', __( 'Delete kept messages after (days)', 'bismika' ), 180, __( '0 keeps them until you delete them.', 'bismika' ), array( 0, 3650 ) );
 

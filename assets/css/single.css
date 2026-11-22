@@ -168,6 +168,62 @@
 .bismika-prose .wp-caption-text em { font-style: normal; }
 .bismika-prose figcaption a { color: inherit; text-decoration-color: var(--bm-border); }
 
+/* Captions set like a journal's (3.0.15). A captioned picture is a
+   numbered figure: the caption takes the picture's width, under a hairline,
+   left-aligned in the text face, after a "FIGURE 1" label; the credit
+   ("Photo by …", split out in inc/content-fixes.php) sits on its own line in
+   small capitals. Gallery pictures keep the short centred caption. */
+.bismika-prose { counter-reset: bm-fig; }
+.bismika-prose :is(figure.wp-block-image:not(.wp-block-gallery > figure), .wp-caption:not(.gallery-item), figure:not([class])):has(> :is(figcaption, .wp-caption-text)) {
+	counter-increment: bm-fig;
+	align-items: stretch;
+	width: fit-content;
+	min-width: min(100%, 24rem);
+}
+.bismika-prose :is(figure.wp-block-image:not(.wp-block-gallery > figure), .wp-caption:not(.gallery-item), figure:not([class])) > :is(figcaption, .wp-caption-text) {
+	box-sizing: border-box;
+	width: 0;
+	min-width: 100%;
+	max-width: none;
+	margin: 12px 0 0;
+	padding: 9px 0 0;
+	border-top: 1px solid var(--bm-border);
+	font-family: var(--bm-serif);
+	font-size: 15.5px;
+	line-height: 1.5;
+	color: var(--bm-ink);
+	text-align: left;
+	text-wrap: pretty;
+}
+.bismika-prose :is(figure.wp-block-image:not(.wp-block-gallery > figure), .wp-caption:not(.gallery-item), figure:not([class])) > :is(figcaption, .wp-caption-text)::before {
+	content: "Figure " counter(bm-fig);
+	display: inline;
+	width: auto;
+	height: auto;
+	margin: 0 .7em 0 0;
+	background: none;
+	font: 700 10.5px/1 var(--bm-sans);
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	vertical-align: .12em;
+	color: var(--bm-gold, #b8913a);
+}
+.bismika-prose :is(figcaption, .wp-caption-text) em { font-style: italic; }
+.bismika-prose .bismika-fig__credit {
+	display: block;
+	margin-top: 5px;
+	font: 600 10.5px/1.55 var(--bm-sans);
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--bm-meta);
+}
+.bismika-prose :is(figcaption, .wp-caption-text):not(:has(.bismika-fig__text)) .bismika-fig__credit { display: inline; margin: 0; }
+.bismika-prose .bismika-fig__credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--bm-border); text-underline-offset: 2px; }
+.bismika-prose .bismika-fig__credit a:hover { text-decoration-color: currentColor; }
+@media (max-width: 699px) {
+	.bismika-prose :is(figure.wp-block-image:not(.wp-block-gallery > figure), .wp-caption:not(.gallery-item), figure:not([class])) > :is(figcaption, .wp-caption-text) { font-size: 14.5px; }
+}
+
 /* Galleries from the old [gallery] shortcode: the article's own column
    count, whole pictures (never cropped), captions under each. The
    shortcode asks for large files (inc/lightbox.php); a press opens the
@@ -920,3 +976,56 @@ button.bm-index__figure.bm-gloss__kind { border: 0; cursor: pointer; text-align:
 .bismika-gloss-term__back { margin-top: 32px !important; font-family: var(--bm-sans); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .bismika-gloss-term__back a { color: var(--bm-accent); text-decoration: none; }
 .bismika-gloss-term__back a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Notes about the writer and the source (3.0.15, inc/content-fixes.php):
+   at the top, a source line between hairlines; after the text, an author
+   note in a small panel with a gold edge. */
+.bismika-prose .bismika-note-card { margin: 2.2em 0 1.4em; }
+.bismika-prose .bismika-note-card > * { margin: 0; }
+.bismika-prose .bismika-note-card__label {
+	margin-bottom: 6px;
+	font: 700 10.5px/1.2 var(--bm-sans);
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--bm-gold, #b8913a);
+}
+.bismika-prose .bismika-note-card__text { font-family: var(--bm-serif); font-size: .84em; line-height: 1.6; color: var(--bm-ink); text-wrap: pretty; }
+.bismika-prose .bismika-note-card__text p { margin: 0; }
+.bismika-prose .bismika-note-card__text p + p { margin-top: .5em; }
+.bismika-prose .bismika-note-card__text a { color: var(--bm-link, var(--bm-accent)); }
+.bismika-prose .bismika-note-card--source {
+	margin: 0 0 1.8em;
+	padding: 12px 0;
+	border-top: 1px solid var(--bm-border);
+	border-bottom: 1px solid var(--bm-border);
+}
+.bismika-prose .bismika-note-card--source .bismika-note-card__text { font-style: italic; color: var(--bm-text); }
+.bismika-prose .bismika-note-card--source .bismika-note-card__text em { font-style: normal; }
+.bismika-prose .bismika-note-card--author {
+	padding: 16px 20px 17px;
+	border-left: 3px solid var(--bm-gold, #b8913a);
+	border-radius: 0 12px 12px 0;
+	background: var(--bm-light);
+}
+.bismika-prose .bismika-note-card--author + .bismika-note-card--author { margin-top: -.6em; }
+
+/* The caption under an article's own picture (3.0.15): ragged, in the text
+   face, with the credit in small capitals; no figure number. */
+.bismika-article__caption {
+	max-width: 760px;
+	margin: 10px 0 0 !important;
+	padding: 0;
+	font: 400 15px/1.5 var(--bm-serif);
+	color: var(--bm-text);
+	text-wrap: pretty;
+}
+.bismika-article__caption .bismika-fig__credit {
+	display: inline;
+	margin-left: .5em;
+	font: 600 10.5px/1.5 var(--bm-sans);
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--bm-meta);
+}
+.bismika-article__caption:not(:has(.bismika-fig__text)) .bismika-fig__credit { margin-left: 0; }
+.bismika-article__caption a { color: inherit; text-decoration-color: var(--bm-border); }

@@ -49,6 +49,17 @@
    "title": "An old Latin manuscript",
    "alt": "Close-up of a handwritten Latin manuscript with notes in the margins.",
    "caption": "Photo: Magda Ehlers / Pexels"
+  },
+  "al-faruqi-christian-ethics": {
+   "file": "images/christianity/ismail-raji-al-faruqi.webp",
+   "title": "Isma'il Raji al Faruqi",
+   "alt": "Black-and-white portrait of Isma'il Raji al Faruqi in a dark suit, looking at the camera.",
+   "caption": "Isma'il Raji al Faruqi (1921–1986)",
+   "frame": {
+    "fit": "contain",
+    "position": "50% 100%",
+    "background": "#d9d9d9"
+   }
   }
  }
 }

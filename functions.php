@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.14' );
+define( 'BISMIKA_VERSION', '3.0.15' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -82,6 +82,7 @@ require BISMIKA_DIR . '/inc/footnotes/footnotes.php';       // Footnotes, from T
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
 require BISMIKA_DIR . '/inc/series/series.php';             // Response indexes: one page per argument or critic (3.0.1).
 require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
+require BISMIKA_DIR . '/inc/print.php';                    // An article printed like a journal article (3.0.15).
 require BISMIKA_DIR . '/inc/contact/contact.php';           // Contact form and Messages (3.0.1).
 require BISMIKA_DIR . '/inc/toc.php';                     // Table of contents: WP TOC, built in (3.0.1).
 require BISMIKA_DIR . '/inc/images/images.php';         // Images in WebP and AVIF, pictures of words as text (3.0.1).

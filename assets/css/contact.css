@@ -72,3 +72,91 @@
 	.bismika-contact { padding: 20px 16px; }
 	.bismika-contact__form { grid-template-columns: 1fr; }
 }
+
+/* ---------------------------------------------------------------
+   Contribute mode (3.0.15): a choice between writing to the editor
+   and submitting a response; the fields change with the choice.
+   --------------------------------------------------------------- */
+.bismika-contact__form > fieldset,
+.bismika-contact__form > div { grid-column: 1 / -1; margin: 0; }
+.bismika-contact__kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0; border: 0; }
+.bismika-contact__kinds legend {
+	grid-column: 1 / -1;
+	margin-bottom: 10px;
+	padding: 0;
+	font: 700 12px/1.3 var(--bm-sans);
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--bm-navy);
+}
+.bismika-contact .bismika-contact__kind { position: relative; margin: 0; font: inherit; letter-spacing: 0; cursor: pointer; }
+.bismika-contact__kind input { position: absolute; opacity: 0; pointer-events: none; }
+.bismika-contact__kind-box {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 2px 12px;
+	align-items: center;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 16px 18px;
+	border: 1px solid var(--bm-border);
+	border-radius: 14px;
+	background: #fff;
+	color: var(--bm-navy);
+	transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.bismika-contact__kind-box .bismika-icon { grid-row: 1 / 3; color: var(--bm-accent); }
+.bismika-contact__kind-box strong { font: 700 16px/1.25 var(--bm-serif); }
+.bismika-contact__kind-box small { font: 400 14px/1.4 var(--bm-serif); color: var(--bm-text); }
+.bismika-contact__kind:hover .bismika-contact__kind-box { border-color: var(--bm-accent); transform: translateY(-1px); }
+.bismika-contact__kind input:checked + .bismika-contact__kind-box {
+	border-color: var(--bm-accent);
+	box-shadow: 0 0 0 2px var(--bm-accent) inset, 0 6px 16px rgba(21, 39, 76, .08);
+}
+.bismika-contact__kind input:focus-visible + .bismika-contact__kind-box { outline: 3px solid rgba(66, 103, 178, .35); outline-offset: 2px; }
+
+/* What shows for each choice. Without :has() support both sets show, and the server decides by the choice sent. */
+.bismika-contact--contribute:has(input[name="bm_kind"][value="message"]:checked) .bismika-contact__submit-only { display: none; }
+.bismika-contact--contribute:has(input[name="bm_kind"][value="submit"]:checked) .bismika-contact__message-only { display: none; }
+.bismika-contact:not(.bismika-contact--contribute) .bismika-contact__submit-only { display: none; }
+
+.bismika-contact__submit-only:is(div) { display: grid; gap: 14px; }
+.bismika-contact__submit-only > p { margin: 0; }
+.bismika-contact__help { display: block; margin-top: 6px; font: 400 13.5px/1.45 var(--bm-sans); color: var(--bm-text); }
+
+.bismika-contact__drop { position: relative; display: block; }
+.bismika-contact__drop input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.bismika-contact__drop-text {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 76px;
+	padding: 14px 18px;
+	border: 1.5px dashed color-mix(in srgb, var(--bm-accent) 45%, #fff);
+	border-radius: 14px;
+	background: #fff;
+	color: var(--bm-navy);
+	font: 600 15px/1.4 var(--bm-sans);
+	text-align: center;
+	transition: border-color .15s ease, background-color .15s ease;
+}
+.bismika-contact__drop-text .bismika-icon { transform: rotate(-45deg); color: var(--bm-accent); }
+.bismika-contact__drop:hover .bismika-contact__drop-text,
+.bismika-contact__drop.is-over .bismika-contact__drop-text { border-color: var(--bm-accent); background: color-mix(in srgb, var(--bm-accent) 6%, #fff); }
+.bismika-contact__drop input:focus-visible + .bismika-contact__drop-text { outline: 3px solid rgba(66, 103, 178, .35); outline-offset: 2px; }
+.bismika-contact__drop.has-file .bismika-contact__drop-text { border-style: solid; border-color: #2e7d32; }
+.bismika-contact__drop.is-bad .bismika-contact__drop-text { border-style: solid; border-color: #b3261e; }
+.bismika-contact__file-error { margin: 6px 0 0; font: 600 13.5px/1.45 var(--bm-sans); color: #8a1f17; }
+
+.bismika-contact__or { display: flex; align-items: center; gap: 12px; margin: 0; font: 700 11px/1 var(--bm-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--bm-text); }
+.bismika-contact__or::before,
+.bismika-contact__or::after { content: ""; flex: 1; height: 1px; background: var(--bm-border); }
+
+@media (max-width: 699px) {
+	.bismika-contact__kinds { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.bismika-contact__kind-box, .bismika-contact__drop-text { transition: none; }
+	.bismika-contact__kind:hover .bismika-contact__kind-box { transform: none; }
+}

@@ -4,28 +4,22 @@
  * Slug: bismika/footer
  * Categories: bismika, footer
  * Block Types: core/template-part/footer
- * Description: Footer (3.0.2): brand and social, About, Subjects, The site; then one bar with the copyright, Donate and back to top. Includes the search overlay.
+ * Description: Footer (3.0.2; social marks 3.0.15): brand and social, About, Subjects, The site; then one bar with the copyright, Donate and back to top. Includes the search overlay.
  * Inserter: no
  */
 defined( 'ABSPATH' ) || exit;
 
-$networks = array(
-	'youtube'   => 'youtube',
-	'telegram'  => 'telegram',
-	'whatsapp'  => 'whatsapp',
-	'reddit'    => 'reddit',
-	'linkedin'  => 'linkedin',
-	'facebook'  => 'facebook',
-	'twitter'   => 'x',
-	'threads'   => 'threads',
-	'mastodon'  => 'mastodon',
-	'pinterest' => 'pinterest',
-);
-$links = '';
-foreach ( $networks as $key => $service ) {
-	$url = (string) bismika_opt( 'bismika_social_' . $key );
-	if ( '' !== $url ) {
-		$links .= '<!-- wp:social-link {"url":"' . esc_url( $url ) . '","service":"' . $service . '"} /-->';
+/* Profiles from Theme Options, Social, drawn with the theme's own marks (assets/images/social/, 3.0.15). */
+$networks = array( 'youtube' => 'YouTube', 'telegram' => 'Telegram', 'whatsapp' => 'WhatsApp', 'reddit' => 'Reddit', 'linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'twitter' => 'X', 'threads' => 'Threads', 'mastodon' => 'Mastodon', 'pinterest' => 'Pinterest', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'bluesky' => 'Bluesky', 'substack' => 'Substack', 'medium' => 'Medium', 'discord' => 'Discord', 'spotify' => 'Spotify', 'soundcloud' => 'SoundCloud', 'academia' => 'Academia.edu' );
+$links  = '';
+$credit = false;
+foreach ( $networks as $key => $label ) {
+	$url  = (string) bismika_opt( 'bismika_social_' . $key );
+	$mark = '' !== $url ? bismika_brand_icon( $key, 20 ) : '';
+	if ( '' !== $mark ) {
+		/* translators: %s: network name, such as YouTube */
+		$links .= '<li class="wp-social-link bismika-social__item bismika-social__item--' . esc_attr( $key ) . '"><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener me" aria-label="' . esc_attr( sprintf( __( 'Bismika Allahuma on %s', 'bismika' ), $label ) ) . '" title="' . esc_attr( $label ) . '">' . $mark . '</a></li>';
+		$credit = $credit || bismika_brand_needs_credit( $key );
 	}
 }
 $donate = (string) bismika_opt( 'bismika_support_url' );
@@ -39,7 +33,7 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bismika-footer__logo"} --><figure class="wp-block-image size-full bismika-footer__logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( BISMIKA_LOGO_CIRCLE_URL ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"/></a></figure><!-- /wp:image -->
 <!-- wp:paragraph {"className":"bismika-footer__name"} --><p class="bismika-footer__name"><?php echo esc_html( get_bloginfo( 'name' ) ); ?><span><?php echo esc_html( get_bloginfo( 'description' ) ); ?></span></p><!-- /wp:paragraph -->
 <?php if ( $links ) : ?>
-<!-- wp:social-links {"iconColor":"bismika-white","iconColorValue":"#ffffff","openInNewTab":true,"size":"has-normal-icon-size","className":"is-style-logos-only bismika-footer__social"} --><ul class="wp-block-social-links has-normal-icon-size has-icon-color is-style-logos-only bismika-footer__social" aria-label="<?php esc_attr_e( 'Follow us', 'bismika' ); ?>"><?php echo $links; // phpcs:ignore WordPress.Security.EscapeOutput ?></ul><!-- /wp:social-links -->
+<!-- wp:html --><ul class="bismika-footer__social bismika-social" aria-label="<?php esc_attr_e( 'Follow us', 'bismika' ); ?>"><?php echo $links; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts above. ?></ul><!-- /wp:html -->
 <?php endif; ?>
 </div>
 <!-- /wp:group -->
@@ -65,7 +59,7 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <!-- /wp:group -->
 <!-- wp:group {"className":"bismika-footer__legal","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-footer__legal">
-<!-- wp:paragraph --><p class="bismika-footer__copy"><?php echo wp_kses_post( bismika_opt( 'bismika_copyright' ) ); ?><?php if ( function_exists( 'bismika_consent_mode' ) && '' !== bismika_consent_mode() ) : ?> <span class="bismika-footer__sep" aria-hidden="true">·</span> <a class="bismika-consent-link" href="#cookie-settings" data-bismika-consent-open><?php esc_html_e( 'Cookie settings', 'bismika' ); ?></a><?php endif; ?></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p class="bismika-footer__copy"><?php echo wp_kses_post( bismika_opt( 'bismika_copyright' ) ); ?><?php if ( function_exists( 'bismika_consent_mode' ) && '' !== bismika_consent_mode() ) : ?> <span class="bismika-footer__sep" aria-hidden="true">·</span> <a class="bismika-consent-link" href="#cookie-settings" data-bismika-consent-open><?php esc_html_e( 'Cookie settings', 'bismika' ); ?></a><?php endif; ?><?php if ( $credit ) : ?> <span class="bismika-footer__sep" aria-hidden="true">·</span> <span class="bismika-footer__credit"><?php esc_html_e( 'LinkedIn icon: Font Awesome, CC BY 4.0', 'bismika' ); ?></span><?php endif; ?></p><!-- /wp:paragraph -->
 <!-- wp:html -->
 <div class="bismika-footer__actions">
 <?php if ( $donate ) : ?><a class="bismika-footer__donate" href="<?php echo esc_url( $donate ); ?>" rel="noopener"><?php esc_html_e( 'Donate', 'bismika' ); ?><?php echo bismika_icon( 'donate', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a><?php endif; ?>

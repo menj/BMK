@@ -6,6 +6,85 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.15] - Submissions, journal captions and notes, print - 2026-11-22
+
+### Added
+
+- **Submitted responses** on the Contribute and Donate page
+  (`inc/contact/submissions.php`, `assets/js/contact.js`): the form offers a
+  choice between writing to the editor and submitting a response as a PDF,
+  a Word (.docx) file or a Google Docs or Drive link, with a title and a
+  box confirming the work may be published under the sender's name. Kept
+  under Messages with a Download button and a Kind column; emailed with
+  the file attached (Theme Options, Contact). Site Setup step
+  `contribute_form` places it on the page.
+- **Print** (`inc/print.php`, `assets/js/print.js`, `assets/css/print.css`
+  rebuilt): a running head, the title block, two justified, hyphenated
+  columns (or one: Theme Options, Articles, Print), numbered figures,
+  quotations with a rule, notes in small type, the outside links numbered
+  and listed at the end, "Cite this article", page numbers. Pictures load
+  before printing.
+- Site Setup step `writers` (`inc/data/writers.json`).
+- **A portrait of Isma'il Raji al Faruqi** for "al Faruqi on Christian
+  Ethics", cropped to head and shoulders and centred
+  (`media/images/christianity/ismail-raji-al-faruqi.*`, `featured` step;
+  Site Setup version 16).
+- **Picture frames**: a featured picture can carry `frame` (fit, focus
+  position, background) in `inc/data/featured.json`, kept as
+  `_bismika_frame` on the attachment and applied wherever the picture is
+  drawn (`bismika_frame_style()`), so a portrait on a flat background shows
+  whole and centred in the wide frames instead of being cut.
+- **The masthead as one centred group** (`assets/css/header.css`,
+  `patterns/masthead.php`): from 1100px the logo, the title and the
+  DONATE / CONTRIBUTE / CONTACT stack sit together, the title on the page
+  centre and the logo and buttons the same distance either side (28 to
+  52px), instead of the logo and buttons pinned to the far edges. The
+  buttons are drawn in the band on wide screens and in the menu bar below
+  1100px.
+- **Print or save as PDF** button in the article's share bar: it opens
+  the browser's print dialog with the journal layout, where every major
+  browser offers Save as PDF. Print rules adapted from Hartija and
+  web2print (both MIT): abbreviations with their meaning, table headers
+  repeated on each page, rows never split, code in a typewriter face,
+  mirrored margins for double-sided printing. PhpChromeToPdf was not
+  bundled: it needs Chrome on the server and runs it by shell command for
+  each PDF, which most hosts cannot do and which would let anyone load the
+  server; the browser makes the same PDF with the same engine.
+- **Caption under the article's own picture**, set like the text's
+  captions (credit in small capitals), on screen and in print.
+- **Social marks** from the Minimalist Social Icons Pack
+  (`assets/images/social/`, GPL; its README kept there) for the footer's
+  profile links and the home page's Follow buttons, inlined by
+  `bismika_brand_icon()` in the text colour, with a hover. Theme Options,
+  Social adds Instagram, TikTok, Bluesky, Substack, Medium, Discord,
+  Spotify, SoundCloud and Academia.edu. The LinkedIn mark is Font Awesome
+  Free (CC BY 4.0): when a LinkedIn profile is set, the footer's legal line
+  carries the credit.
+
+### Changed
+
+- **Captions** set like a journal's: "FIGURE 1" label, the caption at the
+  picture's width under a hairline, the credit on its own line in small
+  capitals (`bismika_caption_credits()`).
+- **Author and source notes**: the 31 `<div class="author">` notes and one
+  italic writer line become a source line under the title or an author
+  note after the text, labelled Source, About the author, First published
+  or Note (`bismika_author_notes()`).
+
+### Fixed
+
+- "al Faruqi on Christian Ethics" shows its writer, Mohd Elfie Nieshaem
+  Juferi, instead of the publishing account.
+
+### Security
+
+- Uploads from readers: two types only through `wp_handle_upload()`, a
+  content check for scripts and macros, a size cap, random names, a folder
+  that refuses web access, downloads only with a nonce and the capability
+  to edit the message, and deletion with the message.
+
+---
+
 ## [3.0.14] - CONTRIBUTE and CONTACT in the masthead - 2026-11-22
 
 ### Added

@@ -655,3 +655,6 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	.bismika-card .bismika-byline__author,
 	.bismika-card .bismika-meta-author { white-space: normal; text-overflow: clip; overflow: visible; }
 }
+
+/* Parts that exist only on paper (inc/print.php, assets/js/print.js; 3.0.15). */
+@media screen { .bismika-print-only { display: none !important; } }

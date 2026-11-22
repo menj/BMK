@@ -546,3 +546,187 @@ function bismika_tidy_rm_sitemap( $html ) {
 add_filter( 'do_shortcode_tag', static function ( $out, $tag ) {
 	return in_array( $tag, array( 'rank_math_html_sitemap', 'wpseo_html_sitemap', 'bismika_sitemap' ), true ) ? bismika_tidy_rm_sitemap( $out ) : $out;
 }, 20, 2 );
+
+/**
+ * Captions set like a journal's (3.0.15): the credit ("Photo by …",
+ * "Source: …", "Courtesy of …") is split from the caption so it can be set
+ * on its own line in small capitals (assets/css/single.css). Works on block
+ * captions and on the classic [caption] markup.
+ *
+ * @param string $html Article HTML.
+ * @return string
+ */
+function bismika_caption_credits( $html ) {
+	if ( false === stripos( (string) $html, 'caption' ) ) {
+		return $html;
+	}
+	$credit = '~(?<=^|[\s>(.;:,\x{2014}\x{2013}|-])((?:Photo(?:graph)?|Image|Picture|Illustration|Map|Painting|Engraving|Drawing)(?:\s+by\b|\s*:)|Source\s*:|Credit\s*:|Courtesy(?:\s+of)?\b|Public domain\b|CC\s+BY\b)~iu';
+	return preg_replace_callback(
+		'~(<(figcaption|p|dd)\b[^>]*class="[^"]*(?:wp-element-caption|wp-caption-text|gallery-caption)[^"]*"[^>]*>|<figcaption\b[^>]*>)(.*?)(</\2>|</figcaption>)~is',
+		static function ( $m ) use ( $credit ) {
+			$inner = $m[3];
+			if ( false !== strpos( $inner, 'bismika-fig__credit' ) ) {
+				return $m[0];
+			}
+			if ( preg_match( $credit, $inner, $c, PREG_OFFSET_CAPTURE ) ) {
+				$at = $c[1][1];
+			} elseif ( preg_match( '~\b(CC0|CC[ -]BY(?:-[A-Z]{2})*|Public domain|PD-[A-Za-z]+)\b~u', wp_strip_all_tags( $inner ) ) && preg_match( '~\b(CC0|CC[ -]BY|Public domain|PD-)~u', $inner, $l, PREG_OFFSET_CAPTURE ) ) {
+				/* A licence with no "Photo by": the credit is the sentence that carries it. */
+				$head = substr( $inner, 0, $l[1][1] );
+				$dot  = max( strrpos( $head, '. ' ), strrpos( $head, '.<' ) );
+				$at   = false === $dot || 0 === $dot ? 0 : $dot + 1;
+				while ( $at < strlen( $inner ) && ' ' === $inner[ $at ] ) {
+					$at++;
+				}
+			} else {
+				return $m[0];
+			}
+			$before = substr( $inner, 0, $at );
+			/* Never split inside a tag or a link. */
+			if ( substr_count( $before, '<' ) !== substr_count( $before, '>' ) || preg_match_all( '~<a\b~i', $before ) !== preg_match_all( '~</a>~i', $before ) ) {
+				return $m[0];
+			}
+			$text = rtrim( $before, " \t\n\x0B\xC2\xA0|-—–(;,:" );
+			$text = preg_replace( '~\(\s*$~', '', $text );
+			$cred = rtrim( substr( $inner, $at ), ' )' );
+			$out  = ( '' !== trim( wp_strip_all_tags( $text ) ) ? '<span class="bismika-fig__text">' . $text . '</span>' : '' ) . '<span class="bismika-fig__credit">' . $cred . '</span>';
+			return $m[1] . $out . $m[4];
+		},
+		(string) $html
+	);
+}
+add_filter( 'the_content', 'bismika_caption_credits', 30 ); // After do_shortcode (11) builds the classic captions.
+
+/**
+ * Notes about the writer and the source, set like a journal's (3.0.15).
+ *
+ * Older articles carry them in <div class="author"> (31 articles) or, once,
+ * as an italic line after the closing mark. At the top of an article such a
+ * note says where the piece comes from (a source note under the title); at
+ * the end it says who wrote it or where it first appeared (an author note).
+ * Each becomes an <aside> with a small-capitals label; the styles are in
+ * assets/css/single.css and print.css. Nothing is stored: it is drawn so.
+ *
+ * @param string $html Article HTML, before shortcodes and paragraphs (priority 8).
+ * @return string
+ */
+function bismika_author_notes( $html ) {
+	$html = (string) $html;
+	if ( false === stripos( $html, 'class="author' ) && false === strpos( $html, '[closing_mark]' ) ) {
+		return $html;
+	}
+	$label = static function ( $text, $top ) {
+		$t = wp_strip_all_tags( $text );
+		if ( $top && preg_match( '~\b(pp?\.\s*\d|vol\.\s*\d|ISBN|the muslim world|journal of)~i', $t ) ) {
+			return __( 'Source', 'bismika' );
+		}
+		if ( preg_match( '~\b(this is the text|speech|delivered|presented (?:this|the|a) (?:paper|lecture|talk)|address(?:ed)? (?:to|at|delivered))\b~i', $t ) ) {
+			return __( 'Note', 'bismika' );
+		}
+		if ( preg_match( '~\b(first published|originally published|was published|published (?:in|at|on)|reproduced from|reprinted|taken from|excerpt(?:ed)? from|chapter \d|journal of|based on|the muslim world|islamic studies|review of)\b~i', $t ) || preg_match( '~\b(pp?\.\s*\d|vol\.\s*\d|ISBN)|\bin:\s~i', $t ) ) {
+			return $top ? __( 'Source', 'bismika' ) : __( 'First published', 'bismika' );
+		}
+		return __( 'About the author', 'bismika' );
+	};
+	$aside = static function ( $inner, $top ) use ( $label ) {
+		$kind = $top ? 'source' : 'author';
+		return "\n\n" . '<aside class="bismika-note-card bismika-note-card--' . $kind . '"><div class="bismika-note-card__label">' . esc_html( $label( $inner, $top ) ) . '</div><div class="bismika-note-card__text">' . trim( $inner ) . '</div></aside>' . "\n\n";
+	};
+	$html = preg_replace_callback(
+		'~<div\b[^>]*class="(?:[^"]*\s)?author(?:\s[^"]*)?"[^>]*>(.*?)</div>~is',
+		static function ( $m ) use ( $html, $aside ) {
+			$at     = strpos( $html, $m[0] );
+			$before = trim( preg_replace( '~\[[^\]]+\]~', '', wp_strip_all_tags( substr( $html, 0, (int) $at ) ) ) );
+			return $aside( $m[1], mb_strlen( $before ) < 40 );
+		},
+		$html
+	);
+	/* An italic line about the writer straight after the closing mark. */
+	$html = preg_replace_callback(
+		'~(\[closing_mark\]\s*(?:</p>)?\s*)(?:<p>\s*)?<(em|i)>\s*((?:The author|The writer|This (?:article|paper|essay|speech)|First published|Originally published|Reproduced|[A-Z][\w.\'’-]+(?:\s+[A-Z][\w.\'’-]+){0,4}\s+(?:is|was)\s+(?:a|an|the)\b)[^<]{10,600})</\2>\s*(?:</p>)?~u',
+		static function ( $m ) use ( $aside ) {
+			return $m[1] . $aside( $m[3], false );
+		},
+		$html
+	);
+	return $html;
+}
+add_filter( 'the_content', 'bismika_author_notes', 8 );
+
+/**
+ * How a featured picture sits in the theme's frames (3.0.15). An attachment
+ * may carry _bismika_frame: fit ("cover" or "contain"), position (CSS
+ * object-position, such as "50% 100%") and background (a hex colour shown
+ * around a contained picture). A portrait on a flat background, for
+ * instance, is shown whole and centred in the wide frames instead of being
+ * cut. Set by Site Setup from inc/data/featured.json.
+ *
+ * @param array $f Raw frame.
+ * @return array Clean frame, or empty.
+ */
+function bismika_frame_clean( $f ) {
+	$f   = (array) $f;
+	$out = array();
+	if ( isset( $f['fit'] ) && in_array( $f['fit'], array( 'cover', 'contain' ), true ) ) {
+		$out['fit'] = $f['fit'];
+	}
+	if ( isset( $f['position'] ) && preg_match( '~^\d{1,3}% \d{1,3}%$~', (string) $f['position'] ) ) {
+		$out['position'] = (string) $f['position'];
+	}
+	if ( isset( $f['background'] ) && sanitize_hex_color( (string) $f['background'] ) ) {
+		$out['background'] = sanitize_hex_color( (string) $f['background'] );
+	}
+	return $out;
+}
+
+/** The inline style for an attachment's frame, or "". */
+function bismika_frame_style( $attachment_id ) {
+	$f = bismika_frame_clean( get_post_meta( (int) $attachment_id, '_bismika_frame', true ) );
+	$s = '';
+	if ( isset( $f['fit'] ) ) {
+		$s .= 'object-fit:' . $f['fit'] . ';';
+	}
+	if ( isset( $f['position'] ) ) {
+		$s .= 'object-position:' . $f['position'] . ';';
+	}
+	if ( isset( $f['background'] ) ) {
+		$s .= 'background-color:' . $f['background'] . ';';
+	}
+	return $s;
+}
+
+/* Featured pictures: the frame on the <img>; under the article's own picture, its caption. */
+add_filter( 'render_block_core/post-featured-image', static function ( $html, $block, $instance = null ) {
+	$post_id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : (int) get_the_ID();
+	$att     = $post_id ? (int) get_post_thumbnail_id( $post_id ) : 0;
+	if ( ! $att || '' === (string) $html ) {
+		return $html;
+	}
+	$style = bismika_frame_style( $att );
+	if ( '' !== $style ) {
+		$html = preg_replace_callback( '~<img\b([^>]*)>~i', static function ( $m ) use ( $style ) {
+			$a = $m[1];
+			if ( preg_match( '~\sstyle="([^"]*)"~i', $a ) ) {
+				$a = preg_replace( '~\sstyle="([^"]*)"~i', ' style="$1;' . esc_attr( $style ) . '"', $a, 1 );
+			} else {
+				$a .= ' style="' . esc_attr( $style ) . '"';
+			}
+			return '<img' . $a . '>';
+		}, $html );
+		$bg = bismika_frame_clean( get_post_meta( $att, '_bismika_frame', true ) );
+		if ( ! empty( $bg['background'] ) ) {
+			$html = preg_replace( '~^(<figure\b[^>]*?)(\sstyle="([^"]*)")?>~i', '$1 style="$3;background-color:' . esc_attr( $bg['background'] ) . '">', $html, 1 );
+		}
+	}
+	$class = (string) ( $block['attrs']['className'] ?? '' );
+	if ( false !== strpos( $class, 'bismika-article__image' ) && is_singular() && $post_id === get_queried_object_id() ) {
+		$caption = trim( (string) wp_get_attachment_caption( $att ) );
+		if ( '' !== $caption ) {
+			/* After the frame, which has a fixed shape: a caption inside it would be cut. */
+			$cap  = bismika_caption_credits( '<figcaption class="wp-element-caption">' . wp_kses_post( $caption ) . '</figcaption>' );
+			$cap  = preg_replace( '~^<figcaption class="wp-element-caption">(.*)</figcaption>$~s', '<p class="bismika-article__caption">$1</p>', $cap );
+			$html = $html . $cap;
+		}
+	}
+	return $html;
+}, 10, 3 );
