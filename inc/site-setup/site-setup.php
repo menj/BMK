@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '22';
+const BISMIKA_SETUP_VERSION = '23';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -38,7 +38,8 @@ const BISMIKA_SETUP_ADDED = array(
 	'18' => array( 'contact_pages', 'articles', 'writers', 'category_base', 'redirects' ),
 	'19' => array( 'articles', 'writers', 'category_base', 'redirects' ),
 	'20' => array( 'articles', 'writers', 'category_base', 'redirects' ),
-	'21' => array( 'category_base', 'redirects' ),
+	'21' => array( 'category_base', 'redirects', 'articles', 'writers' ),
+	'22' => array( 'articles', 'writers' ),
 	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects', 'category_base' ),
 );
 
