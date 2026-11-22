@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,13 +39,27 @@ Every page is built from core blocks:
   as pictures; images in WebP and AVIF.
 * A schema.org graph on every page, merged into Rank Math's.
 * Branded error and maintenance pages, and a security scan with alerts.
+* Footnotes, an abstract box, writers' names, a contact form with
+  Messages, a Videos section and response indexes, built in.
+* Pictures that open full size, with captions and a description for every
+  image.
+* Wikipedia previews on links and on words marked in the editor.
+* Translations told to search engines (hreflang), unlisted articles,
+  cookie consent with the shared consent interface, and a private sign-in
+  address, built in; the separate plugins for these are taken over.
+* The Sitemap page drawn as an index of Rank Math's HTML sitemap, and a
+  glossary of the terms of the debate at /glossary/.
+* Answers to two WordPress core advisories (pingback SSRF, sign-up keys).
 
 == Installation ==
 
 1. Install and keep Twenty Twenty-Five (the parent theme).
-2. Upload BMK-3.0.2.zip in Appearance, Themes, Add New, and activate it.
-   When replacing 2.x, choose "Replace current with uploaded".
-3. Visit the Dashboard as an administrator. Site Setup runs once.
+2. Upload a zip whose folder is BMK in Appearance, Themes, Add New, and
+   choose "Replace current with uploaded". GitHub's "Download ZIP" unpacks
+   to BMK-main: rename that folder to BMK and zip it again, or WordPress
+   installs it as a second theme and the live site does not change.
+3. Visit the Dashboard as an administrator. Site Setup runs the new steps
+   once.
 4. Review Appearance, Site Setup and Appearance, Theme Options.
 
 See docs/upgrading.md before upgrading from 2.x.
@@ -61,8 +75,13 @@ Appearance, Theme Options:
 * Colours & Type: colour scheme, custom colours, text sizes.
 * Social: profile links (footer icons and the Never Miss a Response band).
 * Articles: Latest Articles, the "Next in" panel, comment policy and note,
-  text alignment, table of contents, closing mark.
+  text alignment, table of contents, drop cap, abstract box, pictures,
+  Wikipedia previews, closing mark, and the list of unlisted articles.
+* Authors: writers' names and bylines.
+* Footnotes: numbers, the list of notes, previews.
 * Citations: the citation box, styles, export files, search engine tags.
+* Videos: the Videos section and the home page row.
+* Contact: the contact form, Akismet and kept messages.
 * Ads: master switch, publisher ID, one ad unit per slot.
 * Notice Pages: error pages, maintenance mode and their wording.
 * Languages: translations of articles told to search engines (hreflang),
@@ -113,6 +132,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.3 =
+Security release. If the site is still on 3.0.1, this also carries everything in 3.0.2: back up first and see docs/upgrading.md. Additional head code in Theme Options can now be changed only by administrators allowed to post unfiltered HTML.
 
 = 3.0.2 =
 Back up first. Site Setup shortens 35 long addresses (each with a 301 through Rank Math), publishes "al Faruqi on Christian Ethics", and takes over from separate plugins for hreflang, unlisting, consent and a hidden sign-in page if they are installed (bookmark your sign-in address first). Undo reverses it all. See docs/upgrading.md.
@@ -186,6 +208,16 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.3 =
+* Security: Additional head code (Theme Options, Advanced) can be changed only by users with the unfiltered_html capability; others see it read-only.
+* Security: pages send Content-Security-Policy frame-ancestors 'self', so other sites cannot frame them (clickjacking); embed views stay frameable.
+* Changed: the notice-page builder's loopback request follows WordPress's https_local_ssl_verify setting instead of always skipping certificate checks.
+
+= 3.0.2 =
+* Translations (hreflang), unlisted articles, cookie consent and a private sign-in address built in; the separate plugins are detected and their settings taken over.
+* Hardening for CVE-2022-3590 (pingback SSRF) and CVE-2017-14990 (sign-up activation keys).
+* 35 long addresses shortened with 301s through Rank Math; Rank Math's HTML sitemap redrawn in the theme's design; a 45-term Glossary; "al Faruqi on Christian Ethics".
 
 = 3.0.1 =
 * Content seed: the site's articles, pages, subjects, tags, image records, comments and menus as JSON; Site Setup imports only what the site lacks, then removes the seed.

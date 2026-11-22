@@ -553,7 +553,11 @@ add_action( 'admin_init', function () {
 	$changed = array();
 	foreach ( bismika_option_fields() as $key => $field ) {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by type below.
-		$raw   = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : null;
+		$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : null;
+		/* Script fields run on every page: only users trusted with unfiltered HTML may change them. */
+		if ( 'code' === $field[2] && ! current_user_can( 'unfiltered_html' ) ) {
+			continue;
+		}
 		$value = bismika_sanitize_field( $field, $raw );
 		if ( get_theme_mod( $key, $field[4] ) !== $value ) {
 			$changed[] = $key;
@@ -595,7 +599,10 @@ function bismika_render_field( $key, array $field ) {
 			break;
 		case 'textarea':
 		case 'code':
-			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><textarea id="' . $id . '" name="' . $id . '" rows="' . ( 'code' === $type ? 6 : 3 ) . '"' . ( 'code' === $type ? ' class="ba-code" spellcheck="false"' : '' ) . '>' . esc_textarea( (string) $value ) . '</textarea>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><textarea id="' . $id . '" name="' . $id . '" rows="' . ( 'code' === $type ? 6 : 3 ) . '"' . ( 'code' === $type ? ' class="ba-code" spellcheck="false"' . ( current_user_can( 'unfiltered_html' ) ? '' : ' readonly' ) : '' ) . '>' . esc_textarea( (string) $value ) . '</textarea>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			if ( 'code' === $type && ! current_user_can( 'unfiltered_html' ) ) {
+				echo '<p class="description">' . esc_html__( 'Only an administrator allowed to post unfiltered HTML can change this.', 'bismika' ) . '</p>';
+			}
 			break;
 		case 'number':
 			$range = $args ? $args : array( 0, 9999 );

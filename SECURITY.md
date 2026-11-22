@@ -84,6 +84,44 @@ for its own drop-ins by hash (`wps_vouched_drop_ins`), so the Shield never
 quarantines them. The Shield's critical and high findings show in the theme's
 banner in turn.
 
+## Hardening (3.0.3)
+
+- **Head code needs unfiltered HTML.** Theme Options, Advanced, "Additional
+  `<head>` code" runs on every page, so only users with the `unfiltered_html`
+  capability can change it. On a multisite network, or with
+  `DISALLOW_UNFILTERED_HTML`, other administrators see it read-only.
+- **Framing.** Front-end pages send `Content-Security-Policy:
+  frame-ancestors 'self'` unless a server, CDN or plugin already sends a
+  Content-Security-Policy. WordPress's `/embed/` views stay frameable so
+  posts can still be embedded elsewhere. Turn it off with the
+  `bismika_security_headers` filter.
+- **Loopback certificate checks.** The notice-page builder fetches the
+  site's own pages with the same certificate setting WordPress uses for
+  its loopback requests (`https_local_ssl_verify`).
+
+Set these at the server or CDN, not in the theme: `Strict-Transport-Security`,
+a full Content-Security-Policy, hiding the `Server` and `X-Powered-By`
+versions, turning off directory listing (`Options -Indexes`), and blocking
+PHP execution in `wp-content/uploads`.
+
+## Hardening (3.0.2)
+
+- **CVE-2022-3590** (unauthenticated blind SSRF through pingbacks):
+  `inc/hardening.php` removes the pingback methods from XML-RPC, answers
+  `xmlrpc.php` and `wp-trackback.php` with 403 unless Jetpack needs XML-RPC
+  (or `define( 'BISMIKA_KEEP_XMLRPC', true );`), sends no X-Pingback header,
+  and the site neither sends nor takes pings.
+- **CVE-2017-14990** (activation keys kept as plain text in `wp_signups`):
+  used keys are cleared and sign-ups never activated are deleted after two
+  days, once a day. Sites without the table are not affected.
+- **Private sign-in address** (Theme Options, Sign-in): the sign-in screen
+  answers only at the address chosen; `wp-login.php` answers 404 and
+  visitors who open `/wp-admin/` are sent away. Add
+  `define( 'BISMIKA_SIGNIN_OFF', true );` to wp-config.php if the address
+  is lost.
+
+Site Health shows each of these.
+
 ## Recovering an infected site
 
 Work in this order. Replacing core files while the dropper is still on the

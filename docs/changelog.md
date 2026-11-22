@@ -6,6 +6,31 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.3] - Security audit - 2026-11-22
+
+### Security
+
+- Theme Options: the "Additional `<head>` code" field is saved only for
+  users with `unfiltered_html`, closing a path from `edit_theme_options` to
+  site-wide script on multisite or where unfiltered HTML is disallowed;
+  others see the field read-only (`inc/theme-options.php`).
+- Front-end pages send `Content-Security-Policy: frame-ancestors 'self'`
+  against clickjacking; embed views are left frameable, and an existing
+  upstream policy is never overridden (`inc/security-headers.php`).
+
+### Changed
+
+- The notice-page builder's loopback fetch follows
+  `https_local_ssl_verify` instead of always turning off certificate
+  checks (`inc/notices/notices.php`).
+
+### Compatibility
+
+- No data or Site Setup changes. Single-site administrators are unaffected
+  by the head-code rule.
+
+---
+
 ## [3.0.2] - Translations, unlisted articles, cookie consent, private sign-in, shorter addresses - 2026-11-22
 
 ### Added
