@@ -68,6 +68,13 @@ function bismika_enqueue_assets() {
 	wp_add_inline_style( 'bismika-base', ':root{--bm-contribute:' . ( $contribute ? $contribute : '#2e7d32' ) . ';--bm-contact:' . ( $contact ? $contact : '#1565c0' ) . '}' );
 
 	wp_enqueue_script( 'bismika-theme', BISMIKA_URI . '/assets/js/theme.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	/* Parallax on the large pictures (3.0.16; Theme Options, General, Motion). */
+	$depth = array( 'strong' => 0.16, 'gentle' => 0.08 );
+	$level = (string) bismika_opt( 'bismika_parallax' );
+	if ( isset( $depth[ $level ] ) && ( is_front_page() || is_singular() || is_archive() ) ) {
+		wp_enqueue_script( 'bismika-parallax', BISMIKA_URI . '/assets/js/parallax.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_localize_script( 'bismika-parallax', 'bismikaParallax', array( 'strength' => $depth[ $level ] ) );
+	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

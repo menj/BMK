@@ -6,6 +6,74 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.16] - Card excerpts and dates, headline hover, parallax - 2026-11-22
+
+### Added
+
+- **Parallax** on the large pictures (`assets/js/parallax.js`): the
+  Opinions feature photo, each article's own picture and cover pictures
+  move more slowly than the page as it scrolls. Theme Options, General,
+  Motion (`bismika_parallax`: strong, the default; gentle; off). Half as
+  strong on phones; a picture shown whole on a flat background stays
+  still; nothing moves under `prefers-reduced-motion`.
+
+### Fixed
+
+- The four debate articles ("Can God Die?", "Paul, Jesus And Meat
+  Sacrificed To Idols", "Haman In The Qur'an", "Did Abraham Call God
+  \"Father\"?") name their writer, Mohd Elfie Nieshaem Juferi, instead of the
+  publishing account (`inc/data/writers.json`; Site Setup version 18).
+
+### Changed
+
+- **Card excerpts** are at most 150 characters, cut at a whole word, and
+  end with a quiet "Read on →" link counted in the 150
+  (the `render_block_core/post-excerpt` filter in inc/content-fixes.php; Theme Options,
+  Homepage, `bismika_excerpt_chars`, 80 to 150). The summary under an
+  article's own title is left whole.
+- **Dates on cards**: every card's foot line shows the publication date
+  beside the reading time ("22 Nov 2026 · 10 min read"); archive cards and
+  Editor's Picks too.
+- **The home page tells a story** (templates/front-page.html): the voice
+  (Opinions), the work (Polemics), the proof (Editor's Picks), the life
+  (The Latest), the range (Trending topics and the Topic Index), another
+  voice (Watch), the way in and the invitation (Start Here and the
+  editor card), the follow (Never Miss a Response). The ads sit after The
+  Latest and after Watch, clear of the opening run. No article shows twice
+  on the page. Site Setup version 18 sets aside any Site Editor copy of the
+  home template so the new order applies.
+- **Editor's Picks is dynamic** (`bismika_picks_ids()` in inc/blocks.php):
+  drawn from the sticky posts and the Start here articles (about 30 on
+  the live site), shuffled on each visit, never repeating an article shown
+  elsewhere on the page; the Start Here paths and the Topic Index take part
+  in the same no-repeat rule. Theme Options, Homepage: `bismika_picks_pool`
+  (sticky and Start here, or sticky only) and `bismika_picks_order`
+  (random, or newest first).
+- **The footer bar carries all three buttons**: DONATE, CONTRIBUTE and
+  CONTACT in the masthead's colours, from one shared list
+  (`bismika_action_links()`), so the two never differ.
+- **Titles hover, subtitles do not** (base.css): on every card, row, list
+  and pick, hovering a "Title: Subtitle" link colours and underlines the
+  title only; the subtitle keeps its colour and takes no underline.
+- **The Opinions feature headline** on hover: no underline; a gold rule
+  draws in under the title (the subtitle stays as it is), the picture
+  zooms a little, the shade deepens and the Read button lights.
+
+- "Muslims Are Not Leaving Islam" leads with a photograph of a vast
+  congregation in prostration (Kafeel Ahmed / Pexels) instead of one of
+  its own charts, which stay in the text (`inc/data/featured.json`; Site
+  Setup version 17 runs `featured` again).
+
+### Fixed
+
+- The caption under an article's own picture kept a zero side margin,
+  which overrode the article column's automatic centring: on screens wide
+  enough for the column to stop at its maximum width, the caption sat at
+  the far left while the picture stayed centred
+  (`.bismika-article__caption`, single.css).
+
+---
+
 ## [3.0.15] - Submissions, journal captions and notes, print - 2026-11-22
 
 ### Added

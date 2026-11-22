@@ -62,7 +62,7 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <!-- wp:paragraph --><p class="bismika-footer__copy"><?php echo wp_kses_post( bismika_opt( 'bismika_copyright' ) ); ?><?php if ( function_exists( 'bismika_consent_mode' ) && '' !== bismika_consent_mode() ) : ?> <span class="bismika-footer__sep" aria-hidden="true">·</span> <a class="bismika-consent-link" href="#cookie-settings" data-bismika-consent-open><?php esc_html_e( 'Cookie settings', 'bismika' ); ?></a><?php endif; ?><?php if ( $credit ) : ?> <span class="bismika-footer__sep" aria-hidden="true">·</span> <span class="bismika-footer__credit"><?php esc_html_e( 'LinkedIn icon: Font Awesome, CC BY 4.0', 'bismika' ); ?></span><?php endif; ?></p><!-- /wp:paragraph -->
 <!-- wp:html -->
 <div class="bismika-footer__actions">
-<?php if ( $donate ) : ?><a class="bismika-footer__donate" href="<?php echo esc_url( $donate ); ?>" rel="noopener"><?php esc_html_e( 'Donate', 'bismika' ); ?><?php echo bismika_icon( 'donate', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a><?php endif; ?>
+<?php foreach ( bismika_action_links() as $a ) : /* The masthead's three buttons (3.0.16). */ ?><a class="bismika-footer__donate bismika-footer__action bismika-footer__action--<?php echo esc_attr( $a[2] ); ?>" href="<?php echo esc_url( $a[1] ); ?>"<?php echo 'donate' === $a[2] ? ' rel="noopener"' : ''; ?>><?php echo esc_html( $a[0] ); ?><?php echo bismika_icon( $a[2], 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a><?php endforeach; ?>
 <a class="bismika-totop" href="#wp--skip-link--target"><span class="screen-reader-text"><?php esc_html_e( 'Back to top', 'bismika' ); ?></span><?php echo bismika_icon( 'up', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 </div>
 <!-- /wp:html -->

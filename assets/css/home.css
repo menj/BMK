@@ -79,6 +79,8 @@
 }
 .bismika-hero .wp-block-cover__image-background { transition: transform .8s ease; }
 .bismika-hero:hover .wp-block-cover__image-background { transform: scale(1.03); }
+.bismika-hero .wp-block-cover__image-background.bismika-parallax__img { transition: none; }
+.bismika-hero:hover .wp-block-cover__image-background.bismika-parallax__img { transform: translate3d(0, var(--bm-py, 0px), 0) scale(calc(var(--bm-ps, 1) + .03)); }
 .bismika-hero::before {
 	content: "";
 	position: absolute;
@@ -103,7 +105,35 @@
 .bismika-hero__pill a,
 .bismika-hero__pill a:hover { color: #fff !important; }
 .bismika-hero__title { color: #fff; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; }
-.bismika-hero__title a:hover { color: #fff; }
+/* The headline on hover (3.0.16): a gold rule draws in under the title,
+   the subtitle stays as it is, the picture zooms, the shade deepens and the
+   Read button lights; the whole card answers, not only the link. */
+.bismika-hero__title a,
+.bismika-hero__title a:hover,
+.bismika-hero__title a:focus { color: #fff; text-decoration: none !important; }
+.bismika-hero__title .bismika-title__main,
+.bismika-hero__title a:not(:has(.bismika-title__main)) {
+	padding-bottom: .06em;
+	background: linear-gradient(var(--bm-gold, #b8913a), var(--bm-gold, #b8913a)) 0 100% / 0 3px no-repeat;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	transition: background-size .5s cubic-bezier(.2, .7, .2, 1);
+}
+.bismika-hero:hover .bismika-title__main,
+.bismika-hero:focus-within .bismika-title__main,
+.bismika-hero:hover .bismika-hero__title a:not(:has(.bismika-title__main)),
+.bismika-hero:focus-within .bismika-hero__title a:not(:has(.bismika-title__main)) { background-size: 100% 3px; }
+.bismika-hero::before { transition: opacity .4s ease; }
+.bismika-hero:hover::before { opacity: .94; }
+.bismika-hero:hover .bismika-hero__read,
+.bismika-hero:focus-within .bismika-hero__read { background: #fff; color: var(--bm-navy); }
+.bismika-hero__title a:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 6px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+	.bismika-hero__title .bismika-title__main,
+	.bismika-hero__title a,
+	.bismika-hero .wp-block-cover__image-background { transition: none; }
+	.bismika-hero:hover .wp-block-cover__image-background { transform: none; }
+}
 .bismika-hero__excerpt p { margin: 0; max-width: 620px; color: rgba(255, 255, 255, .9); font-size: 19px; line-height: 1.5; }
 .bismika-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
 .bismika-hero__actions > * { margin: 0 !important; }

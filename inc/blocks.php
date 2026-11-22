@@ -46,6 +46,34 @@ function bismika_shown_ids( $add = null ) {
 	return $ids;
 }
 
+/**
+ * The articles Editor's Picks shows (3.0.16). The pool is the sticky posts,
+ * with (Theme Options, Homepage) the articles of the Start here tags; those
+ * already on the page are left out; the order is random on each visit or
+ * newest first.
+ *
+ * @param int $count How many.
+ * @return int[]
+ */
+function bismika_picks_ids( $count ) {
+	$pool = array_map( 'intval', (array) get_option( 'sticky_posts', array() ) );
+	if ( 'sticky' !== bismika_opt( 'bismika_picks_pool' ) ) {
+		$pool = array_merge( $pool, get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'tag' => 'start-muslims,start-christians', 'numberposts' => 60, 'fields' => 'ids', 'no_found_rows' => true, 'ignore_sticky_posts' => true ) ) );
+	}
+	$pool  = array_values( array_diff( array_unique( $pool ), bismika_shown_ids() ) );
+	$pool  = array_values( array_filter( $pool, static function ( $id ) {
+		return 'publish' === get_post_status( $id ) && 'post' === get_post_type( $id );
+	} ) );
+	if ( 'newest' === bismika_opt( 'bismika_picks_order' ) ) {
+		usort( $pool, static function ( $a, $b ) {
+			return strcmp( (string) get_post_field( 'post_date', $b ), (string) get_post_field( 'post_date', $a ) );
+		} );
+	} else {
+		shuffle( $pool );
+	}
+	return array_slice( $pool, 0, $count );
+}
+
 add_filter( 'query_loop_block_query_vars', function ( $query, $block ) {
 	$ctx = isset( $block->context['query'] ) && is_array( $block->context['query'] ) ? $block->context['query'] : array();
 
@@ -65,6 +93,15 @@ add_filter( 'query_loop_block_query_vars', function ( $query, $block ) {
 	}
 	if ( ! empty( $ctx['bismikaTagSlug'] ) ) {
 		$query['tag'] = sanitize_title( $ctx['bismikaTagSlug'] );
+	}
+	/* Editor's Picks (3.0.16): drawn from a pool, shuffled on each visit. */
+	if ( ! empty( $ctx['bismikaPicks'] ) ) {
+		$ids = bismika_picks_ids( max( 1, (int) ( $query['posts_per_page'] ?? 6 ) ) );
+		bismika_shown_ids( $ids ); // Later sections (the Topic Index) leave them out.
+		$query['post__in']            = $ids ? $ids : array( 0 );
+		$query['orderby']             = 'post__in';
+		$query['ignore_sticky_posts'] = true;
+		unset( $query['offset'] );
 	}
 	if ( ! empty( $ctx['bismikaCollect'] ) ) {
 		$peek = get_posts( array_merge( $query, array( 'fields' => 'ids', 'no_found_rows' => true, 'suppress_filters' => false ) ) );
