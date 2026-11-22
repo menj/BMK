@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.18
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step. The share-bar chip is on by default; switch it off in Theme Options, General, Google preferred source.
+
 ## Upgrading to 3.0.17
 
 Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.

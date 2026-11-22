@@ -32,6 +32,7 @@
 	place-items: center;
 	width: 30px;
 	height: 30px;
+	box-sizing: border-box;
 	padding: 0;
 	border: 1px solid var(--bm-border);
 	border-radius: 50%;
