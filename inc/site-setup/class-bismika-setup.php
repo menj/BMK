@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1532,6 +1532,76 @@ class Bismika_Setup {
 	 * its settings as it loads, so the map appears from the next page view.
 	 * Journaled.
 	 */
+	/**
+	 * 3.0.15: writers named in inc/data/writers.json (slug => name) are set
+	 * in each article's Writer field, so the byline is the person, not the
+	 * account that published it. Journaled.
+	 */
+	private static function writers() {
+		$file = BISMIKA_DIR . '/inc/data/writers.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['writers'] ) || ! is_array( $data['writers'] ) ) {
+			return;
+		}
+		global $wpdb;
+		foreach ( $data['writers'] as $slug => $name ) {
+			$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
+			if ( ! $post ) {
+				$id   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$post = $id ? get_post( $id ) : null;
+			}
+			$name = sanitize_text_field( (string) $name );
+			if ( ! $post || '' === $name || get_post_meta( $post->ID, BISMIKA_AUTHOR_META, true ) === $name ) {
+				continue;
+			}
+			self::$journal->record_meta( $post->ID, BISMIKA_AUTHOR_META );
+			update_post_meta( $post->ID, BISMIKA_AUTHOR_META, $name );
+			self::row( 'Articles', __( 'Writer', 'bismika' ), sprintf( '%1$s: %2$s', get_the_title( $post ), $name ) );
+		}
+	}
+
+	/**
+	 * 3.0.15: the Contribute and Donate page gets the form that takes a
+	 * message or a submitted response ([contact_form mode="contribute"]),
+	 * under "Contributing Articles", and its pointer to the Contact page
+	 * now points to the form. A page that already has a form is left alone.
+	 * Journaled.
+	 */
+	private static function contribute_form() {
+		$page = get_page_by_path( 'contribute-and-donate', OBJECT, 'page' );
+		if ( ! $page ) {
+			self::row( 'Pages', __( 'Contribute and Donate', 'bismika' ), 'No page at /contribute-and-donate/: add [contact_form mode="contribute"] where readers should find it' );
+			return;
+		}
+		$content = (string) $page->post_content;
+		if ( has_shortcode( $content, 'contact_form' ) || false !== strpos( $content, 'wp:bismika/contact-form' ) ) {
+			self::row( 'Pages', __( 'Contribute and Donate', 'bismika' ), 'Already has a form; left as it is' );
+			return;
+		}
+		$blocks = false !== strpos( $content, '<!-- wp:' );
+		$form   = $blocks
+			? "\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Send us your response</h3>\n<!-- /wp:heading -->\n\n<!-- wp:shortcode -->\n[contact_form mode=\"contribute\"]\n<!-- /wp:shortcode -->\n\n"
+			: "\n\n<h3>Send us your response</h3>\n\n[contact_form mode=\"contribute\"]\n\n";
+		$new    = preg_replace( '~Details on how to submit articles are available\s*<a href="[^"]*">here</a>\.~i', 'Use the form below to send us your response as a PDF, a Word (.docx) file or a Google Docs link, or to write to the editor.', $content, 1 );
+		/* After the referencing guide, else before "Donations", else at the end. */
+		if ( preg_match( '~harvard_referencing\.pdf[^\n]*\n~i', $new, $m, PREG_OFFSET_CAPTURE ) ) {
+			$at = $m[0][1] + strlen( $m[0][0] );
+			if ( $blocks && false !== ( $end = strpos( $new, '<!-- /wp:', $at - 1 ) ) ) {
+				$at = strpos( $new, '-->', $end ) + 3;
+			}
+			$new = substr( $new, 0, $at ) . $form . ltrim( substr( $new, $at ) );
+		} elseif ( preg_match( '~<h3[^>]*>\s*Donations~i', $new, $m, PREG_OFFSET_CAPTURE ) ) {
+			$new = substr( $new, 0, $m[0][1] ) . ltrim( $form ) . substr( $new, $m[0][1] );
+		} else {
+			$new = rtrim( $new ) . $form;
+		}
+		self::$journal->record_post_raw( (int) $page->ID, array( 'post_content' ) );
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $page->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		clean_post_cache( (int) $page->ID );
+		self::row( 'Pages', __( 'Contribute and Donate', 'bismika' ), 'The form for messages and submitted responses (PDF, Word or Google Docs) is on the page, under Contributing Articles' );
+	}
+
 	private static function html_sitemap() {
 		if ( ! class_exists( '\RankMath\Helper' ) || ! \RankMath\Helper::is_module_active( 'sitemap', false ) ) {
 			self::row( 'Rank Math', __( 'HTML sitemap', 'bismika' ), 'Rank Math or its Sitemap module is off: the Sitemap page shows the theme’s own list until it is on' );

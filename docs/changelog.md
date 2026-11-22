@@ -6,6 +6,50 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.15] - Submissions, journal captions and notes, print - 2026-11-22
+
+### Added
+
+- **Submitted responses** on the Contribute and Donate page
+  (`inc/contact/submissions.php`, `assets/js/contact.js`): the form offers a
+  choice between writing to the editor and submitting a response as a PDF,
+  a Word (.docx) file or a Google Docs or Drive link, with a title and a
+  box confirming the work may be published under the sender's name. Kept
+  under Messages with a Download button and a Kind column; emailed with
+  the file attached (Theme Options, Contact). Site Setup step
+  `contribute_form` places it on the page.
+- **Print** (`inc/print.php`, `assets/js/print.js`, `assets/css/print.css`
+  rebuilt): a running head, the title block, two justified, hyphenated
+  columns (or one: Theme Options, Articles, Print), numbered figures,
+  quotations with a rule, notes in small type, the outside links numbered
+  and listed at the end, "Cite this article", page numbers. Pictures load
+  before printing.
+- Site Setup step `writers` (`inc/data/writers.json`).
+
+### Changed
+
+- **Captions** set like a journal's: "FIGURE 1" label, the caption at the
+  picture's width under a hairline, the credit on its own line in small
+  capitals (`bismika_caption_credits()`).
+- **Author and source notes**: the 31 `<div class="author">` notes and one
+  italic writer line become a source line under the title or an author
+  note after the text, labelled Source, About the author, First published
+  or Note (`bismika_author_notes()`).
+
+### Fixed
+
+- "al Faruqi on Christian Ethics" shows its writer, Mohd Elfie Nieshaem
+  Juferi, instead of the publishing account.
+
+### Security
+
+- Uploads from readers: two types only through `wp_handle_upload()`, a
+  content check for scripts and macros, a size cap, random names, a folder
+  that refuses web access, downloads only with a nonce and the capability
+  to edit the message, and deletion with the message.
+
+---
+
 ## [3.0.14] - CONTRIBUTE and CONTACT in the masthead - 2026-11-22
 
 ### Added

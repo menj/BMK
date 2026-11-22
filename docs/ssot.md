@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.14. This file records how the theme is built and the decisions
+Version 3.0.15. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -136,7 +136,7 @@ BMK/
                        authors-editor.js, footnotes.js, series.js, videos.js, lightbox.js,
                        wiki-preview.js, wiki-preview-editor.js, vendor/ (the Wikipedia Preview
                        library), consent.js, languages-admin.js, unlisted-admin.js,
-                       sitemap.js (3.0.2)
+                       sitemap.js (3.0.2), contact.js and print.js (3.0.15)
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
   assets/images/       bg-site.avif, logo-header.avif, logo-circle-white.webp, logo-circle-navy.webp,
@@ -295,7 +295,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "14"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "15"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -705,8 +705,8 @@ Contact (`bismika_contact_email`, `_topics`, `_thanks`, `_consent`,
 are off, so the live Contact page needs no edit.
 
 Posts back to its own page, then redirects (`?sent=1` or `?cf_error=`
-fields, long, links, consent, expired, busy, mail). No JavaScript, no
-uploads, plain-text email with Reply-To. Defences: honeypot `bm_website`
+fields, long, links, consent, expired, busy, mail). No JavaScript and no
+uploads in the message form (submissions with files: section 9zb), plain-text email with Reply-To. Defences: honeypot `bm_website`
 (bots are told it worked), HMAC-signed timestamp `bm_t` (refused under 4
 seconds or over a day; stands in for a nonce, which page caches would
 break), three messages per ten minutes per hashed address, at most three
@@ -1089,6 +1089,58 @@ names each image block's placeholder id (`"id":N`, `wp-image-N`); the step
 makes the attachment and replaces the id and the `/wp-content/uploads/`
 address. Each citation is its own core footnote: the first gives the full
 reference, later ones a short form, a repeat of the note before it "Ibid.".
+
+## 9zb. Submissions, captions, author notes, print (3.0.15)
+
+**Submitted responses** (`inc/contact/submissions.php`, `assets/js/contact.js`,
+contact.css). `[contact_form mode="contribute"]` (or the Contact Form block
+with `mode`) offers a choice: write to the editor, or submit a response
+(title, a PDF or .docx file or a Google Docs or Drive link, a few words,
+and a box confirming the work is the sender's and may be edited and
+published under their name). The choice switches the fields with CSS
+`:has()`; contact.js only checks the file's type and size before sending.
+The handler shares every defence of the message form (honeypot, signed
+timestamp, rate limit, Akismet). Files: `wp_handle_upload()` with only
+`application/pdf` and the .docx type; then by bytes (`%PDF-` and no
+`/JavaScript`, `/JS`, `/Launch`, `/RichMedia`, `/XFA`, `#xx` escapes undone;
+a .docx must be a zip with `word/document.xml` and no `vbaProject`,
+`activeX`, `.bin` part or `macroEnabled` type); capped by
+`bismika_contact_max_mb` and `wp_max_upload_size()`; saved as 32 random
+characters in `uploads/bismika-submissions/` (index.php, .htaccess deny,
+web.config deny). Meta on the message: `_bismika_msg_kind` (message, submit),
+`_bismika_msg_file` (file, name, type, size), `_bismika_msg_doc`. The editor
+downloads through `admin-post.php?action=bismika_msg_file` (nonce
+`bismika_msg_file_{id}`, `edit_post`), sent as an attachment with
+`nosniff` and a sandbox CSP. `before_delete_post` deletes the file; the
+daily clean-up does the same through it. Errors: `title`, `author`,
+`nothing`, `doc`, `size`, `type`, `unsafe`, `upload`. Options (Contact):
+`bismika_contact_files`, `bismika_contact_max_mb` (10), `bismika_contact_attach`.
+Site Setup step `contribute_form` puts the form on /contribute-and-donate/
+under "Contributing Articles" (left alone if a form is there).
+
+**Writers** (`inc/data/writers.json`, step `writers`): slug → name, set in
+the `guest-author` field. First entry: al Faruqi on Christian Ethics, Mohd
+Elfie Nieshaem Juferi.
+
+**Captions** (`bismika_caption_credits()` in inc/content-fixes.php, the_content
+30; single.css): a captioned picture is a numbered figure ("FIGURE 1"), the
+caption at the picture's width (`width: 0; min-width: 100%`), the credit
+("Photo by", "Source:", "Courtesy of", a CC or public-domain licence) split
+into `.bismika-fig__credit` in small capitals. Never split inside a tag or
+a link. Block-gallery pictures are left out of the numbering.
+
+**Author and source notes** (`bismika_author_notes()`, the_content 8):
+`<div class="author">` (31 articles) and an italic writer line after
+`[closing_mark]` become `<aside class="bismika-note-card --source|--author">`
+with a label: Source, About the author, First published or Note.
+
+**Print** (`inc/print.php`, `assets/js/print.js`, print.css): running head,
+title block, two justified columns (`bismika_print_columns`, Articles,
+Print: 2 or 1), numbered figures, notes in small type, the outside links
+numbered and listed at the end, "Cite this article"; page numbers and the
+site name in the page margins. `.bismika-print-only` is hidden on screen.
+
+Site Setup at 3.0.15 (version 15) runs `writers` and `contribute_form`.
 
 ## 9za. Security audit (3.0.3)
 

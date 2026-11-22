@@ -2,6 +2,29 @@
 
 ---
 
+## Upgrading to 3.0.15
+
+Upload as before (folder named `BMK`) and open the Dashboard as an
+administrator. Site Setup (version 15) sets the writer of "al Faruqi on
+Christian Ethics" and puts the submission form on the Contribute and
+Donate page.
+
+- **Nginx sites**: Apache, LiteSpeed and IIS read the guard files the theme
+  writes in `wp-content/uploads/bismika-submissions/`. Nginx does not; add
+  this to the site's server block and reload Nginx:
+
+  ```
+  location ^~ /wp-content/uploads/bismika-submissions/ { deny all; }
+  ```
+
+  The files have 32-character random names either way, and the editor
+  downloads them only from Messages.
+- **File size**: Theme Options, Contact, "Largest file" (10 MB). The form
+  never offers more than PHP's `upload_max_filesize` and `post_max_size`
+  allow; raise those with the host for larger files.
+- Clear any page cache. The Contribute and Donate page is sent with
+  no-cache headers, as the Contact page is.
+
 ## Upgrading to 3.0.14
 
 Upload as before (folder named `BMK`). No Site Setup steps. The masthead
