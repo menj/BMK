@@ -6,7 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.20] - Contact page and Privacy Policy follow the submission form - 2026-11-22
+## [3.0.21] - New article: Deuteronomy 22:28-29 - 2026-11-22
+
+### Added
+
+- **"Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?"** by
+  Mohd Elfie Nieshaem Juferi (`inc/data/articles/2026-11-deuteronomy-22.json`;
+  2,850 words, 31 notes). It answers the missionary reading of the verses as
+  seduction: the five cases of Deuteronomy 22:13–29, the Hebrew verbs
+  <em>tāpaś</em> and <em>ʿinnâ</em> (Brown, Driver and Briggs), Exodus
+  22:16–17, the Middle Assyrian Laws §§55–56, the Mishnah and Talmud on the
+  violator, and rape in Islamic law (Qur'an 4:19, 24:33; al-Bukhari 6949;
+  Malik's <em>Muwatta'</em>). Focus keyword "Deuteronomy 22:28-29", the
+  site's largest gap in the SEMrush analysis. Bible Commentary, The Bible;
+  photo: an open Torah scroll (cottonbro studio / Pexels). "Further reading"
+  links to it from four related articles.
+- Site Setup version 20 publishes it (steps `articles`, `writers`).
+
+ - Contact page and Privacy Policy follow the submission form - 2026-11-22
 
 ### Changed
 
