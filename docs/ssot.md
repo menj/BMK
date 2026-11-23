@@ -173,7 +173,7 @@ channel.
 | `render_block_core/post-template` | `bismika-archive-grid` carries the archive ad after card N |
 | `render_block_core/post-navigation-link` | style `is-style-panel` renders "Next in {subject}" with image |
 | `render_block_core/post-featured-image` | `has-fallback` shows the navy circle logo when an article has no image |
-| `render_block_core/post-date` | "Updated" falls back to the published date |
+| `render_block_core/group` | the article header's "Updated" cell shows only when the article changed on a later day than it was published (`bismika_was_updated()`, 3.0.3) |
 | `render_block_core/post-excerpt` | the article summary shows only a written excerpt |
 | `pre_get_avatar` | initials avatars in comments, no Gravatar requests |
 | `render_block_core/comment-author-name` | AUTHOR badge on the article author's comments |

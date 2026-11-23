@@ -33,6 +33,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **"Updated" repeating the published date** (`inc/blocks.php`): the
+  article header showed both "Published" and "Updated" with the same date.
+  The Updated cell now appears only when the article changed on a later
+  day than it was published, as in the sister themes.
 - **Site Setup on a site two versions behind**: the steps of 3.0.2
   (`featured`) and 3.0.3 are in the lists for every earlier setup version,
   so a site that skips a release still runs them.
