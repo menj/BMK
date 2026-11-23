@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.35
+Stable tag: 3.0.36
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,8 +50,7 @@ Every page is built from core blocks:
 * The Sitemap page drawn as an index of Rank Math's HTML sitemap, and a
   glossary of the terms of the debate at /glossary/, linked in the footer.
 * Bible quotations in the theme's articles from the English Standard
-  Version, each reference linked to its verse at The Bible Exposed
-  (thebible.exposed).
+  Version, each reference linked to its verse.
 * Salutations as their Arabic ligatures (ﷺ and the others), a photograph
   for every article, and subject guides at /responses/.
 * An "Add as a preferred source" invitation for Google, in the theme's
@@ -146,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.36 =
+Site Setup rewords the source line of the Bible quotations in eight articles. Clear the page cache.
 
 = 3.0.35 =
 Documentation only; nothing changes on the site.
@@ -283,6 +285,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.36 =
+* Changed: the theme's articles name the Bible translation only, not the site their verse links lead to; Site Setup updates the copies already on the site.
+
 = 3.0.35 =
 * Changed: the theme's documentation is brought up to date (readme, changelog, upgrade notes, architecture notes, security notes). No code changes.
 
@@ -324,10 +329,10 @@ See docs/changelog.md for the full version history.
 * Fixed: the article header shows "Updated" only when the article changed on a later day than it was published.
 
 = 3.0.25 =
-* Changed: the theme's own articles quote the English Standard Version and link every Bible reference to its verse at The Bible Exposed (thebible.exposed); Site Setup updates the copies already on the site.
+* Changed: the theme's own articles quote the English Standard Version and link every Bible reference to its verse; Site Setup updates the copies already on the site.
 
 = 3.0.24 =
-* Added: a new article, "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?", with its Bible references linked to The Bible Exposed.
+* Added: a new article, "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?", with its Bible references linked to their verses.
 
 = 3.0.23 =
 * Fixed: subject pages (/christianity/, /bible/bible-commentary/ and the rest) no longer loop between two redirects.

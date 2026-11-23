@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.36
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 30 rewords the source line of the Bible quotations in the theme's eight articles; the verse links stay), and clear any page cache.
+
 ## Upgrading to 3.0.35
 
 Documentation only. Upload as before if you keep the theme's files in step; nothing changes on the site.
@@ -65,7 +69,7 @@ Undo in Appearance, Site Setup reverses all four.
 
 ## Upgrading to 3.0.25
 
-Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 24 moves the Bible quotations in seven of the theme's articles to the ESV and links each reference to its verse at thebible.exposed), and clear any page cache.
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 24 moves the Bible quotations in seven of the theme's articles to the ESV and links each reference to its verse), and clear any page cache.
 
 - Only the exact KJV passages the theme published are replaced; anything you changed in those articles stays. Undo in Site Setup restores the previous text.
 

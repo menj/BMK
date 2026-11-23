@@ -1953,9 +1953,10 @@ class Bismika_Setup {
 
 	/**
 	 * 3.0.25: Bible quotations in the theme's own articles move from the
-	 * King James Version to the English Standard Version as printed at The
-	 * Bible Exposed, and each reference in their notes and quotation credits
-	 * links to its verse there (inc/site-setup/bible-esv.php).
+	 * King James Version to the English Standard Version, and each
+	 * reference in their notes and quotation credits links to its verse
+	 * (inc/site-setup/bible-esv.php). 3.0.36: inc/data/bible-esv-2.json
+	 * takes out the lines that named the site the links lead to.
 	 *
 	 * inc/data/bible-esv.json lists, for each article, the exact passages to
 	 * replace; each is replaced only where it is found, so an article edited
@@ -1964,64 +1965,73 @@ class Bismika_Setup {
 	 * journaled.
 	 */
 	private static function bible_esv() {
-		$file = BISMIKA_DIR . '/inc/data/bible-esv.json';
-		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
-		if ( empty( $data['posts'] ) || ! function_exists( 'bismika_bible_link_refs' ) ) {
+		if ( ! function_exists( 'bismika_bible_link_refs' ) ) {
 			return;
 		}
+		/*
+		 * 3.0.36: every inc/data/bible-esv*.json, in name order. Articles done
+		 * by bible-esv.json are listed by slug; those done by a later file as
+		 * "file:slug", so each file runs once per article.
+		 */
+		$batches = glob( BISMIKA_DIR . '/inc/data/bible-esv*.json' ) ?: array();
+		sort( $batches );
 		global $wpdb;
 		$done = (array) get_option( 'bismika_bible_esv_applied', array() );
 		self::$journal->record_option( 'bismika_bible_esv_applied' );
 		$changed = array();
-		foreach ( $data['posts'] as $slug => $pairs ) {
-			if ( in_array( $slug, $done, true ) ) {
-				continue;
-			}
-			$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
-			if ( ! $post ) {
-				$id   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-				$post = $id ? get_post( $id ) : null;
-			}
-			if ( ! $post || 'publish' !== $post->post_status ) {
-				continue; // Not on the site yet: tried again on a later run.
-			}
-			$content = (string) $post->post_content;
-			$raw     = (string) get_post_meta( $post->ID, 'footnotes', true );
-			$notes   = '' !== $raw ? json_decode( $raw, true ) : array();
-			$notes   = is_array( $notes ) ? $notes : array();
-			foreach ( (array) $pairs as $pair ) {
-				if ( ! is_array( $pair ) || 2 !== count( $pair ) ) {
+		foreach ( $batches as $file ) {
+			$data   = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$prefix = 'bible-esv' === basename( $file, '.json' ) ? '' : basename( $file, '.json' ) . ':';
+			foreach ( (array) ( $data['posts'] ?? array() ) as $slug => $pairs ) {
+				if ( in_array( $prefix . $slug, $done, true ) ) {
 					continue;
 				}
-				$content = str_replace( (string) $pair[0], (string) $pair[1], $content );
-				foreach ( $notes as $k => $n ) {
-					if ( isset( $n['content'] ) ) {
-						$notes[ $k ]['content'] = str_replace( (string) $pair[0], (string) $pair[1], (string) $n['content'] );
+				$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
+				if ( ! $post ) {
+					$id   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					$post = $id ? get_post( $id ) : null;
+				}
+				if ( ! $post || 'publish' !== $post->post_status ) {
+					continue; // Not on the site yet: tried again on a later run.
+				}
+				$content = (string) $post->post_content;
+				$raw     = (string) get_post_meta( $post->ID, 'footnotes', true );
+				$notes   = '' !== $raw ? json_decode( $raw, true ) : array();
+				$notes   = is_array( $notes ) ? $notes : array();
+				foreach ( (array) $pairs as $pair ) {
+					if ( ! is_array( $pair ) || 2 !== count( $pair ) ) {
+						continue;
+					}
+					$content = str_replace( (string) $pair[0], (string) $pair[1], $content );
+					foreach ( $notes as $k => $n ) {
+						if ( isset( $n['content'] ) ) {
+							$notes[ $k ]['content'] = str_replace( (string) $pair[0], (string) $pair[1], (string) $n['content'] );
+						}
 					}
 				}
-			}
-			$content = bismika_bible_link_cites( $content );
-			foreach ( $notes as $k => $n ) {
-				if ( isset( $n['content'] ) ) {
-					$notes[ $k ]['content'] = bismika_bible_link_refs( (string) $n['content'] );
+				$content = bismika_bible_link_cites( $content );
+				foreach ( $notes as $k => $n ) {
+					if ( isset( $n['content'] ) ) {
+						$notes[ $k ]['content'] = bismika_bible_link_refs( (string) $n['content'] );
+					}
 				}
-			}
-			$new_notes = $notes ? wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : $raw;
-			if ( $content !== (string) $post->post_content || ( $notes && json_decode( $raw, true ) !== $notes ) ) {
-				self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
-				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-				if ( $notes && json_decode( $raw, true ) !== $notes ) {
-					self::$journal->record_meta( (int) $post->ID, 'footnotes' );
-					update_post_meta( (int) $post->ID, 'footnotes', wp_slash( $new_notes ) );
+				$new_notes = $notes ? wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : $raw;
+				if ( $content !== (string) $post->post_content || ( $notes && json_decode( $raw, true ) !== $notes ) ) {
+					self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					if ( $notes && json_decode( $raw, true ) !== $notes ) {
+						self::$journal->record_meta( (int) $post->ID, 'footnotes' );
+						update_post_meta( (int) $post->ID, 'footnotes', wp_slash( $new_notes ) );
+					}
+					clean_post_cache( (int) $post->ID );
+					$changed[] = get_the_title( $post );
 				}
-				clean_post_cache( (int) $post->ID );
-				$changed[] = get_the_title( $post );
+				$done[] = $prefix . (string) $slug;
 			}
-			$done[] = (string) $slug;
 		}
 		update_option( 'bismika_bible_esv_applied', array_values( array_unique( $done ) ), false );
 		if ( $changed ) {
-			self::row( 'Articles', __( 'Bible quotations', 'bismika' ), 'English Standard Version, each reference linked to its verse at thebible.exposed: ' . implode( '; ', $changed ) );
+			self::row( 'Articles', __( 'Bible quotations', 'bismika' ), 'English Standard Version, each reference linked to its verse: ' . implode( '; ', array_unique( $changed ) ) );
 		}
 	}
 
