@@ -22,8 +22,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   "Salutations after names") offers first mention in the article, first
   mention in each section, or every mention. A quotation (a hadith, a
   report in a blockquote) keeps every salutation as quoted, and those do
-  not count for the article's own text. Titles, excerpts, cards and
-  comments keep every one. The text in the database is not changed, so the
+  not count for the article's own text. Excerpts and comments keep every
+  one.
+- **No salutation in a heading or a title.** Whatever the setting,
+  headings in an article, the article title (on its page, in cards, menus
+  and breadcrumbs), the table of contents and the ids of headings carry
+  none, nor do the page title, the meta description, the Open Graph and
+  Twitter fields and the structured data. Before, "The Death of Muhammad
+  ﷺ" went into search results and social cards, the contents listed
+  "How Did Prophet Muḥammad ﷺ Die?", and heading links read
+  `#how-did-prophet-muhammad-%ef%b7%ba-die`. Links to those old heading
+  addresses now land at the top of the article. The text in the database is not changed, so the
   setting can be switched back at any time.
 
 ## [3.0.42] - Glossary auto-linking reads text only - 2026-11-23

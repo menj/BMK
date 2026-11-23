@@ -560,8 +560,18 @@ capitalised word before them ("Jesus ﵇" and "Moses ﵇" each once).
 A quotation (`blockquote`, `q`: a hadith, a report) keeps every one as
 quoted, and its salutations do not count for the article's own text.
 `section` starts the count again at every h2; `every` shows them all.
-Titles, excerpts, cards and comments always show them. The database is not
-changed.
+Excerpts and comments show them all. The database is not changed.
+
+**Never in headings or titles** (3.0.43, whatever the setting).
+`bismika_honorifics_strip()` takes a salutation out with the space before
+it and its brackets, and the ligature's percent-encoding out of an id. It
+runs on the article's headings and their ids (`render_block_core/heading`,
+`render_block_core/post-title`, the_content 11), on `the_title` on the
+front end, the document title, Rank Math's title, description, Open Graph
+and Twitter fields, breadcrumbs and the JSON-LD headline, name and
+description, and on WP TOC's entries (`wp_toc_items`) and heading ids
+(`wp_toc_heading_id`). Search results, contents entries and links to a
+heading carry no stray character.
 
 **Titles (3.0.26)**: step `retitles` (after `salutations`) reads
 `inc/data/retitles.json` (slug => from, to; 21 entries, the owner's
