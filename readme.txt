@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.28
+Stable tag: 3.0.29
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.29 =
+* Fixed: "The Death of Muhammad" quotes al-Firuzabadi's actual entry for al-abhar (al-Qamus al-Muhit, p. 355) in place of his entry for al-niyat. Site Setup applies it once (revisions batch 4); Undo restores the old text.
 
 = 3.0.28 =
 * Changed: FAQ sections (the heading and its questions) are left out of the table of contents (Theme Options, Articles).
