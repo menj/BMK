@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.34. This file records how the theme is built and the decisions
+Version 3.0.35. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -274,7 +274,10 @@ tab per group, saved in one form. Groups:
   `bismika_body_font_size`, `bismika_article_font_size`
 - Social: `bismika_social_{youtube,telegram,whatsapp,reddit,linkedin,facebook,twitter,threads,mastodon,pinterest}`
 - Articles: `bismika_rail_fill` (text fills the page width: articles, pages, glossary terms, video notes; body class `bismika-fill`; 3.0.32, widened 3.0.33), `bismika_toc_skip_faq` (FAQ sections left out of the contents; 3.0.28), `bismika_show_related`, `bismika_related_count`, `bismika_show_post_nav`,
-  `bismika_comment_policy_url`, `bismika_comment_note`, `bismika_dropcap`;
+  `bismika_comment_policy_url`, `bismika_comment_note`, `bismika_dropcap`,
+  `bismika_share_on` (the share bar under the title), `bismika_title_split`
+  and `bismika_title_split_cards` (the part after a colon as a subtitle, on
+  the article and on cards);
   text alignment `bismika_justify_{on,scope,hyphens,desktop_only,broad,exclude}`;
   table of contents `bismika_toc_{on,min,position,title,levels,collapsible}`;
   abstract box `bismika_abstract_{on,style,title,words,hover,radius,schema}`;
@@ -321,15 +324,21 @@ site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_minute` schedule.
 
 Steps, in order (`Bismika_Setup::STEPS`): permalinks, seed, spam, absorbed,
-closing_marks, start_here, pages, menus, settings, stored_templates,
-categories, tags, tag_case, links, documents, images, image_dupes, captions,
-garbled, bylines, revisions, dates, videos, posts, optimise, abstracts,
-series, featured, alts, privacy, domains, glossary, slugs, articles, writers,
-contribute_form, contact_pages (3.0.20: the Contact page points writers to the
-submission form; the Privacy Policy gains "Sending us a response"), bible_esv
-(3.0.25: the theme's articles quote the ESV and link their references),
-nav_links, category_base (3.0.23: subject pages without /category/; see
-section 9 on redirects), yoast, staging, newspaper, html_sitemap, redirects. What each does
+closing_marks, start_here, pages, menus, settings, site_icon,
+stored_templates, categories, tags, tag_case, links, documents, images,
+image_dupes, captions, garbled, bylines, revisions, dates, videos, posts,
+optimise, abstracts, series, featured (3.0.27: credits and corrected
+captions; 3.0.31: a theme-written article left without its picture gets
+it), alts, privacy, domains, glossary, slugs, articles, writers,
+contribute_form, contact_pages (3.0.20: the Contact page points writers to
+the submission form; the Privacy Policy gains "Sending us a response"),
+bible_esv (3.0.25: the theme's articles quote the ESV and link their
+references), footer_glossary (3.0.34: the Glossary in the footer menu
+after Sitemap), salutations (3.0.26: honorifics as Arabic ligatures),
+retitles (3.0.26: new titles for 21 articles, addresses kept), photos
+(3.0.26: a photograph for every article without one), nav_links,
+category_base (3.0.23: subject pages without /category/; see section 9 on
+redirects), yoast, staging, newspaper, html_sitemap, redirects. What each does
 is in `docs/upgrading.md`; the 3.0.2 steps are in section 9z.
 Step `spam` also deletes WordPress's samples: `hello-world` (post) and
 `sample-page` (page) when `post_modified_gmt` equals `post_date_gmt`, and
@@ -1418,7 +1427,14 @@ into `.bismika-title__main` / `.bismika-title__sub` (option
 `.bismika-reading` (option `bismika_reading_column`) and, with
 `bismika_toc_rail`, puts a copy of the WP TOC nav in `aside.bismika-rail`
 (IDs suffixed `-rail`, schema attributes removed); CSS shows the rail at
-1,240px and up and hides the inline table there. `[bismika_share]` in the
+1,240px and up and hides the inline table there. The text is a 760px
+column (`--bm-measure`) unless `bismika_rail_fill` adds `.is-fill` (and the
+body class `bismika-fill`): then, beside the rail, the grid is `264px | 1fr`
+and the text ends level with the metadata bar; without the rail it runs the
+full width; pages (`.bismika-page__content`, which sits under the page title
+at any width since 3.0.33), glossary terms and video notes follow the same
+switch. FAQ sections are kept out of the table by `bismika_toc_skip_faq()`
+(inc/toc.php). `[bismika_share]` in the
 metadata bar (pattern article-head) prints the share links; shortcode
 blocks inside patterns are run at render (`render_block_core/shortcode`).
 The diamond drop cap wraps the first letter in `.bismika-dropcap__letter`

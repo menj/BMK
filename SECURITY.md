@@ -110,10 +110,29 @@ submitted files with the care due to any email attachment.
   site's own pages with the same certificate setting WordPress uses for
   its loopback requests (`https_local_ssl_verify`).
 
-Set these at the server or CDN, not in the theme: `Strict-Transport-Security`,
-a full Content-Security-Policy, hiding the `Server` and `X-Powered-By`
-versions, turning off directory listing (`Options -Indexes`), and blocking
-PHP execution in `wp-content/uploads`.
+Set these at the server or CDN, not in the theme: a full
+Content-Security-Policy, hiding the `Server` and `X-Powered-By` versions,
+turning off directory listing (`Options -Indexes`), and blocking PHP
+execution in `wp-content/uploads`.
+
+## Outside scripts and links
+
+The theme loads code from other sites only where a reader's action or
+consent calls for it:
+
+- **Google preferred source** (3.0.17, `assets/js/preferred-source.js`):
+  `news.google.com/swg/js/v1/publisher.js` loads when a reader points at,
+  touches or focuses an "Add as a preferred source" button, never on page
+  load; without it the button is a plain link to Google's page.
+- **Google Analytics and AdSense**: only with the reader's consent where
+  consent is asked (Theme Options, Privacy).
+- **YouTube**: videos play from youtube-nocookie.com, which sets no cookies
+  until a reader presses play.
+- **Wikipedia previews**: a summary is fetched from Wikipedia only when a
+  reader points at a marked link.
+
+Bible references in the theme's articles link to thebible.exposed
+(3.0.25); they are ordinary links, with no script from that site.
 
 ## Hardening (3.0.2)
 

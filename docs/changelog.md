@@ -6,6 +6,32 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.35] - Documentation brought up to date - 2026-11-23
+
+### Changed
+
+- **readme.txt**: the Changelog section again lists every release through
+  this one (3.0.27 to 3.0.34 had been placed under Upgrade Notice), and
+  the Upgrade Notice gives one short note per release; the Description and
+  Configuration sections cover the preferred-source invitation, ESV
+  quotations linked to The Bible Exposed, the Arabic ligatures, photographs
+  and subject guides, the page-width setting, FAQ sections kept out of the
+  contents, card excerpts, Trending topics and the Glossary in the footer.
+- **docs/readme.md**: "Where things are edited" lists the same settings,
+  the theme's picture data and the Bible reference convention; "Building
+  blocks" names the newer scripts.
+- **docs/ssot.md**: the Site Setup step list is complete and in order
+  (site_icon, footer_glossary, salutations, retitles and photos were
+  missing); Theme Options adds `bismika_share_on`, `bismika_title_split`
+  and `bismika_title_split_cards`; the reading page describes the width
+  rules (`bismika_rail_fill`, `.is-fill`, pages under their title) and the
+  FAQ filter.
+- **docs/upgrading.md**: a note on upgrading across several versions at
+  once, and the missing 3.0.29 entry.
+- **SECURITY.md**: a section on the scripts the theme loads from other
+  sites and when; `Strict-Transport-Security` is no longer recommended.
+- No code changes.
+
 ## [3.0.34] - Glossary in the footer, off the Sitemap - 2026-11-23
 
 ### Changed
