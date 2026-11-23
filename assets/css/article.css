@@ -52,6 +52,9 @@
    --------------------------------------------------------------- */
 .bismika-reading { --bm-measure: 760px; --bm-rail: 264px; --bm-rail-gap: 64px; }
 .bismika-reading > .bismika-prose { max-width: var(--bm-measure); }
+/* 3.0.33: the text fills the page width, with or without the contents beside it (bismika_rail_fill). */
+.bismika-reading.is-fill > .bismika-prose { max-width: none; }
+.bismika-fill .bismika-gps { max-width: var(--wp--style--global--content-size, 1360px); }
 .bismika-rail { display: none; }
 
 @media (min-width: 1240px) {

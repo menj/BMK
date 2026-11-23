@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.33
+
+Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No Site Setup step.
+
 ## Upgrading to 3.0.32
 
 Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.

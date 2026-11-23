@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.32
+Stable tag: 3.0.33
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,11 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.33 =
+* Fixed: on wide screens a page's text starts under its title instead of at the far left of the window.
+* Changed: text fills the page width on articles (with or without the contents beside them), pages, glossary terms and video notes (Theme Options, Articles, Reading).
+* Changed: the Sitemap's Glossary card leads to the Glossary's own index instead of listing every term.
 
 = 3.0.32 =
 * Changed: on wide screens the article text fills the width beside the contents, up to the right edge of the page (Theme Options, Articles, Reading).
