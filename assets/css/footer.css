@@ -3,9 +3,9 @@
  *
  * The footer (3.0.2): one blue band in four columns (brand and social,
  * About, Subjects, The site) and one slim navy bar (copyright and cookie
- * settings; Donate and back to top). Left-aligned throughout, small
- * gold-ruled headings like the home page's section heads, no justified
- * text, so no gaps open between words or items.
+ * settings; Donate and back to top). Left-aligned, small gold-ruled
+ * headings like the home page's section heads; the About text is
+ * justified and hyphenated (3.0.30).
  *
  * @package Bismika_Allahuma
  * @since   3.0.0
@@ -18,7 +18,7 @@
 
 .bismika-footer__main {
 	display: grid;
-	grid-template-columns: minmax(170px, .7fr) minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, .8fr);
+	grid-template-columns: max-content minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, .8fr); /* the brand column fits the one-line tagline (3.0.30) */
 	align-items: start;
 	gap: 40px 48px;
 	max-width: 1280px;
@@ -30,10 +30,16 @@
 .bismika-footer__main > * > * { margin: 0 !important; }
 
 /* Brand */
-.bismika-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.bismika-footer__logo img { display: block; width: 76px; height: 76px; }
-.bismika-footer__name { font-family: var(--bm-serif); font-size: 20px; line-height: 1.15; letter-spacing: .02em; }
-.bismika-footer__name span { display: block; margin-top: 4px; font-family: var(--bm-sans); font-size: 12.5px; line-height: 1.4; letter-spacing: .02em; color: rgba(255, 255, 255, .78); }
+/* Logo beside the name and tagline, centred on them, as in the masthead;
+   the social links below the name (3.0.30). */
+.bismika-footer__brand { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px 14px; }
+.bismika-footer__logo { grid-column: 1; grid-row: 1; }
+.bismika-footer__name { grid-column: 2; grid-row: 1; }
+.bismika-footer__social { grid-column: 2; grid-row: 2; }
+.bismika-footer__logo img { display: block; width: 64px; height: 64px; }
+/* Name and tagline set as in the masthead (3.0.30): Bell MT bold, then Bell MT. */
+.bismika-footer__name { font-family: var(--bm-serif); font-size: 22px; font-weight: 700; line-height: 1.05; letter-spacing: .01em; white-space: nowrap; }
+.bismika-footer__name > span { display: block; margin-top: 5px; font-family: var(--bm-serif); font-size: 15px; font-weight: 400; line-height: 1.2; letter-spacing: 0; white-space: nowrap; color: rgba(255, 255, 255, .85); } /* one line, as in the masthead */
 .bismika-footer__social { display: flex; gap: 10px !important; justify-content: flex-start; flex-wrap: wrap !important; margin: 4px 0 0 !important; padding: 0; list-style: none; }
 .bismika-footer__social li { margin: 0; }
 .bismika-footer__social .wp-social-link { color: #fff; }
@@ -63,11 +69,13 @@
 .bismika-footer__heading::before { content: ""; width: 20px; height: 2px; background: var(--bm-gold, #b8913a); }
 
 /* About */
-.bismika-footer__text { max-width: 58ch; margin: 0; font-size: 15px; line-height: 1.6; text-align: left; hyphens: manual; color: rgba(255, 255, 255, .92); }
+.bismika-footer__text { max-width: 58ch; margin: 0; font-size: 15px; line-height: 1.6; text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; color: rgba(255, 255, 255, .92); } /* justified with hyphenation (3.0.30), so the lines close up without wide gaps */
 .bismika-footer__text a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }
 
-/* Subjects (two short columns) and The site (one) */
-.bismika-footer__col .wp-block-navigation__container { display: block !important; }
+/* Subjects (two short columns) and The site (one). The list spans its
+   column (3.0.30), so two-column lists split at the same point. */
+.bismika-footer__col .wp-block-navigation { display: block; width: 100%; }
+.bismika-footer__col .wp-block-navigation__container { display: block !important; width: 100%; }
 .bismika-footer__sections .wp-block-navigation__container { columns: 2; column-gap: 24px; }
 .bismika-footer__col .wp-block-navigation-item { display: block; break-inside: avoid; }
 .bismika-footer__col .wp-block-navigation-item__content {
@@ -91,8 +99,23 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px 24px;
+	position: relative;
 	padding: 12px max(clamp(16px, 2.8vw, 40px), calc((100% - 1280px) / 2));
 	background: var(--bm-navy);
+}
+/* The blue band ends in the same scalloped fringe as the menu band
+   (3.0.30), instead of a straight edge on the navy bar. */
+.bismika-footer__legal::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 7px;
+	background: var(--bm-accent);
+	-webkit-mask: var(--bm-motif-scallop) repeat-x 0 0 / 18px 7px;
+	mask: var(--bm-motif-scallop) repeat-x 0 0 / 18px 7px;
+	pointer-events: none;
 }
 .bismika-footer__legal > * { margin: 0 !important; }
 .bismika-footer__legal p,
@@ -133,8 +156,15 @@
 .bismika-footer__action .bismika-icon { transition: transform .15s ease; }
 .bismika-footer__action:hover .bismika-icon { transform: translateX(2px) rotate(-8deg); }
 @media (max-width: 699px) {
-	.bismika-footer__actions { flex-wrap: wrap; justify-content: center; }
-	.bismika-footer__action { height: 34px; padding: 0 13px; font-size: 11px; }
+	.bismika-footer__actions { flex-wrap: nowrap; justify-content: center; align-items: center; gap: 10px; }
+	/* As in the masthead (3.0.30): three equal round icon buttons beside the
+	   dome; the names stay in the markup for screen readers. */
+	.bismika-footer__action { width: 38px; height: 38px; padding: 0; justify-content: center; gap: 0; font-size: 0; letter-spacing: 0; }
+	.bismika-footer__action .bismika-icon { width: 18px; height: 18px; }
+}
+@media (hover: none) {
+	.bismika-footer__action:hover,
+	.bismika-footer__action:hover .bismika-icon { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bismika-footer__action, .bismika-footer__action .bismika-icon { transition: none; transform: none !important; } }
 
@@ -154,15 +184,16 @@
 .bismika-totop:focus-visible { background: #fff; color: var(--bm-navy); }
 
 @media (max-width: 1099px) {
-	.bismika-footer__main { grid-template-columns: minmax(150px, .55fr) minmax(0, 1.45fr); gap: 32px 40px; }
+	.bismika-footer__main { grid-template-columns: max-content minmax(0, 1fr); gap: 32px 40px; }
 }
 @media (max-width: 640px) {
 	.bismika-footer__main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 36px; }
-	.bismika-footer__brand { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 14px; }
-	.bismika-footer__logo { grid-row: span 2; }
 	.bismika-footer__logo img { width: 60px; height: 60px; }
+	/* The tagline stays on one line down to 320px: its size follows the room
+	   beside the 60px logo (it runs about 17.3 times its font size). */
+	.bismika-footer__name > span { font-size: min(15px, calc((100vw - 2 * clamp(16px, 2.8vw, 40px) - 74px) / 17.6)); }
 	.bismika-footer__social { margin-top: 0 !important; }
 	.bismika-footer__col .wp-block-navigation__container { columns: 2; column-gap: 24px; }
-	.bismika-footer__legal { justify-content: center; text-align: center; }
-	.bismika-footer__legal p { text-align: center; }
+	.bismika-footer__legal { justify-content: center; padding-top: 18px; text-align: center; }
+	.bismika-footer__legal p { text-align: center; text-wrap: balance; }
 }

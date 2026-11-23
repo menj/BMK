@@ -287,6 +287,7 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	font-weight: 400;
 	letter-spacing: .06em;
 	text-decoration: none;
+	white-space: nowrap; /* 3.0.30: DONATE never breaks into DONAT / E */
 	transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
 .bismika-action .bismika-icon { transition: transform .18s ease; }
@@ -304,6 +305,12 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	transform: translateY(0);
 }
 .bismika-action .wp-block-button__link:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+/* Touch screens (3.0.30): a tap leaves :hover on, which kept the button
+   raised and its icon tilted. No lift or tilt there. */
+@media (hover: none) {
+	.bismika-action .wp-block-button__link:hover,
+	.bismika-action .wp-block-button__link:hover .bismika-icon { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
 	.bismika-action .wp-block-button__link,
 	.bismika-action .bismika-icon { transition: none; }
@@ -483,6 +490,9 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 }
 .bismika-search-pill .wp-block-search__button:hover { background: var(--bm-accent); }
 
+/* Hyphenated words kept whole (3.0.30) */
+.bismika-nowrap { white-space: nowrap; }
+
 /* Breadcrumbs */
 .bismika-crumbs {
 	margin: 0;
@@ -493,6 +503,12 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 }
 .bismika-crumbs a { color: var(--bm-accent); text-decoration: none; }
 .bismika-crumbs a:hover { text-decoration: underline; }
+/* Phones (3.0.30): the current page is the title right below, so the
+   trail stops at its subject and keeps to one line. */
+@media (max-width: 699px) {
+	.bismika-crumbs li:has(> [aria-current="page"]) { display: none; }
+	.bismika-crumbs li:nth-last-child(2):has(+ li > [aria-current="page"])::after { content: none; }
+}
 
 /* Ad slots: rounded frame matching the panels */
 .bismika-ad { margin: 40px 0 0; }

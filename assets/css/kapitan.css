@@ -144,9 +144,9 @@ body { background: var(--bm-ivory); }
 	pointer-events: none;
 }
 .bismika-totop {
-	width: 40px;
-	height: 44px;
-	padding-top: 12px;
+	width: 38px;
+	height: 38px;
+	padding-top: 9px; /* the arrow sits in the bulb */
 	border: 0;
 	border-radius: 0;
 	background: #fff;
@@ -155,8 +155,10 @@ body { background: var(--bm-ivory); }
 	-webkit-mask: var(--bm-motif-dome) center / contain no-repeat;
 	mask: var(--bm-motif-dome) center / contain no-repeat;
 }
-.bismika-totop svg { width: 14px; height: 14px; }
-.bismika-totop:hover { background: var(--bm-gold-soft); color: var(--bm-navy); }
+.bismika-footer .bismika-totop { color: var(--bm-navy); } /* 3.0.30: `.bismika-footer a` made the arrow white on the white dome */
+.bismika-totop svg { width: 13px; height: 13px; }
+.bismika-totop:hover,
+.bismika-totop:focus-visible { background: var(--bm-gold-soft); color: var(--bm-navy); }
 
 /* ---------------------------------------------------------------
    Article text: separators become a single gold star

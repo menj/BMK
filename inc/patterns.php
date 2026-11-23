@@ -279,7 +279,7 @@ function bismika_icon( $name, $size = 20 ) {
 		'search'   => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/>',
 		'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
 		'up'       => '<path d="m6 15 6-6 6 6"/>',
-		'donate'   => '<circle cx="15" cy="7.5" r="4.5"/><path d="M15 5.6v3.8M13.6 6.6h2.1a.9.9 0 0 1 0 1.8h-1.4a.9.9 0 0 0 0 1.8H16.4"/><path d="M2 15.5h3l3.5-1.5h4a1.5 1.5 0 0 1 0 3H9.5"/><path d="M5 20.5l2-1.5h6l6-4a1.4 1.4 0 0 0-1.8-2.1L13 15.5"/>',
+		'donate'   => '<g stroke-width="1.7"><path d="M12 11.2 7.1 6.3a2.9 2.9 0 1 1 4.1-4.1l.8.8.8-.8a2.9 2.9 0 1 1 4.1 4.1Z"/><path d="M6.2 7.8H4.5L1.2 15.45h21.6L19.5 7.8h-1.7"/><path d="M8.7 11.55h6.6"/><path d="M3.5 15.45l.6 7.35h15.8l.6-7.35"/><path d="M7.1 19.95h5.8M15.3 19.95H17"/></g>', // A heart going into a donation box (3.0.30).
 		'contribute' => '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 8 3 3"/><path d="M13 20h7"/>',
 		'contact'  => '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
 		'about'    => '<circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 9-5.2"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.5v.01M17.5 17.5v2"/>',
@@ -292,6 +292,25 @@ function bismika_icon( $name, $size = 20 ) {
 	}
 	return '<svg class="bismika-icon bismika-icon--' . esc_attr( $name ) . '" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
 }
+
+/**
+ * Keeps hyphenated words whole (3.0.30): "Anti-Islam" no longer breaks
+ * into "Anti-" and "Islam" on narrow screens. Works on the text between
+ * tags of already-escaped HTML.
+ *
+ * @param string $html Escaped HTML.
+ * @return string
+ */
+function bismika_keep_hyphenated( $html ) {
+	$parts = preg_split( '~(<[^>]*>)~', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	foreach ( (array) $parts as $i => $part ) {
+		if ( '' !== $part && '<' !== $part[0] ) {
+			$parts[ $i ] = preg_replace( '~(?<![\w-])(\w+(?:-\w+)+)~u', '<span class="bismika-nowrap">$1</span>', $part );
+		}
+	}
+	return implode( '', (array) $parts );
+}
+add_filter( 'render_block_core/site-tagline', 'bismika_keep_hyphenated' );
 
 /*
  * Section numbers were removed in 3.0.1. Pages and templates saved before

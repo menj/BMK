@@ -6,6 +6,61 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.30] - Mobile header and footer repairs, new DONATE icon - 2026-11-23
+
+### Changed
+
+- **DONATE icon**: a heart going into a donation box, drawn on the
+  24-pixel grid at a 1.7px stroke (`bismika_icon( 'donate' )`,
+  `inc/patterns.php`), in the masthead and the footer.
+
+- **Footer brand**: the site name and tagline are set as in the masthead,
+  Bell MT bold and Bell MT (the tagline was Montserrat), the tagline on
+  one line: the brand column fits it, and on phones its size follows the
+  room beside the logo (12px at 320px, 15px from 390px). The logo sits
+  beside the name and tagline, centred on them, at every width, with the
+  social links below the name.
+- **Footer About**: the heading reads "About Bismika Allahuma", and the
+  text is justified and hyphenated.
+
+### Fixed
+
+- **DONATE broke into "DONAT / E" on phones.** On phones DONATE,
+  CONTRIBUTE and CONTACT are three equal 36px icon buttons in the menu bar
+  (their names stay for screen readers); elsewhere button labels never
+  wrap (`white-space: nowrap`, `assets/css/base.css`).
+- **Icons stayed tilted after a tap.** A tap leaves `:hover` on, which kept
+  the button raised and its icon turned -8°. Under `@media (hover: none)`
+  the masthead and footer buttons neither lift nor tilt.
+- **The search button stood bare beside three filled buttons.** On phones
+  it is a 36px box with an accent outline, the height of its neighbours.
+- **The breadcrumb repeated the title.** On phones the current page is left
+  out of the trail (with its separator); the title sits right below it.
+- **A wide gap after words ending in "f"** ("of  Islam", "of  Adam's").
+  Both Bell MT files carried a GPOS pair f + space of +463 units (regular)
+  and +385 (bold), almost a second space. The pair is set to 0; the hook of
+  the f still clears the next word by 287 units (regular) and 312 (bold).
+  The fonts keep their names, so a CDN or page cache should be purged.
+- **"Anti-Islam" broke at its hyphen** in the tagline and the copyright
+  line. `bismika_keep_hyphenated()` wraps hyphenated words in
+  `span.bismika-nowrap`; it runs on the Site Tagline block, the footer's
+  tagline and the copyright line.
+- **The footer's two-column lists split at different points** (Subjects,
+  The site) and left the right half empty on phones: the navigation and
+  its list span the column.
+- **The blue footer met the navy bar in a straight line.** It ends in the
+  scalloped fringe used under the menu band
+  (`.bismika-footer__legal::before`).
+- **The back-to-top arrow was white on the white dome**: `.bismika-footer a`
+  outweighed `.bismika-totop`. The arrow is navy.
+- **The footer's buttons wrapped onto two rows on phones**, leaving the
+  dome off to one side. On phones the three are 38px round icon buttons,
+  as in the masthead, and the dome is the same 38px square, so all four
+  share one centred row; the copyright line wraps in balanced lines.
+- **"Muslim Responses To Anti-Islam Polemics"** in the About text and the
+  copyright line, against "to" in the tagline. The defaults read "to", and
+  `bismika_site_name_case()` corrects saved text as it is read.
+
 ## [3.0.29] - al-Firuzabadi's definition of al-abhar corrected - 2026-11-23
 
 ### Fixed
