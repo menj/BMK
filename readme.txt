@@ -310,7 +310,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.44 =
-* Changed: the sign-in screen is redrawn: a navy panel with the gold star lattice, the seal, the name and the tagline beside a clean form with a heading.
+* Changed: the sign-in screen is redrawn: the site's masthead (its seal, name and tagline on the tiled band) beside a clean form with a heading.
 * Changed: the share bar draws X, Facebook and WhatsApp with the owner's Minimalist Social Icons Pack.
 * Fixed: in print, the large first letter no longer jumps out of its column or over the heading; it is a plain two-line initial.
 * Fixed: on the home page's Opinions card, pointing at a button no longer draws the gold rule under the title.

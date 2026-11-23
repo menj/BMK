@@ -12,10 +12,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 - **The sign-in screen is redrawn.** It was a small card floating on the
   patterned site background, with pale pill-shaped fields and loose links.
-  On a wide screen it is now two halves: a navy panel carrying the gold
-  star lattice of the Kapitan Keling minaret base, the white seal, the
-  site's name and its tagline, and the form on ivory beside it under a
-  heading (Sign in, Reset your password, Choose a new password, Register),
+  On a wide screen it is now two halves: a panel drawn as the site's
+  masthead is, with the same blue strip, tiled band, header seal, name and
+  tagline in Bell MT, and the form on ivory beside it under a heading (Sign in, Reset your password, Choose a new password, Register),
   with square-cut fields, a full-width button and the links beneath. On a
   phone the panel is a band across the top. The colours follow the active
   scheme.

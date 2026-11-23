@@ -1186,13 +1186,14 @@ Footnotes: mixed markers collapse, stray markers are removed.
 `inc/login.php` + `assets/css/login.css`: login_enqueue_scripts with the
 scheme's colours as variables, `login_headerurl` = home,
 `login_headertext` = site name, no language switcher. 3.0.44: from 900
-pixels a navy panel (`--bm-panel`, 42vw, 320 to 620 pixels) with the gold
-lattice of `assets/images/motifs/lattice.svg`, the white seal, the name in
-Bell MT and the tagline in gold small capitals; the form on ivory beside
+pixels a panel (`--bm-panel`, 42vw, 320 to 620 pixels) drawn as the
+masthead is: the 14-pixel accent strip, the tiled band (`bg-site.avif` at
+140 pixels), the header seal (`BISMIKA_LOGO_URL`), the name in Bell MT
+bold and the tagline in Bell MT, both navy; the form on ivory beside
 it under a heading `login_message` writes for each screen (Sign in, Reset
 your password, Choose a new password, Register), with square-cut fields, a
 full-width button and the links beneath. Below 900 pixels the panel is a
-220-pixel band across the top. The interim login (a session timing out in
+band across the top, as the masthead is. The interim login (a session timing out in
 the editor) keeps the plain form.
 
 No founding years on the site: home patterns, guide head and guide

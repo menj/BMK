@@ -1,11 +1,11 @@
 /**
  * assets/css/login.css: the sign-in screen (3.0.1; redrawn 3.0.44).
  *
- * Two halves on a wide screen: a navy panel with the gold star lattice of
- * the Kapitan Keling minaret base, the white seal, the site's name and its
- * tagline; and the form on ivory, under a heading, with square-cut fields,
+ * Two halves on a wide screen: a panel drawn as the site's masthead (the
+ * blue strip, the tiled band, the header seal, the name and the tagline in
+ * Bell MT), and the form on ivory, under a heading, with square-cut fields,
  * a full-width button and the links beneath it. On a phone the panel is a
- * band across the top. Colours come from the active scheme (inc/login.php
+ * band across the top, like the masthead. Colours come from the active scheme (inc/login.php
  * sets the variables), so every colour scheme carries through.
  *
  * @package Bismika_Allahuma
@@ -22,28 +22,29 @@ body.login {
 	font-family: Montserrat, Arial, sans-serif;
 }
 
-/* The panel */
+/* The panel: the site's masthead, turned on its side. The same blue strip,
+   the same tiled band, the header seal, the name and the tagline in Bell MT
+   (assets/css/header.css). */
 body.login:not(.interim-login)::before {
 	content: "";
 	position: fixed;
 	inset: 0 auto 0 0;
 	width: var(--bm-panel);
-	background:
-		var(--bm-lattice) 0 0 / 56px 56px repeat,
-		linear-gradient(160deg, color-mix(in srgb, var(--bm-navy) 88%, #fff) 0%, var(--bm-navy) 55%, color-mix(in srgb, var(--bm-navy) 82%, #000) 100%);
-	box-shadow: inset -1px 0 0 color-mix(in srgb, var(--bm-gold) 55%, transparent);
+	border-top: 14px solid var(--bm-accent);
+	box-sizing: border-box;
+	background: #fff var(--bm-bg) 0 0 / 140px auto repeat;
+	box-shadow: 3px 0 8px rgba(21, 39, 76, .12);
 }
 
-/* The seal, the name and the tagline, set in the panel */
 body.login:not(.interim-login) h1 {
 	position: fixed;
-	inset: 0 auto 0 0;
+	inset: 14px auto 0 0;
 	z-index: 1;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 18px;
+	gap: 14px;
 	width: var(--bm-panel);
 	padding: 0 40px;
 	box-sizing: border-box;
@@ -51,35 +52,36 @@ body.login:not(.interim-login) h1 {
 }
 .login h1 a {
 	order: 1;
-	width: 132px;
-	height: 132px;
+	width: 120px;
+	height: 120px;
 	margin: 0;
 	background: var(--bm-logo) center / contain no-repeat;
 }
-body.login:not(.interim-login) h1 a { background-image: var(--bm-logo-white); }
+body.login:not(.interim-login) h1 a {
+	width: clamp(150px, 13vw, 196px);
+	height: clamp(150px, 13vw, 196px);
+	margin-bottom: 10px;
+}
 body.login:not(.interim-login) h1::after {
 	content: "Bismika Allahuma";
 	order: 2;
 	font-family: "Bell MT", Georgia, serif;
-	font-size: clamp(30px, 2.6vw, 40px);
+	font-size: clamp(44px, 4.1vw, 66px);
 	font-weight: 700;
-	line-height: 1.05;
-	color: #fff;
+	line-height: .95;
+	letter-spacing: .01em;
+	white-space: nowrap;
+	color: var(--bm-navy);
 }
 body.login:not(.interim-login) h1::before {
 	content: "Muslim Responses to Anti\2011 Islam Polemics"; /* a hyphen that does not break the line */
 	order: 3;
-	display: flex;
-	align-items: center;
-	gap: 12px;
 	max-width: 100%;
-	font-family: Montserrat, Arial, sans-serif;
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: .16em;
-	line-height: 1.7;
-	text-transform: uppercase;
-	color: var(--bm-gold);
+	font-family: "Bell MT", Georgia, serif;
+	font-size: clamp(18px, 1.7vw, 25px);
+	font-weight: 400;
+	line-height: 1.1;
+	color: var(--bm-navy);
 }
 
 /* The form's side */
@@ -280,22 +282,22 @@ body.login:not(.interim-login) #login {
 		position: absolute;
 		inset: 0 0 auto 0;
 		width: auto;
-		height: 220px;
-		box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--bm-gold) 55%, transparent);
+		height: 236px;
+		box-shadow: 0 3px 8px rgba(21, 39, 76, .12);
 	}
 	body.login:not(.interim-login) h1 {
 		position: absolute;
-		inset: 0 0 auto 0;
+		inset: 14px 0 auto 0;
 		width: auto;
-		height: 220px;
-		gap: 10px;
-		padding: 0 24px;
+		height: 222px;
+		gap: 8px;
+		padding: 0 20px;
 	}
-	.login h1 a { width: 84px; height: 84px; }
-	body.login:not(.interim-login) h1::after { font-size: 26px; }
-	body.login:not(.interim-login) h1::before { font-size: 10px; letter-spacing: .14em; }
+	body.login:not(.interim-login) h1 a { width: 96px; height: 96px; margin-bottom: 4px; }
+	body.login:not(.interim-login) h1::after { font-size: clamp(32px, 9vw, 44px); }
+	body.login:not(.interim-login) h1::before { font-size: clamp(14px, 4vw, 18px); }
 	body.login:not(.interim-login) #login { margin-left: auto; margin-right: auto; }
-	#login { padding-top: 256px; }
+	#login { padding-top: 272px; }
 	.bismika-login__title { font-size: 28px; }
 }
 @media (max-height: 560px) and (max-width: 899px) {

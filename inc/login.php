@@ -4,9 +4,10 @@
  *
  * wp-login.php (sign in, lost password, reset, register) shows the
  * Bismika Allahuma logo linked to the front page, the site's colours from
- * the active scheme, Bell MT and Montserrat. 3.0.44: a navy panel with the
- * gold star lattice, the white seal, the name and the tagline beside the
- * form, and a heading over the form for each screen.
+ * the active scheme, Bell MT and Montserrat. 3.0.44: beside the form, a
+ * panel drawn as the site's masthead is (the blue strip, the tiled band,
+ * the header seal, the name and the tagline in Bell MT), and a heading over
+ * the form for each screen.
  * Styles: assets/css/login.css.
  *
  * @package Bismika_Allahuma
@@ -22,8 +23,7 @@ add_action( 'login_enqueue_scripts', static function () {
 	$css   = '@font-face{font-family:"Bell MT";src:url(' . esc_url( $fonts . '/bell-mt.woff' ) . ') format("woff");font-weight:400;font-display:swap}'
 		. '@font-face{font-family:"Bell MT";src:url(' . esc_url( $fonts . '/bell-mt-grassetto.woff' ) . ') format("woff");font-weight:700;font-display:swap}'
 		. ':root{--bm-accent:' . $c['accent'] . ';--bm-navy:' . $c['dark'] . ';--bm-light:' . $c['light'] . ';--bm-text:' . $c['text'] . ';--bm-red:' . $c['red'] . ';'
-		. '--bm-gold:#b8913a;--bm-logo:url(' . esc_url( BISMIKA_URI . '/assets/images/logo-circle-navy.webp' ) . ');--bm-logo-white:url(' . esc_url( BISMIKA_URI . '/assets/images/logo-circle-white.webp' ) . ');'
-		. '--bm-lattice:url(' . esc_url( BISMIKA_URI . '/assets/images/motifs/lattice.svg' ) . ')}';
+		. '--bm-gold:#b8913a;--bm-logo:url(' . esc_url( BISMIKA_LOGO_URL ) . ');--bm-bg:url(' . esc_url( BISMIKA_URI . '/assets/images/bg-site.avif' ) . ')}';
 	wp_add_inline_style( 'bismika-login', $css );
 	foreach ( array( 400 => 'regular', 600 => 'semibold', 700 => 'bold' ) as $weight => $file ) {
 		wp_add_inline_style( 'bismika-login', '@font-face{font-family:Montserrat;src:url(' . esc_url( $fonts . '/montserrat-' . $file . '.woff2' ) . ') format("woff2");font-weight:' . $weight . ';font-display:swap}' );
