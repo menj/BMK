@@ -22,6 +22,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   article's `post_modified_gmt` is still 2026-01-14 12:17:01; Site Setup
   version 27 runs step `revisions`. Journaled; the seed carries the same
   text.
+- **Scholarly references added** after the paragraph on the final fever:
+  Stephen J. Shoemaker, *The Death of a Prophet* (University of
+  Pennsylvania Press, 2012), 301, on Western scholarship's dismissal of the
+  poisoning tradition because of the four-year interval; and Budi Sujati and
+  Reza Apriandi, "Analisis Historis Penyebab Wafatnya Nabi Muhammad: Sakit
+  Atau Diracun", *Khulasah: Islamic Studies Journal* 6, no. 1 (2024): 73–86,
+  doi:10.55656/kisj.v6i1.151. Same batch.
 
 ## [3.0.28] - FAQ sections left out of the contents - 2026-11-23
 
