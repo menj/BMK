@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.42] - Glossary auto-linking reads text only - 2026-11-23
+
+### Fixed
+
+- **Glossary auto-linking no longer writes links into tags.** The linker
+  (`inc/glossary-linker.php`, option `bismika_glossary_autolink`, off by
+  default and off on the live site) split the article only at links and
+  headings, so a term was also found inside the attributes of any other
+  tag: `<img alt="The Trinity window">` became broken markup with a link
+  inside the alt text, and the same for an `<abbr title>`. Every tag is now
+  its own token and only text is searched; links, headings, code, pre,
+  scripts, buttons and form fields are skipped. Within a run of text the
+  earliest match is linked first and the search continues after the new
+  link, so one term is never linked inside another. Word edges are
+  Unicode-aware, so terms that begin or end with an accented letter
+  (Tawḥīd, Injīl, ʿĪsā ibn Maryam) match as whole words.
+
 ## [3.0.41] - Two articles out of a stray list; Contents rail without a scrollbar - 2026-11-23
 
 ### Fixed

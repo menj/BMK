@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.41. This file records how the theme is built and the decisions
+Version 3.0.42. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -84,7 +84,8 @@ BMK/
     feed-redirector.php  feeds off, robots.txt
     arabic-fonts.php   Qur'an and hadith blocks and shortcodes
     shortcodes.php     pullquote, polemical, bismika_ad
-    glossary-linker.php  opt-in linking of glossary terms in articles
+    glossary-linker.php  opt-in linking of glossary terms in articles: text only, never in a tag's
+                       attributes, a link, a heading, code or a script (3.0.42)
     ads.php            AdSense slots (section 7)
     schema.php         schema.org graph, merged into Rank Math's (sections 9f, 9h)
     head.php           analytics, head code, canonical, meta description, Open Graph

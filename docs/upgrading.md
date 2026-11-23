@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.42
+
+Upload as before (folder named `BMK`). No Site Setup step. Nothing changes on the site unless glossary auto-linking is switched on (Theme Options, Advanced, Features).
+
 ## Upgrading to 3.0.41
 
 Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No Site Setup step: the two articles were stored correctly and are now shown correctly.
