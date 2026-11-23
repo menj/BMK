@@ -20,7 +20,7 @@ add_action( 'login_enqueue_scripts', static function () {
 	$css   = '@font-face{font-family:"Bell MT";src:url(' . esc_url( $fonts . '/bell-mt.woff' ) . ') format("woff");font-weight:400;font-display:swap}'
 		. '@font-face{font-family:"Bell MT";src:url(' . esc_url( $fonts . '/bell-mt-grassetto.woff' ) . ') format("woff");font-weight:700;font-display:swap}'
 		. ':root{--bm-accent:' . $c['accent'] . ';--bm-navy:' . $c['dark'] . ';--bm-light:' . $c['light'] . ';--bm-text:' . $c['text'] . ';--bm-red:' . $c['red'] . ';'
-		. '--bm-logo:url(' . esc_url( BISMIKA_URI . '/assets/images/logo-mark-navy.webp' ) . ');--bm-bg:url(' . esc_url( BISMIKA_URI . '/assets/images/bg-site.avif' ) . ')}';
+		. '--bm-logo:url(' . esc_url( BISMIKA_URI . '/assets/images/logo-circle-navy.webp' ) . ');--bm-bg:url(' . esc_url( BISMIKA_URI . '/assets/images/bg-site.avif' ) . ')}';
 	wp_add_inline_style( 'bismika-login', $css );
 	foreach ( array( 400 => 'regular', 600 => 'semibold', 700 => 'bold' ) as $weight => $file ) {
 		wp_add_inline_style( 'bismika-login', '@font-face{font-family:Montserrat;src:url(' . esc_url( $fonts . '/montserrat-' . $file . '.woff2' ) . ') format("woff2");font-weight:' . $weight . ';font-display:swap}' );

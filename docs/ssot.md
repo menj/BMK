@@ -141,7 +141,7 @@ BMK/
   assets/images/social/  brand marks for the social links (3.0.15; README: licence)
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
-  assets/images/       bg-site.avif, logo-header.avif, logo-mark-white.webp, logo-mark-navy.webp,
+  assets/images/       bg-site.avif, logo-header.avif, logo-circle-white.webp, logo-circle-navy.webp,
                        site-icon.png (the endmark), logo-512.png (the emblem), favicon.svg, book-cover.webp, editor-portrait.webp, placeholder.svg,
                        closing-mark.svg, motifs/, seasonal/
   media/images/        article images by subject, WebP plus AVIF; copied to uploads/images/ by

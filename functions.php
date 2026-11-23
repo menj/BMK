@@ -24,10 +24,8 @@ define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
 define( 'BISMIKA_LOGO_URL', BISMIKA_URI . '/assets/images/logo-header.avif' );
-/* One brandmark everywhere (3.0.30): the masthead's crescent mark, in white
-   on dark bands and navy on light ones, in place of the circular seal. */
-define( 'BISMIKA_LOGO_CIRCLE_URL', BISMIKA_URI . '/assets/images/logo-mark-white.webp' );
-define( 'BISMIKA_LOGO_NAVY_URL', BISMIKA_URI . '/assets/images/logo-mark-navy.webp' );
+define( 'BISMIKA_LOGO_CIRCLE_URL', BISMIKA_URI . '/assets/images/logo-circle-white.webp' );
+define( 'BISMIKA_LOGO_NAVY_URL', BISMIKA_URI . '/assets/images/logo-circle-navy.webp' );
 define( 'BISMIKA_HEADER_BG', BISMIKA_URI . '/assets/images/bg-site.avif' );
 define( 'BISMIKA_PLACEHOLDER', BISMIKA_URI . '/assets/images/placeholder.svg' );
 
