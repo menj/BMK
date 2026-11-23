@@ -1601,7 +1601,7 @@ class Bismika_Setup {
 					self::row( 'Articles', $r['title'], 'Already on the site; left as it is' );
 					continue;
 				}
-				$id = wp_insert_post( wp_slash( array(
+				$args = array(
 					'post_type'      => 'post',
 					'post_status'    => in_array( $r['status'] ?? 'publish', array( 'publish', 'draft', 'pending' ), true ) ? ( $r['status'] ?? 'publish' ) : 'draft',
 					'post_title'     => $r['title'],
@@ -1611,7 +1611,24 @@ class Bismika_Setup {
 					'post_author'    => (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID', 'orderby' => 'ID' ) )[0] ?? 1 ),
 					'comment_status' => 'open',
 					'ping_status'    => 'closed',
-				) ), true );
+				);
+				/*
+				 * 3.0.38: an article may be dated ahead, so a series appears on its own
+				 * calendar. `date` (site time) with `date_gmt` publishes on that day;
+				 * `release` counts days from the moment Site Setup runs, as the seed does.
+				 * A date already past publishes at once.
+				 */
+				if ( ! empty( $r['date'] ) ) {
+					$gmt  = ! empty( $r['date_gmt'] ) ? $r['date_gmt'] : get_gmt_from_date( (string) $r['date'] );
+					$args = array_merge( $args, array(
+						'post_status'   => strtotime( $gmt . ' UTC' ) > time() ? 'future' : 'publish',
+						'post_date'     => $r['date'],
+						'post_date_gmt' => $gmt,
+					) );
+				} elseif ( isset( $r['release'] ) && is_array( $r['release'] ) && class_exists( 'Bismika_Seed' ) ) {
+					$args = array_merge( $args, Bismika_Seed::release_dates( $r['release'] ) );
+				}
+				$id = wp_insert_post( wp_slash( $args ), true );
 				if ( is_wp_error( $id ) || ! $id ) {
 					self::row( 'Articles', $r['title'], 'Not saved: ' . ( is_wp_error( $id ) ? $id->get_error_message() : 'unknown error' ) );
 					continue;

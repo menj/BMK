@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.37
+Stable tag: 3.0.38
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,13 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.38 =
+No Site Setup steps. Groundwork for the fortnightly article series: a new article can now be given its publication day in advance.
+
+= 3.0.38 =
+* Added: an article in inc/data/articles/ can carry its own publication day, so a series is scheduled instead of published by hand.
+* Added: the fortnightly calendar for the next 20 articles is recorded in docs/ssot.md.
 
 = 3.0.37 =
 Site Setup replaces the text of "The Death of Muhammad (P)" with the rewritten article and adds its 7 figures, unless the article was edited after 2026-11-23. Undo puts the previous text back.

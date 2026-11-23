@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.38
+
+Upload as before (folder named `BMK`). No Site Setup steps: this release only lets a new article in `inc/data/articles/` name the day it is to appear, which the coming fortnightly series uses. Nothing on the site changes until a batch carrying such an article is added.
+
 ## Upgrading to 3.0.37
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 31 runs step `revisions` once more and replaces the text of "The Death of Muhammad (P)" with the rewritten article, copying its 7 new figures into uploads), and clear any page cache. The revision lands only if the article has not been edited since 2026-11-23 05:32:15 GMT, which is the state batch 4 left; otherwise Site Setup names it and leaves it alone. Undo puts the previous text back, and WordPress keeps it as a revision.

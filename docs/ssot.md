@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.37. This file records how the theme is built and the decisions
+Version 3.0.38. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -692,6 +692,43 @@ Death of Muhammad": al-Firuzabadi's entry for al-abhar (al-Qamus al-Muhit,
 p. 355) replaces the al-niyat entry (p. 691) the article had quoted under
 that name, and quotes Shoemaker (2012) on the poisoning tradition. It lands only while the article is unedited since
 2026-01-14 12:17:01 GMT.
+
+
+### The fortnightly series (3.0.38)
+
+Articles in `inc/data/articles/` may carry `date` (site time) and
+`date_gmt`: a day still ahead is inserted as `future`, so WordPress
+publishes it on the morning named, and a day already past is published at
+once. `release` with `after_days` still works, counting from the moment
+Site Setup runs. The series below is 2 articles a fortnight at 09:00,
+Asia/Kuala_Lumpur, written by Mohd Elfie Nieshaem Juferi, ordered by the
+monthly searches the keyword study measured for each subject.
+
+| Release | Date | Article | Searches a month |
+|---|---|---|---|
+| 1 | 2026-12-07 | The Pictures In The Missionary Case Against Islam | 20220 |
+| 1 | 2026-12-07 | What Does The Talmud Say About Jesus? | 16220 |
+| 2 | 2026-12-21 | Is Allah Baal? Hubal, Baal And The Name Of God | 13280 |
+| 2 | 2026-12-21 | Qur'an 49:13: Made Into Nations And Tribes To Know One Another | 5410 |
+| 3 | 2027-01-04 | Was Peter Married? The Apostle, His Wife And The Celibate Papacy | 5330 |
+| 3 | 2027-01-04 | Pierced: Zechariah 12:10 And Psalm 22:16 Re-Examined | 4760 |
+| 4 | 2027-01-18 | Matthew 27:52-53: The Saints Who Walked Out Of Their Tombs | 3740 |
+| 4 | 2027-01-18 | Why Do Muslims Call Jesus 'Isa? | 2910 |
+| 5 | 2027-02-01 | Metatron: Judaism's 'Second YHWH' And The Christian Argument | 2660 |
+| 5 | 2027-02-01 | Monogenes: Does 'Only Begotten' Make Jesus God? | 1370 |
+| 6 | 2027-02-15 | Isaiah 7:14: Does 'Almah Mean Virgin? | 1100 |
+| 6 | 2027-02-15 | Makr: Is Allah The Best Of Deceivers? | 820 |
+| 7 | 2027-03-01 | Galen And Qur'anic Embryology: Borrowed Or Not? | 710 |
+| 7 | 2027-03-01 | By Their Fruits: The Holy Spirit And Christian History | 510 |
+| 8 | 2027-03-15 | Proskuneo: Does Bowing To Jesus Prove His Deity? | not measured |
+| 8 | 2027-03-15 | The Earliest Qur'an Manuscripts And What They Show | not measured |
+| 9 | 2027-03-29 | Fifty Thousand Errors In The Bible? | not measured |
+| 9 | 2027-03-29 | Geiger Revisited: Did Islam Borrow From Judaism? | not measured |
+| 10 | 2027-04-12 | Forged Surahs And Fake Poems | not measured |
+| 10 | 2027-04-12 | Hughes' Dictionary Of Islam, In Pictures | not measured |
+
+Each article is written and cited before its slot is filled; a slot with no
+article yet is simply absent from the batch file.
 
 ## 9j. Videos (3.0.1)
 

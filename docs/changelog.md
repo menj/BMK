@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.38] - Articles can be dated ahead - 2026-11-23
+
+### Added
+
+- **A new article may be given its publication day in advance.** A record in
+  `inc/data/articles/` can carry `date` (site time) with `date_gmt`: a day
+  still ahead is inserted with the status `future`, so WordPress publishes it
+  that morning by itself, and a day already past is published at once.
+  `release` with `after_days`, which counts from the moment Site Setup runs,
+  works as before. Until now the step accepted only `publish`, `draft` or
+  `pending`, so a series had to be published by hand.
+- **The fortnightly calendar is recorded in `docs/ssot.md`**: 20 articles, 2
+  every other Monday at 09:00 from 7 December 2026 to 12 April 2027, each
+  written by Mohd Elfie Nieshaem Juferi, ordered by the monthly searches the
+  keyword study measured. The articles themselves are added to the batch file
+  as each one is written and its sources checked.
+
 ## [3.0.37] - "The Death of Muhammad (P)" rewritten - 2026-11-23
 
 ### Changed
