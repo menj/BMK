@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.37
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 31 runs step `revisions` once more and replaces the text of "The Death of Muhammad (P)" with the rewritten article, copying its 7 new figures into uploads), and clear any page cache. The revision lands only if the article has not been edited since 2026-11-23 05:32:15 GMT, which is the state batch 4 left; otherwise Site Setup names it and leaves it alone. Undo puts the previous text back, and WordPress keeps it as a revision.
+
 ## Upgrading to 3.0.36
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 30 rewords the source line of the Bible quotations in the theme's eight articles; the verse links stay), and clear any page cache.

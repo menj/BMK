@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.36. This file records how the theme is built and the decisions
+Version 3.0.37. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -678,6 +678,15 @@ Original Forgiveness" (day 1), "Arabic Bible 'Calligraphy'" and "Al
 Siratul Mustaqiim" (day 2, so their links to each other open together),
 and "Some Thoughts On The Abhorrent Cartoons Of Prophet Muhammad" (day 5).
 
+Batch `2026-11-batch-05` (3.0.37, Site Setup version 31) rewrites "The
+Death of Muhammad (P)" to the article standards of 11b: Qur'an 5:67 under
+its own heading, one interval from Khaybar to the death, the Khaybar
+reports quoted and answered, and an appendix that admits a poison only if
+the record places it in 7th-century Arabia. It carries 7 drawn figures
+(`media/images/polemical-rebuttals/`, CC0 in the batch's media records). It
+lands only while the article is unedited since 2026-11-23 05:32:15 GMT, the
+state batch 4 left.
+
 Batch `2026-11-batch-04` (3.0.29, Site Setup version 27) corrects "The
 Death of Muhammad": al-Firuzabadi's entry for al-abhar (al-Qamus al-Muhit,
 p. 355) replaces the al-niyat entry (p. 691) the article had quoted under
@@ -1211,6 +1220,7 @@ Site Setup at 3.0.2 (version 11):
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |
 | `revisions` batch 4 | `inc/data/revisions/2026-11-batch-04.json` | "The Death of Muhammad": al-Firuzabadi's al-abhar entry corrected (3.0.29, Site Setup version 27) |
+| `revisions` batch 5 | `inc/data/revisions/2026-11-batch-05.json` | "The Death of Muhammad (P)" rewritten, with the appendix on the poisons of 7th-century Arabia and 7 figures (3.0.37, Site Setup version 31) |
 
 Site Setup at 3.0.12 (version 13) runs `articles` again for
 `inc/data/articles/2026-11-debate-answers.json`: four articles ("Can God

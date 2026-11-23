@@ -6,6 +6,66 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.37] - "The Death of Muhammad (P)" rewritten - 2026-11-23
+
+### Changed
+
+- **"The Death of Muhammad (P): Poison, Prophethood, and the Misreading of
+  Sources" is rewritten** (`inc/data/revisions/2026-11-batch-05.json`; Site
+  Setup version 31 runs step `revisions` once more). It lands only while the
+  article is unedited since 2026-11-23 05:32:15 GMT, which is the state that
+  batch 4 left. Every source was checked against the text before use.
+  - It opens with Qur'an 69:44-47 in the Uthmani script and A. Yusuf Ali's
+    translation, states the allegation and its purpose, and closes with a
+    verdict and Qur'an 3:144.
+  - The section headed Qur'an 5:67 now discusses 5:67: the guards dismissed
+    when the verse came down (al-Tirmidhi 3046) and the Prophet's answer to
+    the woman of Khaybar, "Allah will never give you the power to do it"
+    (Sahih Muslim 2190a).
+  - One interval throughout: the meal at Khaybar came almost 4 years before
+    the death. The last illness is 13 or 14 days (al-Mubarakpuri), with the
+    fever from al-Bukhari 4442, 4443-4444 and 5648.
+  - Abu Dawud 4512 is quoted and answered in the text: the "prophet test"
+    was the woman's own, and by her own words he passed it.
+  - The poison's part is given as the Companions held it (Ibn Mas'ud, Musnad
+    Ahmad 3617, 3873 and 4139: martyrdom) and as Western historians hold it
+    (Welch; Shoemaker, 301 nn. 72 and 75; Kohlberg). Neither fits a threat
+    of immediate seizure.
+  - *Watin* and *abhar* are explained from Ibn al-Athir and al-Firuzabadi,
+    keeping batch 4's correction, and the Prophet's words are read as the
+    Arab idiom for the approach of death. The claim that *abhar* "could
+    refer to the abdominal aorta" is gone.
+
+### Added
+
+- **An appendix built on what the Hijaz actually had.** A substance is
+  considered only if the record places it in Arabia in the 7th century, and
+  only then is its course in the body weighed.
+  - What grew there: colocynth, oleander and ushar, from field surveys of
+    the peninsula's poisonous plants (Alhammad 2022; El Ghazali and Mousa
+    2014; the UAE and Oman toxic-plant listings) with the clinical
+    literature on each (Hussain et al. 2014; Goldfain et al. in *Gut*; Khan
+    et al. in the *Saudi Medical Journal*; Bandara et al.; Eddleston et al.
+    in *Heart*).
+  - What the mines and the trade brought: arsenic as orpiment and realgar,
+    with Ibn Wahshiyya's *Book on Poisons* in Levey's edition, and lead from
+    Mahd adh-Dhahab and al-Radrad (USGS Report 256; Merkel et al. 2016),
+    read with Ratnaike, *QJM*, the UK Health Security Agency, Flora et al.,
+    Clarkson and Magos, Wexler and Nriagu.
+  - What it did not have: poison hemlock, whose native range Kew places
+    outside Arabia, and the death cap, a fungus of European oak woods (Wolfe
+    and Pringle 2012). The Leongatha case of 2023 is cited from the news
+    reports of the sentencing. No source in the article is Wikipedia.
+  - The 3 courses the literature allows, against the 4th the claim needs:
+    one mouthful, nothing to be seen for almost 4 years, then a sudden
+    death.
+- **7 figures drawn for the appendix**, as WebP and AVIF in
+  `media/images/polemical-rebuttals/`: colocynth, oleander, ushar, orpiment
+  and realgar, poison hemlock, the death cap, and a chart setting each
+  poison's course against the years from Khaybar to the death. They are the
+  theme's own drawings, credited and released CC0 in the batch's media
+  records, and the `revisions` step copies them into uploads.
+
 ## [3.0.36] - Bible quotations name the translation only - 2026-11-23
 
 ### Changed

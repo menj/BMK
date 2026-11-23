@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.36
+Stable tag: 3.0.37
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,6 +146,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.37 =
+Site Setup replaces the text of "The Death of Muhammad (P)" with the rewritten article and adds its 7 figures, unless the article was edited after 2026-11-23. Undo puts the previous text back.
+
 = 3.0.36 =
 Site Setup rewords the source line of the Bible quotations in eight articles. Clear the page cache.
 
@@ -284,6 +287,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.37 =
+* Changed: "The Death of Muhammad (P)" is rewritten: Qur'an 5:67 under its own heading, one interval of almost 4 years from Khaybar to the death, Abu Dawud 4512 quoted and answered, and the Companions' reading of the poison as martyrdom set beside the historians' reading of a fever.
+* Added: an appendix on the poisons the Hijaz had in the 7th century, with 7 drawn figures and a chart of how long each poison takes.
 
 = 3.0.36 =
 * Changed: the theme's articles name the Bible translation only, not the site their verse links lead to; Site Setup updates the copies already on the site.
