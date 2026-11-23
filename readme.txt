@@ -243,7 +243,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.17 =
-* Changed: "The Death of Muhammad (P)" is revised: Qur'an 5:67 discussed under its own heading, one interval (almost 4 years) from Khaybar to the death, Abu Dawud 4512 answered, the poisons appendix removed, ESV quotations linked to thebible.exposed, notes in the house style, Rank Math title, description and FAQ.
+* Changed: "The Death of Muhammad (P)" is revised: Qur'an 5:67 discussed under its own heading, one interval (almost 4 years) from Khaybar to the death, Abu Dawud 4512 answered, the poisons appendix rewritten with clinical sources, ESV quotations linked to thebible.exposed, notes in the house style, Rank Math title, description and FAQ.
 
 = 3.0.16 =
 * Fixed: the four debate articles name their writer, Mohd Elfie Nieshaem Juferi.

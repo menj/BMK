@@ -31,9 +31,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   - The claim that *abhar* "could refer to the abdominal aorta" is gone;
     *watīn* and *abhar* are explained from Ibn al-Athir and al-Firuzabadi,
     and the Prophet's words as the idiom for the approach of death.
-  - The poisons appendix is removed: it argued against a poison lying
-    dormant for years, which no report describes (al-Bukhari 2617 and 4428
-    describe a harm that stayed with him).
+  - The appendix on the poisons available in 7th-century Arabia is kept and
+    rewritten: colocynth, arsenic, hemlock, lead and mercury, each with a
+    clinical source (StatPearls, the UK Health Security Agency, case reports
+    in the *Journal of Medical Case Reports* and the *Saudi Medical
+    Journal*). It now allows what arsenic can do weeks after a dose, and
+    reads the reports of a harm that stayed with him (al-Bukhari 2617 and
+    4428) with the Companions; the one outcome no candidate offers is a
+    single dose, years of silence and a sudden death.
   - Bible quotations are in the ESV, one wording each, linked to their
     verses on thebible.exposed; Bible references and titles of works are in
     the notes, which follow the house style.
