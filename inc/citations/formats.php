@@ -24,7 +24,7 @@ function bismika_cite_get_author_name() {
     $guest_author = get_post_meta($post->ID, 'guest-author', true);
     
     if (!empty($guest_author)) {
-        $authors[] = sanitize_text_field($guest_author);
+        $authors[] = function_exists('bismika_faruqi_text') ? bismika_faruqi_text(sanitize_text_field($guest_author)) : sanitize_text_field($guest_author);
     } elseif (function_exists('get_coauthors')) {
         $coauthors = get_coauthors($post->ID);
         foreach ($coauthors as $author) {
@@ -73,7 +73,7 @@ function bismika_cite_get_authors_array() {
     $guest_author = get_post_meta($post->ID, 'guest-author', true);
     
     if (!empty($guest_author)) {
-        $authors[] = sanitize_text_field($guest_author);
+        $authors[] = function_exists('bismika_faruqi_text') ? bismika_faruqi_text(sanitize_text_field($guest_author)) : sanitize_text_field($guest_author);
     } elseif (function_exists('get_coauthors')) {
         $coauthors = get_coauthors($post->ID);
         foreach ($coauthors as $author) {

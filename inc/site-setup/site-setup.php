@@ -15,23 +15,38 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '11';
+const BISMIKA_SETUP_VERSION = '25';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
-	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects', 'salutations', 'retitles' ),
-	'2' => array( 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects', 'salutations', 'retitles' ),
-	'3' => array( 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'salutations', 'retitles' ),
-	'4' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'staging', 'newspaper', 'salutations', 'retitles' ),
-	'5' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'newspaper', 'salutations', 'retitles' ),
-	'6' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'salutations', 'retitles' ),
-	'7' => array( 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'salutations', 'retitles' ),
-	'8' => array( 'image_dupes', 'captions', 'salutations', 'retitles', 'series', 'featured' ),
-	'9' => array( 'salutations', 'retitles', 'series', 'featured' ),
-	'10' => array( 'salutations', 'retitles', 'series' ),
+	'1' => array( 'site_icon', 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles' ),
+	'2' => array( 'site_icon', 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles' ),
+	'3' => array( 'site_icon', 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles' ),
+	'4' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles' ),
+	'5' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'newspaper', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles' ),
+	'6' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles' ),
+	'7' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles' ),
+	'8' => array( 'site_icon', 'absorbed', 'image_dupes', 'captions', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'10' => array( 'site_icon', 'domains', 'glossary', 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'11' => array( 'site_icon', 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'12' => array( 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'13' => array( 'featured', 'articles', 'writers', 'contribute_form', 'contact_pages', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'14' => array( 'featured', 'writers', 'contribute_form', 'contact_pages', 'articles', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'15' => array( 'featured', 'contact_pages', 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'16' => array( 'featured', 'writers', 'contact_pages', 'articles', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'17' => array( 'stored_templates', 'writers', 'contact_pages', 'articles', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'18' => array( 'contact_pages', 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'19' => array( 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'20' => array( 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'21' => array( 'category_base', 'redirects', 'articles', 'writers', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'22' => array( 'articles', 'writers', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'24' => array( 'photos', 'salutations', 'retitles', 'series' ),
+	'23' => array( 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
 );
 
 require __DIR__ . '/data.php';
+require __DIR__ . '/bible-esv.php';
 require __DIR__ . '/class-bismika-journal.php';
 require __DIR__ . '/class-bismika-setup.php';
 require __DIR__ . '/class-bismika-seed.php';

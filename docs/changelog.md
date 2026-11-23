@@ -6,69 +6,758 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.3] - Honorifics and subject guides - 2026-11-23
+## [3.0.26] - Photographs, honorifics, subject guides and titles - 2026-11-23
 
 ### Added
 
+- **A photograph for every article that showed only the logo** (Site
+  Setup step `photos`, `inc/data/featured-images.json`, `media/images/`).
+  227 articles, each with a photograph from Pexels or Pixabay chosen for
+  its subject: manuscripts, places, buildings, objects and landscapes.
+  None shows a prophet or a devotional figure. Each record carries its
+  credit, photographer, source page and licence, which the caption and the
+  ImageObject show. An article found under its shortened slug
+  (`inc/data/slugs.json`) is matched too, and one that already has a
+  featured image keeps it.
 - **Honorifics as their Arabic ligatures** (`inc/honorifics.php`,
-  `assets/css/honorifics.css`, `assets/images/honorifics/`, Site Setup
-  step `salutations`). The archive wrote the salutations in Latin
-  letters: "(P)" 1,399 times, with (PBUH), (AS), (S), (SAW), (RA) and
-  "Allah Subhana Wa Ta'ala". Each becomes the ligature for the person
-  before it: ﷺ for the Prophet (1,143), ﵇ for the other prophets and the
-  angels (540), ﵍ for Maryam (15), ﵈ for a plural (8), ﵁ and ﵂ for the
-  Companions (17), ﷾ for God (28) and ﵎ once, with ﷿ and ﷻ ready for
-  "ʿazza wa jall" and "jalla jalāluhu". Six with no name
-  before them stay as written. The text keeps the character; readers see
-  a WebP picture of it in the colour of the text, and screen readers hear
-  "peace be upon him" and the like. Undo restores the Latin forms.
+  `assets/css/honorifics.css`, `assets/images/honorifics/`, step
+  `salutations`). "(P)" and the other written forms become ﷺ for the
+  Prophet (1,143), ﵇ for the other prophets and the angels (540), ﵍ for
+  Maryam (15), ﵈ for a plural (8), ﵁ and ﵂ for the Companions (17), ﷾ for
+  God (28) and ﵎ once, with ﷿ and ﷻ ready. Six with no name before them
+  stay as written. The text keeps the character; readers see a WebP
+  picture of it in the colour of the text, and screen readers hear "peace
+  be upon him" and the like.
 - **Eleven subject guides** (`inc/series/series.php`): How the Qur’an Was
   Preserved, The Qur’an and the Earlier Scriptures, The Arabic of the
   Qur’an, The Qur’an and the Natural World, The Evidence for Muhammad’s
   Prophethood, Difficult Reports in the Life of the Prophet, God in Islam,
   Jesus and the Trinity, Paul of Tarsus, Law, War and Society in Islam,
-  and How the Bible Came Together. Each gathers its categories plus named
-  articles; every article in a critic's index is also on one. The
-  response hub stays and lists them first.
+  and How the Bible Came Together. Every article in a critic's index is
+  also on one. The response hub stays and lists them first.
 
-- **New titles for 21 articles** (Site Setup step `retitles`,
-  `inc/data/retitles.json`), chosen by the owner: questions and subjects
-  in place of "Response to…" and similar, among them "The Character of
-  the Prophet Muhammad: Common Charges Examined", "Ar-Rahman and Rimmon:
-  Is "the Merciful" a Syrian Idol?" and "What Does "Peace Be Upon Him"
-  Mean?". Addresses are unchanged. A title edited since the archive is
-  kept and named in the report.
+### Changed
+
+- **New titles for 21 articles** (step `retitles`,
+  `inc/data/retitles.json`), chosen by the owner. Addresses are unchanged;
+  a title edited since the archive is kept and named in the report.
 
 ### Fixed
 
 - **"Updated" repeating the published date** (`inc/blocks.php`): the
-  article header showed both "Published" and "Updated" with the same date.
-  The Updated cell now appears only when the article changed on a later
-  day than it was published, as in the sister themes.
-- **Site Setup on a site two versions behind**: the steps of 3.0.2
-  (`featured`) and 3.0.3 are in the lists for every earlier setup version,
-  so a site that skips a release still runs them.
+  Updated cell of the article header now appears only when the article
+  changed on a later day than it was published.
 
 ---
 
-## [3.0.2] - Featured photographs - 2026-11-22
-
-### Added
-
-- **A photograph for every article that had none** (Site Setup step
-  `featured`, `inc/data/featured-images.json`, `media/images/`). 232
-  articles opened with the logo panel. Each now has a photograph from
-  Pexels (199) or Pixabay (33), chosen for its subject: manuscripts,
-  places, buildings, objects and landscapes. None shows a prophet or a
-  devotional figure. Each record carries its credit, photographer, source
-  page and licence, which the caption and the ImageObject show. An article
-  whose featured image an editor set keeps it. Undo removes the records
-  and the links.
+## [3.0.25] - Bible quotations in the ESV, linked to The Bible Exposed - 2026-11-23
 
 ### Changed
 
-- Site Setup version 10. A site at version 9 runs the `featured` step
-  alone.
+- **Every article the theme wrote now quotes the English Standard Version
+  as printed at thebible.exposed, and links each Bible reference to its
+  verse there**: "Can God Die?", "Paul, Jesus And Meat Sacrificed To Idols",
+  "Haman In The Qur'an", "Did Abraham Call God \"Father\"?", both
+  Deuteronomy articles, and "al Faruqi on Christian Ethics" (already ESV;
+  now linked). About 160 references, 176 distinct verse links, all checked
+  against the site; every quotation checked word for word against the ESV
+  text there.
+- Where the argument turned on a KJV word, the text follows the ESV:
+  Deuteronomy 22:29 "because he has violated her" (and Lamentations 5:11,
+  "Women are raped in Zion"), Deuteronomy 21:14 "since you have humiliated
+  her", Acts 15:28 "these requirements", 1 Corinthians 8:9 "this right of
+  yours", Isaiah 63:16 "though Abraham does not know us". Headings that
+  quoted the KJV are updated; their anchors are kept.
+- On the live site, Site Setup version 24 (step `bible_esv`) replaces the
+  exact KJV passages listed in `inc/data/bible-esv.json` and links the
+  references in each article's notes and quotation credits. A passage is
+  replaced only where it is found, so later edits to an article stay.
+  Journaled; run once per article.
+
+ - New article: Mariyah al-Qibtiyyah - 2026-11-22
+
+### Added
+
+- **"Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of
+  Muhammad?"** by Mohd Elfie Nieshaem Juferi
+  (`inc/data/articles/2026-11-mariyah.json`; 2,594 words, 29 notes). Her
+  arrival as a gift from al-Muqawqis, her son Ibrahim, her funeral, her
+  village spared the land tax; her status as <em>umm walad</em>, stated as
+  the early sources give it; the two occasions of Qur'an 66:1; and the
+  women of the prophets' households in the Bible (Hagar, Bilhah, Zilpah,
+  Keturah, David's and Solomon's concubines, Exodus 21:7–11, Leviticus
+  25:44–46).
+- **Bible references from The Bible Exposed.** Bible quotations are the
+  ESV as printed at thebible.exposed, and each is linked to its verse there
+  (`/bible/<book>/<chapter>/#v<verse>`; 23 links, all checked), with three
+  of its commentary notes (Keturah, polygamy, slavery). Galatians is
+  framed with F. Bertram Clogg, <em>An Introduction to the New
+  Testament</em> (3rd ed., 1948), pp. 42–44.
+- Focus keyword "Mariyah al-Qibtiyyah". The Prophet; Polemical Rebuttals.
+  Photo: a felucca on the Nile (Michelle Chadwick / Pexels). "Further
+  reading" links to it from four related articles, including "Was Keturah
+  the Wife or the Concubine of Abraham?".
+- Site Setup version 23 publishes it (steps `articles`, `writers`).
+
+ - Subject pages: redirect loop fixed, /category/ stripped - 2026-11-22
+
+### Fixed
+
+- **Every subject page was a redirect loop** (all 38: /christianity/,
+  /christianity/christian-doctrines/, /bible/bible-commentary/ and the
+  rest). The theme's redirect rule for old subject addresses sent
+  /christianity/ to /category/christianity/, written into Rank Math in
+  3.0.1, while Rank Math's "Strip Category Base" sent
+  /category/christianity/ back to /christianity/. The rule is no longer made
+  when the base is stripped (`bismika_category_base_stripped()`), and the
+  next sync removes it from Rank Math.
+
+### Changed
+
+- **/category/ is stripped everywhere.** Links to /category/<subject>/ in
+  the navigation, templates, patterns and articles become /<subject>/ as
+  pages render (`bismika_category_base_links()`, inc/links.php), and Site
+  Setup version 22 (step `category_base`) rewrites the stored menu,
+  templates and patterns, and keeps Rank Math's Strip Category Base on.
+  Journaled.
+
+ - New article: Deuteronomy 21:10-14 - 2026-11-22
+
+### Added
+
+- **"Deuteronomy 21:10-14: Was The Captive Bride Law Humane?"** by Mohd
+  Elfie Nieshaem Juferi (`inc/data/articles/2026-11-deuteronomy-captive.json`;
+  2,713 words, 28 notes). It answers the missionary claim that the law of
+  the captive woman was humane and Islam's rules were not: the law's own
+  words and the verb <em>ʿinnâ</em>; where the captive came from
+  (Deuteronomy 20:13–17, Numbers 31:17–18, Judges 21); Rashi, the Talmud
+  (Kiddushin 21b–22a) and Maimonides on the "first intercourse"; and
+  Islam's rules on captives, including classical concubinage, stated
+  plainly with its limits (waiting period, mother and child, <em>umm
+  walad</em>, manumission) and the scholars' 2014 letter on abolition.
+  Focus keyword "Deuteronomy 21:10-14". Bible Commentary, The Bible; photo:
+  ruined stone walls (Roman Odintsov / Pexels). "Further reading" links to
+  it from four related articles, including the Deuteronomy 22:28-29 article.
+- Site Setup version 21 publishes it (steps `articles`, `writers`).
+
+ - New article: Deuteronomy 22:28-29 - 2026-11-22
+
+### Added
+
+- **"Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?"** by
+  Mohd Elfie Nieshaem Juferi (`inc/data/articles/2026-11-deuteronomy-22.json`;
+  2,850 words, 31 notes). It answers the missionary reading of the verses as
+  seduction: the five cases of Deuteronomy 22:13–29, the Hebrew verbs
+  <em>tāpaś</em> and <em>ʿinnâ</em> (Brown, Driver and Briggs), Exodus
+  22:16–17, the Middle Assyrian Laws §§55–56, the Mishnah and Talmud on the
+  violator, and rape in Islamic law (Qur'an 4:19, 24:33; al-Bukhari 6949;
+  Malik's <em>Muwatta'</em>). Focus keyword "Deuteronomy 22:28-29", the
+  site's largest gap in the SEMrush analysis. Bible Commentary, The Bible;
+  photo: an open Torah scroll (cottonbro studio / Pexels). "Further reading"
+  links to it from four related articles.
+- Site Setup version 20 publishes it (steps `articles`, `writers`).
+
+ - Contact page and Privacy Policy follow the submission form - 2026-11-22
+
+### Changed
+
+- **Contact page**: "Contributing Articles" no longer asks for .html or .txt
+  files by email; it points to the form on the Contribute and Donate page
+  (PDF, Word or a Google Docs link). "Havard" is spelt Harvard, and the empty
+  "let us know" link goes to the form.
+- **Privacy Policy**: a new section, "Sending us a response", says what the
+  submission form keeps (the file or link, its title, name and email), where
+  (a folder closed to the web, opened only by the editor), and for how long
+  (deleted with its message after 180 days, or sooner on request). The date
+  at the foot is updated. Also in `inc/data/pages/privacy-policy.json` for
+  new sites.
+- Site Setup version 19, step `contact_pages`. Each change is made once and
+  journaled, so Undo restores both pages.
+
+ - Google's G on the preferred-source buttons - 2026-11-22
+
+### Changed
+
+- **Google's G** in its four colours replaces the star on every "Add as a
+  preferred source" button: the share-bar chip, the panel after each
+  article (a white disc in place of the navy one) and the home page's
+  "Prefer us on Google" pill. Inline SVG on a small white disc, so it reads
+  on the navy and accent fills (`bismika_gps_g()`, inc/preferred-source.php).
+
+ - Preferred source in the share bar - 2026-11-22
+
+### Added
+
+- **A "Google" chip in each article's share bar**, under the title: the
+  gold star icon and one word, in the share buttons' round outline, turning
+  accent on hover. It opens the same "Add as a preferred source" flow as the
+  panel after the article; its tooltip and screen-reader label say "Add
+  Bismika Allahuma as a preferred source on Google". Left out of print.
+  Theme Options, General, Google preferred source (`bismika_gps_share`).
+
+### Fixed
+
+- The share bar's buttons are all the same size (the links were 2px larger
+  than the copy and print buttons).
+
+ - Google preferred source, Trending topics on one row - 2026-11-22
+
+### Added
+
+- **"Add as a preferred source" on Google** (`inc/preferred-source.php`,
+  `assets/css/preferred-source.css`, `assets/js/preferred-source.js`): a
+  panel after each article, in the light band with a gold-starred navy mark
+  and a navy pill, and a "Prefer us on Google" pill in the home page's Never
+  Miss a Response section. Each button is a link to Google's preferences
+  page for the site, so it works without JavaScript; Google's library loads
+  only when a reader points at, touches or focuses a button (never on page
+  load), in manual mode, and then opens Google's in-page flow. Left out of
+  print. Theme Options, General, Google preferred source
+  (`bismika_gps_on`, `bismika_gps_article`, `bismika_gps_home`,
+  `bismika_gps_theme`: light or dark dialog).
+
+### Changed
+
+- **Trending topics** fit one row on wide screens: tags that would wrap are
+  hidden (`assets/js/trending.js`); on phones the row scrolls sideways.
+  Tags named in Theme Options, Homepage, "Trending topics: tags to leave out"
+  (`bismika_trending_hide`, default "Sam Shamoun") are never shown.
+
+## [3.0.16] - Card excerpts and dates, headline hover, parallax - 2026-11-22
+
+### Added
+
+- **Parallax** on the large pictures (`assets/js/parallax.js`): the
+  Opinions feature photo, each article's own picture and cover pictures
+  move more slowly than the page as it scrolls. Theme Options, General,
+  Motion (`bismika_parallax`: strong, the default; gentle; off). Half as
+  strong on phones; a picture shown whole on a flat background stays
+  still; nothing moves under `prefers-reduced-motion`.
+
+### Fixed
+
+- The four debate articles ("Can God Die?", "Paul, Jesus And Meat
+  Sacrificed To Idols", "Haman In The Qur'an", "Did Abraham Call God
+  \"Father\"?") name their writer, Mohd Elfie Nieshaem Juferi, instead of the
+  publishing account (`inc/data/writers.json`; Site Setup version 18).
+
+### Changed
+
+- **Card excerpts** are at most 150 characters, cut at a whole word, and
+  end with a quiet "Read on →" link counted in the 150
+  (the `render_block_core/post-excerpt` filter in inc/content-fixes.php; Theme Options,
+  Homepage, `bismika_excerpt_chars`, 80 to 150). The summary under an
+  article's own title is left whole.
+- **Dates on cards**: every card's foot line shows the publication date
+  beside the reading time ("22 Nov 2026 · 10 min read"); archive cards and
+  Editor's Picks too.
+- **The home page tells a story** (templates/front-page.html): the voice
+  (Opinions), the work (Polemics), the proof (Editor's Picks), the life
+  (The Latest), the range (Trending topics and the Topic Index), another
+  voice (Watch), the way in and the invitation (Start Here and the
+  editor card), the follow (Never Miss a Response). The ads sit after The
+  Latest and after Watch, clear of the opening run. No article shows twice
+  on the page. Site Setup version 18 sets aside any Site Editor copy of the
+  home template so the new order applies.
+- **Editor's Picks is dynamic** (`bismika_picks_ids()` in inc/blocks.php):
+  drawn from the sticky posts and the Start here articles (about 30 on
+  the live site), shuffled on each visit, never repeating an article shown
+  elsewhere on the page; the Start Here paths and the Topic Index take part
+  in the same no-repeat rule. Theme Options, Homepage: `bismika_picks_pool`
+  (sticky and Start here, or sticky only) and `bismika_picks_order`
+  (random, or newest first).
+- **The footer bar carries all three buttons**: DONATE, CONTRIBUTE and
+  CONTACT in the masthead's colours, from one shared list
+  (`bismika_action_links()`), so the two never differ.
+- **Titles hover, subtitles do not** (base.css): on every card, row, list
+  and pick, hovering a "Title: Subtitle" link colours and underlines the
+  title only; the subtitle keeps its colour and takes no underline.
+- **The Opinions feature headline** on hover: no underline; a gold rule
+  draws in under the title (the subtitle stays as it is), the picture
+  zooms a little, the shade deepens and the Read button lights.
+
+- "Muslims Are Not Leaving Islam" leads with a photograph of a vast
+  congregation in prostration (Kafeel Ahmed / Pexels) instead of one of
+  its own charts, which stay in the text (`inc/data/featured.json`; Site
+  Setup version 17 runs `featured` again).
+
+### Fixed
+
+- The caption under an article's own picture kept a zero side margin,
+  which overrode the article column's automatic centring: on screens wide
+  enough for the column to stop at its maximum width, the caption sat at
+  the far left while the picture stayed centred
+  (`.bismika-article__caption`, single.css).
+
+---
+
+## [3.0.15] - Submissions, journal captions and notes, print - 2026-11-22
+
+### Added
+
+- **Submitted responses** on the Contribute and Donate page
+  (`inc/contact/submissions.php`, `assets/js/contact.js`): the form offers a
+  choice between writing to the editor and submitting a response as a PDF,
+  a Word (.docx) file or a Google Docs or Drive link, with a title and a
+  box confirming the work may be published under the sender's name. Kept
+  under Messages with a Download button and a Kind column; emailed with
+  the file attached (Theme Options, Contact). Site Setup step
+  `contribute_form` places it on the page.
+- **Print** (`inc/print.php`, `assets/js/print.js`, `assets/css/print.css`
+  rebuilt): a running head, the title block, two justified, hyphenated
+  columns (or one: Theme Options, Articles, Print), numbered figures,
+  quotations with a rule, notes in small type, the outside links numbered
+  and listed at the end, "Cite this article", page numbers. Pictures load
+  before printing.
+- Site Setup step `writers` (`inc/data/writers.json`).
+- **A portrait of Isma'il Raji al Faruqi** for "al Faruqi on Christian
+  Ethics", cropped to head and shoulders and centred
+  (`media/images/christianity/ismail-raji-al-faruqi.*`, `featured` step;
+  Site Setup version 16).
+- **Picture frames**: a featured picture can carry `frame` (fit, focus
+  position, background) in `inc/data/featured.json`, kept as
+  `_bismika_frame` on the attachment and applied wherever the picture is
+  drawn (`bismika_frame_style()`), so a portrait on a flat background shows
+  whole and centred in the wide frames instead of being cut.
+- **The masthead as one centred group** (`assets/css/header.css`,
+  `patterns/masthead.php`): from 1100px the logo, the title and the
+  DONATE / CONTRIBUTE / CONTACT stack sit together, the title on the page
+  centre and the logo and buttons the same distance either side (28 to
+  52px), instead of the logo and buttons pinned to the far edges. The
+  buttons are drawn in the band on wide screens and in the menu bar below
+  1100px.
+- **Print or save as PDF** button in the article's share bar: it opens
+  the browser's print dialog with the journal layout, where every major
+  browser offers Save as PDF. Print rules adapted from Hartija and
+  web2print (both MIT): abbreviations with their meaning, table headers
+  repeated on each page, rows never split, code in a typewriter face,
+  mirrored margins for double-sided printing. PhpChromeToPdf was not
+  bundled: it needs Chrome on the server and runs it by shell command for
+  each PDF, which most hosts cannot do and which would let anyone load the
+  server; the browser makes the same PDF with the same engine.
+- **Caption under the article's own picture**, set like the text's
+  captions (credit in small capitals), on screen and in print.
+- **Social marks** from the Minimalist Social Icons Pack
+  (`assets/images/social/`, GPL; its README kept there) for the footer's
+  profile links and the home page's Follow buttons, inlined by
+  `bismika_brand_icon()` in the text colour, with a hover. Theme Options,
+  Social adds Instagram, TikTok, Bluesky, Substack, Medium, Discord,
+  Spotify, SoundCloud and Academia.edu. The LinkedIn mark is Font Awesome
+  Free (CC BY 4.0): when a LinkedIn profile is set, the footer's legal line
+  carries the credit.
+
+### Changed
+
+- **Captions** set like a journal's: "FIGURE 1" label, the caption at the
+  picture's width under a hairline, the credit on its own line in small
+  capitals (`bismika_caption_credits()`).
+- **Author and source notes**: the 31 `<div class="author">` notes and one
+  italic writer line become a source line under the title or an author
+  note after the text, labelled Source, About the author, First published
+  or Note (`bismika_author_notes()`).
+
+### Fixed
+
+- "al Faruqi on Christian Ethics" shows its writer, Mohd Elfie Nieshaem
+  Juferi, instead of the publishing account.
+
+### Security
+
+- Uploads from readers: two types only through `wp_handle_upload()`, a
+  content check for scripts and macros, a size cap, random names, a folder
+  that refuses web access, downloads only with a nonce and the capability
+  to edit the message, and deletion with the message.
+
+---
+
+## [3.0.14] - CONTRIBUTE and CONTACT in the masthead - 2026-11-22
+
+### Added
+
+- **CONTRIBUTE and CONTACT buttons** below DONATE (`patterns/masthead.php`).
+  On wide screens the three stack at one width, centred in the band (a
+  compact stack and a slightly smaller title from 1100px to 1439px, so
+  they never meet the site name); on tablets they sit side by side in the
+  menu bar; on phones CONTRIBUTE and CONTACT become icon buttons beside
+  DONATE, their names kept for screen readers. New icons `contribute`
+  (pen) and `contact` (envelope) in `bismika_icon()`.
+- **Rollover** for all three (`assets/css/base.css`, `.bismika-action`):
+  the button lifts 2px, its colour deepens, its shadow grows and its icon
+  nudges forward; the same on keyboard focus, with a focus ring; no motion
+  under `prefers-reduced-motion`.
+- **Theme Options**: General, `bismika_masthead_more` (show the two
+  buttons, on by default) and `bismika_contribute_url` (empty: the
+  Contribute and Donate page, else the contact link); Colours, a
+  "Masthead buttons" group with `bismika_color_contribute` (#2e7d32) and
+  `bismika_color_contact` (#1565c0), output as `--bm-contribute` and
+  `--bm-contact`. DONATE keeps the scheme's red.
+
+### Changed
+
+- The DONATE button's styles moved from `.bismika-donate` to the shared
+  `.bismika-action` class; the `bismika-donate` class stays on the button.
+
+---
+
+## [3.0.13] - New Op-Ed: "Muslims Are Not Leaving Islam" - 2026-11-22
+
+### Added
+
+- **A new Op-Ed, "Muslims Are Not Leaving Islam: What Pew's 2026 Data Really Say About Conversion"** (`/muslims-not-leaving-islam-pew-2026/`,
+  Site Setup step `articles`,
+  `inc/data/articles/2026-11-muslims-not-leaving-islam.json`). Published by
+  Site Setup, so it is the newest Op-Ed. Categories Op-Ed and Islam;
+  Mohd Elfie Nieshaem Juferi as guest author. About 2,200 words, 43
+  footnotes, four tables and four charts. It answers the "mass exodus" and
+  "six million a year" claims from Pew Research Center's projections of 18
+  November 2026 and from sources outside Pew: Arab Barometer (2019, 2023),
+  the 2021 censuses of England and Wales, Canada and Australia, Scourfield
+  et al. (2012), Voas and Fleischmann (2012), Bullivant (2018), Miller and
+  Johnstone (2015), Garrison (2014), GAMAAN (2020), Brice (2011) and
+  Kaufmann (2010); the Qur'an in Yusuf Ali. Rank Math title, description
+  and focus keywords.
+- Nine tags: Christian Missionaries and ex-muslim, and seven new ones
+  (pew research center, religious switching, apostasy, conversion,
+  demographics, arab barometer, quran 2:256).
+- **Four charts** drawn for it (`media/images/op-ed/muslims-not-leaving-islam-*.webp`,
+  1600 px wide, alt text and a credit caption each); the net-switching
+  chart is the featured image.
+- A "Further reading" line to it in three related articles: "Some
+  Thoughts on Muslims Converting to Christianity and Vice-Versa",
+  "Missionary Activity in Kosovo" and the Nabeel Qureshi article.
+
+### Changed
+
+- Site Setup version 14 (`'13' => articles`). An article in
+  `inc/data/articles/` can carry `pictures`: images used inside its text,
+  each with the placeholder id its image block names; the step makes the
+  attachments (`Bismika_Setup::picture()`) and points the blocks at them.
+
+## [3.0.12] - Four new articles - 2026-11-22
+
+### Added
+
+- Four articles from arguments raised in a Muslim-Christian street debate
+  (Site Setup step `articles`, `inc/data/articles/2026-11-debate-answers.json`),
+  each over 2,500 words, every quotation referenced (King James Version,
+  Yusuf Ali), with a Rank Math title, description and focus keyword:
+  - "Can God Die? The Immortal God Of The Bible And The Missionary Paradox
+    Of The Cross" (`/can-god-die/`, focus "can God die");
+  - "Paul, Jesus And Meat Sacrificed To Idols: Whose Ruling Stands?"
+    (`/paul-meat-sacrificed-to-idols/`, focus "meat sacrificed to idols"),
+    linking to the Apostle of Doom chapters on the Jerusalem council;
+  - "Haman In The Qur'an: A Persian Courtier In Pharaoh's Egypt?"
+    (`/haman-in-the-quran/`, focus "Haman in the Qur'an");
+  - "Did Abraham Call God \"Father\"? The Fatherhood Of God In The Bible And
+    The Qur'an" (`/abraham-and-the-fatherhood-of-god/`, focus "fatherhood
+    of God").
+- A "Further reading" line to them in 14 related articles.
+- Four photographs from Pexels in `media/images/`, credited in their
+  captions.
+
+### Changed
+
+- Site Setup version 13 (`'12' => articles`; `articles` added to the
+  version 10 and 11 lists). An article in `inc/data/articles/` can carry a
+  `featured` picture (file, title, alt, caption), set up by the new
+  `Bismika_Setup::picture()`, which `featured` now uses too.
+
+---
+
+## [3.0.11] - Copyright years - 2026-11-22
+
+### Changed
+
+- The footer's copyright line reads "© 2003–2026 Muslim Responses To
+  Anti-Islam Polemics, all rights reserved." The second year follows the
+  calendar. 3.0.1 had removed the years; a line saved with other years, or
+  none, now shows these.
+
+## [3.0.10] - Larger names on cards - 2026-11-22
+
+### Changed
+
+- The writer's name in the card colophon is larger (13px, from 11px), the
+  reading time with it (12.5px); on phones the name wraps to a second line
+  instead of ending in an ellipsis.
+
+## [3.0.9] - Card colophon - 2026-11-22
+
+### Changed
+
+- **The foot of every article card** (base.css) was a grey line,
+  "Writer, 14 min read". It is now a colophon: a hairline that opens with
+  the gold eight-point star of the section rules, the writer in navy small
+  capitals on the left (cut short with an ellipsis if long), the reading
+  time with a clock on the right. The same on the home page's Latest,
+  Latest Articles under each article, archives and search.
+
+### Fixed
+
+- A colon inside quotation marks split a title into a subtitle ("Ali
+  Sina’s “Understanding Muhammad: A Psychobiography”"); WordPress writes the
+  marks as HTML entities, which the check now reads.
+
+## [3.0.8] - al Faruqi's years - 2026-11-22
+
+### Changed
+
+- **Isma’il Raji al Faruqi (1921–1986)**: the first mention of his full name
+  in an article's text gives his years, and so does the heading of his tag
+  page (`inc/names.php`). Notes keep the plain name as a citation; titles,
+  page titles and structured data are unchanged; a possessive mention
+  ("al Faruqi’s") waits for the next plain one; years already written after
+  the name are not repeated. Fixed with it: the name was not matched where
+  WordPress had written its apostrophe as an HTML entity.
+
+## [3.0.7] - The site's own ornament on the reading page - 2026-11-22
+
+### Changed
+
+- The features taken from other journals in 3.0.6 now carry the Masjid
+  Kapitan Keling ornament the theme is built on (kapitan.css), so they read
+  as this site's own:
+  - **Drop cap** in a gold eight-point star, the khatam of the minaret base
+    (Theme Options, Articles, Reading: star, diamond or plain; star by
+    default).
+  - **Contents box** opens with a navy band in the star lattice, a gold
+    star before "Contents" and the scalloped dome-drum edge that runs under
+    the menu; the section being read is marked with a gold star.
+  - **Notes** open with the gold star on the rule, as on the home page's
+    section rules.
+
+## [3.0.6] - Reading page, endmark icon - 2026-11-22
+
+Features taken from the Hashiya and Renovatio journals, fitted to the
+existing design.
+
+### Added
+
+- **Reading column** (`inc/article.php`, `assets/css/article.css`): the
+  article text runs in a column of about 760 pixels instead of the full
+  1,360. From 1,240 pixels wide the table of contents sits beside it in a
+  framed box that stays in view, with the section being read marked by a
+  gold diamond (`assets/js/article.js`). Narrower screens keep the table in
+  the text.
+- **Subtitles**: a title written "Title: Subtitle" shows the subtitle on its
+  own line in a lighter face, in the article header and on cards. Titles
+  are not changed; colons inside quotations and verse numbers are left.
+- **Share links** in the metadata bar: copy link, X, Facebook, WhatsApp,
+  email. Plain links, no third-party scripts.
+- **Diamond drop cap**: the first letter in a gold diamond frame (Theme
+  Options can set it back to plain).
+- **Notes as references**: a serif heading, no rules between notes, and two
+  columns on wide screens when there are six notes or more.
+- Theme Options, Articles, Reading: a switch for each of these.
+
+### Changed
+
+- **The endmark is the site icon.** Site Setup step `site_icon` sets the
+  Bismika seal as the browser-tab and home-screen icon (undoable), and the
+  page head adds a drawn SVG favicon that lightens in dark browser themes.
+  Theme Options, General, Site icon switches it off to keep an icon of your
+  own. The circle emblem stays the organisation logo in structured data
+  and link previews (`assets/images/logo-512.png`). Setup version 12.
+
+## [3.0.5] - One spelling for al Faruqi - 2026-11-22
+
+### Fixed
+
+- **Isma’il Raji al Faruqi**, spelled one way across the site
+  (`inc/names.php`). The archive had "Isma'il Ragi A. al Faruqi" (the new
+  Christian Ethics article's footnote), "Isma'il Raji al-Faruqi",
+  "Ismail R Al Faruqi", "Isma'il al-Faruqi" and "Ismail Faruqi"; all show
+  as "Isma’il Raji al Faruqi", and "al-Faruqi" alone as "al Faruqi". Made
+  as pages are shown (articles, footnotes, titles, excerpts, bylines, tag
+  names, citations, Rank Math titles and descriptions), so guest articles
+  are not edited; text inside HTML tags and addresses is left alone. The
+  article and seed source files use the same spelling.
+
+## [3.0.4] - Start here paths - 2026-11-22
+
+### Fixed
+
+- **Empty space in "New here? Start here."**: each reader path now follows
+  its two articles with links to its reply indexes (Qur'an errors, Bible
+  contradictions, missionary deception, critics, book reviews); the
+  path rows are tightened to one line height.
+- **"Video Replies from The Muslim Apologist" linked to the website**; it
+  now links to the YouTube channel.
+
+## [3.0.3] - Security audit - 2026-11-22
+
+### Security
+
+- Theme Options: the "Additional `<head>` code" field is saved only for
+  users with `unfiltered_html`, closing a path from `edit_theme_options` to
+  site-wide script on multisite or where unfiltered HTML is disallowed;
+  others see the field read-only (`inc/theme-options.php`).
+- Front-end pages send `Content-Security-Policy: frame-ancestors 'self'`
+  against clickjacking; embed views are left frameable, and an existing
+  upstream policy is never overridden (`inc/security-headers.php`).
+
+### Changed
+
+- The notice-page builder's loopback fetch follows
+  `https_local_ssl_verify` instead of always turning off certificate
+  checks (`inc/notices/notices.php`).
+
+### Compatibility
+
+- No data or Site Setup changes. Single-site administrators are unaffected
+  by the head-code rule.
+
+---
+
+## [3.0.2] - Translations, unlisted articles, cookie consent, private sign-in, shorter addresses - 2026-11-22
+
+### Added
+
+- **Translations, told to search engines** (`inc/languages/`, Theme Options
+  tab Languages). A "Translations" box on articles and pages (and fields on
+  subjects and tags) lists versions in other languages; each page carries
+  `hreflang` links to them and to itself, with x-default. An article can
+  name its own language (`<html lang>`, right-to-left for Arabic, Urdu and
+  Persian). The same alternates go into Rank Math's XML sitemaps. The tab
+  checks every listed address (codes, x-default, the 100-alternate limit,
+  pairs that do not point back, an address claimed twice) and exports or
+  imports the whole list as CSV. Replaces the separate hreflang plugin.
+- **Unlisted articles** (`inc/unlisted/`). A published article or page kept
+  off every list, search result and sitemap, with noindex, but open at its
+  own address. Set in the sidebar, Quick Edit or Bulk Edit; an "Unlisted"
+  view on Posts and Pages; listed in Theme Options, Articles. Replaces
+  the separate unlisting plugin.
+- **Cookie consent** (`inc/consent/`, Theme Options tab Privacy). The shared
+  consent interface plugins ask before setting cookies (`wp_has_consent()`
+  and the rest, in PHP and JavaScript, standard cookies, filters and
+  events), so Site Kit and others work unchanged. With "Ask for consent"
+  on, a bar in the scheme's colours asks once, a panel chooses by
+  category, "Cookie settings" in the footer reopens it, the theme's Google
+  tags start in consent mode with storage denied, and comment cookies
+  follow the preference choice. Replaces the separate consent-interface
+  plugin.
+- **A private sign-in address** (`inc/sign-in/`, Theme Options tab
+  Sign-in). The sign-in screen answers only at the address chosen;
+  wp-login.php and wp-register.php answer as missing pages; visitors who
+  open /wp-admin/ go to a page chosen or the "not found" page; every
+  sign-in link and email follows. `define( 'BISMIKA_SIGNIN_OFF', true );`
+  in wp-config.php brings wp-login.php back. Replaces the separate
+  hide-login plugin.
+- **"Wikipedia preview" in the editor's text toolbar**: select a word,
+  search Wikipedia, pick the article; readers get the preview card. Words
+  marked before keep working (Site Setup step `absorbed` gives them the
+  theme's own class).
+- **al Faruqi on Christian Ethics** (Site Setup step `articles`,
+  `inc/data/articles/`). A new article setting out Isma'il al Faruqi's
+  *Christian Ethics* (1967): the ethic of intent Jesus taught, the case
+  against original sin ("peccatism") and a redemption already done
+  ("saviourism"), what Islam adds, and his call for a "second
+  Reformation". Seventeen notes. In the For Christians guide, and linked
+  from The Problem of Paul, Paul in Islam, the atonement article and Who
+  is Jesus.
+- **A privacy policy that says what the site does** (Site Setup step
+  `privacy`, `inc/data/pages/privacy-policy.json`). The live site had only
+  WordPress's unpublished template, so the footer and the cookie bar had
+  nothing to link to. The page covers reading, cookies (by category, with
+  Cookie settings), comments and Akismet, the contact form and its 180
+  days, YouTube's privacy-enhanced player, Wikipedia previews, citation
+  counts, Cloudflare and readers' rights. A policy already published is
+  left alone.
+- **Original Sin or Original Forgiveness? published** (revision batch
+  `2026-11-batch-03`). The completed version from batch 1 never applied
+  because the draft had been touched after the export; it now applies while
+  the article is still a draft, and the draft's text is kept as a WordPress
+  revision. Linked from al Faruqi on Christian Ethics.
+- **Core advisories answered** (`inc/hardening.php`). CVE-2022-3590
+  (blind SSRF through pingbacks): the pingback methods are removed,
+  XML-RPC and trackbacks answer 403 unless Jetpack needs XML-RPC (or
+  `BISMIKA_KEEP_XMLRPC`), no X-Pingback header, no pings sent or taken.
+  CVE-2017-14990 (sign-up keys stored as plain text): used keys are
+  cleared and stale sign-ups deleted daily. Both shown in Site Health.
+
+### Changed
+
+- **Addresses no longer than 60 characters** (Site Setup step `slugs`,
+  `inc/data/slugs.json`). The 35 article addresses over 60 characters
+  (the longest 115) are shortened, the longest now 50, keyword first;
+  "ottomon" corrected. Each old address gets a 301 through Rank Math's
+  Redirections (step `redirects`), and the 53 links to them inside other
+  articles point to the new ones.
+- **Featured images that are not the evidence** (`inc/data/featured.json`,
+  step `featured`). The Death of Muhammad opens on the Green Dome over the
+  Prophet's grave, not the anatomical plate it argues from. Six more
+  articles that led with the tract, chart or lexicon entry they examine
+  (Al Siratul Mustaqiim, Arabic Bible Calligraphy, Epimenides Paradox, the
+  reply on Ishmael, Musiʿūn in Qur'an 51:47, al-Fatihah and the "Straight
+  Path") lead with neutral photographs from Pexels, credited in the
+  caption; The State of Flux, which had none, has one.
+- **A picture is not shown twice.** When an article's own picture also
+  stands in its text (a book review's cover, a portrait), the article page
+  shows it once, where the author placed it; cards and previews keep it.
+- **Every picture has a description** (step `alts`, `inc/content-fixes.php`).
+  Library images with no alt text, or only a file name, get one from a
+  readable title or their descriptive file name; any image still without
+  one is given it as the article is drawn (179 articles were affected).
+- **1990s markup rewritten as articles are drawn**: `<font face="Courier
+  New">` (a critic's words) in the theme's critic face, `<font size=-1>` as
+  `<small>`, other `<font>` tags dropped, `<center>` as a centred block;
+  empty paragraphs, empty list items and the lists they leave empty are
+  removed (nested ones too).
+- **Tags** are set like the subject label: a gold bar, small capitals, then
+  plain links with gold dots between. No pills.
+- **Akismet's note** is one line of text with its shield, under the Post
+  Comment button; its link no longer breaks into a column of its own.
+- The take-over of separate plugins (`inc/compat/absorbed.php`) knows the
+  four plugins above: their settings and per-item data move into the theme
+  (journaled, so Undo reverses it), their options go, and they are
+  switched off.
+- Setup version 10.
+
+- **The Sitemap page is Rank Math's HTML sitemap, drawn as the site's
+  index** (Site Setup step `html_sitemap`, `bismika_tidy_rm_sitemap()`,
+  `assets/js/sitemap.js`). Rank Math's HTML sitemap was off, so the page
+  showed the older plugin's shortcode as text. The step switches it on in
+  shortcode mode (articles, pages, videos and subjects; tags and authors
+  off) and puts `[rank_math_html_sitemap]` on the page. Rank Math supplies
+  the entries; the theme arranges them: figures for each kind, a filter
+  box, the articles A to Z under a letter bar with each letter set large,
+  pages and videos as tiles, each subject as a card with its sub-subjects.
+  Unlisted articles stay out. The theme's own list is drawn only while
+  Rank Math's HTML sitemap is off. Setup version 11.
+- **The footer, redrawn**: one band in four columns (brand and social,
+  About, Subjects, The site) under small gold-ruled headings, the About
+  text no longer justified; one slim bar with the copyright, Donate and
+  back to top. The site's name in the copyright line links to the home
+  page.
+- **Notes, designed**: one look for the theme's notes, WordPress's
+  footnotes block and the old plugins' lists: a gold-ruled heading, figures
+  in the accent colour, hairlines, a round back-to-text button, the note
+  jumped to lit in gold, and the numbers in the text as small chips.
+- **The editor's card says the site is a shared work**: one paragraph
+  inviting any Muslim who can answer a claim to contribute, three ways to
+  take part, and Contribute a Response beside Write to the Editor. The old
+  "through my desk" wording, where saved, gives way to it.
+- **Moved sites, re-linked** (Site Setup step `domains`,
+  `inc/data/domains.json`): links to apostleofdoom.com, in any form, now
+  go to https://apostleofdoom.org, in articles, fields, subjects, comments
+  and Theme Options.
+- **Opinions cards line up**: an article without a picture shows the
+  logo panel at the same size as the photographs beside it.
+
+- **The glossary, written** (Site Setup step `glossary`,
+  `inc/data/glossary.json`, `templates/archive-glossary.html`,
+  `templates/single-glossary.html`). The Glossary type had stood empty
+  since 2.14, so /glossary/ said "No articles here yet". It now holds 45
+  terms in four kinds (Christian doctrine; the Bible and its text; missions
+  and polemic; the Islamic answer), each with a short definition, the
+  Muslim answer and links to the responses that argue it, those on Paul to
+  Apostle of Doom. The page is an A to Z index with a filter and the kinds
+  as buttons; each term has a plain page of its own.
+
+### Fixed
+
+- A "Further reading" line added by Site Setup never takes the drop cap or
+  the closing mark.
 
 ---
 

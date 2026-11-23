@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.3
+Stable tag: 3.0.26
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,12 +14,12 @@ Block child theme of Twenty Twenty-Five for Bismika Allahuma: Muslim Responses t
 == Description ==
 
 Bismika Allahuma answers the claims made against Islam. The theme presents
-more than twenty years of responses for English-speaking readers: Muslims
+the archive of responses for English-speaking readers: Muslims
 with questions, Christians and the curious, and researchers.
 
 Every page is built from core blocks:
 
-* The original masthead and footer, with DONATE and the section menu.
+* The original masthead and footer, with DONATE, CONTRIBUTE and CONTACT and the section menu.
 * A home page that updates itself as articles are published: Opinions |
   Editorial hero, New Here? Start Here., Polemics, The Latest, Editor's
   Picks, Topic Index, Never Miss a Response, and the search and book
@@ -39,13 +39,27 @@ Every page is built from core blocks:
   as pictures; images in WebP and AVIF.
 * A schema.org graph on every page, merged into Rank Math's.
 * Branded error and maintenance pages, and a security scan with alerts.
+* Footnotes, an abstract box, writers' names, a contact form with
+  Messages, a Videos section and response indexes, built in.
+* Pictures that open full size, with captions and a description for every
+  image.
+* Wikipedia previews on links and on words marked in the editor.
+* Translations told to search engines (hreflang), unlisted articles,
+  cookie consent with the shared consent interface, and a private sign-in
+  address, built in; the separate plugins for these are taken over.
+* The Sitemap page drawn as an index of Rank Math's HTML sitemap, and a
+  glossary of the terms of the debate at /glossary/.
+* Answers to two WordPress core advisories (pingback SSRF, sign-up keys).
 
 == Installation ==
 
 1. Install and keep Twenty Twenty-Five (the parent theme).
-2. Upload BMK-3.0.1.zip in Appearance, Themes, Add New, and activate it.
-   When replacing 2.x, choose "Replace current with uploaded".
-3. Visit the Dashboard as an administrator. Site Setup runs once.
+2. Upload a zip whose folder is BMK in Appearance, Themes, Add New, and
+   choose "Replace current with uploaded". GitHub's "Download ZIP" unpacks
+   to BMK-main: rename that folder to BMK and zip it again, or WordPress
+   installs it as a second theme and the live site does not change.
+3. Visit the Dashboard as an administrator. Site Setup runs the new steps
+   once.
 4. Review Appearance, Site Setup and Appearance, Theme Options.
 
 See docs/upgrading.md before upgrading from 2.x.
@@ -54,17 +68,26 @@ See docs/upgrading.md before upgrading from 2.x.
 
 Appearance, Theme Options:
 
-* General: DONATE link, seasonal icon, footer About text, copyright,
+* General: DONATE and CONTRIBUTE links (CONTACT uses the editor's contact link), seasonal icon, footer About text, copyright,
   the editor's card.
 * Homepage: article counts, subject categories, section titles and
   descriptions, the book panel.
 * Colours & Type: colour scheme, custom colours, text sizes.
 * Social: profile links (footer icons and the Never Miss a Response band).
 * Articles: Latest Articles, the "Next in" panel, comment policy and note,
-  text alignment, table of contents, closing mark.
+  text alignment, table of contents, drop cap, abstract box, pictures,
+  Wikipedia previews, closing mark, and the list of unlisted articles.
+* Authors: writers' names and bylines.
+* Footnotes: numbers, the list of notes, previews.
 * Citations: the citation box, styles, export files, search engine tags.
+* Videos: the Videos section and the home page row.
+* Contact: the contact form, Akismet and kept messages.
 * Ads: master switch, publisher ID, one ad unit per slot.
 * Notice Pages: error pages, maintenance mode and their wording.
+* Languages: translations of articles told to search engines (hreflang),
+  their check, CSV export and import.
+* Privacy: cookie consent (the shared consent interface and the bar).
+* Sign-in: a private sign-in address in place of wp-login.php.
 * Advanced: MyWOT badge, copy protection, glossary links, analytics,
   head code, the security scan and a link to Site Setup.
 
@@ -110,11 +133,44 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.26 =
+Site Setup adds photographs to the 227 articles without one, turns the written salutations into Arabic ligatures, renames 21 articles (addresses stay) and adds eleven subject guides. Undo reverses all of it. See docs/upgrading.md.
+
+= 3.0.15 =
+The Contribute and Donate page gets a form that takes a message or a submitted response (a PDF or Word file, or a Google Docs link), kept privately under Messages. On Nginx, add the rule in docs/upgrading.md so the submissions folder is closed to the web. Captions, author notes and printed articles are set like a journal's.
+
+= 3.0.14 =
+The masthead gains CONTRIBUTE and CONTACT buttons below DONATE. Turn them off, or change their links and colours, in Theme Options (General; Colours). No Site Setup steps.
+
+= 3.0.13 =
+Site Setup publishes the new Op-Ed "Muslims Are Not Leaving Islam", with its featured image, four charts and tags, and adds a "Further reading" line to three related articles. Undo removes them.
+
+= 3.0.12 =
+Site Setup publishes four new articles (Can God Die?; Paul, Jesus And Meat Sacrificed To Idols; Haman In The Qur'an; Did Abraham Call God "Father"?), each with its own picture, and adds a "Further reading" line to 14 related articles. Undo removes them.
+
+= 3.0.9 =
+No setup needed. Article cards end with a new colophon: the writer in small capitals, the reading time, and a gold star on the rule.
+
+= 3.0.8 =
+No setup needed. The first mention of Isma’il Raji al Faruqi in an article gives his years, 1921–1986.
+
+= 3.0.7 =
+The article's new reading features take the Kapitan Keling ornament: star drop cap, lattice band on the contents, gold star over the notes.
+
+= 3.0.6 =
+Articles get a reading column with the contents beside it, subtitles, share links and a diamond drop cap. Site Setup makes the endmark the site icon (Theme Options, General, to keep your own).
+
+= 3.0.5 =
+No setup needed. Pages show the scholar's name as Isma’il Raji al Faruqi wherever the archive spells it otherwise.
+
+= 3.0.4 =
+Home page only: the "New here? Start here." cards list each path's reply indexes, so they no longer stand half empty.
+
 = 3.0.3 =
-Site Setup turns the written salutations ((P), (PBUH), (AS), (RA), "Subhana Wa Ta'ala") into their Arabic ligatures, shown as pictures, and adds eleven subject guides to the response indexes. Undo reverses both. See docs/upgrading.md.
+Security release. If the site is still on 3.0.1, this also carries everything in 3.0.2: back up first and see docs/upgrading.md. Additional head code in Theme Options can now be changed only by administrators allowed to post unfiltered HTML.
 
 = 3.0.2 =
-Site Setup gives the 232 articles that showed only the logo a photograph from Pexels or Pixabay, with its credit and licence. An image an editor chose is kept. Undo removes the new images. See docs/upgrading.md.
+Back up first. Site Setup shortens 35 long addresses (each with a 301 through Rank Math), publishes "al Faruqi on Christian Ethics", and takes over from separate plugins for hreflang, unlisting, consent and a hidden sign-in page if they are installed (bookmark your sign-in address first). Undo reverses it all. See docs/upgrading.md.
 
 = 3.0.1 =
 Clean an infected server first (SECURITY.md), back up, and update WP Perf Shield to 1.4.165 before the theme. Site Setup restores missing content, removes 2026 spam, takes over from the citation, justification and closing-mark plugins, and moves the images to WebP and AVIF; Undo reverses all but the restored content and the deleted spam. The table of contents needs PHP 8.4. See docs/upgrading.md.
@@ -186,14 +242,118 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.26 =
+* Added: a photograph from Pexels or Pixabay, with its credit and licence, for each of the 227 articles that showed only the logo.
+* Added: salutations and honorifics as their Arabic ligatures (ﷺ, ﵇, ﵍, ﵈, ﵁, ﵂, ﷾ and more), chosen by the name before them and shown as WebP pictures in the colour of the text.
+* Added: eleven subject guides at /responses/, each gathering the articles on one subject under a neutral title.
+* Changed: new titles for 21 articles; their addresses stay.
+* Fixed: the article header shows "Updated" only when the article changed on a later day than it was published.
+
+= 3.0.25 =
+* Changed: the theme's own articles quote the English Standard Version and link every Bible reference to its verse at The Bible Exposed (thebible.exposed); Site Setup updates the copies already on the site.
+
+= 3.0.24 =
+* Added: a new article, "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?", with its Bible references linked to The Bible Exposed.
+
+= 3.0.23 =
+* Fixed: subject pages (/christianity/, /bible/bible-commentary/ and the rest) no longer loop between two redirects.
+* Changed: subject links never use /category/; Site Setup rewrites the menu and keeps Rank Math's Strip Category Base on.
+
+= 3.0.22 =
+* Added: a new article, "Deuteronomy 21:10-14: Was The Captive Bride Law Humane?", published by Site Setup.
+
+= 3.0.21 =
+* Added: a new article, "Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?", published by Site Setup.
+
+= 3.0.20 =
+* Changed: the Contact page points writers to the submission form instead of asking for .html or .txt files by email.
+* Changed: the Privacy Policy says what the submission form keeps, where, and for how long.
+
+= 3.0.19 =
+* Changed: the preferred-source buttons carry Google's G instead of a star.
+
+= 3.0.18 =
+* Added: a small starred "Google" chip in each article's share bar, to add the site as a preferred source (Theme Options, General, Google preferred source).
+* Fixed: the share bar's buttons are all the same size.
+
+= 3.0.17 =
+* Added: "Add as a preferred source" on Google, after each article and on the home page, in the theme's colours (Theme Options, General, Google preferred source). Google's script loads only when a reader reaches for the button.
+* Changed: Trending topics fit one row; tags named in Theme Options, Homepage are left out (default: Sam Shamoun).
+
+= 3.0.16 =
+* Fixed: the four debate articles name their writer, Mohd Elfie Nieshaem Juferi.
+* Added: parallax on the large pictures (Theme Options, General, Motion: strong, gentle or off).
+* Changed: card excerpts are at most 150 characters with a "Read on" link, and every card shows its date.
+* Changed: the home page is arranged as a story: Opinions, Polemics, Editor's Picks, The Latest, the Topic Index, Watch, Start Here, Follow.
+* Changed: Editor's Picks draws from the sticky posts and the Start here articles, shuffled on each visit.
+* Changed: the footer bar has DONATE, CONTRIBUTE and CONTACT, like the masthead.
+* Changed: on every title with a subtitle, only the title answers the hover; the Opinions feature headline's hover is a gold rule under the title.
+* Changed: "Muslims Are Not Leaving Islam" leads with a photograph instead of one of its charts.
+* Fixed: on wide screens the caption under an article's own picture sat at the far left instead of under the picture.
+
+= 3.0.15 =
+* Added: on the Contribute and Donate page, readers choose to write to the editor or to submit a response as a PDF, a Word (.docx) file or a Google Docs link. Files are checked by type and content (no scripts, no macros), capped in size, kept under random names in a folder closed to the web, and downloaded by the editor from Messages.
+* Added: articles print like a journal article: running head, two justified columns, numbered figures, notes, the links listed at the end and "Cite this article"; menus, buttons, ads and comments are left out.
+* Changed: picture captions are set like a journal's: a numbered figure label, the caption at the picture's width, the credit in small capitals.
+* Changed: notes about the writer or the source (in 32 older articles) are set as a source line under the title or an author note after the text.
+* Fixed: "al Faruqi on Christian Ethics" names its writer, Mohd Elfie Nieshaem Juferi.
+* Changed: the masthead's logo, title and buttons sit together as one centred group on wide screens.
+* Added: a Print / Save as PDF button on articles, using the journal print layout.
+* Added: a portrait of Isma'il Raji al Faruqi on his article, and captions under articles' own pictures; a featured picture can keep its subject whole and centred in every frame.
+* Changed: social links in the footer and the home page's Follow buttons use the Minimalist Social Icons Pack; Theme Options, Social offers nine more networks.
+
+= 3.0.14 =
+* Added: CONTRIBUTE (green, pen) and CONTACT (blue, envelope) buttons stacked below DONATE in the masthead; side by side in the menu bar on tablets, icons beside DONATE on phones.
+* Added: a rollover for all three: the button lifts, its colour deepens and its icon nudges forward (no motion for readers who ask for less).
+* Added: Theme Options settings for the two buttons' links, colours and visibility.
+
+= 3.0.13 =
+* Added: a new Op-Ed, "Muslims Are Not Leaving Islam: What Pew's 2026 Data Really Say About Conversion", with four charts (one the featured image), four tables, 43 footnotes, nine tags and a Rank Math title, description and focus keywords.
+* Changed: Site Setup version 14; the articles step can ship pictures used inside an article's text.
+
+= 3.0.12 =
+* Added: four new articles, each over 2,500 words with full references: "Can God Die? The Immortal God Of The Bible And The Missionary Paradox Of The Cross", "Paul, Jesus And Meat Sacrificed To Idols: Whose Ruling Stands?", "Haman In The Qur'an: A Persian Courtier In Pharaoh's Egypt?" and "Did Abraham Call God "Father"? The Fatherhood Of God In The Bible And The Qur'an". Each has a Rank Math title, description and focus keyword, and a picture of its own.
+* Changed: Site Setup version 13; the articles step can ship a picture with an article.
+
+= 3.0.11 =
+* Changed: the footer's copyright line reads "© 2003–2026", the second year following the calendar.
+
+= 3.0.10 =
+* Changed: the writer's name on article cards is larger (13px); on phones it wraps instead of being cut short.
+
+= 3.0.9 =
+* Changed: the foot of every article card: a hairline opening with the gold eight-point star, the writer in navy small capitals on the left, the reading time with a clock on the right.
+* Fixed: a colon inside quotation marks no longer splits a title into a subtitle.
+
+= 3.0.8 =
+* Changed: the first mention of Isma’il Raji al Faruqi in an article's text, and his tag page heading, give his years (1921–1986).
+
+= 3.0.7 =
+* Changed: the drop cap sits in a gold eight-point star; the contents box opens with a navy band in the star lattice with the scalloped dome-drum edge, and marks the current section with a gold star; a gold star sits on the rule above the notes.
+
+= 3.0.6 =
+* Added: reading column (about 760px) for articles, with the table of contents beside it on wide screens and the current section marked.
+* Added: "Title: Subtitle" set as a title and a subtitle line, on articles and cards.
+* Added: share links (copy link, X, Facebook, WhatsApp, email) in the article's metadata bar.
+* Added: diamond drop cap; notes set as a references section, in two columns on wide screens.
+* Changed: the endmark (the Bismika seal) is the site icon and favicon.
+
+= 3.0.5 =
+* Fixed: the name is shown as Isma’il Raji al Faruqi (not Isma'il Ragi A. al Faruqi, al-Faruqi or other spellings) in articles, footnotes, titles, bylines, tags, citations and SEO text.
+
+= 3.0.4 =
+* Fixed: the reader paths in "New here? Start here." follow their articles with links to the reply indexes; rows tightened.
+* Fixed: "Video Replies from The Muslim Apologist" links to the YouTube channel.
+
 = 3.0.3 =
-* Salutations and honorifics as their Arabic ligatures (ﷺ, ﵇, ﵍, ﵈, ﵁, ﵂, ﷾ and three more for God), chosen by the name before them and shown as WebP pictures in the colour of the text.
-* Eleven subject guides at /responses/, each gathering the articles on one subject under a neutral title.
-* New titles for 21 articles; their addresses stay.
-* The article header shows "Updated" only when the article changed on a later day than it was published.
+* Security: Additional head code (Theme Options, Advanced) can be changed only by users with the unfiltered_html capability; others see it read-only.
+* Security: pages send Content-Security-Policy frame-ancestors 'self', so other sites cannot frame them (clickjacking); embed views stay frameable.
+* Changed: the notice-page builder's loopback request follows WordPress's https_local_ssl_verify setting instead of always skipping certificate checks.
 
 = 3.0.2 =
-* Featured photographs for the 232 articles that had none, from Pexels and Pixabay, each credited with its photographer, source and licence.
+* Translations (hreflang), unlisted articles, cookie consent and a private sign-in address built in; the separate plugins are detected and their settings taken over.
+* Hardening for CVE-2022-3590 (pingback SSRF) and CVE-2017-14990 (sign-up activation keys).
+* 35 long addresses shortened with 301s through Rank Math; Rank Math's HTML sitemap redrawn in the theme's design; a 45-term Glossary; "al Faruqi on Christian Ethics".
 
 = 3.0.1 =
 * Content seed: the site's articles, pages, subjects, tags, image records, comments and menus as JSON; Site Setup imports only what the site lacks, then removes the seed.

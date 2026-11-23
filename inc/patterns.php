@@ -118,8 +118,44 @@ function bismika_p_title( $level = 3, $class = 'bismika-card__title' ) {
 }
 
 /** Excerpt. */
+/**
+ * DONATE, CONTRIBUTE and CONTACT, for the masthead and the footer
+ * (3.0.14; shared from 3.0.16). Each: label, address, icon, class.
+ *
+ * @return array[]
+ */
+function bismika_action_links() {
+	$out    = array();
+	$donate = (string) bismika_opt( 'bismika_support_url' );
+	if ( '' !== $donate ) {
+		$out[] = array( __( 'Donate', 'bismika' ), $donate, 'donate', 'bismika-donate' );
+	}
+	if ( bismika_opt( 'bismika_masthead_more' ) ) {
+		$contribute = (string) bismika_opt( 'bismika_contribute_url' );
+		if ( '' === $contribute ) {
+			$contribute = bismika_page_url( 'contribute-and-donate' );
+		}
+		if ( '' === $contribute ) {
+			$contribute = bismika_contact_url();
+		}
+		$out[] = array( __( 'Contribute', 'bismika' ), $contribute, 'contribute', 'bismika-action--contribute' );
+		$out[] = array( __( 'Contact', 'bismika' ), bismika_contact_url(), 'contact', 'bismika-action--contact' );
+	}
+	return $out;
+}
+
+/** Longest excerpt on a card, in characters, "Read on" included (3.0.16). */
+const BISMIKA_EXCERPT_CHARS = 150;
+
+/**
+ * A card's excerpt. From 3.0.16 every card excerpt is cut to 150
+ * characters (Theme Options, Homepage, `bismika_excerpt_chars`; the old
+ * word count `bismika_excerpt_length` is no longer read) at a whole word, "Read on" link
+ * included, by bismika_card_excerpt() in inc/content-fixes.php; the block
+ * only fetches enough words for that. $words is kept for older callers.
+ */
 function bismika_p_excerpt( $words = 26, $class = 'bismika-card__excerpt' ) {
-	return '<!-- wp:post-excerpt {"excerptLength":' . (int) $words . ',"className":"' . esc_attr( $class ) . '"} /-->';
+	return '<!-- wp:post-excerpt {"excerptLength":60,"className":"' . esc_attr( trim( $class . ' bismika-excerpt' ) ) . '"} /-->';
 }
 
 /** Reading time paragraph bound to bismika/post. */
@@ -139,7 +175,7 @@ function bismika_p_byline( $second = 'date', $class = 'bismika-byline' ) {
 		$out .= '<!-- wp:post-author-name {"className":"bismika-byline__author"} /-->';
 	}
 	if ( in_array( $second, array( 'date', 'both', 'date-reading' ), true ) ) {
-		$out .= '<!-- wp:post-date {"className":"bismika-byline__date"} /-->';
+		$out .= 'both' === $second ? '<!-- wp:post-date {"format":"j M Y","className":"bismika-byline__date"} /-->' : '<!-- wp:post-date {"className":"bismika-byline__date"} /-->';
 	}
 	if ( in_array( $second, array( 'reading', 'both', 'date-reading' ), true ) ) {
 		$out .= bismika_p_reading( 'bismika-byline__time' );
@@ -162,10 +198,11 @@ function bismika_p_card( $meta = 'icons', $words = 26 ) {
 	if ( 'icons' === $meta ) {
 		$out .= '<!-- wp:group {"className":"bismika-card__meta","layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group bismika-card__meta">'
 			. '<!-- wp:post-author-name {"className":"bismika-meta-author"} /-->'
+			. '<!-- wp:post-date {"format":"j M Y","className":"bismika-meta-date"} /-->'
 			. bismika_p_reading( 'bismika-meta-time' )
 			. '</div><!-- /wp:group -->';
 	} else {
-		$out .= bismika_p_byline( 'reading', 'bismika-byline bismika-card__byline' );
+		$out .= bismika_p_byline( 'both', 'bismika-byline bismika-card__byline' );
 	}
 	return $out . '</article><!-- /wp:group -->';
 }
@@ -178,8 +215,8 @@ function bismika_p_archive_card() {
 	$out .= bismika_p_pill( 'bismika-card__pill' );
 	$out .= '<!-- wp:paragraph {"className":"bismika-kicker bismika-card__lead-kicker"} --><p class="bismika-kicker bismika-card__lead-kicker">' . esc_html__( 'Newest here', 'bismika' ) . '</p><!-- /wp:paragraph -->';
 	$out .= bismika_p_title();
-	$out .= bismika_p_excerpt( 30 );
-	$out .= bismika_p_byline( 'reading', 'bismika-byline bismika-card__byline' );
+	$out .= bismika_p_excerpt( 26 );
+	$out .= bismika_p_byline( 'both', 'bismika-byline bismika-card__byline' );
 	$out .= '</div><!-- /wp:group -->';
 	return $out . '</article><!-- /wp:group -->';
 }
@@ -205,6 +242,36 @@ function bismika_contact_url() {
 }
 
 /** Inline SVG icons used by patterns. */
+/**
+ * A brand mark from assets/images/social/ (the Minimalist Social Icons
+ * Pack, GPL; LinkedIn and Scribd from Font Awesome Free, CC BY 4.0: see the
+ * README there), inlined so it takes the colour of the text around it.
+ *
+ * @param string $name Network key, as in Theme Options, Social ("twitter" is X).
+ * @param int    $size Pixels.
+ * @return string SVG, or "" when the pack has no mark for it.
+ * @since 3.0.15
+ */
+function bismika_brand_icon( $name, $size = 20 ) {
+	static $cache = array();
+	$name = 'twitter' === $name ? 'x' : sanitize_key( $name );
+	if ( ! isset( $cache[ $name ] ) ) {
+		$file = BISMIKA_DIR . '/assets/images/social/' . $name . '.svg';
+		$svg  = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$svg  = preg_replace( array( '~<title>.*?</title>~s', '~\s(fill|role|width|height|class|aria-[a-z]+)="[^"]*"~' ), '', $svg );
+		$cache[ $name ] = preg_match( '~^<svg\b~', (string) $svg ) ? (string) $svg : '';
+	}
+	if ( '' === $cache[ $name ] ) {
+		return '';
+	}
+	return preg_replace( '~^<svg\b~', '<svg class="bismika-icon bismika-brand bismika-brand--' . esc_attr( $name ) . '" width="' . (int) $size . '" height="' . (int) $size . '" fill="currentColor" aria-hidden="true" focusable="false"', $cache[ $name ], 1 );
+}
+
+/** Whether a network's mark needs the Font Awesome credit (CC BY 4.0). */
+function bismika_brand_needs_credit( $name ) {
+	return in_array( $name, array( 'linkedin', 'scribd' ), true );
+}
+
 function bismika_icon( $name, $size = 20 ) {
 	$paths = array(
 		'arrow-ne' => '<path d="M7 17 17 7M9 7h8v8"/>',
@@ -213,6 +280,8 @@ function bismika_icon( $name, $size = 20 ) {
 		'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
 		'up'       => '<path d="m6 15 6-6 6 6"/>',
 		'donate'   => '<circle cx="15" cy="7.5" r="4.5"/><path d="M15 5.6v3.8M13.6 6.6h2.1a.9.9 0 0 1 0 1.8h-1.4a.9.9 0 0 0 0 1.8H16.4"/><path d="M2 15.5h3l3.5-1.5h4a1.5 1.5 0 0 1 0 3H9.5"/><path d="M5 20.5l2-1.5h6l6-4a1.4 1.4 0 0 0-1.8-2.1L13 15.5"/>',
+		'contribute' => '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 8 3 3"/><path d="M13 20h7"/>',
+		'contact'  => '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
 		'about'    => '<circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 9-5.2"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M17.5 15.5v.01M17.5 17.5v2"/>',
 		'telegram' => '<path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>',
 		'youtube'  => '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',

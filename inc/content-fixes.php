@@ -124,11 +124,13 @@ add_filter( 'the_title', static function ( $title, $id = 0 ) {
 }, 20, 2 );
 
 /**
- * The Sitemap page still carries the shortcode of the SEO plugin the site
- * used before Rank Math ([wpseo_html_sitemap]). It now draws the site's
- * own map: the pages, then every subject with its articles, A to Z.
- * Rank Math's HTML sitemap is used instead when it is switched on and
- * has something to show.
+ * The Sitemap page is Rank Math's HTML sitemap ([rank_math_html_sitemap];
+ * Site Setup step "html_sitemap" switches it on and puts the shortcode on
+ * the page). The shortcode of the SEO plugin used before Rank Math
+ * ([wpseo_html_sitemap]) draws Rank Math's map too. Only while Rank Math,
+ * its Sitemap module or its HTML sitemap is off does the theme draw its own
+ * list (pages, then every subject with its articles, A to Z), so the page
+ * is never empty. 3.0.2.
  */
 function bismika_html_sitemap() {
 	if ( shortcode_exists( 'rank_math_html_sitemap' ) ) {
@@ -276,3 +278,501 @@ function bismika_symbol_font( $html ) {
 	}, (string) $html );
 }
 add_filter( 'the_content', 'bismika_symbol_font', 9 );
+
+/*
+ * A picture shown twice (3.0.2). When an article's own picture also stands
+ * in its text (a book review's cover, a portrait of the person written
+ * about), the article page shows it once, where the author placed it, and
+ * the frame at the top is left out. Cards, the home page and social
+ * previews keep the picture.
+ */
+function bismika_featured_in_text( $post_id ) {
+	$thumb = (int) get_post_thumbnail_id( $post_id );
+	if ( ! $thumb ) {
+		return false;
+	}
+	$file = (string) get_post_meta( $thumb, '_wp_attached_file', true );
+	if ( '' === $file ) {
+		return false;
+	}
+	$stem    = preg_replace( '/\.(webp|avif|jpe?g|png|gif)$/i', '', basename( $file ) );
+	$content = (string) get_post_field( 'post_content', $post_id, 'raw' );
+	return false !== strpos( $content, 'wp-image-' . $thumb . '"' )
+		|| false !== strpos( $content, '"id":' . $thumb . ',' ) || false !== strpos( $content, '"id":' . $thumb . '}' )
+		|| (bool) preg_match( '~/' . preg_quote( $stem, '~' ) . '(?:-\d+x\d+)?\.(?:webp|avif|jpe?g|png|gif)~i', $content );
+}
+add_filter( 'render_block_core/post-featured-image', static function ( $html, $block, $instance = null ) {
+	if ( is_admin() || ! is_singular( 'post' ) || false === strpos( (string) ( $block['attrs']['className'] ?? '' ), 'bismika-article__image' ) ) {
+		return $html;
+	}
+	$id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : get_queried_object_id();
+	return ( $id === get_queried_object_id() && bismika_featured_in_text( $id ) ) ? '' : $html;
+}, 10, 3 );
+
+/*
+ * Pictures without a description (3.0.2). Screen readers and search
+ * engines read an image's alt text; 179 articles had pictures with none.
+ * The library record's own text is used first, then its title when the
+ * title reads as words, then the file's name, which 3.0.1 made
+ * descriptive ("thoracic-aorta-viewed-from-the-left"). Site Setup step
+ * "alts" writes the same into the library so cards and previews have it.
+ */
+function bismika_alt_words_from_file( $file ) {
+	$stem = preg_replace( '/\.(webp|avif|jpe?g|png|gif|svg)$/i', '', basename( (string) $file ) );
+	$stem = preg_replace( '/-(?:\d+x\d+|scaled|\d{1,2})$/', '', $stem );
+	$stem = preg_replace( '/-(?:\d+x\d+|scaled|\d{1,2})$/', '', $stem );
+	$text = trim( preg_replace( '/[\s_-]+/', ' ', $stem ) );
+	if ( '' === $text || ! preg_match( '/[a-z]{3}/i', $text ) || preg_match( '/^(?:img|dsc|image|screenshot|photo|maxresdefault|untitled)\b/i', $text ) ) {
+		return '';
+	}
+	return ucfirst( $text );
+}
+
+/** Whether a description is only a file name ("sura-fatiha.png", "rp_aqsa1"). */
+function bismika_alt_is_filename( $alt ) {
+	$alt = trim( (string) $alt );
+	return (bool) preg_match( '/\.(?:jpe?g|png|gif|webp|avif|svg)$/i', $alt ) || (bool) preg_match( '/^(?:rp_|img_|dsc_?|image\d|screenshot)/i', $alt ) || false !== strpos( $alt, '_' ) || ( false === strpos( $alt, ' ' ) && (bool) preg_match( '/[-\d]/', $alt ) );
+}
+
+/** Whether a library title reads as words rather than a file name. */
+function bismika_alt_title_usable( $title ) {
+	$title = trim( wp_strip_all_tags( (string) $title ) );
+	return '' !== $title && false !== strpos( $title, ' ' ) && false === strpos( $title, '_' ) && ! preg_match( '/\.(?:jpe?g|png|gif|webp|avif)$/i', $title ) && ! preg_match( '/^(?:rp_|img|dsc|image|screenshot|cropped)/i', $title );
+}
+
+/** The description for a library image: its alt, a readable title, or its file's name. */
+function bismika_alt_for_attachment( $id ) {
+	$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+	if ( '' !== $alt && ! bismika_alt_is_filename( $alt ) ) {
+		return $alt;
+	}
+	$title = get_the_title( $id );
+	if ( bismika_alt_title_usable( $title ) ) {
+		return trim( wp_strip_all_tags( $title ) );
+	}
+	return bismika_alt_words_from_file( (string) get_post_meta( $id, '_wp_attached_file', true ) );
+}
+
+add_filter( 'wp_get_attachment_image_attributes', static function ( $attr, $attachment ) {
+	if ( ( ! isset( $attr['alt'] ) || '' === trim( (string) $attr['alt'] ) ) && $attachment instanceof WP_Post ) {
+		$alt = bismika_alt_for_attachment( $attachment->ID );
+		if ( '' !== $alt ) {
+			$attr['alt'] = $alt;
+		}
+	}
+	return $attr;
+}, 20, 2 );
+
+add_filter( 'the_content', static function ( $html ) {
+	if ( false === stripos( (string) $html, '<img' ) ) {
+		return $html;
+	}
+	return preg_replace_callback( '~<img\b[^>]*>~i', static function ( $m ) {
+		$tag = $m[0];
+		if ( preg_match( '~\balt=(["\'])\s*([^"\']*\S[^"\']*)\1~i', $tag, $has ) && ! bismika_alt_is_filename( html_entity_decode( $has[2] ) ) ) {
+			return $tag;
+		}
+		$alt = '';
+		if ( preg_match( '~wp-image-(\d+)~', $tag, $id ) ) {
+			$alt = bismika_alt_for_attachment( (int) $id[1] );
+		}
+		if ( '' === $alt && preg_match( '~\bsrc=(["\'])([^"\']+)\1~i', $tag, $src ) ) {
+			$alt = bismika_alt_words_from_file( wp_parse_url( $src[2], PHP_URL_PATH ) );
+		}
+		if ( '' === $alt ) {
+			return $tag;
+		}
+		$tag = preg_replace( '~\s+alt=(["\'])[^"\']*\1~i', '', $tag );
+		return preg_replace( '~^<img\b~i', '<img alt="' . esc_attr( $alt ) . '"', $tag );
+	}, (string) $html );
+}, 999 ); // Last: the image and lightbox filters rebuild tags.
+
+/*
+ * Markup from the 1990s site (3.0.2), rewritten as the article is drawn:
+ * - <font face="Courier New"> marked a critic's words: the theme's critic
+ *   face (Special Elite), as span.bismika-critic;
+ * - <font size=-1> is <small>; other <font> tags (size, colour) are dropped
+ *   and their words kept (Symbol was handled by bismika_symbol_font());
+ * - <center> is div.bismika-center, and the paragraph wrapped around it
+ *   by the old editor is opened and closed around it instead;
+ * - empty paragraphs and empty list items (left by converters) go, and a
+ *   list left with no items goes with them.
+ */
+function bismika_legacy_markup( $html ) {
+	$html = (string) $html;
+	if ( false !== stripos( $html, '<font' ) ) {
+		$html = preg_replace_callback( '~<font\b([^>]*)>(.*?)</font>~is', static function ( $m ) {
+			$attrs = $m[1];
+			if ( preg_match( '~face\s*=\s*["\']?[^"\'>]*courier~i', $attrs ) ) {
+				return '<span class="bismika-critic">' . $m[2] . '</span>';
+			}
+			if ( preg_match( '~size\s*=\s*["\']?-\d~i', $attrs ) ) {
+				return '<small>' . $m[2] . '</small>';
+			}
+			return $m[2];
+		}, $html );
+		/* Nested or unclosed tags left over. */
+		$html = preg_replace( '~</?font\b[^>]*>~i', '', $html );
+	}
+	if ( false !== stripos( $html, '<center' ) ) {
+		$html = preg_replace( '~<p\b[^>]*>\s*(<center\b)~i', '$1', $html );
+		$html = preg_replace( '~(</center>)\s*</p>~i', '$1', $html );
+		$html = preg_replace( '~<center\b[^>]*>~i', '<div class="bismika-center">', $html );
+		$html = str_ireplace( '</center>', '</div>', $html );
+		$html = preg_replace( '~(<div class="bismika-center">)\s*(?:</p>|<br\s*/?>)+~i', '$1', $html );
+	}
+	$blank = '(?:\s|&nbsp;|&#160;|&#xA0;|<br\s*/?>|\x{00A0})*';
+	/* Repeated: a nested list emptied in one pass leaves its parent item empty for the next. */
+	for ( $i = 0; $i < 4; $i++ ) {
+		$before = $html;
+		$html   = preg_replace( '~<p\b[^>]*>' . $blank . '</p>~iu', '', $html );
+		$html   = preg_replace( '~<li\b[^>]*>' . $blank . '</li>~iu', '', $html );
+		$html   = preg_replace( '~<(ul|ol)\b[^>]*>\s*</\1>~i', '', $html );
+		if ( $before === $html ) {
+			break;
+		}
+	}
+	return $html;
+}
+add_filter( 'the_content', 'bismika_legacy_markup', 98 ); // After the other repairs, which can leave a paragraph or item empty.
+
+/*
+ * Rank Math's HTML sitemap, drawn as the site's index (3.0.2). Rank Math
+ * supplies the entries (its settings decide what is listed); the theme
+ * arranges them: figures for each kind, a filter box, the articles A to Z
+ * under a letter bar, pages and videos as tiles, and each subject as a card
+ * with its sub-subjects. Styles: assets/css/single.css; filter:
+ * assets/js/sitemap.js.
+ */
+
+/** Entries of one Rank Math section: url, title, date. */
+function bismika_rm_sitemap_items( $html ) {
+	$items = array();
+	preg_match_all( '~<a href="([^"]+)" class="rank-math-html-sitemap__link">(.*?)</a>(?:\s*<span class="rank-math-html-sitemap__date">\s*\(?(.*?)\)?\s*</span>)?~s', (string) $html, $m, PREG_SET_ORDER );
+	foreach ( $m as $x ) {
+		$items[] = array( 'url' => html_entity_decode( $x[1], ENT_QUOTES, 'UTF-8' ), 'title' => trim( $x[2] ), 'date' => isset( $x[3] ) ? trim( $x[3] ) : '' );
+	}
+	return $items;
+}
+
+/** The letter a title files under: its first letter, ignoring quotes and marks; digits under #. */
+function bismika_rm_sitemap_letter( $title ) {
+	$plain = remove_accents( html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES, 'UTF-8' ) );
+	if ( preg_match( '/[A-Za-z0-9]/', $plain, $c ) ) {
+		return ctype_digit( $c[0] ) ? '#' : strtoupper( $c[0] );
+	}
+	return '#';
+}
+
+function bismika_rm_sitemap_entry( array $it, $with_date = true ) {
+	return '<li class="bm-index__item" data-title="' . esc_attr( strtolower( remove_accents( html_entity_decode( wp_strip_all_tags( $it['title'] ), ENT_QUOTES, 'UTF-8' ) ) ) ) . '"><a class="bm-index__link" href="' . esc_url( $it['url'] ) . '">' . wp_kses( $it['title'], array() ) . '</a>'
+		. ( $with_date && '' !== $it['date'] ? '<span class="bm-index__date">' . esc_html( $it['date'] ) . '</span>' : '' ) . '</li>';
+}
+
+function bismika_tidy_rm_sitemap( $html ) {
+	$html = (string) $html;
+	if ( false === strpos( $html, 'rank-math-html-sitemap__section' ) ) {
+		return $html;
+	}
+	preg_match_all( '~<div class="rank-math-html-sitemap__section ([^"]*)">\s*<h2 class="rank-math-html-sitemap__title">(.*?)</h2>(.*?)(?=<div class="rank-math-html-sitemap__section|</div>\s*$)~s', $html, $secs, PREG_SET_ORDER );
+	if ( ! $secs ) {
+		return $html;
+	}
+	$names = array(
+		'post'     => __( 'Articles', 'bismika' ),
+		'page'     => __( 'Pages', 'bismika' ),
+		'category' => __( 'Subjects', 'bismika' ),
+		'post_tag' => __( 'Tags', 'bismika' ),
+	);
+	$figures = '';
+	$body    = '';
+	foreach ( $secs as $sec ) {
+		$kind = preg_match( '~rank-math-html-sitemap__section--(?!post-type|taxonomy)([a-z0-9_-]+)~', $sec[1], $k ) ? $k[1] : sanitize_title( wp_strip_all_tags( $sec[2] ) );
+		$tax  = false !== strpos( $sec[1], '--taxonomy' );
+		$name = $names[ $kind ] ?? trim( wp_strip_all_tags( $sec[2] ) );
+		$id   = 'sitemap-' . sanitize_title( $name );
+		$n    = substr_count( $sec[3], 'rank-math-html-sitemap__item' );
+		$figures .= '<a class="bm-index__figure" href="#' . esc_attr( $id ) . '"><span class="bm-index__num">' . number_format_i18n( $n ) . '</span><span class="bm-index__label">' . esc_html( $name ) . '</span></a>';
+
+		$body .= '<section class="bm-index__section bm-index__section--' . esc_attr( $kind ) . '" id="' . esc_attr( $id ) . '"><h2 class="bm-index__title">' . esc_html( $name ) . '</h2>';
+		if ( $tax ) {
+			/* Subjects: each top-level item, with its sub-subjects, is a card. */
+			$tree = preg_replace( '~^\s*<ul class="rank-math-html-sitemap__list">|</ul>\s*$~', '', trim( $sec[3] ) );
+			$tree = str_replace( array( 'rank-math-html-sitemap__list', 'rank-math-html-sitemap__item', 'rank-math-html-sitemap__link' ), array( 'bm-index__sub', 'bm-index__subitem', 'bm-index__sublink' ), $tree );
+			$body .= '<ul class="bm-index__cards">' . $tree . '</ul>';
+		} elseif ( 'post' === $kind || $n > 40 ) {
+			$items = bismika_rm_sitemap_items( $sec[3] );
+			usort( $items, static function ( $a, $b ) {
+				$clean = static function ( $t ) {
+					return strtolower( preg_replace( '/^[^a-z0-9]+/i', '', remove_accents( html_entity_decode( wp_strip_all_tags( $t ), ENT_QUOTES, 'UTF-8' ) ) ) );
+				};
+				return strnatcmp( $clean( $a['title'] ), $clean( $b['title'] ) );
+			} );
+			$groups = array();
+			foreach ( $items as $it ) {
+				$groups[ bismika_rm_sitemap_letter( $it['title'] ) ][] = $it;
+			}
+			$letters = '<nav class="bm-index__letters" aria-label="' . esc_attr__( 'Titles by letter', 'bismika' ) . '">';
+			foreach ( array_merge( array( '#' ), range( 'A', 'Z' ) ) as $l ) {
+				$slug     = '#' === $l ? 'num' : strtolower( $l );
+				$letters .= isset( $groups[ $l ] ) ? '<a href="#' . esc_attr( $id . '-' . $slug ) . '">' . esc_html( $l ) . '</a>' : '<span aria-hidden="true">' . esc_html( $l ) . '</span>';
+			}
+			$body .= $letters . '</nav>';
+			if ( isset( $groups['#'] ) ) {
+				$groups = array( '#' => $groups['#'] ) + array_diff_key( $groups, array( '#' => 1 ) );
+			}
+			foreach ( $groups as $l => $list ) {
+				$body .= '<div class="bm-index__group" id="' . esc_attr( $id . '-' . ( '#' === $l ? 'num' : strtolower( $l ) ) ) . '"><span class="bm-index__letter" aria-hidden="true">' . esc_html( $l ) . '</span><ul class="bm-index__list">';
+				foreach ( $list as $it ) {
+					$body .= bismika_rm_sitemap_entry( $it );
+				}
+				$body .= '</ul></div>';
+			}
+		} else {
+			$body .= '<ul class="bm-index__tiles">';
+			foreach ( bismika_rm_sitemap_items( $sec[3] ) as $it ) {
+				$body .= bismika_rm_sitemap_entry( $it, false );
+			}
+			$body .= '</ul>';
+		}
+		$body .= '</section>';
+	}
+	wp_enqueue_script( 'bismika-sitemap', BISMIKA_URI . '/assets/js/sitemap.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$find = '<div class="bm-index__find"><label class="screen-reader-text" for="bm-index-q">' . esc_html__( 'Find a title', 'bismika' ) . '</label>'
+		. '<input id="bm-index-q" class="bm-index__q" type="search" placeholder="' . esc_attr__( 'Find a title, a verse, a critic…', 'bismika' ) . '" autocomplete="off">'
+		. '<p class="bm-index__none" hidden>' . esc_html__( 'No title matches. Try fewer words, or search the whole site.', 'bismika' ) . '</p></div>';
+	return '<div class="rank-math-html-sitemap bm-index"><div class="bm-index__head"><div class="bm-index__figures">' . $figures . '</div>' . $find . '</div>' . $body . '</div>';
+}
+add_filter( 'do_shortcode_tag', static function ( $out, $tag ) {
+	return in_array( $tag, array( 'rank_math_html_sitemap', 'wpseo_html_sitemap', 'bismika_sitemap' ), true ) ? bismika_tidy_rm_sitemap( $out ) : $out;
+}, 20, 2 );
+
+/**
+ * Captions set like a journal's (3.0.15): the credit ("Photo by …",
+ * "Source: …", "Courtesy of …") is split from the caption so it can be set
+ * on its own line in small capitals (assets/css/single.css). Works on block
+ * captions and on the classic [caption] markup.
+ *
+ * @param string $html Article HTML.
+ * @return string
+ */
+function bismika_caption_credits( $html ) {
+	if ( false === stripos( (string) $html, 'caption' ) ) {
+		return $html;
+	}
+	$credit = '~(?<=^|[\s>(.;:,\x{2014}\x{2013}|-])((?:Photo(?:graph)?|Image|Picture|Illustration|Map|Painting|Engraving|Drawing)(?:\s+by\b|\s*:)|Source\s*:|Credit\s*:|Courtesy(?:\s+of)?\b|Public domain\b|CC\s+BY\b)~iu';
+	return preg_replace_callback(
+		'~(<(figcaption|p|dd)\b[^>]*class="[^"]*(?:wp-element-caption|wp-caption-text|gallery-caption)[^"]*"[^>]*>|<figcaption\b[^>]*>)(.*?)(</\2>|</figcaption>)~is',
+		static function ( $m ) use ( $credit ) {
+			$inner = $m[3];
+			if ( false !== strpos( $inner, 'bismika-fig__credit' ) ) {
+				return $m[0];
+			}
+			if ( preg_match( $credit, $inner, $c, PREG_OFFSET_CAPTURE ) ) {
+				$at = $c[1][1];
+			} elseif ( preg_match( '~\b(CC0|CC[ -]BY(?:-[A-Z]{2})*|Public domain|PD-[A-Za-z]+)\b~u', wp_strip_all_tags( $inner ) ) && preg_match( '~\b(CC0|CC[ -]BY|Public domain|PD-)~u', $inner, $l, PREG_OFFSET_CAPTURE ) ) {
+				/* A licence with no "Photo by": the credit is the sentence that carries it. */
+				$head = substr( $inner, 0, $l[1][1] );
+				$dot  = max( strrpos( $head, '. ' ), strrpos( $head, '.<' ) );
+				$at   = false === $dot || 0 === $dot ? 0 : $dot + 1;
+				while ( $at < strlen( $inner ) && ' ' === $inner[ $at ] ) {
+					$at++;
+				}
+			} else {
+				return $m[0];
+			}
+			$before = substr( $inner, 0, $at );
+			/* Never split inside a tag or a link. */
+			if ( substr_count( $before, '<' ) !== substr_count( $before, '>' ) || preg_match_all( '~<a\b~i', $before ) !== preg_match_all( '~</a>~i', $before ) ) {
+				return $m[0];
+			}
+			$text = rtrim( $before, " \t\n\x0B\xC2\xA0|-—–(;,:" );
+			$text = preg_replace( '~\(\s*$~', '', $text );
+			$cred = rtrim( substr( $inner, $at ), ' )' );
+			$out  = ( '' !== trim( wp_strip_all_tags( $text ) ) ? '<span class="bismika-fig__text">' . $text . '</span>' : '' ) . '<span class="bismika-fig__credit">' . $cred . '</span>';
+			return $m[1] . $out . $m[4];
+		},
+		(string) $html
+	);
+}
+add_filter( 'the_content', 'bismika_caption_credits', 30 ); // After do_shortcode (11) builds the classic captions.
+
+/**
+ * Notes about the writer and the source, set like a journal's (3.0.15).
+ *
+ * Older articles carry them in <div class="author"> (31 articles) or, once,
+ * as an italic line after the closing mark. At the top of an article such a
+ * note says where the piece comes from (a source note under the title); at
+ * the end it says who wrote it or where it first appeared (an author note).
+ * Each becomes an <aside> with a small-capitals label; the styles are in
+ * assets/css/single.css and print.css. Nothing is stored: it is drawn so.
+ *
+ * @param string $html Article HTML, before shortcodes and paragraphs (priority 8).
+ * @return string
+ */
+function bismika_author_notes( $html ) {
+	$html = (string) $html;
+	if ( false === stripos( $html, 'class="author' ) && false === strpos( $html, '[closing_mark]' ) ) {
+		return $html;
+	}
+	$label = static function ( $text, $top ) {
+		$t = wp_strip_all_tags( $text );
+		if ( $top && preg_match( '~\b(pp?\.\s*\d|vol\.\s*\d|ISBN|the muslim world|journal of)~i', $t ) ) {
+			return __( 'Source', 'bismika' );
+		}
+		if ( preg_match( '~\b(this is the text|speech|delivered|presented (?:this|the|a) (?:paper|lecture|talk)|address(?:ed)? (?:to|at|delivered))\b~i', $t ) ) {
+			return __( 'Note', 'bismika' );
+		}
+		if ( preg_match( '~\b(first published|originally published|was published|published (?:in|at|on)|reproduced from|reprinted|taken from|excerpt(?:ed)? from|chapter \d|journal of|based on|the muslim world|islamic studies|review of)\b~i', $t ) || preg_match( '~\b(pp?\.\s*\d|vol\.\s*\d|ISBN)|\bin:\s~i', $t ) ) {
+			return $top ? __( 'Source', 'bismika' ) : __( 'First published', 'bismika' );
+		}
+		return __( 'About the author', 'bismika' );
+	};
+	$aside = static function ( $inner, $top ) use ( $label ) {
+		$kind = $top ? 'source' : 'author';
+		return "\n\n" . '<aside class="bismika-note-card bismika-note-card--' . $kind . '"><div class="bismika-note-card__label">' . esc_html( $label( $inner, $top ) ) . '</div><div class="bismika-note-card__text">' . trim( $inner ) . '</div></aside>' . "\n\n";
+	};
+	$html = preg_replace_callback(
+		'~<div\b[^>]*class="(?:[^"]*\s)?author(?:\s[^"]*)?"[^>]*>(.*?)</div>~is',
+		static function ( $m ) use ( $html, $aside ) {
+			$at     = strpos( $html, $m[0] );
+			$before = trim( preg_replace( '~\[[^\]]+\]~', '', wp_strip_all_tags( substr( $html, 0, (int) $at ) ) ) );
+			return $aside( $m[1], mb_strlen( $before ) < 40 );
+		},
+		$html
+	);
+	/* An italic line about the writer straight after the closing mark. */
+	$html = preg_replace_callback(
+		'~(\[closing_mark\]\s*(?:</p>)?\s*)(?:<p>\s*)?<(em|i)>\s*((?:The author|The writer|This (?:article|paper|essay|speech)|First published|Originally published|Reproduced|[A-Z][\w.\'’-]+(?:\s+[A-Z][\w.\'’-]+){0,4}\s+(?:is|was)\s+(?:a|an|the)\b)[^<]{10,600})</\2>\s*(?:</p>)?~u',
+		static function ( $m ) use ( $aside ) {
+			return $m[1] . $aside( $m[3], false );
+		},
+		$html
+	);
+	return $html;
+}
+add_filter( 'the_content', 'bismika_author_notes', 8 );
+
+/**
+ * How a featured picture sits in the theme's frames (3.0.15). An attachment
+ * may carry _bismika_frame: fit ("cover" or "contain"), position (CSS
+ * object-position, such as "50% 100%") and background (a hex colour shown
+ * around a contained picture). A portrait on a flat background, for
+ * instance, is shown whole and centred in the wide frames instead of being
+ * cut. Set by Site Setup from inc/data/featured.json.
+ *
+ * @param array $f Raw frame.
+ * @return array Clean frame, or empty.
+ */
+function bismika_frame_clean( $f ) {
+	$f   = (array) $f;
+	$out = array();
+	if ( isset( $f['fit'] ) && in_array( $f['fit'], array( 'cover', 'contain' ), true ) ) {
+		$out['fit'] = $f['fit'];
+	}
+	if ( isset( $f['position'] ) && preg_match( '~^\d{1,3}% \d{1,3}%$~', (string) $f['position'] ) ) {
+		$out['position'] = (string) $f['position'];
+	}
+	if ( isset( $f['background'] ) && sanitize_hex_color( (string) $f['background'] ) ) {
+		$out['background'] = sanitize_hex_color( (string) $f['background'] );
+	}
+	return $out;
+}
+
+/** The inline style for an attachment's frame, or "". */
+function bismika_frame_style( $attachment_id ) {
+	$f = bismika_frame_clean( get_post_meta( (int) $attachment_id, '_bismika_frame', true ) );
+	$s = '';
+	if ( isset( $f['fit'] ) ) {
+		$s .= 'object-fit:' . $f['fit'] . ';';
+	}
+	if ( isset( $f['position'] ) ) {
+		$s .= 'object-position:' . $f['position'] . ';';
+	}
+	if ( isset( $f['background'] ) ) {
+		$s .= 'background-color:' . $f['background'] . ';';
+	}
+	return $s;
+}
+
+/* Featured pictures: the frame on the <img>; under the article's own picture, its caption. */
+add_filter( 'render_block_core/post-featured-image', static function ( $html, $block, $instance = null ) {
+	$post_id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : (int) get_the_ID();
+	$att     = $post_id ? (int) get_post_thumbnail_id( $post_id ) : 0;
+	if ( ! $att || '' === (string) $html ) {
+		return $html;
+	}
+	$style = bismika_frame_style( $att );
+	if ( '' !== $style ) {
+		$html = preg_replace_callback( '~<img\b([^>]*)>~i', static function ( $m ) use ( $style ) {
+			$a = $m[1];
+			if ( preg_match( '~\sstyle="([^"]*)"~i', $a ) ) {
+				$a = preg_replace( '~\sstyle="([^"]*)"~i', ' style="$1;' . esc_attr( $style ) . '"', $a, 1 );
+			} else {
+				$a .= ' style="' . esc_attr( $style ) . '"';
+			}
+			return '<img' . $a . '>';
+		}, $html );
+		$bg = bismika_frame_clean( get_post_meta( $att, '_bismika_frame', true ) );
+		if ( ! empty( $bg['background'] ) ) {
+			$html = preg_replace( '~^(<figure\b[^>]*?)(\sstyle="([^"]*)")?>~i', '$1 style="$3;background-color:' . esc_attr( $bg['background'] ) . '">', $html, 1 );
+		}
+	}
+	$class = (string) ( $block['attrs']['className'] ?? '' );
+	if ( false !== strpos( $class, 'bismika-article__image' ) && is_singular() && $post_id === get_queried_object_id() ) {
+		$caption = trim( (string) wp_get_attachment_caption( $att ) );
+		if ( '' !== $caption ) {
+			/* After the frame, which has a fixed shape: a caption inside it would be cut. */
+			$cap  = bismika_caption_credits( '<figcaption class="wp-element-caption">' . wp_kses_post( $caption ) . '</figcaption>' );
+			$cap  = preg_replace( '~^<figcaption class="wp-element-caption">(.*)</figcaption>$~s', '<p class="bismika-article__caption">$1</p>', $cap );
+			$html = $html . $cap;
+		}
+	}
+	return $html;
+}, 10, 3 );
+
+/**
+ * Card excerpts (3.0.16): at most 150 characters (Theme Options, Homepage,
+ * 80 to 150), the "Read on" link included, cut at a whole word with an
+ * ellipsis. Applies to every excerpt drawn by bismika_p_excerpt() (cards,
+ * rows, the Opinions feature, the Polemics lead, archives, search, related
+ * articles); the summary under an article's own title is left whole.
+ *
+ * @param string $text  Plain text of the excerpt.
+ * @param string $more  The link text.
+ * @param int    $limit Characters in all.
+ * @return string Plain text, cut to fit with the link (no ellipsis when it already fits).
+ */
+function bismika_excerpt_cut( $text, $more, $limit ) {
+	$text = trim( preg_replace( '/\s+/u', ' ', $text ) );
+	$room = $limit - mb_strlen( ' ' . $more );
+	if ( mb_strlen( $text ) <= $room ) {
+		return $text;
+	}
+	$room -= 1; // The ellipsis.
+	$cut   = mb_substr( $text, 0, $room + 1 );
+	$cut   = preg_replace( '/\s+\S*$/u', '', $cut ); // Back to the last whole word.
+	$cut   = rtrim( $cut, " ,;:—–-" );
+	return $cut . '…';
+}
+
+add_filter( 'render_block_core/post-excerpt', static function ( $html, $block, $instance = null ) {
+	$class = (string) ( $block['attrs']['className'] ?? '' );
+	if ( false === strpos( $class, 'bismika-excerpt' ) ) {
+		return $html;
+	}
+	$post_id = ( $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) ? (int) $instance->context['postId'] : (int) get_the_ID();
+	if ( ! $post_id || ! preg_match( '~<p class="wp-block-post-excerpt__excerpt">(.*?)</p>~s', $html, $m ) ) {
+		return $html;
+	}
+	$limit = max( 80, min( BISMIKA_EXCERPT_CHARS, (int) bismika_opt( 'bismika_excerpt_chars' ) ?: BISMIKA_EXCERPT_CHARS ) );
+	$more  = __( 'Read on', 'bismika' );
+	$text  = html_entity_decode( wp_strip_all_tags( preg_replace( '~<a\b[^>]*class="wp-block-post-excerpt__more-link"[^>]*>.*?</a>~s', '', $m[1] ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text  = rtrim( preg_replace( '/(\s*(\[…\]|\[&hellip;\]|&hellip;|…|\.\.\.))+$/u', '', $text ) );
+	if ( '' === $text ) {
+		return $html;
+	}
+	$cut  = bismika_excerpt_cut( $text, $more, $limit );
+	$link = '<a class="bismika-readon" href="' . esc_url( get_permalink( $post_id ) ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: article title */ __( 'Read on: %s', 'bismika' ), wp_strip_all_tags( get_the_title( $post_id ) ) ) ) . '">' . esc_html( $more ) . '</a>';
+	return str_replace( $m[0], '<p class="wp-block-post-excerpt__excerpt">' . wptexturize( esc_html( $cut ) ) . ' ' . $link . '</p>', $html );
+}, 10, 3 );

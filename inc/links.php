@@ -89,11 +89,53 @@ function bismika_schemeless_links( $html ) {
 }
 add_filter( 'the_content', 'bismika_schemeless_links', 19 );
 
+/**
+ * Links to subject pages written with the /category/ base, when the site
+ * strips it (3.0.23): /category/christianity/christian-doctrines/ becomes
+ * /christianity/christian-doctrines/, so menus and articles saved before
+ * the base was stripped do not send readers through a redirect. Only paths
+ * whose first part is a subject are changed; feeds and other suffixes are
+ * kept. Handles href="…" and the "url" of navigation links (JSON).
+ *
+ * @param string $html Markup.
+ * @return string
+ */
+function bismika_category_base_links( $html ) {
+	$html = (string) $html;
+	if ( false === strpos( $html, 'category' ) || ! function_exists( 'bismika_category_base_stripped' ) ) {
+		return $html;
+	}
+	static $re = null;
+	if ( null === $re ) {
+		$re = '';
+		if ( bismika_category_base_stripped() ) {
+			$cats = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false, 'fields' => 'slugs' ) );
+			if ( $cats && ! is_wp_error( $cats ) ) {
+				$base = trim( (string) get_option( 'category_base' ), '/' );
+				$base = preg_quote( '' !== $base ? $base : 'category', '#' );
+				$host = preg_quote( (string) wp_parse_url( home_url(), PHP_URL_HOST ), '#' );
+				$path = preg_quote( untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) ), '#' );
+				$alt  = implode( '|', array_map( static function ( $s ) {
+					return preg_quote( $s, '#' );
+				}, $cats ) );
+				$re   = '#((?:href=["\']|"url":")(?:https?:(?:\\\\?/){2}(?:www\.)?' . $host . '(?::\d+)?)?' . $path . '(\\\\?/))' . $base . '\\\\?/(?=(?:' . $alt . ')(?:\\\\?/|["\'\#?]))#';
+			}
+		}
+	}
+	return '' === $re ? $html : (string) preg_replace( $re, '$1', $html );
+}
+
 add_filter( 'render_block', static function ( $content, $block ) {
-	if ( empty( $block['blockName'] ) || false === strpos( (string) $content, '?' ) ) {
+	if ( empty( $block['blockName'] ) ) {
+		return $content;
+	}
+	$content = bismika_category_base_links( $content );
+	if ( false === strpos( (string) $content, '?' ) ) {
 		return $content;
 	}
 	return bismika_pretty_links( $content );
 }, 20, 2 );
+add_filter( 'the_content', 'bismika_category_base_links', 20 );
+add_filter( 'widget_text', 'bismika_category_base_links', 20 );
 add_filter( 'the_content', 'bismika_pretty_links', 20 );
 add_filter( 'widget_text', 'bismika_pretty_links', 20 );

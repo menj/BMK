@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.3' );
+define( 'BISMIKA_VERSION', '3.0.26' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -43,7 +43,7 @@ require BISMIKA_DIR . '/inc/assets.php';            // Front-end and editor asse
 require BISMIKA_DIR . '/inc/redirects.php';         // Redirects through Rank Math; spam answers 410 (3.0.1).
 require BISMIKA_DIR . '/inc/feed-redirector.php';   // Feed suppression and robots.txt.
 require BISMIKA_DIR . '/inc/arabic-fonts.php';      // Qur'an and hadith blocks and shortcodes.
-require BISMIKA_DIR . '/inc/honorifics.php';        // Salutations and honorifics as ligatures, shown as WebP (3.0.3).
+require BISMIKA_DIR . '/inc/honorifics.php';        // Salutations and honorifics as ligatures, shown as WebP (3.0.26).
 require BISMIKA_DIR . '/inc/shortcodes.php';        // pullquote, polemical, bismika_ad.
 require BISMIKA_DIR . '/inc/glossary-linker.php';   // Opt-in glossary linking.
 require BISMIKA_DIR . '/inc/ads.php';               // Fixed AdSense slots.
@@ -53,6 +53,8 @@ require BISMIKA_DIR . '/inc/head.php';              // Analytics, canonical, met
 /* Block theme integration (3.0.0) */
 require BISMIKA_DIR . '/inc/links.php';             // Internal links always on the site's permalinks (3.0.1).
 require BISMIKA_DIR . '/inc/content-fixes.php';     // Older articles: BCE/CE, stored tags, ʿayn backticks, code blocks as quotations (3.0.1).
+require BISMIKA_DIR . '/inc/names.php';            // One spelling for Isma’il Raji al Faruqi, as pages are shown (3.0.5).
+require BISMIKA_DIR . '/inc/article.php';          // Reading column, contents rail, subtitles, share links (3.0.6).
 require BISMIKA_DIR . '/inc/login.php';             // The sign-in screen in the site's dress (3.0.1).
 require BISMIKA_DIR . '/inc/blocks.php';            // Block filters: query extensions, primary term, navigation refs.
 require BISMIKA_DIR . '/inc/block-bindings.php';    // bismika/option binding source.
@@ -81,10 +83,17 @@ require BISMIKA_DIR . '/inc/footnotes/footnotes.php';       // Footnotes, from T
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
 require BISMIKA_DIR . '/inc/series/series.php';             // Response indexes: one page per argument or critic (3.0.1).
 require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
+require BISMIKA_DIR . '/inc/preferred-source.php';         // Add as a preferred source on Google (3.0.17).
+require BISMIKA_DIR . '/inc/print.php';                    // An article printed like a journal article (3.0.15).
 require BISMIKA_DIR . '/inc/contact/contact.php';           // Contact form and Messages (3.0.1).
 require BISMIKA_DIR . '/inc/toc.php';                     // Table of contents: WP TOC, built in (3.0.1).
 require BISMIKA_DIR . '/inc/images/images.php';         // Images in WebP and AVIF, pictures of words as text (3.0.1).
 require BISMIKA_DIR . '/inc/lightbox.php';              // Pictures in articles open full size over the page (3.0.1).
+require BISMIKA_DIR . '/inc/languages/languages.php';     // Translations told to search engines, hreflang (3.0.2).
+require BISMIKA_DIR . '/inc/unlisted/unlisted.php';       // Articles kept off every list, open by link (3.0.2).
+require BISMIKA_DIR . '/inc/consent/consent.php';         // Cookie consent: the shared consent interface and the reader's bar (3.0.2).
+require BISMIKA_DIR . '/inc/sign-in/sign-in.php';         // A private sign-in address (3.0.2).
+require BISMIKA_DIR . '/inc/hardening.php';               // WordPress core advisories: pingbacks, XML-RPC, stale sign-up keys (3.0.2).
 require BISMIKA_DIR . '/inc/site-setup/site-setup.php';
 require BISMIKA_DIR . '/inc/integrity.php';               // Read-only check for the 2026 infection (3.0.1).
 require BISMIKA_DIR . '/inc/notices/notices.php';         // Branded 404, 500, 503 and server error pages (3.0.1).

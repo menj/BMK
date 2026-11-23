@@ -47,7 +47,8 @@ function bismika_byline_names( $post = null ) {
 		$raw = (string) get_post_meta( $post->ID, $key, true );
 		if ( '' !== trim( $raw ) ) {
 			return array_values( array_filter( array_map( static function ( $n ) {
-				return trim( sanitize_text_field( $n ) );
+				$n = trim( sanitize_text_field( $n ) );
+				return function_exists( 'bismika_faruqi_text' ) ? bismika_faruqi_text( $n ) : $n;
 			}, explode( ',', $raw ) ) ) );
 		}
 	}

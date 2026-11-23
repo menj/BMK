@@ -9,10 +9,14 @@
 defined( 'ABSPATH' ) || exit;
 
 $buttons = array(
-	array( bismika_icon( 'telegram', 18 ) . esc_html__( 'Join on Telegram', 'bismika' ), bismika_opt( 'bismika_social_telegram' ), 'is-style-pill-navy' ),
-	array( bismika_icon( 'youtube', 18 ) . esc_html__( 'Watch on YouTube', 'bismika' ), bismika_opt( 'bismika_social_youtube' ), 'is-style-pill-red' ),
-	array( bismika_icon( 'whatsapp', 18 ) . esc_html__( 'Follow on WhatsApp', 'bismika' ), bismika_opt( 'bismika_social_whatsapp' ), '' ),
+	array( bismika_brand_icon( 'telegram', 18 ) . esc_html__( 'Join on Telegram', 'bismika' ), bismika_opt( 'bismika_social_telegram' ), 'is-style-pill-navy' ),
+	array( bismika_brand_icon( 'youtube', 18 ) . esc_html__( 'Watch on YouTube', 'bismika' ), bismika_opt( 'bismika_social_youtube' ), 'is-style-pill-red' ),
+	array( bismika_brand_icon( 'whatsapp', 18 ) . esc_html__( 'Follow on WhatsApp', 'bismika' ), bismika_opt( 'bismika_social_whatsapp' ), '' ),
 );
+/* Add as a preferred source on Google (3.0.17, inc/preferred-source.php). */
+if ( function_exists( 'bismika_gps_on' ) && bismika_gps_on( 'home' ) ) {
+	$buttons[] = array( bismika_gps_g( 14 ) . esc_html__( 'Prefer us on Google', 'bismika' ), bismika_gps_url(), 'is-style-pill-gps' );
+}
 $has = array_filter( wp_list_pluck( $buttons, 1 ) );
 if ( ! $has ) {
 	return;
@@ -20,7 +24,7 @@ if ( ! $has ) {
 $promises = array(
 	array( __( 'New Responses As They Appear', 'bismika' ), __( 'Each new article reaches the channels on the day it is published.', 'bismika' ), 'bell' ),
 	array( __( 'Answers to the Claims in Circulation', 'bismika' ), __( 'When a polemic spreads, the response follows it to the same places.', 'bismika' ), 'megaphone' ),
-	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ), 'video', (string) bismika_opt( 'bismika_editor_site' ) ),
+	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ), 'video', (string) ( bismika_opt( 'bismika_social_youtube' ) ?: bismika_opt( 'bismika_editor_site' ) ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-follow","layout":{"type":"default"}} -->

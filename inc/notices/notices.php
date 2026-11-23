@@ -222,7 +222,7 @@ function bismika_notice_build() {
 	foreach ( bismika_notice_files() as $code => $file ) {
 		$code = (string) $code; // PHP turns the numeric keys into integers.
 		$url  = add_query_arg( array( 'bismika_notice' => $code, 'bismika_notice_key' => $key ), home_url( '/' ) );
-		$resp = wp_remote_get( $url, array( 'timeout' => 20, 'redirection' => 2, 'sslverify' => false, 'headers' => array( 'Cache-Control' => 'no-cache' ) ) );
+		$resp = wp_remote_get( $url, array( 'timeout' => 20, 'redirection' => 2, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ), /* Loopback, as WordPress's own. */ 'headers' => array( 'Cache-Control' => 'no-cache' ) ) );
 		if ( is_wp_error( $resp ) ) {
 			$report['failed'][ $code ] = $resp->get_error_message();
 			continue;

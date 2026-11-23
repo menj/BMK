@@ -267,20 +267,51 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 .is-style-view-all .wp-block-button__link:hover { background: #fff; color: var(--bm-navy); border-color: var(--bm-navy); }
 .is-style-view-all .wp-block-button__link:hover::after { transform: rotate(45deg); }
 
-/* DONATE */
-.bismika-donate .wp-block-button__link {
+/* Masthead buttons: DONATE, CONTRIBUTE, CONTACT (3.0.14).
+   One shape, one colour each (Theme Options, Colours); on hover the
+   button lifts, its colour deepens and its icon nudges forward. */
+.bismika-action { --bm-btn: var(--bm-red); }
+.bismika-action--contribute { --bm-btn: var(--bm-contribute, #2e7d32); }
+.bismika-action--contact { --bm-btn: var(--bm-contact, #1565c0); }
+.bismika-action .wp-block-button__link {
+	position: relative;
 	gap: 8px;
 	min-height: 44px;
 	padding: 0 18px;
 	border-radius: 6px;
-	background: var(--bm-red);
-	box-shadow: 0 3px 10px rgba(198, 40, 40, .3);
+	background: var(--bm-btn);
+	box-shadow: 0 3px 10px color-mix(in srgb, var(--bm-btn) 30%, transparent);
+	color: #fff;
 	font-family: var(--bm-serif);
 	font-size: 19px;
 	font-weight: 400;
 	letter-spacing: .06em;
+	text-decoration: none;
+	transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
-.bismika-donate .wp-block-button__link:hover { background: #a61f1f; }
+.bismika-action .bismika-icon { transition: transform .18s ease; }
+.bismika-action .wp-block-button__link:hover,
+.bismika-action .wp-block-button__link:focus-visible {
+	background: color-mix(in srgb, var(--bm-btn) 82%, #000);
+	box-shadow: 0 8px 18px color-mix(in srgb, var(--bm-btn) 38%, transparent);
+	color: #fff;
+	transform: translateY(-2px);
+}
+.bismika-action .wp-block-button__link:hover .bismika-icon,
+.bismika-action .wp-block-button__link:focus-visible .bismika-icon { transform: translateX(2px) rotate(-8deg); }
+.bismika-action .wp-block-button__link:active {
+	box-shadow: 0 2px 6px color-mix(in srgb, var(--bm-btn) 30%, transparent);
+	transform: translateY(0);
+}
+.bismika-action .wp-block-button__link:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+@media (prefers-reduced-motion: reduce) {
+	.bismika-action .wp-block-button__link,
+	.bismika-action .bismika-icon { transition: none; }
+	.bismika-action .wp-block-button__link:hover,
+	.bismika-action .wp-block-button__link:focus-visible,
+	.bismika-action .wp-block-button__link:hover .bismika-icon,
+	.bismika-action .wp-block-button__link:focus-visible .bismika-icon { transform: none; }
+}
 
 .bismika-icon { flex: 0 0 auto; }
 
@@ -334,6 +365,15 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 .wp-block-post-title { margin: 0; }
 .wp-block-post-title a { color: inherit; text-decoration: none; }
 .wp-block-post-title a:hover { color: var(--bm-accent); text-decoration: underline; }
+/* A title with a subtitle (3.0.16): only the title answers the hover; the
+   subtitle keeps its colour and takes no underline. */
+.wp-block-post-title a:has(.bismika-title__main):is(:hover, :focus-visible) { color: inherit; text-decoration: none; }
+.wp-block-post-title a:has(.bismika-title__main):is(:hover, :focus-visible) .bismika-title__main { color: var(--bm-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+.wp-block-post-title a:has(.bismika-title__main) .bismika-title__sub,
+.wp-block-post-title a:has(.bismika-title__main):is(:hover, :focus-visible) .bismika-title__sub { text-decoration: none; }
+/* On dark panels the title stays white; the gold rule or the panel carries the hover. */
+:is(.bismika-hero__title, .bismika-pick__title, .bismika-overlay-card__title) a:has(.bismika-title__main):is(:hover, :focus-visible) .bismika-title__main { color: #fff; }
+.bismika-hero__title a:has(.bismika-title__main):is(:hover, :focus-visible) .bismika-title__main { text-decoration: none; } /* The gold rule (home.css) marks it. */
 
 .wp-block-post-featured-image { margin: 0; overflow: hidden; border-radius: 8px; }
 .wp-block-post-featured-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -346,6 +386,8 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	box-sizing: border-box;
 }
 .wp-block-post-featured-image.is-fallback a { display: contents; }
+/* The panel keeps to its column like a photograph does (3.0.2): never wider than its track, even where it stretches to the card's height. */
+.wp-block-post-featured-image.is-fallback { width: 100%; max-width: 100%; min-width: 0; }
 .wp-block-post-featured-image.is-fallback img { width: 38%; height: auto; max-width: 160px; object-fit: contain; opacity: .85; }
 
 .bismika-card {
@@ -505,3 +547,180 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	box-sizing: border-box;
 }
 .bismika-years a:hover { border-color: var(--bm-accent); background: var(--bm-surface); }
+
+/* 3.0.6: "Title: Subtitle" on cards (inc/article.php; Theme Options, Articles, Reading). */
+.bismika-split-cards :is(.bismika-card__title, .bismika-row__title, .bismika-lead__title, .bismika-pick__title, .bismika-numbered__title, .bismika-hero__title) .bismika-title__colon { display: none; }
+.bismika-split-cards :is(.bismika-card__title, .bismika-row__title, .bismika-lead__title, .bismika-pick__title, .bismika-numbered__title, .bismika-hero__title) .bismika-title__sub {
+	display: block;
+	margin-top: .22em;
+	font-size: .74em;
+	font-weight: 400;
+	line-height: 1.28;
+	color: inherit;
+	opacity: .78;
+}
+
+/* ---------------------------------------------------------------
+   Card colophon (3.0.9): the writer and the reading time at the foot of
+   every article card, under a hairline that opens with the gold
+   eight-point star of the section rules (kapitan.css). The writer in
+   navy small capitals on the left, the time on the right.
+   --------------------------------------------------------------- */
+.bismika-card .bismika-card__byline,
+.bismika-card .bismika-card__byline.is-layout-flex,
+.bismika-card .bismika-card__meta,
+.bismika-card .bismika-card__meta.is-layout-flex {
+	position: relative;
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 14px;
+	margin-top: auto !important;
+	padding: 13px 0 2px;
+	border-top: 1px solid var(--bm-border);
+	font-family: var(--bm-sans);
+	color: var(--bm-meta);
+}
+.bismika-card .bismika-card__byline::before,
+.bismika-card .bismika-card__meta::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 11px;
+	height: 11px;
+	background: var(--bm-gold, #b8913a);
+	box-shadow: 0 0 0 4px #fff;
+	-webkit-mask: var(--bm-motif-star) center / contain no-repeat;
+	mask: var(--bm-motif-star) center / contain no-repeat;
+	transform: translateY(-50%);
+}
+/* The star needs a white ring to cut the rule; masks clip box-shadow, so a second layer draws it. */
+.bismika-card .bismika-card__byline::after,
+.bismika-card .bismika-card__meta::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -4px;
+	width: 19px;
+	height: 3px;
+	background: #fff;
+	transform: translateY(-50%);
+	z-index: 0;
+}
+.bismika-card .bismika-card__byline::before,
+.bismika-card .bismika-card__meta::before { z-index: 1; }
+.bismika-card .bismika-card__byline > *,
+.bismika-card .bismika-card__meta > * { margin: 0 !important; }
+.bismika-card .bismika-card__byline > *:not(:last-child)::after { content: none; }
+
+/* The writer */
+.bismika-card .bismika-byline__author,
+.bismika-card .bismika-meta-author {
+	min-width: 0;
+	overflow: hidden;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: .07em;
+	line-height: 1.3;
+	text-transform: uppercase;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--bm-navy);
+}
+.bismika-card .bismika-meta-author::before { content: none; }
+.bismika-card .bismika-byline__author a,
+.bismika-card .bismika-meta-author a { color: inherit; text-decoration: none; }
+.bismika-card .bismika-byline__author a:hover,
+.bismika-card .bismika-meta-author a:hover { color: var(--bm-accent); }
+
+/* The reading time */
+.bismika-card .bismika-byline__time,
+.bismika-card .bismika-meta-time {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 5px;
+	font-size: 12.5px;
+	letter-spacing: .03em;
+	line-height: 1.3;
+	white-space: nowrap;
+	color: var(--bm-meta);
+}
+.bismika-card .bismika-byline__time::before,
+.bismika-card .bismika-meta-time::before {
+	content: "";
+	width: 13px;
+	height: 13px;
+	background: currentColor;
+	opacity: .8;
+	-webkit-mask: var(--bm-clock) center / contain no-repeat;
+	mask: var(--bm-clock) center / contain no-repeat;
+}
+.bismika-card .bismika-byline__date { font-size: 12.5px; white-space: nowrap; }
+/* The date (3.0.16): with the reading time on the right, "22 Nov 2026 · 10 min read";
+   the writer's name gives way first. */
+.bismika-card .bismika-card__byline,
+.bismika-card .bismika-card__meta { justify-content: flex-start; gap: 10px; }
+.bismika-card :is(.bismika-byline__author, .bismika-meta-author) { flex: 1 1 auto; margin-right: auto !important; }
+.bismika-card :is(.bismika-byline__date, .bismika-meta-date) {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 10px;
+	font-size: 12.5px;
+	letter-spacing: .03em;
+	line-height: 1.3;
+	white-space: nowrap;
+	color: var(--bm-meta);
+}
+.bismika-card :is(.bismika-byline__date, .bismika-meta-date)::after { content: "·"; opacity: .7; }
+.bismika-card :is(.bismika-byline__date, .bismika-meta-date) a { color: inherit; text-decoration: none; }
+.bismika-card .bismika-meta-date::before { content: none; }
+/* Narrow cards: the writer's name wraps rather than being cut short. */
+@media (max-width: 699px) {
+	.bismika-card .bismika-byline__author,
+	.bismika-card .bismika-meta-author { white-space: normal; text-overflow: clip; overflow: visible; }
+	.bismika-card .bismika-card__byline,
+	.bismika-card .bismika-card__meta { flex-wrap: wrap; row-gap: 4px; }
+	.bismika-card :is(.bismika-byline__author, .bismika-meta-author) { flex-basis: 100%; }
+}
+
+/* Parts that exist only on paper (inc/print.php, assets/js/print.js; 3.0.15). */
+@media screen { .bismika-print-only { display: none !important; } }
+
+/* "Read on" at the end of every card excerpt (3.0.16, inc/content-fixes.php):
+   a quiet link in the text's own line; the whole excerpt, link included,
+   is at most 150 characters. */
+.bismika-readon {
+	display: inline-flex;
+	align-items: baseline;
+	gap: .3em;
+	margin-left: .15em;
+	font-family: var(--bm-sans);
+	font-size: .78em;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-decoration: none;
+	color: var(--bm-link, var(--bm-accent));
+}
+.bismika-readon::after { content: "\2192"; transition: transform .2s ease; }
+.bismika-readon:hover,
+.bismika-readon:focus-visible { color: var(--bm-navy); }
+.bismika-readon:hover::after,
+.bismika-readon:focus-visible::after { transform: translateX(3px); }
+.bismika-hero .bismika-readon,
+.bismika-hero .bismika-readon:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .bismika-readon::after { transition: none; } }
+
+/* Parallax (3.0.16, assets/js/parallax.js): the picture is drawn larger than
+   its frame and shifted with the scroll; the frame clips it. */
+.bismika-has-parallax { overflow: hidden; }
+.bismika-parallax__img {
+	transform: translate3d(0, var(--bm-py, 0px), 0) scale(var(--bm-ps, 1));
+	will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) { .bismika-parallax__img { transform: none !important; } }

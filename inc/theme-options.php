@@ -33,6 +33,9 @@ function bismika_option_tabs() {
 		'contact'   => __( 'Contact', 'bismika' ),
 		'ads'       => __( 'Ads', 'bismika' ),
 		'notices'   => __( 'Notice Pages', 'bismika' ),
+		'languages' => __( 'Languages', 'bismika' ),
+		'privacy'   => __( 'Privacy', 'bismika' ),
+		'signin'    => __( 'Sign-in', 'bismika' ),
 		'advanced' => __( 'Advanced', 'bismika' ),
 	);
 }
@@ -77,12 +80,22 @@ function bismika_option_fields() {
 
 	/* General */
 	$f['bismika_support_url']        = array( 'general', __( 'Masthead and footer', 'bismika' ), 'url', __( 'DONATE button link', 'bismika' ), 'https://www.paypal.com/paypalme/menj', __( 'Leave empty to hide the DONATE buttons.', 'bismika' ) );
+	$f['bismika_masthead_more']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'checkbox', __( 'Show CONTRIBUTE and CONTACT below DONATE', 'bismika' ), 1, __( 'Stacked in the masthead on wide screens, side by side in the menu bar on smaller ones.', 'bismika' ) );
+	$f['bismika_contribute_url']     = array( 'general', __( 'Masthead and footer', 'bismika' ), 'url', __( 'CONTRIBUTE button link', 'bismika' ), '', __( 'Leave empty to use the Contribute and Donate page. CONTACT uses the “Write to the Editor” link below.', 'bismika' ) );
 	$f['bismika_seasonal_icon']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'select', __( 'Seasonal icon beside the site name', 'bismika' ), '', '', array( '' => __( 'None', 'bismika' ), 'ramadan' => __( 'Ramadan lantern', 'bismika' ), 'eid-fitri' => __( 'Eid al-Fitr', 'bismika' ), 'hijri' => __( 'Hijri New Year', 'bismika' ) ) );
 	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses To Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi and Robert Spencer, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
 	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; Muslim Responses To Anti-Islam Polemics, all rights reserved.', '' );
 	$f['bismika_editor_name']        = array( 'general', __( 'The editor', 'bismika' ), 'text', __( 'Editor’s name', 'bismika' ), 'Mohd Elfie Nieshaem Juferi', __( 'Shown on the home page editor card.', 'bismika' ) );
+	$gp = __( 'Google preferred source', 'bismika' );
+	$f['bismika_gps_on']      = array( 'general', $gp, 'checkbox', __( 'Invite readers to add the site as a preferred source on Google', 'bismika' ), 1, __( 'Readers who choose the site see more of its articles in Google’s Top Stories, AI Mode and AI Overviews. The site must be listed in Google’s source preferences tool: search for it at google.com/preferences/source.', 'bismika' ) );
+	$f['bismika_gps_share']   = array( 'general', $gp, 'checkbox', __( 'In the share bar under each article’s title (Google’s G and “Google”)', 'bismika' ), 1, '' );
+	$f['bismika_gps_article'] = array( 'general', $gp, 'checkbox', __( 'After each article', 'bismika' ), 1, '' );
+	$f['bismika_gps_home']    = array( 'general', $gp, 'checkbox', __( 'In the home page’s Never Miss a Response section', 'bismika' ), 1, '' );
+	$f['bismika_gps_theme']   = array( 'general', $gp, 'select', __( 'Google’s dialog', 'bismika' ), 'light', __( 'Google’s library loads only when a reader points at or focuses the button.', 'bismika' ), array( 'light' => __( 'Light', 'bismika' ), 'dark' => __( 'Dark', 'bismika' ) ) );
+	$f['bismika_parallax']           = array( 'general', __( 'Motion', 'bismika' ), 'select', __( 'Parallax on large pictures', 'bismika' ), 'strong', __( 'As the page scrolls, the Opinions feature photo and each article’s own picture move more slowly than the page. Never for readers who ask their device for reduced motion.', 'bismika' ), array( 'strong' => __( 'Strong', 'bismika' ), 'gentle' => __( 'Gentle', 'bismika' ), 'off' => __( 'Off', 'bismika' ) ) );
+	$f['bismika_endmark_icon']       = array( 'general', __( 'Site icon', 'bismika' ), 'checkbox', __( 'Use the endmark as the site icon', 'bismika' ), 1, __( 'The Bismika seal that closes every article becomes the browser-tab icon and the phone home-screen icon (set by Site Setup). Switch off to keep an icon chosen under Appearance, Customise, Site Identity.', 'bismika' ) );
 	$f['bismika_editor_site']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( 'Editor’s website', 'bismika' ), 'https://themuslimapologist.online', __( 'The Muslim Apologist. Linked from the home page and named in the structured data.', 'bismika' ) );
-	$f['bismika_editor_text']        = array( 'general', __( 'The editor', 'bismika' ), 'textarea', __( 'Editor card text', 'bismika' ), 'Every response on this site passes through my desk. If you have met a claim we have not yet answered, write to me.', '' );
+	$f['bismika_editor_text']        = array( 'general', __( 'The editor', 'bismika' ), 'textarea', __( 'Editor card text', 'bismika' ), "Bismika Allahuma is not one person's project: it is open to every Muslim who can answer a claim against Islam. Met a claim we have not answered, or written a response of your own? Send it in, and it is published under your name.", '' );
 	$f['bismika_contact_url']        = array( 'general', __( 'The editor', 'bismika' ), 'url', __( '“Write to the Editor” link', 'bismika' ), '', __( 'Leave empty to use the Contact page.', 'bismika' ) );
 	$f['bismika_founded_year']       = array( 'general', __( 'The editor', 'bismika' ), 'number', __( 'Year of the first response', 'bismika' ), 2003, __( 'Given to search engines only (structured data); not shown on the site.', 'bismika' ), array( 1990, 2100 ) );
 
@@ -93,7 +106,8 @@ function bismika_option_fields() {
 	$f['bismika_count_picks']      = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Editor’s Picks: sticky posts shown', 'bismika' ), 6, __( 'Stick a post (Quick Edit, “Make this post sticky”) to add it to the picks.', 'bismika' ), array( 3, 9 ) );
 	$f['bismika_topic_row_count']  = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Topic Index: headlines per subject', 'bismika' ), 3, '', array( 2, 6 ) );
 	$f['bismika_trending_count']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Trending topics: tags shown', 'bismika' ), 13, '', array( 5, 30 ) );
-	$f['bismika_excerpt_length']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Excerpt length (words)', 'bismika' ), 25, '', array( 10, 80 ) );
+	$f['bismika_trending_hide']    = array( 'homepage', __( 'How many articles', 'bismika' ), 'text', __( 'Trending topics: tags to leave out', 'bismika' ), 'Sam Shamoun', __( 'Tag names or slugs, separated by commas. The row shows only as many tags as fit on one line.', 'bismika' ) );
+	$f['bismika_excerpt_chars']    = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Excerpt length (characters)', 'bismika' ), 150, __( 'At most 150 characters on every card, cut at a whole word, including the “Read on” link that ends it.', 'bismika' ), array( 80, 150 ) );
 	foreach ( bismika_sections() as $key => $section ) {
 		$f[ 'bismika_cat_' . $key ] = array( 'homepage', __( 'Subjects', 'bismika' ), 'category', $section[1], 0, '' );
 	}
@@ -103,6 +117,8 @@ function bismika_option_fields() {
 	$f['bismika_desc_opinions'] = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'text', __( 'Opinions | Editorial', 'bismika' ), 'Commentary on the news and on what is said about Islam and Muslims.', '' );
 	$f['bismika_desc_latest']   = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'text', __( 'The Latest', 'bismika' ), 'Every new response, newest first, across all eight subjects.', '' );
 	$f['bismika_desc_picks']    = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'text', __( 'Editor’s Picks', 'bismika' ), 'Chosen by the editor: the responses every new reader should know.', '' );
+	$f['bismika_picks_pool']    = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'select', __( 'Editor’s Picks: draw from', 'bismika' ), 'sticky_start', __( 'Articles already shown higher on the home page are left out.', 'bismika' ), array( 'sticky_start' => __( 'Sticky posts and the Start here articles', 'bismika' ), 'sticky' => __( 'Sticky posts only', 'bismika' ) ) );
+	$f['bismika_picks_order']   = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'select', __( 'Editor’s Picks: order', 'bismika' ), 'random', __( 'Random shows a different selection on each visit (with a page cache, on each refresh of the cache).', 'bismika' ), array( 'random' => __( 'Random', 'bismika' ), 'newest' => __( 'Newest first', 'bismika' ) ) );
 	$f['bismika_picks_url']     = array( 'homepage', __( 'Section descriptions', 'bismika' ), 'url', __( '“About the picks” link', 'bismika' ), '', __( 'Leave empty to hide the pill.', 'bismika' ) );
 	$f['bismika_book_on']       = array( 'homepage', __( 'Book panel', 'bismika' ), 'checkbox', __( 'Show the book panel beside the search panel', 'bismika' ), 1, '' );
 	$f['bismika_book_title']    = array( 'homepage', __( 'Book panel', 'bismika' ), 'text', __( 'Title', 'bismika' ), 'Paulus: Perosak Risalah al-Masih', '' );
@@ -125,6 +141,8 @@ function bismika_option_fields() {
 	$f['bismika_color_light_bg']    = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'Light band', 'bismika' ), '#f0f3f9', '' );
 	$f['bismika_color_text']        = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'Muted text', 'bismika' ), '#4a5570', '' );
 	$f['bismika_color_donate']      = array( 'colours', __( 'Custom colours', 'bismika' ), 'color', __( 'DONATE button', 'bismika' ), '#c62828', '' );
+	$f['bismika_color_contribute']  = array( 'colours', __( 'Masthead buttons', 'bismika' ), 'color', __( 'CONTRIBUTE button', 'bismika' ), '#2e7d32', __( 'DONATE takes the scheme’s red (or the custom one above).', 'bismika' ) );
+	$f['bismika_color_contact']     = array( 'colours', __( 'Masthead buttons', 'bismika' ), 'color', __( 'CONTACT button', 'bismika' ), '#1565c0', '' );
 	$f['bismika_body_font_size']    = array( 'colours', __( 'Type', 'bismika' ), 'number', __( 'Body text size (px)', 'bismika' ), 18, '', array( 15, 22 ) );
 	$f['bismika_article_font_size'] = array( 'colours', __( 'Type', 'bismika' ), 'number', __( 'Article text size (px)', 'bismika' ), 20, '', array( 16, 24 ) );
 
@@ -140,6 +158,15 @@ function bismika_option_fields() {
 		'threads'   => 'Threads',
 		'mastodon'  => 'Mastodon',
 		'pinterest' => 'Pinterest',
+		'instagram' => 'Instagram',
+		'tiktok'    => 'TikTok',
+		'bluesky'   => 'Bluesky',
+		'substack'  => 'Substack',
+		'medium'    => 'Medium',
+		'discord'   => 'Discord',
+		'spotify'   => 'Spotify',
+		'soundcloud' => 'SoundCloud',
+		'academia'  => 'Academia.edu',
 	);
 	foreach ( $networks as $key => $label ) {
 		$f[ 'bismika_social_' . $key ] = array( 'social', __( 'Profiles', 'bismika' ), 'url', $label, 'youtube' === $key ? 'https://www.youtube.com/c/TheMuslimApologist' : '', '' );
@@ -170,6 +197,14 @@ function bismika_option_fields() {
 	$f['bismika_toc_levels']      = array( 'single', $toc, 'select', __( 'Headings listed', 'bismika' ), 'h2,h3', '', array( 'h2,h3' => __( 'Sections and subsections', 'bismika' ), 'h2' => __( 'Sections only', 'bismika' ) ) );
 	$f['bismika_toc_collapsible'] = array( 'single', $toc, 'checkbox', __( 'Readers can fold it away', 'bismika' ), 0, '' );
 
+	$rd = __( 'Reading', 'bismika' );
+	$f['bismika_reading_column']    = array( 'single', $rd, 'checkbox', __( 'Set the article text in a reading column', 'bismika' ), 1, __( 'About 760 pixels wide, the measure of a printed page. Off: the text runs the full width of the page.', 'bismika' ) );
+	$f['bismika_toc_rail']          = array( 'single', $rd, 'checkbox', __( 'Show the table of contents beside the text on wide screens', 'bismika' ), 1, __( 'It stays in view while reading and marks the section being read. Phones and tablets keep it in the text.', 'bismika' ) );
+	$f['bismika_title_split']       = array( 'single', $rd, 'checkbox', __( 'Set the part of a title after a colon as a subtitle', 'bismika' ), 1, __( '“Title: Subtitle” shows the subtitle on its own line, in a lighter face, under the article title.', 'bismika' ) );
+	$f['bismika_title_split_cards'] = array( 'single', $rd, 'checkbox', __( 'Do the same on article cards', 'bismika' ), 1, __( 'Cards on the home page, in archives and in search results.', 'bismika' ) );
+	$f['bismika_share_on']          = array( 'single', $rd, 'checkbox', __( 'Share links in the article header', 'bismika' ), 1, __( 'Copy link, X, Facebook, WhatsApp and email. Plain links: no third-party scripts or tracking.', 'bismika' ) );
+	$f['bismika_dropcap_style']     = array( 'single', $rd, 'select', __( 'Large first letter', 'bismika' ), 'star', __( 'The eight-point star is the one on the Kapitan Keling minaret base, used across the site’s rules and bands.', 'bismika' ), array( 'star' => __( 'In a gold eight-point star', 'bismika' ), 'diamond' => __( 'In a diamond', 'bismika' ), 'plain' => __( 'Plain', 'bismika' ) ) );
+	$f['bismika_print_columns']     = array( 'single', __( 'Print', 'bismika' ), 'select', __( 'Printed articles', 'bismika' ), '2', __( 'How an article looks on paper: a running head, the title block, the text, the notes, the links listed at the end and “Cite this article”. Menus, buttons, ads and comments are left out.', 'bismika' ), array( '2' => __( 'Two columns, like a journal', 'bismika' ), '1' => __( 'One column', 'bismika' ) ) );
 	$f['bismika_dropcap'] = array( 'single', __( 'Discussion', 'bismika' ), 'checkbox', __( 'Large first letter on the first paragraph', 'bismika' ), 1, __( 'Goes on the article’s first paragraph of prose; a note at the top (in italics, or starting NB, Note or Editor’s note) is passed over.', 'bismika' ) );
 
 	/* Articles: abstract box (3.0.1) */
@@ -312,6 +347,10 @@ function bismika_option_fields() {
 	$f['bismika_contact_akismet'] = array( 'contact', $cf, 'checkbox', __( 'Check each message with Akismet', 'bismika' ), 1, __( 'Uses the Akismet plugin and its key, as the comments do. Spam is kept under Messages, Spam, and not emailed; mark a message "Not spam" to have it emailed and to teach Akismet. Without Akismet the form’s own defences still apply.', 'bismika' ) );
 	$f['bismika_contact_consent'] = array( 'contact', $cf, 'checkbox', __( 'Ask readers to agree to how messages are handled', 'bismika' ), 1, __( 'Links to the privacy policy page when one is set.', 'bismika' ) );
 	$ck = __( 'Keeping messages', 'bismika' );
+	$cs = __( 'Submitted responses', 'bismika' );
+	$f['bismika_contact_files']   = array( 'contact', $cs, 'checkbox', __( 'Let readers submit a response on the Contribute and Donate page', 'bismika' ), 1, __( 'The form there offers a choice: write to the editor, or send a response as a PDF or Word (.docx) file or a Google Docs link. Files are checked for type, scripts and macros, and kept privately under Messages.', 'bismika' ) );
+	$f['bismika_contact_max_mb']  = array( 'contact', $cs, 'number', __( 'Largest file (MB)', 'bismika' ), 10, __( 'Never more than the server accepts for an upload.', 'bismika' ), array( 1, 20 ) );
+	$f['bismika_contact_attach']  = array( 'contact', $cs, 'checkbox', __( 'Attach the file to the email', 'bismika' ), 1, __( 'Off: the email says a file came, and you download it from Messages.', 'bismika' ) );
 	$f['bismika_contact_store']   = array( 'contact', $ck, 'checkbox', __( 'Keep a copy of each message in the admin (Messages)', 'bismika' ), 1, __( 'So nothing is lost if the site’s email fails.', 'bismika' ) );
 	$f['bismika_contact_keep']    = array( 'contact', $ck, 'number', __( 'Delete kept messages after (days)', 'bismika' ), 180, __( '0 keeps them until you delete them.', 'bismika' ), array( 0, 3650 ) );
 
@@ -357,6 +396,26 @@ function bismika_option_fields() {
 	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page could not be built. The fault is recorded under the reference below. Please try again in a moment.', '' );
 	$f['bismika_notice_db_title']  = array( 'notices', $nw, 'text', __( 'Database outage: heading', 'bismika' ), 'The archive is out of reach', '' );
 	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. Please try again in a few minutes.', '' );
+
+	/* Languages: translations told to search engines (3.0.2, inc/languages/languages.php) */
+	$lg = __( 'Translations', 'bismika' );
+	$f['bismika_alt_post_types'] = array( 'languages', $lg, 'posttypes', __( 'Show the Translations box on', 'bismika' ), array( 'post', 'page' ), __( 'Subjects and tags have the same fields on their edit screens.', 'bismika' ) );
+	$f['bismika_alt_html_lang']  = array( 'languages', $lg, 'checkbox', __( 'Let an article name its own language', 'bismika' ), 1, __( 'For an article written in another language than the site’s: sets the page’s language (and right-to-left for Arabic, Urdu and Persian).', 'bismika' ) );
+	$f['bismika_alt_sitemap']    = array( 'languages', $lg, 'checkbox', __( 'List translations in the XML sitemaps', 'bismika' ), 1, __( 'Adds the same alternates to Rank Math’s sitemaps.', 'bismika' ) );
+	$f['bismika_alt_front']      = array( 'languages', __( 'Front page', 'bismika' ), 'textarea', __( 'Translations of the home page', 'bismika' ), '', __( 'One per line: a language code, a space, the address. For example: ms https://example.my/ — and x-default for everyone else.', 'bismika' ) );
+	$f['bismika_alt_import']     = array( 'languages', __( 'Import', 'bismika' ), 'textarea', __( 'Paste CSV to import', 'bismika' ), '', __( 'The columns of the download above: kind, id, page, language, translation. Each item named gets exactly the rows given; the field empties after saving.', 'bismika' ) );
+
+	/* Privacy: cookie consent (3.0.2, inc/consent/consent.php) */
+	$pc = __( 'Cookie consent', 'bismika' );
+	$f['bismika_consent_mode']  = array( 'privacy', $pc, 'select', __( 'Ask for consent', 'bismika' ), '', __( 'Off: no bar, and plugins are told every cookie is allowed. Ask first: statistics and advertising wait for the reader (required for readers in the EU and UK). Until declined: cookies are set unless the reader says no.', 'bismika' ), array( '' => __( 'Off', 'bismika' ), 'optin' => __( 'Ask first (opt-in)', 'bismika' ), 'optout' => __( 'Until declined (opt-out)', 'bismika' ) ) );
+	$f['bismika_consent_title'] = array( 'privacy', $pc, 'text', __( 'Bar: heading', 'bismika' ), 'Cookies on this site', '' );
+	$f['bismika_consent_text']  = array( 'privacy', $pc, 'textarea', __( 'Bar: message', 'bismika' ), 'We use a few cookies to count our readers and to show the ads that keep these answers free. Choose what you allow; you can change it at any time from the link at the foot of each page.', __( 'The privacy policy page (Settings, Privacy) is linked after it.', 'bismika' ) );
+	$f['bismika_consent_days']  = array( 'privacy', $pc, 'number', __( 'Remember a choice for (days)', 'bismika' ), 180, '', array( 1, 395 ) );
+
+	/* Sign-in: a private address (3.0.2, inc/sign-in/sign-in.php) */
+	$si = __( 'Sign-in address', 'bismika' );
+	$f['bismika_signin_slug'] = array( 'signin', $si, 'text', __( 'Sign in at', 'bismika' ), '', __( 'One word or a few joined by hyphens, for example “editors-desk”. The sign-in screen moves there and wp-login.php answers as a missing page. Leave empty to keep wp-login.php.', 'bismika' ) );
+	$f['bismika_signin_away'] = array( 'signin', $si, 'text', __( 'Visitors who open /wp-admin/ go to', 'bismika' ), '', __( 'A page’s address (for example “contact”). Leave empty for the “not found” page.', 'bismika' ) );
 
 	/* Advanced */
 	$f['bismika_show_mywot']        = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Show the MyWOT trust badge', 'bismika' ), 1, '' );
@@ -530,7 +589,11 @@ add_action( 'admin_init', function () {
 	$changed = array();
 	foreach ( bismika_option_fields() as $key => $field ) {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by type below.
-		$raw   = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : null;
+		$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : null;
+		/* Script fields run on every page: only users trusted with unfiltered HTML may change them. */
+		if ( 'code' === $field[2] && ! current_user_can( 'unfiltered_html' ) ) {
+			continue;
+		}
 		$value = bismika_sanitize_field( $field, $raw );
 		if ( get_theme_mod( $key, $field[4] ) !== $value ) {
 			$changed[] = $key;
@@ -572,7 +635,10 @@ function bismika_render_field( $key, array $field ) {
 			break;
 		case 'textarea':
 		case 'code':
-			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><textarea id="' . $id . '" name="' . $id . '" rows="' . ( 'code' === $type ? 6 : 3 ) . '"' . ( 'code' === $type ? ' class="ba-code" spellcheck="false"' : '' ) . '>' . esc_textarea( (string) $value ) . '</textarea>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<label for="' . $id . '">' . esc_html( $label ) . '</label><textarea id="' . $id . '" name="' . $id . '" rows="' . ( 'code' === $type ? 6 : 3 ) . '"' . ( 'code' === $type ? ' class="ba-code" spellcheck="false"' . ( current_user_can( 'unfiltered_html' ) ? '' : ' readonly' ) : '' ) . '>' . esc_textarea( (string) $value ) . '</textarea>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			if ( 'code' === $type && ! current_user_can( 'unfiltered_html' ) ) {
+				echo '<p class="description">' . esc_html__( 'Only an administrator allowed to post unfiltered HTML can change this.', 'bismika' ) . '</p>';
+			}
 			break;
 		case 'number':
 			$range = $args ? $args : array( 0, 9999 );
@@ -716,11 +782,18 @@ add_filter( 'theme_mod_bismika_social_youtube', static function ( $url ) {
 } );
 
 /*
- * The site's founding years are not shown (3.0.1): a copyright line saved
- * with a year range ("© 2003–2026 …") reads without it.
+ * The copyright line carries the site's years (3.0.11): "© 2003–2026",
+ * the second year following the calendar. A line saved with other years,
+ * or with none, reads this way; a line without © is left as written.
  */
 add_filter( 'theme_mod_bismika_copyright', static function ( $text ) {
-	return preg_replace( '/(&copy;|©)\s*(?:(?:19|20)\d{2}\s*(?:&ndash;|&#8211;|–|-)\s*)?(?:19|20)\d{2}\s*/u', '$1 ', (string) $text );
+	$years = '2003–' . wp_date( 'Y' );
+	$text  = preg_replace( '/(?:&copy;|©)\s*(?:(?:19|20)\d{2}\s*(?:&ndash;|&#8211;|–|-)\s*)?(?:(?:19|20)\d{2}\s*)?/u', '&copy; ' . $years . ' ', (string) $text, 1 );
+	/* 3.0.2: the site's name links to the home page, unless the line already links it. */
+	if ( is_admin() || false !== stripos( $text, '<a ' ) ) {
+		return $text;
+	}
+	return preg_replace( '/Muslim Responses To Anti-Islam Polemics/i', '<a class="bismika-footer__home" href="' . esc_url( home_url( '/' ) ) . '">$0</a>', $text, 1 );
 } );
 
 /*
@@ -734,6 +807,7 @@ foreach ( array(
 	'bismika_notice_404_text' => 'No original manuscript of any Gospel survives, and neither does this page. Unlike the Gospels, our archive has an index: search it, or start from the newest responses below.',
 	'bismika_notice_500_title' => 'An error, and we admit it',
 	'bismika_notice_500_text' => 'The page broke while it was being built. Unlike David Wood, we own our mistakes the moment they happen: this one is recorded under the reference below. Try again in a moment.',
+	'bismika_editor_text' => 'Every response on this site passes through my desk. If you have met a claim we have not yet answered, write to me.',
 	'bismika_notice_db_text' => 'Our server cannot reach the database that holds the articles. The sources are missing for now, which makes this page read like a Jihad Watch article, except that ours will be back. Please try again in a few minutes.',
 	) as $bismika_mod => $bismika_old ) {
 	add_filter( 'theme_mod_' . $bismika_mod, static function ( $value ) use ( $bismika_mod, $bismika_old ) {

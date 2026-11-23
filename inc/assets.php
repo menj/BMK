@@ -48,8 +48,9 @@ function bismika_enqueue_assets() {
 
 	if ( is_front_page() ) {
 		bismika_style( 'home', 'home.css', array( 'bismika-base' ) );
+		wp_enqueue_script( 'bismika-trending', BISMIKA_URI . '/assets/js/trending.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) ); // One line of tags (3.0.17).
 	}
-	if ( is_singular() || is_404() ) {
+	if ( is_singular() || is_404() || is_post_type_archive( 'glossary' ) ) { // The glossary page uses the index styles (3.0.2).
 		bismika_style( 'single', 'single.css', array( 'bismika-base' ) );
 		bismika_style( 'scripts', 'scripts.css', array( 'bismika-single' ) ); // Hebrew, Greek and inline Arabic text (3.0.1).
 	}
@@ -62,8 +63,19 @@ function bismika_enqueue_assets() {
 	$body    = (int) bismika_opt( 'bismika_body_font_size' );
 	$article = (int) bismika_opt( 'bismika_article_font_size' );
 	wp_add_inline_style( 'bismika-base', sprintf( ':root{--bismika-body-size:%dpx;--bismika-article-size:%dpx}', max( 15, min( 22, $body ) ), max( 16, min( 24, $article ) ) ) );
+	/* Masthead buttons (3.0.14): CONTRIBUTE and CONTACT colours from Theme Options, Colours. */
+	$contribute = sanitize_hex_color( (string) bismika_opt( 'bismika_color_contribute' ) );
+	$contact    = sanitize_hex_color( (string) bismika_opt( 'bismika_color_contact' ) );
+	wp_add_inline_style( 'bismika-base', ':root{--bm-contribute:' . ( $contribute ? $contribute : '#2e7d32' ) . ';--bm-contact:' . ( $contact ? $contact : '#1565c0' ) . '}' );
 
 	wp_enqueue_script( 'bismika-theme', BISMIKA_URI . '/assets/js/theme.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	/* Parallax on the large pictures (3.0.16; Theme Options, General, Motion). */
+	$depth = array( 'strong' => 0.16, 'gentle' => 0.08 );
+	$level = (string) bismika_opt( 'bismika_parallax' );
+	if ( isset( $depth[ $level ] ) && ( is_front_page() || is_singular() || is_archive() ) ) {
+		wp_enqueue_script( 'bismika-parallax', BISMIKA_URI . '/assets/js/parallax.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_localize_script( 'bismika-parallax', 'bismikaParallax', array( 'strength' => $depth[ $level ] ) );
+	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

@@ -44,6 +44,10 @@ class Bismika_Journal {
 				return 'option:' . $e['name'];
 			case 'meta':
 				return 'meta:' . $e['post'] . ':' . $e['key'];
+			case 'term_meta':
+				return 'term_meta:' . $e['term'] . ':' . $e['key'];
+			case 'comment_raw':
+				return 'comment_raw:' . $e['id'];
 			case 'post':
 				return 'post:' . $e['id'];
 			case 'term':
@@ -71,6 +75,21 @@ class Bismika_Journal {
 	public function record_meta( $post_id, $key ) {
 		$exists = metadata_exists( 'post', $post_id, $key );
 		$this->add( array( 'op' => 'meta', 'post' => (int) $post_id, 'key' => $key, 'exists' => $exists, 'value' => $exists ? get_post_meta( $post_id, $key, true ) : null ) );
+	}
+
+	/** 3.0.2: a comment's text and website, restored with a direct update. */
+	public function record_comment_raw( $comment_id ) {
+		$c = get_comment( $comment_id );
+		if ( ! $c ) {
+			return;
+		}
+		$this->add( array( 'op' => 'comment_raw', 'id' => (int) $c->comment_ID, 'fields' => array( 'comment_content' => $c->comment_content, 'comment_author_url' => $c->comment_author_url ) ) );
+	}
+
+	/** 3.0.2: a term's field (translations of subjects and tags). */
+	public function record_term_meta( $term_id, $key ) {
+		$exists = metadata_exists( 'term', $term_id, $key );
+		$this->add( array( 'op' => 'term_meta', 'term' => (int) $term_id, 'key' => $key, 'exists' => $exists, 'value' => $exists ? get_term_meta( $term_id, $key, true ) : null ) );
 	}
 
 	public function record_post( $post_id ) {
@@ -235,6 +254,20 @@ class Bismika_Journal {
 						update_post_meta( $e['post'], $e['key'], wp_slash( $e['value'] ) );
 					} else {
 						delete_post_meta( $e['post'], $e['key'] );
+					}
+					$done++;
+					break;
+				case 'comment_raw':
+					global $wpdb;
+					$wpdb->update( $wpdb->comments, $e['fields'], array( 'comment_ID' => (int) $e['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_comment_cache( (int) $e['id'] );
+					$done++;
+					break;
+				case 'term_meta':
+					if ( $e['exists'] ) {
+						update_term_meta( $e['term'], $e['key'], wp_slash( $e['value'] ) );
+					} else {
+						delete_term_meta( $e['term'], $e['key'] );
 					}
 					$done++;
 					break;

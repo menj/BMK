@@ -3,7 +3,7 @@
  * Title: Home: New here? Start here.
  * Slug: bismika/home-start
  * Categories: bismika
- * Description: Three reader paths and the editor's card. Article lists follow the Start Here tags.
+ * Description: Three reader paths and the editor's card. Article lists follow the Start Here tags; each path then links to its reply indexes (/responses/), so the cards fill to the editor card's height.
  * Inserter: no
  */
 defined( 'ABSPATH' ) || exit;
@@ -16,6 +16,10 @@ $paths = array(
 		'page'  => 'for-muslims',
 		'cta'   => __( 'Open the guide for Muslims', 'bismika' ),
 		'icon'  => 'islam',
+		'more'  => array(
+			'responses/quran-errors' => __( 'Alleged errors in the Qur’an, answered', 'bismika' ),
+			'responses'              => __( 'Replies to Sam Shamoun, David Wood and other critics', 'bismika' ),
+		),
 	),
 	array(
 		'title' => __( 'I Am a Christian, or Simply Curious', 'bismika' ),
@@ -24,6 +28,11 @@ $paths = array(
 		'page'  => 'for-christians',
 		'cta'   => __( 'Open the guide for Christians', 'bismika' ),
 		'icon'  => 'question',
+		'more'  => array(
+			'responses/bible-contradictions' => __( 'Contradictions in the Bible', 'bismika' ),
+			'responses/christian-deception'  => __( 'Missionary deception, documented', 'bismika' ),
+			'responses/answering-islam'      => __( 'Replies to Answering Islam', 'bismika' ),
+		),
 	),
 	array(
 		'title' => __( 'I Study Comparative Religion', 'bismika' ),
@@ -32,6 +41,11 @@ $paths = array(
 		'page'  => 'for-researchers',
 		'cta'   => __( 'Open the guide for researchers', 'bismika' ),
 		'icon'  => 'scales',
+		'more'  => array(
+			'responses'              => __( 'Every reply, by subject and by critic', 'bismika' ),
+			'responses/book-reviews' => __( 'Book reviews', 'bismika' ),
+			'responses/luxenberg'    => __( 'Luxenberg’s Syriac reading of the Qur’an, examined', 'bismika' ),
+		),
 	),
 );
 $portrait = get_theme_file_uri( 'assets/images/editor-portrait.webp' );
@@ -49,14 +63,29 @@ $portrait = get_theme_file_uri( 'assets/images/editor-portrait.webp' );
 <!-- wp:paragraph {"className":"bismika-path__text"} --><p class="bismika-path__text"><?php echo esc_html( $path['text'] ); ?></p><!-- /wp:paragraph -->
 <?php
 if ( $path['tag'] && get_term_by( 'slug', $path['tag'], 'post_tag' ) ) {
-	echo bismika_p_query( array( 'perPage' => 2, 'bismikaTagSlug' => $path['tag'] ), bismika_p_title( 4, 'bismika-path__link' ), 'bismika-path__list' ); // phpcs:ignore WordPress.Security.EscapeOutput
-} elseif ( ! $path['tag'] ) {
+	echo bismika_p_query( array( 'perPage' => 2, 'bismikaTagSlug' => $path['tag'], 'bismikaExclude' => true, 'bismikaCollect' => true ), bismika_p_title( 4, 'bismika-path__link' ), 'bismika-path__list' ); // phpcs:ignore WordPress.Security.EscapeOutput
+}
+/* Fixed links: search and the year list for researchers, then the reply indexes that exist. */
+$links = array();
+if ( ! $path['tag'] ) {
+	$links[] = array( home_url( '/?s=' ), __( 'Search by claim, verse or critic', 'bismika' ), 'bismika-search-link' );
+}
+foreach ( $path['more'] as $slug => $label ) {
+	$url = bismika_page_url( $slug );
+	if ( $url ) {
+		$links[] = array( $url, $label, '' );
+	}
+}
+if ( ! $path['tag'] ) {
+	$links[] = array( $guide ? $guide . '#browse-by-year' : home_url( '/' ), __( 'Browse the archive by year', 'bismika' ), '' );
+}
+if ( $links ) :
 	?>
 <!-- wp:list {"className":"bismika-path__list bismika-path__static"} -->
-<ul class="wp-block-list bismika-path__list bismika-path__static"><!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" class="bismika-search-link"><?php esc_html_e( 'Search by claim, verse or critic', 'bismika' ); ?></a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="<?php echo esc_url( $guide ? $guide . '#browse-by-year' : home_url( '/' ) ); ?>"><?php esc_html_e( 'Browse the archive by year', 'bismika' ); ?></a></li><!-- /wp:list-item --></ul>
+<ul class="wp-block-list bismika-path__list bismika-path__static"><?php foreach ( $links as $l ) : ?><!-- wp:list-item --><li><a href="<?php echo esc_url( $l[0] ); ?>"<?php echo $l[2] ? ' class="' . esc_attr( $l[2] ) . '"' : ''; ?>><?php echo esc_html( $l[1] ); ?></a></li><!-- /wp:list-item --><?php endforeach; ?></ul>
 <!-- /wp:list -->
 	<?php
-}
+endif;
 if ( $guide ) :
 	?>
 <!-- wp:paragraph {"className":"bismika-path__cta"} --><p class="bismika-path__cta"><a href="<?php echo esc_url( $guide ); ?>"><?php echo esc_html( $path['cta'] ); ?> →</a></p><!-- /wp:paragraph -->
@@ -75,8 +104,21 @@ if ( $guide ) :
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"bismika-editor__text"} --><p class="bismika-editor__text"><?php echo wp_kses_post( bismika_opt( 'bismika_editor_text' ) ); ?></p><!-- /wp:paragraph -->
-<?php echo bismika_p_button( __( 'Write to the Editor', 'bismika' ), bismika_contact_url(), 'is-style-pill-white' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php foreach ( array_filter( array_map( 'trim', preg_split( '/\R{2,}/', (string) bismika_opt( 'bismika_editor_text' ) ) ) ) as $bismika_para ) : ?>
+<!-- wp:paragraph {"className":"bismika-editor__text"} --><p class="bismika-editor__text"><?php echo wp_kses_post( $bismika_para ); ?></p><!-- /wp:paragraph -->
+<?php endforeach; ?>
+<!-- wp:list {"className":"bismika-editor__ways"} -->
+<ul class="wp-block-list bismika-editor__ways"><!-- wp:list-item --><li><?php esc_html_e( 'Answer a claim not yet answered', 'bismika' ); ?></li><!-- /wp:list-item --><!-- wp:list-item --><li><?php esc_html_e( 'Correct or strengthen an article', 'bismika' ); ?></li><!-- /wp:list-item --><!-- wp:list-item --><li><?php esc_html_e( 'Translate a response for your community', 'bismika' ); ?></li><!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<?php
+echo bismika_p_buttons( // phpcs:ignore WordPress.Security.EscapeOutput
+	array(
+		array( __( 'Contribute a Response', 'bismika' ), bismika_page_url( 'contribute-and-donate' ) ? bismika_page_url( 'contribute-and-donate' ) : bismika_contact_url(), 'is-style-pill-white' ),
+		array( __( 'Write to the Editor', 'bismika' ), bismika_contact_url(), 'is-style-pill-outline bismika-editor__secondary' ),
+	),
+	'bismika-editor__actions'
+);
+?>
 </div>
 <!-- /wp:group -->
 </div>

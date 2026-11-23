@@ -37,6 +37,25 @@ function bismika_rm_redirects_on() {
 		&& \RankMath\Helper::is_module_active( 'redirections' );
 }
 
+/**
+ * Whether subject pages live without the /category/ base (3.0.23): Rank
+ * Math's "Strip Category Base", or term links that already lack the base.
+ * The site's subject pages are /christianity/, /bible/bible-commentary/.
+ */
+function bismika_category_base_stripped() {
+	if ( class_exists( '\RankMath\Helper' ) && in_array( \RankMath\Helper::get_settings( 'general.strip_category_base' ), array( true, 'on', 1, '1' ), true ) ) {
+		return true;
+	}
+	$cat = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false, 'number' => 1 ) );
+	if ( ! $cat || is_wp_error( $cat ) ) {
+		return false;
+	}
+	$link = get_term_link( $cat[0] );
+	$base = trim( (string) get_option( 'category_base' ), '/' );
+	$base = '' !== $base ? $base : 'category';
+	return ! is_wp_error( $link ) && false === strpos( (string) wp_parse_url( $link, PHP_URL_PATH ), '/' . $base . '/' );
+}
+
 /** A site address as Rank Math stores a destination: the path after the home URL, from its "/". */
 function bismika_redirect_path( $url ) {
 	$home = untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) );
@@ -149,7 +168,13 @@ function bismika_redirect_rules() {
 			 * Old subject pages without the /category/ base (Yoast stripped it):
 			 * /quran/quran-sources/ to /category/quran/quran-sources/. A subject
 			 * whose name is also an article's or a page's address is left out.
+			 * Not when the base is stripped (3.0.23): /christianity/ is then the
+			 * subject page itself, and Rank Math sends /category/christianity/
+			 * to it, so this rule made every subject page a redirect loop.
 			 */
+			if ( bismika_category_base_stripped() ) {
+				return apply_filters( 'bismika_redirect_rules', $rules );
+			}
 			$live = array();
 			foreach ( $cats as $slug ) {
 				if ( get_page_by_path( $slug, OBJECT, array( 'post', 'page', 'bismika_video' ) ) ) {

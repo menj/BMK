@@ -3,23 +3,27 @@
 Block child theme of Twenty Twenty-Five for
 [Bismika Allahuma: Muslim Responses to Anti-Islam Polemics](https://bismikaallahuma.org).
 
-Version 3.0.1. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
+Version 3.0.25. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
 or later; the built-in table of contents needs PHP 8.4. The folder name is
-`BMK`. Works with Rank Math, with or without a connected account.
+`BMK`. Works with Rank Math (tested with 1.0.282), with or without a
+connected account.
 
 ## Install
 
 1. Keep Twenty Twenty-Five installed.
-2. Upload `BMK-3.0.1.zip` and activate it. When replacing 2.x, choose
-   "Replace current with uploaded" and read `upgrading.md` first.
-3. Visit the Dashboard as an administrator. Site Setup runs once and
-   reports what it changed in Appearance, Site Setup, where Undo lives.
+2. Upload a zip whose folder is `BMK/` and choose "Replace current with
+   uploaded". GitHub's "Download ZIP" unpacks to `BMK-main/`: rename the
+   folder inside to `BMK` and zip it again first, or WordPress installs it
+   beside the live theme and nothing changes. Read `upgrading.md` first.
+3. Visit the Dashboard as an administrator. Site Setup runs the steps new
+   to the site once and reports what it changed in Appearance, Site Setup,
+   where Undo lives.
 
 ## Where things are edited
 
 | What | Where |
 |---|---|
-| DONATE link, footer text, editor card, book panel | Appearance, Theme Options |
+| DONATE, CONTRIBUTE and CONTACT links and colours, footer text, editor card, book panel | Appearance, Theme Options |
 | Colour scheme and text sizes | Theme Options, Colours & Type (or Editor, Styles) |
 | Section menu and footer menus | Appearance, Editor, Navigation |
 | Templates and template parts | Appearance, Editor, Templates |
@@ -35,6 +39,17 @@ or later; the built-in table of contents needs PHP 8.4. The folder name is
 | Security scan: last result, Scan now | Theme Options, Advanced; alerts in the admin banner and Site Health |
 | Structured data and meta tags | automatic: added to Rank Math's when it is connected, printed by the theme when it is not |
 | Image credits and licences | the image's custom fields `_bismika_credit`, `_bismika_creator`, `_bismika_source`, `_bismika_license` |
+| Translations of an article (hreflang) | the article's "Translations" box; subjects and tags on their edit screens; Theme Options, Languages (check, CSV) |
+| Unlisted articles | the article's "Unlisted" box, Quick Edit or Bulk Edit; the list in Theme Options, Articles |
+| Cookie consent bar | Theme Options, Privacy |
+| Private sign-in address | Theme Options, Sign-in; `define( 'BISMIKA_SIGNIN_OFF', true );` in wp-config.php to undo |
+| XML-RPC for the mobile apps | `define( 'BISMIKA_KEEP_XMLRPC', true );` in wp-config.php (Jetpack keeps it open by itself) |
+| Wikipedia preview on a word | the "Wikipedia preview" button in the editor's text toolbar |
+| The Sitemap page | Rank Math, Sitemap Settings, HTML Sitemap (the theme draws it as an index) |
+| Glossary terms | Glossary in the admin menu; the page is /glossary/ |
+| Contact form, Messages | Theme Options, Contact; Messages in the admin menu |
+| Videos | Theme Options, Videos; Videos in the admin menu |
+| Writers' names, footnotes, abstract box | Theme Options, Authors, Footnotes, Articles |
 
 ## Building blocks
 
@@ -44,13 +59,16 @@ or later; the built-in table of contents needs PHP 8.4. The folder name is
 - Styles: `assets/css/` (one file per area, loaded per view);
   `kapitan.css` carries the ornament drawn from the Masjid Kapitan Keling
 - Scripts: `assets/js/theme.js` (search overlay, back to top); one file per
-  feature beside it (ads, citations, closing mark, notice pages)
+  feature beside it (ads, citations, closing mark, notice pages, footnotes,
+  lightbox, videos, response indexes, Wikipedia previews, consent, the
+  sitemap and glossary filter, the admin editors)
 - Fonts for scripts set as text: `assets/css/scripts.css` (Hebrew, Greek,
   inline Arabic); the Qur'an and hadith faces load from `inc/arabic-fonts.php`
 
 Everything is a core block. Small PHP filters in `inc/blocks.php` add the
-primary category pill, the "Next in" panel, the image fallback, initials
-avatars, de-duplication between home sections and the archive ad row.
+primary subject label, the "Next in" panel, the image fallback, initials
+avatars, de-duplication between home sections and the archive ad row;
+`inc/content-fixes.php` repairs older articles as they are drawn.
 
 ## Citations
 

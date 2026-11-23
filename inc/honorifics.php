@@ -1,6 +1,6 @@
 <?php
 /**
- * inc/honorifics.php: honorifics as Arabic ligatures, shown as WebP (3.0.3).
+ * inc/honorifics.php: honorifics as Arabic ligatures, shown as WebP (3.0.26).
  *
  * The archive writes honorifics in Latin letters: "(P)" most often, also
  * (PBUH), (SAW), (S), (AS), "(peace be upon him)", (RA), (r.a.) and "Allah
@@ -29,7 +29,7 @@
  * that Arabic is text (docs/ssot.md, section 9y).
  *
  * @package Bismika_Allahuma
- * @since   3.0.3
+ * @since   3.0.26
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -36,7 +36,7 @@ foreach ( bismika_topic_keys() as $key ) :
 <div class="wp-block-group bismika-topic__head"><!-- wp:heading {"level":3,"className":"bismika-topic__name"} --><h3 class="wp-block-heading bismika-topic__name"><a href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php echo bismika_duo( bismika_section_icon( $key ), 26 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( bismika_section_title( $key ) ); ?></span></a></h3><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bismika-topic__all"} --><p class="bismika-topic__all"><a href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php esc_html_e( 'View all', 'bismika' ); ?> →</a></p><!-- /wp:paragraph --></div>
 <!-- /wp:group -->
-	<?php echo bismika_p_query( array( 'perPage' => $per, 'taxQuery' => array( 'category' => array( (int) $term->term_id ) ) ), bismika_p_title( 4, 'bismika-topic__link' ), 'bismika-topic__list' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php echo bismika_p_query( array( 'perPage' => $per, 'bismikaExclude' => true, 'bismikaCollect' => true, 'taxQuery' => array( 'category' => array( (int) $term->term_id ) ) ), bismika_p_title( 4, 'bismika-topic__link' ), 'bismika-topic__list' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 </div>
 <!-- /wp:group -->
 <?php endforeach; ?>

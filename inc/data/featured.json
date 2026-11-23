@@ -1,0 +1,71 @@
+{
+ "label": "Featured images chosen by the editor (3.0.2)",
+ "note": "An article whose picture is part of its argument does not lead with that picture; a picture shown as the article's own does not appear twice.",
+ "posts": {
+  "death-of-muhammad": {
+   "file": "images/muhammad/green-dome-over-the-prophets-grave.webp",
+   "title": "The Green Dome over the Prophet’s grave, Madinah",
+   "alt": "The Green Dome of the Prophet’s Mosque in Madinah, which stands over the Prophet’s grave.",
+   "caption": ""
+  },
+  "al-siratul-mustaqiim-missionary-book-deception": {
+   "file": "images/christian-deception/stacked-vintage-books-close-up.webp",
+   "title": "Stacked old books",
+   "alt": "A stack of old hardback books, seen close up from the side.",
+   "caption": "Photo: Suzy Hazelwood / Pexels"
+  },
+  "arabic-bible-calligraphy-expression-of-art-or-evidence-for-deception": {
+   "file": "images/christian-deception/calligrapher-writing-arabic-script.webp",
+   "title": "A calligrapher writing Arabic script",
+   "alt": "An elderly calligrapher writing Arabic script with a reed pen at his desk.",
+   "caption": "Photo: Tahir Xəlfəquliyev / Pexels"
+  },
+  "epimenides-paradox-was-paul-inspired": {
+   "file": "images/bible/rocky-shoreline-of-crete.webp",
+   "title": "The rocky shoreline of Crete",
+   "alt": "Rocks and calm blue sea on the coast of Crete, the island of Epimenides.",
+   "caption": "Photo: Nichita Grimovici / Pexels"
+  },
+  "ishmael-father-muhammad": {
+   "file": "images/muhammad/camel-caravan-crossing-dunes.webp",
+   "title": "A camel caravan crossing the dunes",
+   "alt": "A camel caravan crossing high sand dunes under a clear sky.",
+   "caption": "Photo: Sergey Pesterev / Pexels"
+  },
+  "musiun-expanding": {
+   "file": "images/quran/milky-way-galaxy-night-sky.webp",
+   "title": "The Milky Way",
+   "alt": "The band of the Milky Way across a dark night sky full of stars.",
+   "caption": "Photo: Felix Mittermeier / Pexels"
+  },
+  "straight-path": {
+   "file": "images/islam/empty-road-stretching-to-horizon.webp",
+   "title": "A straight road to the horizon",
+   "alt": "An empty straight road running through fields toward a sunset horizon.",
+   "caption": "Photo: Josh Hild / Pexels"
+  },
+  "state-of-flux": {
+   "file": "images/christianity/ancient-latin-manuscript-close-up.webp",
+   "title": "An old Latin manuscript",
+   "alt": "Close-up of a handwritten Latin manuscript with notes in the margins.",
+   "caption": "Photo: Magda Ehlers / Pexels"
+  },
+  "al-faruqi-christian-ethics": {
+   "file": "images/christianity/ismail-raji-al-faruqi.webp",
+   "title": "Isma'il Raji al Faruqi",
+   "alt": "Black-and-white portrait of Isma'il Raji al Faruqi in a dark suit, looking at the camera.",
+   "caption": "Isma'il Raji al Faruqi (1921–1986)",
+   "frame": {
+    "fit": "contain",
+    "position": "50% 100%",
+    "background": "#d9d9d9"
+   }
+  },
+  "muslims-not-leaving-islam-pew-2026": {
+   "file": "images/op-ed/congregation-in-prostration-outdoors.webp",
+   "title": "A congregation in prostration",
+   "alt": "A vast outdoor congregation of Muslims in prostration during prayer, seen from above.",
+   "caption": "Photo: Kafeel Ahmed / Pexels"
+  }
+ }
+}

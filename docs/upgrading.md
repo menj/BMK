@@ -2,40 +2,226 @@
 
 ---
 
-## Upgrading from 3.0.2 to 3.0.3
+## Upgrading to 3.0.26
 
 1. Back up the database.
-2. Upload `BMK-3.0.3.zip` with "Replace current with uploaded".
-3. Open the Dashboard as an administrator. Site Setup runs two steps once:
-   `salutations` turns the written salutations into their Arabic
-   ligatures in titles, articles, excerpts and the Rank Math title and
-   description; `series` creates the eleven subject guides under
-   /responses/; `retitles` gives 21 articles their new titles, keeping
-   their addresses and any title edited since. The report lists the counts, including the salutations
-   left as written because no name stood before them.
-4. Look at two or three articles. The ligatures show as pictures in the
-   colour of the text; copying a passage copies the Arabic character.
+2. Upload `BMK-3.0.26.zip` with "Replace current with uploaded".
+3. Open the Dashboard as an administrator. Site Setup runs four steps once,
+   after the steps of any earlier release the site has not run yet:
+   `salutations` turns the written salutations ((P), (PBUH), (AS), (RA),
+   "Subhana Wa Ta'ala") into their Arabic ligatures in titles, articles,
+   excerpts and the Rank Math title and description; `retitles` gives 21
+   articles their new titles, keeping their addresses and any title edited
+   since; `photos` copies 227 photographs into `uploads/images/` and sets
+   each as the featured image of its article where the article has none;
+   `series` creates the eleven subject guides under /responses/. The
+   smaller image sizes follow in the background, five a minute.
+4. Look at two or three articles: a photograph at the top, the ligatures
+   as pictures in the colour of the text.
 
-Undo in Appearance, Site Setup restores the Latin salutations and removes
-the new pages. A site still on 3.0.1 gets the 3.0.2 photographs in the
-same run.
+Undo in Appearance, Site Setup reverses all four.
 
----
+## Upgrading to 3.0.25
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 24 moves the Bible quotations in seven of the theme's articles to the ESV and links each reference to its verse at thebible.exposed), and clear any page cache.
+
+- Only the exact KJV passages the theme published are replaced; anything you changed in those articles stays. Undo in Site Setup restores the previous text.
+
+## Upgrading to 3.0.24
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 23 publishes "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?"; a site still at version 19 to 22 also gets the earlier steps it has not run), and clear any page cache.
+
+## Upgrading to 3.0.23
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 22 rewrites the menu's subject links without /category/, keeps Rank Math's Strip Category Base on, and removes the redirect rule that made subject pages loop), and clear any page cache, including Cloudflare's.
+
+- Until the update is in, the loop can be stopped by hand: Rank Math, Redirections, find the regex rule whose destination is `/category/$1/` and deactivate or delete it.
+
+## Upgrading to 3.0.22
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 21 publishes "Deuteronomy 21:10-14: Was The Captive Bride Law Humane?"; a site still at version 19 publishes this and the Deuteronomy 22:28-29 article together), and clear any page cache.
+
+## Upgrading to 3.0.21
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 20 publishes "Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?" with its picture, writer and links from four related articles), and clear any page cache.
+
+## Upgrading to 3.0.20
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 19 updates the Contact page and the Privacy Policy), and clear any page cache.
+
+- If you changed "Delete kept messages after (days)" in Theme Options, Contact, from 180, change the number in the Privacy Policy's "Sending us a response" and "Writing to us" to match.
+
+## Upgrading to 3.0.19
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
+## Upgrading to 3.0.18
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step. The share-bar chip is on by default; switch it off in Theme Options, General, Google preferred source.
+
+## Upgrading to 3.0.17
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
+- Google shows the preferred-source choice only for sites listed in its tool: search for the site at google.com/preferences/source. If it is not listed, switch the buttons off in Theme Options, General, Google preferred source.
+- Trending topics leaves out the tags in Theme Options, Homepage, "Trending topics: tags to leave out" (Sam Shamoun by default).
+
+## Upgrading to 3.0.16
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 18 sets the Op-Ed's new picture and the writer of the four debate articles, and sets aside any Site Editor copy of the home template so the new section order applies), and clear any page cache.
+
+- Card excerpts now follow Theme Options, Homepage, "Excerpt length (characters)" (150). The old word count is no longer read.
+- Parallax is on (strong) by default: Theme Options, General, Motion.
+
+## Upgrading to 3.0.15
+
+Upload as before (folder named `BMK`) and open the Dashboard as an
+administrator. Site Setup (version 15) sets the writer of "al Faruqi on
+Christian Ethics" and puts the submission form on the Contribute and
+Donate page.
+
+- **Nginx sites**: Apache, LiteSpeed and IIS read the guard files the theme
+  writes in `wp-content/uploads/bismika-submissions/`. Nginx does not; add
+  this to the site's server block and reload Nginx:
+
+  ```
+  location ^~ /wp-content/uploads/bismika-submissions/ { deny all; }
+  ```
+
+  The files have 32-character random names either way, and the editor
+  downloads them only from Messages.
+- **File size**: Theme Options, Contact, "Largest file" (10 MB). The form
+  never offers more than PHP's `upload_max_filesize` and `post_max_size`
+  allow; raise those with the host for larger files.
+- Clear any page cache. The Contribute and Donate page is sent with
+  no-cache headers, as the Contact page is.
+
+## Upgrading to 3.0.14
+
+Upload as before (folder named `BMK`). No Site Setup steps. The masthead
+shows CONTRIBUTE and CONTACT below DONATE straight away; turn them off or
+change their links in Theme Options, General, and their colours in Theme
+Options, Colours. Clear any page cache. The saved notice pages (404, 500,
+503) are rebuilt with the new masthead the next time an administrator
+opens the dashboard.
+
+## Upgrading to 3.0.13
+
+Content release. Upload as before (folder named `BMK`) and open the
+Dashboard as an administrator. Site Setup (version 14) runs one step:
+
+- `articles` publishes the Op-Ed "Muslims Are Not Leaving Islam" with its
+  featured image, three more charts in the text and nine tags, and adds a
+  "Further reading" line to three related articles. An address already in
+  use is left alone. Appearance, Site Setup lists it.
+
+Undo in Appearance, Site Setup removes the article, its pictures and the
+"Further reading" lines. A site on an earlier version runs this with the
+steps it has not run yet (below).
+
+## Upgrading to 3.0.12
+
+Content release. Upload as before (folder named `BMK`) and open the
+Dashboard as an administrator. Site Setup (version 13) runs one step:
+
+- `articles` publishes four new articles with their pictures and adds a
+  "Further reading" line to 14 related articles. An address already in use
+  is left alone. Appearance, Site Setup lists each one.
+
+Undo in Appearance, Site Setup removes the articles, their pictures and
+the "Further reading" lines. A site on an earlier version runs this with
+the steps it has not run yet (below).
+
+## Upgrading from 3.0.2 to 3.0.3
+
+Security release; no Site Setup steps, no data changes of its own. A site still on
+3.0.1 gets all of 3.0.2 with it: follow the 3.0.1 to 3.0.2 steps below.
+
+### Required actions
+
+1. Upload as for 3.0.2 (the folder must be named `BMK`), then check that
+   Appearance, Themes shows 3.0.3.
+2. Clear any page cache, so pages carry the new header.
+3. If the site uses a CDN or security plugin that already sends a
+   Content-Security-Policy, add `frame-ancestors 'self'` to it there; the
+   theme leaves an existing policy alone.
+
+### Compatibility
+
+- Additional head code (Theme Options, Advanced) is read-only for users
+  without `unfiltered_html`. Single-site administrators have it, so nothing
+  changes for them.
+- Pages can no longer be framed by other sites. Posts embedded elsewhere
+  through WordPress's embed feature are not affected.
+- To restore the previous headers:
+  `add_filter( 'bismika_security_headers', function ( $h ) { unset( $h['Content-Security-Policy'] ); return $h; } );`
+
+### Rollback
+
+Upload 3.0.2. Nothing is stored that 3.0.2 cannot read.
 
 ## Upgrading from 3.0.1 to 3.0.2
 
-1. Back up the database.
-2. Upload `BMK-3.0.2.zip` with "Replace current with uploaded".
-3. Open the Dashboard as an administrator. Site Setup runs the `featured`
-   step once: it copies the 232 new photographs into `uploads/images/`,
-   adds them to the Media Library with their credits and sets each as the
-   featured image of its article, where the article has none. Their
-   smaller sizes are made in the background, five a minute.
-4. To change one, set another featured image on the article. Site Setup
-   never replaces an image that is already there.
+### Before you upload
 
-Undo in Appearance, Site Setup removes the new library records and the
-featured-image links.
+1. Back up the database.
+2. If a plugin hides the sign-in page, note its address: the theme keeps it
+   (Theme Options, Sign-in), so bookmark it before you start.
+
+### Upload and run
+
+1. Make sure the zip unpacks to a folder named `BMK`. GitHub's "Download
+   ZIP" unpacks to `BMK-main`: unzip it, rename the folder to `BMK`, zip it
+   again. With any other folder name WordPress installs a second theme and
+   the live site keeps the old one.
+2. Upload it in Appearance, Themes, Add New, with "Replace current with
+   uploaded".
+3. Check that Appearance, Themes shows Bismika Allahuma 3.0.2 as active.
+4. Open the Dashboard as an administrator. Site Setup runs the steps the
+   site has not run yet, once, and adds their rows to the report in
+   Appearance, Site Setup. A site still on an earlier 3.0.1 build also runs
+   that build's missing steps.
+
+### What Site Setup does
+
+- `absorbed`: if a separate plugin for translations (hreflang), unlisted
+  posts, the consent interface or a hidden sign-in page is installed, its
+  settings and per-item data move into Theme Options and the theme's
+  fields, its options are removed and the plugin is switched off. Delete
+  the plugins afterwards.
+- `revisions`: Original Sin or Original Forgiveness? is published (if it is
+  still a draft; the draft's text stays in its revisions).
+- `featured`: eight articles get new featured images (the Green Dome for
+  The Death of Muhammad; Pexels photographs for seven others).
+- `alts`: library images without a description get one.
+- `privacy`: the Privacy Policy is published and set in Settings, Privacy,
+  unless one is already published. Read it and adjust it to your hosting.
+- `slugs`: 35 long addresses are shortened, each with a 301 from the old
+  one; links inside articles are updated.
+- `articles`: "al Faruqi on Christian Ethics" is published and linked from
+  five related articles.
+- `glossary`: 45 glossary terms are published at /glossary/.
+- `domains`: links to apostleofdoom.com become https://apostleofdoom.org.
+- `html_sitemap`: Rank Math's HTML sitemap is switched on and the Sitemap
+  page uses its shortcode.
+- `redirects`: the old addresses are written into Rank Math's
+  Redirections.
+
+They run in this order: absorbed, revisions, featured, alts, privacy,
+domains, glossary, slugs, articles, html_sitemap, redirects.
+
+### After the run
+
+- Open /sitemap/ and /glossary/: both should be full.
+
+- Check Rank Math, Redirections: the old long addresses are listed.
+- Resubmit the sitemap in Google Search Console.
+- Cookie consent is off until you turn it on (Theme Options, Privacy).
+  Readers in the EU and UK need it on ("Ask first").
+- If you use the Jetpack app or another XML-RPC client without Jetpack,
+  add `define( 'BISMIKA_KEEP_XMLRPC', true );` to wp-config.php.
+
+Undo (Appearance, Site Setup) reverses every step above.
 
 ---
 

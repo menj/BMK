@@ -1,6 +1,6 @@
 <?php
 /**
- * inc/series/series.php: response indexes (3.0.1) and subject guides (3.0.3).
+ * inc/series/series.php: response indexes (3.0.1) and subject guides (3.0.26).
  *
  * One page per running argument or named critic, listing every response
  * the site has published on it: Bible contradictions, alleged errors in the
@@ -62,7 +62,7 @@ function bismika_series_defs() {
 			'cats'  => array( 'book-reviews' ),
 		),
 		/*
-		 * 3.0.3: subject guides. One page per subject the site's critics write
+		 * 3.0.26: subject guides. One page per subject the site's critics write
 		 * on, titled by the subject, never by the critic. Each holds the
 		 * articles of its categories plus those listed by slug, so every
 		 * article in a critic's index is also found under its subject.
@@ -328,7 +328,11 @@ function bismika_series_posts( $key ) {
 			return array_map( 'intval', get_term_children( $id, 'category' ) );
 		}, $terms ) ) ), 'numberposts' => -1, 'fields' => 'ids', 'no_found_rows' => true ) ) : array();
 		if ( ! empty( $def['slugs'] ) ) {
-			$more = get_posts( array( 'post_name__in' => array_values( $def['slugs'] ), 'post_type' => 'post', 'numberposts' => -1, 'fields' => 'ids', 'no_found_rows' => true ) );
+			$names = array_values( $def['slugs'] );
+			if ( function_exists( 'bismika_slug_now' ) ) {
+				$names = array_values( array_unique( array_merge( $names, array_map( 'bismika_slug_now', $names ) ) ) ); // the shortened slugs too
+			}
+			$more = get_posts( array( 'post_name__in' => $names, 'post_type' => 'post', 'numberposts' => -1, 'fields' => 'ids', 'no_found_rows' => true ) );
 			$ids  = array_unique( array_merge( array_map( 'intval', (array) $ids ), array_map( 'intval', (array) $more ) ) );
 			$ids  = $ids ? get_posts( array( 'post__in' => $ids, 'numberposts' => -1, 'fields' => 'ids', 'no_found_rows' => true ) ) : array();
 		}

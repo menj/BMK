@@ -175,6 +175,10 @@ function bismika_mark_last_paragraph( $content, $notes, $protected ) {
 		if ( ( false !== $notes && $end > $notes ) || bismika_mark_in( $start, $protected ) || bismika_mark_inside_container( $content, $start ) ) {
 			continue;
 		}
+		/* 3.0.2: a "Further reading" line follows the article; the mark ends the article itself. */
+		if ( false !== strpos( substr( $p[0], 0, (int) strpos( $p[0], '>' ) ), 'bismika-further-line' ) ) {
+			continue;
+		}
 		if ( '' !== trim( wp_strip_all_tags( str_replace( '&nbsp;', '', preg_replace( '/<br\s*\/?>/i', '', $m[1][ $i ][0] ) ) ) ) ) {
 			$found = $end - 4;
 		}
@@ -350,4 +354,40 @@ add_action( 'save_post', function ( $post_id ) {
 	} else {
 		delete_post_meta( $post_id, BISMIKA_MARK_META );
 	}
+} );
+
+/*
+ * 3.0.6: the endmark is the site icon. WordPress prints the PNG sizes from
+ * the site icon (Site Setup sets it); this adds the drawn SVG, sharp at any
+ * size and lighter in a dark browser theme. Only while the site icon is the
+ * endmark, so an icon chosen in the Customiser is left alone.
+ */
+add_action( 'wp_head', 'bismika_endmark_favicon', 100 );
+add_action( 'login_head', 'bismika_endmark_favicon', 100 );
+add_action( 'admin_head', 'bismika_endmark_favicon', 100 );
+function bismika_endmark_favicon() {
+	if ( ! bismika_opt( 'bismika_endmark_icon' ) ) {
+		return;
+	}
+	$icon = (int) get_option( 'site_icon' );
+	if ( $icon && 'endmark' !== get_post_meta( $icon, '_bismika_icon', true ) ) {
+		return;
+	}
+	if ( ! $icon ) {
+		printf( '<link rel="icon" href="%s" sizes="512x512">' . "\n", esc_url( BISMIKA_URI . '/assets/images/site-icon.png' ) );
+		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( BISMIKA_URI . '/assets/images/site-icon.png' ) );
+	}
+	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( BISMIKA_URI . '/assets/images/favicon.svg?v=' . BISMIKA_VERSION ) );
+}
+
+/* Home-screen icons from the theme's PNG: uploads may be converted to WebP, which iOS does not take for this. */
+add_filter( 'site_icon_meta_tags', static function ( $tags ) {
+	$icon = (int) get_option( 'site_icon' );
+	if ( ! bismika_opt( 'bismika_endmark_icon' ) || ! $icon || 'endmark' !== get_post_meta( $icon, '_bismika_icon', true ) ) {
+		return $tags;
+	}
+	$png = esc_url( BISMIKA_URI . '/assets/images/site-icon.png' );
+	return array_map( static function ( $tag ) use ( $png ) {
+		return false !== strpos( $tag, 'apple-touch-icon' ) ? '<link rel="apple-touch-icon" href="' . $png . '" />' : $tag;
+	}, (array) $tags );
 } );

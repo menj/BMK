@@ -46,6 +46,34 @@ function bismika_shown_ids( $add = null ) {
 	return $ids;
 }
 
+/**
+ * The articles Editor's Picks shows (3.0.16). The pool is the sticky posts,
+ * with (Theme Options, Homepage) the articles of the Start here tags; those
+ * already on the page are left out; the order is random on each visit or
+ * newest first.
+ *
+ * @param int $count How many.
+ * @return int[]
+ */
+function bismika_picks_ids( $count ) {
+	$pool = array_map( 'intval', (array) get_option( 'sticky_posts', array() ) );
+	if ( 'sticky' !== bismika_opt( 'bismika_picks_pool' ) ) {
+		$pool = array_merge( $pool, get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'tag' => 'start-muslims,start-christians', 'numberposts' => 60, 'fields' => 'ids', 'no_found_rows' => true, 'ignore_sticky_posts' => true ) ) );
+	}
+	$pool  = array_values( array_diff( array_unique( $pool ), bismika_shown_ids() ) );
+	$pool  = array_values( array_filter( $pool, static function ( $id ) {
+		return 'publish' === get_post_status( $id ) && 'post' === get_post_type( $id );
+	} ) );
+	if ( 'newest' === bismika_opt( 'bismika_picks_order' ) ) {
+		usort( $pool, static function ( $a, $b ) {
+			return strcmp( (string) get_post_field( 'post_date', $b ), (string) get_post_field( 'post_date', $a ) );
+		} );
+	} else {
+		shuffle( $pool );
+	}
+	return array_slice( $pool, 0, $count );
+}
+
 add_filter( 'query_loop_block_query_vars', function ( $query, $block ) {
 	$ctx = isset( $block->context['query'] ) && is_array( $block->context['query'] ) ? $block->context['query'] : array();
 
@@ -65,6 +93,15 @@ add_filter( 'query_loop_block_query_vars', function ( $query, $block ) {
 	}
 	if ( ! empty( $ctx['bismikaTagSlug'] ) ) {
 		$query['tag'] = sanitize_title( $ctx['bismikaTagSlug'] );
+	}
+	/* Editor's Picks (3.0.16): drawn from a pool, shuffled on each visit. */
+	if ( ! empty( $ctx['bismikaPicks'] ) ) {
+		$ids = bismika_picks_ids( max( 1, (int) ( $query['posts_per_page'] ?? 6 ) ) );
+		bismika_shown_ids( $ids ); // Later sections (the Topic Index) leave them out.
+		$query['post__in']            = $ids ? $ids : array( 0 );
+		$query['orderby']             = 'post__in';
+		$query['ignore_sticky_posts'] = true;
+		unset( $query['offset'] );
 	}
 	if ( ! empty( $ctx['bismikaCollect'] ) ) {
 		$peek = get_posts( array_merge( $query, array( 'fields' => 'ids', 'no_found_rows' => true, 'suppress_filters' => false ) ) );
@@ -92,6 +129,16 @@ function bismika_trending_exclude( $args, $taxonomies ) {
 		$ids = array();
 		foreach ( array_keys( bismika_sh_tags() ) as $slug ) {
 			$t = get_term_by( 'slug', $slug, 'post_tag' );
+			if ( $t ) {
+				$ids[] = (int) $t->term_id;
+			}
+		}
+		/* 3.0.17: tags the editor leaves out (Theme Options, Homepage), by name or slug. */
+		foreach ( array_filter( array_map( 'trim', explode( ',', (string) bismika_opt( 'bismika_trending_hide' ) ) ) ) as $name ) {
+			$t = get_term_by( 'slug', sanitize_title( $name ), 'post_tag' );
+			if ( ! $t ) {
+				$t = get_term_by( 'name', $name, 'post_tag' );
+			}
 			if ( $t ) {
 				$ids[] = (int) $t->term_id;
 			}
@@ -403,7 +450,7 @@ add_filter( 'render_block_core/post-featured-image', function ( $html, $block, $
 
 /* -------------------------------------------------------------
  * 5c. Article header: "Updated" shows only when the article changed
- *     on a later day than it was published (3.0.3; before, a same-day
+ *     on a later day than it was published (3.0.26; before, a same-day
  *     date was filled in and repeated the published one), and the
  *     summary shows only a written excerpt (an automatic one would
  *     repeat the opening paragraph just below it).
@@ -603,15 +650,27 @@ function bismika_dropcap( $html ) {
 		}
 		$note = preg_match( '#^(?:N\.?\s?B\.?\b|Note\b|Editor|Update\b|\[|\()#i', $text )
 			|| ( preg_match( '#^<(em|i|strong|b)\b[^>]*>.*</\1>[\s.,;:]*$#is', $inner ) && '' === trim( wp_strip_all_tags( preg_replace( '#<(em|i|strong|b)\b[^>]*>.*?</\1>#is', '', $inner ) ), " \t\n\r\0\x0B.,;:" ) )
-			|| str_word_count( $text ) < 12;
+			|| str_word_count( $text ) < 12
+			|| false !== strpos( (string) $m[1][ $i ][0], 'bismika-further-line' ); // 3.0.2: a "Further reading" line added by Site Setup.
 		if ( $note ) {
 			continue;
 		}
 		$attrs = (string) $m[1][ $i ][0];
+		/* 3.0.6: the diamond drop cap needs the letter in its own element; ::first-letter cannot be sized. */
+		$cls     = 'bismika-dropcap';
+		$style   = (string) bismika_opt( 'bismika_dropcap_style' );
+		$letter  = in_array( $style, array( 'star', 'diamond' ), true ) && preg_match( '#^((?:\s|<(?!/)[^>]+>)*)([\p{L}\p{N}])#u', $inner );
+		if ( $letter ) {
+			$cls .= ' has-letter bismika-dropcap--' . $style;
+		}
 		if ( preg_match( '#class=(["\'])(.*?)\1#i', $attrs ) ) {
-			$tag = '<p' . preg_replace( '#class=(["\'])(.*?)\1#i', 'class=$1$2 bismika-dropcap$1', $attrs, 1 ) . '>';
+			$tag = '<p' . preg_replace( '#class=(["\'])(.*?)\1#i', 'class=$1$2 ' . $cls . '$1', $attrs, 1 ) . '>';
 		} else {
-			$tag = '<p class="bismika-dropcap"' . $attrs . '>';
+			$tag = '<p class="' . $cls . '"' . $attrs . '>';
+		}
+		if ( $letter ) {
+			$wrapped = preg_replace( '#^((?:\s|<(?!/)[^>]+>)*)([\p{L}\p{N}])#u', '$1<span class="bismika-dropcap__letter">$2</span>', $inner, 1 );
+			return substr_replace( $html, $tag . $wrapped . '</p>', $p[1], strlen( $p[0] ) );
 		}
 		return substr_replace( $html, $tag, $p[1], strpos( $p[0], '>' ) + 1 );
 	}

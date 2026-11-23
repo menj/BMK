@@ -57,9 +57,9 @@ add_action( 'init', function () {
 	register_block_pattern_category( 'bismika', array( 'label' => __( 'Bismika Allahuma', 'bismika' ) ) );
 } );
 
-/* Excerpt length, from Theme Options (10 to 80 words). */
+/* Generated excerpts are long enough to be cut to characters on cards (3.0.16: bismika_card_excerpt()). */
 add_filter( 'excerpt_length', function () {
-	return max( 10, min( 80, (int) bismika_opt( 'bismika_excerpt_length' ) ) );
+	return 60;
 }, 999 );
 
 /* A plain ellipsis: every card links its title, so a second link is noise. */
@@ -88,7 +88,7 @@ add_filter( 'body_class', function ( $classes ) {
 add_action( 'init', function () {
 	register_post_type( 'glossary', array(
 		'labels'       => array(
-			'name'          => __( 'Glossary Terms', 'bismika' ),
+			'name'          => __( 'Glossary', 'bismika' ),
 			'singular_name' => __( 'Glossary Term', 'bismika' ),
 			'add_new_item'  => __( 'Add New Term', 'bismika' ),
 			'edit_item'     => __( 'Edit Term', 'bismika' ),
