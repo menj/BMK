@@ -1429,6 +1429,30 @@ class Bismika_Setup {
 				update_post_meta( $att, '_bismika_frame', $frame );
 			}
 		}
+		/*
+		 * 3.0.27: the picture's credit, licence, source and creator (shown in
+		 * the caption and the ImageObject), and a caption corrected since the
+		 * picture was added: changed only while it still reads as one of the
+		 * captions listed in caption_was, so an editor's own caption stays.
+		 */
+		if ( $att ) {
+			foreach ( array( 'credit' => '_bismika_credit', 'license' => '_bismika_license', 'source' => '_bismika_source', 'creator' => '_bismika_creator' ) as $key => $meta ) {
+				if ( isset( $w[ $key ] ) && '' !== (string) $w[ $key ] && (string) get_post_meta( $att, $meta, true ) !== (string) $w[ $key ] ) {
+					self::$journal->record_meta( $att, $meta );
+					update_post_meta( $att, $meta, wp_slash( (string) $w[ $key ] ) );
+				}
+			}
+			if ( ! empty( $w['caption_was'] ) && isset( $w['caption'] ) ) {
+				$now = (string) get_post_field( 'post_excerpt', $att );
+				if ( $now !== (string) $w['caption'] && in_array( $now, (array) $w['caption_was'], true ) ) {
+					global $wpdb;
+					self::$journal->record_post_raw( $att, array( 'post_excerpt' ) );
+					$wpdb->update( $wpdb->posts, array( 'post_excerpt' => (string) $w['caption'] ), array( 'ID' => $att ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( $att );
+					self::row( 'Pictures', __( 'Caption', 'bismika' ), sprintf( '%1$s: “%2$s”', $w['title'], $w['caption'] ) );
+				}
+			}
+		}
 		return $att;
 	}
 

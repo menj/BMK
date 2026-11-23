@@ -43,12 +43,17 @@
     "file": "images/christianity/ismail-raji-al-faruqi.webp",
     "title": "Isma'il Raji al Faruqi",
     "alt": "Black-and-white portrait of Isma'il Raji al Faruqi in a dark suit, looking at the camera.",
-    "caption": "Isma'il Raji al Faruqi (1921–1986)",
+    "caption": "Isma'il Raji al Faruqi (1921–1986). Photo: Public domain",
     "frame": {
      "fit": "contain",
      "position": "50% 100%",
      "background": "#d9d9d9"
-    }
+    },
+    "caption_was": [
+     "Isma'il Raji al Faruqi (1921–1986)"
+    ],
+    "credit": "Public domain",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/"
    }
   }
  ]

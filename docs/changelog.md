@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.27] - al Faruqi photograph credited: public domain - 2026-11-23
+
+### Changed
+
+- The portrait of Isma'il Raji al Faruqi on "al Faruqi on Christian Ethics"
+  is credited as public domain: the caption reads "Isma'il Raji al Faruqi
+  (1921–1986). Photo: Public domain", with the credit in the caption's small
+  capitals, and the picture's ImageObject carries `creditText` "Public
+  domain" and the Public Domain Mark as its `license`.
+- A picture entry in `inc/data/featured.json` (and an article's `featured`)
+  can now carry `credit`, `license`, `source` and `creator`, and a corrected
+  caption with the captions it replaces (`caption_was`): the caption is
+  changed only while it still reads as one of those, so an editor's own
+  caption stays. Site Setup version 26 runs step `featured`. Journaled.
+
 ## [3.0.26] - Photographs, honorifics, subject guides and titles - 2026-11-23
 
 ### Added
