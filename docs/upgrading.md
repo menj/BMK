@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.41
+
+Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No Site Setup step: the two articles were stored correctly and are now shown correctly.
+
 ## Upgrading to 3.0.40
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator and clear any page cache, including Cloudflare's. Site Setup version 32 runs step `images` once more, which points pictures still named as before at their renamed files (the two aorta figures in "The Death of Muhammad (P)"). On a site that has not yet taken batch 5 it also runs step `revisions`, which brings in the rewritten article with the redrawn chart. The new design for notes, the drop cap and the closing mark need no step: they apply as the pages are shown.

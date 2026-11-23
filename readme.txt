@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.40
+Stable tag: 3.0.41
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.41 =
+Two older articles no longer sit inside a list from a quotation onwards, and the Contents rail has no scrollbar. No Site Setup steps.
 
 = 3.0.40 =
 Every article's notes now look the same, the drop cap stays on the opening and the closing mark follows the last words of the article. Open the Dashboard once: Site Setup version 32 points old picture names at their new files.
@@ -296,6 +299,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.41 =
+* Fixed: "The Authentic Gospel of Jesus" and "The Historical Development of the Trinity" no longer have their text from a quotation onwards trapped inside a list. The filter that closes stray italics had been throwing away the end of the quotation's list.
+* Changed: the Contents rail beside an article scrolls without a visible scrollbar; it still follows the reader to the current heading.
 
 = 3.0.40 =
 * Fixed: notes look the same in every article. WordPress's Footnotes block and the older "[1]" reference paragraphs now take the theme's notes markup and its single design, with the Notes heading, the back links and the preview over each number.

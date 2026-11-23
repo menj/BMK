@@ -79,8 +79,10 @@
 		max-height: calc(100vh - 48px);
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		scrollbar-width: thin;
+		/* 3.0.41: no scrollbar. The list follows the reader on its own (article.js) and still scrolls by wheel or touch. */
+		scrollbar-width: none;
 	}
+	.bismika-rail::-webkit-scrollbar { display: none; }
 	.admin-bar .bismika-rail { top: 56px; max-height: calc(100vh - 80px); }
 
 	/* The box: a hairline frame, the title as a small heading, the list in the serif. */
