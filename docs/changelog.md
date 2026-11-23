@@ -31,6 +31,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   articles; every article in a critic's index is also on one. The
   response hub stays and lists them first.
 
+- **New titles for 21 articles** (Site Setup step `retitles`,
+  `inc/data/retitles.json`), chosen by the owner: questions and subjects
+  in place of "Response to…" and similar, among them "The Character of
+  the Prophet Muhammad: Common Charges Examined", "Ar-Rahman and Rimmon:
+  Is \"the Merciful\" a Syrian Idol?" and "What Does \"Peace Be Upon Him\"
+  Mean?". Addresses are unchanged. A title edited since the archive is
+  kept and named in the report.
+
 ### Fixed
 
 - **"Updated" repeating the published date** (`inc/blocks.php`): the

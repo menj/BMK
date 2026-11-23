@@ -448,6 +448,13 @@ baseline; the CSS paints them in `currentColor` (every colour scheme and
 the dark theme) and falls back to the character in Noto Naskh where masks
 are unsupported and in print.
 
+**Titles (3.0.3)**: step `retitles` (after `salutations`) reads
+`inc/data/retitles.json` (slug => from, to; 21 entries, the owner's
+choice of 23 November 2026) and sets the new title only while the
+current one, normalised (entities, quotation marks, spaces, honorifics),
+equals "from". Slugs, and so addresses, stay. Journaled: `post_raw`
+post_title.
+
 ## 9e-ii. Featured photographs (3.0.2)
 
 `inc/data/featured-images.json`, keyed by article slug: `file` (uploads-relative,

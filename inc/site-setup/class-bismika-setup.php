@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'salutations', 'series', 'featured', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'salutations', 'retitles', 'series', 'featured', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -997,6 +997,55 @@ class Bismika_Setup {
 		}
 		if ( $posts ) {
 			self::row( 'Articles', __( 'Salutations', 'bismika' ), sprintf( '%1$d salutations and honorifics now their Arabic ligatures, shown as pictures, in %2$d articles and pages; %3$d with no name before them left as written', $stats['done'], $posts, $stats['left'] ) );
+		}
+	}
+
+	/**
+	 * 3.0.3: approved new titles for 21 articles (inc/data/retitles.json:
+	 * slug => from, to). A title changes only while it still reads as the
+	 * archive had it ("from", after the salutations step), so a title
+	 * someone edited since is kept and named in the report. Slugs stay.
+	 * Journaled.
+	 */
+	private static function retitles() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/retitles.json';
+		$map  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $map ) || ! $map ) {
+			return;
+		}
+		$norm = static function ( $t ) {
+			$t = html_entity_decode( (string) $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( function_exists( 'bismika_honorifics_convert' ) ) {
+				$st = array();
+				$t  = bismika_honorifics_convert( $t, $st );
+			}
+			return trim( (string) preg_replace( '/\s+/u', ' ', str_replace( array( '‘', '’', '“', '”' ), array( "'", "'", '"', '"' ), $t ) ) );
+		};
+		$done = 0;
+		$kept = array();
+		foreach ( $map as $slug => $r ) {
+			$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
+			if ( ! $post || empty( $r['to'] ) ) {
+				continue;
+			}
+			if ( $norm( $post->post_title ) === $norm( $r['to'] ) ) {
+				continue; // already done
+			}
+			if ( $norm( $post->post_title ) !== $norm( $r['from'] ) ) {
+				$kept[] = $post->post_title;
+				continue;
+			}
+			self::$journal->record_post_raw( (int) $post->ID, array( 'post_title' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_title' => (string) $r['to'] ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $post->ID );
+			$done++;
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Titles', 'bismika' ), sprintf( '%d articles have their new titles; their addresses are unchanged', $done ) );
+		}
+		if ( $kept ) {
+			self::row( 'Articles', __( 'Titles', 'bismika' ), sprintf( 'Kept as edited since the archive: %s', implode( '; ', $kept ) ) );
 		}
 	}
 

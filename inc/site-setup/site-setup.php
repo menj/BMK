@@ -19,16 +19,16 @@ const BISMIKA_SETUP_VERSION = '11';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
-	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects', 'salutations' ),
-	'2' => array( 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects', 'salutations' ),
-	'3' => array( 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'salutations' ),
-	'4' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'staging', 'newspaper', 'salutations' ),
-	'5' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'newspaper', 'salutations' ),
-	'6' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'salutations' ),
-	'7' => array( 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'salutations' ),
-	'8' => array( 'image_dupes', 'captions', 'salutations', 'series', 'featured' ),
-	'9' => array( 'salutations', 'series', 'featured' ),
-	'10' => array( 'salutations', 'series' ),
+	'1' => array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'videos', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects', 'salutations', 'retitles' ),
+	'2' => array( 'image_dupes', 'captions', 'permalinks', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'optimise', 'abstracts', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects', 'salutations', 'retitles' ),
+	'3' => array( 'image_dupes', 'captions', 'spam', 'absorbed', 'tag_case', 'documents', 'garbled', 'bylines', 'series', 'featured', 'revisions', 'dates', 'abstracts', 'staging', 'newspaper', 'salutations', 'retitles' ),
+	'4' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'staging', 'newspaper', 'salutations', 'retitles' ),
+	'5' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'newspaper', 'salutations', 'retitles' ),
+	'6' => array( 'image_dupes', 'captions', 'documents', 'garbled', 'bylines', 'series', 'featured', 'salutations', 'retitles' ),
+	'7' => array( 'image_dupes', 'captions', 'garbled', 'bylines', 'series', 'featured', 'salutations', 'retitles' ),
+	'8' => array( 'image_dupes', 'captions', 'salutations', 'retitles', 'series', 'featured' ),
+	'9' => array( 'salutations', 'retitles', 'series', 'featured' ),
+	'10' => array( 'salutations', 'retitles', 'series' ),
 );
 
 require __DIR__ . '/data.php';

@@ -10,7 +10,8 @@
    `salutations` turns the written salutations into their Arabic
    ligatures in titles, articles, excerpts and the Rank Math title and
    description; `series` creates the eleven subject guides under
-   /responses/. The report lists the counts, including the salutations
+   /responses/; `retitles` gives 21 articles their new titles, keeping
+   their addresses and any title edited since. The report lists the counts, including the salutations
    left as written because no name stood before them.
 4. Look at two or three articles. The ligatures show as pictures in the
    colour of the text; copying a passage copies the Arabic character.

@@ -189,6 +189,7 @@ See docs/changelog.md for the full version history.
 = 3.0.3 =
 * Salutations and honorifics as their Arabic ligatures (ﷺ, ﵇, ﵍, ﵈, ﵁, ﵂, ﷾ and three more for God), chosen by the name before them and shown as WebP pictures in the colour of the text.
 * Eleven subject guides at /responses/, each gathering the articles on one subject under a neutral title.
+* New titles for 21 articles; their addresses stay.
 * The article header shows "Updated" only when the article changed on a later day than it was published.
 
 = 3.0.2 =
