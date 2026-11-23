@@ -23,11 +23,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   version 27 runs step `revisions`. Journaled; the seed carries the same
   text.
 - **Shoemaker quoted** after the paragraph on the final fever: "Western
-  scholarship has persistently dismissed this tradition as unhistorical; in
+  scholarship, however, has persistently dismissed this tradition as unhistorical; in
   particular, the four year interval between the attempted poisoning and
   Muhammad's sudden, fatal illness renders the story highly unlikely"
   (Stephen J. Shoemaker, *The Death of a Prophet*, University of
-  Pennsylvania Press, 2012, 301). Same batch.
+  Pennsylvania Press, 2012, 301 n. 75). Same batch.
 
 ## [3.0.28] - FAQ sections left out of the contents - 2026-11-23
 
