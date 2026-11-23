@@ -134,7 +134,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.29 =
-* Fixed: "The Death of Muhammad" quotes al-Firuzabadi's actual entry for al-abhar (al-Qamus al-Muhit, p. 355) in place of his entry for al-niyat. Site Setup applies it once (revisions batch 4); Undo restores the old text. Also adds references to Shoemaker (2012), Khulasah: Islamic Studies Journal (2024) and the Federal Territory Mufti's Irsyad al-Hadith 508.
+* Fixed: "The Death of Muhammad" quotes al-Firuzabadi's actual entry for al-abhar (al-Qamus al-Muhit, p. 355) in place of his entry for al-niyat. Site Setup applies it once (revisions batch 4); Undo restores the old text. Also quotes Shoemaker (2012) on the poisoning tradition.
 
 = 3.0.28 =
 * Changed: FAQ sections (the heading and its questions) are left out of the table of contents (Theme Options, Articles).
