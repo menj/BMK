@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.44
+
+Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No new Site Setup step. Upload this version before opening the Dashboard: if the site has not yet taken batch 5 of the revisions, Site Setup brings in "The Death of Muhammad (P)" with the fuller account of kinayah. A site that took batch 5 with 3.0.40 to 3.0.43 keeps that text, and the additions come with the next revision.
+
 ## Upgrading to 3.0.43
 
 Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No Site Setup step. Articles now show each salutation at its first mention; to show every one as before, set Theme Options, Articles, Reading, "Salutations after names" to "At every mention".

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.43
+Stable tag: 3.0.44
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.44 =
+A new sign-in screen, the owner's icons in the share bar, a plain initial in print, and a fuller account of kinayah in "The Death of Muhammad (P)" for sites that have not yet taken its revision. No new Site Setup steps.
 
 = 3.0.43 =
 Salutations such as ﷺ now show at the first mention in an article, not at every mention, and never in headings, titles, the table of contents or search results. Theme Options, Articles, Reading, "Salutations after names" brings back every mention. No Site Setup steps.
@@ -305,6 +308,13 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.44 =
+* Changed: the sign-in screen is redrawn: a navy panel with the gold star lattice, the seal, the name and the tagline beside a clean form with a heading.
+* Changed: the share bar draws X, Facebook and WhatsApp with the owner's Minimalist Social Icons Pack.
+* Fixed: in print, the large first letter no longer jumps out of its column or over the heading; it is a plain two-line initial.
+* Fixed: on the home page's Opinions card, pointing at a button no longer draws the gold rule under the title.
+* Changed: "The Death of Muhammad (P)" explains kinayah with al-Jurjani's definition and Ibn Hajar's commentary on the hadith, both quoted from shamela.ws.
 
 = 3.0.43 =
 * Changed: a salutation after a name (ﷺ, ﵇, ﵁ and the others) shows at the first mention of that person in an article; repeats are left out, with their brackets. Quotations such as hadith keep every one as quoted. Headings, titles, the table of contents, the page title, the meta description and social cards carry none. A new setting chooses first mention, first mention in each section, or every mention. The text itself is unchanged.

@@ -119,7 +119,7 @@
 .bismika-hero__title { color: #fff; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; }
 /* The headline on hover (3.0.16): a gold rule draws in under the title,
    the subtitle stays as it is, the picture zooms, the shade deepens and the
-   Read button lights; the whole card answers, not only the link. */
+   Read button lights. */
 .bismika-hero__title a,
 .bismika-hero__title a:hover,
 .bismika-hero__title a:focus { color: #fff; text-decoration: none !important; }
@@ -131,14 +131,16 @@
 	box-decoration-break: clone;
 	transition: background-size .5s cubic-bezier(.2, .7, .2, 1);
 }
-.bismika-hero:hover .bismika-title__main,
-.bismika-hero:focus-within .bismika-title__main,
-.bismika-hero:hover .bismika-hero__title a:not(:has(.bismika-title__main)),
-.bismika-hero:focus-within .bismika-hero__title a:not(:has(.bismika-title__main)) { background-size: 100% 3px; }
+/* 3.0.44: the title answers the card, the picture and the title link, never
+   the other controls in it: over "More opinions", "Read the article", the
+   section pill or "Read on", only that control lights. */
+.bismika-hero:hover:not(:has(.bismika-hero__actions :is(a, button):hover, .bismika-hero__pill a:hover, .bismika-hero__excerpt a:hover)) .bismika-title__main,
+.bismika-hero:has(.bismika-hero__title a:focus-visible) .bismika-title__main,
+.bismika-hero:hover:not(:has(.bismika-hero__actions :is(a, button):hover, .bismika-hero__pill a:hover, .bismika-hero__excerpt a:hover)) .bismika-hero__title a:not(:has(.bismika-title__main)),
+.bismika-hero:has(.bismika-hero__title a:focus-visible) .bismika-hero__title a:not(:has(.bismika-title__main)) { background-size: 100% 3px; }
 .bismika-hero::before { transition: opacity .4s ease; }
 .bismika-hero:hover::before { opacity: .94; }
-.bismika-hero:hover .bismika-hero__read,
-.bismika-hero:focus-within .bismika-hero__read { background: #fff; color: var(--bm-navy); }
+.bismika-hero:hover:not(:has(.bismika-hero__actions :is(a, button):hover, .bismika-hero__pill a:hover, .bismika-hero__excerpt a:hover)) .bismika-hero__read { background: #fff; color: var(--bm-navy); }
 .bismika-hero__title a:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 6px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) {
 	.bismika-hero__title .bismika-title__main,

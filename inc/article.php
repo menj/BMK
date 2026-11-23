@@ -98,13 +98,21 @@ add_filter( 'render_block_core/post-content', static function ( $html, $block ) 
    3. Share links
    --------------------------------------------------------------- */
 
-/** Small line icons for the share links. */
+/**
+ * The share links' icons. X, Facebook and WhatsApp are the owner's
+ * Minimalist Social Icons Pack (assets/images/social/, 3.0.43), as in the
+ * footer; copy link, email and print, which the pack has no mark for, are
+ * small line icons drawn to sit with them.
+ */
 function bismika_share_icon( $name ) {
+	if ( in_array( $name, array( 'x', 'facebook', 'whatsapp' ), true ) && function_exists( 'bismika_brand_icon' ) ) {
+		$mark = bismika_brand_icon( $name, 16 );
+		if ( '' !== $mark ) {
+			return $mark;
+		}
+	}
 	$paths = array(
 		'link'     => '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
-		'x'        => '<path d="M4 4l16 16M20 4 4 20" transform="scale(.82) translate(2.6 2.6)"/>',
-		'facebook' => '<path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 0 1 .5-.5z"/>',
-		'whatsapp' => '<path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.2 2.8 2.9 5.6 5.6 5.9l1.1-1.3-1.8-.9-.8.8c-1.1-.5-2-1.4-2.5-2.5l.8-.8-.9-1.8z"/>',
 		'email'    => '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
 		'print'    => '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="1.5"/><path d="M7 14h10v6.5H7z"/><path d="M17 11.5h.01"/>',
 	);

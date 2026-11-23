@@ -6,6 +6,45 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.44] - Sign-in screen, share icons, print initial, kinayah - 2026-11-23
+
+### Changed
+
+- **The sign-in screen is redrawn.** It was a small card floating on the
+  patterned site background, with pale pill-shaped fields and loose links.
+  On a wide screen it is now two halves: a navy panel carrying the gold
+  star lattice of the Kapitan Keling minaret base, the white seal, the
+  site's name and its tagline, and the form on ivory beside it under a
+  heading (Sign in, Reset your password, Choose a new password, Register),
+  with square-cut fields, a full-width button and the links beneath. On a
+  phone the panel is a band across the top. The colours follow the active
+  scheme.
+- **The share bar uses the owner's icons.** X, Facebook and WhatsApp are
+  drawn with the Minimalist Social Icons Pack already in
+  `assets/images/social/`, as the footer is; the pack has no mark for copy
+  link, email or print, which keep their line icons.
+- **Kinayah in "The Death of Muhammad (P)"** (batch 5). The paragraph that
+  named the figure now quotes Ibn Hajar's commentary on al-Bukhari 4428
+  (*Fath al-Bari* 8:131) for the lexicographers' gloss of *al-abhar*, and
+  'Abd al-Qahir al-Jurjani's definition of *kinayah* (*Dala'il al-I'jaz*,
+  ed. Shakir, 1:66, §58) with his own examples, both in Arabic with a
+  translation and both from shamela.ws; it then applies the definition
+  and says plainly that neither commentator calls this hadith *kinayah*.
+  2 notes added (now 64). The batch lands only on a site that has not yet
+  taken batch 5.
+
+### Fixed
+
+- **The large first letter in print.** In two columns the star or diamond
+  frame floated into the next column or over the heading above, with the
+  letter falling out of it. On paper it is now a plain initial, two lines
+  deep, in the text's colour.
+- **The Opinions card on the home page.** Pointing at "More opinions",
+  "Read the article", the section pill or "Read on" drew the gold rule
+  under the title and lit the Read button, because the whole card
+  answered the pointer. The title now answers the picture and its own
+  link only.
+
 ## [3.0.43] - Salutations at the first mention - 2026-11-23
 
 ### Changed

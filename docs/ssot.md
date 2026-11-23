@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.43. This file records how the theme is built and the decisions
+Version 3.0.44. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1185,7 +1185,15 @@ Footnotes: mixed markers collapse, stray markers are removed.
 
 `inc/login.php` + `assets/css/login.css`: login_enqueue_scripts with the
 scheme's colours as variables, `login_headerurl` = home,
-`login_headertext` = site name, no language switcher.
+`login_headertext` = site name, no language switcher. 3.0.44: from 900
+pixels a navy panel (`--bm-panel`, 42vw, 320 to 620 pixels) with the gold
+lattice of `assets/images/motifs/lattice.svg`, the white seal, the name in
+Bell MT and the tagline in gold small capitals; the form on ivory beside
+it under a heading `login_message` writes for each screen (Sign in, Reset
+your password, Choose a new password, Register), with square-cut fields, a
+full-width button and the links beneath. Below 900 pixels the panel is a
+220-pixel band across the top. The interim login (a session timing out in
+the editor) keeps the plain form.
 
 No founding years on the site: home patterns, guide head and guide
 excerpts (filter in start-here.php), copyright (theme_mod filter).
@@ -1414,7 +1422,7 @@ button. Each button is an `<a data-bismika-gps>` to
 `news.google.com/swg/js/v1/publisher.js` with
 `preferred-sources-control="manual"` on the first pointerenter, touchstart or
 focus, never on page load; once ready, a click calls
-`ps.addPreferredSource()`. The share bar (`[bismika_share]`, inc/article.php) ends with
+`ps.addPreferredSource()`. The share bar (`[bismika_share]`, inc/article.php; X, Facebook and WhatsApp drawn with the owner's Minimalist Social Icons Pack through `bismika_brand_icon()` since 3.0.44, copy link, email and print as line icons) ends with
 `bismika_gps_chip()` on posts (3.0.18): Google's G and "Google", the full
 invitation in `aria-label` and `title`. Every button carries `bismika_gps_g()` (3.0.19): Google's G as inline SVG
 in its own colours on a white disc. The panel follows `.bismika-prose`
