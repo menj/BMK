@@ -14,6 +14,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   24-pixel grid at a 1.7px stroke (`bismika_icon( 'donate' )`,
   `inc/patterns.php`), in the masthead and the footer.
 
+- **One brandmark.** The footer, the search overlay, the sign-in screen,
+  the logo endmark and the fallback featured image showed the circular
+  seal; they now show the masthead's crescent mark, white on dark bands
+  (`logo-mark-white.webp`) and navy on light ones (`logo-mark-navy.webp`),
+  cut from `logo-header.avif`. `BISMIKA_LOGO_CIRCLE_URL` and
+  `BISMIKA_LOGO_NAVY_URL` point to them; the seal files are removed.
+- **Footer About**: the heading reads "About Bismika Allahuma", and the
+  text is justified and hyphenated.
+
 ### Fixed
 
 - **DONATE broke into "DONAT / E" on phones.** On phones DONATE,

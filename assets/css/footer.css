@@ -3,9 +3,9 @@
  *
  * The footer (3.0.2): one blue band in four columns (brand and social,
  * About, Subjects, The site) and one slim navy bar (copyright and cookie
- * settings; Donate and back to top). Left-aligned throughout, small
- * gold-ruled headings like the home page's section heads, no justified
- * text, so no gaps open between words or items.
+ * settings; Donate and back to top). Left-aligned, small gold-ruled
+ * headings like the home page's section heads; the About text is
+ * justified and hyphenated (3.0.30).
  *
  * @package Bismika_Allahuma
  * @since   3.0.0
@@ -63,7 +63,7 @@
 .bismika-footer__heading::before { content: ""; width: 20px; height: 2px; background: var(--bm-gold, #b8913a); }
 
 /* About */
-.bismika-footer__text { max-width: 58ch; margin: 0; font-size: 15px; line-height: 1.6; text-align: left; hyphens: manual; color: rgba(255, 255, 255, .92); }
+.bismika-footer__text { max-width: 58ch; margin: 0; font-size: 15px; line-height: 1.6; text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; color: rgba(255, 255, 255, .92); } /* justified with hyphenation (3.0.30), so the lines close up without wide gaps */
 .bismika-footer__text a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }
 
 /* Subjects (two short columns) and The site (one). The list spans its

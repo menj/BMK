@@ -39,7 +39,7 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <!-- /wp:group -->
 <!-- wp:group {"className":"bismika-footer__about","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-footer__about">
-<!-- wp:heading {"level":2,"className":"bismika-footer__heading"} --><h2 class="wp-block-heading bismika-footer__heading"><?php esc_html_e( 'About', 'bismika' ); ?></h2><!-- /wp:heading -->
+<!-- wp:heading {"level":2,"className":"bismika-footer__heading"} --><h2 class="wp-block-heading bismika-footer__heading"><?php esc_html_e( 'About Bismika Allahuma', 'bismika' ); ?></h2><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bismika-footer__text"} --><p class="bismika-footer__text"><?php echo wp_kses_post( bismika_opt( 'bismika_footer_description' ) ); ?></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
