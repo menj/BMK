@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.28. This file records how the theme is built and the decisions
+Version 3.0.30. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -765,7 +765,9 @@ picks, topics, start (compass), question, scales, video, bell, megaphone.
 Used sparingly: the Topic Index names, the three Start Here paths and
 the head of each subject page. `bismika_p_head()` accepts an icon as its
 seventh argument, but no home section head uses one. Interface glyphs (search,
-close, arrows, social) stay single-line in `bismika_icon()`.
+close, arrows, social) stay single-line in `bismika_icon()`. DONATE
+(3.0.30) is a heart going into a donation box, its paths in a group at a
+1.7px stroke so the box's detail holds at 18px.
 
 ## 9l. Wikipedia previews (3.0.1)
 
@@ -1036,7 +1038,12 @@ post fields `tdc_%`, `tdb_%`, `td_mega_menu_%`, `td_post_theme_settings`,
 
 ## 9v. Type: Qur'an, transliteration, critics (3.0.1)
 
-- Bell MT is the site's face (text and headings). theme.json family
+- Bell MT is the site's face (text and headings). Its kerning pair
+  f + space is 0 in both files (3.0.30); the shipped value, about a quarter
+  of an em, opened a second space after every word ending in f.
+  Hyphenated words in the tagline and copyright line stay whole
+  (`bismika_keep_hyphenated()`, `span.bismika-nowrap`).
+- theme.json family
   `transliteration` registers EB Garamond (OFL, `assets/fonts/eb-garamond-*`,
   licence `eb-garamond-OFL.txt`) with unicode-ranges limited to Latin
   Extended, modifier letters, combining marks and Latin Extended

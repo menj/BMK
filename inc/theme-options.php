@@ -83,8 +83,8 @@ function bismika_option_fields() {
 	$f['bismika_masthead_more']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'checkbox', __( 'Show CONTRIBUTE and CONTACT below DONATE', 'bismika' ), 1, __( 'Stacked in the masthead on wide screens, side by side in the menu bar on smaller ones.', 'bismika' ) );
 	$f['bismika_contribute_url']     = array( 'general', __( 'Masthead and footer', 'bismika' ), 'url', __( 'CONTRIBUTE button link', 'bismika' ), '', __( 'Leave empty to use the Contribute and Donate page. CONTACT uses the “Write to the Editor” link below.', 'bismika' ) );
 	$f['bismika_seasonal_icon']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'select', __( 'Seasonal icon beside the site name', 'bismika' ), '', '', array( '' => __( 'None', 'bismika' ), 'ramadan' => __( 'Ramadan lantern', 'bismika' ), 'eid-fitri' => __( 'Eid al-Fitr', 'bismika' ), 'hijri' => __( 'Hijri New Year', 'bismika' ) ) );
-	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses To Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi and Robert Spencer, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
-	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; Muslim Responses To Anti-Islam Polemics, all rights reserved.', '' );
+	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses to Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi and Robert Spencer, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
+	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; Muslim Responses to Anti-Islam Polemics, all rights reserved.', '' );
 	$f['bismika_editor_name']        = array( 'general', __( 'The editor', 'bismika' ), 'text', __( 'Editor’s name', 'bismika' ), 'Mohd Elfie Nieshaem Juferi', __( 'Shown on the home page editor card.', 'bismika' ) );
 	$gp = __( 'Google preferred source', 'bismika' );
 	$f['bismika_gps_on']      = array( 'general', $gp, 'checkbox', __( 'Invite readers to add the site as a preferred source on Google', 'bismika' ), 1, __( 'Readers who choose the site see more of its articles in Google’s Top Stories, AI Mode and AI Overviews. The site must be listed in Google’s source preferences tool: search for it at google.com/preferences/source.', 'bismika' ) );
@@ -787,7 +787,18 @@ add_filter( 'theme_mod_bismika_social_youtube', static function ( $url ) {
  * the second year following the calendar. A line saved with other years,
  * or with none, reads this way; a line without © is left as written.
  */
+/*
+ * The site's name is written "Muslim Responses to Anti-Islam Polemics",
+ * as the tagline has it (3.0.30): About text and copyright lines saved
+ * with "To" read that way.
+ */
+function bismika_site_name_case( $text ) {
+	return str_replace( 'Muslim Responses To Anti-Islam Polemics', 'Muslim Responses to Anti-Islam Polemics', (string) $text );
+}
+add_filter( 'theme_mod_bismika_footer_description', 'bismika_site_name_case' );
+
 add_filter( 'theme_mod_bismika_copyright', static function ( $text ) {
+	$text  = bismika_site_name_case( $text );
 	$years = '2003–' . wp_date( 'Y' );
 	$text  = preg_replace( '/(?:&copy;|©)\s*(?:(?:19|20)\d{2}\s*(?:&ndash;|&#8211;|–|-)\s*)?(?:(?:19|20)\d{2}\s*)?/u', '&copy; ' . $years . ' ', (string) $text, 1 );
 	/* 3.0.2: the site's name links to the home page, unless the line already links it. */

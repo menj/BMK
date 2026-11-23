@@ -33,7 +33,7 @@
 .bismika-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .bismika-footer__logo img { display: block; width: 76px; height: 76px; }
 .bismika-footer__name { font-family: var(--bm-serif); font-size: 20px; line-height: 1.15; letter-spacing: .02em; }
-.bismika-footer__name span { display: block; margin-top: 4px; font-family: var(--bm-sans); font-size: 12.5px; line-height: 1.4; letter-spacing: .02em; color: rgba(255, 255, 255, .78); }
+.bismika-footer__name > span { display: block; margin-top: 4px; font-family: var(--bm-sans); font-size: 12.5px; line-height: 1.4; letter-spacing: .02em; color: rgba(255, 255, 255, .78); }
 .bismika-footer__social { display: flex; gap: 10px !important; justify-content: flex-start; flex-wrap: wrap !important; margin: 4px 0 0 !important; padding: 0; list-style: none; }
 .bismika-footer__social li { margin: 0; }
 .bismika-footer__social .wp-social-link { color: #fff; }
@@ -66,8 +66,10 @@
 .bismika-footer__text { max-width: 58ch; margin: 0; font-size: 15px; line-height: 1.6; text-align: left; hyphens: manual; color: rgba(255, 255, 255, .92); }
 .bismika-footer__text a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }
 
-/* Subjects (two short columns) and The site (one) */
-.bismika-footer__col .wp-block-navigation__container { display: block !important; }
+/* Subjects (two short columns) and The site (one). The list spans its
+   column (3.0.30), so two-column lists split at the same point. */
+.bismika-footer__col .wp-block-navigation { display: block; width: 100%; }
+.bismika-footer__col .wp-block-navigation__container { display: block !important; width: 100%; }
 .bismika-footer__sections .wp-block-navigation__container { columns: 2; column-gap: 24px; }
 .bismika-footer__col .wp-block-navigation-item { display: block; break-inside: avoid; }
 .bismika-footer__col .wp-block-navigation-item__content {
@@ -91,8 +93,23 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px 24px;
+	position: relative;
 	padding: 12px max(clamp(16px, 2.8vw, 40px), calc((100% - 1280px) / 2));
 	background: var(--bm-navy);
+}
+/* The blue band ends in the same scalloped fringe as the menu band
+   (3.0.30), instead of a straight edge on the navy bar. */
+.bismika-footer__legal::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 7px;
+	background: var(--bm-accent);
+	-webkit-mask: var(--bm-motif-scallop) repeat-x 0 0 / 18px 7px;
+	mask: var(--bm-motif-scallop) repeat-x 0 0 / 18px 7px;
+	pointer-events: none;
 }
 .bismika-footer__legal > * { margin: 0 !important; }
 .bismika-footer__legal p,
@@ -133,8 +150,14 @@
 .bismika-footer__action .bismika-icon { transition: transform .15s ease; }
 .bismika-footer__action:hover .bismika-icon { transform: translateX(2px) rotate(-8deg); }
 @media (max-width: 699px) {
-	.bismika-footer__actions { flex-wrap: wrap; justify-content: center; }
+	.bismika-footer__actions { flex-wrap: nowrap; justify-content: center; gap: 8px; }
 	.bismika-footer__action { height: 34px; padding: 0 13px; font-size: 11px; }
+	/* As in the masthead (3.0.30): CONTRIBUTE and CONTACT as icons beside
+	   DONATE, so the buttons and the dome sit on one row. */
+	.bismika-footer__action--contribute,
+	.bismika-footer__action--contact { width: 34px; padding: 0; justify-content: center; font-size: 0; letter-spacing: 0; }
+	.bismika-footer__action--contribute .bismika-icon,
+	.bismika-footer__action--contact .bismika-icon { width: 17px; height: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .bismika-footer__action, .bismika-footer__action .bismika-icon { transition: none; transform: none !important; } }
 
@@ -163,6 +186,6 @@
 	.bismika-footer__logo img { width: 60px; height: 60px; }
 	.bismika-footer__social { margin-top: 0 !important; }
 	.bismika-footer__col .wp-block-navigation__container { columns: 2; column-gap: 24px; }
-	.bismika-footer__legal { justify-content: center; text-align: center; }
-	.bismika-footer__legal p { text-align: center; }
+	.bismika-footer__legal { justify-content: center; padding-top: 18px; text-align: center; }
+	.bismika-footer__legal p { text-align: center; text-wrap: balance; }
 }

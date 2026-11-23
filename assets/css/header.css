@@ -354,6 +354,24 @@
 	.bismika-action--contact .bismika-action__label {
 		position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 	}
+	/* 3.0.30: one row that never wraps, and search boxed like its neighbours. */
+	.bismika-actions { flex-wrap: nowrap !important; }
+	.bismika-actions > .wp-block-button { flex: 0 0 auto; }
+	.bismika-search-toggle {
+		flex: 0 0 auto;
+		width: 36px;
+		height: 36px;
+		border-radius: 6px;
+		box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bm-accent) 45%, transparent);
+	}
+	.bismika-search-toggle .bismika-icon { width: 20px; height: 20px; }
+}
+/* Narrow phones (3.0.30): the menu keeps its icon and drops the word,
+   and DONATE tightens, so the row fits at 320px. */
+@media (max-width: 400px) {
+	.bismika-nav-primary .wp-block-navigation__responsive-container-open::after { content: none; }
+	.bismika-navband { padding-left: 8px; }
+	.bismika-action.bismika-donate .wp-block-button__link { padding: 0 10px; gap: 6px; letter-spacing: .04em; }
 }
 
 /* ---------------------------------------------------------------

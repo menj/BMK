@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.29
+Stable tag: 3.0.30
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,12 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.30 =
+* Changed: a new DONATE icon (a heart going into a donation box).
+* Fixed: on phones, DONATE no longer breaks into "DONAT / E", the search button is boxed like its neighbours, the breadcrumb leaves out the page title that sits right below it, and the footer's buttons and back-to-top dome share one row.
+* Fixed: no wide gap after a word ending in "f" ("of  Islam"); the Bell MT files carried a kerning pair that added a quarter of an em after "f".
+* Fixed: "Anti-Islam" no longer breaks at its hyphen; the footer lists split at the same point; the blue footer ends in the scalloped fringe; the back-to-top arrow shows on the dome; the site name reads "Muslim Responses to Anti-Islam Polemics" everywhere.
 
 = 3.0.29 =
 * Fixed: "The Death of Muhammad" quotes al-Firuzabadi's actual entry for al-abhar (al-Qamus al-Muhit, p. 355) in place of his entry for al-niyat. Site Setup applies it once (revisions batch 4); Undo restores the old text. Also quotes Shoemaker (2012) on the poisoning tradition.

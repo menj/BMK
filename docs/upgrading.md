@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.30
+
+Upload as before (folder named `BMK`), then purge the page cache and any CDN cache: the Bell MT files keep their names, so cached copies would keep the old gap after "f". No Site Setup step.
+
 ## Upgrading to 3.0.28
 
 Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step: FAQ sections drop out of the contents as each article is next shown.
