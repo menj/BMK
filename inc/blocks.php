@@ -636,7 +636,12 @@ add_filter( 'wp_update_term_data', static function ( $data, $term_id, $taxonomy 
  * Mark the paragraph that takes the large first letter: the article's first
  * paragraph of prose, outside quotations, lists, boxes and tables. A note
  * at the top (wholly in italics or bold, or opening with NB, Note, Editor's
- * note, Update or a bracket) and a line under twelve words are passed over.
+ * note, Update or a bracket) and a line under six words are passed over.
+ *
+ * 3.0.40: the letter opens the article or nowhere. Once the opening has
+ * had its prose (a paragraph or a list), the search stops at the next
+ * heading: a short opening used to send the letter down to the first
+ * paragraph after "Response" or "Introduction".
  *
  * @param string $html Article HTML.
  * @return string
@@ -645,10 +650,39 @@ function bismika_dropcap( $html ) {
 	if ( ! is_singular( 'post' ) || (int) get_the_ID() !== (int) get_queried_object_id() || ! bismika_opt( 'bismika_dropcap' ) || ! preg_match_all( '#<p(\s[^>]*)?>(.*?)</p>#is', $html, $m, PREG_OFFSET_CAPTURE ) ) {
 		return $html;
 	}
+	$depth = static function ( $pos ) use ( $html ) {
+		$before = substr( $html, 0, $pos );
+		return preg_match_all( '#<(div|blockquote|figure|table|ul|ol|aside|nav|pre|section)\b#i', $before ) - preg_match_all( '#</(div|blockquote|figure|table|ul|ol|aside|nav|pre|section)>#i', $before );
+	};
+	/* Headings outside boxes: once the opening has had its prose, the next one ends the search (3.0.40). */
+	$heads = array();
+	if ( preg_match_all( '#<h[2-6]\b#i', $html, $hs, PREG_OFFSET_CAPTURE ) ) {
+		foreach ( $hs[0] as $h ) {
+			if ( $depth( $h[1] ) <= 0 ) {
+				$heads[] = $h[1];
+			}
+		}
+	}
+	$prose = false;
+	$from  = 0;
 	foreach ( $m[0] as $i => $p ) {
-		$before = substr( $html, 0, $p[1] );
-		$open   = preg_match_all( '#<(div|blockquote|figure|table|ul|ol|aside|nav|pre|section)\b#i', $before ) - preg_match_all( '#</(div|blockquote|figure|table|ul|ol|aside|nav|pre|section)>#i', $before );
-		if ( $open > 0 ) {
+		foreach ( $heads as $h ) {
+			if ( $h >= $from && $h < $p[1] ) {
+				/* A list at the top counts as prose. */
+				if ( ! $prose && preg_match_all( '#<(?:ul|ol)\b#i', substr( $html, $from, $h - $from ), $ls, PREG_OFFSET_CAPTURE ) ) {
+					foreach ( $ls[0] as $l ) {
+						if ( $depth( $from + $l[1] ) <= 0 ) {
+							$prose = true;
+						}
+					}
+				}
+				if ( $prose ) {
+					return $html;
+				}
+			}
+		}
+		$from = $p[1];
+		if ( $depth( $p[1] ) > 0 ) {
 			continue;
 		}
 		$inner = trim( $m[2][ $i ][0] );
@@ -658,9 +692,12 @@ function bismika_dropcap( $html ) {
 		}
 		$note = preg_match( '#^(?:N\.?\s?B\.?\b|Note\b|Editor|Update\b|\[|\()#i', $text )
 			|| ( preg_match( '#^<(em|i|strong|b)\b[^>]*>.*</\1>[\s.,;:]*$#is', $inner ) && '' === trim( wp_strip_all_tags( preg_replace( '#<(em|i|strong|b)\b[^>]*>.*?</\1>#is', '', $inner ) ), " \t\n\r\0\x0B.,;:" ) )
-			|| str_word_count( $text ) < 12
 			|| false !== strpos( (string) $m[1][ $i ][0], 'bismika-further-line' ); // 3.0.2: a "Further reading" line added by Site Setup.
 		if ( $note ) {
+			continue;
+		}
+		$prose = true;
+		if ( str_word_count( $text ) < 6 ) {
 			continue;
 		}
 		$attrs = (string) $m[1][ $i ][0];

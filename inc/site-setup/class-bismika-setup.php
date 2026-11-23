@@ -500,6 +500,11 @@ class Bismika_Setup {
 					(string) $r['content']
 				);
 				$content = str_replace( array( 'src="/wp-content/uploads/', 'href="/wp-content/uploads/' ), array( 'src="' . $base_url, 'href="' . $base_url ), $content );
+				/* 3.0.40: a picture named as it was before step images renamed it points at the new file. */
+				if ( class_exists( 'Bismika_Images' ) ) {
+					$img_stats = array();
+					$content   = Bismika_Images::rewrite( $content, array(), $img_stats );
+				}
 
 				// The columns as they were, then the new ones.
 				self::$journal->record_post_raw( $post->ID, array( 'post_title', 'post_content', 'post_excerpt', 'post_status', 'post_date', 'post_date_gmt', 'post_modified', 'post_modified_gmt' ) );

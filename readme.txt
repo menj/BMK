@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.39
+Stable tag: 3.0.40
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,18 +146,14 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.40 =
+Every article's notes now look the same, the drop cap stays on the opening and the closing mark follows the last words of the article. Open the Dashboard once: Site Setup version 32 points old picture names at their new files.
+
 = 3.0.39 =
 The Death of Muhammad (P) cites the Quranic Arabic Corpus for the grammar of 69:44-47. No new Site Setup steps.
 
-= 3.0.39 =
-* Changed: "The Death of Muhammad (P)" cites corpus.quran.com for the word-by-word grammar of Qur'an 69:44-47, alongside sunnah.com and shamela.ws.
-
 = 3.0.38 =
 No Site Setup steps. Groundwork for the fortnightly article series: a new article can now be given its publication day in advance.
-
-= 3.0.38 =
-* Added: an article in inc/data/articles/ can carry its own publication day, so a series is scheduled instead of published by hand.
-* Added: the fortnightly calendar for the next 20 articles is recorded in docs/ssot.md.
 
 = 3.0.37 =
 Site Setup replaces the text of "The Death of Muhammad (P)" with the rewritten article and adds its 7 figures, unless the article was edited after 2026-11-23. Undo puts the previous text back.
@@ -300,6 +296,20 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.40 =
+* Fixed: notes look the same in every article. WordPress's Footnotes block and the older "[1]" reference paragraphs now take the theme's notes markup and its single design, with the Notes heading, the back links and the preview over each number.
+* Fixed: the drop cap goes on the opening paragraph or nowhere, never on the first paragraph after a later heading.
+* Fixed: the closing mark follows the last words of the article, also when it ends on a list or a quotation, and stops before an Appendix, Further reading, a Bibliography or the notes.
+* Fixed: pictures in a revised article that still used their old file names point at the renamed files; Site Setup runs step images once more.
+* Changed: the chart in the appendix of "The Death of Muhammad (P)" is redrawn, with the claim's own timeline (one mouthful, almost 4 years with nothing to be seen, a sudden death) above the poisons' courses.
+
+= 3.0.39 =
+* Changed: "The Death of Muhammad (P)" cites corpus.quran.com for the word-by-word grammar of Qur'an 69:44-47, alongside sunnah.com and shamela.ws.
+
+= 3.0.38 =
+* Added: an article in inc/data/articles/ can carry its own publication day, so a series is scheduled instead of published by hand.
+* Added: the fortnightly calendar for the next 20 articles is recorded in docs/ssot.md.
 
 = 3.0.37 =
 * Changed: "The Death of Muhammad (P)" is rewritten: Qur'an 5:67 under its own heading, one interval of almost 4 years from Khaybar to the death, Abu Dawud 4512 quoted and answered, and the Companions' reading of the poison as martyrdom set beside the historians' reading of a fever.

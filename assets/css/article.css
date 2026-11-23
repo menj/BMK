@@ -212,58 +212,6 @@
 }
 
 /* ---------------------------------------------------------------
-   Notes as a references section
-   --------------------------------------------------------------- */
-.bismika-prose .wp-block-footnotes {
-	margin-top: 3em !important;
-	padding: 0 !important;
-	font-size: .78em;
-	list-style-position: outside;
-}
-.bismika-prose .wp-block-footnotes::before {
-	content: "Notes";
-	display: block;
-	margin: 0 0 1em;
-	padding: 1.1em 0 0;
-	border-top: 1px solid var(--bm-border);
-	background: none;
-	font-family: var(--bm-serif);
-	font-size: 2.05em;
-	font-weight: 700;
-	letter-spacing: 0;
-	line-height: 1.15;
-	text-transform: none;
-	color: var(--bm-navy);
-	column-span: all;
-}
-/* The gold star on the rule above the notes, as on the home page's section rules. */
-.bismika-prose .wp-block-footnotes { position: relative; }
-.bismika-prose .wp-block-footnotes::after {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 16px;
-	height: 16px;
-	box-shadow: 0 0 0 5px var(--bm-ivory, #fbf9f3);
-	background: var(--bm-gold, #b8913a);
-	-webkit-mask: var(--bm-motif-star) center / contain no-repeat;
-	mask: var(--bm-motif-star) center / contain no-repeat;
-	transform: translateY(-50%);
-}
-.bismika-prose .wp-block-footnotes > li {
-	margin: 0 0 0 2.1em !important;
-	padding: .3em 0 .7em .2em;
-	border-bottom: 0;
-	break-inside: avoid;
-}
-.bismika-prose .wp-block-footnotes > li::marker { font-size: .78em; }
-@media (min-width: 900px) {
-	/* Long lists in two columns, as in a printed journal. */
-	.bismika-prose .wp-block-footnotes:has(> li:nth-child(6)) { column-count: 2; column-gap: 40px; }
-}
-
-/* ---------------------------------------------------------------
    Smaller screens
    --------------------------------------------------------------- */
 @media (max-width: 1099px) {
