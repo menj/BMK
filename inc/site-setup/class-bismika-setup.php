@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'salutations', 'retitles', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1033,6 +1033,102 @@ class Bismika_Setup {
 	 * excerpt, outside tags and addresses. Written straight in the table, so
 	 * the articles keep their "updated" dates; journaled.
 	 */
+	/**
+	 * 3.0.26: honorifics as their Arabic ligatures. "(P)", (PBUH), (SAW),
+	 * (AS), (RA), "Allah Subhana Wa Ta'ala" and the like become ﷺ, ﵇, ﵍,
+	 * ﵈, ﵁, ﵂ or ﷾ by the name before them (inc/honorifics.php); one with no
+	 * name before it is left. Titles, content, excerpts and the Rank Math
+	 * title and description. Runs after `garbled` (so "Muhammad?s" reads
+	 * "Muhammad’s" first) and after the steps that write article text. Journaled.
+	 */
+	private static function salutations() {
+		global $wpdb;
+		if ( ! function_exists( 'bismika_honorifics_convert' ) ) {
+			return;
+		}
+		$like  = "( post_content LIKE '%(%' OR post_title LIKE '%(%' OR post_excerpt LIKE '%(%' OR post_content LIKE '%Ta\\'ala%' OR post_content LIKE '%SWT%' )";
+		$rows  = $wpdb->get_results( "SELECT ID, post_title, post_content, post_excerpt FROM {$wpdb->posts} WHERE post_type IN ('post','page','bismika_video') AND post_status NOT IN ('trash','auto-draft','inherit') AND {$like}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$stats = array( 'done' => 0, 'left' => 0 );
+		$posts = 0;
+		foreach ( $rows as $row ) {
+			$new = array();
+			foreach ( array( 'post_title', 'post_content', 'post_excerpt' ) as $field ) {
+				$value = bismika_honorifics_convert( $row->$field, $stats );
+				if ( $value !== $row->$field ) {
+					$new[ $field ] = $value;
+				}
+			}
+			foreach ( array( 'rank_math_title', 'rank_math_description' ) as $key ) {
+				$meta = (string) get_post_meta( (int) $row->ID, $key, true );
+				if ( '' !== $meta ) {
+					$value = bismika_honorifics_convert( $meta, $stats );
+					if ( $value !== $meta ) {
+						self::$journal->record_meta( (int) $row->ID, $key );
+						update_post_meta( (int) $row->ID, $key, wp_slash( $value ) );
+					}
+				}
+			}
+			if ( $new ) {
+				self::$journal->record_post_raw( (int) $row->ID, array_keys( $new ) );
+				$wpdb->update( $wpdb->posts, $new, array( 'ID' => (int) $row->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $row->ID );
+				$posts++;
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Articles', __( 'Salutations', 'bismika' ), sprintf( '%1$d salutations and honorifics now their Arabic ligatures, shown as pictures, in %2$d articles and pages; %3$d with no name before them left as written', $stats['done'], $posts, $stats['left'] ) );
+		}
+	}
+
+	/**
+	 * 3.0.26: approved new titles for 21 articles (inc/data/retitles.json:
+	 * slug => from, to). A title changes only while it still reads as the
+	 * archive had it ("from", after the salutations step), so a title
+	 * someone edited since is kept and named in the report. Slugs stay.
+	 * Journaled.
+	 */
+	private static function retitles() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/retitles.json';
+		$map  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $map ) || ! $map ) {
+			return;
+		}
+		$norm = static function ( $t ) {
+			$t = html_entity_decode( (string) $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( function_exists( 'bismika_honorifics_convert' ) ) {
+				$st = array();
+				$t  = bismika_honorifics_convert( $t, $st );
+			}
+			return trim( (string) preg_replace( '/\s+/u', ' ', str_replace( array( '‘', '’', '“', '”' ), array( "'", "'", '"', '"' ), $t ) ) );
+		};
+		$done = 0;
+		$kept = array();
+		foreach ( $map as $slug => $r ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post || empty( $r['to'] ) ) {
+				continue;
+			}
+			if ( $norm( $post->post_title ) === $norm( $r['to'] ) ) {
+				continue; // already done
+			}
+			if ( $norm( $post->post_title ) !== $norm( $r['from'] ) ) {
+				$kept[] = $post->post_title;
+				continue;
+			}
+			self::$journal->record_post_raw( (int) $post->ID, array( 'post_title' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_title' => (string) $r['to'] ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $post->ID );
+			$done++;
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Titles', 'bismika' ), sprintf( '%d articles have their new titles; their addresses are unchanged', $done ) );
+		}
+		if ( $kept ) {
+			self::row( 'Articles', __( 'Titles', 'bismika' ), sprintf( 'Kept as edited since the archive: %s', implode( '; ', $kept ) ) );
+		}
+	}
+
 	private static function garbled() {
 		global $wpdb;
 		$file = BISMIKA_DIR . '/inc/data/garbled.json';
@@ -1131,6 +1227,7 @@ class Bismika_Setup {
 		if ( ! function_exists( 'bismika_series_defs' ) ) {
 			return;
 		}
+		update_option( 'bismika_series_rev', (string) time(), false ); // new or changed definitions take effect at once
 		$hub = get_page_by_path( 'responses' );
 		if ( ! $hub ) {
 			$id = wp_insert_post( wp_slash( array(
@@ -1201,6 +1298,84 @@ class Bismika_Setup {
 			self::$journal->record_meta( $post->ID, '_thumbnail_id' );
 			set_post_thumbnail( $post, $att );
 			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%1$s: now “%2$s”', get_the_title( $post ), $w['title'] ) );
+		}
+	}
+
+	/** 3.0.26: step `photos`, a photograph for every article that has no featured image. */
+	private static function photos() {
+		self::featured_photographs();
+	}
+
+	/**
+	 * 3.0.26: a photograph for every article that had none
+	 * (inc/data/featured-images.json, keyed by article slug). Each file ships
+	 * under media/images/{subject}/, is added to the library once with its
+	 * credit, creator, source and licence, and becomes the featured image of
+	 * an article that still has none. An image an editor chose is never
+	 * replaced. Journaled.
+	 */
+	private static function featured_photographs() {
+		$path = BISMIKA_DIR . '/inc/data/featured-images.json';
+		$data = file_exists( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $data ) || ! $data || ! class_exists( 'Bismika_Images' ) ) {
+			return;
+		}
+		$files = is_dir( Bismika_Images::source_dir() ) ? Bismika_Images::install_files() : array( 'copied' => 0, 'failed' => 0 );
+		$base  = trailingslashit( wp_get_upload_dir()['basedir'] );
+		$queue = (array) get_option( Bismika_Images::QUEUE, array() );
+		$added = 0;
+		$set   = 0;
+		foreach ( $data as $slug => $img ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post || has_post_thumbnail( $post ) || empty( $img['file'] ) ) {
+				continue;
+			}
+			$att = Bismika_Images::attachment_for( $img['file'] );
+			if ( ! $att && file_exists( $base . $img['file'] ) ) {
+				$att = wp_insert_attachment(
+					wp_slash( array(
+						'post_title'     => (string) $img['title'],
+						'post_name'      => sanitize_title( $slug . '-featured' ),
+						'post_excerpt'   => (string) $img['credit'],
+						'post_mime_type' => 'image/webp',
+						'post_status'    => 'inherit',
+						'guid'           => Bismika_Images::url( $img['file'] ),
+					) ),
+					false,
+					$post->ID,
+					true
+				);
+				if ( is_wp_error( $att ) ) {
+					continue;
+				}
+				$att = (int) $att;
+				self::$journal->created_post( $att );
+				update_post_meta( $att, '_wp_attached_file', $img['file'] );
+				update_post_meta( $att, '_wp_attachment_metadata', array( 'width' => (int) $img['width'], 'height' => (int) $img['height'], 'file' => $img['file'], 'sizes' => array(), 'image_meta' => array() ) );
+				update_post_meta( $att, '_wp_attachment_image_alt', wp_slash( (string) $img['alt'] ) );
+				foreach ( array( 'credit', 'creator', 'source', 'license' ) as $k ) {
+					update_post_meta( $att, '_bismika_' . $k, wp_slash( (string) ( $img[ $k ] ?? '' ) ) );
+				}
+				$queue[ $att ] = $att;
+				$added++;
+			}
+			if ( $att ) {
+				self::$journal->record_meta( $post->ID, '_thumbnail_id' );
+				set_post_thumbnail( $post, $att );
+				$set++;
+			}
+		}
+		if ( $queue ) {
+			update_option( Bismika_Images::QUEUE, $queue, false );
+			if ( ! wp_next_scheduled( Bismika_Images::HOOK ) ) {
+				wp_schedule_event( time() + 30, 'bismika_minute', Bismika_Images::HOOK );
+			}
+		}
+		if ( $set ) {
+			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%d articles that showed only the logo now open with a photograph (%d added to the library, each with its credit and licence)', $set, $added ) );
+		}
+		if ( $files['copied'] && ! $files['failed'] ) {
+			Bismika_Images::remove_source();
 		}
 	}
 

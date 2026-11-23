@@ -449,17 +449,29 @@ add_filter( 'render_block_core/post-featured-image', function ( $html, $block, $
 }, 10, 3 );
 
 /* -------------------------------------------------------------
- * 5c. Article header: "Updated" falls back to the published date,
- *     and the summary shows only a written excerpt (an automatic one
- *     would repeat the opening paragraph just below it).
+ * 5c. Article header: "Updated" shows only when the article changed
+ *     on a later day than it was published (3.0.26; before, a same-day
+ *     date was filled in and repeated the published one), and the
+ *     summary shows only a written excerpt (an automatic one would
+ *     repeat the opening paragraph just below it).
  * ----------------------------------------------------------- */
-add_filter( 'render_block_core/post-date', function ( $html, $block, $instance ) {
-	if ( '' !== trim( $html ) || 'modified' !== ( $block['attrs']['displayType'] ?? '' ) ) {
+
+/** Whether a post was modified on a later calendar day (site time) than it was published. */
+function bismika_was_updated( $post_id ) {
+	return $post_id && (string) get_post_modified_time( 'Y-m-d', false, $post_id ) > (string) get_post_time( 'Y-m-d', false, $post_id );
+}
+
+/* The metabar cell that holds the modified date goes, label and all, when there is no later day to show. */
+add_filter( 'render_block_core/group', function ( $html, $block, $instance ) {
+	if ( false === strpos( (string) ( $block['attrs']['className'] ?? '' ), 'bismika-metabar__cell' ) ) {
 		return $html;
 	}
-	$block['attrs']['displayType'] = 'date';
-	unset( $block['attrs']['metadata'] );
-	return ( new WP_Block( $block, $instance->context ) )->render();
+	foreach ( (array) ( $block['innerBlocks'] ?? array() ) as $inner ) {
+		if ( 'core/post-date' === ( $inner['blockName'] ?? '' ) && 'modified' === ( $inner['attrs']['displayType'] ?? '' ) ) {
+			return bismika_was_updated( (int) ( $instance->context['postId'] ?? get_the_ID() ) ) ? $html : '';
+		}
+	}
+	return $html;
 }, 10, 3 );
 
 add_filter( 'render_block_core/post-excerpt', function ( $html, $block, $instance ) {

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.25
+Stable tag: 3.0.26
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.26 =
+Site Setup adds photographs to the 227 articles without one, turns the written salutations into Arabic ligatures, renames 21 articles (addresses stay) and adds eleven subject guides. Undo reverses all of it. See docs/upgrading.md.
+
 = 3.0.15 =
 The Contribute and Donate page gets a form that takes a message or a submitted response (a PDF or Word file, or a Google Docs link), kept privately under Messages. On Nginx, add the rule in docs/upgrading.md so the submissions folder is closed to the web. Captions, author notes and printed articles are set like a journal's.
 
@@ -238,6 +241,13 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.26 =
+* Added: a photograph from Pexels or Pixabay, with its credit and licence, for each of the 227 articles that showed only the logo.
+* Added: salutations and honorifics as their Arabic ligatures (ﷺ, ﵇, ﵍, ﵈, ﵁, ﵂, ﷾ and more), chosen by the name before them and shown as WebP pictures in the colour of the text.
+* Added: eleven subject guides at /responses/, each gathering the articles on one subject under a neutral title.
+* Changed: new titles for 21 articles; their addresses stay.
+* Fixed: the article header shows "Updated" only when the article changed on a later day than it was published.
 
 = 3.0.25 =
 * Changed: the theme's own articles quote the English Standard Version and link every Bible reference to its verse at The Bible Exposed (thebible.exposed); Site Setup updates the copies already on the site.

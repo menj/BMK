@@ -37,7 +37,7 @@ same release.
 | No empty or underused space: grids stretch cards to equal height, mobile hides extras | `home.css` |
 | Footnotes: new articles use WordPress's own Footnotes block; older articles keep their plugin markup, which the theme styles | `single.css` (Footnotes section) |
 | No 301 redirects for renamed pages | Site Setup renames and moves on |
-| Words and passages in Arabic, Hebrew and Greek are text, never pictures | `inc/images/images.php`, `assets/css/scripts.css` |
+| Words and passages in Arabic, Hebrew and Greek are text, never pictures. One exception, the owner's decision of 23 November 2026: the honorific ligatures (ﷺ and the rest) show as WebP pictures over the text character (section 9y) | `inc/images/images.php`, `assets/css/scripts.css`, `inc/honorifics.php` |
 | One schema.org graph per page, merged into Rank Math's when Rank Math prints | `inc/schema.php` |
 | A table of contents on long articles, built in | `inc/toc.php`, `inc/wp-toc/` |
 | The Masjid Kapitan Keling, George Town, is the design source: ivory lime-wash, finial gold, roof terracotta, the eight-point star, scalloped dome drum, parapet crown, portal arch, onion dome | `assets/css/kapitan.css`, `assets/images/motifs/` |
@@ -224,7 +224,7 @@ channel.
 | `render_block_core/post-template` | `bismika-archive-grid` carries the archive ad after card N |
 | `render_block_core/post-navigation-link` | style `is-style-panel` renders "Next in {subject}" with image |
 | `render_block_core/post-featured-image` | `has-fallback` shows the navy circle logo when an article has no image |
-| `render_block_core/post-date` | "Updated" falls back to the published date |
+| `render_block_core/group` | the article header's "Updated" cell shows only when the article changed on a later day than it was published (`bismika_was_updated()`, 3.0.26) |
 | `render_block_core/post-excerpt` | the article summary shows only a written excerpt |
 | `pre_get_avatar` | initials avatars in comments, no Gravatar requests |
 | `render_block_core/comment-author-name` | AUTHOR badge on the article author's comments |
@@ -494,6 +494,87 @@ writes JPEG and PNG sizes as WebP; `upload_dir` puts an article's uploads in
 Styles: `assets/css/scripts.css` (fonts `noto-serif-hebrew-*`,
 `gentium-plus-greek-*`). Rebuild the map with the converter and
 `export.py` in the build workspace.
+
+## 9y. Honorifics (3.0.26)
+
+`inc/honorifics.php`, `assets/css/honorifics.css`,
+`assets/images/honorifics/*.webp`. Step `salutations` (after `bible_esv`,
+so after every step that writes article text) runs
+`bismika_honorifics_convert()` over title, content, excerpt,
+`rank_math_title` and `rank_math_description` of posts, pages and videos,
+raw and journaled: the Latin forms (P), (PBUH), (SAW), (SAWS), (S) right
+after the Prophet's name, (AS), "(peace be upon him/her/them)", (RA),
+(r.a.) and, after Allah, God or He, "Subhana(hu) Wa Ta'ala", (SWT),
+"ʿazza wa jall", "jalla jalaluhu" and "tabaraka wa ta'ala" become the
+Unicode ligature. The person is the last name within 120 characters
+(`bismika_honorific_names()`: the Prophet, other prophets and angels,
+Maryam, Hajar and Asiya, women Companions); a pronoun looks back 500
+characters, and a capitalised He or His with no name near takes the person
+the article is mostly about. A plural ("Prophets (P)") takes ﵈; (RA) takes
+﵂ only when a woman's name is the word before it. Anything else is left as
+written and counted in the report.
+
+| Character | File | Label | For |
+|---|---|---|---|
+| U+FDFA ﷺ | salawat | peace be upon him | the Prophet Muhammad |
+| U+FD47 ﵇ | alayhi-salam | peace be upon him | other prophets, angels |
+| U+FD4D ﵍ | alayha-salam | peace be upon her | Maryam, Hajar, Asiya |
+| U+FD48 ﵈ | alayhim-salam | peace be upon them | plurals |
+| U+FD41 ﵁ | radiyallahu-anhu | may God be pleased with him | Companions |
+| U+FD42 ﵂ | radiyallahu-anha | may God be pleased with her | women Companions |
+| U+FDFE ﷾ | subhanahu-wa-taala | glorified and exalted is He | God |
+| U+FDFF ﷿ | azza-wa-jall | mighty and majestic is He | God |
+| U+FDFB ﷻ | jalla-jalaluhu | exalted is His majesty | God |
+| U+FD4E ﵎ | tabaraka-wa-taala | blessed and exalted is He | God |
+
+The database keeps the character. `bismika_honorifics_render()` (the_content
+priority 10, before `bismika_mark_ayat`; the_excerpt, comment_text, and the
+post-title, post-excerpt and heading blocks) shows each one standing in
+English as `<span class="bismika-honorific bismika-honorific--{file}"
+role="img" aria-label="{label}">` with the character inside, transparent,
+for copying and search. Not in the admin, feeds or REST; not next to Arabic
+letters, nor inside Qur'an, hadith or ayah markup, nor in script, style,
+textarea or title. The WebP files are alpha masks rendered from Noto Naskh
+Arabic (SIL OFL 1.1) at 240 px on one shared band, so all ten share a
+baseline; the CSS paints them in `currentColor` (every colour scheme and
+the dark theme) and falls back to the character in Noto Naskh where masks
+are unsupported and in print.
+
+**Titles (3.0.26)**: step `retitles` (after `salutations`) reads
+`inc/data/retitles.json` (slug => from, to; 21 entries, the owner's
+choice of 23 November 2026) and sets the new title only while the
+current one, normalised (entities, quotation marks, spaces, honorifics),
+equals "from". Slugs, and so addresses, stay. Journaled: `post_raw`
+post_title.
+
+## 9e-ii. Featured photographs (3.0.26)
+
+`inc/data/featured-images.json`, keyed by article slug: `file` (uploads-relative,
+`images/{subject}/{slug}-photo.webp`, AVIF beside it where smaller), `title`,
+`alt`, `credit` ("Photo by {name} on Pexels|Pixabay"), `creator`, `source` (the
+photo's page), `license` (the Pexels or Pixabay licence page), `width`,
+`height`, `photo_id`. 227 entries: every published article the seed of 20
+November 2026 left without a featured image, less the ten `featured.json`
+chooses for. Keys are archive slugs; `bismika_post_by_slug()` finds an
+article under its shortened slug (`inc/data/slugs.json`) too. The files ship
+in `media/images/`, 1280 px wide.
+
+Site Setup step `photos` (after `bible_esv`, so after `featured`, `slugs`
+and `articles`) runs `featured_photographs()`: it copies files the uploads
+folder lacks (`Bismika_Images::install_files()`), creates one library
+record per file with the caption set to the credit and the meta
+`_bismika_credit`, `_bismika_creator`, `_bismika_source` and
+`_bismika_license` (read by `inc/schema.php` for the ImageObject), queues
+the sizes, and sets the record as the featured image of an article that has
+none. An article with a featured image, chosen by an editor or by an
+earlier step, is skipped. Journaled: records as `post_created`,
+`_thumbnail_id` as meta. Setup version 25; every `BISMIKA_SETUP_ADDED` list
+carries `photos`, `salutations`, `retitles` and `series`.
+
+Choosing the photographs: places, objects, manuscripts, architecture and
+landscapes. No picture of a prophet, no devotional figure (crucifix, icon,
+statue, a re-enactment of Jesus), nothing immodest, no alcohol. Replace an
+entry by changing its record here and its file; the step only fills gaps.
 
 ## 9f. Structured data (3.0.1)
 
@@ -1000,7 +1081,20 @@ indexes by category slug (with child categories), critic indexes by names
 (child category, or top category for critics); `[bismika_series_hub]` the
 cards (indexes with fewer than their minimum stay off). Step `series`
 creates /responses/ and its children; existing pages are kept. Lists are
-cached in transients keyed to `bismika_series_rev`, bumped on save_post.
+cached in transients keyed to `bismika_series_rev`, bumped on save_post
+and at the start of step `series`.
+
+**Subject guides (3.0.26)**: subject definitions with `guide => true` and
+a `slugs` list besides `cats`. Eleven: quran-preservation,
+quran-and-earlier-scripture, quran-arabic, quran-natural-world,
+prophethood-of-muhammad, difficult-reports, god-in-islam,
+jesus-and-the-trinity, paul-of-tarsus, law-and-society,
+bible-text-and-canon. They are titled by subject, never by a critic; their
+kicker reads "Subject guide" and their count "articles"; the hub lists them
+first under "Subjects". Every article a critic index gathers is also on a
+subject page (the op-ed pieces about critics' conduct through the
+`christian-deception` slugs), so a reader reaches it by subject. Nothing is
+noindexed (owner's rule).
 
 **Garbled letters**: step `garbled` applies `inc/data/garbled.json`
 (token → word, longest first, outside tags and addresses) to title,

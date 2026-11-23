@@ -2,6 +2,25 @@
 
 ---
 
+## Upgrading to 3.0.26
+
+1. Back up the database.
+2. Upload `BMK-3.0.26.zip` with "Replace current with uploaded".
+3. Open the Dashboard as an administrator. Site Setup runs four steps once,
+   after the steps of any earlier release the site has not run yet:
+   `salutations` turns the written salutations ((P), (PBUH), (AS), (RA),
+   "Subhana Wa Ta'ala") into their Arabic ligatures in titles, articles,
+   excerpts and the Rank Math title and description; `retitles` gives 21
+   articles their new titles, keeping their addresses and any title edited
+   since; `photos` copies 227 photographs into `uploads/images/` and sets
+   each as the featured image of its article where the article has none;
+   `series` creates the eleven subject guides under /responses/. The
+   smaller image sizes follow in the background, five a minute.
+4. Look at two or three articles: a photograph at the top, the ligatures
+   as pictures in the colour of the text.
+
+Undo in Appearance, Site Setup reverses all four.
+
 ## Upgrading to 3.0.25
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 24 moves the Bible quotations in seven of the theme's articles to the ESV and links each reference to its verse at thebible.exposed), and clear any page cache.

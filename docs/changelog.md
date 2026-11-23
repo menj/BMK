@@ -6,6 +6,50 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.26] - Photographs, honorifics, subject guides and titles - 2026-11-23
+
+### Added
+
+- **A photograph for every article that showed only the logo** (Site
+  Setup step `photos`, `inc/data/featured-images.json`, `media/images/`).
+  227 articles, each with a photograph from Pexels or Pixabay chosen for
+  its subject: manuscripts, places, buildings, objects and landscapes.
+  None shows a prophet or a devotional figure. Each record carries its
+  credit, photographer, source page and licence, which the caption and the
+  ImageObject show. An article found under its shortened slug
+  (`inc/data/slugs.json`) is matched too, and one that already has a
+  featured image keeps it.
+- **Honorifics as their Arabic ligatures** (`inc/honorifics.php`,
+  `assets/css/honorifics.css`, `assets/images/honorifics/`, step
+  `salutations`). "(P)" and the other written forms become ﷺ for the
+  Prophet (1,143), ﵇ for the other prophets and the angels (540), ﵍ for
+  Maryam (15), ﵈ for a plural (8), ﵁ and ﵂ for the Companions (17), ﷾ for
+  God (28) and ﵎ once, with ﷿ and ﷻ ready. Six with no name before them
+  stay as written. The text keeps the character; readers see a WebP
+  picture of it in the colour of the text, and screen readers hear "peace
+  be upon him" and the like.
+- **Eleven subject guides** (`inc/series/series.php`): How the Qur’an Was
+  Preserved, The Qur’an and the Earlier Scriptures, The Arabic of the
+  Qur’an, The Qur’an and the Natural World, The Evidence for Muhammad’s
+  Prophethood, Difficult Reports in the Life of the Prophet, God in Islam,
+  Jesus and the Trinity, Paul of Tarsus, Law, War and Society in Islam,
+  and How the Bible Came Together. Every article in a critic's index is
+  also on one. The response hub stays and lists them first.
+
+### Changed
+
+- **New titles for 21 articles** (step `retitles`,
+  `inc/data/retitles.json`), chosen by the owner. Addresses are unchanged;
+  a title edited since the archive is kept and named in the report.
+
+### Fixed
+
+- **"Updated" repeating the published date** (`inc/blocks.php`): the
+  Updated cell of the article header now appears only when the article
+  changed on a later day than it was published.
+
+---
+
 ## [3.0.25] - Bible quotations in the ESV, linked to The Bible Exposed - 2026-11-23
 
 ### Changed

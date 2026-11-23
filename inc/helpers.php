@@ -194,3 +194,39 @@ function bismika_query_open( array $query, array $extra = array() ) {
 	$attrs = array_merge( array( 'queryId' => $id, 'query' => array_merge( $defaults, $query ) ), $extra );
 	return '<!-- wp:query ' . bismika_block_json( $attrs ) . ' -->';
 }
+
+/**
+ * The slug an article has now, for one named by its archive slug: Site
+ * Setup step `slugs` shortened the long ones (inc/data/slugs.json). Used
+ * where theme data names articles by slug (subject guides, titles,
+ * photographs), so a renamed article is still found. 3.0.26.
+ *
+ * @param string $slug Archive slug.
+ * @return string
+ */
+function bismika_slug_now( $slug ) {
+	static $map = null;
+	if ( null === $map ) {
+		$file = BISMIKA_DIR . '/inc/data/slugs.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$map  = isset( $data['slugs'] ) && is_array( $data['slugs'] ) ? $data['slugs'] : array();
+	}
+	return isset( $map[ $slug ] ) ? (string) $map[ $slug ] : (string) $slug;
+}
+
+/**
+ * The post an archive slug names, under its slug now or, if a later rename
+ * has not happened yet, under the old one.
+ *
+ * @param string $slug Archive slug.
+ * @return WP_Post|null
+ */
+function bismika_post_by_slug( $slug ) {
+	foreach ( array_unique( array( bismika_slug_now( $slug ), (string) $slug ) ) as $s ) {
+		$post = get_page_by_path( $s, OBJECT, 'post' );
+		if ( $post ) {
+			return $post;
+		}
+	}
+	return null;
+}
