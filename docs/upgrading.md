@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.31
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 28 gives "Mariyah al-Qibtiyyah" its featured photograph), and clear any page cache.
+
 ## Upgrading to 3.0.30
 
 Upload as before (folder named `BMK`), then purge the page cache and any CDN cache: the Bell MT files keep their names, so cached copies would keep the old gap after "f". No Site Setup step.

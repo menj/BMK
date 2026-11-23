@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.30
+Stable tag: 3.0.31
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.31 =
+* Fixed: "Mariyah al-Qibtiyyah" shows its featured photograph; any article the theme wrote that is missing its picture gets it back.
 
 = 3.0.30 =
 * Changed: a new DONATE icon (a heart going into a donation box).

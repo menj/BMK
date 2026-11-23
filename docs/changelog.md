@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.31] - Mariyah al-Qibtiyyah gets its photograph - 2026-11-23
+
+### Fixed
+
+- **"Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?"
+  had no featured image** on the live site. Site Setup published it, but
+  its picture (a felucca on the Nile, Michelle Chadwick / Pexels) was not
+  copied into uploads at the time, so no picture record was made, and the
+  articles step sets an article's picture only once. The `featured` step
+  now gives every article the theme wrote (`inc/data/articles/`) that is
+  on the site without a featured image the picture it was written with,
+  copying the file again if it is missing. An article with any featured
+  image, an editor's own included, keeps it; if the file still cannot be
+  copied, the report says so. Site Setup version 28. Journaled.
+
 ## [3.0.30] - Mobile header and footer repairs, new DONATE icon - 2026-11-23
 
 ### Changed

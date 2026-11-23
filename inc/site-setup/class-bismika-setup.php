@@ -1299,6 +1299,35 @@ class Bismika_Setup {
 			set_post_thumbnail( $post, $att );
 			self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%1$s: now “%2$s”', get_the_title( $post ), $w['title'] ) );
 		}
+
+		/*
+		 * 3.0.31: an article the theme wrote (inc/data/articles/) that is on
+		 * the site without a featured image gets the picture it was written
+		 * with. The articles step sets it once, when it publishes the
+		 * article; if the picture could not be copied into uploads then
+		 * ("Mariyah al-Qibtiyyah"), nothing tried again. An article with any
+		 * featured image, the editor's own included, keeps it.
+		 */
+		foreach ( glob( BISMIKA_DIR . '/inc/data/articles/*.json' ) ?: array() as $file ) {
+			$batch = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			foreach ( (array) ( $batch['posts'] ?? array() ) as $r ) {
+				if ( empty( $r['slug'] ) || empty( $r['featured']['file'] ) ) {
+					continue;
+				}
+				$post = get_page_by_path( (string) $r['slug'], OBJECT, 'post' );
+				if ( ! $post || 'publish' !== $post->post_status || has_post_thumbnail( $post ) ) {
+					continue;
+				}
+				$att = self::picture( $r['featured'], (int) $post->ID );
+				if ( ! $att ) {
+					self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%1$s: the picture %2$s could not be copied into uploads; check that the folder is writable', get_the_title( $post ), $r['featured']['file'] ) );
+					continue;
+				}
+				self::$journal->record_meta( $post->ID, '_thumbnail_id' );
+				set_post_thumbnail( $post, $att );
+				self::row( 'Articles', __( 'Featured image', 'bismika' ), sprintf( '%1$s: now “%2$s”, the picture it was written with', get_the_title( $post ), $r['featured']['title'] ) );
+			}
+		}
 	}
 
 	/** 3.0.26: step `photos`, a photograph for every article that has no featured image. */
