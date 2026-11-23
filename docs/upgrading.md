@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.45
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator once: the theme writes the 105 new redirects into Rank Math's Redirections. No Site Setup step.
+
 ## Upgrading to 3.0.44
 
 Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No new Site Setup step. Upload this version before opening the Dashboard: if the site has not yet taken batch 5 of the revisions, Site Setup brings in "The Death of Muhammad (P)" with the fuller account of kinayah. A site that took batch 5 with 3.0.40 to 3.0.43 keeps that text, and the additions come with the next revision.

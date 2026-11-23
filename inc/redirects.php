@@ -131,6 +131,20 @@ function bismika_redirect_rules() {
 		$add( 'slug:' . $id, $sources, bismika_redirect_path( get_permalink( $id ) ) );
 	}
 
+	/*
+	 * 3.0.45: the addresses of the first site (/Bible/Contra/Internal/egypt.htm,
+	 * /archives/2005/...), still linked from other sites, each to the article
+	 * that replaced it (inc/data/legacy-urls.json, old path => slug). A slug
+	 * no longer published is skipped.
+	 */
+	$legacy = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/legacy-urls.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	foreach ( (array) $legacy as $from => $slug ) {
+		$post = get_page_by_path( (string) $slug, OBJECT, array( 'post', 'page' ) );
+		if ( $post && 'publish' === $post->post_status ) {
+			$add( 'legacy:' . $from, array( array( trim( (string) $from, '/' ), 'exact' ) ), bismika_redirect_path( get_permalink( $post ) ) );
+		}
+	}
+
 	/* Yoast SEO Premium's redirects, saved when Yoast was removed. */
 	foreach ( (array) get_option( 'bismika_yoast_redirects', array() ) as $r ) {
 		$gone = in_array( (int) ( $r['code'] ?? 301 ), array( 410, 451 ), true );

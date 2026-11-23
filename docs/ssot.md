@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.44. This file records how the theme is built and the decisions
+Version 3.0.45. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1653,3 +1653,12 @@ Everything else it reports is a defect: development files in the package,
 text domains other than `bismika` (WP TOC keeps its own), obfuscated-code
 patterns in PHP, advertising codes, and images over 500 KB.
 
+
+## Legacy addresses (3.0.45)
+
+`inc/data/legacy-urls.json` maps 105 addresses of the first site
+(`Bible/Contra/Internal/egypt.htm`, `archives/2005/...`), still linked from
+other sites, to the slugs of the articles that replaced them.
+`bismika_redirect_rules()` turns each into an exact 301 (`legacy:` keys),
+synced into Rank Math's Redirections like every other rule; a slug no longer
+published is skipped. Addresses with no fitting article are not redirected.

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.44
+Stable tag: 3.0.45
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.45 =
+105 old addresses of the first site now redirect, through Rank Math, to the articles that replaced them.
 
 = 3.0.44 =
 A new sign-in screen, the owner's icons in the share bar, a plain initial in print, and a fuller account of kinayah in "The Death of Muhammad (P)" for sites that have not yet taken its revision. No new Site Setup steps.
@@ -308,6 +311,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.45 =
+* Fixed: 105 addresses of the first site that other sites still link to (such as /Bible/Contra/Internal/egypt.htm) returned 404; each now redirects to the article that replaced it, through Rank Math.
 
 = 3.0.44 =
 * Changed: the sign-in screen is redrawn: the site's masthead (its seal, name and tagline on the tiled band) beside a clean form with a heading.
