@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'salutations', 'retitles', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2432,6 +2432,47 @@ class Bismika_Setup {
 			self::row( 'Menus', $names[ $slot ], 'created (edit it in Appearance, Editor, Navigation)' );
 		}
 		update_option( self::NAVS, $refs );
+	}
+
+	/**
+	 * 3.0.34: the Glossary in the footer's site pages, after Sitemap. The
+	 * footer menu ("Footer pages") is made once and then belongs to the
+	 * editor, so the link is added only when the menu has no link to the
+	 * Glossary yet; everything else in it stays. Journaled.
+	 */
+	private static function footer_glossary() {
+		$refs = (array) get_option( self::NAVS, array() );
+		$id   = (int) ( $refs['pages'] ?? 0 );
+		if ( ! $id || 'publish' !== get_post_status( $id ) || ! post_type_exists( 'glossary' ) ) {
+			return;
+		}
+		$url     = (string) get_post_type_archive_link( 'glossary' );
+		$content = (string) get_post_field( 'post_content', $id );
+		$path    = (string) wp_parse_url( $url, PHP_URL_PATH );
+		if ( '' === $url || ( '' !== $path && false !== strpos( str_replace( '\\/', '/', $content ), $path ) ) ) {
+			return;
+		}
+		$link = bismika_nav_markup( array( array( 'Glossary', 'glossary', '' ) ) );
+		if ( '' === trim( $link ) ) {
+			return;
+		}
+		/* After the Sitemap link when there is one, else at the end. */
+		$sitemap = get_page_by_path( 'sitemap' );
+		$at      = false;
+		if ( preg_match_all( '~<!-- wp:navigation-link (\{.*?\}) /-->~s', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+			foreach ( $m[1] as $i => $attrs ) {
+				$a = json_decode( $attrs[0], true );
+				if ( ( $sitemap && (int) ( $a['id'] ?? 0 ) === (int) $sitemap->ID ) || 'Sitemap' === ( $a['label'] ?? '' ) ) {
+					$at = $m[0][ $i ][1] + strlen( $m[0][ $i ][0] );
+				}
+			}
+		}
+		$new = false === $at ? rtrim( $content ) . "\n" . trim( $link ) : substr( $content, 0, $at ) . "\n" . trim( $link ) . substr( $content, $at );
+		self::$journal->record_post_raw( $id, array( 'post_content' ) );
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		clean_post_cache( $id );
+		self::row( 'Menus', __( 'Footer pages', 'bismika' ), 'Glossary added after Sitemap: ' . $url );
 	}
 
 	private static function settings() {
