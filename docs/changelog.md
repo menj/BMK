@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.39] - The Qur'anic Arabic Corpus cited in "The Death of Muhammad (P)" - 2026-11-23
+
+### Changed
+
+- **Batch 5 now cites the Quranic Arabic Corpus** (corpus.quran.com) at 3
+  points: the note on Qur'an 69:44-47 links its word-by-word page, the
+  reading of the conditional gives its parsing of *al-watin* (an accusative
+  noun, the object of the cutting, glossed as the aorta) with its glosses of
+  *taqawwala* and *al-aqawil*, and the lexicon section sets its gloss of the
+  Qur'anic word beside the Arabic of al-Bukhari 4428. The article now draws
+  on sunnah.com (9 hadith), shamela.ws (al-Firuzabadi) and the Corpus.
+- Still to add, once reachable: dorar.net for the gradings and
+  hawramani.com for Lane's Lexicon on *watin* and *abhar*.
+
 ## [3.0.38] - Articles can be dated ahead - 2026-11-23
 
 ### Added

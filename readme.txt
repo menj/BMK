@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.38
+Stable tag: 3.0.39
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,12 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.39 =
+The Death of Muhammad (P) cites the Quranic Arabic Corpus for the grammar of 69:44-47. No new Site Setup steps.
+
+= 3.0.39 =
+* Changed: "The Death of Muhammad (P)" cites corpus.quran.com for the word-by-word grammar of Qur'an 69:44-47, alongside sunnah.com and shamela.ws.
 
 = 3.0.38 =
 No Site Setup steps. Groundwork for the fortnightly article series: a new article can now be given its publication day in advance.

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.39
+
+Upload as before (folder named `BMK`). Site Setup behaves as in 3.0.37: if the site has not yet taken batch 5, it takes this fuller version of it; if it has, the article is left alone and the added citations come with the next revision.
+
 ## Upgrading to 3.0.38
 
 Upload as before (folder named `BMK`). No Site Setup steps: this release only lets a new article in `inc/data/articles/` name the day it is to appear, which the coming fortnightly series uses. Nothing on the site changes until a batch carrying such an article is added.
