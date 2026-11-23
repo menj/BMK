@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.31. This file records how the theme is built and the decisions
+Version 3.0.32. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -273,7 +273,7 @@ tab per group, saved in one form. Groups:
   `bismika_color_{contribute,contact}` (masthead buttons, any scheme, 3.0.14),
   `bismika_body_font_size`, `bismika_article_font_size`
 - Social: `bismika_social_{youtube,telegram,whatsapp,reddit,linkedin,facebook,twitter,threads,mastodon,pinterest}`
-- Articles: `bismika_toc_skip_faq` (FAQ sections left out of the contents; 3.0.28), `bismika_show_related`, `bismika_related_count`, `bismika_show_post_nav`,
+- Articles: `bismika_rail_fill` (text fills the width beside the contents; 3.0.32), `bismika_toc_skip_faq` (FAQ sections left out of the contents; 3.0.28), `bismika_show_related`, `bismika_related_count`, `bismika_show_post_nav`,
   `bismika_comment_policy_url`, `bismika_comment_note`, `bismika_dropcap`;
   text alignment `bismika_justify_{on,scope,hyphens,desktop_only,broad,exclude}`;
   table of contents `bismika_toc_{on,min,position,title,levels,collapsible}`;

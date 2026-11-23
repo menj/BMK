@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.32] - Article text fills the width beside the contents - 2026-11-23
+
+### Changed
+
+- **On wide screens, with the contents beside it, the article text now
+  runs to the right edge**, level with the bar of writer, dates and share
+  buttons above it, instead of stopping in a 760-pixel column with an empty
+  band on its right (about 1,030 pixels of text at 1440 wide, 1,030 at 1920,
+  840 at 1240). Theme Options, Articles, Reading, "With the contents beside
+  it, the text fills the rest of the width" (`bismika_rail_fill`, on; off
+  keeps the 760-pixel column). Articles without the contents beside them,
+  and tablets and phones, are unchanged (`.bismika-reading.has-rail.is-fill`,
+  assets/css/article.css; inc/article.php).
+
 ## [3.0.31] - Mariyah al-Qibtiyyah gets its photograph - 2026-11-23
 
 ### Fixed
