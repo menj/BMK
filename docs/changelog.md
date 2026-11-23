@@ -6,6 +6,31 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.29] - al-Firuzabadi's definition of al-abhar corrected - 2026-11-23
+
+### Fixed
+
+- **"The Death of Muhammad" quoted the wrong entry of al-Qamus al-Muhit.**
+  The passage given as al-Firuzabadi's definition of al-abhar («من القوس
+  والقربة: معلقهما… أو عرق غليظ نيط به القلب إلى الوتين», p. 691) is his
+  entry for al-niyat (root ن و ط). It is replaced with his entry for
+  al-abhar (root ب ه ر, p. 355: «والأبهر: الظهر، وعرق فيه، ووريد العنق،
+  والأكحل…»), with transliteration, translation, a footnote linking
+  shamela.ws/book/7283/331, and a sentence noting that he does not identify
+  al-abhar with the watin. Revisions batch
+  `inc/data/revisions/2026-11-batch-04.json`, applied only while the
+  article's `post_modified_gmt` is still 2026-01-14 12:17:01; Site Setup
+  version 27 runs step `revisions`. Journaled; the seed carries the same
+  text.
+- **Shoemaker quoted** after the paragraph on the final fever: "Western
+  scholarship, however, has persistently dismissed this tradition as unhistorical; in
+  particular, the four year interval between the attempted poisoning and
+  Muhammad's sudden, fatal illness renders the story highly unlikely"
+  (Stephen J. Shoemaker, *The Death of a Prophet*, University of
+  Pennsylvania Press, 2012, 301 n. 75), with Etan Kohlberg,
+  "Western Accounts of the Death of the Prophet Muḥammad" (Brepols, 2000),
+  184–88, in the same note. Same batch.
+
 ## [3.0.28] - FAQ sections left out of the contents - 2026-11-23
 
 ### Changed

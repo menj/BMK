@@ -669,6 +669,12 @@ Original Forgiveness" (day 1), "Arabic Bible 'Calligraphy'" and "Al
 Siratul Mustaqiim" (day 2, so their links to each other open together),
 and "Some Thoughts On The Abhorrent Cartoons Of Prophet Muhammad" (day 5).
 
+Batch `2026-11-batch-04` (3.0.29, Site Setup version 27) corrects "The
+Death of Muhammad": al-Firuzabadi's entry for al-abhar (al-Qamus al-Muhit,
+p. 355) replaces the al-niyat entry (p. 691) the article had quoted under
+that name, and quotes Shoemaker (2012) on the poisoning tradition. It lands only while the article is unedited since
+2026-01-14 12:17:01 GMT.
+
 ## 9j. Videos (3.0.1)
 
 Files: `inc/videos/videos.php` (content type, sources, player, cards,
@@ -1188,6 +1194,7 @@ Site Setup at 3.0.2 (version 11):
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |
+| `revisions` batch 4 | `inc/data/revisions/2026-11-batch-04.json` | "The Death of Muhammad": al-Firuzabadi's al-abhar entry corrected (3.0.29, Site Setup version 27) |
 
 Site Setup at 3.0.12 (version 13) runs `articles` again for
 `inc/data/articles/2026-11-debate-answers.json`: four articles ("Can God
