@@ -35,7 +35,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   `inc/data/retitles.json`), chosen by the owner: questions and subjects
   in place of "Response to…" and similar, among them "The Character of
   the Prophet Muhammad: Common Charges Examined", "Ar-Rahman and Rimmon:
-  Is \"the Merciful\" a Syrian Idol?" and "What Does \"Peace Be Upon Him\"
+  Is "the Merciful" a Syrian Idol?" and "What Does "Peace Be Upon Him"
   Mean?". Addresses are unchanged. A title edited since the archive is
   kept and named in the report.
 
