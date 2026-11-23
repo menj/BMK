@@ -246,25 +246,31 @@ function bismika_honorifics_render( $html ) {
 	 * 3.0.43: how often a salutation shows (Theme Options, Articles,
 	 * bismika_honorific_repeat). In an article's text, by default, only at
 	 * the first mention: ﷺ once, the others once for each person they
-	 * follow ("Jesus ﵇" and "Moses ﵇" each once), God's once each. The
-	 * character stays in the database; only the page leaves the repeats out.
+	 * follow ("Jesus ﵇" and "Moses ﵇" each once), God's once each. A
+	 * quotation (blockquote, q) keeps every one, as quoted, and does not
+	 * count. The character stays in the database; only the page leaves the
+	 * repeats out.
 	 */
 	$repeat = 'the_content' === current_filter() && is_singular() ? (string) bismika_opt( 'bismika_honorific_repeat' ) : 'every';
 	$seen   = array();
 	$person = array( "\u{FD47}", "\u{FD4D}", "\u{FD48}", "\u{FD41}", "\u{FD42}" );
+	$quote  = 0; // a quotation (a hadith, a report) keeps its wording: every salutation shows, and none counts for the article's own text
 	foreach ( $parts as $i => $part ) {
 		if ( 1 === $i % 2 ) {
 			if ( 'section' === $repeat && preg_match( '/^<h2\b/i', $part ) ) {
 				$seen = array();
+			}
+			if ( preg_match( '/^<(\/?)(?:blockquote|q)\b/i', $part, $q ) ) {
+				$quote = '/' === $q[1] ? max( 0, $quote - 1 ) : $quote + 1;
 			}
 			continue;
 		}
 		if ( ! preg_match( '/[' . $chars . ']/u', $part ) ) {
 			continue;
 		}
-		$parts[ $i ] = (string) preg_replace_callback( '/(?<![' . $arabic . '])(?<![' . $arabic . '][\s\x{00A0}])([\s\x{00A0}]*)(\([\s\x{00A0}]*)?([' . $chars . '])((?(2)[\s\x{00A0}]*\)|))(?![\s\x{00A0}]?[' . $arabic . '])/u', static function ( $m ) use ( $map, $repeat, &$seen, $person, $part ) {
+		$parts[ $i ] = (string) preg_replace_callback( '/(?<![' . $arabic . '])(?<![' . $arabic . '][\s\x{00A0}])([\s\x{00A0}]*)(\([\s\x{00A0}]*)?([' . $chars . '])((?(2)[\s\x{00A0}]*\)|))(?![\s\x{00A0}]?[' . $arabic . '])/u', static function ( $m ) use ( $map, $repeat, &$seen, $person, $part, $quote ) {
 			$char = $m[3][0];
-			if ( 'every' !== $repeat ) {
+			if ( 'every' !== $repeat && 0 === $quote ) {
 				$key = $char;
 				if ( in_array( $char, $person, true ) ) {
 					$before = substr( $part, 0, $m[0][1] );

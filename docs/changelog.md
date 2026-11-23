@@ -20,7 +20,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   "the Prophet's (ﷺ) suffering" reads "the Prophet's suffering". The new
   setting `bismika_honorific_repeat` (Theme Options, Articles, Reading:
   "Salutations after names") offers first mention in the article, first
-  mention in each section, or every mention. Titles, excerpts, cards and
+  mention in each section, or every mention. A quotation (a hadith, a
+  report in a blockquote) keeps every salutation as quoted, and those do
+  not count for the article's own text. Titles, excerpts, cards and
   comments keep every one. The text in the database is not changed, so the
   setting can be switched back at any time.
 

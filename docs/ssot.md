@@ -557,6 +557,8 @@ are left out of the page, each with the space before it and its brackets
 ("the Prophet's (ﷺ)" reads "the Prophet's"). ﷺ and God's ligatures count
 once each; ﵇, ﵍, ﵈, ﵁ and ﵂ count once per person, keyed by the
 capitalised word before them ("Jesus ﵇" and "Moses ﵇" each once).
+A quotation (`blockquote`, `q`: a hadith, a report) keeps every one as
+quoted, and its salutations do not count for the article's own text.
 `section` starts the count again at every h2; `every` shows them all.
 Titles, excerpts, cards and comments always show them. The database is not
 changed.
