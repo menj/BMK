@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.42
+Stable tag: 3.0.43
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.43 =
+Salutations such as ﷺ now show at the first mention in an article, not at every mention. Theme Options, Articles, Reading, "Salutations after names" brings back every mention. No Site Setup steps.
 
 = 3.0.42 =
 Glossary auto-linking, when switched on, no longer writes links into image descriptions or tooltips. No Site Setup steps.
@@ -302,6 +305,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.43 =
+* Changed: a salutation after a name (ﷺ, ﵇, ﵁ and the others) shows at the first mention of that person in an article; repeats are left out, with their brackets. A new setting chooses first mention, first mention in each section, or every mention. The text itself is unchanged.
 
 = 3.0.42 =
 * Fixed: glossary auto-linking (Theme Options, Advanced, off by default) looked for terms inside tags too, so it could write a link into an image's alt text or a tooltip and break the page. It now links terms in the text only, never inside a link, heading, code or script, and treats accented letters as part of a word.

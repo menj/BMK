@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.43
+
+Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No Site Setup step. Articles now show each salutation at its first mention; to show every one as before, set Theme Options, Articles, Reading, "Salutations after names" to "At every mention".
+
 ## Upgrading to 3.0.42
 
 Upload as before (folder named `BMK`). No Site Setup step. Nothing changes on the site unless glossary auto-linking is switched on (Theme Options, Advanced, Features).

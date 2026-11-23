@@ -242,14 +242,43 @@ function bismika_honorifics_render( $html ) {
 	$chars  = implode( '', array_keys( $map ) );
 	$arabic = '\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDF9}\x{FE70}-\x{FEFF}';
 	$parts  = preg_split( '/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	/*
+	 * 3.0.43: how often a salutation shows (Theme Options, Articles,
+	 * bismika_honorific_repeat). In an article's text, by default, only at
+	 * the first mention: ﷺ once, the others once for each person they
+	 * follow ("Jesus ﵇" and "Moses ﵇" each once), God's once each. The
+	 * character stays in the database; only the page leaves the repeats out.
+	 */
+	$repeat = 'the_content' === current_filter() && is_singular() ? (string) bismika_opt( 'bismika_honorific_repeat' ) : 'every';
+	$seen   = array();
+	$person = array( "\u{FD47}", "\u{FD4D}", "\u{FD48}", "\u{FD41}", "\u{FD42}" );
 	foreach ( $parts as $i => $part ) {
-		if ( 1 === $i % 2 || ! preg_match( '/[' . $chars . ']/u', $part ) ) {
+		if ( 1 === $i % 2 ) {
+			if ( 'section' === $repeat && preg_match( '/^<h2\b/i', $part ) ) {
+				$seen = array();
+			}
 			continue;
 		}
-		$parts[ $i ] = (string) preg_replace_callback( '/(?<![' . $arabic . '])(?<![' . $arabic . '][\s\x{00A0}])([' . $chars . '])(?![\s\x{00A0}]?[' . $arabic . '])/u', static function ( $m ) use ( $map ) {
-			list( $slug, $label ) = $map[ $m[1] ];
-			return '<span class="bismika-honorific bismika-honorific--' . esc_attr( $slug ) . '" role="img" aria-label="' . esc_attr( $label ) . '"><span class="bismika-honorific__text" aria-hidden="true">' . $m[1] . '</span></span>';
-		}, $part );
+		if ( ! preg_match( '/[' . $chars . ']/u', $part ) ) {
+			continue;
+		}
+		$parts[ $i ] = (string) preg_replace_callback( '/(?<![' . $arabic . '])(?<![' . $arabic . '][\s\x{00A0}])([\s\x{00A0}]*)(\([\s\x{00A0}]*)?([' . $chars . '])((?(2)[\s\x{00A0}]*\)|))(?![\s\x{00A0}]?[' . $arabic . '])/u', static function ( $m ) use ( $map, $repeat, &$seen, $person, $part ) {
+			$char = $m[3][0];
+			if ( 'every' !== $repeat ) {
+				$key = $char;
+				if ( in_array( $char, $person, true ) ) {
+					$before = substr( $part, 0, $m[0][1] );
+					$key   .= preg_match( '/([\p{Lu}][\p{L}’\'-]*)[^\p{L}]*$/u', $before, $n ) ? '|' . $n[1] : '';
+				}
+				/* A repeat is left out with the space before it, and its brackets: "the Prophet's (ﷺ)" reads "the Prophet's". */
+				if ( isset( $seen[ $key ] ) ) {
+					return '';
+				}
+				$seen[ $key ] = true;
+			}
+			list( $slug, $label ) = $map[ $char ];
+			return $m[1][0] . ( isset( $m[2] ) && -1 !== $m[2][1] ? $m[2][0] : '' ) . '<span class="bismika-honorific bismika-honorific--' . esc_attr( $slug ) . '" role="img" aria-label="' . esc_attr( $label ) . '"><span class="bismika-honorific__text" aria-hidden="true">' . $char . '</span></span>' . ( isset( $m[4] ) && -1 !== $m[4][1] ? $m[4][0] : '' );
+		}, $part, -1, $count, PREG_OFFSET_CAPTURE );
 	}
 	$html = implode( '', $parts );
 	foreach ( $kept as $k => $chunk ) {

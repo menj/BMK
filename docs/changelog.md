@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.43] - Salutations at the first mention - 2026-11-23
+
+### Changed
+
+- **A salutation shows at the first mention, not at every mention.** Since
+  3.0.26 every "(P)" in the archive has been the ligature ﷺ, drawn as a
+  picture, so an article that names the Prophet in every sentence showed
+  it three or four times a paragraph. In an article's text ﷺ now shows the
+  first time, the salutations for other prophets and the Companions the
+  first time each person is named, and God's ligatures once each. A
+  repeat leaves the page with the space before it and its brackets, so
+  "the Prophet's (ﷺ) suffering" reads "the Prophet's suffering". The new
+  setting `bismika_honorific_repeat` (Theme Options, Articles, Reading:
+  "Salutations after names") offers first mention in the article, first
+  mention in each section, or every mention. Titles, excerpts, cards and
+  comments keep every one. The text in the database is not changed, so the
+  setting can be switched back at any time.
+
 ## [3.0.42] - Glossary auto-linking reads text only - 2026-11-23
 
 ### Fixed
