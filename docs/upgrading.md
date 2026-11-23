@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.28
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step: FAQ sections drop out of the contents as each article is next shown.
+
 ## Upgrading to 3.0.27
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 26 credits the al Faruqi portrait as public domain), and clear any page cache.

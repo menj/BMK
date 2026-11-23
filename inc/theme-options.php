@@ -196,6 +196,7 @@ function bismika_option_fields() {
 	$f['bismika_toc_title']       = array( 'single', $toc, 'text', __( 'Title', 'bismika' ), 'Contents', '' );
 	$f['bismika_toc_levels']      = array( 'single', $toc, 'select', __( 'Headings listed', 'bismika' ), 'h2,h3', '', array( 'h2,h3' => __( 'Sections and subsections', 'bismika' ), 'h2' => __( 'Sections only', 'bismika' ) ) );
 	$f['bismika_toc_collapsible'] = array( 'single', $toc, 'checkbox', __( 'Readers can fold it away', 'bismika' ), 0, '' );
+	$f['bismika_toc_skip_faq']    = array( 'single', $toc, 'checkbox', __( 'Leave FAQ sections out of the contents', 'bismika' ), 1, __( 'The “FAQs” or “Frequently Asked Questions” heading and the questions under it (Rank Math’s and Yoast’s FAQ blocks included) are left out of the table, beside the text too.', 'bismika' ) );
 
 	$rd = __( 'Reading', 'bismika' );
 	$f['bismika_reading_column']    = array( 'single', $rd, 'checkbox', __( 'Set the article text in a reading column', 'bismika' ), 1, __( 'About 760 pixels wide, the measure of a printed page. Off: the text runs the full width of the page.', 'bismika' ) );

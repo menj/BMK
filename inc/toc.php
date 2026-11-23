@@ -96,3 +96,46 @@ add_filter( 'rank_math/metabox/post/values', function ( $values ) {
 	$values['assessor']['hasTOCPlugin'] = $found;
 	return $values;
 } );
+
+/**
+ * FAQ sections stay out of the table (3.0.28): the section's heading
+ * ("FAQs: Age of Aisha …", "Frequently-Asked Questions") and every heading
+ * inside an FAQ block (Rank Math's h3 questions, and those of Yoast, AIOSEO
+ * and SEOPress) get the class "no-toc", which WP TOC skips. Runs on
+ * the_content before WP TOC (priority 12 or later) reads the headings, so
+ * the copy of the table beside the text (inc/article.php) loses them too.
+ * Theme Options, Articles, bismika_toc_skip_faq.
+ */
+function bismika_toc_skip_faq( $html ) {
+	$html = (string) $html;
+	if ( ! bismika_opt( 'bismika_toc_skip_faq' ) || ! preg_match( '~faq|frequently|questions~i', $html ) ) {
+		return $html;
+	}
+	$mark = static function ( $tag ) {
+		if ( preg_match( '~\bno-toc\b~', $tag ) ) {
+			return $tag;
+		}
+		if ( preg_match( '~\bclass\s*=\s*(["\'])~i', $tag ) ) {
+			return preg_replace( '~\bclass\s*=\s*(["\'])~i', 'class=$1no-toc ', $tag, 1 );
+		}
+		return preg_replace( '~^<(h[1-6])\b~i', '<$1 class="no-toc"', $tag, 1 );
+	};
+	/* The section's own heading: "FAQ", "FAQs", "Frequently Asked Questions", with or without a hyphen. */
+	$html = preg_replace_callback(
+		'~(<h([1-6])\b[^>]*>)(\s*(?:<[^>]+>\s*)*(?:FAQs?\b|Frequently[\s\x{2010}-]+Asked\s+Questions\b))~iu',
+		static function ( $m ) use ( $mark ) {
+			return $mark( $m[1] ) . $m[3];
+		},
+		$html
+	);
+	/* Questions inside FAQ blocks, by the class each plugin gives them. */
+	$html = preg_replace_callback(
+		'~<h[1-6]\b[^>]*\bclass\s*=\s*(["\'])[^"\']*\b(?:rank-math-question|schema-faq-question|aioseo-faq-block-question|wpseopress-faq-question)\b[^>]*>~i',
+		static function ( $m ) use ( $mark ) {
+			return $mark( $m[0] );
+		},
+		$html
+	);
+	return $html;
+}
+add_filter( 'the_content', 'bismika_toc_skip_faq', 11 );

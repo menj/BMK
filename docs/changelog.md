@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.28] - FAQ sections left out of the contents - 2026-11-23
+
+### Changed
+
+- **FAQ sections no longer appear in the table of contents**, in the text
+  or beside it. The section's heading ("FAQs: Age of Aisha at Marriage with
+  Muhammad", "Frequently-Asked Questions") and the questions under it
+  (Rank Math's `rank-math-question` headings, and the FAQ questions of
+  Yoast, AIOSEO and SEOPress) get the class `no-toc`, which WP TOC skips
+  (`bismika_toc_skip_faq()`, inc/toc.php, on `the_content` at priority 11,
+  before WP TOC reads the headings). On the live site this takes 7 entries
+  out of the Aisha article's contents, 13 out of "The Death of Muhammad"
+  and 7 out of the al-Zuṭṭ article. Theme Options, Articles, "Leave FAQ
+  sections out of the contents" (`bismika_toc_skip_faq`, on).
+
 ## [3.0.27] - al Faruqi photograph credited: public domain - 2026-11-23
 
 ### Changed
