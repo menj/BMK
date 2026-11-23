@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.26
+Stable tag: 3.0.27
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.27 =
+* Changed: the al Faruqi portrait is credited as public domain in its caption and its image data.
 
 = 3.0.26 =
 Site Setup adds photographs to the 227 articles without one, turns the written salutations into Arabic ligatures, renames 21 articles (addresses stay) and adds eleven subject guides. Undo reverses all of it. See docs/upgrading.md.

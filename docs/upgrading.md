@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.27
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 26 credits the al Faruqi portrait as public domain), and clear any page cache.
+
 ## Upgrading to 3.0.26
 
 1. Back up the database.

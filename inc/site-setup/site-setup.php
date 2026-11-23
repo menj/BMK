@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '25';
+const BISMIKA_SETUP_VERSION = '26';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -34,14 +34,15 @@ const BISMIKA_SETUP_ADDED = array(
 	'14' => array( 'featured', 'writers', 'contribute_form', 'contact_pages', 'articles', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
 	'15' => array( 'featured', 'contact_pages', 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
 	'16' => array( 'featured', 'writers', 'contact_pages', 'articles', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
-	'17' => array( 'stored_templates', 'writers', 'contact_pages', 'articles', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
-	'18' => array( 'contact_pages', 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
-	'19' => array( 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
-	'20' => array( 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
-	'21' => array( 'category_base', 'redirects', 'articles', 'writers', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
-	'22' => array( 'articles', 'writers', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
-	'24' => array( 'photos', 'salutations', 'retitles', 'series' ),
-	'23' => array( 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
+	'17' => array( 'stored_templates', 'writers', 'contact_pages', 'articles', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured' ),
+	'18' => array( 'contact_pages', 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured' ),
+	'19' => array( 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured' ),
+	'20' => array( 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured' ),
+	'21' => array( 'category_base', 'redirects', 'articles', 'writers', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured' ),
+	'22' => array( 'articles', 'writers', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured' ),
+	'24' => array( 'photos', 'salutations', 'retitles', 'series', 'featured' ),
+	'25' => array( 'featured' ),
+	'23' => array( 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured' ),
 	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles', 'series' ),
 );
 
