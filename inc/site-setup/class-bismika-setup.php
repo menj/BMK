@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1721,6 +1721,80 @@ class Bismika_Setup {
 		$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $pol->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		clean_post_cache( (int) $pol->ID );
 		self::row( 'Pages', __( 'Privacy Policy', 'bismika' ), 'Added "Sending us a response": what the submission form keeps, where, and for how long' );
+	}
+
+	/**
+	 * 3.0.25: Bible quotations in the theme's own articles move from the
+	 * King James Version to the English Standard Version as printed at The
+	 * Bible Exposed, and each reference in their notes and quotation credits
+	 * links to its verse there (inc/site-setup/bible-esv.php).
+	 *
+	 * inc/data/bible-esv.json lists, for each article, the exact passages to
+	 * replace; each is replaced only where it is found, so an article edited
+	 * since it was published keeps its edits, and the "Further reading"
+	 * lines other articles added keep their place. Run once per article,
+	 * journaled.
+	 */
+	private static function bible_esv() {
+		$file = BISMIKA_DIR . '/inc/data/bible-esv.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['posts'] ) || ! function_exists( 'bismika_bible_link_refs' ) ) {
+			return;
+		}
+		global $wpdb;
+		$done = (array) get_option( 'bismika_bible_esv_applied', array() );
+		self::$journal->record_option( 'bismika_bible_esv_applied' );
+		$changed = array();
+		foreach ( $data['posts'] as $slug => $pairs ) {
+			if ( in_array( $slug, $done, true ) ) {
+				continue;
+			}
+			$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
+			if ( ! $post ) {
+				$id   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$post = $id ? get_post( $id ) : null;
+			}
+			if ( ! $post || 'publish' !== $post->post_status ) {
+				continue; // Not on the site yet: tried again on a later run.
+			}
+			$content = (string) $post->post_content;
+			$raw     = (string) get_post_meta( $post->ID, 'footnotes', true );
+			$notes   = '' !== $raw ? json_decode( $raw, true ) : array();
+			$notes   = is_array( $notes ) ? $notes : array();
+			foreach ( (array) $pairs as $pair ) {
+				if ( ! is_array( $pair ) || 2 !== count( $pair ) ) {
+					continue;
+				}
+				$content = str_replace( (string) $pair[0], (string) $pair[1], $content );
+				foreach ( $notes as $k => $n ) {
+					if ( isset( $n['content'] ) ) {
+						$notes[ $k ]['content'] = str_replace( (string) $pair[0], (string) $pair[1], (string) $n['content'] );
+					}
+				}
+			}
+			$content = bismika_bible_link_cites( $content );
+			foreach ( $notes as $k => $n ) {
+				if ( isset( $n['content'] ) ) {
+					$notes[ $k ]['content'] = bismika_bible_link_refs( (string) $n['content'] );
+				}
+			}
+			$new_notes = $notes ? wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : $raw;
+			if ( $content !== (string) $post->post_content || ( $notes && json_decode( $raw, true ) !== $notes ) ) {
+				self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				if ( $notes && json_decode( $raw, true ) !== $notes ) {
+					self::$journal->record_meta( (int) $post->ID, 'footnotes' );
+					update_post_meta( (int) $post->ID, 'footnotes', wp_slash( $new_notes ) );
+				}
+				clean_post_cache( (int) $post->ID );
+				$changed[] = get_the_title( $post );
+			}
+			$done[] = (string) $slug;
+		}
+		update_option( 'bismika_bible_esv_applied', array_values( array_unique( $done ) ), false );
+		if ( $changed ) {
+			self::row( 'Articles', __( 'Bible quotations', 'bismika' ), 'English Standard Version, each reference linked to its verse at thebible.exposed: ' . implode( '; ', $changed ) );
+		}
 	}
 
 	private static function html_sitemap() {

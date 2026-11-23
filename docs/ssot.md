@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.24. This file records how the theme is built and the decisions
+Version 3.0.25. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -311,7 +311,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "23"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "24"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -326,7 +326,8 @@ categories, tags, tag_case, links, documents, images, image_dupes, captions,
 garbled, bylines, revisions, dates, videos, posts, optimise, abstracts,
 series, featured, alts, privacy, domains, glossary, slugs, articles, writers,
 contribute_form, contact_pages (3.0.20: the Contact page points writers to the
-submission form; the Privacy Policy gains "Sending us a response"),
+submission form; the Privacy Policy gains "Sending us a response"), bible_esv
+(3.0.25: the theme's articles quote the ESV and link their references),
 nav_links, category_base (3.0.23: subject pages without /category/; see
 section 9 on redirects), yoast, staging, newspaper, html_sitemap, redirects. What each does
 is in `docs/upgrading.md`; the 3.0.2 steps are in section 9z.
@@ -1159,6 +1160,18 @@ The Bible Exposed and link each passage to its verse there,
 `genesis`, `1-chronicles`, `2-samuel`; commentary notes at
 `/commentary/<slug>/`). Quotations are checked word for word against the
 site's chapter pages before an article ships.
+
+From 3.0.25 every theme-written article follows this: the four debate
+articles, both Deuteronomy articles, al Faruqi and Mariyah.
+`inc/site-setup/bible-esv.php` holds the linker
+(`bismika_bible_link_refs()` for notes, `bismika_bible_link_cites()` for
+quotation credits): it links "Book c:v[–v]" and the bare references that
+follow one in the same note ("; 20:5", "compare 13:13", "and 6:15–16"),
+skips existing links, and stops at "Qur'an" or "Surah". Site Setup step
+`bible_esv` applies `inc/data/bible-esv.json` (per article, the exact
+KJV passages and their ESV replacements, including the "Further reading"
+line one article placed in another) to posts already on the site, then
+links their references; done slugs are kept in `bismika_bible_esv_applied`.
 
 **Subject pages without /category/** (3.0.23): the site's subject pages are
 /christianity/ and /bible/bible-commentary/ (Rank Math, "Strip Category

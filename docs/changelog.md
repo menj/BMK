@@ -6,7 +6,31 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.24] - New article: Mariyah al-Qibtiyyah - 2026-11-22
+## [3.0.25] - Bible quotations in the ESV, linked to The Bible Exposed - 2026-11-23
+
+### Changed
+
+- **Every article the theme wrote now quotes the English Standard Version
+  as printed at thebible.exposed, and links each Bible reference to its
+  verse there**: "Can God Die?", "Paul, Jesus And Meat Sacrificed To Idols",
+  "Haman In The Qur'an", "Did Abraham Call God \"Father\"?", both
+  Deuteronomy articles, and "al Faruqi on Christian Ethics" (already ESV;
+  now linked). About 160 references, 176 distinct verse links, all checked
+  against the site; every quotation checked word for word against the ESV
+  text there.
+- Where the argument turned on a KJV word, the text follows the ESV:
+  Deuteronomy 22:29 "because he has violated her" (and Lamentations 5:11,
+  "Women are raped in Zion"), Deuteronomy 21:14 "since you have humiliated
+  her", Acts 15:28 "these requirements", 1 Corinthians 8:9 "this right of
+  yours", Isaiah 63:16 "though Abraham does not know us". Headings that
+  quoted the KJV are updated; their anchors are kept.
+- On the live site, Site Setup version 24 (step `bible_esv`) replaces the
+  exact KJV passages listed in `inc/data/bible-esv.json` and links the
+  references in each article's notes and quotation credits. A passage is
+  replaced only where it is found, so later edits to an article stay.
+  Journaled; run once per article.
+
+ - New article: Mariyah al-Qibtiyyah - 2026-11-22
 
 ### Added
 
