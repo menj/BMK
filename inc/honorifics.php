@@ -242,14 +242,56 @@ function bismika_honorifics_render( $html ) {
 	$chars  = implode( '', array_keys( $map ) );
 	$arabic = '\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDF9}\x{FE70}-\x{FEFF}';
 	$parts  = preg_split( '/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	/*
+	 * 3.0.43: how often a salutation shows (Theme Options, Articles,
+	 * bismika_honorific_repeat). In an article's text, by default, only at
+	 * the first mention: ﷺ once, the others once for each person they
+	 * follow ("Jesus ﵇" and "Moses ﵇" each once), God's once each. A
+	 * quotation (blockquote, q) keeps every one, as quoted, and does not
+	 * count. The character stays in the database; only the page leaves the
+	 * repeats out.
+	 */
+	$repeat = 'the_content' === current_filter() && is_singular() ? (string) bismika_opt( 'bismika_honorific_repeat' ) : 'every';
+	$seen   = array();
+	$person = array( "\u{FD47}", "\u{FD4D}", "\u{FD48}", "\u{FD41}", "\u{FD42}" );
+	$head   = false;
+	$quote  = 0; // a quotation (a hadith, a report) keeps its wording: every salutation shows, and none counts for the article's own text
 	foreach ( $parts as $i => $part ) {
-		if ( 1 === $i % 2 || ! preg_match( '/[' . $chars . ']/u', $part ) ) {
+		if ( 1 === $i % 2 ) {
+			if ( 'section' === $repeat && preg_match( '/^<h2\b/i', $part ) ) {
+				$seen = array();
+			}
+			if ( preg_match( '/^<(\/?)(?:blockquote|q)\b/i', $part, $q ) ) {
+				$quote = '/' === $q[1] ? max( 0, $quote - 1 ) : $quote + 1;
+			}
+			if ( preg_match( '/^<(\/?)h[1-6]\b/i', $part, $h ) ) {
+				$head = '' === $h[1];
+			}
 			continue;
 		}
-		$parts[ $i ] = (string) preg_replace_callback( '/(?<![' . $arabic . '])(?<![' . $arabic . '][\s\x{00A0}])([' . $chars . '])(?![\s\x{00A0}]?[' . $arabic . '])/u', static function ( $m ) use ( $map ) {
-			list( $slug, $label ) = $map[ $m[1] ];
-			return '<span class="bismika-honorific bismika-honorific--' . esc_attr( $slug ) . '" role="img" aria-label="' . esc_attr( $label ) . '"><span class="bismika-honorific__text" aria-hidden="true">' . $m[1] . '</span></span>';
-		}, $part );
+		if ( $head ) {
+			continue; // headings were cleared by bismika_honorifics_strip_headings()
+		}
+		if ( ! preg_match( '/[' . $chars . ']/u', $part ) ) {
+			continue;
+		}
+		$parts[ $i ] = (string) preg_replace_callback( '/(?<![' . $arabic . '])(?<![' . $arabic . '][\s\x{00A0}])([\s\x{00A0}]*)(\([\s\x{00A0}]*)?([' . $chars . '])((?(2)[\s\x{00A0}]*\)|))(?![\s\x{00A0}]?[' . $arabic . '])/u', static function ( $m ) use ( $map, $repeat, &$seen, $person, $part, $quote ) {
+			$char = $m[3][0];
+			if ( 'every' !== $repeat && 0 === $quote ) {
+				$key = $char;
+				if ( in_array( $char, $person, true ) ) {
+					$before = substr( $part, 0, $m[0][1] );
+					$key   .= preg_match( '/([\p{Lu}][\p{L}’\'-]*)[^\p{L}]*$/u', $before, $n ) ? '|' . $n[1] : '';
+				}
+				/* A repeat is left out with the space before it, and its brackets: "the Prophet's (ﷺ)" reads "the Prophet's". */
+				if ( isset( $seen[ $key ] ) ) {
+					return '';
+				}
+				$seen[ $key ] = true;
+			}
+			list( $slug, $label ) = $map[ $char ];
+			return $m[1][0] . ( isset( $m[2] ) && -1 !== $m[2][1] ? $m[2][0] : '' ) . '<span class="bismika-honorific bismika-honorific--' . esc_attr( $slug ) . '" role="img" aria-label="' . esc_attr( $label ) . '"><span class="bismika-honorific__text" aria-hidden="true">' . $char . '</span></span>' . ( isset( $m[4] ) && -1 !== $m[4][1] ? $m[4][0] : '' );
+		}, $part, -1, $count, PREG_OFFSET_CAPTURE );
 	}
 	$html = implode( '', $parts );
 	foreach ( $kept as $k => $chunk ) {
@@ -260,10 +302,102 @@ function bismika_honorifics_render( $html ) {
 add_filter( 'the_content', 'bismika_honorifics_render', 10 );
 add_filter( 'the_excerpt', 'bismika_honorifics_render', 20 );
 add_filter( 'comment_text', 'bismika_honorifics_render', 20 );
-foreach ( array( 'core/post-title', 'core/post-excerpt', 'core/heading' ) as $bismika_block ) {
+foreach ( array( 'core/post-excerpt' ) as $bismika_block ) {
 	add_filter( 'render_block_' . $bismika_block, 'bismika_honorifics_render', 20 );
 }
 unset( $bismika_block );
+
+/*
+ * 3.0.43: salutations stay in the running text and never stand in a
+ * heading or a title. Headings in an article, the article title (on its
+ * page, in cards and lists), the table of contents, the ids of headings,
+ * the document title, the meta and social descriptions and the structured
+ * data all read "The Death of Muhammad: ..." and "How Did Prophet Muhammad
+ * Die?". A search result, a link to a heading and a contents entry then
+ * carry no stray character, and a heading is not crowded with a picture.
+ * The database keeps the character.
+ */
+
+/** A text or HTML with its salutations taken out, each with the space before it and its brackets. */
+function bismika_honorifics_strip( $text ) {
+	$text = (string) $text;
+	$map  = bismika_honorifics();
+	if ( '' === $text || ! preg_match( '/[' . implode( '', array_keys( $map ) ) . ']|bismika-honorific/u', $text ) ) {
+		return $text;
+	}
+	/* Already drawn as a picture. */
+	$text   = (string) preg_replace( '~[\s\x{00A0}]*(\([\s\x{00A0}]*)?<span class="bismika-honorific\b[^"]*"[^>]*><span class="bismika-honorific__text"[^>]*>[^<]*</span></span>((?(1)[\s\x{00A0}]*\)|))~u', '', $text );
+	$chars  = implode( '', array_keys( $map ) );
+	$arabic = '\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDF9}\x{FE70}-\x{FEFF}';
+	$text   = (string) preg_replace( '/(?<![' . $arabic . '])(?<![' . $arabic . '][\s\x{00A0}])[\s\x{00A0}]*(\([\s\x{00A0}]*)?[' . $chars . ']((?(1)[\s\x{00A0}]*\)|))(?![\s\x{00A0}]?[' . $arabic . '])/u', '', $text );
+	/* Encoded in an id or address. */
+	$text   = (string) preg_replace( '/-?%ef%b7%b[ab]|-?%ef%b7%b[e-f]|-?%ef%b5%8[1-8de]/i', '', $text );
+	return $text;
+}
+
+/** Headings in an article, with their ids, carry no salutation. */
+function bismika_honorifics_strip_headings( $html ) {
+	if ( ! preg_match( '/<h[1-6]\b/i', (string) $html ) ) {
+		return $html;
+	}
+	return (string) preg_replace_callback( '~(<(h[1-6])\b)([^>]*)(>)(.*?)(</\2>)~is', static function ( $m ) {
+		$attrs = preg_replace_callback( '~\bid=(["\'])(.*?)\1~i', static function ( $a ) {
+			return 'id=' . $a[1] . preg_replace( '/-{2,}/', '-', bismika_honorifics_strip( $a[2] ) ) . $a[1];
+		}, $m[3] );
+		return $m[1] . $attrs . $m[4] . bismika_honorifics_strip( $m[5] ) . $m[6];
+	}, (string) $html );
+}
+add_filter( 'the_content', 'bismika_honorifics_strip_headings', 11 ); // after the blocks are drawn and the text's salutations (10)
+
+foreach ( array( 'core/heading', 'core/post-title' ) as $bismika_block ) {
+	add_filter( 'render_block_' . $bismika_block, 'bismika_honorifics_strip_headings', 30 );
+}
+unset( $bismika_block );
+
+/* Titles wherever the front end prints them: menus, breadcrumbs, lists. */
+add_filter( 'the_title', static function ( $title ) {
+	return is_admin() ? $title : bismika_honorifics_strip( $title );
+}, 20 );
+add_filter( 'single_post_title', 'bismika_honorifics_strip', 20 );
+add_filter( 'pre_get_document_title', 'bismika_honorifics_strip', 99 );
+add_filter( 'document_title_parts', static function ( $parts ) {
+	return array_map( 'bismika_honorifics_strip', (array) $parts );
+}, 99 );
+
+/* Rank Math: the title, the descriptions, the social cards and the structured data. */
+foreach ( array( 'rank_math/frontend/title', 'rank_math/frontend/description', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/twitter_title', 'rank_math/opengraph/twitter/twitter_description', 'rank_math/frontend/breadcrumb/items' ) as $bismika_hook ) {
+	add_filter( $bismika_hook, static function ( $value ) {
+		if ( is_array( $value ) ) {
+			array_walk_recursive( $value, static function ( &$v ) {
+				$v = is_string( $v ) ? bismika_honorifics_strip( $v ) : $v;
+			} );
+			return $value;
+		}
+		return bismika_honorifics_strip( $value );
+	}, 99 );
+}
+unset( $bismika_hook );
+add_filter( 'rank_math/json_ld', static function ( $data ) {
+	array_walk_recursive( $data, static function ( &$v, $k ) {
+		if ( is_string( $v ) && in_array( $k, array( 'headline', 'name', 'description', 'alternativeHeadline' ), true ) ) {
+			$v = bismika_honorifics_strip( $v );
+		}
+	} );
+	return $data;
+}, 99 );
+
+/* The table of contents: its entries and the ids it gives headings. */
+add_filter( 'wp_toc_items', static function ( $items ) {
+	foreach ( (array) $items as $i => $item ) {
+		if ( isset( $item['text'] ) ) {
+			$items[ $i ]['text'] = trim( bismika_honorifics_strip( $item['text'] ) );
+		}
+	}
+	return $items;
+}, 20 );
+add_filter( 'wp_toc_heading_id', static function ( $slug ) {
+	return trim( (string) preg_replace( '/-{2,}/', '-', bismika_honorifics_strip( $slug ) ), '-' );
+}, 20 );
 
 /* The styles, on every front-end page: articles, cards and lists all carry titles. */
 add_action( 'wp_enqueue_scripts', static function () {

@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.41. This file records how the theme is built and the decisions
+Version 3.0.44. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -84,7 +84,8 @@ BMK/
     feed-redirector.php  feeds off, robots.txt
     arabic-fonts.php   Qur'an and hadith blocks and shortcodes
     shortcodes.php     pullquote, polemical, bismika_ad
-    glossary-linker.php  opt-in linking of glossary terms in articles
+    glossary-linker.php  opt-in linking of glossary terms in articles: text only, never in a tag's
+                       attributes, a link, a heading, code or a script (3.0.42)
     ads.php            AdSense slots (section 7)
     schema.php         schema.org graph, merged into Rank Math's (sections 9f, 9h)
     head.php           analytics, head code, canonical, meta description, Open Graph
@@ -548,6 +549,29 @@ Arabic (SIL OFL 1.1) at 240 px on one shared band, so all ten share a
 baseline; the CSS paints them in `currentColor` (every colour scheme and
 the dark theme) and falls back to the character in Noto Naskh where masks
 are unsupported and in print.
+
+**How often** (3.0.43, option `bismika_honorific_repeat`, Theme Options,
+Articles, Reading; default `first`). In an article's own text (the_content
+on a singular page) a salutation shows at its first mention and its repeats
+are left out of the page, each with the space before it and its brackets
+("the Prophet's (ﷺ)" reads "the Prophet's"). ﷺ and God's ligatures count
+once each; ﵇, ﵍, ﵈, ﵁ and ﵂ count once per person, keyed by the
+capitalised word before them ("Jesus ﵇" and "Moses ﵇" each once).
+A quotation (`blockquote`, `q`: a hadith, a report) keeps every one as
+quoted, and its salutations do not count for the article's own text.
+`section` starts the count again at every h2; `every` shows them all.
+Excerpts and comments show them all. The database is not changed.
+
+**Never in headings or titles** (3.0.43, whatever the setting).
+`bismika_honorifics_strip()` takes a salutation out with the space before
+it and its brackets, and the ligature's percent-encoding out of an id. It
+runs on the article's headings and their ids (`render_block_core/heading`,
+`render_block_core/post-title`, the_content 11), on `the_title` on the
+front end, the document title, Rank Math's title, description, Open Graph
+and Twitter fields, breadcrumbs and the JSON-LD headline, name and
+description, and on WP TOC's entries (`wp_toc_items`) and heading ids
+(`wp_toc_heading_id`). Search results, contents entries and links to a
+heading carry no stray character.
 
 **Titles (3.0.26)**: step `retitles` (after `salutations`) reads
 `inc/data/retitles.json` (slug => from, to; 21 entries, the owner's
@@ -1161,7 +1185,16 @@ Footnotes: mixed markers collapse, stray markers are removed.
 
 `inc/login.php` + `assets/css/login.css`: login_enqueue_scripts with the
 scheme's colours as variables, `login_headerurl` = home,
-`login_headertext` = site name, no language switcher.
+`login_headertext` = site name, no language switcher. 3.0.44: from 900
+pixels a panel (`--bm-panel`, 42vw, 320 to 620 pixels) drawn as the
+masthead is: the 14-pixel accent strip, the tiled band (`bg-site.avif` at
+140 pixels), the header seal (`BISMIKA_LOGO_URL`), the name in Bell MT
+bold and the tagline in Bell MT, both navy; the form on ivory beside
+it under a heading `login_message` writes for each screen (Sign in, Reset
+your password, Choose a new password, Register), with square-cut fields, a
+full-width button and the links beneath. Below 900 pixels the panel is a
+band across the top, as the masthead is. The interim login (a session timing out in
+the editor) keeps the plain form.
 
 No founding years on the site: home patterns, guide head and guide
 excerpts (filter in start-here.php), copyright (theme_mod filter).
@@ -1390,7 +1423,7 @@ button. Each button is an `<a data-bismika-gps>` to
 `news.google.com/swg/js/v1/publisher.js` with
 `preferred-sources-control="manual"` on the first pointerenter, touchstart or
 focus, never on page load; once ready, a click calls
-`ps.addPreferredSource()`. The share bar (`[bismika_share]`, inc/article.php) ends with
+`ps.addPreferredSource()`. The share bar (`[bismika_share]`, inc/article.php; X, Facebook and WhatsApp drawn with the owner's Minimalist Social Icons Pack through `bismika_brand_icon()` since 3.0.44, copy link, email and print as line icons) ends with
 `bismika_gps_chip()` on posts (3.0.18): Google's G and "Google", the full
 invitation in `aria-label` and `title`. Every button carries `bismika_gps_g()` (3.0.19): Google's G as inline SVG
 in its own colours on a white disc. The panel follows `.bismika-prose`

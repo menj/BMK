@@ -50,54 +50,54 @@ function bismika_glossary_link_terms( $content ) {
 		return $content;
 	}
 
-	// Tokenise content so we can skip text inside <a> and <h1-6>.
-	$tokens = preg_split(
-		'/(<\/?(?:a|h[1-6])\b[^>]*>)/i',
-		$content,
-		-1,
-		PREG_SPLIT_DELIM_CAPTURE
-	);
-
-	$skip_depth = 0;
-	$linked     = [];
+	/*
+	 * 3.0.42: every tag is its own token, so a term is only ever looked for
+	 * in text, never inside an attribute (an image's alt text, an abbr's
+	 * title), and never inside a link, a heading, code or a script. Within
+	 * a run of text the earliest match is linked first and the search goes
+	 * on after the new link, so one term is never linked inside another.
+	 */
+	$tokens = preg_split( '/(<!--.*?-->|<[^>]+>)/s', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$skip   = 0;
+	$linked = [];
+	$todo   = count( $terms );
 
 	foreach ( $tokens as $i => $token ) {
 		if ( '' === $token ) {
 			continue;
 		}
-
-		if ( preg_match( '/^<(\/?)(a|h[1-6])\b/i', $token, $m ) ) {
-			if ( '/' === $m[1] ) {
-				$skip_depth = max( 0, $skip_depth - 1 );
-			} else {
-				$skip_depth++;
+		if ( '<' === $token[0] ) {
+			if ( preg_match( '/^<(\/?)(a|h[1-6]|script|style|code|pre|button|label|textarea|select)\b/i', $token, $m ) ) {
+				$skip = '/' === $m[1] ? max( 0, $skip - 1 ) : $skip + 1;
 			}
 			continue;
 		}
-
-		if ( $skip_depth > 0 ) {
+		if ( $skip > 0 || $todo <= 0 || ! preg_match( '/[\p{L}]/u', $token ) ) {
 			continue;
 		}
-
-		foreach ( $terms as $key => $term ) {
-			if ( isset( $linked[ $key ] ) ) {
-				continue;
+		$out = '';
+		$pos = 0;
+		while ( $todo > 0 ) {
+			$best = null;
+			foreach ( $terms as $key => $term ) {
+				if ( isset( $linked[ $key ] ) ) {
+					continue;
+				}
+				$re = '/(?<![\p{L}\p{N}_])' . preg_quote( $term['title'], '/' ) . '(?![\p{L}\p{N}_])/u';
+				if ( preg_match( $re, $token, $hit, PREG_OFFSET_CAPTURE, $pos ) && ( null === $best || $hit[0][1] < $best[1] ) ) {
+					$best = array( $key, $hit[0][1], $hit[0][0] ); // longest first, so a tie keeps the longer term
+				}
 			}
-			$pattern = '/\b' . preg_quote( $term['title'], '/' ) . '\b/u';
-			$count   = 0;
-			$new     = preg_replace(
-				$pattern,
-				'<a class="bismika-glossary-link" href="' . esc_url( $term['url'] ) . '">$0</a>',
-				$token,
-				1,
-				$count
-			);
-			if ( $count > 0 && null !== $new ) {
-				$tokens[ $i ] = $new;
-				$linked[ $key ] = true;
-				$token          = $new; // continue scanning the same chunk for other terms
+			if ( null === $best ) {
+				break;
 			}
+			list( $key, $at, $word ) = $best;
+			$out           .= substr( $token, $pos, $at - $pos ) . '<a class="bismika-glossary-link" href="' . esc_url( $terms[ $key ]['url'] ) . '">' . $word . '</a>';
+			$pos            = $at + strlen( $word );
+			$linked[ $key ] = true;
+			$todo--;
 		}
+		$tokens[ $i ] = $out . substr( $token, $pos );
 	}
 
 	return implode( '', $tokens );

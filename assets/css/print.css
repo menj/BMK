@@ -203,7 +203,25 @@ a { color: inherit !important; text-decoration: none !important; }
 
 .bismika-prose .bismika-dropcap__letter,
 .bismika-prose p.bismika-dropcap::first-letter { color: #111 !important; }
-.bismika-prose .bismika-dropcap__letter { font-size: 3.3em !important; line-height: .85 !important; }
+/*
+ * 3.0.43: on paper the large first letter is a plain initial, two lines
+ * deep, in the text's colour. The star or diamond frame is left out: in
+ * two columns its floated box was carried into the next column or over
+ * the heading above, with the letter falling out of it.
+ */
+.bismika-prose .bismika-dropcap__letter {
+	display: block !important;
+	float: left !important;
+	width: auto !important;
+	height: auto !important;
+	margin: .06em .1em 0 0 !important;
+	padding: 0 !important;
+	font-size: 2.9em !important;
+	line-height: .82 !important;
+}
+.bismika-prose .bismika-dropcap__letter::before,
+.bismika-prose .bismika-dropcap__letter::after { display: none !important; content: none !important; }
+.bismika-prose p.bismika-dropcap:not(.has-letter)::first-letter { float: left; margin: .06em .1em 0 0; font-size: 2.9em; line-height: .82; }
 
 .bismika-prose ul, .bismika-prose ol { margin: 0 0 .6em !important; padding-left: 1.2em !important; text-align: left; }
 .bismika-prose li { margin: 0 0 .2em !important; }

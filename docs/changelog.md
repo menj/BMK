@@ -6,6 +6,90 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.44] - Sign-in screen, share icons, print initial, kinayah - 2026-11-23
+
+### Changed
+
+- **The sign-in screen is redrawn.** It was a small card floating on the
+  patterned site background, with pale pill-shaped fields and loose links.
+  On a wide screen it is now two halves: a panel drawn as the site's
+  masthead is, with the same blue strip, tiled band, header seal, name and
+  tagline in Bell MT, and the form on ivory beside it under a heading (Sign in, Reset your password, Choose a new password, Register),
+  with square-cut fields, a full-width button and the links beneath. On a
+  phone the panel is a band across the top. The colours follow the active
+  scheme.
+- **The share bar uses the owner's icons.** X, Facebook and WhatsApp are
+  drawn with the Minimalist Social Icons Pack already in
+  `assets/images/social/`, as the footer is; the pack has no mark for copy
+  link, email or print, which keep their line icons.
+- **Kinayah in "The Death of Muhammad (P)"** (batch 5). The paragraph that
+  named the figure now quotes Ibn Hajar's commentary on al-Bukhari 4428
+  (*Fath al-Bari* 8:131) for the lexicographers' gloss of *al-abhar*, and
+  'Abd al-Qahir al-Jurjani's definition of *kinayah* (*Dala'il al-I'jaz*,
+  ed. Shakir, 1:66, §58) with his own examples, both in Arabic with a
+  translation and both from shamela.ws; it then applies the definition
+  and says plainly that neither commentator calls this hadith *kinayah*.
+  2 notes added (now 64). The batch lands only on a site that has not yet
+  taken batch 5.
+
+### Fixed
+
+- **The large first letter in print.** In two columns the star or diamond
+  frame floated into the next column or over the heading above, with the
+  letter falling out of it. On paper it is now a plain initial, two lines
+  deep, in the text's colour.
+- **The Opinions card on the home page.** Pointing at "More opinions",
+  "Read the article", the section pill or "Read on" drew the gold rule
+  under the title and lit the Read button, because the whole card
+  answered the pointer. The title now answers the picture and its own
+  link only.
+
+## [3.0.43] - Salutations at the first mention - 2026-11-23
+
+### Changed
+
+- **A salutation shows at the first mention, not at every mention.** Since
+  3.0.26 every "(P)" in the archive has been the ligature ﷺ, drawn as a
+  picture, so an article that names the Prophet in every sentence showed
+  it three or four times a paragraph. In an article's text ﷺ now shows the
+  first time, the salutations for other prophets and the Companions the
+  first time each person is named, and God's ligatures once each. A
+  repeat leaves the page with the space before it and its brackets, so
+  "the Prophet's (ﷺ) suffering" reads "the Prophet's suffering". The new
+  setting `bismika_honorific_repeat` (Theme Options, Articles, Reading:
+  "Salutations after names") offers first mention in the article, first
+  mention in each section, or every mention. A quotation (a hadith, a
+  report in a blockquote) keeps every salutation as quoted, and those do
+  not count for the article's own text. Excerpts and comments keep every
+  one.
+- **No salutation in a heading or a title.** Whatever the setting,
+  headings in an article, the article title (on its page, in cards, menus
+  and breadcrumbs), the table of contents and the ids of headings carry
+  none, nor do the page title, the meta description, the Open Graph and
+  Twitter fields and the structured data. Before, "The Death of Muhammad
+  ﷺ" went into search results and social cards, the contents listed
+  "How Did Prophet Muḥammad ﷺ Die?", and heading links read
+  `#how-did-prophet-muhammad-%ef%b7%ba-die`. Links to those old heading
+  addresses now land at the top of the article. The text in the database is not changed, so the
+  setting can be switched back at any time.
+
+## [3.0.42] - Glossary auto-linking reads text only - 2026-11-23
+
+### Fixed
+
+- **Glossary auto-linking no longer writes links into tags.** The linker
+  (`inc/glossary-linker.php`, option `bismika_glossary_autolink`, off by
+  default and off on the live site) split the article only at links and
+  headings, so a term was also found inside the attributes of any other
+  tag: `<img alt="The Trinity window">` became broken markup with a link
+  inside the alt text, and the same for an `<abbr title>`. Every tag is now
+  its own token and only text is searched; links, headings, code, pre,
+  scripts, buttons and form fields are skipped. Within a run of text the
+  earliest match is linked first and the search continues after the new
+  link, so one term is never linked inside another. Word edges are
+  Unicode-aware, so terms that begin or end with an accented letter
+  (Tawḥīd, Injīl, ʿĪsā ibn Maryam) match as whole words.
+
 ## [3.0.41] - Two articles out of a stray list; Contents rail without a scrollbar - 2026-11-23
 
 ### Fixed
