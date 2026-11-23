@@ -16,10 +16,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
-- **DONATE broke into "DONAT / E" on phones.** Masthead button labels
-  never wrap (`white-space: nowrap`, `assets/css/base.css`), the button row
-  never wraps, and below 400px the menu button shows its icon without the
-  word "Menu" and DONATE's padding tightens, so the row fits at 320px.
+- **DONATE broke into "DONAT / E" on phones.** On phones DONATE,
+  CONTRIBUTE and CONTACT are three equal 36px icon buttons in the menu bar
+  (their names stay for screen readers); elsewhere button labels never
+  wrap (`white-space: nowrap`, `assets/css/base.css`).
+- **Icons stayed tilted after a tap.** A tap leaves `:hover` on, which kept
+  the button raised and its icon turned -8°. Under `@media (hover: none)`
+  the masthead and footer buttons neither lift nor tilt.
 - **The search button stood bare beside three filled buttons.** On phones
   it is a 36px box with an accent outline, the height of its neighbours.
 - **The breadcrumb repeated the title.** On phones the current page is left
@@ -42,9 +45,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **The back-to-top arrow was white on the white dome**: `.bismika-footer a`
   outweighed `.bismika-totop`. The arrow is navy.
 - **The footer's buttons wrapped onto two rows on phones**, leaving the
-  dome off to one side. CONTRIBUTE and CONTACT show as icons there, as in
-  the masthead, so the three buttons and the dome share one row; the
-  copyright line wraps in balanced lines.
+  dome off to one side. On phones the three are 38px round icon buttons,
+  as in the masthead, and the dome is the same 38px square, so all four
+  share one centred row; the copyright line wraps in balanced lines.
 - **"Muslim Responses To Anti-Islam Polemics"** in the About text and the
   copyright line, against "to" in the tagline. The defaults read "to", and
   `bismika_site_name_case()` corrects saved text as it is read.

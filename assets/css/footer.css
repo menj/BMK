@@ -150,14 +150,15 @@
 .bismika-footer__action .bismika-icon { transition: transform .15s ease; }
 .bismika-footer__action:hover .bismika-icon { transform: translateX(2px) rotate(-8deg); }
 @media (max-width: 699px) {
-	.bismika-footer__actions { flex-wrap: nowrap; justify-content: center; gap: 8px; }
-	.bismika-footer__action { height: 34px; padding: 0 13px; font-size: 11px; }
-	/* As in the masthead (3.0.30): CONTRIBUTE and CONTACT as icons beside
-	   DONATE, so the buttons and the dome sit on one row. */
-	.bismika-footer__action--contribute,
-	.bismika-footer__action--contact { width: 34px; padding: 0; justify-content: center; font-size: 0; letter-spacing: 0; }
-	.bismika-footer__action--contribute .bismika-icon,
-	.bismika-footer__action--contact .bismika-icon { width: 17px; height: 17px; }
+	.bismika-footer__actions { flex-wrap: nowrap; justify-content: center; align-items: center; gap: 10px; }
+	/* As in the masthead (3.0.30): three equal round icon buttons beside the
+	   dome; the names stay in the markup for screen readers. */
+	.bismika-footer__action { width: 38px; height: 38px; padding: 0; justify-content: center; gap: 0; font-size: 0; letter-spacing: 0; }
+	.bismika-footer__action .bismika-icon { width: 18px; height: 18px; }
+}
+@media (hover: none) {
+	.bismika-footer__action:hover,
+	.bismika-footer__action:hover .bismika-icon { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bismika-footer__action, .bismika-footer__action .bismika-icon { transition: none; transform: none !important; } }
 

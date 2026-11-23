@@ -305,6 +305,12 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	transform: translateY(0);
 }
 .bismika-action .wp-block-button__link:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+/* Touch screens (3.0.30): a tap leaves :hover on, which kept the button
+   raised and its icon tilted. No lift or tilt there. */
+@media (hover: none) {
+	.bismika-action .wp-block-button__link:hover,
+	.bismika-action .wp-block-button__link:hover .bismika-icon { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
 	.bismika-action .wp-block-button__link,
 	.bismika-action .bismika-icon { transition: none; }
