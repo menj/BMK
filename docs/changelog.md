@@ -32,13 +32,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
     *watīn* and *abhar* are explained from Ibn al-Athir and al-Firuzabadi,
     and the Prophet's words as the idiom for the approach of death.
   - The appendix on the poisons available in 7th-century Arabia is kept and
-    rewritten: colocynth, arsenic, hemlock, lead and mercury, each with a
-    clinical source (StatPearls, the UK Health Security Agency, case reports
-    in the *Journal of Medical Case Reports* and the *Saudi Medical
-    Journal*). It now allows what arsenic can do weeks after a dose, and
-    reads the reports of a harm that stayed with him (al-Bukhari 2617 and
-    4428) with the Companions; the one outcome no candidate offers is a
-    single dose, years of silence and a sudden death.
+    rewritten from books and journal articles: Wexler, *Toxicology in
+    Antiquity* (2019); Levey's edition of Ibn Wahshiyya's *Book on Poisons*
+    (1966); Nriagu, *Lead and Lead Poisoning in Antiquity* (1983); and
+    reviews and case series in *Gut*, the *Postgraduate Medical Journal*,
+    *QJM*, *Food and Chemical Toxicology*, the *Journal of
+    Ethnopharmacology*, *Critical Reviews in Toxicology*, *Clinical
+    Toxicology* and others. It covers colocynth, arsenic (including the harm
+    that comes weeks after a dose), hemlock, lead and mercury.
+  - A new appendix section on the death cap (*Amanita phalloides*), the
+    poison known for a delay, with the Leongatha case of 2023: a silent
+    phase of hours, a false recovery of days, death or recovery within
+    weeks, and no native range near the Hijaz. The one outcome no candidate
+    offers is a single dose, years of silence and a sudden death.
   - Bible quotations are in the ESV, one wording each, linked to their
     verses on thebible.exposed; Bible references and titles of works are in
     the notes, which follow the house style.
