@@ -62,6 +62,9 @@
 		align-items: start;
 	}
 	.bismika-reading.has-rail > .bismika-prose { grid-column: 2; grid-row: 1; margin-block-start: 36px !important; }
+	/* 3.0.32: beside the contents, the text runs to the right edge, level with the bar above it (bismika_rail_fill). */
+	.bismika-reading.has-rail.is-fill { grid-template-columns: var(--bm-rail) minmax(0, 1fr); }
+	.bismika-reading.has-rail.is-fill > .bismika-prose { max-width: none; }
 	.bismika-reading.has-rail .bismika-prose .wp-toc { display: none; }
 	.bismika-rail {
 		display: block;

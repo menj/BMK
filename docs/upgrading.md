@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.32
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
 ## Upgrading to 3.0.31
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 28 gives "Mariyah al-Qibtiyyah" its featured photograph), and clear any page cache.

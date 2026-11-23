@@ -90,7 +90,7 @@ add_filter( 'render_block_core/post-content', static function ( $html, $block ) 
 		$copy = preg_replace( '#\b(id|aria-labelledby|aria-controls)="([^"]+)"#i', '$1="$2-rail"', $copy );
 		$rail = '<aside class="bismika-rail" aria-label="' . esc_attr__( 'Contents', 'bismika' ) . '">' . $copy . '</aside>';
 	}
-	$mod = $rail ? ' has-rail' : '';
+	$mod = $rail ? ' has-rail' . ( bismika_opt( 'bismika_rail_fill' ) ? ' is-fill' : '' ) : '';
 	return '<div class="bismika-reading' . $mod . '">' . $rail . $html . '</div>';
 }, 20, 2 );
 
