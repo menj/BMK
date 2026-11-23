@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.39. This file records how the theme is built and the decisions
+Version 3.0.40. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -35,7 +35,7 @@ same release.
 | "Write to the Editor" goes to the Contact page | `bismika_contact_url()` |
 | No author avatar on the article page; metadata bar with clear spacing | `patterns/article-head.php`, `single.css` |
 | No empty or underused space: grids stretch cards to equal height, mobile hides extras | `home.css` |
-| Footnotes: new articles use WordPress's own Footnotes block; older articles keep their plugin markup, which the theme styles | `single.css` (Footnotes section) |
+| Footnotes: every article's notes look the same. New articles use WordPress's own Footnotes block; it, the theme's `{{note}}` notes and the older "[1]" reference paragraphs all reach the page as one section `.bismika-notes` (3.0.40) | `inc/footnotes/notes-unify.php`, `single.css` (list of notes) |
 | No 301 redirects for renamed pages | Site Setup renames and moves on |
 | Words and passages in Arabic, Hebrew and Greek are text, never pictures. One exception, the owner's decision of 23 November 2026: the honorific ligatures (ﷺ and the rest) show as WebP pictures over the text character (section 9y) | `inc/images/images.php`, `assets/css/scripts.css`, `inc/honorifics.php` |
 | One schema.org graph per page, merged into Rank Math's when Rank Math prints | `inc/schema.php` |
@@ -108,7 +108,7 @@ BMK/
     compat/absorbed.php  the separate plugins the theme replaces: detection, take-over, notices
     consent/           cookie consent: the shared consent interface and the reader's bar (3.0.2)
     contact/           contact form and Messages
-    footnotes/         footnotes
+    footnotes/         footnotes; notes-unify.php puts every form of notes in one markup (3.0.40)
     images/            WebP and AVIF, pictures of words as text (section 9e)
     languages/         translations told to search engines, hreflang (3.0.2)
     notices/           branded error and maintenance pages, drop-ins
@@ -1062,6 +1062,20 @@ writer's Person. Editor panel, classic meta box, list column.
 links and a Notes list before Further reading; `{{ref:N}}`,
 `<!--startnum=N-->`, per-article `footnote_style`.
 
+**One form of notes** (`inc/footnotes/notes-unify.php`, 3.0.40). The
+Footnotes block (`render_block_core/footnotes`) and the older articles'
+bold "Notes", "References", "Footnotes", "Endnotes" or "Sources" line
+followed by "[1] ..." paragraphs (the_content, priority 13) are rewritten
+into the markup `footnotes.php` writes: `section.bismika-notes`, its
+`h2.bismika-notes__title no-toc` (Theme Options heading), an
+`ol.footnotes.bismika-notes__list`, the round `a.bismika-fn-back`, and
+numbers `sup.bismika-fn > a.bismika-fn-ref[data-note]` with the preview.
+A "[n]" in the text becomes a number only when a note n exists.
+`footnotes.css` and `footnotes.js` load on every singular page. The list
+is drawn once, in `single.css`: rule with the gold star, the heading set
+like the article's h2, figures in the accent colour, two columns from 6
+notes at 900 pixels and up.
+
 **Tags.** `bismika_tag_name()`: lowercase, underscores to spaces, except
 writers' names, which keep their capitals: `inc/data/author-tags.json`
 plus every Writer name (option `bismika_author_tags`, saved by step
@@ -1069,7 +1083,23 @@ plus every Writer name (option `bismika_author_tags`, saved by step
 
 **Drop cap.** `bismika_dropcap()` marks the first paragraph of prose with
 `bismika-dropcap`; notes in italics or bold, NB/Note/Editor/Update lines
-and lines under twelve words are passed over.
+and lines under six words are passed over. 3.0.40: the letter opens the
+article or nowhere. Once the opening has had its prose (a paragraph that
+is not a note, or a list), the search stops at the next heading outside
+boxes, so a short opening never sends the letter down past "Response".
+
+**Closing mark placement** (`inc/closing-mark.php`, 3.0.40). The mark
+follows the last words of the article proper: the end of the last
+paragraph, or of the last item of a list or last line of a quotation that
+ends the article, or a closing run of text that stands outside any
+paragraph in older articles. It stops before the notes and before the
+matter after the article (`bismika_mark_back_matter_at()`): a heading, or a
+paragraph that is one bold line, reading Appendix, Annex, Further reading,
+Frequently asked or FAQ (with anything after), or Bibliography, Works
+cited, References, Sources, Notes, Endnotes, Footnotes, About the author,
+Acknowledgements or Read more (alone). A paragraph match never runs past
+the next block tag, so an unclosed `<p>` no longer hides the last
+paragraph. Tables, figures, code and asides are passed over as before.
 
 ## 9t. Old staging copies (3.0.1)
 

@@ -6,6 +6,48 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.40] - One design for notes; drop cap and closing mark where they belong - 2026-11-23
+
+### Fixed
+
+- **Notes look the same in every article.** The archive carried four forms:
+  the theme's `{{note}}` notes (194 articles), WordPress's Footnotes block
+  (26), older articles with a bold "References" or "Notes" line and "[1]"
+  paragraphs (about 30), and the old plugins' lists. Each had its own
+  styling, and the block had a different heading, indent, spacing and back
+  link. `inc/footnotes/notes-unify.php` now gives the block and the "[1]"
+  paragraphs the theme's markup (`section.bismika-notes`), turns each "[1]"
+  in the text into a linked number with its preview, and `single.css` draws
+  the list once for all of them. The block-only rules in `article.css` and
+  the list rules in `footnotes.css` are gone.
+- **Drop cap on the opening only.** A short first paragraph used to send
+  the large letter down to the first long paragraph, past a "Response"
+  heading. The search now stops at the first heading after the opening's
+  prose, and a line of 6 words or more qualifies (12 before).
+- **Closing mark at the end of the article proper.** It used to take the
+  last plain paragraph before the notes, so an article ending in a list or
+  a quotation got the mark mid-text, and one with an Appendix got it at the
+  end of the appendix. It now follows the last words, inside a closing list
+  item or quotation, or after a closing run of bare text in older
+  articles, and stops before an Appendix, Further reading, FAQ,
+  Bibliography, References, Acknowledgements or the notes. An unclosed
+  `<p>` no longer hides the last paragraph. Checked against all 373 live
+  articles: apart from 2 with broken lists in their stored HTML, what
+  follows the mark is back matter, the citation box or the author's note.
+- **Old picture names in revised articles.** Batch 4 of the revisions wrote
+  "The Death of Muhammad (P)" back with `thoracic-aorta.png` and
+  `abdominal-aorta.png`, names step `images` had already retired, so both
+  figures were broken. Step `revisions` now passes its text through the
+  image map, and Site Setup version 32 runs step `images` once more.
+
+### Changed
+
+- **The chart in batch 5's appendix is redrawn** (1720 by 1240, WebP and
+  AVIF): the claim's own timeline across the top (one mouthful, almost 4
+  years with nothing to be seen, a sudden death), and below it each
+  poison's course from the sources the appendix cites, with the years from
+  Khaybar to the death marked. Labels no longer overlap; new alt text.
+
 ## [3.0.39] - The Qur'anic Arabic Corpus cited in "The Death of Muhammad (P)" - 2026-11-23
 
 ### Changed

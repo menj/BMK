@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '31';
+const BISMIKA_SETUP_VERSION = '32';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -48,7 +48,8 @@ const BISMIKA_SETUP_ADDED = array(
 	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'footer_glossary' ),
 	'28' => array( 'footer_glossary' ),
 	'29' => array( 'bible_esv' ),
-	'30' => array( 'revisions' ),
+	'30' => array( 'images', 'revisions' ),
+	'31' => array( 'images' ),
 );
 
 require __DIR__ . '/data.php';

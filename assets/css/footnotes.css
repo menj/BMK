@@ -27,41 +27,7 @@ sup.bismika-fn {
 	text-decoration: underline;
 }
 
-.bismika-notes {
-	margin-top: 2.6rem;
-	padding-top: 1.2rem;
-	border-top: 1px solid var(--bm-border, #d9dee8);
-	font-size: .8em;
-	line-height: 1.55;
-	color: var(--bm-text, #333);
-}
-
-.bismika-notes__title {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	font-family: var(--bm-sans, system-ui, sans-serif);
-	font-size: 12px !important;
-	font-weight: 700;
-	letter-spacing: .14em;
-	text-transform: uppercase;
-	color: var(--bm-accent, #4267b2);
-	margin: 0 0 .9em !important;
-}
-.bismika-notes__title::before { content: ""; width: 20px; height: 2px; background: var(--bm-gold, #b8913a); }
-
-.bismika-notes__list { margin: 0; padding-left: 2.4em; }
-.bismika-notes__list li { margin: 0; text-align: left; overflow-wrap: anywhere; }
-.bismika-notes__list li::marker {
-	color: var(--bm-accent, #4267b2);
-	font-family: var(--bm-sans, system-ui, sans-serif);
-	font-size: .82em;
-	font-weight: 700;
-}
-.bismika-notes__list li:target {
-	border-radius: 6px;
-	background: color-mix(in srgb, var(--bm-gold, #b8913a) 14%, transparent);
-}
+/* The list of notes is drawn in single.css, the same for every article (3.0.40). */
 
 .bismika-fn-sign {
 	color: var(--bm-meta, #6b7280);

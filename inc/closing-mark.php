@@ -153,7 +153,7 @@ function bismika_mark_in( $pos, $ranges ) {
 /** Where the notes begin, if the article has any. */
 function bismika_mark_footnotes_at( $content ) {
 	$best = false;
-	foreach ( array( 'class="footnotes', 'class="wp-block-footnotes', 'class="easy-footnotes-wrapper', 'class="modern-footnotes-list', 'class="footnote-list', 'class="simple-footnotes', 'id="footnotes"', 'id="notes"', '>Notes</h2>', '>Notes</h3>' ) as $needle ) {
+	foreach ( array( 'class="bismika-notes"', 'class="footnotes', 'class="wp-block-footnotes', 'class="easy-footnotes-wrapper', 'class="modern-footnotes-list', 'class="footnote-list', 'class="simple-footnotes', 'id="footnotes"', 'id="notes"', '>Notes</h2>', '>Notes</h3>' ) as $needle ) {
 		$p = stripos( $content, $needle );
 		if ( false !== $p ) {
 			$p    = (int) strrpos( substr( $content, 0, $p ), '<' );
@@ -163,27 +163,166 @@ function bismika_mark_footnotes_at( $content ) {
 	return $best;
 }
 
-/** Just inside the closing tag of the last paragraph with words, before the notes. */
+/**
+ * Where the matter after the article begins (3.0.40): the first heading,
+ * outside boxes, that opens an appendix, a bibliography or list of
+ * references, the questions and answers, further reading, a note about
+ * the author, or the notes. The article proper ends before it, and so
+ * does the mark.
+ */
+function bismika_mark_back_matter_at( $content ) {
+	/* Headings that may run on ("Appendix: ...", "Further reading on ..."), and headings that are the word alone ("Sources", not "Sources of the Qur'an"). */
+	$open  = 'Appendix|Appendices|Annex|Further\s+reading|Suggested\s+reading|Recommended\s+reading|Frequently[\s-]+asked|FAQs?\b';
+	$whole = 'Bibliography|Works\s+cited|References?|Sources|Notes|End\s?notes|Foot\s?notes|About\s+the\s+authors?|Acknowledge?ments|Read\s+more';
+	$heads = array();
+	/* A heading, or in older articles a paragraph that is one bold line. */
+	foreach ( array( '~<h[2-4]\b[^>]*>\s*(?:<[^>]+>\s*)*(?:(?:' . $open . ')|(?:' . $whole . ')\s*:?\s*(?:</[^>]+>\s*)*</h[2-4]>)~i', '~<p\b[^>]*>\s*<(?:strong|b)\b[^>]*>\s*(?:(?:' . $open . ')[^<]*|(?:' . $whole . ')\s*:?\s*)</(?:strong|b)>\s*</p>~i' ) as $re ) {
+		if ( preg_match_all( $re, $content, $m, PREG_OFFSET_CAPTURE ) ) {
+			$heads = array_merge( $heads, $m[0] );
+		}
+	}
+	usort( $heads, static function ( $a, $b ) {
+		return $a[1] - $b[1];
+	} );
+	foreach ( $heads as $h ) {
+		/* Not the article's first heading, and not inside a box. */
+		if ( ! preg_match( '~<p\b[^>]*>\s*(?:<[^>]+>\s*)*[\p{L}\p{N}]~u', substr( $content, 0, $h[1] ) ) || bismika_mark_inside_container( $content, $h[1] ) ) {
+			continue;
+		}
+		return $h[1];
+	}
+	return false;
+}
+
+/**
+ * Just after the last words of the article: inside the closing tag of the
+ * last paragraph, or (3.0.40) of the last item of a list or the last line
+ * of a quotation that ends it, before the notes and the matter after the
+ * article. Tables, figures, code and asides are passed over.
+ */
 function bismika_mark_last_paragraph( $content, $notes, $protected ) {
-	if ( ! preg_match_all( '/<p\b[^>]*>(.*?)<\/p>/is', $content, $m, PREG_OFFSET_CAPTURE ) ) {
-		return false;
+	$stop = $notes;
+	$back = bismika_mark_back_matter_at( $content );
+	if ( false !== $back && ( false === $stop || $back < $stop ) ) {
+		$stop = $back;
+	}
+	$blocks = array();
+	/* A paragraph ends at its </p>, never past the start of the next block: older articles leave some unclosed. */
+	if ( preg_match_all( '/<p\b[^>]*>((?:(?!<(?:p|ul|ol|li|h[1-6]|blockquote|div|table|figure|section)\b).)*?)<\/p>/is', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		foreach ( $m[0] as $i => $p ) {
+			$start = $p[1];
+			if ( bismika_mark_inside_container( $content, $start ) ) {
+				continue;
+			}
+			/* 3.0.2: a "Further reading" line follows the article; the mark ends the article itself. */
+			if ( false !== strpos( substr( $p[0], 0, (int) strpos( $p[0], '>' ) ), 'bismika-further-line' ) ) {
+				continue;
+			}
+			$blocks[] = array( $start, $start + strlen( $p[0] ), $m[1][ $i ][0] );
+		}
+	}
+	/* Lists and quotations that stand in the article's own flow. */
+	if ( preg_match_all( '/<(ul|ol|blockquote)\b[^>]*>/i', $content, $c, PREG_OFFSET_CAPTURE ) ) {
+		foreach ( $c[0] as $i => $open ) {
+			$start = $open[1];
+			if ( bismika_mark_inside_container( $content, $start ) || preg_match( '/class=["\'][^"\']*(?:footnotes|bismika-notes|wp-block-latest|bismika-further|toc|bm-index)/i', $open[0] ) ) {
+				continue;
+			}
+			$end = bismika_mark_closing_tag( $content, $c[1][ $i ][0], $start );
+			if ( false !== $end ) {
+				$blocks[] = array( $start, $end, substr( $content, $start, $end - $start ) );
+			}
+		}
 	}
 	$found = false;
-	foreach ( $m[0] as $i => $p ) {
-		$start = $p[1];
-		$end   = $start + strlen( $p[0] );
-		if ( ( false !== $notes && $end > $notes ) || bismika_mark_in( $start, $protected ) || bismika_mark_inside_container( $content, $start ) ) {
+	$last  = -1;
+	foreach ( $blocks as $bl ) {
+		list( $start, $end, $inner ) = $bl;
+		if ( ( false !== $stop && $end > $stop ) || bismika_mark_in( $start, $protected ) || $end <= $last ) {
 			continue;
 		}
-		/* 3.0.2: a "Further reading" line follows the article; the mark ends the article itself. */
-		if ( false !== strpos( substr( $p[0], 0, (int) strpos( $p[0], '>' ) ), 'bismika-further-line' ) ) {
+		if ( '' === trim( wp_strip_all_tags( str_replace( '&nbsp;', '', preg_replace( '/<br\s*\/?>/i', '', $inner ) ) ) ) ) {
 			continue;
 		}
-		if ( '' !== trim( wp_strip_all_tags( str_replace( '&nbsp;', '', preg_replace( '/<br\s*\/?>/i', '', $m[1][ $i ][0] ) ) ) ) ) {
-			$found = $end - 4;
-		}
+		$last  = $end;
+		$found = bismika_mark_after_words( $content, $start, $end );
+	}
+	/* Older articles carry text outside any paragraph; when it runs on after the last block, the mark follows it. */
+	$bare = bismika_mark_last_bare_text( $content, false === $stop ? strlen( $content ) : $stop );
+	if ( false !== $bare && ( false === $found || $bare > $last ) ) {
+		$found = $bare;
 	}
 	return $found;
+}
+
+/**
+ * End of the last run of words that stands outside any block (only inline
+ * tags around it), before $stop. False where there is none or the markup
+ * cannot be followed.
+ */
+function bismika_mark_last_bare_text( $content, $stop ) {
+	$inline = array( 'a', 'abbr', 'b', 'bdi', 'bdo', 'cite', 'code', 'del', 'dfn', 'em', 'font', 'i', 'ins', 'kbd', 'mark', 'q', 's', 'samp', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'var' );
+	$void   = array( 'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col', 'area', 'embed', 'track', 'path', 'rect', 'circle', 'line', 'polyline', 'polygon', 'use' );
+	$stack  = array();
+	$found  = false;
+	if ( ! preg_match_all( '~<!--.*?-->|<(/?)([a-z][a-z0-9]*)\b[^>]*?(/?)>~is', substr( $content, 0, $stop ), $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+		return false;
+	}
+	$pos = 0;
+	foreach ( $tags as $t ) {
+		$text = substr( $content, $pos, $t[0][1] - $pos );
+		if ( preg_match( '~[\p{L}\p{N}]~u', $text ) && ! array_diff( $stack, $inline ) ) {
+			$found = $pos + strlen( rtrim( $text ) );
+		}
+		$pos = $t[0][1] + strlen( $t[0][0] );
+		if ( ! isset( $t[2] ) || '' === $t[2][0] ) {
+			continue; // a comment
+		}
+		$name = strtolower( $t[2][0] );
+		if ( '/' === $t[1][0] ) {
+			$i = array_search( $name, array_reverse( $stack, true ), true );
+			if ( false === $i ) {
+				continue;
+			}
+			$stack = array_slice( $stack, 0, $i );
+			/* Inline tags closed after the words keep the mark outside them. */
+			if ( false !== $found && $found >= $t[0][1] - 1 && in_array( $name, $inline, true ) && ! array_diff( $stack, $inline ) ) {
+				$found = $pos;
+			}
+		} elseif ( '/' !== $t[3][0] && ! in_array( $name, $void, true ) ) {
+			/* As browsers read it: a block closes a paragraph left open. */
+			if ( ! in_array( $name, $inline, true ) ) {
+				$i = array_search( 'p', array_reverse( $stack, true ), true );
+				if ( false !== $i ) {
+					$stack = array_slice( $stack, 0, $i );
+				}
+			}
+			$stack[] = $name;
+		}
+	}
+	$text = substr( $content, $pos, $stop - $pos );
+	if ( preg_match( '~[\p{L}\p{N}]~u', $text ) && ! array_diff( $stack, $inline ) ) {
+		$found = $pos + strlen( rtrim( $text ) );
+	}
+	return $found;
+}
+
+/** Inside the closing tags at the end of a block, after its last words. */
+function bismika_mark_after_words( $content, $start, $end ) {
+	$at = $end;
+	while ( $at > $start ) {
+		$chunk = substr( $content, $start, $at - $start );
+		if ( preg_match( '~(</(?:p|li|ul|ol|blockquote|div|footer)>|<br\s*/?>)\s*$~i', $chunk, $t ) ) {
+			$at -= strlen( $t[0] );
+			continue;
+		}
+		if ( preg_match( '~\s+$~', $chunk, $t ) ) {
+			$at -= strlen( $t[0] );
+			continue;
+		}
+		break;
+	}
+	return $at;
 }
 
 /** Inside a list, table, quotation, figure or code? */

@@ -371,69 +371,97 @@
 .bismika-prose sup.fn a:focus-visible,
 .bismika-prose sup.bismika-fn a:focus-visible { background: var(--bm-accent); color: #fff; }
 
-.bismika-prose .wp-block-footnotes,
-.bismika-prose ol.footnotes,
+/*
+ * The list of notes (3.0.40): one design for every article, whichever way
+ * its notes were written. inc/footnotes/notes-unify.php gives WordPress's
+ * Footnotes block and the older "[1]" paragraphs the theme's markup, so
+ * all of them arrive here as section.bismika-notes: a rule with the gold
+ * star, a "Notes" heading set like the article's own, figures in the
+ * accent colour, two columns for a long list on a wide screen, and the
+ * note jumped to lit in gold. The old footnote plugins' lists follow it.
+ */
+.bismika-prose .bismika-notes,
 .bismika-prose .easy-footnotes-wrapper,
 .bismika-prose .modern-footnotes-list,
 .bismika-prose .footnote-list {
-	margin: 2.6em 0 0 !important;
-	padding: 0 0 0 2.4em !important;
+	position: relative;
+	margin: 3em 0 0 !important;
+	padding: 1.1em 0 0 !important;
+	border-top: 1px solid var(--bm-border);
 	border-radius: 0;
 	background: none;
-	font-size: .8em;
+	font-size: .78em;
 	line-height: 1.55;
+	color: var(--bm-text);
 }
-/* WordPress's block brings no heading of its own. */
-.bismika-prose .wp-block-footnotes::before {
-	content: "Notes";
+.bismika-prose .bismika-notes::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 16px;
+	height: 16px;
+	box-shadow: 0 0 0 5px var(--bm-ivory, #fbf9f3);
+	background: var(--bm-gold, #b8913a);
+	-webkit-mask: var(--bm-motif-star) center / contain no-repeat;
+	mask: var(--bm-motif-star) center / contain no-repeat;
+	transform: translateY(-50%);
+}
+.bismika-prose .bismika-notes__title {
 	display: block;
-	margin: 0 0 .9em -2.4em;
-	padding: 1.2em 0 0 30px;
-	border-top: 1px solid var(--bm-border);
-	background: linear-gradient(var(--bm-gold, #b8913a), var(--bm-gold, #b8913a)) left calc(1.2em + 6px) / 20px 2px no-repeat;
-	font-family: var(--bm-sans);
-	font-size: 12px;
+	margin: 0 0 1em !important;
+	font-family: var(--bm-serif);
+	font-size: 2.05em !important;
 	font-weight: 700;
-	letter-spacing: .14em;
-	text-transform: uppercase;
-	color: var(--bm-accent);
+	letter-spacing: 0;
+	line-height: 1.15;
+	text-transform: none;
+	color: var(--bm-navy);
 }
+.bismika-prose .bismika-notes__title::before,
+.bismika-prose .bismika-notes__title::after { content: none; display: none; }
 .bismika-prose .footnotes hr { display: none; }
-.bismika-prose ol.bismika-notes__list { margin-top: 0 !important; padding-left: 2.4em !important; font-size: 1em; }
-
-.bismika-prose .wp-block-footnotes > li,
-.bismika-prose ol.footnotes > li,
-.bismika-prose .bismika-notes__list > li {
+.bismika-prose ol.bismika-notes__list,
+.bismika-prose ol.footnotes {
 	margin: 0 !important;
-	padding: .55em .5em .55em .35em;
-	border-bottom: 1px solid var(--bm-border);
+	padding: 0 !important;
+	font-size: 1em;
+	list-style-position: outside;
+}
+.bismika-prose .bismika-notes__list > li,
+.bismika-prose ol.footnotes > li {
+	margin: 0 0 0 2.1em !important;
+	padding: .3em .3em .7em .2em;
+	border: 0;
 	color: var(--bm-text);
 	text-align: left;
 	overflow-wrap: anywhere;
 	hyphens: manual;
+	break-inside: avoid;
 	scroll-margin-top: 120px;
 	transition: background-color .3s;
 }
-.bismika-prose .wp-block-footnotes > li:last-child,
-.bismika-prose ol.footnotes > li:last-child { border-bottom: 0; }
-.bismika-prose .wp-block-footnotes > li::marker,
+.bismika-prose .bismika-notes__list > li::marker,
 .bismika-prose ol.footnotes > li::marker {
 	color: var(--bm-accent);
 	font-family: var(--bm-sans);
 	font-size: .82em;
 	font-weight: 700;
 }
-.bismika-prose .wp-block-footnotes > li:target,
+.bismika-prose .bismika-notes__list > li:target,
 .bismika-prose ol.footnotes > li:target {
 	border-radius: 6px;
 	outline: 0;
 	background: color-mix(in srgb, var(--bm-gold, #b8913a) 14%, transparent);
 }
-.bismika-prose .wp-block-footnotes a,
+.bismika-prose .bismika-notes__list a,
 .bismika-prose ol.footnotes a { text-underline-offset: 2px; }
+@media (min-width: 900px) {
+	/* A long list in two columns, as in a printed journal. */
+	.bismika-prose .bismika-notes__list:has(> li:nth-child(6)) { column-count: 2; column-gap: 40px; }
+}
 
 /* "Back to the text": a small round button after the note */
-.bismika-prose .wp-block-footnotes > li > a[href$="-link"],
 .bismika-prose a.bismika-fn-back {
 	display: inline-flex;
 	align-items: center;
@@ -451,7 +479,6 @@
 	vertical-align: .1em;
 	transition: background-color .15s, color .15s;
 }
-.bismika-prose .wp-block-footnotes > li > a[href$="-link"]:hover,
 .bismika-prose a.bismika-fn-back:hover,
 .bismika-prose a.bismika-fn-back:focus-visible { background: var(--bm-accent); color: #fff; }
 /* The theme's brackets around the button are dropped: the button is mark enough. */
