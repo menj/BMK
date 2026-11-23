@@ -1,6 +1,16 @@
 # Bismika Allahuma: Upgrade Guide
 
+Upgrading across several versions at once is safe: upload the newest theme
+and open the Dashboard as an administrator once. Site Setup runs every step
+the site has not run yet, in order, and lists what it changed in
+Appearance, Site Setup, where Undo lives. The notes below say what each
+version changes.
+
 ---
+
+## Upgrading to 3.0.35
+
+Documentation only. Upload as before if you keep the theme's files in step; nothing changes on the site.
 
 ## Upgrading to 3.0.34
 
@@ -21,6 +31,10 @@ Upload as before (folder named `BMK`), open the Dashboard as an administrator (S
 ## Upgrading to 3.0.30
 
 Upload as before (folder named `BMK`), then purge the page cache and any CDN cache: the Bell MT files keep their names, so cached copies would keep the old gap after "f". No Site Setup step.
+
+## Upgrading to 3.0.29
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup applies revisions batch 4: "The Death of Muhammad" quotes al-Firuzabadi's entry for al-abhar; Undo restores the old text), and clear any page cache.
 
 ## Upgrading to 3.0.28
 

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.34
+Stable tag: 3.0.35
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,7 +48,16 @@ Every page is built from core blocks:
   cookie consent with the shared consent interface, and a private sign-in
   address, built in; the separate plugins for these are taken over.
 * The Sitemap page drawn as an index of Rank Math's HTML sitemap, and a
-  glossary of the terms of the debate at /glossary/.
+  glossary of the terms of the debate at /glossary/, linked in the footer.
+* Bible quotations in the theme's articles from the English Standard
+  Version, each reference linked to its verse at The Bible Exposed
+  (thebible.exposed).
+* Salutations as their Arabic ligatures (ﷺ and the others), a photograph
+  for every article, and subject guides at /responses/.
+* An "Add as a preferred source" invitation for Google, in the theme's
+  colours, after each article, in the share bar and on the home page.
+* Text that fills the page width on wide screens, beside the contents or
+  without them, and FAQ sections kept out of the contents.
 * Answers to two WordPress core advisories (pingback SSRF, sign-up keys).
 
 == Installation ==
@@ -69,13 +78,17 @@ See docs/upgrading.md before upgrading from 2.x.
 Appearance, Theme Options:
 
 * General: DONATE and CONTRIBUTE links (CONTACT uses the editor's contact link), seasonal icon, footer About text, copyright,
-  the editor's card.
+  the editor's card, Google preferred source (on or off, where, dialog
+  colour), parallax (strong, gentle, off).
 * Homepage: article counts, subject categories, section titles and
-  descriptions, the book panel.
+  descriptions, card excerpt length, tags left out of Trending topics,
+  the book panel.
 * Colours & Type: colour scheme, custom colours, text sizes.
 * Social: profile links (footer icons and the Never Miss a Response band).
 * Articles: Latest Articles, the "Next in" panel, comment policy and note,
-  text alignment, table of contents, drop cap, abstract box, pictures,
+  text alignment, table of contents (FAQ sections left out), the contents
+  beside the text, text that fills the page width, the share bar, titles
+  split into title and subtitle, drop cap, abstract box, pictures,
   Wikipedia previews, closing mark, and the list of unlisted articles.
 * Authors: writers' names and bylines.
 * Footnotes: numbers, the list of notes, previews.
@@ -91,8 +104,9 @@ Appearance, Theme Options:
 * Advanced: MyWOT badge, copy protection, glossary links, analytics,
   head code, the security scan and a link to Site Setup.
 
-Menus: Appearance, Editor, Navigation. Templates: Appearance, Editor.
-Editor's Picks: make a post sticky.
+Menus: Appearance, Editor, Navigation (the footer's site pages include
+the Glossary). Templates: Appearance, Editor. Editor's Picks: make a post
+sticky, or tag it "Start here: Muslims" or "Start here: Christians".
 
 == Arabic, Hebrew and Greek ==
 
@@ -133,35 +147,32 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.35 =
+Documentation only; nothing changes on the site.
+
 = 3.0.34 =
-* Changed: the Glossary is linked in the footer after Sitemap, and left off the Sitemap page.
+Site Setup adds the Glossary to the footer menu after Sitemap; the Sitemap page leaves the Glossary out. Clear the page cache.
 
 = 3.0.33 =
-* Fixed: on wide screens a page's text starts under its title instead of at the far left of the window.
-* Changed: text fills the page width on articles (with or without the contents beside them), pages, glossary terms and video notes (Theme Options, Articles, Reading).
-* Changed: the Sitemap's Glossary card leads to the Glossary's own index instead of listing every term.
+Pages line up under their titles on wide screens, and text fills the page width on articles, pages, glossary terms and video notes (Theme Options, Articles, Reading). No Site Setup step.
 
 = 3.0.32 =
-* Changed: on wide screens the article text fills the width beside the contents, up to the right edge of the page (Theme Options, Articles, Reading).
+Beside the contents, article text runs to the right edge on wide screens. No Site Setup step.
 
 = 3.0.31 =
-* Fixed: "Mariyah al-Qibtiyyah" shows its featured photograph; any article the theme wrote that is missing its picture gets it back.
+Site Setup gives "Mariyah al-Qibtiyyah", and any theme-written article left without one, its featured photograph.
 
 = 3.0.30 =
-* Changed: a new DONATE icon (a heart going into a donation box).
-* Changed: the footer's site name and tagline use the masthead's Bell MT; the footer's About heading reads "About Bismika Allahuma" and its text is justified.
-* Fixed: on phones, DONATE, CONTRIBUTE and CONTACT are equal icon buttons (DONATE no longer breaks into "DONAT / E"), icons no longer stay tilted after a tap, the search button is boxed like its neighbours, the breadcrumb leaves out the page title that sits right below it, and the footer's buttons and back-to-top dome share one row.
-* Fixed: no wide gap after a word ending in "f" ("of  Islam"); the Bell MT files carried a kerning pair that added a quarter of an em after "f".
-* Fixed: "Anti-Islam" no longer breaks at its hyphen; the footer lists split at the same point; the blue footer ends in the scalloped fringe; the back-to-top arrow shows on the dome; the site name reads "Muslim Responses to Anti-Islam Polemics" everywhere.
+Mobile header and footer repairs and a new DONATE icon. Clear the page cache, including Cloudflare's.
 
 = 3.0.29 =
-* Fixed: "The Death of Muhammad" quotes al-Firuzabadi's actual entry for al-abhar (al-Qamus al-Muhit, p. 355) in place of his entry for al-niyat. Site Setup applies it once (revisions batch 4); Undo restores the old text. Also quotes Shoemaker (2012) on the poisoning tradition.
+Site Setup corrects one quotation in "The Death of Muhammad" (revisions batch 4); Undo restores the old text.
 
 = 3.0.28 =
-* Changed: FAQ sections (the heading and its questions) are left out of the table of contents (Theme Options, Articles).
+FAQ sections drop out of the table of contents (Theme Options, Articles). No Site Setup step.
 
 = 3.0.27 =
-* Changed: the al Faruqi portrait is credited as public domain in its caption and its image data.
+Site Setup credits the al Faruqi portrait as public domain.
 
 = 3.0.26 =
 Site Setup adds photographs to the 227 articles without one, turns the written salutations into Arabic ligatures, renames 21 articles (addresses stay) and adds eleven subject guides. Undo reverses all of it. See docs/upgrading.md.
@@ -271,6 +282,39 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.35 =
+* Changed: the theme's documentation is brought up to date (readme, changelog, upgrade notes, architecture notes, security notes). No code changes.
+
+= 3.0.34 =
+* Changed: the Glossary is linked in the footer after Sitemap, and left off the Sitemap page.
+
+= 3.0.33 =
+* Fixed: on wide screens a page's text starts under its title instead of at the far left of the window.
+* Changed: text fills the page width on articles (with or without the contents beside them), pages, glossary terms and video notes (Theme Options, Articles, Reading).
+* Changed: the Sitemap's Glossary card leads to the Glossary's own index instead of listing every term.
+
+= 3.0.32 =
+* Changed: on wide screens the article text fills the width beside the contents, up to the right edge of the page (Theme Options, Articles, Reading).
+
+= 3.0.31 =
+* Fixed: "Mariyah al-Qibtiyyah" shows its featured photograph; any article the theme wrote that is missing its picture gets it back.
+
+= 3.0.30 =
+* Changed: a new DONATE icon (a heart going into a donation box).
+* Changed: the footer's site name and tagline use the masthead's Bell MT; the footer's About heading reads "About Bismika Allahuma" and its text is justified.
+* Fixed: on phones, DONATE, CONTRIBUTE and CONTACT are equal icon buttons (DONATE no longer breaks into "DONAT / E"), icons no longer stay tilted after a tap, the search button is boxed like its neighbours, the breadcrumb leaves out the page title that sits right below it, and the footer's buttons and back-to-top dome share one row.
+* Fixed: no wide gap after a word ending in "f" ("of  Islam"); the Bell MT files carried a kerning pair that added a quarter of an em after "f".
+* Fixed: "Anti-Islam" no longer breaks at its hyphen; the footer lists split at the same point; the blue footer ends in the scalloped fringe; the back-to-top arrow shows on the dome; the site name reads "Muslim Responses to Anti-Islam Polemics" everywhere.
+
+= 3.0.29 =
+* Fixed: "The Death of Muhammad" quotes al-Firuzabadi's actual entry for al-abhar (al-Qamus al-Muhit, p. 355) in place of his entry for al-niyat. Site Setup applies it once (revisions batch 4); Undo restores the old text. Also quotes Shoemaker (2012) on the poisoning tradition.
+
+= 3.0.28 =
+* Changed: FAQ sections (the heading and its questions) are left out of the table of contents (Theme Options, Articles).
+
+= 3.0.27 =
+* Changed: the al Faruqi portrait is credited as public domain in its caption and its image data.
 
 = 3.0.26 =
 * Added: a photograph from Pexels or Pixabay, with its credit and licence, for each of the 227 articles that showed only the logo.

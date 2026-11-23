@@ -3,7 +3,7 @@
 Block child theme of Twenty Twenty-Five for
 [Bismika Allahuma: Muslim Responses to Anti-Islam Polemics](https://bismikaallahuma.org).
 
-Version 3.0.34. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
+Version 3.0.35. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
 or later; the built-in table of contents needs PHP 8.4. The folder name is
 `BMK`. Works with Rank Math (tested with 1.0.282), with or without a
 connected account.
@@ -24,21 +24,26 @@ connected account.
 | What | Where |
 |---|---|
 | DONATE, CONTRIBUTE and CONTACT links and colours, footer text, editor card, book panel | Appearance, Theme Options |
+| "Add as a preferred source" on Google (after articles, share bar, home page) | Theme Options, General, Google preferred source |
+| Parallax on large pictures | Theme Options, General, Motion |
+| Card excerpt length; tags left out of Trending topics | Theme Options, Homepage |
 | Colour scheme and text sizes | Theme Options, Colours & Type (or Editor, Styles) |
 | Section menu and footer menus | Appearance, Editor, Navigation |
 | Templates and template parts | Appearance, Editor, Templates |
-| Editor's Picks | make a post sticky |
+| Editor's Picks | make a post sticky, or tag it "Start here: Muslims" or "Start here: Christians" (shuffled on each visit) |
 | Reader guide selections | tags "Start here: Muslims" and "Start here: Christians" |
 | Ads | Theme Options, Ads; per post: "Hide ads on this post" |
 | Citation box, styles, export files, search engine tags | Theme Options, Citations |
 | Citation figures | Appearance, Citation Statistics |
 | Justified article text | Theme Options, Articles, Text alignment |
 | Closing mark (the Bismika seal after the last word) | Theme Options, Articles, Closing mark; per article: "Hide the closing mark" |
-| Table of contents | Theme Options, Articles, Table of contents; `[toc]` in an article places it by hand |
+| Table of contents | Theme Options, Articles, Table of contents (FAQ sections are left out); `[toc]` in an article places it by hand |
+| Text width: the contents beside the text, text filling the page width | Theme Options, Articles, Reading |
 | Error and maintenance pages | Theme Options, Notice Pages |
 | Security scan: last result, Scan now | Theme Options, Advanced; alerts in the admin banner and Site Health |
 | Structured data and meta tags | automatic: added to Rank Math's when it is connected, printed by the theme when it is not |
-| Image credits and licences | the image's custom fields `_bismika_credit`, `_bismika_creator`, `_bismika_source`, `_bismika_license` |
+| Image credits and licences | the image's custom fields `_bismika_credit`, `_bismika_creator`, `_bismika_source`, `_bismika_license`; the theme's own pictures in `inc/data/featured.json` and `inc/data/featured-images.json` |
+| Bible quotations in the theme's articles | the ESV as printed at thebible.exposed, each reference linked to its verse (`inc/site-setup/bible-esv.php`, `inc/data/bible-esv.json`) |
 | Translations of an article (hreflang) | the article's "Translations" box; subjects and tags on their edit screens; Theme Options, Languages (check, CSV) |
 | Unlisted articles | the article's "Unlisted" box, Quick Edit or Bulk Edit; the list in Theme Options, Articles |
 | Cookie consent bar | Theme Options, Privacy |
@@ -46,7 +51,7 @@ connected account.
 | XML-RPC for the mobile apps | `define( 'BISMIKA_KEEP_XMLRPC', true );` in wp-config.php (Jetpack keeps it open by itself) |
 | Wikipedia preview on a word | the "Wikipedia preview" button in the editor's text toolbar |
 | The Sitemap page | Rank Math, Sitemap Settings, HTML Sitemap (the theme draws it as an index) |
-| Glossary terms | Glossary in the admin menu; the page is /glossary/ |
+| Glossary terms | Glossary in the admin menu; the index is /glossary/, linked in the footer (not on the Sitemap) |
 | Contact form, Messages | Theme Options, Contact; Messages in the admin menu |
 | Videos | Theme Options, Videos; Videos in the admin menu |
 | Writers' names, footnotes, abstract box | Theme Options, Authors, Footnotes, Articles |
@@ -61,7 +66,9 @@ connected account.
 - Scripts: `assets/js/theme.js` (search overlay, back to top); one file per
   feature beside it (ads, citations, closing mark, notice pages, footnotes,
   lightbox, videos, response indexes, Wikipedia previews, consent, the
-  sitemap and glossary filter, the admin editors)
+  sitemap and glossary filter, parallax, the Google preferred source
+  button, the one-row Trending topics, print, the contact form, the admin
+  editors)
 - Fonts for scripts set as text: `assets/css/scripts.css` (Hebrew, Greek,
   inline Arabic); the Qur'an and hadith faces load from `inc/arabic-fonts.php`
 
