@@ -246,6 +246,7 @@ function bismika_nav_definitions() {
 			array( 'For Muslims', 'page', 'for-muslims' ),
 			array( 'Privacy Policy', 'page', 'privacy-policy' ),
 			array( 'Sitemap', 'page', 'sitemap' ),
+			array( 'Glossary', 'glossary', '' ),
 			array( 'Links', 'page', 'external-links' ),
 			array( 'Contact Us', 'page', 'contact' ),
 		),
@@ -279,6 +280,13 @@ function bismika_nav_item_attrs( array $item ) {
 			}
 		}
 		return array( 'label' => $label, 'type' => 'page', 'kind' => 'post-type', 'id' => (int) $page->ID, 'url' => get_permalink( $page ) );
+	}
+	if ( 'glossary' === $kind ) {
+		/* 3.0.34: the Glossary's own index (A to Z, with its kinds), in the footer's site pages. */
+		if ( ! post_type_exists( 'glossary' ) || ! get_post_type_archive_link( 'glossary' ) ) {
+			return null;
+		}
+		return array( 'label' => $label, 'kind' => 'custom', 'url' => get_post_type_archive_link( 'glossary' ), 'className' => 'bismika-nav-glossary' );
 	}
 	if ( 'videos' === $kind ) {
 		if ( ! function_exists( 'bismika_videos_on' ) || ! bismika_videos_on() || ! post_type_exists( 'bismika_video' ) ) {

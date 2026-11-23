@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.34] - Glossary in the footer, off the Sitemap - 2026-11-23
+
+### Changed
+
+- **The Glossary is linked in the footer's site pages**, after Sitemap:
+  About Us, For Muslims, Sitemap, Glossary, Links, Contact Us. It leads to
+  the Glossary's own index (/glossary/, A to Z with its kinds). New sites
+  get it in the footer menu (`bismika_nav_definitions()`, kind
+  `glossary`); on this site Site Setup version 29 (step
+  `footer_glossary`) adds the link to the existing "Footer pages" menu
+  after Sitemap, only if the menu has no Glossary link yet, so the
+  editor's own changes to the menu stay. Journaled.
+- **The Sitemap leaves the Glossary out entirely**: no list of its terms
+  (3.0.33) and now no Glossary card either.
+
 ## [3.0.33] - Text under its title on every page; Glossary keeps its own index - 2026-11-23
 
 ### Fixed

@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.34
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 29 adds the Glossary to the footer menu after Sitemap), and clear any page cache.
+
 ## Upgrading to 3.0.33
 
 Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No Site Setup step.

@@ -493,13 +493,11 @@ function bismika_tidy_rm_sitemap( $html ) {
 		$id   = 'sitemap-' . sanitize_title( $name );
 		$n    = substr_count( $sec[3], 'rank-math-html-sitemap__item' );
 		/*
-		 * 3.0.33: a post type with an index page of its own (the Glossary, at
-		 * /glossary/, A to Z with its kinds) keeps its card, which now leads
-		 * to that page, and is not listed again here.
+		 * 3.0.34: the Glossary has an index of its own (/glossary/, A to Z with
+		 * its kinds), linked in the footer's site pages; the Sitemap neither
+		 * lists its terms nor shows a card for it.
 		 */
-		$own = ( ! $tax && post_type_exists( $kind ) && 'glossary' === $kind ) ? get_post_type_archive_link( $kind ) : '';
-		if ( $own ) {
-			$figures .= '<a class="bm-index__figure" href="' . esc_url( $own ) . '"><span class="bm-index__num">' . number_format_i18n( $n ) . '</span><span class="bm-index__label">' . esc_html( $name ) . '</span></a>';
+		if ( ! $tax && 'glossary' === $kind ) {
 			continue;
 		}
 		$figures .= '<a class="bm-index__figure" href="#' . esc_attr( $id ) . '"><span class="bm-index__num">' . number_format_i18n( $n ) . '</span><span class="bm-index__label">' . esc_html( $name ) . '</span></a>';
