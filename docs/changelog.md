@@ -14,6 +14,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   24-pixel grid at a 1.7px stroke (`bismika_icon( 'donate' )`,
   `inc/patterns.php`), in the masthead and the footer.
 
+- **Footer brand**: the site name and tagline are set as in the masthead,
+  Bell MT bold and Bell MT (the tagline was Montserrat).
 - **Footer About**: the heading reads "About Bismika Allahuma", and the
   text is justified and hyphenated.
 
