@@ -27,7 +27,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   particular, the four year interval between the attempted poisoning and
   Muhammad's sudden, fatal illness renders the story highly unlikely"
   (Stephen J. Shoemaker, *The Death of a Prophet*, University of
-  Pennsylvania Press, 2012, 301 n. 75). Same batch.
+  Pennsylvania Press, 2012, 301 n. 75), with Etan Kohlberg,
+  "Western Accounts of the Death of the Prophet Muḥammad" (Brepols, 2000),
+  184–88, in the same note. Same batch.
 
 ## [3.0.28] - FAQ sections left out of the contents - 2026-11-23
 
