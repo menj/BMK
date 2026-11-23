@@ -673,7 +673,8 @@ Batch `2026-11-batch-04` (3.0.29, Site Setup version 27) corrects "The
 Death of Muhammad": al-Firuzabadi's entry for al-abhar (al-Qamus al-Muhit,
 p. 355) replaces the al-niyat entry (p. 691) the article had quoted under
 that name, and adds references to Shoemaker (2012) and *Khulasah:
-Islamic Studies Journal* 6/1 (2024). It lands only while the article is unedited since
+Islamic Studies Journal* 6/1 (2024) and the Federal Territory Mufti's
+Irsyad al-Hadith 508 (2020). It lands only while the article is unedited since
 2026-01-14 12:17:01 GMT.
 
 ## 9j. Videos (3.0.1)

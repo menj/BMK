@@ -28,7 +28,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   poisoning tradition because of the four-year interval; and Budi Sujati and
   Reza Apriandi, "Analisis Historis Penyebab Wafatnya Nabi Muhammad: Sakit
   Atau Diracun", *Khulasah: Islamic Studies Journal* 6, no. 1 (2024): 73–86,
-  doi:10.55656/kisj.v6i1.151. Same batch.
+  doi:10.55656/kisj.v6i1.151; and Jabatan Mufti Wilayah Persekutuan,
+  Irsyad al-Hadith Siri ke-508 (7 July 2020) on Q 69:46 and the Khaybar
+  narrations. Same batch.
 
 ## [3.0.28] - FAQ sections left out of the contents - 2026-11-23
 
