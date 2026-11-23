@@ -3,7 +3,7 @@
 Block child theme of Twenty Twenty-Five for
 [Bismika Allahuma: Muslim Responses to Anti-Islam Polemics](https://bismikaallahuma.org).
 
-Version 3.0.35. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
+Version 3.0.36. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
 or later; the built-in table of contents needs PHP 8.4. The folder name is
 `BMK`. Works with Rank Math (tested with 1.0.282), with or without a
 connected account.
@@ -43,7 +43,7 @@ connected account.
 | Security scan: last result, Scan now | Theme Options, Advanced; alerts in the admin banner and Site Health |
 | Structured data and meta tags | automatic: added to Rank Math's when it is connected, printed by the theme when it is not |
 | Image credits and licences | the image's custom fields `_bismika_credit`, `_bismika_creator`, `_bismika_source`, `_bismika_license`; the theme's own pictures in `inc/data/featured.json` and `inc/data/featured-images.json` |
-| Bible quotations in the theme's articles | the ESV as printed at thebible.exposed, each reference linked to its verse (`inc/site-setup/bible-esv.php`, `inc/data/bible-esv.json`) |
+| Bible quotations in the theme's articles | the ESV, each reference linked to its verse (`inc/site-setup/bible-esv.php`, `inc/data/bible-esv.json`) |
 | Translations of an article (hreflang) | the article's "Translations" box; subjects and tags on their edit screens; Theme Options, Languages (check, CSV) |
 | Unlisted articles | the article's "Unlisted" box, Quick Edit or Bulk Edit; the list in Theme Options, Articles |
 | Cookie consent bar | Theme Options, Privacy |

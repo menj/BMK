@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.36] - Bible quotations name the translation only - 2026-11-23
+
+### Changed
+
+- **The theme's articles no longer say where their Bible references lead.**
+  Each source line now reads only "Bible quotations are from the English
+  Standard Version", and its note gives the edition (Crossway, 2001); the
+  sentences that named the site the links lead to, and the one that called
+  a commentary note by that site's name, are gone. Every verse link stays.
+  Eight articles: the four debate articles, both Deuteronomy articles,
+  "al Faruqi on Christian Ethics" and "Mariyah al-Qibtiyyah".
+- On the live site, Site Setup version 30 runs step `bible_esv` again with
+  `inc/data/bible-esv-2.json`: the step now reads every
+  `inc/data/bible-esv*.json` and keeps track of each file per article.
+  A site still on the KJV text goes straight to the new wording.
+- The readme, changelog, upgrade notes and security notes describe the
+  links without naming the site.
+
 ## [3.0.35] - Documentation brought up to date - 2026-11-23
 
 ### Changed
@@ -14,7 +32,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   this one (3.0.27 to 3.0.34 had been placed under Upgrade Notice), and
   the Upgrade Notice gives one short note per release; the Description and
   Configuration sections cover the preferred-source invitation, ESV
-  quotations linked to The Bible Exposed, the Arabic ligatures, photographs
+  quotations with linked references, the Arabic ligatures, photographs
   and subject guides, the page-width setting, FAQ sections kept out of the
   contents, card excerpts, Trending topics and the Glossary in the footer.
 - **docs/readme.md**: "Where things are edited" lists the same settings,
@@ -257,12 +275,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.25] - Bible quotations in the ESV, linked to The Bible Exposed - 2026-11-23
+## [3.0.25] - Bible quotations in the ESV, with linked references - 2026-11-23
 
 ### Changed
 
 - **Every article the theme wrote now quotes the English Standard Version
-  as printed at thebible.exposed, and links each Bible reference to its
+  and links each Bible reference to its
   verse there**: "Can God Die?", "Paul, Jesus And Meat Sacrificed To Idols",
   "Haman In The Qur'an", "Did Abraham Call God \"Father\"?", both
   Deuteronomy articles, and "al Faruqi on Christian Ethics" (already ESV;
@@ -294,8 +312,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   women of the prophets' households in the Bible (Hagar, Bilhah, Zilpah,
   Keturah, David's and Solomon's concubines, Exodus 21:7–11, Leviticus
   25:44–46).
-- **Bible references from The Bible Exposed.** Bible quotations are the
-  ESV as printed at thebible.exposed, and each is linked to its verse there
+- **Linked Bible references.** Bible quotations are the
+  ESV, and each is linked to its verse
   (`/bible/<book>/<chapter>/#v<verse>`; 23 links, all checked), with three
   of its commentary notes (Keturah, polygamy, slavery). Galatians is
   framed with F. Bertram Clogg, <em>An Introduction to the New

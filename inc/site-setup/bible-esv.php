@@ -1,11 +1,11 @@
 <?php
 /**
- * inc/site-setup/bible-esv.php: Bible references linked to The Bible Exposed (3.0.25).
+ * inc/site-setup/bible-esv.php: Bible references linked to their verses (3.0.25).
  *
- * The theme's own articles quote the English Standard Version as printed at
- * thebible.exposed, and each reference in their notes and quotation
- * credits links to its verse there:
- * https://thebible.exposed/bible/<book>/<chapter>/#v<verse>.
+ * The theme's own articles quote the English Standard Version, and each
+ * reference in their notes and quotation credits links to its verse
+ * (bismika_bible_url() holds the address pattern). The articles name the
+ * translation only, never the site the links lead to (3.0.36).
  *
  * bismika_bible_link_refs() links "Genesis 16:3", "1 Kings 11:3",
  * "Psalm 102:25–27", and the bare references that follow one in the same
@@ -38,7 +38,7 @@ function bismika_bible_books() {
 	return $books;
 }
 
-/** A verse's address at The Bible Exposed. */
+/** A verse's address. */
 function bismika_bible_url( $book, $chapter, $verse ) {
 	$slug = in_array( $book, array( 'Psalm', 'Psalms' ), true ) ? 'psalms' : strtolower( str_replace( ' ', '-', $book ) );
 	return 'https://thebible.exposed/bible/' . $slug . '/' . (int) $chapter . '/#v' . (int) $verse;

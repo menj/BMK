@@ -131,8 +131,8 @@ consent calls for it:
 - **Wikipedia previews**: a summary is fetched from Wikipedia only when a
   reader points at a marked link.
 
-Bible references in the theme's articles link to thebible.exposed
-(3.0.25); they are ordinary links, with no script from that site.
+Bible references in the theme's articles are ordinary links to their
+verses (3.0.25), with no script from the site they lead to.
 
 ## Hardening (3.0.2)
 

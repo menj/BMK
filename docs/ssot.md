@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.35. This file records how the theme is built and the decisions
+Version 3.0.36. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -314,7 +314,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "29"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "30"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -1271,12 +1271,12 @@ a link. Block-gallery pictures are left out of the numbering.
 `[closing_mark]` become `<aside class="bismika-note-card --source|--author">`
 with a label: Source, About the author, First published or Note.
 
-**Bible references** (from 3.0.24): new articles quote the ESV as printed at
-The Bible Exposed and link each passage to its verse there,
-`https://thebible.exposed/bible/<book>/<chapter>/#v<verse>` (book slugs such as
-`genesis`, `1-chronicles`, `2-samuel`; commentary notes at
-`/commentary/<slug>/`). Quotations are checked word for word against the
-site's chapter pages before an article ships.
+**Bible references** (from 3.0.24): the theme's articles quote the ESV and
+link each passage to its verse (the address pattern is in
+`bismika_bible_url()`, inc/site-setup/bible-esv.php; book slugs such as
+`genesis`, `1-chronicles`, `2-samuel`). The articles name the translation
+only, never the site the links lead to (3.0.36). Quotations are checked word
+for word against the linked chapter pages before an article ships.
 
 From 3.0.25 every theme-written article follows this: the four debate
 articles, both Deuteronomy articles, al Faruqi and Mariyah.
