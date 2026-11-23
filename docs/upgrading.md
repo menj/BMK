@@ -2,6 +2,10 @@
 
 ---
 
+## Upgrading to 3.0.17
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator. Site Setup version 19 runs the `revisions` step once and replaces the text of "The Death of Muhammad (P)" with the revised article. It lands only if the article has not been edited since 23 November 2026, 05:32:15 GMT; otherwise the report names it and leaves it alone. Undo at Appearance, Site Setup puts the previous text back, and WordPress keeps it as a revision. Clear any page cache.
+
 ## Upgrading to 3.0.16
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 18 sets the Op-Ed's new picture and the writer of the four debate articles, and sets aside any Site Editor copy of the home template so the new section order applies), and clear any page cache.

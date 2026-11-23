@@ -6,6 +6,48 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.17] - "The Death of Muhammad (P)" revised - 2026-11-23
+
+### Changed
+
+- **"The Death of Muhammad (P): Poison, Prophethood, and the Misreading of
+  Sources"** is revised (`inc/data/revisions/2026-11-batch-04.json`; Site
+  Setup version 19 runs the `revisions` step once). It opens with Qur'an
+  69:44–47 in the King Fahd Uthmani text and A. Yusuf Ali's translation,
+  states the allegation and its purpose, and closes with a verdict and Qur'an
+  3:144. Every source was checked before use:
+  - The section on Qur'an 5:67 now discusses 5:67, with al-Tirmidhi 3046 on
+    the guards dismissed and Sahih Muslim 2190a ("Allah will never give you
+    the power to do it").
+  - One interval throughout: the meal at Khaybar came almost 4 years before
+    the death. The illness is given as 13 or 14 days (al-Mubarakpuri), the
+    fever from al-Bukhari 4442, 4443–4444 and 5648.
+  - Abu Dawud 4512 is quoted and answered in the text: the woman's "prophet
+    test" is hers, and by her own words he passed it.
+  - The poison's part in the death is set out as the Companions held it (Ibn
+    Mas'ud, Musnad Ahmad 3617, 3873, 4139: martyrdom) and as Western
+    historians hold it (Welch; Shoemaker, p. 301, nn. 72 and 75); neither
+    fits Qur'an 69:44–47.
+  - The claim that *abhar* "could refer to the abdominal aorta" is gone;
+    *watīn* and *abhar* are explained from Ibn al-Athir and al-Firuzabadi,
+    and the Prophet's words as the idiom for the approach of death.
+  - The poisons appendix is removed: it argued against a poison lying
+    dormant for years, which no report describes (al-Bukhari 2617 and 4428
+    describe a harm that stayed with him).
+  - Bible quotations are in the ESV, one wording each, linked to their
+    verses on thebible.exposed; Bible references and titles of works are in
+    the notes, which follow the house style.
+  - Rank Math: SEO title "Death Of Muhammad: Why The Poison Argument
+    Fails", a 116-character description, nine questions in the FAQ block,
+    "Further reading" in the theme's markup.
+  - The writing rules: "(P)" after the prophets, the editorial "we",
+    sentence-case headings, no contractions, no em dashes, no paragraph over
+    120 words. The two anatomy figures carry Gray's credit (1918, public
+    domain).
+
+The revision lands only while the article is as it was on 23 November 2026
+(05:32:15 GMT); an edit after that leaves it alone and names it in the report.
+
 ## [3.0.16] - Card excerpts and dates, headline hover, parallax - 2026-11-22
 
 ### Added

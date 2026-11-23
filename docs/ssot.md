@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.16. This file records how the theme is built and the decisions
+Version 3.0.17. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -575,6 +575,13 @@ site is named by its slug in `_bismika_thumb_slug` and resolved to its
 attachment; new images come in `media`.
 Batches are built from Markdown by `rev2wp.py` in the build workspace.
 
+Batch `2026-11-batch-04` (3.0.17, Site Setup version 19) revises "The Death of
+Muhammad (P)" (ID 8425 on the live site) to the article standards of 11b: one
+interval from Khaybar to the death, Qur'an 5:67 under its own heading, the
+Khaybar reports quoted and answered, ESV quotations linked to
+thebible.exposed, its own Rank Math meta, FAQ block and Further reading. Its
+`base_modified_gmt` is the live article's, taken from the REST API on the day.
+
 Batch `2026-11-batch-01` completes the four drafts left in the database
 and publishes them through the release schedule: "Original Sin Or
 Original Forgiveness" (day 1), "Arabic Bible 'Calligraphy'" and "Al
@@ -1087,6 +1094,7 @@ Site Setup at 3.0.2 (version 11):
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |
+| `revisions` batch 4 | `inc/data/revisions/2026-11-batch-04.json` | "The Death of Muhammad (P)" revised (3.0.17, Site Setup version 19); lands only while `post_modified_gmt` is 2026-11-23 05:32:15 |
 
 Site Setup at 3.0.12 (version 13) runs `articles` again for
 `inc/data/articles/2026-11-debate-answers.json`: four articles ("Can God

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.16
+Stable tag: 3.0.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.17 =
+Site Setup replaces the text of "The Death of Muhammad (P)" with a revised article, sources checked, unless the article was edited after 23 November 2026. Undo puts the previous text back.
+
 = 3.0.15 =
 The Contribute and Donate page gets a form that takes a message or a submitted response (a PDF or Word file, or a Google Docs link), kept privately under Messages. On Nginx, add the rule in docs/upgrading.md so the submissions folder is closed to the web. Captions, author notes and printed articles are set like a journal's.
 
@@ -238,6 +241,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.17 =
+* Changed: "The Death of Muhammad (P)" is revised: Qur'an 5:67 discussed under its own heading, one interval (almost 4 years) from Khaybar to the death, Abu Dawud 4512 answered, the poisons appendix removed, ESV quotations linked to thebible.exposed, notes in the house style, Rank Math title, description and FAQ.
 
 = 3.0.16 =
 * Fixed: the four debate articles name their writer, Mohd Elfie Nieshaem Juferi.
