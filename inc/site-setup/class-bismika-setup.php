@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'salutations', 'series', 'featured', 'nav_links', 'yoast', 'staging', 'newspaper', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -953,6 +953,53 @@ class Bismika_Setup {
 	 * excerpt, outside tags and addresses. Written straight in the table, so
 	 * the articles keep their "updated" dates; journaled.
 	 */
+	/**
+	 * 3.0.3: honorifics as their Arabic ligatures. "(P)", (PBUH), (SAW),
+	 * (AS), (RA), "Allah Subhana Wa Ta'ala" and the like become ﷺ, ﵇, ﵍,
+	 * ﵈, ﵁, ﵂ or ﷾ by the name before them (inc/honorifics.php); one with no
+	 * name before it is left. Titles, content, excerpts and the Rank Math
+	 * title and description. Runs after `garbled` (so "Muhammad?s" reads
+	 * "Muhammad’s" first) and after the steps that write article text. Journaled.
+	 */
+	private static function salutations() {
+		global $wpdb;
+		if ( ! function_exists( 'bismika_honorifics_convert' ) ) {
+			return;
+		}
+		$like  = "( post_content LIKE '%(%' OR post_title LIKE '%(%' OR post_excerpt LIKE '%(%' OR post_content LIKE '%Ta\\'ala%' OR post_content LIKE '%SWT%' )";
+		$rows  = $wpdb->get_results( "SELECT ID, post_title, post_content, post_excerpt FROM {$wpdb->posts} WHERE post_type IN ('post','page','bismika_video') AND post_status NOT IN ('trash','auto-draft','inherit') AND {$like}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$stats = array( 'done' => 0, 'left' => 0 );
+		$posts = 0;
+		foreach ( $rows as $row ) {
+			$new = array();
+			foreach ( array( 'post_title', 'post_content', 'post_excerpt' ) as $field ) {
+				$value = bismika_honorifics_convert( $row->$field, $stats );
+				if ( $value !== $row->$field ) {
+					$new[ $field ] = $value;
+				}
+			}
+			foreach ( array( 'rank_math_title', 'rank_math_description' ) as $key ) {
+				$meta = (string) get_post_meta( (int) $row->ID, $key, true );
+				if ( '' !== $meta ) {
+					$value = bismika_honorifics_convert( $meta, $stats );
+					if ( $value !== $meta ) {
+						self::$journal->record_meta( (int) $row->ID, $key );
+						update_post_meta( (int) $row->ID, $key, wp_slash( $value ) );
+					}
+				}
+			}
+			if ( $new ) {
+				self::$journal->record_post_raw( (int) $row->ID, array_keys( $new ) );
+				$wpdb->update( $wpdb->posts, $new, array( 'ID' => (int) $row->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $row->ID );
+				$posts++;
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Articles', __( 'Salutations', 'bismika' ), sprintf( '%1$d salutations and honorifics now their Arabic ligatures, shown as pictures, in %2$d articles and pages; %3$d with no name before them left as written', $stats['done'], $posts, $stats['left'] ) );
+		}
+	}
+
 	private static function garbled() {
 		global $wpdb;
 		$file = BISMIKA_DIR . '/inc/data/garbled.json';
@@ -1051,6 +1098,7 @@ class Bismika_Setup {
 		if ( ! function_exists( 'bismika_series_defs' ) ) {
 			return;
 		}
+		update_option( 'bismika_series_rev', (string) time(), false ); // new or changed definitions take effect at once
 		$hub = get_page_by_path( 'responses' );
 		if ( ! $hub ) {
 			$id = wp_insert_post( wp_slash( array(

@@ -6,6 +6,39 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.3] - Honorifics and subject guides - 2026-11-23
+
+### Added
+
+- **Honorifics as their Arabic ligatures** (`inc/honorifics.php`,
+  `assets/css/honorifics.css`, `assets/images/honorifics/`, Site Setup
+  step `salutations`). The archive wrote the salutations in Latin
+  letters: "(P)" 1,399 times, with (PBUH), (AS), (S), (SAW), (RA) and
+  "Allah Subhana Wa Ta'ala". Each becomes the ligature for the person
+  before it: ﷺ for the Prophet (1,143), ﵇ for the other prophets and the
+  angels (540), ﵍ for Maryam (15), ﵈ for a plural (8), ﵁ and ﵂ for the
+  Companions (17), ﷾ for God (28) and ﵎ once, with ﷿ and ﷻ ready for
+  "ʿazza wa jall" and "jalla jalāluhu". Six with no name
+  before them stay as written. The text keeps the character; readers see
+  a WebP picture of it in the colour of the text, and screen readers hear
+  "peace be upon him" and the like. Undo restores the Latin forms.
+- **Eleven subject guides** (`inc/series/series.php`): How the Qur’an Was
+  Preserved, The Qur’an and the Earlier Scriptures, The Arabic of the
+  Qur’an, The Qur’an and the Natural World, The Evidence for Muhammad’s
+  Prophethood, Difficult Reports in the Life of the Prophet, God in Islam,
+  Jesus and the Trinity, Paul of Tarsus, Law, War and Society in Islam,
+  and How the Bible Came Together. Each gathers its categories plus named
+  articles; every article in a critic's index is also on one. The
+  response hub stays and lists them first.
+
+### Fixed
+
+- **Site Setup on a site two versions behind**: the steps of 3.0.2
+  (`featured`) and 3.0.3 are in the lists for every earlier setup version,
+  so a site that skips a release still runs them.
+
+---
+
 ## [3.0.2] - Featured photographs - 2026-11-22
 
 ### Added

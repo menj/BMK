@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.2' );
+define( 'BISMIKA_VERSION', '3.0.3' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -43,6 +43,7 @@ require BISMIKA_DIR . '/inc/assets.php';            // Front-end and editor asse
 require BISMIKA_DIR . '/inc/redirects.php';         // Redirects through Rank Math; spam answers 410 (3.0.1).
 require BISMIKA_DIR . '/inc/feed-redirector.php';   // Feed suppression and robots.txt.
 require BISMIKA_DIR . '/inc/arabic-fonts.php';      // Qur'an and hadith blocks and shortcodes.
+require BISMIKA_DIR . '/inc/honorifics.php';        // Salutations and honorifics as ligatures, shown as WebP (3.0.3).
 require BISMIKA_DIR . '/inc/shortcodes.php';        // pullquote, polemical, bismika_ad.
 require BISMIKA_DIR . '/inc/glossary-linker.php';   // Opt-in glossary linking.
 require BISMIKA_DIR . '/inc/ads.php';               // Fixed AdSense slots.

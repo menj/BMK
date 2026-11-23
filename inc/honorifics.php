@@ -1,0 +1,271 @@
+<?php
+/**
+ * inc/honorifics.php: honorifics as Arabic ligatures, shown as WebP (3.0.3).
+ *
+ * The archive writes honorifics in Latin letters: "(P)" most often, also
+ * (PBUH), (SAW), (S), (AS), "(peace be upon him)", (RA), (r.a.) and "Allah
+ * Subhana Wa Ta'ala". Site Setup step `salutations` replaces each, in the
+ * database, with its Unicode ligature, judged from the name before it:
+ *
+ *   the Prophet Muhammad            U+FDFA  ṣallā Allāhu ʿalayhi wa-sallam
+ *   another prophet, or an angel    U+FD47  ʿalayhi al-salām
+ *   Maryam, Hajar, Asiya            U+FD4D  ʿalayhā al-salām
+ *   "(peace be upon them)", plurals U+FD48  ʿalayhim al-salām
+ *   a Companion                     U+FD41  raḍiya Allāhu ʿanhu
+ *   a woman Companion               U+FD42  raḍiya Allāhu ʿanhā
+ *   God                             U+FDFE  subḥānahu wa-taʿālā
+ *                                   U+FDFF  ʿazza wa-jall
+ *                                   U+FDFB  jalla jalāluhu
+ *                                   U+FD4E  tabāraka wa-taʿālā
+ *
+ * A salutation with no name before it is left as written. The text stays
+ * text in the database, so it can be searched, copied and moved. On the
+ * front end bismika_honorifics_render() shows each ligature standing in
+ * English text as its picture: a WebP mask in assets/images/honorifics/,
+ * painted in the colour of the text around it (assets/css/honorifics.css),
+ * with the character kept underneath for copying and an English label for
+ * screen readers. Ligatures inside Arabic stay text. The owner chose
+ * pictures for these marks on 23 November 2026, an exception to the rule
+ * that Arabic is text (docs/ssot.md, section 9y).
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.3
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The ligatures: character => file slug, English label.
+ *
+ * @return array<string,array{0:string,1:string}>
+ */
+function bismika_honorifics() {
+	return array(
+		"\u{FDFA}" => array( 'salawat', 'peace be upon him' ),
+		"\u{FD47}" => array( 'alayhi-salam', 'peace be upon him' ),
+		"\u{FD4D}" => array( 'alayha-salam', 'peace be upon her' ),
+		"\u{FD48}" => array( 'alayhim-salam', 'peace be upon them' ),
+		"\u{FD41}" => array( 'radiyallahu-anhu', 'may God be pleased with him' ),
+		"\u{FD42}" => array( 'radiyallahu-anha', 'may God be pleased with her' ),
+		"\u{FDFE}" => array( 'subhanahu-wa-taala', 'glorified and exalted is He' ),
+		"\u{FDFF}" => array( 'azza-wa-jall', 'mighty and majestic is He' ),
+		"\u{FDFB}" => array( 'jalla-jalaluhu', 'exalted is His majesty' ),
+		"\u{FD4E}" => array( 'tabaraka-wa-taala', 'blessed and exalted is He' ),
+	);
+}
+
+/** The names that decide the ligature, by kind: regex alternations, matched whole-word, case-sensitive. */
+function bismika_honorific_names() {
+	return array(
+		'prophet' => 'Allah\'s Apostle|Allah’s Apostle|Muhammad|Muḥammad|Mohammed|Mohammad|Muhammed|Prophet|Messenger|Rasul|Rasulullah|Rasool|Ahmad|Mustafa',
+		'her'     => 'Mary|Maryam|Mariam|Marium|Hagar|Hajar|Hājar|Asiya|Asiyah|Āsiya',
+		'him'     => 'Jesus|Isa|Eesa|Eesho|ʿĪsā|ʿIsa|Christ|Messiah|Moses|Musa|Mūsā|Abraham|Ibrahim|Ibrāhīm|Aaron|Harun|Hārūn|Adam|Ādam|Noah|Nuh|Nūḥ|David|Dawud|Dāwūd|Solomon|Sulayman|Sulaymān|Ishmael|Isma\'il|Ismaʿil|Ismāʿīl|Isma’il|Ismail|Isaac|Ishaq|Isḥāq|Jacob|Yaqub|Yaʿqūb|Ya\'qub|Joseph|Yusuf|Yūsuf|John|Yahya|Yaḥyā|Zechariah|Zachariah|Zakariya|Zakariyya|Zakariyyā|Elijah|Ilyas|Ilyās|Elisha|Jonah|Yunus|Yūnus|Job|Ayyub|Ayyūb|Lot|Lut|Lūṭ|Hud|Hūd|Salih|Ṣāliḥ|Shu\'ayb|Shuʿayb|Shuaib|Idris|Idrīs|Enoch|Ezekiel|Gabriel|Jibril|Jibrīl|Jibreel|Michael|Mikail|Ezra|Uzair|Daniel|Isaiah|Jeremiah|Samuel|Saul|Talut|Ṭālūt|Dhul-Kifl|Luqman',
+		'woman'   => 'Khadijah|Khadija|Khadīja|Khadījah|Khad\?jah|Aisha|Aishah|A\'isha|A’isha|A’ishah|ʿĀʾisha|ʿĀʾishah|ʿAʾisha|Ayesha|Fatimah|Fatima|Fāṭima|Fāṭimah|Hafsa|Hafsah|Ḥafṣa|Umm Salama|Umm Salamah|Zaynab|Zainab|Sawda|Sawdah|Safiyya|Safiyyah|Ṣafiyya|Maymuna|Maymunah|Juwayriyya|Juwayriyyah|Asma|Asmaʾ|Sumayya|Sumayyah|Umm Habiba|Umm Ḥabība|Ruqayya|Ruqayyah|Umm Kulthum|Halima|Halimah|Umm Sulaym|Umm Ayman|Nusayba|Nusaybah',
+	);
+}
+
+/**
+ * The last name of each kind in a stretch of text: kind and offset of the latest.
+ *
+ * @param string $text Plain text.
+ * @param array  $kinds Kinds to look for.
+ * @return array{0:string,1:int} Kind ('' for none) and offset.
+ */
+function bismika_honorific_last_name( $text, array $kinds ) {
+	$names = bismika_honorific_names();
+	$kind  = '';
+	$at    = -1;
+	foreach ( $kinds as $k ) {
+		if ( preg_match_all( '/(?<![\p{L}\p{M}])(?:' . $names[ $k ] . ')(?![\p{L}\p{M}])/u', $text, $m, PREG_OFFSET_CAPTURE ) ) {
+			$last = end( $m[0] );
+			if ( $last[1] > $at ) {
+				$at   = $last[1];
+				$kind = $k;
+			}
+		}
+	}
+	return array( $kind, $at );
+}
+
+/**
+ * The ligature for a salutation, judged from the plain text before it.
+ *
+ * @param string $form   The salutation as written, without brackets.
+ * @param string $before Plain text before it, nearest last.
+ * @param string $main   The kind the whole text is mostly about ('' if none clearly is), for "He (P)" with no name near.
+ * @return string Ligature, or '' to leave it.
+ */
+function bismika_honorific_for( $form, $before, $main = '' ) {
+	$f = strtolower( rtrim( $form, '.' ) );
+	if ( 'peace be upon them' === $f ) {
+		return "\u{FD48}";
+	}
+	if ( 'peace be upon her' === $f ) {
+		return "\u{FD4D}";
+	}
+	$near = mb_substr( $before, -120 );
+	$end  = mb_strlen( $near );
+	$word = preg_match( '/([\p{L}\p{M}\'’?]+?)(?:[\'’?]s?)?[\s\x{00A0}]*$/u', $near, $w ) ? $w[1] : '';
+
+	/* The Companions: raḍiya Allāhu ʿanhu, or ʿanhā for a woman. */
+	if ( in_array( $f, array( 'ra', 'r.a', 'radiyallahu anhu', 'radiyallahu anha', 'radi allahu anhu', 'radi allahu anha' ), true ) ) {
+		if ( false !== strpos( $f, 'anha' ) || preg_match( '/^(?:she|her|She|Her)$/', $word ) ) {
+			return "\u{FD42}";
+		}
+		$names = bismika_honorific_names();
+		$tail  = '(?![\p{L}\p{M}])[\'’?]?s?[\s\x{00A0}]*(?:\([A-Za-z.]{1,4}\)[\s\x{00A0}]*)?$/u';
+		if ( preg_match( '/(?<![\p{L}\p{M}])(?:' . $names['her'] . ')' . $tail, $near ) ) {
+			return "\u{FD4D}"; // Maryam is ʿalayhā al-salām, whatever the writer abbreviated
+		}
+		/* A woman only when her name is the one right before the mark: "A’isha (RA) 67, Abbas (RA)" is ʿanhu for Abbas. */
+		return preg_match( '/(?<![\p{L}\p{M}])(?:' . $names['woman'] . ')' . $tail, $near ) ? "\u{FD42}" : "\u{FD41}";
+	}
+
+	/* "the past Prophets (P)", "His messengers (P)": the plural takes ʿalayhim al-salām. */
+	if ( preg_match( '/(?<![\p{L}])(?:[Pp]rophets|[Mm]essengers|[Aa]postles|[Aa]ngels)[\s\x{00A0}]*$/u', $near ) ) {
+		return "\u{FD48}";
+	}
+	list( $kind, $at ) = bismika_honorific_last_name( $near, array( 'prophet', 'her', 'him' ) );
+	if ( preg_match( '/^(?:he|him|his|He|Him|His)$/', $word ) && ( '' === $kind || $at < $end - 40 ) ) {
+		list( $kind ) = bismika_honorific_last_name( mb_substr( $before, -500 ), array( 'prophet', 'her', 'him' ) );
+		if ( '' === $kind && '' !== $main && preg_match( '/^(?:He|Him|His)$/', $word ) ) {
+			$kind = $main; // the capitalised pronoun of the person the article is about
+		}
+	} elseif ( $at < $end - 40 ) {
+		$kind = ''; // the name is too far back to be the one meant
+	}
+	/* (S) and (s) are a salutation only straight after the Prophet's name or title. */
+	if ( 's' === $f && ( 'prophet' !== $kind || ! preg_match( '/(?:' . bismika_honorific_names()['prophet'] . ')[\'’?s]*[\s\x{00A0}]*$/u', $near ) ) ) {
+		return '';
+	}
+	$lig = array( 'prophet' => "\u{FDFA}", 'her' => "\u{FD4D}", 'him' => "\u{FD47}" );
+	return $lig[ $kind ] ?? '';
+}
+
+/**
+ * The kind of person a text is mostly about: 'prophet' or 'him' when its
+ * names count at least twice the other's, else ''.
+ *
+ * @param string $text HTML or plain text.
+ * @return string
+ */
+function bismika_honorific_main( $text ) {
+	$plain = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$n     = array();
+	foreach ( array( 'prophet', 'him' ) as $k ) {
+		$n[ $k ] = preg_match_all( '/(?<![\p{L}\p{M}])(?:' . bismika_honorific_names()[ $k ] . ')(?![\p{L}\p{M}])/u', $plain );
+	}
+	if ( $n['prophet'] >= 3 && $n['prophet'] >= 2 * $n['him'] ) {
+		return 'prophet';
+	}
+	if ( $n['him'] >= 3 && $n['him'] >= 2 * $n['prophet'] ) {
+		return 'him';
+	}
+	return '';
+}
+
+/**
+ * Replace the Latin honorifics in a piece of text with their ligatures.
+ *
+ * @param string $text  HTML or plain text.
+ * @param array  $stats Counts: done, left.
+ * @return string
+ */
+function bismika_honorifics_convert( $text, array &$stats ) {
+	$stats += array( 'done' => 0, 'left' => 0 );
+	$text   = (string) $text;
+
+	/* God: "Allah Subhana Wa Ta'ala", "(SWT)", "ʿazza wa jall" and the rest, after His name or "He". */
+	$god  = '(?:Allah|Allāh|God|Lord|He|Him|His)[\s\x{00A0}]*(?:<(?:em|i)>[\s\x{00A0}]*)?';
+	$divine = array(
+		"\u{FDFE}" => '\(?(?:[Ss]ubh?ana(?:hu)?|[Ss]ubhan)[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Tt]a[\'’`]?[Aa]laa?\)?|\(?(?:SWT|S\.W\.T\.?|swt|s\.w\.t\.?)\)?',
+		"\u{FDFF}" => '\(?[`ʿ\']?[Aa]zza[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Jj]all?\)?|\(AWJ\)',
+		"\u{FDFB}" => '\(?[Jj]alla[\s\x{00A0}-]*[Jj]alaa?luhu\)?|\(JJ\)',
+		"\u{FD4E}" => '\(?[Tt]abaraka?[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Tt]a[\'’`]?[Aa]laa?\)?',
+	);
+	foreach ( $divine as $lig => $re ) {
+		$text = (string) preg_replace_callback( '/(' . $god . ')(?:' . $re . ')(?![\p{L}])(?:[\s\x{00A0}]*<\/(?:em|i)>)?/u', static function ( $m ) use ( $lig, &$stats ) {
+			$stats['done']++;
+			/* The italic tag that held the transliteration goes with it. */
+			return preg_replace( '/[\s\x{00A0}]*<(?:em|i)>[\s\x{00A0}]*$/u', ' ', $m[1] ) . $lig;
+		}, $text );
+	}
+
+	if ( false === strpos( $text, '(' ) ) {
+		return $text;
+	}
+	$main  = bismika_honorific_main( $text );
+	$forms = 'P|p|PBUH|pbuh|Pbuh|SAW|saw|SAWS|saws|S\.A\.W\.?|s\.a\.w\.?|S\.A\.W\.S\.?|AS|A\.S\.?|S|s|RA|ra|Ra|R\.A\.?|r\.a\.?|[Pp]eace be upon him|[Pp]eace be upon her|[Pp]eace be upon them|[Rr]adi(?:y?a)?[\s-]?[Aa]llahu? [Aa]nh[ua]';
+	$re    = '~(?<=[\s\x{00A0}>;\p{L}\'’`?])(?:<sup\b[^>]*>\s*)?\((' . $forms . ')\)(?:\s*</sup>)?~u';
+	return (string) preg_replace_callback( $re, static function ( $m ) use ( $text, $main, &$stats ) {
+		$start = $m[0][1];
+		$prev  = $start > 0 ? $text[ $start - 1 ] : ' ';
+		/* "(s)" straight after a word is a plural, as in "incident(s)". */
+		if ( 's' === strtolower( $m[1][0] ) && ! preg_match( '/[\s>;]/', $prev ) && "\xA0" !== $prev ) {
+			return $m[0][0];
+		}
+		$before = html_entity_decode( wp_strip_all_tags( substr( $text, max( 0, $start - 2000 ), min( 2000, $start ) ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$lig    = bismika_honorific_for( $m[1][0], $before, $main );
+		if ( '' === $lig ) {
+			$stats['left']++;
+			return $m[0][0];
+		}
+		$stats['done']++;
+		/* Keep one space between the name and the mark. */
+		return ( preg_match( '/[\s>;]/', $prev ) || "\xA0" === $prev ? '' : ' ' ) . $lig;
+	}, $text, -1, $count, PREG_OFFSET_CAPTURE );
+}
+
+/* ------------------------------------------------------------------ */
+/* Front end: the ligatures as pictures.                              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Show each ligature in running English as its WebP mask. A ligature next
+ * to Arabic letters, or inside a tag, a script, a style or a Qur'an or
+ * hadith block, stays text.
+ *
+ * @param string $html HTML.
+ * @return string
+ */
+function bismika_honorifics_render( $html ) {
+	$html = (string) $html;
+	$map  = bismika_honorifics();
+	if ( ! preg_match( '/[' . implode( '', array_keys( $map ) ) . ']/u', $html ) || is_admin() || is_feed() || ( function_exists( 'wp_is_json_request' ) && wp_is_json_request() ) ) {
+		return $html;
+	}
+	$kept = array();
+	$html = preg_replace_callback( '~<(script|style|textarea|title)\b.*?</\1>|<(blockquote|div|p|span)\b[^>]*class="[^"]*bismika-(?:quran|hadith|ayah)[^"]*"[^>]*>.*?</\2>~is', static function ( $m ) use ( &$kept ) {
+		$kept[] = $m[0];
+		return '<!--bismika-honorific-kept-' . ( count( $kept ) - 1 ) . '-->';
+	}, $html );
+	$chars  = implode( '', array_keys( $map ) );
+	$arabic = '\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{08A0}-\x{08FF}\x{FB50}-\x{FDF9}\x{FE70}-\x{FEFF}';
+	$parts  = preg_split( '/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	foreach ( $parts as $i => $part ) {
+		if ( 1 === $i % 2 || ! preg_match( '/[' . $chars . ']/u', $part ) ) {
+			continue;
+		}
+		$parts[ $i ] = (string) preg_replace_callback( '/(?<![' . $arabic . '])(?<![' . $arabic . '][\s\x{00A0}])([' . $chars . '])(?![\s\x{00A0}]?[' . $arabic . '])/u', static function ( $m ) use ( $map ) {
+			list( $slug, $label ) = $map[ $m[1] ];
+			return '<span class="bismika-honorific bismika-honorific--' . esc_attr( $slug ) . '" role="img" aria-label="' . esc_attr( $label ) . '"><span class="bismika-honorific__text" aria-hidden="true">' . $m[1] . '</span></span>';
+		}, $part );
+	}
+	$html = implode( '', $parts );
+	foreach ( $kept as $k => $chunk ) {
+		$html = str_replace( '<!--bismika-honorific-kept-' . $k . '-->', $chunk, $html );
+	}
+	return $html;
+}
+add_filter( 'the_content', 'bismika_honorifics_render', 10 );
+add_filter( 'the_excerpt', 'bismika_honorifics_render', 20 );
+add_filter( 'comment_text', 'bismika_honorifics_render', 20 );
+foreach ( array( 'core/post-title', 'core/post-excerpt', 'core/heading' ) as $bismika_block ) {
+	add_filter( 'render_block_' . $bismika_block, 'bismika_honorifics_render', 20 );
+}
+unset( $bismika_block );
+
+/* The styles, on every front-end page: articles, cards and lists all carry titles. */
+add_action( 'wp_enqueue_scripts', static function () {
+	wp_enqueue_style( 'bismika-honorifics', BISMIKA_URI . '/assets/css/honorifics.css', array(), BISMIKA_VERSION );
+} );

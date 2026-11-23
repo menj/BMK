@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.3 =
+Site Setup turns the written salutations ((P), (PBUH), (AS), (RA), "Subhana Wa Ta'ala") into their Arabic ligatures, shown as pictures, and adds eleven subject guides to the response indexes. Undo reverses both. See docs/upgrading.md.
+
 = 3.0.2 =
 Site Setup gives the 232 articles that showed only the logo a photograph from Pexels or Pixabay, with its credit and licence. An image an editor chose is kept. Undo removes the new images. See docs/upgrading.md.
 
@@ -182,6 +185,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.3 =
+* Salutations and honorifics as their Arabic ligatures (ﷺ, ﵇, ﵍, ﵈, ﵁, ﵂, ﷾ and three more for God), chosen by the name before them and shown as WebP pictures in the colour of the text.
+* Eleven subject guides at /responses/, each gathering the articles on one subject under a neutral title.
 
 = 3.0.2 =
 * Featured photographs for the 232 articles that had none, from Pexels and Pixabay, each credited with its photographer, source and licence.

@@ -2,6 +2,25 @@
 
 ---
 
+## Upgrading from 3.0.2 to 3.0.3
+
+1. Back up the database.
+2. Upload `BMK-3.0.3.zip` with "Replace current with uploaded".
+3. Open the Dashboard as an administrator. Site Setup runs two steps once:
+   `salutations` turns the written salutations into their Arabic
+   ligatures in titles, articles, excerpts and the Rank Math title and
+   description; `series` creates the eleven subject guides under
+   /responses/. The report lists the counts, including the salutations
+   left as written because no name stood before them.
+4. Look at two or three articles. The ligatures show as pictures in the
+   colour of the text; copying a passage copies the Arabic character.
+
+Undo in Appearance, Site Setup restores the Latin salutations and removes
+the new pages. A site still on 3.0.1 gets the 3.0.2 photographs in the
+same run.
+
+---
+
 ## Upgrading from 3.0.1 to 3.0.2
 
 1. Back up the database.

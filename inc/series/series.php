@@ -1,6 +1,6 @@
 <?php
 /**
- * inc/series/series.php: response indexes (3.0.1).
+ * inc/series/series.php: response indexes (3.0.1) and subject guides (3.0.3).
  *
  * One page per running argument or named critic, listing every response
  * the site has published on it: Bible contradictions, alleged errors in the
@@ -23,7 +23,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The indexes.
  *
- * @return array<string,array> key => title, kind (subject|critic), intro, cats or names
+ * @return array<string,array> key => title, kind (subject|critic), intro, cats and slugs
+ *                             (subject) or names (critic); guide (bool) for a subject guide
  */
 function bismika_series_defs() {
 	$defs = array(
@@ -44,12 +45,232 @@ function bismika_series_defs() {
 			'kind'  => 'subject',
 			'intro' => 'Misquotation, forged sources and staged “conversions” in missionary literature, documented from the missionaries’ own pages.',
 			'cats'  => array( 'christian-deception' ),
+			'slugs' => array(
+				'answering-islam-preaching-what-they-do-not-practise',
+				'missionary-vs-terrorist',
+				'nabeel-qureshi',
+				'on-revising-bigotry',
+				'some-notes-on-sam-shamouns-lowly-character',
+				'splitting-hairs-jochen-katz',
+				'wood-chopped-down',
+			),
 		),
 		'book-reviews'         => array(
 			'title' => 'Book Reviews',
 			'kind'  => 'subject',
 			'intro' => 'Reviews of the books most often cited against Islam, and of the scholarship that answers them.',
 			'cats'  => array( 'book-reviews' ),
+		),
+		/*
+		 * 3.0.3: subject guides. One page per subject the site's critics write
+		 * on, titled by the subject, never by the critic. Each holds the
+		 * articles of its categories plus those listed by slug, so every
+		 * article in a critic's index is also found under its subject.
+		 */
+		'quran-preservation' => array(
+			'title' => 'How the Qur’an Was Preserved',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'The written and recited transmission of the Qur’an: the codices, the seven aḥruf, the readings and the early manuscripts, set out from the sources.',
+			'cats'  => array( 'quran-textual-integrity', 'quran-manuscripts' ),
+			'slugs' => array(
+				'the-ahruf-of-the-quraan',
+				'the-qiraaat-of-the-quran',
+				'early-preservation-transmission-of-the-quran',
+				'criticism-arthur-jefferys-materials-history-text-quran-codices',
+				'review-collection-quran-john-burton',
+				'geschichte-des-qorans-theodore-noeldeke',
+			),
+		),
+		'quran-and-earlier-scripture' => array(
+			'title' => 'The Qur’an and the Earlier Scriptures',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'Where the Qur’an’s stories meet those of the Bible and the apocrypha, and why shared material is not borrowing.',
+			'cats'  => array( 'quran-sources' ),
+			'slugs' => array(
+				'bible-borrowing-theory-quran-revisited',
+				'sources-of-the-quran-question-for-the-critics',
+				'response-to-is-the-quran-corrupted-biblical-characters-in-the-quran',
+				'response-to-jay-smith-biblical-characters-in-the-quran',
+				'hagarism-story-book-written-infidels',
+				'ibn-warraq-origins-of-the-koran-critical-analysis',
+				'ibn-warraq-the-origins-of-the-koran',
+				'in-the-fog-of-history',
+			),
+		),
+		'quran-arabic' => array(
+			'title' => 'The Arabic of the Qur’an',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'The Qur’an’s words, grammar and style read in its own language: the readings proposed from Syriac and Aramaic, disputed verses and the claim of eloquence.',
+			'cats'  => array(  ),
+			'slugs' => array(
+				'response-claims-eloquence-quran',
+				'understanding-arabic-grammar',
+				'musiun-expanding',
+				'review-of-christoph-luxenberg-die-syro-aramaische-lesart-des-koran-ein-beitrag-zur-entschlusselung-der-koransprache',
+				'simon-hopkins-review-christoph-luxenberg-die-syro-aramaiche-lesart-des-koran',
+				'luxenberg-on-houris',
+				'christoph-hegers-problematic-reconstruction-quranic-sura-96',
+				'quran-4125-and-christoph-hegers-ignorance',
+				'the-furqan-the-warner-correcting-christoph-hegers-misinterpretation-of-quran-251',
+				'furqaan-commentary-on-the-zaman-heger-debate',
+				'the-quranic-etymologies-of-nazarene-and-gospel-and-their-historical-implications',
+				'maalik-vs-molech-the-missionary-name-game',
+				'sabaan-mina-al-mathani-repeated',
+			),
+		),
+		'quran-natural-world' => array(
+			'title' => 'The Qur’an and the Natural World',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'What the Qur’an says of creation, the heavens and living things, read in the language of its first hearers and the classical commentaries.',
+			'cats'  => array( 'miraculous-features' ),
+			'slugs' => array(
+				'six-or-eight-days-of-creation',
+				'six-or-eight-days-of-creation-revisited',
+				'days-creation-revisited-collection-major-commentaries-quran-4110',
+				'cosmology-and-the-holy-quran-a-response-to-richard-carrier',
+				'prostrating-sun-shooting-star-language-of-appearance',
+				'talking-ants-in-the-quran',
+				'surah-al-anbiyaa30-and-the-missionary-felix-culpa',
+				'modern-science-finds-god',
+				'hadiths-of-the-fly-bacteriophages',
+				'hadith-of-the-fly-two-wings-critics-limits',
+				'were-men-really-60-cubits-tall',
+				'camel-milk-and-urine-hadiths',
+			),
+		),
+		'prophethood-of-muhammad' => array(
+			'title' => 'The Evidence for Muhammad’s Prophethood',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'How a claim to prophethood is tested, and how the life, the revelation experience and the character of the Prophet meet the test.',
+			'cats'  => array(  ),
+			'slugs' => array(
+				'genuineness-prophet-similarity-experiences-biblical-prophets',
+				'psychological-impact-of-the-fatrah',
+				'the-subjective-consciousness-of-muhammad',
+				'biblical-prophets-epileptic-symptoms',
+				'demon-possessed-prophet',
+				'before-prophethood',
+				'the-illiterate-prophet',
+				'refutation-of-arthur-jefferys-was-muhammad-a-prophet-from-his-infancy',
+				'the-prophet-muhammads-miracles',
+				'hans-kung-on-muhammad',
+				'kung-controversy-analysis-jochen-katzs-tirade',
+				'evaluation-of-common-missionary-allegations-about-the-personality-of-muhammad',
+				'lies-about-muhammad',
+				'ishmael-father-muhammad',
+				'ishmael-father-muhammad-revisited',
+				'buddhist-indictment-of-muhammad-re-examined',
+				'peace-be-upon-him',
+				'waraqa-ibn-naufal-and-the-christian-polemics',
+			),
+		),
+		'difficult-reports' => array(
+			'title' => 'Difficult Reports in the Life of the Prophet',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'The reports most often quoted against the Prophet, each read with its chains, its context and the judgement of the hadith scholars.',
+			'cats'  => array( 'jews-of-arabia' ),
+			'slugs' => array(
+				'killing-abu-afak-asma-bint-marwan',
+				'narratives-marriage-zaynab-prophet',
+				'qadi-iyad-on-the-story-of-zayd-and-zaynab',
+				'the-muslim-scholars-regarding-the-bewitchment-of-the-prophet-muhammad',
+				'those-are-their-high-flying-lies-indeed',
+				'those-are-the-high-flying-cranes',
+				'story-of-the-cranes-or-satanic-verses',
+				'marriage-of-aisha',
+				'safiyyah-jewish-wife',
+				'death-of-muhammad',
+				'allegations-of-atrocities',
+				'nursing-of-adults',
+				'al-zutt-riding-allegation',
+			),
+		),
+		'god-in-islam' => array(
+			'title' => 'God in Islam',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'The one God of the Qur’an, His names, and the claims that Allah is a moon god, a Syrian idol or a deity other than the God of Abraham.',
+			'cats'  => array( 'allah-god' ),
+			'slugs' => array(
+				'islamic-monotheism',
+				'worshipping-the-same-or-a-different-god',
+				'hubal-worship',
+				'allah-hazor-statue',
+			),
+		),
+		'jesus-and-the-trinity' => array(
+			'title' => 'Jesus and the Trinity',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'Who Jesus was in the gospels and in the Qur’an, and how the doctrines of his deity and of the Trinity came to be.',
+			'cats'  => array( 'jesus', 'christian-doctrines' ),
+			'slugs' => array(
+				'the-conception-of-jesus-the-perverted-missionary-claims',
+				'observation-of-answering-islam-response-to-i-am-what-i-am-a-bible-commentary',
+				'i-am-what-i-am-a-bible-commentary',
+				'bible-commentary-on-john-1036',
+				'son-mother-father-responding-banal-missionary-logic',
+				'trinity-water-analogy-problem-of-rank',
+				'the-descent-of-jesus-son-of-mary-as-portrayed-in-the-quran',
+			),
+		),
+		'paul-of-tarsus' => array(
+			'title' => 'Paul of Tarsus',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'Paul’s letters against the teaching of Jesus: his sources, his claim to inspiration and his place in Islam.',
+			'cats'  => array( 'paul-of-tarsus' ),
+			'slugs' => array(
+				'the-problem-of-paul',
+				'the-problem-of-paul-regarding-esau',
+				'epimenides-paradox-was-paul-inspired',
+				'epimenides-paradox-revisited',
+				'pauls-dependency-on-talmudic-writings-evidence-of-new-testament-borrowing',
+				'the-apocryphal-books-of-elijah-paul',
+				'paul-and-the-inspiration-of-scripture',
+				'paul-of-tarsus-the-clear-cut-hypocrite',
+				'the-spuriousness-of-so-called-pauline-epistles-exemplified-by-the-epistle-to-the-galatians',
+			),
+		),
+		'law-and-society' => array(
+			'title' => 'Law, War and Society in Islam',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'Jihad and the spread of Islam, apostasy, marriage and divorce, and the moral law, compared with the Bible where the charge invites it.',
+			'cats'  => array( 'women-in-islam' ),
+			'slugs' => array(
+				'islam-spread-sword',
+				'jihad-by-sir-thomas-w-arnold',
+				'legislation-beginning-jihad',
+				'dar-al-islam-and-dar-al-harb-its-definition-and-significance',
+				'christians-killed-apostates-too',
+				'homosexuality-in-islam-is-haraam',
+				'homosexuality-in-the-bible',
+				'divorce-reconciliation-marriage-islam',
+				'the-bible-and-its-divorce-contradiction',
+				'racism-and-slavery-in-the-bible',
+				'consensus-homosexuality-illiteracy-christian-polemicists',
+			),
+		),
+		'bible-text-and-canon' => array(
+			'title' => 'How the Bible Came Together',
+			'kind'  => 'subject',
+			'guide' => true,
+			'intro' => 'The books of the Bible, their sources and their copies: the canon lists, the manuscripts and the passages added along the way.',
+			'cats'  => array( 'bible-textual-integrity', 'sources-of-the-bible' ),
+			'slugs' => array(
+				'diatessaron-conflict',
+				'how-we-got-the-new-testament-historicity-of-its-canonization',
+				'early-christian-church-scripture',
+				'chapter-3-the-canon-of-the-new-testament',
+				'books-mentioned-in-the-bible-but-is-missing-from-todays-text',
+			),
 		),
 	);
 	$critics = array(
@@ -106,6 +327,11 @@ function bismika_series_posts( $key ) {
 		$ids = $terms ? get_posts( array( 'category__in' => array_merge( $terms, array_merge( ...array_map( static function ( $id ) {
 			return array_map( 'intval', get_term_children( $id, 'category' ) );
 		}, $terms ) ) ), 'numberposts' => -1, 'fields' => 'ids', 'no_found_rows' => true ) ) : array();
+		if ( ! empty( $def['slugs'] ) ) {
+			$more = get_posts( array( 'post_name__in' => array_values( $def['slugs'] ), 'post_type' => 'post', 'numberposts' => -1, 'fields' => 'ids', 'no_found_rows' => true ) );
+			$ids  = array_unique( array_merge( array_map( 'intval', (array) $ids ), array_map( 'intval', (array) $more ) ) );
+			$ids  = $ids ? get_posts( array( 'post__in' => $ids, 'numberposts' => -1, 'fields' => 'ids', 'no_found_rows' => true ) ) : array();
+		}
 	} else {
 		global $wpdb;
 		$ids  = array();
@@ -185,12 +411,16 @@ function bismika_series_render( $atts ) {
 	$ids    = bismika_series_posts( $key );
 	$groups = bismika_series_groups( $key, $ids );
 	$hub    = get_page_by_path( 'responses' );
+	$guide  = ! empty( $def['guide'] );
+	/* translators: %s: number of articles or responses */
+	$noun   = $guide ? _n( '%s article', '%s articles', count( $ids ), 'bismika' ) : _n( '%s response', '%s responses', count( $ids ), 'bismika' );
 
 	$out  = '<div class="bismika-series" data-bismika-series>';
 	$out .= '<header class="bismika-series__head">';
-	$out .= '<p class="bismika-series__kicker">' . ( $hub ? '<a href="' . esc_url( get_permalink( $hub ) ) . '">' . esc_html__( 'Response indexes', 'bismika' ) . '</a>' : esc_html__( 'Response index', 'bismika' ) ) . '</p>';
+	$kick = $guide ? __( 'Subject guide', 'bismika' ) : ( $hub ? __( 'Response indexes', 'bismika' ) : __( 'Response index', 'bismika' ) );
+	$out .= '<p class="bismika-series__kicker">' . ( $hub ? '<a href="' . esc_url( get_permalink( $hub ) ) . '">' . esc_html( $kick ) . '</a>' : esc_html( $kick ) ) . '</p>';
 	$out .= '<p class="bismika-series__intro">' . esc_html( $def['intro'] ) . '</p>';
-	$out .= '<div class="bismika-series__tools"><span class="bismika-series__count">' . esc_html( sprintf( _n( '%s response', '%s responses', count( $ids ), 'bismika' ), number_format_i18n( count( $ids ) ) ) ) . '</span>';
+	$out .= '<div class="bismika-series__tools"><span class="bismika-series__count">' . esc_html( sprintf( $noun, number_format_i18n( count( $ids ) ) ) ) . '</span>';
 	$out .= '<label class="bismika-series__filter"><span class="screen-reader-text">' . esc_html__( 'Filter this index', 'bismika' ) . '</span><input type="search" placeholder="' . esc_attr__( 'Filter by title or word…', 'bismika' ) . '" data-bismika-series-filter></label></div>';
 	$out .= '</header>';
 	if ( count( $groups ) > 1 ) {
@@ -214,7 +444,7 @@ function bismika_series_render( $atts ) {
 		$out .= '</ol></section>';
 	}
 	if ( ! $ids ) {
-		$out .= '<p class="bismika-series__empty">' . esc_html__( 'No responses are filed here yet.', 'bismika' ) . '</p>';
+		$out .= '<p class="bismika-series__empty">' . esc_html( $guide ? __( 'No articles are filed here yet.', 'bismika' ) : __( 'No responses are filed here yet.', 'bismika' ) ) . '</p>';
 	}
 	$out .= '<p class="bismika-series__none" hidden>' . esc_html__( 'Nothing in this index matches. Try another word, or search the whole archive.', 'bismika' ) . '</p>';
 	return $out . '</div>';
@@ -224,10 +454,11 @@ function bismika_series_render( $atts ) {
 function bismika_series_hub() {
 	bismika_series_assets();
 	$out = '<div class="bismika-series-hub">';
-	foreach ( array( 'subject' => __( 'Arguments answered', 'bismika' ), 'critic' => __( 'Critics answered', 'bismika' ) ) as $kind => $heading ) {
+	foreach ( array( 'guide' => __( 'Subjects', 'bismika' ), 'subject' => __( 'Arguments answered', 'bismika' ), 'critic' => __( 'Critics answered', 'bismika' ) ) as $kind => $heading ) {
 		$cards = '';
 		foreach ( bismika_series_defs() as $key => $def ) {
-			if ( $def['kind'] !== $kind ) {
+			$group = ! empty( $def['guide'] ) ? 'guide' : $def['kind'];
+			if ( $group !== $kind ) {
 				continue;
 			}
 			$page  = get_page_by_path( 'responses/' . $key );
@@ -237,7 +468,9 @@ function bismika_series_hub() {
 			}
 			$cards .= '<li class="bismika-series-card"><a href="' . esc_url( get_permalink( $page ) ) . '"><span class="bismika-series-card__title">' . esc_html( 'critic' === $kind ? $def['name'] : $def['title'] ) . '</span>';
 			$cards .= '<span class="bismika-series-card__intro">' . esc_html( $def['intro'] ) . '</span>';
-			$cards .= '<span class="bismika-series-card__count">' . esc_html( sprintf( _n( '%s response', '%s responses', $count, 'bismika' ), number_format_i18n( $count ) ) ) . '</span></a></li>';
+			/* translators: %s: number of articles or responses */
+			$noun   = 'guide' === $kind ? _n( '%s article', '%s articles', $count, 'bismika' ) : _n( '%s response', '%s responses', $count, 'bismika' );
+			$cards .= '<span class="bismika-series-card__count">' . esc_html( sprintf( $noun, number_format_i18n( $count ) ) ) . '</span></a></li>';
 		}
 		if ( $cards ) {
 			$out .= '<section class="bismika-series-hub__group"><h2 class="bismika-series-hub__title no-toc">' . esc_html( $heading ) . '</h2><ul class="bismika-series-hub__grid" role="list">' . $cards . '</ul></section>';

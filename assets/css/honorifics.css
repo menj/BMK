@@ -1,0 +1,52 @@
+/*
+ * assets/css/honorifics.css: honorifics shown as pictures (3.0.3).
+ *
+ * Each ligature is a WebP mask (assets/images/honorifics/) painted in the
+ * colour of the text around it, so it follows the colour scheme and the dark
+ * theme. The Unicode character stays inside, invisible, for copying and
+ * search; screen readers read the English label. Without mask support, and
+ * in print (where backgrounds are dropped), the character shows as text in
+ * Noto Naskh Arabic. Markup: inc/honorifics.php.
+ */
+.bismika-honorific {
+	display: inline-block;
+	position: relative;
+	margin-inline: 0.12em 0.04em;
+	height: 1.113em;
+	vertical-align: -0.213em;
+	background-color: currentColor;
+	-webkit-mask: var(--bh-img) center / contain no-repeat;
+	mask: var(--bh-img) center / contain no-repeat;
+	overflow: hidden;
+	line-height: 1;
+}
+.bismika-honorific__text {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	font-family: var(--wp--preset--font-family--arabic, "Noto Naskh Arabic"), serif;
+	font-size: 1em;
+	white-space: nowrap;
+}
+sup .bismika-honorific,
+sub .bismika-honorific { vertical-align: -0.213em; }
+
+.bismika-honorific--salawat { --bh-img: url("../images/honorifics/salawat.webp"); width: 1.171em; }
+.bismika-honorific--alayhi-salam { --bh-img: url("../images/honorifics/alayhi-salam.webp"); width: 1.609em; }
+.bismika-honorific--alayha-salam { --bh-img: url("../images/honorifics/alayha-salam.webp"); width: 1.484em; }
+.bismika-honorific--alayhim-salam { --bh-img: url("../images/honorifics/alayhim-salam.webp"); width: 1.741em; }
+.bismika-honorific--radiyallahu-anhu { --bh-img: url("../images/honorifics/radiyallahu-anhu.webp"); width: 1.266em; }
+.bismika-honorific--radiyallahu-anha { --bh-img: url("../images/honorifics/radiyallahu-anha.webp"); width: 1.288em; }
+.bismika-honorific--subhanahu-wa-taala { --bh-img: url("../images/honorifics/subhanahu-wa-taala.webp"); width: 1.366em; }
+.bismika-honorific--azza-wa-jall { --bh-img: url("../images/honorifics/azza-wa-jall.webp"); width: 0.850em; }
+.bismika-honorific--jalla-jalaluhu { --bh-img: url("../images/honorifics/jalla-jalaluhu.webp"); width: 1.050em; }
+.bismika-honorific--tabaraka-wa-taala { --bh-img: url("../images/honorifics/tabaraka-wa-taala.webp"); width: 0.941em; }
+
+@supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+	.bismika-honorific { width: auto !important; height: auto !important; background: none; overflow: visible; vertical-align: baseline; }
+	.bismika-honorific__text { position: static; opacity: 1; }
+}
+@media print {
+	.bismika-honorific { width: auto !important; height: auto !important; background: none; overflow: visible; vertical-align: baseline; -webkit-mask: none; mask: none; }
+	.bismika-honorific__text { position: static; opacity: 1; }
+}
