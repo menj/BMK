@@ -356,6 +356,8 @@
 
 /* Notes and transcript under a video */
 .bm-video-notes { padding-block: 32px 8px; }
+/* 3.0.33: a video's notes run the width of the video above them (bismika_rail_fill). */
+.bismika-fill .bm-video-notes.is-layout-constrained > * { max-width: 1080px; }
 .bm-video-notes .bismika-prose:empty { display: none; }
 
 /* Home page row */

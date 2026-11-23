@@ -90,7 +90,7 @@ add_filter( 'render_block_core/post-content', static function ( $html, $block ) 
 		$copy = preg_replace( '#\b(id|aria-labelledby|aria-controls)="([^"]+)"#i', '$1="$2-rail"', $copy );
 		$rail = '<aside class="bismika-rail" aria-label="' . esc_attr__( 'Contents', 'bismika' ) . '">' . $copy . '</aside>';
 	}
-	$mod = $rail ? ' has-rail' . ( bismika_opt( 'bismika_rail_fill' ) ? ' is-fill' : '' ) : '';
+	$mod = ( $rail ? ' has-rail' : '' ) . ( bismika_opt( 'bismika_rail_fill' ) ? ' is-fill' : '' );
 	return '<div class="bismika-reading' . $mod . '">' . $rail . $html . '</div>';
 }, 20, 2 );
 
@@ -150,6 +150,14 @@ add_action( 'wp_enqueue_scripts', static function () {
 	wp_enqueue_style( 'bismika-article', BISMIKA_URI . '/assets/css/article.css', array( 'bismika-single' ), BISMIKA_VERSION );
 	wp_enqueue_script( 'bismika-article', BISMIKA_URI . '/assets/js/article.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }, 25 );
+
+/* 3.0.33: text fills the width of the page (Theme Options, Articles, Reading): articles, pages and video notes. */
+add_filter( 'body_class', static function ( $classes ) {
+	if ( bismika_opt( 'bismika_rail_fill' ) ) {
+		$classes[] = 'bismika-fill';
+	}
+	return $classes;
+} );
 
 /* The subtitle on its own line where Theme Options asks for it. */
 add_filter( 'body_class', static function ( $classes ) {

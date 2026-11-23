@@ -6,6 +6,33 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.33] - Text under its title on every page; Glossary keeps its own index - 2026-11-23
+
+### Fixed
+
+- **Pages started their text at the far left of the window**, well left of
+  their title and its rule, on screens wider than about 1400 pixels
+  (Contact, About Us, Sitemap, the Privacy Policy, every glossary term and
+  every other page). The page is a centred 1360-pixel column, and its text
+  was pinned to the left with `margin-left: 0`. The text now starts where
+  the title starts (assets/css/single.css, `.bismika-page__content`).
+
+### Changed
+
+- **"Text fills the width of the page"** (Theme Options, Articles, Reading,
+  `bismika_rail_fill`, on; was 3.0.32's "with the contents beside it")
+  now covers all content: articles run to the right edge with or without
+  the contents beside them (54 of the last 100 articles had none, and their
+  text stopped at 760 pixels); pages and glossary terms run the full width
+  of their title; a video's notes run the width of the video (1080 pixels,
+  was 820); the "preferred source" panel after an article runs with the
+  text. Body class `bismika-fill`. Off: 760 for articles, 1040 for pages
+  (now under the title), 820 for video notes.
+- **The Glossary is no longer listed again on the Sitemap.** It has its own
+  index, A to Z with its kinds, at /glossary/; the Sitemap's "Glossary"
+  figure now leads there instead of to a list of every term
+  (`bismika_tidy_rm_sitemap()`, inc/content-fixes.php).
+
 ## [3.0.32] - Article text fills the width beside the contents - 2026-11-23
 
 ### Changed

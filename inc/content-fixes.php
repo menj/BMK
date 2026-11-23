@@ -492,6 +492,16 @@ function bismika_tidy_rm_sitemap( $html ) {
 		$name = $names[ $kind ] ?? trim( wp_strip_all_tags( $sec[2] ) );
 		$id   = 'sitemap-' . sanitize_title( $name );
 		$n    = substr_count( $sec[3], 'rank-math-html-sitemap__item' );
+		/*
+		 * 3.0.33: a post type with an index page of its own (the Glossary, at
+		 * /glossary/, A to Z with its kinds) keeps its card, which now leads
+		 * to that page, and is not listed again here.
+		 */
+		$own = ( ! $tax && post_type_exists( $kind ) && 'glossary' === $kind ) ? get_post_type_archive_link( $kind ) : '';
+		if ( $own ) {
+			$figures .= '<a class="bm-index__figure" href="' . esc_url( $own ) . '"><span class="bm-index__num">' . number_format_i18n( $n ) . '</span><span class="bm-index__label">' . esc_html( $name ) . '</span></a>';
+			continue;
+		}
 		$figures .= '<a class="bm-index__figure" href="#' . esc_attr( $id ) . '"><span class="bm-index__num">' . number_format_i18n( $n ) . '</span><span class="bm-index__label">' . esc_html( $name ) . '</span></a>';
 
 		$body .= '<section class="bm-index__section bm-index__section--' . esc_attr( $kind ) . '" id="' . esc_attr( $id ) . '"><h2 class="bm-index__title">' . esc_html( $name ) . '</h2>';

@@ -706,7 +706,20 @@
    --------------------------------------------------------------- */
 .bismika-page__head { padding-bottom: 18px; border-bottom: 2px solid var(--bm-navy); }
 .bismika-page__title { font-size: var(--wp--preset--font-size--xx-large, 52px); text-transform: uppercase; line-height: .95; }
-.bismika-page__content { max-width: 1040px; margin-left: 0 !important; }
+/*
+ * A page's text sits under its title (3.0.33). The page is a constrained
+ * group: the title block is centred in the 1360-pixel content width, and
+ * the text used to be pinned to the far left (margin-left: 0), so on
+ * screens wider than about 1400 pixels it started well left of its title.
+ * Now it starts where the title starts; with bismika_rail_fill it also
+ * runs the title's full width, to the end of the rule.
+ */
+.bismika-page__content {
+	max-width: 1040px;
+	margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 1360px)) / 2)) !important;
+	margin-right: auto !important;
+}
+.bismika-fill .bismika-page__content { max-width: var(--wp--style--global--content-size, 1360px); margin-inline: auto !important; }
 .bismika-page__content .wp-block-page-list,
 .bismika-page__content .wp-block-categories { columns: 3 220px; padding-left: 1.1em; }
 
