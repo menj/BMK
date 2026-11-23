@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.40. This file records how the theme is built and the decisions
+Version 3.0.41. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1207,7 +1207,10 @@ priority 9) maps <font face=Symbol> to Unicode.
 the line, raw and journaled.
 
 **Display**: `bismika_balance_inline()` (the_content 99) closes inline tags
-per block element; Akismet's privacy note moves into
+per block element. 3.0.41: it touches only `em`, `i`, `strong`, `b` and `u`
+(`bismika_balance_inline_tags()`), never block tags, and a paragraph match
+never runs past the start or end of a block, so an old `<ul><em>`
+quotation spread over several paragraphs keeps its `</em></ul>`; Akismet's privacy note moves into
 `comment_form_submit_field`; subject labels (`.is-style-primary`) are
 text with a gold bar; figures centre with captions under a gold rule.
 
@@ -1504,7 +1507,8 @@ into `.bismika-title__main` / `.bismika-title__sub` (option
 `.bismika-reading` (option `bismika_reading_column`) and, with
 `bismika_toc_rail`, puts a copy of the WP TOC nav in `aside.bismika-rail`
 (IDs suffixed `-rail`, schema attributes removed); CSS shows the rail at
-1,240px and up and hides the inline table there. The text is a 760px
+1,240px and up and hides the inline table there. The rail scrolls without
+a visible scrollbar (3.0.41); `article.js` keeps the current heading in view. The text is a 760px
 column (`--bm-measure`) unless `bismika_rail_fill` adds `.is-fill` (and the
 body class `bismika-fill`): then, beside the rail, the grid is `264px | 1fr`
 and the text ends level with the metadata bar; without the rail it runs the

@@ -223,24 +223,57 @@ add_action( 'wp', static function () {
  * paragraph after it. Each paragraph, list item, heading, cell and caption
  * now closes what it opens, and a closing tag with nothing to close is
  * dropped.
+ *
+ * 3.0.41: only the inline tags are touched (force_balance_tags() also
+ * dropped the </ul> or </blockquote> it found unmatched), and a paragraph
+ * is never read past the start or end of a block. Older articles indent a
+ * quotation with <ul><em>...</em></ul> across several paragraphs; wpautop
+ * leaves the last one open, and the match used to run into the next
+ * paragraph and throw away the </em></ul>, so the rest of the article sat
+ * inside the list ("The Authentic Gospel of Jesus", "The Historical
+ * Development of the Trinity").
  */
 function bismika_balance_inline( $html ) {
 	if ( ! preg_match( '~<(?:em|i|strong|b|u)\b~i', (string) $html ) ) {
 		return $html;
 	}
 	return preg_replace_callback(
-		'~(<(p|li|h[1-6]|td|th|figcaption|dd|dt)\b[^>]*>)(.*?)(</\2>)~is',
+		'~(<(p|li|h[1-6]|td|th|figcaption|dd|dt)\b[^>]*>)((?:(?!</?(?:p|li|ul|ol|blockquote|div|h[1-6]|table|tr|td|th|figure|figcaption|section|dl|dd|dt|pre)\b).)*?)(</\2>)~is',
 		static function ( $m ) {
-			$inner = $m[3];
-			foreach ( array( 'em', 'i', 'strong', 'b', 'u' ) as $tag ) {
-				if ( preg_match_all( '~<' . $tag . '(?:\s[^>]*)?>~i', $inner ) !== preg_match_all( '~</' . $tag . '>~i', $inner ) ) {
-					return $m[1] . force_balance_tags( $inner ) . $m[4];
-				}
-			}
-			return $m[0];
+			return $m[1] . bismika_balance_inline_tags( $m[3] ) . $m[4];
 		},
 		(string) $html
 	);
+}
+
+/** Close the italics, bold and underline a run of text opens, and drop the closings with nothing to close. */
+function bismika_balance_inline_tags( $inner ) {
+	if ( ! preg_match( '~</?(?:em|i|strong|b|u)\b~i', $inner ) ) {
+		return $inner;
+	}
+	$stack = array();
+	$out   = preg_replace_callback( '~<(/?)(em|i|strong|b|u)(\s[^>]*)?>~i', static function ( $t ) use ( &$stack ) {
+		$name = strtolower( $t[2] );
+		if ( '' === $t[1] ) {
+			$stack[] = $name;
+			return $t[0];
+		}
+		$at = array_search( $name, array_reverse( $stack, true ), true );
+		if ( false === $at ) {
+			return ''; // nothing to close
+		}
+		/* Close what was opened inside it first, as a browser would. */
+		$close = '';
+		for ( $i = count( $stack ) - 1; $i > $at; $i-- ) {
+			$close .= '</' . $stack[ $i ] . '>';
+		}
+		$stack = array_slice( $stack, 0, $at );
+		return $close . $t[0];
+	}, $inner );
+	foreach ( array_reverse( $stack ) as $name ) {
+		$out .= '</' . $name . '>';
+	}
+	return $out;
 }
 add_filter( 'the_content', 'bismika_balance_inline', 99 );
 

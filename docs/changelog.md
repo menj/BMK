@@ -6,6 +6,28 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.41] - Two articles out of a stray list; Contents rail without a scrollbar - 2026-11-23
+
+### Fixed
+
+- **"The Authentic Gospel of Jesus" and "The Historical Development of the
+  Trinity" no longer sit inside a list from a quotation onwards.** Both
+  indent quotations the old way, `<ul><em>...</em></ul>` across several
+  paragraphs. wpautop leaves the last paragraph inside such a list open,
+  and `bismika_balance_inline()` then read that paragraph on into the next
+  one and ran `force_balance_tags()`, which threw away the `</em></ul>` as
+  unmatched. The stored text was always right. The filter now balances
+  only the inline tags itself and never reads past a block boundary.
+  Against the 369 archive articles the new filter's output differs from the
+  old one in exactly these 2, and no paragraph is left with italics or bold
+  open. With the lists closed, the closing mark finds the end of both
+  articles again.
+
+### Changed
+
+- **The Contents rail has no visible scrollbar.** It scrolls by wheel or
+  touch as before and keeps the current heading in view by itself.
+
 ## [3.0.40] - One design for notes; drop cap and closing mark where they belong - 2026-11-23
 
 ### Fixed
