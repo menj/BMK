@@ -15,7 +15,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   `inc/patterns.php`), in the masthead and the footer.
 
 - **Footer brand**: the site name and tagline are set as in the masthead,
-  Bell MT bold and Bell MT (the tagline was Montserrat).
+  Bell MT bold and Bell MT (the tagline was Montserrat), the tagline on
+  one line: the brand column fits it, and on phones its size follows the
+  room beside the logo (12px at 320px, 15px from 390px).
 - **Footer About**: the heading reads "About Bismika Allahuma", and the
   text is justified and hyphenated.
 

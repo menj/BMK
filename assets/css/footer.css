@@ -18,7 +18,7 @@
 
 .bismika-footer__main {
 	display: grid;
-	grid-template-columns: minmax(170px, .7fr) minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, .8fr);
+	grid-template-columns: max-content minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, .8fr); /* the brand column fits the one-line tagline (3.0.30) */
 	align-items: start;
 	gap: 40px 48px;
 	max-width: 1280px;
@@ -34,7 +34,7 @@
 .bismika-footer__logo img { display: block; width: 76px; height: 76px; }
 /* Name and tagline set as in the masthead (3.0.30): Bell MT bold, then Bell MT. */
 .bismika-footer__name { font-family: var(--bm-serif); font-size: 22px; font-weight: 700; line-height: 1.05; letter-spacing: .01em; white-space: nowrap; }
-.bismika-footer__name > span { display: block; margin-top: 5px; font-family: var(--bm-serif); font-size: 15px; font-weight: 400; line-height: 1.2; letter-spacing: 0; white-space: normal; color: rgba(255, 255, 255, .85); }
+.bismika-footer__name > span { display: block; margin-top: 5px; font-family: var(--bm-serif); font-size: 15px; font-weight: 400; line-height: 1.2; letter-spacing: 0; white-space: nowrap; color: rgba(255, 255, 255, .85); } /* one line, as in the masthead */
 .bismika-footer__social { display: flex; gap: 10px !important; justify-content: flex-start; flex-wrap: wrap !important; margin: 4px 0 0 !important; padding: 0; list-style: none; }
 .bismika-footer__social li { margin: 0; }
 .bismika-footer__social .wp-social-link { color: #fff; }
@@ -179,13 +179,16 @@
 .bismika-totop:focus-visible { background: #fff; color: var(--bm-navy); }
 
 @media (max-width: 1099px) {
-	.bismika-footer__main { grid-template-columns: minmax(150px, .55fr) minmax(0, 1.45fr); gap: 32px 40px; }
+	.bismika-footer__main { grid-template-columns: max-content minmax(0, 1fr); gap: 32px 40px; }
 }
 @media (max-width: 640px) {
 	.bismika-footer__main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 36px; }
 	.bismika-footer__brand { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 14px; }
 	.bismika-footer__logo { grid-row: span 2; }
 	.bismika-footer__logo img { width: 60px; height: 60px; }
+	/* The tagline stays on one line down to 320px: its size follows the room
+	   beside the 60px logo (it runs about 17.3 times its font size). */
+	.bismika-footer__name > span { font-size: min(15px, calc((100vw - 2 * clamp(16px, 2.8vw, 40px) - 74px) / 17.6)); }
 	.bismika-footer__social { margin-top: 0 !important; }
 	.bismika-footer__col .wp-block-navigation__container { columns: 2; column-gap: 24px; }
 	.bismika-footer__legal { justify-content: center; padding-top: 18px; text-align: center; }
