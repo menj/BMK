@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.67
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 50 rewrites two passages word for word. Clear any page cache.
+
 ## Upgrading to 3.0.66
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 49 applies the style changes to the rewritten articles, word by word, and replaces the Op-Ed draft if it is still as first delivered. Clear any page cache.

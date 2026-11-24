@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.67] - Triad sweep - 2026-11-24
+
+### Changed
+
+- The triad sweep of the anti-ai-writing-style skill was run over every
+  rewritten article: 22 hits in 14 articles. Nineteen are content sets
+  (named works, Bible citations, legal provisions, distinct assumptions,
+  and al-Nawawi's own lists in translation) and stay. One is a false
+  positive. Two repeated one frame three times and are rewritten:
+  al-Jurjani's examples of kinayah (death of Muhammad) and the three
+  groups of witnesses (reply to Shamoun). Both go through
+  `inc/data/link-wording.json`. Site Setup version 50.
+- The archive articles were swept as well (206 hits in 80 articles). They
+  are the published texts of their authors and are left as written.
+
+---
+
 ## [3.0.66] - House style for the rewritten articles - 2026-11-24
 
 ### Changed
