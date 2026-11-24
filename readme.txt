@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.50
+Stable tag: 3.0.51
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.51 =
+Puts the rewritten "Death of Muhammad" article on sites where it still shows the older text, even where batches 5 and 6 left it alone. Site Setup version 38 applies it.
 
 = 3.0.50 =
 Republishes "Is the Comforter the Holy Spirit?" under its May 2000 date, rewritten with 51 notes. Site Setup version 37 adds it.
@@ -326,6 +329,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.51 =
+* Fixed: the death of Muhammad article is replaced by the rewrite (with the fuller kinayah section) on sites where batches 5 and 6 skipped it. Batch 7 carries no guard: it applies whatever the live text holds, and WordPress keeps the previous text as a revision.
 
 = 3.0.50 =
 * Added: "Is the Comforter the Holy Spirit?", first published 8 May 2000, rewritten on the five Paraclete sayings of John with the Greek lexicons, the Sinaitic Syriac, Ibn Ishaq and the early church (51 notes), keeping and strengthening the periklytos and pronoun arguments. Published under its original date and updated today.

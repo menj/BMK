@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.51] - Death of Muhammad: batch 7, no guard - 2026-11-24
+
+### Fixed
+
+- Batches 5 and 6 both skipped "the death of Muhammad" on a site whose live
+  article matched neither guard (batch 5: modified time; batch 6: the phrase
+  "Explanation of Kinayah"), so the older text stayed live. Batch 7
+  (`inc/data/revisions/2026-11-batch-07.json`) is batch 6's text with no guard
+  at all: it replaces the article whatever it holds. WordPress keeps the
+  previous text as a revision. Site Setup version 38 (`revisions`); sites at
+  36 and 37 run `revisions` with the other steps their version needs.
+
+---
+
 ## [3.0.50] - Is the Comforter the Holy Spirit?, republished - 2026-11-24
 
 ### Added

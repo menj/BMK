@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.51
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 38 runs step `revisions`, which applies batch 7 and replaces the death of Muhammad article with the rewrite whatever it holds now. The earlier text stays in the article's revisions. Clear any page cache.
+
 ## Upgrading to 3.0.50
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 37 adds "Is the Comforter the Holy Spirit?" under 8 May 2000 with today as its update date, and its photograph. Clear any page cache.
