@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.47. This file records how the theme is built and the decisions
+Version 3.0.48. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1686,3 +1686,6 @@ a backdated post the same day for both. First use: "Did The Qur'an
 Plagiarise the Story of Abraham and the Idols?" (`quran-abraham-and-the-idols`),
 first published on bismikaallahuma.faithweb.com (earliest capture 7 March
 2001), rewritten from the 2001 article and the 2004 reply to Answering Islam.
+Second: "The Preserved Authenticity of the Qur'an"
+(`preserved-authenticity-of-the-quran`), first published 7 July 2000 on
+members.nbci.com/lordexarkun.

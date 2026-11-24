@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.48] - The Preserved Authenticity of the Qur'an, republished - 2026-11-24
+
+### Added
+
+- **"The Preserved Authenticity of the Qur'an"**
+  (`preserved-authenticity-of-the-quran`), first published 7 July 2000 on
+  members.nbci.com/lordexarkun, rewritten at 2,700 words with 34 notes. It
+  follows the text through the Prophet's lifetime, Abu Bakr's collection
+  (al-Bukhari 4986) and 'Uthman's copies (4987), the burning and Ibn
+  Mas'ud's objection, and the dots and vowels; tests the account against the
+  Birmingham (568–645 CE), Tübingen (649–675 CE), Parisino-petropolitanus and
+  Sana'a manuscripts, Wansbrough's late-canon thesis and van Putten's shared
+  spellings; and answers the "lost verse" and surah-order objections.
+  Corrected from the 2000 text: revelation ended in 632, not 622; Qur'an
+  25:5 is in Surah al-Furqan; the Tashkent codex is not Zayd's hand.
+  Published under 7 July 2000, updated today; photo Belal Obeid (Pexels).
+  Site Setup version 35 adds it.
+
 ## [3.0.47] - Abraham and the Idols, republished - 2026-11-24
 
 ### Added

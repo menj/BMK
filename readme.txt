@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.47
+Stable tag: 3.0.48
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.48 =
+Republishes "The Preserved Authenticity of the Qur'an" under its 2000 date, rewritten with the dated manuscripts. Site Setup version 35 adds it.
 
 = 3.0.47 =
 Republishes "Did The Qur'an Plagiarise the Story of Abraham and the Idols?" under its 2001 date, rewritten with 48 notes. Site Setup version 34 adds it.
@@ -317,6 +320,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.48 =
+* Added: "The Preserved Authenticity of the Qur'an", first published in July 2000, rewritten with 34 notes and the evidence of the Birmingham, Tübingen, Paris and Sana'a manuscripts; published under its original date and updated today.
 
 = 3.0.47 =
 * Added: "Did The Qur'an Plagiarise the Story of Abraham and the Idols?", the 2001 article and its 2004 sequel rewritten as one study with 48 notes, published under its original date and updated today.

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.48
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 35 adds "The Preserved Authenticity of the Qur'an" under 7 July 2000 with today as its update date. Clear any page cache.
+
 ## Upgrading to 3.0.47
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 34 runs step `articles`, which adds "Did The Qur'an Plagiarise the Story of Abraham and the Idols?" under 7 March 2001 with today as its update date, and step `featured`, which gives it its photograph. Clear any page cache.
