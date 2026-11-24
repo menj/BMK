@@ -142,7 +142,8 @@
      }
     }
    ],
-   "skip_if_contains": "Watin and abhar in the classical lexicons"
+   "skip_if_contains": "Watin and abhar in the classical lexicons",
+   "keep_title": true
   }
  ]
 }

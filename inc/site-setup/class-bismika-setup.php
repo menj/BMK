@@ -392,6 +392,30 @@ class Bismika_Setup {
 		flush_rewrite_rules( false );
 	}
 
+	/** @var string[]|null Slugs a forced run applies whatever the live text holds; null on an ordinary run. */
+	private static $force = null;
+
+	/** Articles the last run left alone because of the edited-after-export checks: slug => title. */
+	const WAITING = 'bismika_revisions_waiting';
+
+	/**
+	 * 3.0.55: apply the newest revised text for each article the last run left
+	 * alone, without the edited-after-the-export checks. WordPress keeps the
+	 * text it replaces as a revision.
+	 *
+	 * @return int Articles revised.
+	 */
+	public static function force_revisions() {
+		$waiting = (array) get_option( self::WAITING, array() );
+		if ( ! $waiting ) {
+			return 0;
+		}
+		self::$force = array_map( 'strval', array_keys( $waiting ) );
+		self::run( array( 'revisions', 'salutations' ) );
+		self::$force = null;
+		return max( 0, count( $waiting ) - count( (array) get_option( self::WAITING, array() ) ) );
+	}
+
 	private static function revisions() {
 		global $wpdb;
 		$dir   = BISMIKA_DIR . '/inc/data/revisions';
@@ -402,12 +426,24 @@ class Bismika_Setup {
 		sort( $files );
 		$applied = (array) get_option( 'bismika_revisions_applied', array() );
 		self::$journal->record_option( 'bismika_revisions_applied' );
+		self::$journal->record_option( self::WAITING );
+		$waiting = (array) get_option( self::WAITING, array() );
+		/* A forced run takes the newest record for each slug only. */
+		$latest = array();
+		if ( null !== self::$force ) {
+			foreach ( $files as $f ) {
+				$d = json_decode( (string) file_get_contents( $f ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				foreach ( (array) ( $d['posts'] ?? array() ) as $rec ) {
+					$latest[ (string) $rec['slug'] ] = basename( $f, '.json' );
+				}
+			}
+		}
 		$base_url = trailingslashit( wp_get_upload_dir()['baseurl'] );
 		$base_dir = trailingslashit( wp_get_upload_dir()['basedir'] );
 
 		foreach ( $files as $file ) {
 			$batch = basename( $file, '.json' );
-			if ( in_array( $batch, $applied, true ) ) {
+			if ( null === self::$force && in_array( $batch, $applied, true ) ) {
 				continue;
 			}
 			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -418,6 +454,13 @@ class Bismika_Setup {
 			$kept    = array();
 			$missing = array();
 			foreach ( $data['posts'] as $r ) {
+				if ( null !== self::$force ) {
+					if ( ! in_array( (string) $r['slug'], self::$force, true ) || ( $latest[ (string) $r['slug'] ] ?? '' ) !== $batch ) {
+						continue;
+					}
+					unset( $r['only_if_status'], $r['skip_if_contains'], $r['base_contains'], $r['base_modified_gmt'] );
+					$r['keep_title'] = true;
+				}
 				$post = get_post( (int) $r['id'] );
 				if ( ! $post || $post->post_name !== $r['slug'] ) {
 					$post = get_page_by_path( $r['slug'], OBJECT, 'post' );
@@ -441,11 +484,13 @@ class Bismika_Setup {
 				} elseif ( ! empty( $r['base_contains'] ) ) {
 					/* 3.0.49: applied while the live text still holds this phrase (the earlier version), whatever its modified time. */
 					if ( false === strpos( str_replace( array( "\xC2\xAD", '&shy;' ), '', $post->post_content ), (string) $r['base_contains'] ) ) {
-						$kept[] = get_the_title( $post );
+						$kept[]                      = get_the_title( $post );
+						$waiting[ $post->post_name ] = get_the_title( $post );
 						continue;
 					}
 				} elseif ( ! empty( $r['base_modified_gmt'] ) && $post->post_modified_gmt !== $r['base_modified_gmt'] ) {
-					$kept[] = get_the_title( $post );
+					$kept[]                      = get_the_title( $post );
+					$waiting[ $post->post_name ] = get_the_title( $post );
 					continue;
 				}
 
@@ -526,7 +571,7 @@ class Bismika_Setup {
 				}
 				$args = array(
 					'ID'           => $post->ID,
-					'post_title'   => $r['title'],
+					'post_title'   => ! empty( $r['keep_title'] ) ? $post->post_title : $r['title'], /* 3.0.57: keep_title leaves the title as the site has it. */
 					'post_content' => $content,
 					'post_excerpt' => $r['excerpt'],
 				);
@@ -590,11 +635,14 @@ class Bismika_Setup {
 						}
 					}
 				}
+				unset( $waiting[ $post->post_name ] );
 				$done++;
 			}
 
-			$applied[] = $batch;
-			$label     = $data['label'] ?? $batch;
+			if ( null === self::$force ) {
+				$applied[] = $batch;
+			}
+			$label = ( $data['label'] ?? $batch ) . ( null !== self::$force ? ' (forced)' : '' );
 			if ( $done ) {
 				self::row( 'Revisions', $label, sprintf( _n( '%d article revised and set to appear as planned', '%d articles revised and set to appear as planned', $done, 'bismika' ), $done ) );
 			}
@@ -606,6 +654,7 @@ class Bismika_Setup {
 			}
 		}
 		update_option( 'bismika_revisions_applied', array_values( array_unique( $applied ) ), false );
+		update_option( self::WAITING, $waiting, false );
 	}
 
 	/**

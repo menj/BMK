@@ -6,6 +6,119 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.60] - Death of Muhammad: the hadith quoted in full - 2026-11-24
+
+### Changed
+
+- Batch 10 (`inc/data/revisions/2026-11-batch-10.json`, no guard,
+  `keep_title`) sets in blockquotes, with chain and text in Arabic and the
+  English translation, Bukhari 2617, Muslim 2190a, Tirmidhi 3046 (with the
+  grades of Shakir, al-Albani and Zubair Ali Zai, all *hasan*), Bukhari 5648
+  and 5678 (fawazahmed0/hadith-api on jsDelivr, the sunnah.com texts); and
+  Acts 9:3-6, Galatians 1:11-12 and 15-17 and Acts 28:3-6 in the ESV
+  (thebible.exposed). Footnotes are unchanged. Musnad Ahmad (Ibn Mas'ud's
+  oath) is not in that dataset and stays as a reported saying.
+- 3.0.54 to 3.0.60 were made beside 3.0.51 to 3.0.53 and ship with them.
+  Site Setup version 43: a site at any version from 35 to 42 runs
+  `site_icon`, `revisions`, `salutations`, `articles` and `featured`. Batch 7
+  is 3.0.52's (`skip_if_contains`), now with `keep_title`; batches 8 to 10
+  follow it.
+
+---
+
+## [3.0.59] - Death of Muhammad: named sources quoted in full - 2026-11-24
+
+### Changed
+
+- Batch 9 (`inc/data/revisions/2026-11-batch-09.json`, no guard,
+  `keep_title`) quotes in blockquotes, from the sources themselves: Qur'an
+  7:188, 4:43 and 2:187 (Arabic from quran.com, Yusuf Ali); al-Jurjani,
+  *Dala'il al-I'jaz* section 58 in full (shamela.ws) with its translation
+  completed; al-Tabari's reports from Ibn 'Abbas on 4:43, no. 7596 and the
+  report from Bakr ibn 'Abd Allah, in Arabic with their chains and in
+  English (quran.ksu.edu.sa); 1 Clement 5 on Paul, Eusebius 2.25.5-8 and
+  Jerome, *De Viris Illustribus* 5, on his death (newadvent.org).
+
+### Fixed
+
+- Ibn 'Abbas was quoted as saying God "is modest and generous"; al-Tabari
+  has *karīm yaknī 'ammā shā'*, "generous, and alludes to what He
+  wills". Text and note 25 corrected. Site Setup version 41.
+
+---
+
+## [3.0.58] - Death of Muhammad: quotations restored, sources in blockquotes - 2026-11-24
+
+### Fixed
+
+- The rewrite had cut quoted passages the earlier article carried. Batch 8
+  (`inc/data/revisions/2026-11-batch-08.json`, no guard, `keep_title`)
+  restores them as blockquotes: the Arabic and transliteration of 5:3; the
+  whole Abu Dawud report in Arabic, transliteration and English, with the
+  sentence on the pain of which he died; the Arabic and transliteration of
+  the Bukhari report of the pain; Ibn al-Qayyim, *Zad al-Ma'ad* 3:298; the
+  full Ibn al-Athir passage on *abhar*; the *al-Qamus* entry; the Safa
+  hadith; 53:3; and the transliteration with the Hilali-Khan translation of
+  69:44-46.
+
+### Changed
+
+- Sources the rewrite quoted inside paragraphs now stand in blockquotes:
+  69:44-47, 5:67, Ibn Hajar, al-Jurjani, Muslim's "Allah will never give you
+  the power", Aisha's report of the guards, Deuteronomy 18, Isaiah 8:20,
+  Galatians 1:8, Acts 28, 2 Timothy 4:6, "There is no disease", and Abu Bakr's
+  recitation of 3:144. Footnotes are unchanged. Site Setup version 40.
+
+---
+
+## [3.0.57] - Revisions keep the title - 2026-11-24
+
+### Fixed
+
+- Batch 7 and Force update replaced the article's title with the batch's.
+  Records may now carry `keep_title`; batch 7 does, and every forced run sets
+  it. The text, excerpt and notes still change. No Site Setup version change.
+
+---
+
+## [3.0.56] - Salutations after revisions - 2026-11-24
+
+### Fixed
+
+- The death of Muhammad article, title included, showed "(P)" instead of the
+  ligature. Revision batches carry "(P)" as typed; step `salutations`
+  converts it, but the partial runs of 3.0.49 to 3.0.55 (sites at versions
+  36 to 38, and Force update) ran `revisions` alone. Each now runs
+  `salutations` after it. Site Setup version 39 (`salutations`).
+
+---
+
+## [3.0.55] - Force update for revised articles - 2026-11-24
+
+### Added
+
+- Theme Options, Advanced: when step `revisions` leaves an article alone
+  because of its modified-time or phrase check, the article is listed there
+  (option `bismika_revisions_waiting`) with a **Force update** button. It
+  applies the newest revised text for each listed article, whatever the live
+  text holds, behind a confirmation. WordPress keeps the replaced text as a
+  revision. No Site Setup version change; the list fills the next time the
+  step runs.
+
+---
+
+## [3.0.54] - Death of Muhammad: batch 7, no guard - 2026-11-24
+
+### Fixed
+
+- Batches 5 and 6 both skipped "the death of Muhammad" on a site whose live
+  article matched neither guard (batch 5: modified time; batch 6: the phrase
+  "Explanation of Kinayah"), so the older text stayed live. Batch 7
+  (`inc/data/revisions/2026-11-batch-07.json`) is batch 6's text with no guard
+  at all: it replaces the article whatever it holds. WordPress keeps the
+  previous text as a revision. Site Setup version 38 (`revisions`); sites at
+  36 and 37 run `revisions` with the other steps their version needs.
+
 ## [3.0.53] - Site Setup map fixed; The Cross and Ancient Paganism - 2026-11-24
 
 ### Fixed
