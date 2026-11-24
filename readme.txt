@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.46
+Stable tag: 3.0.47
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.47 =
+Republishes "Did The Qur'an Plagiarise the Story of Abraham and the Idols?" under its 2001 date, rewritten with 48 notes. Site Setup version 34 adds it.
 
 = 3.0.46 =
 Links to other articles sit in the sentence instead of being announced; cleaner notes in print. Site Setup version 33 updates the live articles.
@@ -314,6 +317,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.47 =
+* Added: "Did The Qur'an Plagiarise the Story of Abraham and the Idols?", the 2001 article and its 2004 sequel rewritten as one study with 48 notes, published under its original date and updated today.
+* Added: an article record can carry its own update date beside its publication date.
 
 = 3.0.46 =
 * Changed: 15 passages that announced another article ("Our articles ... take this further") now carry the link in the sentence itself; Site Setup updates the live copies.

@@ -6,6 +6,30 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.47] - Abraham and the Idols, republished - 2026-11-24
+
+### Added
+
+- **"Did The Qur'an Plagiarise the Story of Abraham and the Idols?"**
+  (`quran-abraham-and-the-idols`), first published on
+  bismikaallahuma.faithweb.com (earliest archive capture 7 March 2001) and
+  absent from the site since. The 2001 article and the 2004 reply to Answering
+  Islam's "The Qur'anic legend of Abraham and the Idols" are rewritten as one
+  study of 3,700 words with 48 notes. It now dates the tradition through
+  Jubilees, Josephus, Pseudo-Philo, the Apocalypse of Abraham, the Targum,
+  the Talmud and Jerome; traces the rabbinic furnace to a reading of "Ur of
+  the Chaldeans"; sets Rashi, Maimonides and Nahmanides beside Hertz and
+  Epstein; compares the two accounts point by point, conceding the shared
+  core; asks who could have taught the story in Makkah (Qur'an 16:103,
+  29:48; Griffith); summarises current scholarship (Geiger's own admission,
+  Wasserstrom, Wheeler, Reynolds, Neuwirth, Sinai); and applies the same test
+  to Genesis and Gilgamesh, Jude and 1 Enoch, and Jannes and Jambres. The
+  personal exchanges of 2000 to 2004 are left out; Shorrosh's title is
+  corrected to *Islam Revealed*. Published under 7 March 2001, updated
+  today; featured photo the Ziggurat of Ur (Almuntadhar Faris, Pexels).
+- **`modified` in article records**: the day of a revision, set apart from
+  the day of first publication.
+
 ## [3.0.46] - Links in the sentence; print notes - 2026-11-24
 
 ### Changed

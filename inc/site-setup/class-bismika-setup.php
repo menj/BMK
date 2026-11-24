@@ -1608,6 +1608,7 @@ class Bismika_Setup {
 	 * in "crosslinks". Journaled.
 	 */
 	private static function articles() {
+		global $wpdb;
 		$dir   = BISMIKA_DIR . '/inc/data/articles';
 		$files = is_dir( $dir ) ? glob( $dir . '/*.json' ) : array();
 		if ( ! $files ) {
@@ -1672,6 +1673,17 @@ class Bismika_Setup {
 					continue;
 				}
 				self::$journal->created_post( $id );
+				/*
+				 * 3.0.47: an older article republished, revised: `date` is the day it
+				 * first appeared and `modified` ("now", or a date in site time) the
+				 * day of this revision. WordPress would otherwise give a backdated
+				 * post the same day for both.
+				 */
+				if ( ! empty( $r['modified'] ) ) {
+					$mod = 'now' === $r['modified'] ? current_time( 'mysql' ) : (string) $r['modified'];
+					$wpdb->update( $wpdb->posts, array( 'post_modified' => $mod, 'post_modified_gmt' => get_gmt_from_date( $mod ) ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( $id );
+				}
 
 				foreach ( (array) ( $r['terms'] ?? array() ) as $tax => $names ) {
 					$ids = array();

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.47
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 34 runs step `articles`, which adds "Did The Qur'an Plagiarise the Story of Abraham and the Idols?" under 7 March 2001 with today as its update date, and step `featured`, which gives it its photograph. Clear any page cache.
+
 ## Upgrading to 3.0.46
 
 Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 33 rewrites the passages that announced another article in the live copies), and clear any page cache, including Cloudflare's.

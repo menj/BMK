@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '33';
+const BISMIKA_SETUP_VERSION = '34';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -40,17 +40,18 @@ const BISMIKA_SETUP_ADDED = array(
 	'20' => array( 'articles', 'writers', 'category_base', 'redirects', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured', 'footer_glossary', 'link_wording' ),
 	'21' => array( 'category_base', 'redirects', 'articles', 'writers', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured', 'footer_glossary', 'link_wording' ),
 	'22' => array( 'articles', 'writers', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured', 'footer_glossary', 'link_wording' ),
-	'24' => array( 'photos', 'salutations', 'retitles', 'series', 'featured', 'footer_glossary', 'link_wording' ),
-	'25' => array( 'featured', 'footer_glossary', 'link_wording' ),
-	'26' => array( 'revisions', 'featured', 'footer_glossary', 'link_wording' ),
-	'27' => array( 'featured', 'footer_glossary', 'link_wording' ),
-	'23' => array( 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured', 'footer_glossary', 'link_wording' ),
+	'24' => array( 'photos', 'salutations', 'retitles', 'series', 'featured', 'footer_glossary', 'link_wording', 'articles' ),
+	'25' => array( 'featured', 'footer_glossary', 'link_wording', 'articles' ),
+	'26' => array( 'revisions', 'featured', 'footer_glossary', 'link_wording', 'articles' ),
+	'27' => array( 'featured', 'footer_glossary', 'link_wording', 'articles' ),
+	'23' => array( 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'featured', 'footer_glossary', 'link_wording', 'articles' ),
 	'9' => array( 'site_icon', 'absorbed', 'revisions', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'html_sitemap', 'redirects', 'category_base', 'bible_esv', 'photos', 'salutations', 'retitles', 'series', 'footer_glossary', 'link_wording' ),
-	'28' => array( 'footer_glossary', 'link_wording' ),
-	'29' => array( 'bible_esv', 'link_wording' ),
-	'30' => array( 'images', 'revisions', 'link_wording' ),
-	'31' => array( 'images', 'link_wording' ),
-	'32' => array( 'link_wording' ),
+	'28' => array( 'footer_glossary', 'link_wording', 'articles', 'featured' ),
+	'29' => array( 'bible_esv', 'link_wording', 'articles', 'featured' ),
+	'30' => array( 'images', 'revisions', 'link_wording', 'articles', 'featured' ),
+	'31' => array( 'images', 'link_wording', 'articles', 'featured' ),
+	'32' => array( 'link_wording', 'articles', 'featured' ),
+	'33' => array( 'articles', 'featured' ),
 );
 
 require __DIR__ . '/data.php';

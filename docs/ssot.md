@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.46. This file records how the theme is built and the decisions
+Version 3.0.47. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1676,3 +1676,13 @@ The home page's editor card is
 headed "From the Managing Editor". In print, `.bismika-notes` and the
 print-only wrapper span both columns, so neither the column rule nor the
 column break runs through the notes or "Cite this article".
+
+## Republished older articles (3.0.47)
+
+An article record in `inc/data/articles/` may carry `modified` ("now", or a
+date in site time) beside `date`: `date` is the day the article first
+appeared, `modified` the day of the revision. WordPress would otherwise give
+a backdated post the same day for both. First use: "Did The Qur'an
+Plagiarise the Story of Abraham and the Idols?" (`quran-abraham-and-the-idols`),
+first published on bismikaallahuma.faithweb.com (earliest capture 7 March
+2001), rewritten from the 2001 article and the 2004 reply to Answering Islam.
