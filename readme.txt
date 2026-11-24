@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.62
+Stable tag: 3.0.63
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.63 =
+The three recovered pages now quote every parallel hadith their notes cite, not only the first of each collection. Site Setup version 46 applies it; the titles are kept.
 
 = 3.0.62 =
 The three recovered pages now quote in full every Qur'an verse, hadith and Bible passage they cite. Site Setup version 45 applies it; the titles are kept.
@@ -361,6 +364,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.63 =
+* Changed: where a note cites a run of parallel hadith (for example al-Bukhari, nos. 3636-3638 and 4864-4868), every report in it is now quoted in full, in Arabic and English: 119 hadith across the three recovered pages, up from 83.
 
 = 3.0.62 =
 * Changed: "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible", "The Prophet Muhammad's Miracles" and "A Reader's Reply to Sam Shamoun" quote in blockquotes, beside the sentence that cites them, every Qur'an verse (Arabic and Yusuf Ali), hadith (chain and text in Arabic, and English) and Bible passage (ESV) their notes name.
