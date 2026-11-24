@@ -6,6 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.70] - A real caption; al-Nawawi's names restored - 2026-11-25
+
+### Fixed
+
+- al-zutt-riding-allegation: the line under the picture was a centred italic
+  paragraph, so it took none of the caption styling. It is now the image
+  block's figcaption and reads "Innuendo translation at work: the obscenity
+  comes from the interpreter, and the source supplies none of it." No other
+  article has a caption set this way.
+- the-prophet-muhammads-miracles: 47 exact replacements restore every
+  damaged name and word, and correct three entries of the older repair map
+  ("Qatāh" for Qatādah, "Mīk" for Mālik, "al-Yāmī" for al-Yamāmah).
+- Both go through `inc/data/link-wording.json`. Site Setup version 53.
+
+---
+
 ## [3.0.69] - Damaged characters in the archive - 2026-11-24
 
 ### Fixed
