@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.61
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 44 adds the three recovered pages with their photographs and syncs their old addresses into Rank Math Redirections. Clear any page cache.
+
 ## Upgrading to 3.0.60
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 43 applies batches 7 to 10 where they have not run to the death of Muhammad article, then `salutations`. The title stays as the site has it. Clear any page cache.

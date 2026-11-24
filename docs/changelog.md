@@ -6,6 +6,33 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.61] - Three recovered pages republished - 2026-11-24
+
+### Added
+
+- **"Some Thoughts on the Disparaging Depictions of the Noble Prophets of God
+  (P) in the Bible"** (`disparaging-depictions-of-the-prophets-in-the-bible`,
+  2002): sin and weakness, the Qur'anic vocabulary of wrongdoing, *'ismah*
+  (al-Qadi 'Iyad, al-Razi), the biblical charges prophet by prophet set
+  beside the Qur'an, the Talmud on David (Shabbat 56a). 2,775 words, 47 notes.
+- **"The Prophet Muhammad's Miracles"** (`miracles-of-the-prophet-muhammad-al-nawawi`,
+  2003): the verses refusing signs on demand, the *dala'il al-nubuwwah*
+  genre, and al-Nawawi's summary with each report traced to al-Bukhari,
+  Muslim and the Sunan; "trousers" of Chosroes corrected to "bracelets".
+  2,594 words, 73 notes; guest author Abdul Rafee.
+- **"A Reader's Reply to Sam Shamoun's ‘Response to Paul of Tarsus’"**
+  (`reply-to-shamoun-paul-of-tarsus`, 2003): the sources of Islam, Paul in the
+  Qur'an and the Sunnah, Ibn Ishaq's standing and his own words on Paul
+  (Guillaume p. 653), Sayf ibn 'Umar and 'Abd al-Jabbar, the Salaf and Ibn
+  Taymiyyah. 2,915 words, 33 notes.
+- Old addresses `Bible/disparaging.htm`, `Muhammad/an-nawawi.htm` and
+  `Paul/paul-islam2.htm` added to `inc/data/legacy-urls.json` (109 entries).
+  Site Setup version 44 runs `articles`, `featured` and `redirects`.
+- Dates: the originals carry only a copyright year, so they are dated
+  15 June 2002, 15 June 2003 and 15 September 2003.
+
+---
+
 ## [3.0.60] - Death of Muhammad: the hadith quoted in full - 2026-11-24
 
 ### Changed
