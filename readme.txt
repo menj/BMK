@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.55
+Stable tag: 3.0.56
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.56 =
+Quotes in full, in blockquotes, the sources the death of Muhammad article had only named: Qur'an 7:188, 4:43 and 2:187, al-Jurjani, al-Tabari's reports from Ibn 'Abbas, 1 Clement, Eusebius and Jerome. Site Setup version 41 applies it; the title is kept.
 
 = 3.0.55 =
 Restores the hadith, Qur'anic and lexicon quotations the death of Muhammad rewrite had cut, and sets the sources it quotes in blockquotes. Site Setup version 40 applies it; the article's title is kept.
@@ -341,6 +344,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.56 =
+* Changed: the death of Muhammad article quotes in full, in blockquotes, Qur'an 7:188, 4:43 and 2:187 (Arabic and Yusuf Ali), the whole of al-Jurjani's definition of kinayah with its examples, al-Tabari's reports from Ibn 'Abbas on 4:43 with their chains, 1 Clement 5 on Paul, Eusebius 2.25.5-8 and Jerome on Paul's death.
+* Fixed: Ibn 'Abbas's words were given as God "is modest and generous"; al-Tabari has "God is generous, and alludes to what He wills". Text and note 25 corrected.
 
 = 3.0.55 =
 * Fixed: the death of Muhammad rewrite had dropped quoted passages the earlier article carried: the Arabic and transliteration of Qur'an 5:3, the Arabic of the Abu Dawud and Bukhari reports and the end of the Abu Dawud report, the whole Ibn al-Athir passage on abhar, the entry in al-Qamus, Ibn al-Qayyim, the Safa hadith and Qur'an 53:3. All are back.

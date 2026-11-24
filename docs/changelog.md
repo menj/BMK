@@ -6,6 +6,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.56] - Death of Muhammad: named sources quoted in full - 2026-11-24
+
+### Changed
+
+- Batch 9 (`inc/data/revisions/2026-11-batch-09.json`, no guard,
+  `keep_title`) quotes in blockquotes, from the sources themselves: Qur'an
+  7:188, 4:43 and 2:187 (Arabic from quran.com, Yusuf Ali); al-Jurjani,
+  *Dala'il al-I'jaz* section 58 in full (shamela.ws) with its translation
+  completed; al-Tabari's reports from Ibn 'Abbas on 4:43, no. 7596 and the
+  report from Bakr ibn 'Abd Allah, in Arabic with their chains and in
+  English (quran.ksu.edu.sa); 1 Clement 5 on Paul, Eusebius 2.25.5-8 and
+  Jerome, *De Viris Illustribus* 5, on his death (newadvent.org).
+
+### Fixed
+
+- Ibn 'Abbas was quoted as saying God "is modest and generous"; al-Tabari
+  has *karīm yaknī 'ammā shā'*, "generous, and alludes to what He
+  wills". Text and note 25 corrected. Site Setup version 41.
+
+---
+
 ## [3.0.55] - Death of Muhammad: quotations restored, sources in blockquotes - 2026-11-24
 
 ### Fixed
