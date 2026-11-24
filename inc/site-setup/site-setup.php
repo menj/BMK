@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '52';
+const BISMIKA_SETUP_VERSION = '53';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -69,7 +69,8 @@ const BISMIKA_SETUP_ADDED = array(
 	'48' => array( 'revisions', 'link_wording', 'garbled' ),
 	'49' => array( 'link_wording', 'garbled' ),
 	'50' => array( 'link_wording', 'garbled' ),
-	'51' => array( 'garbled' ),
+	'51' => array( 'garbled', 'link_wording' ),
+	'52' => array( 'garbled', 'link_wording' ),
 );
 
 require __DIR__ . '/data.php';

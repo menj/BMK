@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.70
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 53 applies the caption and the restored names. Clear any page cache.
+
 ## Upgrading to 3.0.69
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 52 repairs more damaged characters in the archive. Clear any page cache.

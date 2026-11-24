@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.69
+Stable tag: 3.0.70
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.70 =
+The al-Zutt article's picture gets a real caption, and al-Nawawi's list of miracles has its damaged names restored. Site Setup version 53.
 
 = 3.0.69 =
 Repairs more of the archive's damaged characters: "Qur'?n" and its forms, "All?", vis-à-vis, possessives and dashes. Site Setup version 52.
@@ -382,6 +385,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.70 =
+* Fixed: the caption under the picture in the al-Zutt article was an italic paragraph set apart from the picture. It is now the picture's own caption, styled as a numbered figure, and reworded without "rather than".
+* Fixed: in "The Prophet Muhammad's Miracles" every damaged name is restored (Surāqah bin Mālik, Sa`d bin Abī Waqqās, Ruwayfi` bin Thābit, Zaynab bint Jahsh and others), including three that the earlier repair map had made wrong: Qatādah, Mālik and al-Yamāmah.
 
 = 3.0.69 =
 * Fixed: 71 more damaged words in the archive, where a character outside plain ASCII had become "?": "Qur'?n" (161 times) and "Qur'?nic", "Qur'?" run into the next word, "All?" before a word, "vis-?-vis", three possessives, and dashes between two words.
