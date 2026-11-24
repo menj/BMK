@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.51] - The Creed of Islam, republished - 2026-11-24
+
+### Added
+
+- **"The Creed of Islam"** (`the-creed-of-islam`), first published 7 July 2000
+  as "The Basic Faith of Islam", rewritten: the Niceno-Constantinopolitan
+  Creed (Kelly), Arius and Nicaea, the *filioque*, "sons of God" in the Bible
+  and *monogenes*, the Shema of Mark 12, the shahadah in its two parts, Qur'an
+  3:84 (the first version had 3:83), the hadith of Gabriel, faith and action,
+  and al Faruqi's principles of tawhid. 2,877 words, 36 notes; featured photo
+  by Muhammed Zahid Bulut (Pexels). Site Setup version 38.
+
+---
+
 ## [3.0.50] - Is the Comforter the Holy Spirit?, republished - 2026-11-24
 
 ### Added

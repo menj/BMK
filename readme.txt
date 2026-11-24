@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.50
+Stable tag: 3.0.51
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.51 =
+Republishes "The Creed of Islam" under its July 2000 date, rewritten with 36 notes. Site Setup version 38 adds it.
 
 = 3.0.50 =
 Republishes "Is the Comforter the Holy Spirit?" under its May 2000 date, rewritten with 51 notes. Site Setup version 37 adds it.
@@ -326,6 +329,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.51 =
+* Added: "The Creed of Islam", first published 7 July 2000 as "The Basic Faith of Islam", rewritten: the Nicene Creed and its history, monogenes, the Shema of Jesus, the shahadah, faith in all the prophets, and al Faruqi on tawhid (36 notes). Published under its original date and updated today.
 
 = 3.0.50 =
 * Added: "Is the Comforter the Holy Spirit?", first published 8 May 2000, rewritten on the five Paraclete sayings of John with the Greek lexicons, the Sinaitic Syriac, Ibn Ishaq and the early church (51 notes), keeping and strengthening the periklytos and pronoun arguments. Published under its original date and updated today.
