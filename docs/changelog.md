@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.64] - Op-Ed draft: "Before You Convert to Islam" answered - 2026-11-24
+
+### Added
+
+- Draft Op-Ed (`before-you-convert-to-islam-list-answered`,
+  `inc/data/articles/2026-11-before-you-convert.json`, status `draft`)
+  answering a viral list of "rules" for converts: what Islam is built on
+  (al-Bukhari 8), pork, alcohol and gambling, dogs, fasting and zeal,
+  circumcision (Abu Dawud 5271 with Abu Dawud's own verdict that it is
+  weak), tattoos, sexuality, men and women, marriage and consent, and
+  apostasy (al-Bukhari 6922 and 6878 quoted, with the Qur'an and the site's
+  articles). 21 Qur'an passages (Arabic, Yusuf Ali) and 18 hadith (Arabic
+  and English) quoted in blockquotes; links to 13 related articles. About
+  6,350 words; no featured image yet. Site Setup version 47 (`articles`).
+
+---
+
 ## [3.0.63] - Three recovered pages: every parallel hadith quoted - 2026-11-24
 
 ### Changed
