@@ -432,6 +432,12 @@ class Bismika_Setup {
 						$kept[] = get_the_title( $post );
 						continue;
 					}
+				} elseif ( ! empty( $r['skip_if_contains'] ) ) {
+					/* 3.0.52: applied unless the live text already holds this phrase from the new version. */
+					if ( false !== strpos( $post->post_content, (string) $r['skip_if_contains'] ) ) {
+						$kept[] = get_the_title( $post );
+						continue;
+					}
 				} elseif ( ! empty( $r['base_contains'] ) ) {
 					/* 3.0.49: applied while the live text still holds this phrase (the earlier version), whatever its modified time. */
 					if ( false === strpos( str_replace( array( "\xC2\xAD", '&shy;' ), '', $post->post_content ), (string) $r['base_contains'] ) ) {
@@ -2348,7 +2354,7 @@ class Bismika_Setup {
 			return;
 		}
 		$current = (int) get_option( 'site_icon' );
-		if ( $current && 'endmark' === get_post_meta( $current, '_bismika_icon', true ) ) {
+		if ( $current && 'endmark-clear' === get_post_meta( $current, '_bismika_icon', true ) ) { // 3.0.52: the icon on a transparent ground; the white one is replaced.
 			return;
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -2363,7 +2369,7 @@ class Bismika_Setup {
 			return;
 		}
 		self::$journal->created_post( $att );
-		update_post_meta( $att, '_bismika_icon', 'endmark' );
+		update_post_meta( $att, '_bismika_icon', 'endmark-clear' );
 		self::$journal->record_option( 'site_icon' );
 		update_option( 'site_icon', $att );
 		self::row( 'Settings', __( 'Site icon', 'bismika' ), 'set to the endmark, the Bismika seal' );

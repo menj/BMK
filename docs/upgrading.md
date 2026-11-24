@@ -8,6 +8,13 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.53
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 39 runs `revisions`, `articles` and `featured`. That rewrites the death of Muhammad article (batch 7) if its new text is not yet there, and adds "The Cross and Ancient Paganism" and any republished article not yet on the site. If the article still shows the old text, open Appearance, Site Setup and read the Revisions row. Clear any page cache.
+
+## Upgrading to 3.0.52
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 38 adds "The Creed of Islam" under 7 July 2000 with today as its update date, and its photograph. Clear any page cache.
 ## Upgrading to 3.0.51
 
 Upload as before (folder named `BMK`). Nothing runs on the Dashboard: the Source card style and pattern are ready in the editor (Patterns, Bismika, "Source card"; or a Group block, Styles, "Source card"). Clear any page cache so `base.css` reloads.
