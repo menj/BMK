@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.69
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 52 repairs more damaged characters in the archive. Clear any page cache.
+
 ## Upgrading to 3.0.68
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 51 rewrites two passages word for word. Clear any page cache.
