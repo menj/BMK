@@ -16,8 +16,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   commentary), the Paraclete's profile against the Holy Spirit of the Gospels
   and the Prophet's mission, the Sinaitic Syriac at John 14:26, the New Jerome
   commentary on the layers of John 14 to 17, Ibn Ishaq's *Munahhemana* and
-  Montanus. The *periklytos* conjecture and the pronoun argument are withdrawn.
-  3,286 words, 47 notes; featured photo by Erik Mclean (Pexels). Site Setup
+  Montanus, with the *periklytos* and "he, not it" arguments kept and argued.
+  3,487 words, 51 notes; featured photo by Erik Mclean (Pexels). Site Setup
   version 37 (`articles`, `featured`).
 
 ---

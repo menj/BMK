@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.50 =
-Republishes "Is the Comforter the Holy Spirit?" under its May 2000 date, rewritten with 47 notes. Site Setup version 37 adds it.
+Republishes "Is the Comforter the Holy Spirit?" under its May 2000 date, rewritten with 51 notes. Site Setup version 37 adds it.
 
 = 3.0.49 =
 Puts the rewritten "Death of Muhammad" article, with its anatomical figures and a fuller section on kinayah, on sites that kept the older text. Site Setup version 36 applies it.
@@ -328,7 +328,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.50 =
-* Added: "Is the Comforter the Holy Spirit?", first published 8 May 2000, rewritten on the five Paraclete sayings of John with the Greek lexicons, the Sinaitic Syriac, Ibn Ishaq and the early church (47 notes); the periklytos and pronoun arguments of the first version are withdrawn. Published under its original date and updated today.
+* Added: "Is the Comforter the Holy Spirit?", first published 8 May 2000, rewritten on the five Paraclete sayings of John with the Greek lexicons, the Sinaitic Syriac, Ibn Ishaq and the early church (51 notes), keeping and strengthening the periklytos and pronoun arguments. Published under its original date and updated today.
 
 = 3.0.49 =
 * Fixed: the death of Muhammad article still showed the older text, with missing images, where its modified time differed from what revision batch 5 expected. Batch 6 applies the rewrite wherever the older text is still in place.
