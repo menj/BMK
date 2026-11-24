@@ -6,6 +6,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.62] - Three recovered pages: their sources quoted in full - 2026-11-24
+
+### Changed
+
+- The three pages of 3.0.61 quote in blockquotes, after the paragraph that
+  cites them, each primary source their notes name: 72 Qur'an passages in
+  Arabic with Yusuf Ali (api.quran.com), 83 hadith with chain and text in
+  Arabic and the English (fawazahmed0/hadith-api, by sunnah.com number;
+  where a note cites a run of parallel reports, the first of each collection
+  is quoted), and 40 Bible passages in the ESV (thebible.exposed). Muslim
+  3012 is the episode of the two trees from the long hadith of Jabir. A
+  source already quoted in the article is not repeated. The notes are
+  unchanged; the works of scholars they name (Ibn Kathir, al-Qadi 'Iyad,
+  al-Bayhaqi, Ibn Taymiyyah and others) are not yet quoted.
+- The article files carry the new text for new sites; batch 11
+  (`inc/data/revisions/2026-11-batch-11.json`, no guard, `keep_title`)
+  brings it to sites that already have the pages. Site Setup version 45.
+
+---
+
 ## [3.0.61] - Three recovered pages republished - 2026-11-24
 
 ### Added
