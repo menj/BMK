@@ -30,6 +30,7 @@ add_action( 'init', function () {
 	register_block_style( 'core/quote', array( 'name' => 'scripture', 'label' => __( 'Scripture panel', 'bismika' ) ) );
 	register_block_style( 'core/group', array( 'name' => 'panel', 'label' => __( 'Rounded panel', 'bismika' ) ) );
 	register_block_style( 'core/group', array( 'name' => 'card', 'label' => __( 'Card', 'bismika' ) ) );
+	register_block_style( 'core/group', array( 'name' => 'source', 'label' => __( 'Source card', 'bismika' ) ) ); // 3.0.51
 	register_block_style( 'core/button', array( 'name' => 'pill-outline', 'label' => __( 'Outline pill', 'bismika' ) ) );
 } );
 

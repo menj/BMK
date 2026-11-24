@@ -740,3 +740,110 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) { .bismika-parallax__img { transform: none !important; } }
+
+
+/* =============================================================================
+   Source card (3.0.51): Group block style "Source card" and the pattern
+   bismika/source-card. Points the reader to a primary source in an archive.
+   Ivory ground, finial gold rule, document glyph; the whole card is the link.
+   ============================================================================= */
+
+.wp-block-group.is-style-source {
+	position: relative;
+	margin-block: 1.75em;
+	padding: 1.1em 1.4em 1.1em 4.25em;
+	background: var(--wp--preset--color--bismika-ivory, #fbf9f3);
+	border: 1px solid var(--bm-border, #dce3f1);
+	border-left: 5px solid var(--wp--preset--color--bismika-gold, #b8913a);
+	border-radius: var(--bm-r-card, 12px);
+	box-shadow: var(--bm-shadow, 0 2px 5px rgba(0, 0, 0, .2));
+	transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.wp-block-group.is-style-source::before {
+	content: "";
+	position: absolute;
+	left: 1.2em;
+	top: 1.15em;
+	width: 2em;
+	height: 2.4em;
+	background-color: var(--bm-navy, #15274c);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M2 1h11l5 5v17H2z'/%3E%3Cpath d='M13 1v5h5M5 11h10M5 15h10M5 19h6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M2 1h11l5 5v17H2z'/%3E%3Cpath d='M13 1v5h5M5 11h10M5 15h10M5 19h6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.wp-block-group.is-style-source:hover,
+.wp-block-group.is-style-source:focus-within {
+	box-shadow: var(--bm-shadow-lift, 0 14px 34px rgba(21, 39, 76, .24));
+	transform: translateY(-2px);
+}
+
+.wp-block-group.is-style-source > * {
+	margin: 0;
+}
+
+.wp-block-group.is-style-source .bismika-source__kind {
+	font-family: var(--bm-sans, Montserrat, Arial, sans-serif);
+	font-size: .6875rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: #806020;
+	margin-bottom: .3em;
+}
+
+.wp-block-group.is-style-source .bismika-source__title {
+	font-family: var(--bm-serif, "Bell MT", "EB Garamond", Georgia, serif);
+	font-size: 1.1875rem;
+	line-height: 1.35;
+}
+
+.wp-block-group.is-style-source .bismika-source__title a {
+	color: var(--bm-ink, #1f2a44);
+	text-decoration: none;
+}
+
+/* Stretch the title link over the whole card. */
+.wp-block-group.is-style-source .bismika-source__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.wp-block-group.is-style-source .bismika-source__title a:hover,
+.wp-block-group.is-style-source .bismika-source__title a:focus-visible {
+	color: var(--bm-link, #2c4a8a);
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+.wp-block-group.is-style-source .bismika-source__meta {
+	font-family: var(--bm-sans, Montserrat, Arial, sans-serif);
+	font-size: .8125rem;
+	color: var(--bm-meta, #5d6983);
+	margin-top: .35em;
+}
+
+@media (max-width: 600px) {
+	.wp-block-group.is-style-source {
+		padding: 1em 1.1em 1em 3.5em;
+	}
+
+	.wp-block-group.is-style-source::before {
+		left: .9em;
+		width: 1.7em;
+		height: 2em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-group.is-style-source {
+		transition: none;
+	}
+
+	.wp-block-group.is-style-source:hover,
+	.wp-block-group.is-style-source:focus-within {
+		transform: none;
+	}
+}
