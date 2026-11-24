@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.65
+Stable tag: 3.0.66
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.66 =
+Brings the rewritten articles and the draft Op-Ed into the house style. Only the changed words are replaced, so later edits on the site stay. Site Setup version 49.
 
 = 3.0.65 =
 Removes one sentence from the death of Muhammad article. Site Setup version 48.
@@ -370,6 +373,13 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.66 =
+* Changed: numbers from one to nine are spelled out in the prose of the rewritten articles. Dates, verse references, Hijri years, statistics in millions and ranges that reach ten or more keep their figures.
+* Changed: the death of Muhammad article states once that watin and abhar are separate words, where it had said "2 words" five times.
+* Changed: 23 sentences built as "not X but Y" are rewritten to state the claim directly, in eleven articles.
+* Removed: sentences that granted the opponent's frame, in the articles on Deuteronomy 21:10-14 and the Pew data.
+* Changed: the draft Op-Ed answering "Before you convert to Islam" is rewritten in the editorial we, with the purpose stated at the start, the list's own terms in quotation marks and a closing verdict.
 
 = 3.0.65 =
 * Changed: the death of Muhammad article no longer says that Ibn al-Athir and Ibn Hajar do not call the hadith kinayah and that "the reading is ours". Only that sentence is removed; the rest of the article, edits included, is left as it is.

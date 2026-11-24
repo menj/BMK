@@ -6,6 +6,40 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.66] - House style for the rewritten articles - 2026-11-24
+
+### Changed
+
+- Numbers from one to nine are spelled out in article prose, ordinals
+  included (second century, the fourth outcome). Dates, verse references,
+  Hijri years, statistics in millions and ranges that reach ten or more keep
+  their figures. Quotations, notes and captions are untouched.
+- The death of Muhammad article said "2 words", "2 texts" and "2 names" for
+  watin and abhar five times. It now makes the point once, and the length of
+  the final illness is stated where it belongs instead of four times.
+- 23 sentences built as "not X but Y" or "not only X" now state the claim
+  directly, in the articles on the Comforter, the creed, the cross, Haman,
+  Abraham, Deuteronomy 21 and 22, al Faruqi, the Pew data, the reply to
+  Shamoun and the preservation of the Qur'an. "In other words" is removed
+  from three articles.
+- Frame-granting sentences are removed: "something the missionaries are
+  right to name" and "A Muslim writer who hides this does his readers no
+  service" (Deuteronomy 21:10-14), and "In fairness" (the Pew data).
+- The draft Op-Ed "Before You Convert to Islam" is rewritten: editorial we,
+  the purpose formula with insha'Allah, the list's own terms in quotation
+  marks, compact paragraphs, a verse at the opening and the close, and a
+  verdict under four short headings. The sources quoted are the same 39.
+
+### How it reaches the site
+
+- The article files carry the new text for new sites.
+  `inc/data/link-wording.json` carries 124 exact replacements for sites
+  that already have the articles; each changes only its own words.
+  Batch 13 (`base_contains` on the old opening) replaces the Op-Ed draft
+  while it still reads as first written. Site Setup version 49.
+
+---
+
 ## [3.0.65] - Death of Muhammad: one sentence removed - 2026-11-24
 
 ### Changed
