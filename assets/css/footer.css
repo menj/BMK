@@ -39,7 +39,7 @@
 .bismika-footer__logo img { display: block; width: 64px; height: 64px; }
 /* Name and tagline set as in the masthead (3.0.30): Bell MT bold, then Bell MT. */
 .bismika-footer__name { font-family: var(--bm-serif); font-size: 22px; font-weight: 700; line-height: 1.05; letter-spacing: .01em; white-space: nowrap; }
-.bismika-footer__name > span { display: block; margin-top: 5px; font-family: var(--bm-serif); font-size: 15px; font-weight: 400; line-height: 1.2; letter-spacing: 0; white-space: nowrap; color: rgba(255, 255, 255, .85); } /* one line, as in the masthead */
+.bismika-footer__name > span { display: block; margin-top: 5px; font-family: var(--bm-serif); font-size: 15px; font-weight: 300; line-height: 1.1; letter-spacing: -.003em; white-space: nowrap; color: rgba(255, 255, 255, .85); } /* one line, as in the masthead */
 .bismika-footer__social { display: flex; gap: 10px !important; justify-content: flex-start; flex-wrap: wrap !important; margin: 4px 0 0 !important; padding: 0; list-style: none; }
 .bismika-footer__social li { margin: 0; }
 .bismika-footer__social .wp-social-link { color: #fff; }

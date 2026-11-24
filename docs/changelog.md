@@ -18,6 +18,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   are corrected, and Site Setup version 33 runs step `link_wording`, which
   replaces the passages in the live articles where they still read as
   written (journaled).
+- **The footer's tagline is set as the masthead's**: Bell MT at the same
+  weight (300) and letter-spacing (-.003em); the name already matched.
 - **"From the Managing Editor"** heads the editor card on the home page.
 
 ### Fixed
