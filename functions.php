@@ -79,6 +79,7 @@ add_action( 'after_setup_theme', function () {
 require BISMIKA_DIR . '/inc/start-here/start-here.php';
 require BISMIKA_DIR . '/inc/authors/authors.php';           // Writers' names, from Theme Options, Authors (3.0.1).
 require BISMIKA_DIR . '/inc/abstract/abstract.php';         // Abstract box (3.0.1).
+require BISMIKA_DIR . '/inc/further-reading.php';         // One Further reading list, no announced lines (3.0.49).
 require BISMIKA_DIR . '/inc/footnotes/footnotes.php';       // Footnotes, from Theme Options, Footnotes (3.0.1).
 require BISMIKA_DIR . '/inc/footnotes/notes-unify.php';    // Every article's notes in one form (3.0.40).
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).

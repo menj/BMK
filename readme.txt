@@ -327,6 +327,8 @@ See docs/changelog.md for the full version history.
 = 3.0.49 =
 * Fixed: the death of Muhammad article still showed the older text, with missing images, where its modified time differed from what revision batch 5 expected. Batch 6 applies the rewrite wherever the older text is still in place.
 * Changed: the kinayah section now adds al-Sakkaki, al-Qazwini, Ibn 'Abbas through al-Tabari, al-Zarkashi and al-Suyuti, with Qur'anic examples (68 notes).
+* Fixed: the stacked "Further reading:" lines Site Setup added to related articles now show as one Further reading list of plain titles (inc/further-reading.php); new articles add a list item, never a labelled line.
+* Fixed: the illustrated appendix on the poisons of Khaybar comes with batch 6; the guard ignores soft hyphens.
 
 = 3.0.48 =
 * Added: "The Preserved Authenticity of the Qur'an", first published in July 2000, rewritten with 34 notes and the evidence of the Birmingham, Tübingen, Paris and Sana'a manuscripts; published under its original date and updated today.

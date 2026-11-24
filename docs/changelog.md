@@ -15,7 +15,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   point to files that do not exist, stayed live. Batch 6
   (`inc/data/revisions/2026-11-batch-06.json`) carries the rewrite with a new
   guard, `base_contains`: a record applies while the live text still holds
-  that phrase ("Explanation of Kinayah").
+  that phrase ("Explanation of Kinayah"), soft hyphens ignored. The rewrite
+  brings all 9 figures, the aorta drawings and the illustrated appendix on
+  the poisons of 7th-century Arabia.
+- Related articles showed a stack of "Further reading:" lines, one per new
+  article, each announcing its link. `inc/further-reading.php` (the_content,
+  priority 11) folds them into the article's Further reading list as plain
+  titles, or starts that list where the first line stood. The articles step
+  now adds a list item or a new list, never a labelled line.
 
 ### Changed
 

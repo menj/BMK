@@ -687,7 +687,7 @@ batches applied. A record holds `id`, `slug`, `title`, `excerpt`, `content`,
 It lands only when the post's `post_modified_gmt` still equals
 `base_modified_gmt`, the value in the export; the theme's own steps write
 with `$wpdb` and leave that column alone, so a person's later edit shows and
-the article is left as it is, named in the report. A record may carry `base_contains` instead (3.0.49, batch 6): it then lands while the live content still holds that phrase from the earlier version, whatever the modified time. Journal: `post_raw`
+the article is left as it is, named in the report. A record may carry `base_contains` instead (3.0.49, batch 6): it then lands while the live content still holds that phrase from the earlier version, whatever the modified time. Further reading: `inc/further-reading.php` (3.0.49) folds any `p.bismika-further-line` into the one `ul.bismika-further-list` at render time, and the articles step writes list items only. Journal: `post_raw`
 (title, content, excerpt, status, dates), `meta`, `post_terms`,
 `post_created` for images, `term_created` for new tags, and the option.
 The first category listed becomes `rank_math_primary_category` (journaled), so the

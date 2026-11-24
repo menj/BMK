@@ -434,7 +434,7 @@ class Bismika_Setup {
 					}
 				} elseif ( ! empty( $r['base_contains'] ) ) {
 					/* 3.0.49: applied while the live text still holds this phrase (the earlier version), whatever its modified time. */
-					if ( false === strpos( $post->post_content, (string) $r['base_contains'] ) ) {
+					if ( false === strpos( str_replace( array( "\xC2\xAD", '&shy;' ), '', $post->post_content ), (string) $r['base_contains'] ) ) {
 						$kept[] = get_the_title( $post );
 						continue;
 					}
@@ -1782,8 +1782,8 @@ class Bismika_Setup {
 						$item    = false !== strpos( substr( $content, $list_at, $list_end - $list_at ), '<!-- wp:list-item' ) ? "<!-- wp:list-item -->\n<li>" . $item . "</li>\n<!-- /wp:list-item -->" : '<li>' . $item . "</li>\n";
 						$content = substr( $content, 0, $list_end ) . $item . substr( $content, $list_end );
 					} else {
-						$line    = str_replace( 'href="/' . $r['slug'] . '/"', 'href="' . esc_url( $url ) . '"', wp_kses_post( $line ) );
-						$block   = "<!-- wp:paragraph {\"className\":\"bismika-further-line\"} -->\n<p class=\"bismika-further-line\"><strong>" . esc_html__( 'Further reading:', 'bismika' ) . '</strong> ' . $line . "</p>\n<!-- /wp:paragraph -->\n\n";
+						/* 3.0.49: no list yet, so the new article starts one: a plain title, no announced line. */
+						$block   = bismika_opt_further_html( __( 'Further reading', 'bismika' ), array( array( $url, $r['title'] ) ), array(), has_blocks( $content ) ) . "\n\n";
 						$at      = strrpos( $content, '<!-- wp:footnotes' );
 						$content = false !== $at ? substr( $content, 0, $at ) . $block . substr( $content, $at ) : rtrim( $content ) . "\n\n" . $block;
 					}
