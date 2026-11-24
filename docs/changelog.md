@@ -6,6 +6,112 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.49] - Death of Muhammad: rewrite reaches the site, fuller kinayah - 2026-11-24
+
+### Fixed
+
+- Revision batch 5 skipped "the death of Muhammad" on sites where the post's
+  modified time was not the one it expected, so the older text, whose 2 images
+  point to files that do not exist, stayed live. Batch 6
+  (`inc/data/revisions/2026-11-batch-06.json`) carries the rewrite with a new
+  guard, `base_contains`: a record applies while the live text still holds
+  that phrase ("Explanation of Kinayah"), soft hyphens ignored. The rewrite
+  brings all 9 figures, the aorta drawings and the illustrated appendix on
+  the poisons of 7th-century Arabia.
+- Related articles showed a stack of "Further reading:" lines, one per new
+  article, each announcing its link. `inc/further-reading.php` (the_content,
+  priority 11) folds them into the article's Further reading list as plain
+  titles, or starts that list where the first line stood. The articles step
+  now adds a list item or a new list, never a labelled line.
+
+### Changed
+
+- The kinayah section adds al-Sakkaki's and al-Qazwini's definitions, the
+  difference from metaphor, and Qur'anic examples (4:43, 2:187) with Ibn
+  'Abbas through al-Tabari, al-Zarkashi and al-Suyuti. 68 notes.
+
+---
+
+## [3.0.48] - The Preserved Authenticity of the Qur'an, republished - 2026-11-24
+
+### Added
+
+- **"The Preserved Authenticity of the Qur'an"**
+  (`preserved-authenticity-of-the-quran`), first published 7 July 2000 on
+  members.nbci.com/lordexarkun, rewritten at 2,700 words with 34 notes. It
+  follows the text through the Prophet's lifetime, Abu Bakr's collection
+  (al-Bukhari 4986) and 'Uthman's copies (4987), the burning and Ibn
+  Mas'ud's objection, and the dots and vowels; tests the account against the
+  Birmingham (568–645 CE), Tübingen (649–675 CE), Parisino-petropolitanus and
+  Sana'a manuscripts, Wansbrough's late-canon thesis and van Putten's shared
+  spellings; and answers the "lost verse" and surah-order objections.
+  Corrected from the 2000 text: revelation ended in 632, not 622; Qur'an
+  25:5 is in Surah al-Furqan; the Tashkent codex is not Zayd's hand.
+  Published under 7 July 2000, updated today; photo Belal Obeid (Pexels).
+  Site Setup version 35 adds it.
+
+## [3.0.47] - Abraham and the Idols, republished - 2026-11-24
+
+### Added
+
+- **"Did The Qur'an Plagiarise the Story of Abraham and the Idols?"**
+  (`quran-abraham-and-the-idols`), first published on
+  bismikaallahuma.faithweb.com (earliest archive capture 7 March 2001) and
+  absent from the site since. The 2001 article and the 2004 reply to Answering
+  Islam's "The Qur'anic legend of Abraham and the Idols" are rewritten as one
+  study of 3,700 words with 48 notes. It now dates the tradition through
+  Jubilees, Josephus, Pseudo-Philo, the Apocalypse of Abraham, the Targum,
+  the Talmud and Jerome; traces the rabbinic furnace to a reading of "Ur of
+  the Chaldeans"; sets Rashi, Maimonides and Nahmanides beside Hertz and
+  Epstein; compares the two accounts point by point, conceding the shared
+  core; asks who could have taught the story in Makkah (Qur'an 16:103,
+  29:48; Griffith); summarises current scholarship (Geiger's own admission,
+  Wasserstrom, Wheeler, Reynolds, Neuwirth, Sinai); and applies the same test
+  to Genesis and Gilgamesh, Jude and 1 Enoch, and Jannes and Jambres. The
+  personal exchanges of 2000 to 2004 are left out; Shorrosh's title is
+  corrected to *Islam Revealed*. The exchange with "Jameel" of 2000 to 2004 is
+  kept in its own section, with his posts quoted and dated. Published under 7 March 2001, updated
+  updated today; featured photo the Ziggurat of Ur (Almuntadhar Faris, Pexels).
+- **`modified` in article records**: the day of a revision, set apart from
+  the day of first publication.
+
+## [3.0.46] - Links in the sentence; print notes - 2026-11-24
+
+### Changed
+
+- **No announced links.** 15 passages in the 2026 articles and revisions
+  pointed readers on to another article ("Our articles The Invalidity of
+  the Crucifixion ... examine the atonement itself", "Readers who want to
+  follow the comparison further will find ... a useful next step"). Each
+  now carries the link on the words of its own argument. The data files
+  are corrected, and Site Setup version 33 runs step `link_wording`, which
+  replaces the passages in the live articles where they still read as
+  written (journaled).
+- **The footer's tagline is set as the masthead's**: Bell MT at the same
+  weight (300) and letter-spacing (-.003em); the name already matched.
+- **"From the Managing Editor"** heads the editor card on the home page.
+
+### Fixed
+
+- **Print: notes and citation.** The notes list and "Cite this article"
+  sat inside elements that did not span both columns, so the column rule
+  ran through them. The notes section and the print-only wrapper now span.
+
+## [3.0.45] - Old addresses redirected - 2026-11-24
+
+### Fixed
+
+- **121 addresses of the first site returned 404.** They are still linked from
+  other sites, Answering Islam's rebuttal pages among them. 105 now redirect
+  (301, through Rank Math) to the article that replaced each, matched on the
+  link text other sites used and the words of the old file name, and checked
+  by hand. The map is `inc/data/legacy-urls.json`. `Polemics/haddad.htm` was
+  added later (106): the passages other sites quote from it are in "The Story
+  of the Cranes or the Satanic Verses". 15 have no fitting article and are
+  left alone: the Johnny Bravo series (`Bible/Shamoun/`, 9 addresses),
+  `Bible/disparaging.htm`, `Paul/paul-islam2.htm`, `Polemics/lunar.htm`, `Muhammad/an-nawawi.htm`, `New/2004.htm` and
+  `faq/article.php`.
+
 ## [3.0.44] - Sign-in screen, share icons, print initial, kinayah - 2026-11-23
 
 ### Changed

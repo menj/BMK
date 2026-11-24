@@ -8,6 +8,26 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.49
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 36 runs step `revisions`, which applies batch 6 to the death of Muhammad article if it still shows the older text. Clear any page cache.
+
+## Upgrading to 3.0.48
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 35 adds "The Preserved Authenticity of the Qur'an" under 7 July 2000 with today as its update date. Clear any page cache.
+
+## Upgrading to 3.0.47
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 34 runs step `articles`, which adds "Did The Qur'an Plagiarise the Story of Abraham and the Idols?" under 7 March 2001 with today as its update date, and step `featured`, which gives it its photograph. Clear any page cache.
+
+## Upgrading to 3.0.46
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 33 rewrites the passages that announced another article in the live copies), and clear any page cache, including Cloudflare's.
+
+## Upgrading to 3.0.45
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator once: the theme writes the 105 new redirects into Rank Math's Redirections. No Site Setup step.
+
 ## Upgrading to 3.0.44
 
 Upload as before (folder named `BMK`) and clear any page cache, including Cloudflare's. No new Site Setup step. Upload this version before opening the Dashboard: if the site has not yet taken batch 5 of the revisions, Site Setup brings in "The Death of Muhammad (P)" with the fuller account of kinayah. A site that took batch 5 with 3.0.40 to 3.0.43 keeps that text, and the additions come with the next revision.

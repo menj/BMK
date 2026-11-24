@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.44
+Stable tag: 3.0.49
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,21 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.49 =
+Puts the rewritten "Death of Muhammad" article, with its anatomical figures and a fuller section on kinayah, on sites that kept the older text. Site Setup version 36 applies it.
+
+= 3.0.48 =
+Republishes "The Preserved Authenticity of the Qur'an" under its 2000 date, rewritten with the dated manuscripts. Site Setup version 35 adds it.
+
+= 3.0.47 =
+Republishes "Did The Qur'an Plagiarise the Story of Abraham and the Idols?" under its 2001 date, rewritten with 48 notes. Site Setup version 34 adds it.
+
+= 3.0.46 =
+Links to other articles sit in the sentence instead of being announced; cleaner notes in print. Site Setup version 33 updates the live articles.
+
+= 3.0.45 =
+105 old addresses of the first site now redirect, through Rank Math, to the articles that replaced them.
 
 = 3.0.44 =
 A new sign-in screen, the owner's icons in the share bar, a plain initial in print, and a fuller account of kinayah in "The Death of Muhammad (P)" for sites that have not yet taken its revision. No new Site Setup steps.
@@ -308,6 +323,27 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.49 =
+* Fixed: the death of Muhammad article still showed the older text, with missing images, where its modified time differed from what revision batch 5 expected. Batch 6 applies the rewrite wherever the older text is still in place.
+* Changed: the kinayah section now adds al-Sakkaki, al-Qazwini, Ibn 'Abbas through al-Tabari, al-Zarkashi and al-Suyuti, with Qur'anic examples (68 notes).
+* Fixed: the stacked "Further reading:" lines Site Setup added to related articles now show as one Further reading list of plain titles (inc/further-reading.php); new articles add a list item, never a labelled line.
+* Fixed: the illustrated appendix on the poisons of Khaybar comes with batch 6; the guard ignores soft hyphens.
+
+= 3.0.48 =
+* Added: "The Preserved Authenticity of the Qur'an", first published in July 2000, rewritten with 34 notes and the evidence of the Birmingham, Tübingen, Paris and Sana'a manuscripts; published under its original date and updated today.
+
+= 3.0.47 =
+* Added: "Did The Qur'an Plagiarise the Story of Abraham and the Idols?", the 2001 article and its 2004 sequel rewritten as one study with 48 notes, published under its original date and updated today.
+* Added: an article record can carry its own update date beside its publication date.
+
+= 3.0.46 =
+* Changed: 15 passages that announced another article ("Our articles ... take this further") now carry the link in the sentence itself; Site Setup updates the live copies.
+* Changed: the home page's editor card is headed "From the Managing Editor".
+* Fixed: in print, the column rule no longer runs through the notes or "Cite this article".
+
+= 3.0.45 =
+* Fixed: 105 addresses of the first site that other sites still link to (such as /Bible/Contra/Internal/egypt.htm) returned 404; each now redirects to the article that replaced it, through Rank Math.
 
 = 3.0.44 =
 * Changed: the sign-in screen is redrawn: the site's masthead (its seal, name and tagline on the tiled band) beside a clean form with a heading.

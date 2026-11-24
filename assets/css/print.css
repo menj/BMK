@@ -259,7 +259,13 @@ a { color: inherit !important; text-decoration: none !important; }
 .bismika-prose th, .bismika-prose td { padding: 1mm 1.5mm !important; border: 0 !important; border-bottom: .3pt solid #aaa !important; background: none !important; }
 .bismika-prose th { border-bottom: .8pt solid #111 !important; }
 
-/* Spans the columns: the abstract, the source note, the closing material. */
+/* Spans the columns: the abstract, the source note, the closing material.
+   3.0.46: the notes section and the print-only wrapper span too. Only an
+   element whose parent is the column box can span; the list inside the notes
+   and the Cite block inside its wrapper could not, so the column rule ran
+   through them. */
+.bismika-prose .bismika-notes,
+.bismika-prose > .bismika-print-only,
 .bismika-prose .bismika-abstract,
 .bismika-prose .bismika-note-card--source,
 .bismika-prose .wp-block-footnotes,
@@ -284,6 +290,14 @@ a { color: inherit !important; text-decoration: none !important; }
 .bismika-prose .bismika-note-card__text { font-size: 8.5pt !important; line-height: 1.4 !important; color: #222 !important; text-align: left; }
 
 /* Notes, links and citation: small type in two columns of their own. */
+.bismika-prose .bismika-notes {
+	margin: 6mm 0 0 !important;
+	padding: 3mm 0 0 !important;
+	border-top: .6pt solid #111 !important;
+	break-before: auto;
+}
+.bismika-prose .bismika-notes::before { display: none !important; }
+.bismika-prose .bismika-notes .footnotes { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
 .bismika-prose .wp-block-footnotes,
 .bismika-prose .footnotes {
 	margin: 6mm 0 0 !important;

@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -429,6 +429,12 @@ class Bismika_Setup {
 				if ( ! empty( $r['only_if_status'] ) ) {
 					/* 3.0.2: applied while the article is still in this state (a draft); WordPress keeps the draft's text as a revision. */
 					if ( $post->post_status !== $r['only_if_status'] ) {
+						$kept[] = get_the_title( $post );
+						continue;
+					}
+				} elseif ( ! empty( $r['base_contains'] ) ) {
+					/* 3.0.49: applied while the live text still holds this phrase (the earlier version), whatever its modified time. */
+					if ( false === strpos( str_replace( array( "\xC2\xAD", '&shy;' ), '', $post->post_content ), (string) $r['base_contains'] ) ) {
 						$kept[] = get_the_title( $post );
 						continue;
 					}
@@ -1086,6 +1092,39 @@ class Bismika_Setup {
 	}
 
 	/**
+	 * 3.0.46: links worked into the sentence (inc/data/link-wording.json:
+	 * slug, from, to). Older drafts pointed readers on with "Our articles ...
+	 * take this further" or "Readers who want ... a useful next step"; each
+	 * such sentence is replaced where it still reads as written. An address
+	 * may carry the site's domain. Journaled.
+	 */
+	private static function link_wording() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/link-wording.json';
+		$list = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$done = 0;
+		foreach ( (array) $list as $r ) {
+			$post = bismika_post_by_slug( (string) $r['slug'] );
+			if ( ! $post ) {
+				continue;
+			}
+			$re = '~' . preg_replace_callback( '~href\\\\="(/[^"]*?)"~', static function ( $m ) { // preg_quote() wrote href\="...".
+				return 'href="(?:https?://[^/"]+)?' . $m[1] . '"';
+			}, preg_quote( (string) $r['from'], '~' ) ) . '~u';
+			$new = preg_replace( $re, (string) $r['to'], $post->post_content, 1, $n );
+			if ( $n && null !== $new ) {
+				self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $post->ID );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Links', 'bismika' ), sprintf( '%d passages that pointed readers to another article now carry the link in the sentence', $done ) );
+		}
+	}
+
+	/**
 	 * 3.0.26: approved new titles for 21 articles (inc/data/retitles.json:
 	 * slug => from, to). A title changes only while it still reads as the
 	 * archive had it ("from", after the salutations step), so a title
@@ -1575,6 +1614,7 @@ class Bismika_Setup {
 	 * in "crosslinks". Journaled.
 	 */
 	private static function articles() {
+		global $wpdb;
 		$dir   = BISMIKA_DIR . '/inc/data/articles';
 		$files = is_dir( $dir ) ? glob( $dir . '/*.json' ) : array();
 		if ( ! $files ) {
@@ -1639,6 +1679,17 @@ class Bismika_Setup {
 					continue;
 				}
 				self::$journal->created_post( $id );
+				/*
+				 * 3.0.47: an older article republished, revised: `date` is the day it
+				 * first appeared and `modified` ("now", or a date in site time) the
+				 * day of this revision. WordPress would otherwise give a backdated
+				 * post the same day for both.
+				 */
+				if ( ! empty( $r['modified'] ) ) {
+					$mod = 'now' === $r['modified'] ? current_time( 'mysql' ) : (string) $r['modified'];
+					$wpdb->update( $wpdb->posts, array( 'post_modified' => $mod, 'post_modified_gmt' => get_gmt_from_date( $mod ) ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( $id );
+				}
 
 				foreach ( (array) ( $r['terms'] ?? array() ) as $tax => $names ) {
 					$ids = array();
@@ -1731,8 +1782,8 @@ class Bismika_Setup {
 						$item    = false !== strpos( substr( $content, $list_at, $list_end - $list_at ), '<!-- wp:list-item' ) ? "<!-- wp:list-item -->\n<li>" . $item . "</li>\n<!-- /wp:list-item -->" : '<li>' . $item . "</li>\n";
 						$content = substr( $content, 0, $list_end ) . $item . substr( $content, $list_end );
 					} else {
-						$line    = str_replace( 'href="/' . $r['slug'] . '/"', 'href="' . esc_url( $url ) . '"', wp_kses_post( $line ) );
-						$block   = "<!-- wp:paragraph {\"className\":\"bismika-further-line\"} -->\n<p class=\"bismika-further-line\"><strong>" . esc_html__( 'Further reading:', 'bismika' ) . '</strong> ' . $line . "</p>\n<!-- /wp:paragraph -->\n\n";
+						/* 3.0.49: no list yet, so the new article starts one: a plain title, no announced line. */
+						$block   = bismika_opt_further_html( __( 'Further reading', 'bismika' ), array( array( $url, $r['title'] ) ), array(), has_blocks( $content ) ) . "\n\n";
 						$at      = strrpos( $content, '<!-- wp:footnotes' );
 						$content = false !== $at ? substr( $content, 0, $at ) . $block . substr( $content, $at ) : rtrim( $content ) . "\n\n" . $block;
 					}

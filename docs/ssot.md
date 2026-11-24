@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.44. This file records how the theme is built and the decisions
+Version 3.0.49. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -315,7 +315,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "30"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "36"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -687,7 +687,7 @@ batches applied. A record holds `id`, `slug`, `title`, `excerpt`, `content`,
 It lands only when the post's `post_modified_gmt` still equals
 `base_modified_gmt`, the value in the export; the theme's own steps write
 with `$wpdb` and leave that column alone, so a person's later edit shows and
-the article is left as it is, named in the report. Journal: `post_raw`
+the article is left as it is, named in the report. A record may carry `base_contains` instead (3.0.49, batch 6): it then lands while the live content still holds that phrase from the earlier version, whatever the modified time. Further reading: `inc/further-reading.php` (3.0.49) folds any `p.bismika-further-line` into the one `ul.bismika-further-list` at render time, and the articles step writes list items only. Journal: `post_raw`
 (title, content, excerpt, status, dates), `meta`, `post_terms`,
 `post_created` for images, `term_created` for new tags, and the option.
 The first category listed becomes `rank_math_primary_category` (journaled), so the
@@ -1653,3 +1653,39 @@ Everything else it reports is a defect: development files in the package,
 text domains other than `bismika` (WP TOC keeps its own), obfuscated-code
 patterns in PHP, advertising codes, and images over 500 KB.
 
+
+## Legacy addresses (3.0.45)
+
+`inc/data/legacy-urls.json` maps 105 addresses of the first site
+(`Bible/Contra/Internal/egypt.htm`, `archives/2005/...`), still linked from
+other sites, to the slugs of the articles that replaced them.
+`bismika_redirect_rules()` turns each into an exact 301 (`legacy:` keys),
+synced into Rank Math's Redirections like every other rule; a slug no longer
+published is skipped. Addresses with no fitting article are not redirected.
+
+## Links in the running text (3.0.46)
+
+An article never announces another one ("Our articles ... take this
+further", "Readers who want ... a useful next step"). A link sits on the
+words that carry the argument. Site Setup step `link_wording`
+(`inc/data/link-wording.json`: slug, from, to) rewrote the 15 passages in
+the 2026 articles and revisions that did, where they still read as written;
+an address may carry the site's domain. Setup version 33.
+
+The home page's editor card is
+headed "From the Managing Editor". In print, `.bismika-notes` and the
+print-only wrapper span both columns, so neither the column rule nor the
+column break runs through the notes or "Cite this article".
+
+## Republished older articles (3.0.47)
+
+An article record in `inc/data/articles/` may carry `modified` ("now", or a
+date in site time) beside `date`: `date` is the day the article first
+appeared, `modified` the day of the revision. WordPress would otherwise give
+a backdated post the same day for both. First use: "Did The Qur'an
+Plagiarise the Story of Abraham and the Idols?" (`quran-abraham-and-the-idols`),
+first published on bismikaallahuma.faithweb.com (earliest capture 7 March
+2001), rewritten from the 2001 article and the 2004 reply to Answering Islam.
+Second: "The Preserved Authenticity of the Qur'an"
+(`preserved-authenticity-of-the-quran`), first published 7 July 2000 on
+members.nbci.com/lordexarkun.
