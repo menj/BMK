@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.53
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 39 runs step `salutations`, which turns any "(P)" and similar left as typed, in titles and text, into the ligature. Clear any page cache.
+
 ## Upgrading to 3.0.52
 
 Upload as before (folder named `BMK`). Nothing runs on upgrade. When a revised article is skipped in future, Theme Options, Advanced lists it with a Force update button. Clear any page cache.

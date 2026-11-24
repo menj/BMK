@@ -411,7 +411,7 @@ class Bismika_Setup {
 			return 0;
 		}
 		self::$force = array_map( 'strval', array_keys( $waiting ) );
-		self::run( array( 'revisions' ) );
+		self::run( array( 'revisions', 'salutations' ) );
 		self::$force = null;
 		return max( 0, count( $waiting ) - count( (array) get_option( self::WAITING, array() ) ) );
 	}

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.52
+Stable tag: 3.0.53
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.53 =
+Fixes "(P)" left as typed in the death of Muhammad article, title included: Site Setup version 39 turns it into the ligature.
 
 = 3.0.52 =
 Adds a Force update button in Theme Options, Advanced, for revised articles the setup left alone. No Site Setup change.
@@ -332,6 +335,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.53 =
+* Fixed: revision batches write "(P)" as typed, and the runs that applied only `revisions` never converted it, so the death of Muhammad title and text showed "(P)" instead of the ligature. `salutations` now follows `revisions` in every partial run, including Force update, and runs once on sites already at version 38.
 
 = 3.0.52 =
 * Added: Theme Options, Advanced lists revised articles the setup left alone and offers a Force update button that applies the newest revised text to them; the previous text stays in each article's revisions.

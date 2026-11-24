@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.53] - Salutations after revisions - 2026-11-24
+
+### Fixed
+
+- The death of Muhammad article, title included, showed "(P)" instead of the
+  ligature. Revision batches carry "(P)" as typed; step `salutations`
+  converts it, but the partial runs of 3.0.49 to 3.0.52 (sites at versions
+  36 to 38, and Force update) ran `revisions` alone. Each now runs
+  `salutations` after it. Site Setup version 39 (`salutations`).
+
+---
+
 ## [3.0.52] - Force update for revised articles - 2026-11-24
 
 ### Added
