@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.52] - Force update for revised articles - 2026-11-24
+
+### Added
+
+- Theme Options, Advanced: when step `revisions` leaves an article alone
+  because of its modified-time or phrase check, the article is listed there
+  (option `bismika_revisions_waiting`) with a **Force update** button. It
+  applies the newest revised text for each listed article, whatever the live
+  text holds, behind a confirmation. WordPress keeps the replaced text as a
+  revision. No Site Setup version change; the list fills the next time the
+  step runs.
+
+---
+
 ## [3.0.51] - Death of Muhammad: batch 7, no guard - 2026-11-24
 
 ### Fixed

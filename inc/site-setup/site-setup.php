@@ -179,6 +179,38 @@ function bismika_setup_screen() {
 	<?php
 }
 
+/* Theme Options, Advanced: revised articles the setup left alone, with a button to apply them anyway (3.0.52). */
+add_action( 'admin_post_bismika_force_revisions', function () {
+	if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'bismika_force_revisions' ) ) {
+		wp_die( esc_html__( 'You are not allowed to do that.', 'bismika' ) );
+	}
+	$n = Bismika_Setup::force_revisions();
+	set_transient( 'bismika_forced_' . get_current_user_id(), $n, 60 );
+	wp_safe_redirect( admin_url( 'themes.php?page=bismika-theme-options&tab=advanced' ) );
+	exit;
+} );
+
+add_action( 'bismika_options_tab_top', function ( $tab ) {
+	if ( 'advanced' !== $tab || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$forced = get_transient( 'bismika_forced_' . get_current_user_id() );
+	if ( false !== $forced ) {
+		delete_transient( 'bismika_forced_' . get_current_user_id() );
+		/* translators: %d: articles */
+		echo '<div class="ba-notice ba-notice-success" role="status"><p>' . esc_html( sprintf( _n( '%d article updated. The text it had before is kept in its revisions.', '%d articles updated. The text they had before is kept in their revisions.', (int) $forced, 'bismika' ), (int) $forced ) ) . '</p></div>';
+	}
+	$waiting = (array) get_option( Bismika_Setup::WAITING, array() );
+	if ( ! $waiting ) {
+		echo '<div class="ba-card-link"><div><strong>' . esc_html__( 'Revised articles', 'bismika' ) . '</strong><p>' . esc_html__( 'None waiting. Every revised article the theme ships has been applied or does not exist on this site.', 'bismika' ) . '</p></div></div>';
+		return;
+	}
+	$url     = wp_nonce_url( admin_url( 'admin-post.php?action=bismika_force_revisions' ), 'bismika_force_revisions' );
+	$confirm = __( 'Replace these articles with the theme’s revised text? Anything changed on the site since the export is overwritten; the old text stays in each article’s revisions.', 'bismika' );
+	echo '<div class="ba-card-link"><div><strong>' . esc_html__( 'Revised articles waiting', 'bismika' ) . '</strong><p>' . esc_html__( 'The theme left these alone because their text or modified time was not what the revision expected:', 'bismika' ) . ' ' . esc_html( implode( '; ', $waiting ) ) . '.</p></div>';
+	echo '<a class="ba-btn-ghost" href="' . esc_url( $url ) . '" onclick="return confirm(' . esc_attr( wp_json_encode( $confirm ) ) . ');">' . esc_html__( 'Force update', 'bismika' ) . '</a></div>';
+} );
+
 /* One-time notice after the setup ran. */
 add_action( 'admin_notices', function () {
 	if ( ! current_user_can( 'manage_options' ) || get_option( 'bismika_setup_seen' ) || BISMIKA_SETUP_VERSION !== get_option( 'bismika_setup_state' ) ) {

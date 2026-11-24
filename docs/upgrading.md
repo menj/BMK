@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.52
+
+Upload as before (folder named `BMK`). Nothing runs on upgrade. When a revised article is skipped in future, Theme Options, Advanced lists it with a Force update button. Clear any page cache.
+
 ## Upgrading to 3.0.51
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 38 runs step `revisions`, which applies batch 7 and replaces the death of Muhammad article with the rewrite whatever it holds now. The earlier text stays in the article's revisions. Clear any page cache.
