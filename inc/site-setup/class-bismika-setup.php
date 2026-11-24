@@ -2354,7 +2354,7 @@ class Bismika_Setup {
 			return;
 		}
 		$current = (int) get_option( 'site_icon' );
-		if ( $current && 'endmark' === get_post_meta( $current, '_bismika_icon', true ) ) {
+		if ( $current && 'endmark-clear' === get_post_meta( $current, '_bismika_icon', true ) ) { // 3.0.52: the icon on a transparent ground; the white one is replaced.
 			return;
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -2369,7 +2369,7 @@ class Bismika_Setup {
 			return;
 		}
 		self::$journal->created_post( $att );
-		update_post_meta( $att, '_bismika_icon', 'endmark' );
+		update_post_meta( $att, '_bismika_icon', 'endmark-clear' );
 		self::$journal->record_option( 'site_icon' );
 		update_option( 'site_icon', $att );
 		self::row( 'Settings', __( 'Site icon', 'bismika' ), 'set to the endmark, the Bismika seal' );

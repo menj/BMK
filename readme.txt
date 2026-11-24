@@ -335,6 +335,7 @@ See docs/changelog.md for the full version history.
 
 = 3.0.52 =
 * Fixed: Site Setup looks up new steps by the version a site was on, and versions 35 to 38 had no entry there, so the revisions step never ran on its own and the death of Muhammad rewrite never landed. The map now covers them, and the rewrite moves to batch 7, which applies wherever its new text is not yet in place.
+* Fixed: the site icon (favicon) and the emblem used in search results had a white square behind them; both are now transparent, and Site Setup replaces the icon in the media library.
 * Added: "The Cross and Ancient Paganism", first published 23 October 2000, rewritten with 31 notes. Published under its original date and updated today.
 
 = 3.0.51 =

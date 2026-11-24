@@ -21,6 +21,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   of the new version ("Watin and abhar in the classical lexicons"). Tested on
   the local copy: the article was rewritten with all 9 figures.
 
+- The site icon (`assets/images/site-icon.png`) and the emblem
+  (`logo-512.png`) were drawn on white; their grounds are now transparent.
+  The `site_icon` step marks its icon `endmark-clear`, so the white icon
+  already in the media library is replaced (journaled).
+
 ### Added
 
 - **"The Cross and Ancient Paganism"** (`the-cross-and-ancient-paganism`),
