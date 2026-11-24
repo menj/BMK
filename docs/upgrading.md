@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.51
+
+Upload as before (folder named `BMK`). Nothing runs on the Dashboard: the Source card style and pattern are ready in the editor (Patterns, Bismika, "Source card"; or a Group block, Styles, "Source card"). Clear any page cache so `base.css` reloads.
+
 ## Upgrading to 3.0.50
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 37 adds "Is the Comforter the Holy Spirit?" under 8 May 2000 with today as its update date, and its photograph. Clear any page cache.
