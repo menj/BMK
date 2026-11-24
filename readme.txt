@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.61
+Stable tag: 3.0.62
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.62 =
+The three recovered pages now quote in full every Qur'an verse, hadith and Bible passage they cite. Site Setup version 45 applies it; the titles are kept.
 
 = 3.0.61 =
 Republishes three recovered pages: the disparaging depictions of the prophets (2002), al-Nawawi on the Prophet's miracles (2003) and a reader's reply to Sam Shamoun on Paul (2003), with their old addresses redirected. Site Setup version 44.
@@ -358,6 +361,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.62 =
+* Changed: "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible", "The Prophet Muhammad's Miracles" and "A Reader's Reply to Sam Shamoun" quote in blockquotes, beside the sentence that cites them, every Qur'an verse (Arabic and Yusuf Ali), hadith (chain and text in Arabic, and English) and Bible passage (ESV) their notes name.
 
 = 3.0.61 =
 * Added: three recovered pages, rewritten and referenced: "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible" (47 notes), "The Prophet Muhammad's Miracles" by al-Nawawi with every report traced to its source (73 notes), and "A Reader's Reply to Sam Shamoun" on Paul (33 notes). Bible/disparaging.htm, Muhammad/an-nawawi.htm and Paul/paul-islam2.htm now 301 to them through Rank Math.
