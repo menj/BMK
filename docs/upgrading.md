@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.46
+
+Upload as before (folder named `BMK`), open the Dashboard as an administrator (Site Setup version 33 rewrites the passages that announced another article in the live copies), and clear any page cache, including Cloudflare's.
+
 ## Upgrading to 3.0.45
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator once: the theme writes the 105 new redirects into Rank Math's Redirections. No Site Setup step.

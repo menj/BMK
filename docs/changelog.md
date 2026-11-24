@@ -6,6 +6,29 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.46] - Links in the sentence; the masthead's brandmark in the footer - 2026-11-24
+
+### Changed
+
+- **No announced links.** 15 passages in the 2026 articles and revisions
+  pointed readers on to another article ("Our articles The Invalidity of
+  the Crucifixion ... examine the atonement itself", "Readers who want to
+  follow the comparison further will find ... a useful next step"). Each
+  now carries the link on the words of its own argument. The data files
+  are corrected, and Site Setup version 33 runs step `link_wording`, which
+  replaces the passages in the live articles where they still read as
+  written (journaled).
+- **The footer's brandmark is the masthead's**: the header seal, the name
+  and tagline in Bell MT navy, on a panel of the tiled band. It was the
+  outlined circle seal in white.
+- **"From the Managing Editor"** heads the editor card on the home page.
+
+### Fixed
+
+- **Print: notes and citation.** The notes list and "Cite this article"
+  sat inside elements that did not span both columns, so the column rule
+  ran through them. The notes section and the print-only wrapper now span.
+
 ## [3.0.45] - Old addresses redirected - 2026-11-24
 
 ### Fixed

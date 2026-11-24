@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.45
+Stable tag: 3.0.46
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.46 =
+Links to other articles sit in the sentence instead of being announced; the footer carries the masthead's brandmark; cleaner notes in print. Site Setup version 33 updates the live articles.
 
 = 3.0.45 =
 105 old addresses of the first site now redirect, through Rank Math, to the articles that replaced them.
@@ -311,6 +314,12 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.46 =
+* Changed: 15 passages that announced another article ("Our articles ... take this further") now carry the link in the sentence itself; Site Setup updates the live copies.
+* Changed: the footer shows the masthead's seal, name and tagline on its tiled band.
+* Changed: the home page's editor card is headed "From the Managing Editor".
+* Fixed: in print, the column rule no longer runs through the notes or "Cite this article".
 
 = 3.0.45 =
 * Fixed: 105 addresses of the first site that other sites still link to (such as /Bible/Contra/Internal/egypt.htm) returned 404; each now redirects to the article that replaced it, through Rank Math.

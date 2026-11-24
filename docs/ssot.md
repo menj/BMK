@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.45. This file records how the theme is built and the decisions
+Version 3.0.46. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1662,3 +1662,19 @@ other sites, to the slugs of the articles that replaced them.
 `bismika_redirect_rules()` turns each into an exact 301 (`legacy:` keys),
 synced into Rank Math's Redirections like every other rule; a slug no longer
 published is skipped. Addresses with no fitting article are not redirected.
+
+## Links in the running text (3.0.46)
+
+An article never announces another one ("Our articles ... take this
+further", "Readers who want ... a useful next step"). A link sits on the
+words that carry the argument. Site Setup step `link_wording`
+(`inc/data/link-wording.json`: slug, from, to) rewrote the 15 passages in
+the 2026 articles and revisions that did, where they still read as written;
+an address may carry the site's domain. Setup version 33.
+
+The footer's brandmark is the masthead's: the header seal
+(`BISMIKA_LOGO_URL`), the name and tagline in Bell MT navy, on a panel of
+the tiled band (`.bismika-footer__mark`). The home page's editor card is
+headed "From the Managing Editor". In print, `.bismika-notes` and the
+print-only wrapper span both columns, so neither the column rule nor the
+column break runs through the notes or "Cite this article".

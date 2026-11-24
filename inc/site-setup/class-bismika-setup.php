@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1082,6 +1082,39 @@ class Bismika_Setup {
 		}
 		if ( $posts ) {
 			self::row( 'Articles', __( 'Salutations', 'bismika' ), sprintf( '%1$d salutations and honorifics now their Arabic ligatures, shown as pictures, in %2$d articles and pages; %3$d with no name before them left as written', $stats['done'], $posts, $stats['left'] ) );
+		}
+	}
+
+	/**
+	 * 3.0.46: links worked into the sentence (inc/data/link-wording.json:
+	 * slug, from, to). Older drafts pointed readers on with "Our articles ...
+	 * take this further" or "Readers who want ... a useful next step"; each
+	 * such sentence is replaced where it still reads as written. An address
+	 * may carry the site's domain. Journaled.
+	 */
+	private static function link_wording() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/link-wording.json';
+		$list = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$done = 0;
+		foreach ( (array) $list as $r ) {
+			$post = bismika_post_by_slug( (string) $r['slug'] );
+			if ( ! $post ) {
+				continue;
+			}
+			$re = '~' . preg_replace_callback( '~href\\\\="(/[^"]*?)"~', static function ( $m ) { // preg_quote() wrote href\="...".
+				return 'href="(?:https?://[^/"]+)?' . $m[1] . '"';
+			}, preg_quote( (string) $r['from'], '~' ) ) . '~u';
+			$new = preg_replace( $re, (string) $r['to'], $post->post_content, 1, $n );
+			if ( $n && null !== $new ) {
+				self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $post->ID );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Links', 'bismika' ), sprintf( '%d passages that pointed readers to another article now carry the link in the sentence', $done ) );
 		}
 	}
 

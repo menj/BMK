@@ -30,16 +30,27 @@
 .bismika-footer__main > * > * { margin: 0 !important; }
 
 /* Brand */
-/* Logo beside the name and tagline, centred on them, as in the masthead;
-   the social links below the name (3.0.30). */
-.bismika-footer__brand { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px 14px; }
-.bismika-footer__logo { grid-column: 1; grid-row: 1; }
-.bismika-footer__name { grid-column: 2; grid-row: 1; }
-.bismika-footer__social { grid-column: 2; grid-row: 2; }
-.bismika-footer__logo img { display: block; width: 64px; height: 64px; }
-/* Name and tagline set as in the masthead (3.0.30): Bell MT bold, then Bell MT. */
-.bismika-footer__name { font-family: var(--bm-serif); font-size: 22px; font-weight: 700; line-height: 1.05; letter-spacing: .01em; white-space: nowrap; }
-.bismika-footer__name > span { display: block; margin-top: 5px; font-family: var(--bm-serif); font-size: 15px; font-weight: 400; line-height: 1.2; letter-spacing: 0; white-space: nowrap; color: rgba(255, 255, 255, .85); } /* one line, as in the masthead */
+/* 3.0.46: the brandmark exactly as the masthead draws it: the header seal,
+   the name in Bell MT bold and the tagline in Bell MT, both navy, on a panel
+   of the masthead's tiled band under its accent strip. The social links sit
+   below it on the footer's own colour. */
+.bismika-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.bismika-footer__mark {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0 !important;
+	padding: 16px 22px 16px 16px;
+	border-top: 5px solid var(--bm-accent);
+	border-radius: var(--bm-r-card, 10px);
+	background: #fff url("../images/bg-site.avif") 0 0 / 140px auto repeat;
+	box-shadow: 0 3px 8px rgba(21, 39, 76, .18);
+}
+.bismika-footer__mark > * { margin: 0 !important; }
+.bismika-footer__logo img { display: block; width: 72px; height: 72px; }
+/* Name and tagline set as in the masthead: Bell MT bold, then Bell MT. */
+.bismika-footer__name { font-family: var(--bm-serif); font-size: 24px; font-weight: 700; line-height: .95; letter-spacing: .01em; white-space: nowrap; color: var(--bm-navy); }
+.bismika-footer__name > span { display: block; margin-top: 6px; font-family: var(--bm-serif); font-size: 15px; font-weight: 400; line-height: 1.1; letter-spacing: 0; white-space: nowrap; color: var(--bm-navy); }
 .bismika-footer__social { display: flex; gap: 10px !important; justify-content: flex-start; flex-wrap: wrap !important; margin: 4px 0 0 !important; padding: 0; list-style: none; }
 .bismika-footer__social li { margin: 0; }
 .bismika-footer__social .wp-social-link { color: #fff; }
@@ -189,9 +200,10 @@
 @media (max-width: 640px) {
 	.bismika-footer__main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 36px; }
 	.bismika-footer__logo img { width: 60px; height: 60px; }
+	.bismika-footer__mark { max-width: 100%; box-sizing: border-box; }
 	/* The tagline stays on one line down to 320px: its size follows the room
 	   beside the 60px logo (it runs about 17.3 times its font size). */
-	.bismika-footer__name > span { font-size: min(15px, calc((100vw - 2 * clamp(16px, 2.8vw, 40px) - 74px) / 17.6)); }
+	.bismika-footer__name > span { font-size: min(15px, calc((100vw - 2 * clamp(16px, 2.8vw, 40px) - 112px) / 17.6)); }
 	.bismika-footer__social { margin-top: 0 !important; }
 	.bismika-footer__col .wp-block-navigation__container { columns: 2; column-gap: 24px; }
 	.bismika-footer__legal { justify-content: center; padding-top: 18px; text-align: center; }
