@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.49
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 36 runs step `revisions`, which applies batch 6 to the death of Muhammad article if it still shows the older text. Clear any page cache.
+
 ## Upgrading to 3.0.48
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 35 adds "The Preserved Authenticity of the Qur'an" under 7 July 2000 with today as its update date. Clear any page cache.

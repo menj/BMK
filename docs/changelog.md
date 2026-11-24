@@ -6,6 +6,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.49] - Death of Muhammad: rewrite reaches the site, fuller kinayah - 2026-11-24
+
+### Fixed
+
+- Revision batch 5 skipped "the death of Muhammad" on sites where the post's
+  modified time was not the one it expected, so the older text, whose 2 images
+  point to files that do not exist, stayed live. Batch 6
+  (`inc/data/revisions/2026-11-batch-06.json`) carries the rewrite with a new
+  guard, `base_contains`: a record applies while the live text still holds
+  that phrase ("Explanation of Kinayah").
+
+### Changed
+
+- The kinayah section adds al-Sakkaki's and al-Qazwini's definitions, the
+  difference from metaphor, and Qur'anic examples (4:43, 2:187) with Ibn
+  'Abbas through al-Tabari, al-Zarkashi and al-Suyuti. 68 notes.
+
+---
+
 ## [3.0.48] - The Preserved Authenticity of the Qur'an, republished - 2026-11-24
 
 ### Added

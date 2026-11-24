@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.48
+Stable tag: 3.0.49
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.49 =
+Puts the rewritten "Death of Muhammad" article, with its anatomical figures and a fuller section on kinayah, on sites that kept the older text. Site Setup version 36 applies it.
 
 = 3.0.48 =
 Republishes "The Preserved Authenticity of the Qur'an" under its 2000 date, rewritten with the dated manuscripts. Site Setup version 35 adds it.
@@ -320,6 +323,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.49 =
+* Fixed: the death of Muhammad article still showed the older text, with missing images, where its modified time differed from what revision batch 5 expected. Batch 6 applies the rewrite wherever the older text is still in place.
+* Changed: the kinayah section now adds al-Sakkaki, al-Qazwini, Ibn 'Abbas through al-Tabari, al-Zarkashi and al-Suyuti, with Qur'anic examples (68 notes).
 
 = 3.0.48 =
 * Added: "The Preserved Authenticity of the Qur'an", first published in July 2000, rewritten with 34 notes and the evidence of the Birmingham, Tübingen, Paris and Sana'a manuscripts; published under its original date and updated today.

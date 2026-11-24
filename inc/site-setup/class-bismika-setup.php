@@ -432,6 +432,12 @@ class Bismika_Setup {
 						$kept[] = get_the_title( $post );
 						continue;
 					}
+				} elseif ( ! empty( $r['base_contains'] ) ) {
+					/* 3.0.49: applied while the live text still holds this phrase (the earlier version), whatever its modified time. */
+					if ( false === strpos( $post->post_content, (string) $r['base_contains'] ) ) {
+						$kept[] = get_the_title( $post );
+						continue;
+					}
 				} elseif ( ! empty( $r['base_modified_gmt'] ) && $post->post_modified_gmt !== $r['base_modified_gmt'] ) {
 					$kept[] = get_the_title( $post );
 					continue;
