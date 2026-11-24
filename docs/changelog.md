@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.46] - Links in the sentence; the masthead's brandmark in the footer - 2026-11-24
+## [3.0.46] - Links in the sentence; print notes - 2026-11-24
 
 ### Changed
 
@@ -18,9 +18,6 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   are corrected, and Site Setup version 33 runs step `link_wording`, which
   replaces the passages in the live articles where they still read as
   written (journaled).
-- **The footer's brandmark is the masthead's**: the header seal, the name
-  and tagline in Bell MT navy, on a panel of the tiled band. It was the
-  outlined circle seal in white.
 - **"From the Managing Editor"** heads the editor card on the home page.
 
 ### Fixed

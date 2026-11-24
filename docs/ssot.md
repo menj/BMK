@@ -1672,9 +1672,7 @@ words that carry the argument. Site Setup step `link_wording`
 the 2026 articles and revisions that did, where they still read as written;
 an address may carry the site's domain. Setup version 33.
 
-The footer's brandmark is the masthead's: the header seal
-(`BISMIKA_LOGO_URL`), the name and tagline in Bell MT navy, on a panel of
-the tiled band (`.bismika-footer__mark`). The home page's editor card is
+The home page's editor card is
 headed "From the Managing Editor". In print, `.bismika-notes` and the
 print-only wrapper span both columns, so neither the column rule nor the
 column break runs through the notes or "Cite this article".

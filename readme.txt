@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.46 =
-Links to other articles sit in the sentence instead of being announced; the footer carries the masthead's brandmark; cleaner notes in print. Site Setup version 33 updates the live articles.
+Links to other articles sit in the sentence instead of being announced; cleaner notes in print. Site Setup version 33 updates the live articles.
 
 = 3.0.45 =
 105 old addresses of the first site now redirect, through Rank Math, to the articles that replaced them.
@@ -317,7 +317,6 @@ See docs/changelog.md for the full version history.
 
 = 3.0.46 =
 * Changed: 15 passages that announced another article ("Our articles ... take this further") now carry the link in the sentence itself; Site Setup updates the live copies.
-* Changed: the footer shows the masthead's seal, name and tagline on its tiled band.
 * Changed: the home page's editor card is headed "From the Managing Editor".
 * Fixed: in print, the column rule no longer runs through the notes or "Cite this article".
 
