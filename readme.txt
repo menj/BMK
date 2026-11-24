@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.52
+Stable tag: 3.0.53
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,11 +146,13 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
-= 3.0.52 =
+= 3.0.53 =
 Fixes Site Setup so the death of Muhammad rewrite, with its images and kinayah section, really lands, and republishes "The Cross and Ancient Paganism" under its October 2000 date. Site Setup version 39.
 
-= 3.0.51 =
+= 3.0.52 =
 Republishes "The Creed of Islam" under its July 2000 date, rewritten with 36 notes. Site Setup version 38 adds it.
+= 3.0.51 =
+Adds a Source card: a Group block style and a pattern that point readers to a primary source in an archive. No Site Setup step.
 
 = 3.0.50 =
 Republishes "Is the Comforter the Holy Spirit?" under its May 2000 date, rewritten with 51 notes. Site Setup version 37 adds it.
@@ -333,13 +335,15 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
-= 3.0.52 =
+= 3.0.53 =
 * Fixed: Site Setup looks up new steps by the version a site was on, and versions 35 to 38 had no entry there, so the revisions step never ran on its own and the death of Muhammad rewrite never landed. The map now covers them, and the rewrite moves to batch 7, which applies wherever its new text is not yet in place.
 * Fixed: the site icon (favicon) and the emblem used in search results had a white square behind them; both are now transparent, and Site Setup replaces the icon in the media library.
 * Added: "The Cross and Ancient Paganism", first published 23 October 2000, rewritten with 31 notes. Published under its original date and updated today.
 
-= 3.0.51 =
+= 3.0.52 =
 * Added: "The Creed of Islam", first published 7 July 2000 as "The Basic Faith of Islam", rewritten: the Nicene Creed and its history, monogenes, the Shema of Jesus, the shahadah, faith in all the prophets, and al Faruqi on tawhid (36 notes). Published under its original date and updated today.
+= 3.0.51 =
+* Added: Source card, a Group block style and the pattern "Source card" (Patterns, Bismika) for pointing readers to a primary source held in an archive: kind of document, title, author and date. Ivory ground, finial gold rule and a document glyph; the whole card is the link.
 
 = 3.0.50 =
 * Added: "Is the Comforter the Holy Spirit?", first published 8 May 2000, rewritten on the five Paraclete sayings of John with the Greek lexicons, the Sinaitic Syriac, Ibn Ishaq and the early church (51 notes), keeping and strengthening the periklytos and pronoun arguments. Published under its original date and updated today.

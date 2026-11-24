@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.52. This file records how the theme is built and the decisions
+Version 3.0.53. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -41,6 +41,7 @@ same release.
 | One schema.org graph per page, merged into Rank Math's when Rank Math prints | `inc/schema.php` |
 | A table of contents on long articles, built in | `inc/toc.php`, `inc/wp-toc/` |
 | The Masjid Kapitan Keling, George Town, is the design source: ivory lime-wash, finial gold, roof terracotta, the eight-point star, scalloped dome drum, parapet crown, portal arch, onion dome | `assets/css/kapitan.css`, `assets/images/motifs/` |
+| A primary source in an archive is cited with the Source card: Group style `source` or pattern `bismika/source-card`; ivory ground, finial gold rule, document glyph, the whole card is the link (3.0.51) | `inc/blocks.php`, `patterns/source-card.php`, `assets/css/base.css` |
 | Every article closes with one mark, the Bismika seal (the tombstone's B tile in the emblem's crescent), as in Renovatio | `inc/closing-mark.php`, `assets/images/closing-mark.svg` |
 
 ## 3. File map
@@ -67,7 +68,7 @@ BMK/
                        home-topics, home-follow, home-closing,
                        article-head, related, comments, archive-head, archive-loop, guide-head,
                        video-hub, video-theatre, video-more,
-                       glossary-index, glossary-term (3.0.2)
+                       glossary-index, glossary-term (3.0.2), source-card (3.0.51)
   styles/              emerald.json, burgundy.json, slate.json; parent-hidden/ (see its README)
   inc/
     security.php, security-headers.php   loaded first; malware suppression, header fallbacks

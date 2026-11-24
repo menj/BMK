@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.52] - Site Setup map fixed; The Cross and Ancient Paganism - 2026-11-24
+## [3.0.53] - Site Setup map fixed; The Cross and Ancient Paganism - 2026-11-24
 
 ### Fixed
 
@@ -39,7 +39,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.51] - The Creed of Islam, republished - 2026-11-24
+## [3.0.52] - The Creed of Islam, republished - 2026-11-24
 
 ### Added
 
@@ -50,6 +50,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   3:84 (the first version had 3:83), the hadith of Gabriel, faith and action,
   and al Faruqi's principles of tawhid. 2,877 words, 36 notes; featured photo
   by Muhammed Zahid Bulut (Pexels). Site Setup version 38.
+## [3.0.51] - Source card - 2026-11-24
+
+### Added
+
+- **Source card** for pointing the reader to a primary source held in an
+  archive: the Group block style `source` (`inc/blocks.php`, label "Source
+  card") and the pattern `bismika/source-card` (`patterns/source-card.php`,
+  in the inserter under Bismika). Three paragraphs: the kind of document
+  (`bismika-source__kind`, small capitals in finial gold), the title with its
+  link (`bismika-source__title`, serif) and the author, year and form
+  (`bismika-source__meta`). Ivory ground, a 5px finial gold rule on the left
+  and a document glyph drawn with a CSS mask in the dark tone, so it follows
+  the colour scheme. The title link stretches over the whole card; the card
+  lifts on hover and keyboard focus, and stays still under reduced motion.
+  Styles in `assets/css/base.css` (every view) and `assets/css/editor.css`.
+- `languages/bismika.pot`: the five new strings, added by hand; the next
+  full `wp i18n make-pot` run will renumber the `inc/blocks.php` references.
 
 ---
 
