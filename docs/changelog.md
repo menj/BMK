@@ -6,6 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.50] - Is the Comforter the Holy Spirit?, republished - 2026-11-24
+
+### Added
+
+- **"Is the Comforter the Holy Spirit?"** (`is-the-comforter-the-holy-spirit`),
+  first published 8 May 2000, rewritten: the five Paraclete sayings in the
+  ESV, the sense of *parakletos* (Harper's, BDAG, the Interpreter's
+  commentary), the Paraclete's profile against the Holy Spirit of the Gospels
+  and the Prophet's mission, the Sinaitic Syriac at John 14:26, the New Jerome
+  commentary on the layers of John 14 to 17, Ibn Ishaq's *Munahhemana* and
+  Montanus. The *periklytos* conjecture and the pronoun argument are withdrawn.
+  3,286 words, 47 notes; featured photo by Erik Mclean (Pexels). Site Setup
+  version 37 (`articles`, `featured`).
+
+---
+
 ## [3.0.49] - Death of Muhammad: rewrite reaches the site, fuller kinayah - 2026-11-24
 
 ### Fixed

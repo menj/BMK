@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.50
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 37 adds "Is the Comforter the Holy Spirit?" under 8 May 2000 with today as its update date, and its photograph. Clear any page cache.
+
 ## Upgrading to 3.0.49
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 36 runs step `revisions`, which applies batch 6 to the death of Muhammad article if it still shows the older text. Clear any page cache.
