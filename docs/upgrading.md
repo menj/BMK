@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.54
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 40 adds the three recovered pages with their photographs and syncs their old addresses into Rank Math Redirections. Clear any page cache.
+
 ## Upgrading to 3.0.53
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 39 runs `revisions`, `articles` and `featured`. That rewrites the death of Muhammad article (batch 7) if its new text is not yet there, and adds "The Cross and Ancient Paganism" and any republished article not yet on the site. If the article still shows the old text, open Appearance, Site Setup and read the Revisions row. Clear any page cache.

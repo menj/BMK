@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.53
+Stable tag: 3.0.54
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.54 =
+Republishes three recovered pages: the disparaging depictions of the prophets (2002), al-Nawawi on the Prophet's miracles (2003) and a reader's reply to Sam Shamoun on Paul (2003), with their old addresses redirected. Site Setup version 40.
 
 = 3.0.53 =
 Fixes Site Setup so the death of Muhammad rewrite, with its images and kinayah section, really lands, and republishes "The Cross and Ancient Paganism" under its October 2000 date. Site Setup version 39.
@@ -334,6 +337,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.54 =
+* Added: three recovered pages, rewritten and referenced: "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible" (47 notes), "The Prophet Muhammad's Miracles" by al-Nawawi with every report traced to its source (73 notes), and "A Reader's Reply to Sam Shamoun" on Paul (33 notes). Bible/disparaging.htm, Muhammad/an-nawawi.htm and Paul/paul-islam2.htm now 301 to them through Rank Math.
 
 = 3.0.53 =
 * Fixed: Site Setup looks up new steps by the version a site was on, and versions 35 to 38 had no entry there, so the revisions step never ran on its own and the death of Muhammad rewrite never landed. The map now covers them, and the rewrite moves to batch 7, which applies wherever its new text is not yet in place.
