@@ -6,6 +6,34 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.52] - Site Setup map fixed; The Cross and Ancient Paganism - 2026-11-24
+
+### Fixed
+
+- `BISMIKA_SETUP_ADDED` is keyed by the version a site is upgrading *from*.
+  Versions 35 to 38 had no keys, so a site on 35 ran the whole setup in one
+  request instead of the new steps, and the death of Muhammad revision never
+  landed (its batch 5 had also been left alone: "edited after the export").
+  Keys 35 to 38 now list `revisions`, `articles` and `featured`.
+- The rewrite moves from batch 6 to **batch 7**
+  (`inc/data/revisions/2026-11-batch-07.json`) with a new guard,
+  `skip_if_contains`: it applies unless the live text already holds a phrase
+  of the new version ("Watin and abhar in the classical lexicons"). Tested on
+  the local copy: the article was rewritten with all 9 figures.
+
+### Added
+
+- **"The Cross and Ancient Paganism"** (`the-cross-and-ancient-paganism`),
+  first published 23 October 2000, rewritten: the first Christian symbols
+  (Snyder, Tertullian, Clement), Minucius Felix, *Octavius* 29, the Alexamenos
+  graffito and the first crucifixion images, the Assyrian solar cross, the
+  *ankh* and the *crux ansata* (Socrates, Sozomen and Rufinus on the
+  Serapeum), the swastika, Doane's parallels marked as his, Constantine and
+  Nicaea II, against Exodus 20 and Deuteronomy 12:30. 2,606 words, 31 notes;
+  featured photo by Luisa Castillo Osorio (Pexels).
+
+---
+
 ## [3.0.51] - The Creed of Islam, republished - 2026-11-24
 
 ### Added

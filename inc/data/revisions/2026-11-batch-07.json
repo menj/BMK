@@ -1,5 +1,5 @@
 {
- "label": "Death of Muhammad: the Batch 5 text, with a fuller kinayah section",
+ "label": "Death of Muhammad: the rewrite, applied wherever it is not yet in place",
  "posts": [
   {
    "id": 1006026,
@@ -142,7 +142,7 @@
      }
     }
    ],
-   "base_contains": "Explanation of Kinayah"
+   "skip_if_contains": "Watin and abhar in the classical lexicons"
   }
  ]
 }

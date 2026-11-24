@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.51
+Stable tag: 3.0.52
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.52 =
+Fixes Site Setup so the death of Muhammad rewrite, with its images and kinayah section, really lands, and republishes "The Cross and Ancient Paganism" under its October 2000 date. Site Setup version 39.
 
 = 3.0.51 =
 Republishes "The Creed of Islam" under its July 2000 date, rewritten with 36 notes. Site Setup version 38 adds it.
@@ -329,6 +332,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.52 =
+* Fixed: Site Setup looks up new steps by the version a site was on, and versions 35 to 38 had no entry there, so the revisions step never ran on its own and the death of Muhammad rewrite never landed. The map now covers them, and the rewrite moves to batch 7, which applies wherever its new text is not yet in place.
+* Added: "The Cross and Ancient Paganism", first published 23 October 2000, rewritten with 31 notes. Published under its original date and updated today.
 
 = 3.0.51 =
 * Added: "The Creed of Islam", first published 7 July 2000 as "The Basic Faith of Islam", rewritten: the Nicene Creed and its history, monogenes, the Shema of Jesus, the shahadah, faith in all the prophets, and al Faruqi on tawhid (36 notes). Published under its original date and updated today.

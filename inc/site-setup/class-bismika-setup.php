@@ -432,6 +432,12 @@ class Bismika_Setup {
 						$kept[] = get_the_title( $post );
 						continue;
 					}
+				} elseif ( ! empty( $r['skip_if_contains'] ) ) {
+					/* 3.0.52: applied unless the live text already holds this phrase from the new version. */
+					if ( false !== strpos( $post->post_content, (string) $r['skip_if_contains'] ) ) {
+						$kept[] = get_the_title( $post );
+						continue;
+					}
 				} elseif ( ! empty( $r['base_contains'] ) ) {
 					/* 3.0.49: applied while the live text still holds this phrase (the earlier version), whatever its modified time. */
 					if ( false === strpos( str_replace( array( "\xC2\xAD", '&shy;' ), '', $post->post_content ), (string) $r['base_contains'] ) ) {
