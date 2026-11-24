@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.64
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 47 adds the Op-Ed answering "Before you convert to Islam" as a draft. Review it under Posts, Drafts, add a featured image, and publish. Clear any page cache afterwards.
+
 ## Upgrading to 3.0.63
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 46 applies batch 12 to the three recovered pages, then `salutations`. Their titles stay as the site has them. Clear any page cache.

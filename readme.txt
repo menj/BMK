@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.63
+Stable tag: 3.0.64
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.64 =
+Adds a draft Op-Ed answering the viral "Before you convert to Islam" list. It arrives unpublished for review. Site Setup version 47.
 
 = 3.0.63 =
 The three recovered pages now quote every parallel hadith their notes cite, not only the first of each collection. Site Setup version 46 applies it; the titles are kept.
@@ -364,6 +367,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.64 =
+* Added (draft): Op-Ed "'Before You Convert to Islam': A Viral List of Rules Set Against the Qur'an and Sunnah", answering the list's points on food, dogs, fasting, circumcision, tattoos, sexuality, women, marriage and apostasy, with 39 sources quoted in full. It arrives as a draft for review.
 
 = 3.0.63 =
 * Changed: where a note cites a run of parallel hadith (for example al-Bukhari, nos. 3636-3638 and 4864-4868), every report in it is now quoted in full, in Arabic and English: 119 hadith across the three recovered pages, up from 83.
