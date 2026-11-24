@@ -141,7 +141,8 @@
       "_bismika_license": "https://creativecommons.org/publicdomain/zero/1.0/"
      }
     }
-   ]
+   ],
+   "keep_title": true
   }
  ]
 }

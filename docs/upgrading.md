@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.54
+
+Upload as before (folder named `BMK`). Nothing runs on upgrade. A site that already applied batch 7 keeps the title it got; restore the old one from the article's revisions.
+
 ## Upgrading to 3.0.53
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 39 runs step `salutations`, which turns any "(P)" and similar left as typed, in titles and text, into the ligature. Clear any page cache.

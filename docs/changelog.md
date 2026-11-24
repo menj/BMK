@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.54] - Revisions keep the title - 2026-11-24
+
+### Fixed
+
+- Batch 7 and Force update replaced the article's title with the batch's.
+  Records may now carry `keep_title`; batch 7 does, and every forced run sets
+  it. The text, excerpt and notes still change. No Site Setup version change.
+
+---
+
 ## [3.0.53] - Salutations after revisions - 2026-11-24
 
 ### Fixed

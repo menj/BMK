@@ -459,6 +459,7 @@ class Bismika_Setup {
 						continue;
 					}
 					unset( $r['only_if_status'], $r['base_contains'], $r['base_modified_gmt'] );
+					$r['keep_title'] = true;
 				}
 				$post = get_post( (int) $r['id'] );
 				if ( ! $post || $post->post_name !== $r['slug'] ) {
@@ -564,7 +565,7 @@ class Bismika_Setup {
 				}
 				$args = array(
 					'ID'           => $post->ID,
-					'post_title'   => $r['title'],
+					'post_title'   => ! empty( $r['keep_title'] ) ? $post->post_title : $r['title'], /* 3.0.54: keep_title leaves the title as the site has it. */
 					'post_content' => $content,
 					'post_excerpt' => $r['excerpt'],
 				);
