@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '42';
+const BISMIKA_SETUP_VERSION = '43';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -53,12 +53,14 @@ const BISMIKA_SETUP_ADDED = array(
 	'32' => array( 'link_wording', 'articles', 'featured' ),
 	'33' => array( 'articles', 'featured' ),
 	'34' => array( 'articles', 'featured' ),
-	'36' => array( 'revisions', 'salutations', 'articles', 'featured' ),
-	'37' => array( 'revisions', 'salutations', 'articles', 'featured' ),
-	'38' => array( 'revisions', 'salutations' ),
-	'39' => array( 'revisions', 'salutations' ),
-	'40' => array( 'revisions', 'salutations' ),
-	'41' => array( 'revisions', 'salutations' ),
+	'35' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured' ),
+	'36' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured' ),
+	'37' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured' ),
+	'38' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured' ),
+	'39' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured' ),
+	'40' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured' ),
+	'41' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured' ),
+	'42' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured' ),
 );
 
 require __DIR__ . '/data.php';

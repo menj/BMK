@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.57] - Death of Muhammad: the hadith quoted in full - 2026-11-24
+## [3.0.60] - Death of Muhammad: the hadith quoted in full - 2026-11-24
 
 ### Changed
 
@@ -17,12 +17,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   and 5678 (fawazahmed0/hadith-api on jsDelivr, the sunnah.com texts); and
   Acts 9:3-6, Galatians 1:11-12 and 15-17 and Acts 28:3-6 in the ESV
   (thebible.exposed). Footnotes are unchanged. Musnad Ahmad (Ibn Mas'ud's
-  oath) is not in that dataset and stays as a reported saying. Site Setup
-  version 42.
+  oath) is not in that dataset and stays as a reported saying.
+- 3.0.54 to 3.0.60 were made beside 3.0.51 to 3.0.53 and ship with them.
+  Site Setup version 43: a site at any version from 35 to 42 runs
+  `site_icon`, `revisions`, `salutations`, `articles` and `featured`. Batch 7
+  is 3.0.52's (`skip_if_contains`), now with `keep_title`; batches 8 to 10
+  follow it.
 
 ---
 
-## [3.0.56] - Death of Muhammad: named sources quoted in full - 2026-11-24
+## [3.0.59] - Death of Muhammad: named sources quoted in full - 2026-11-24
 
 ### Changed
 
@@ -43,7 +47,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.55] - Death of Muhammad: quotations restored, sources in blockquotes - 2026-11-24
+## [3.0.58] - Death of Muhammad: quotations restored, sources in blockquotes - 2026-11-24
 
 ### Fixed
 
@@ -67,7 +71,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.54] - Revisions keep the title - 2026-11-24
+## [3.0.57] - Revisions keep the title - 2026-11-24
 
 ### Fixed
 
@@ -77,19 +81,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.53] - Salutations after revisions - 2026-11-24
+## [3.0.56] - Salutations after revisions - 2026-11-24
 
 ### Fixed
 
 - The death of Muhammad article, title included, showed "(P)" instead of the
   ligature. Revision batches carry "(P)" as typed; step `salutations`
-  converts it, but the partial runs of 3.0.49 to 3.0.52 (sites at versions
+  converts it, but the partial runs of 3.0.49 to 3.0.55 (sites at versions
   36 to 38, and Force update) ran `revisions` alone. Each now runs
   `salutations` after it. Site Setup version 39 (`salutations`).
 
 ---
 
-## [3.0.52] - Force update for revised articles - 2026-11-24
+## [3.0.55] - Force update for revised articles - 2026-11-24
 
 ### Added
 
@@ -103,7 +107,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.51] - Death of Muhammad: batch 7, no guard - 2026-11-24
+## [3.0.54] - Death of Muhammad: batch 7, no guard - 2026-11-24
 
 ### Fixed
 
@@ -114,6 +118,68 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   at all: it replaces the article whatever it holds. WordPress keeps the
   previous text as a revision. Site Setup version 38 (`revisions`); sites at
   36 and 37 run `revisions` with the other steps their version needs.
+
+## [3.0.53] - Site Setup map fixed; The Cross and Ancient Paganism - 2026-11-24
+
+### Fixed
+
+- `BISMIKA_SETUP_ADDED` is keyed by the version a site is upgrading *from*.
+  Versions 35 to 38 had no keys, so a site on 35 ran the whole setup in one
+  request instead of the new steps, and the death of Muhammad revision never
+  landed (its batch 5 had also been left alone: "edited after the export").
+  Keys 35 to 38 now list `revisions`, `articles` and `featured`.
+- The rewrite moves from batch 6 to **batch 7**
+  (`inc/data/revisions/2026-11-batch-07.json`) with a new guard,
+  `skip_if_contains`: it applies unless the live text already holds a phrase
+  of the new version ("Watin and abhar in the classical lexicons"). Tested on
+  the local copy: the article was rewritten with all 9 figures.
+
+- The site icon (`assets/images/site-icon.png`) and the emblem
+  (`logo-512.png`) were drawn on white; their grounds are now transparent.
+  The `site_icon` step marks its icon `endmark-clear`, so the white icon
+  already in the media library is replaced (journaled).
+
+### Added
+
+- **"The Cross and Ancient Paganism"** (`the-cross-and-ancient-paganism`),
+  first published 23 October 2000, rewritten: the first Christian symbols
+  (Snyder, Tertullian, Clement), Minucius Felix, *Octavius* 29, the Alexamenos
+  graffito and the first crucifixion images, the Assyrian solar cross, the
+  *ankh* and the *crux ansata* (Socrates, Sozomen and Rufinus on the
+  Serapeum), the swastika, Doane's parallels marked as his, Constantine and
+  Nicaea II, against Exodus 20 and Deuteronomy 12:30. 2,606 words, 31 notes;
+  featured photo by Luisa Castillo Osorio (Pexels).
+
+---
+
+## [3.0.52] - The Creed of Islam, republished - 2026-11-24
+
+### Added
+
+- **"The Creed of Islam"** (`the-creed-of-islam`), first published 7 July 2000
+  as "The Basic Faith of Islam", rewritten: the Niceno-Constantinopolitan
+  Creed (Kelly), Arius and Nicaea, the *filioque*, "sons of God" in the Bible
+  and *monogenes*, the Shema of Mark 12, the shahadah in its two parts, Qur'an
+  3:84 (the first version had 3:83), the hadith of Gabriel, faith and action,
+  and al Faruqi's principles of tawhid. 2,877 words, 36 notes; featured photo
+  by Muhammed Zahid Bulut (Pexels). Site Setup version 38.
+## [3.0.51] - Source card - 2026-11-24
+
+### Added
+
+- **Source card** for pointing the reader to a primary source held in an
+  archive: the Group block style `source` (`inc/blocks.php`, label "Source
+  card") and the pattern `bismika/source-card` (`patterns/source-card.php`,
+  in the inserter under Bismika). Three paragraphs: the kind of document
+  (`bismika-source__kind`, small capitals in finial gold), the title with its
+  link (`bismika-source__title`, serif) and the author, year and form
+  (`bismika-source__meta`). Ivory ground, a 5px finial gold rule on the left
+  and a document glyph drawn with a CSS mask in the dark tone, so it follows
+  the colour scheme. The title link stretches over the whole card; the card
+  lifts on hover and keyboard focus, and stays still under reduced motion.
+  Styles in `assets/css/base.css` (every view) and `assets/css/editor.css`.
+- `languages/bismika.pot`: the five new strings, added by hand; the next
+  full `wp i18n make-pot` run will renumber the `inc/blocks.php` references.
 
 ---
 

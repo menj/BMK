@@ -8,33 +8,44 @@ version changes.
 
 ---
 
-## Upgrading to 3.0.57
+## Upgrading to 3.0.60
 
-Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 42 applies batch 10 to the death of Muhammad article, then `salutations`. The title stays as the site has it. Clear any page cache.
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 43 applies batches 7 to 10 where they have not run to the death of Muhammad article, then `salutations`. The title stays as the site has it. Clear any page cache.
 
-## Upgrading to 3.0.56
+## Upgrading to 3.0.59
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 41 applies batch 9 to the death of Muhammad article, then `salutations`. The title stays as the site has it. Clear any page cache.
 
-## Upgrading to 3.0.55
+## Upgrading to 3.0.58
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 40 runs step `revisions`, which applies batch 8 to the death of Muhammad article whatever it holds now, then `salutations`. The title stays as the site has it; the replaced text stays in the article's revisions. Clear any page cache.
 
-## Upgrading to 3.0.54
+## Upgrading to 3.0.57
 
 Upload as before (folder named `BMK`). Nothing runs on upgrade. A site that already applied batch 7 keeps the title it got; restore the old one from the article's revisions.
 
-## Upgrading to 3.0.53
+## Upgrading to 3.0.56
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 39 runs step `salutations`, which turns any "(P)" and similar left as typed, in titles and text, into the ligature. Clear any page cache.
 
-## Upgrading to 3.0.52
+## Upgrading to 3.0.55
 
 Upload as before (folder named `BMK`). Nothing runs on upgrade. When a revised article is skipped in future, Theme Options, Advanced lists it with a Force update button. Clear any page cache.
 
-## Upgrading to 3.0.51
+## Upgrading to 3.0.54
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 38 runs step `revisions`, which applies batch 7 and replaces the death of Muhammad article with the rewrite whatever it holds now. The earlier text stays in the article's revisions. Clear any page cache.
+
+## Upgrading to 3.0.53
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 39 runs `revisions`, `articles` and `featured`. That rewrites the death of Muhammad article (batch 7) if its new text is not yet there, and adds "The Cross and Ancient Paganism" and any republished article not yet on the site. If the article still shows the old text, open Appearance, Site Setup and read the Revisions row. Clear any page cache.
+
+## Upgrading to 3.0.52
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 38 adds "The Creed of Islam" under 7 July 2000 with today as its update date, and its photograph. Clear any page cache.
+## Upgrading to 3.0.51
+
+Upload as before (folder named `BMK`). Nothing runs on the Dashboard: the Source card style and pattern are ready in the editor (Patterns, Bismika, "Source card"; or a Group block, Styles, "Source card"). Clear any page cache so `base.css` reloads.
 
 ## Upgrading to 3.0.50
 

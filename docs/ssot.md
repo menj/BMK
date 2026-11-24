@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.57. This file records how the theme is built and the decisions
+Version 3.0.60. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -41,6 +41,7 @@ same release.
 | One schema.org graph per page, merged into Rank Math's when Rank Math prints | `inc/schema.php` |
 | A table of contents on long articles, built in | `inc/toc.php`, `inc/wp-toc/` |
 | The Masjid Kapitan Keling, George Town, is the design source: ivory lime-wash, finial gold, roof terracotta, the eight-point star, scalloped dome drum, parapet crown, portal arch, onion dome | `assets/css/kapitan.css`, `assets/images/motifs/` |
+| A primary source in an archive is cited with the Source card: Group style `source` or pattern `bismika/source-card`; ivory ground, finial gold rule, document glyph, the whole card is the link (3.0.51) | `inc/blocks.php`, `patterns/source-card.php`, `assets/css/base.css` |
 | Every article closes with one mark, the Bismika seal (the tombstone's B tile in the emblem's crescent), as in Renovatio | `inc/closing-mark.php`, `assets/images/closing-mark.svg` |
 
 ## 3. File map
@@ -67,7 +68,7 @@ BMK/
                        home-topics, home-follow, home-closing,
                        article-head, related, comments, archive-head, archive-loop, guide-head,
                        video-hub, video-theatre, video-more,
-                       glossary-index, glossary-term (3.0.2)
+                       glossary-index, glossary-term (3.0.2), source-card (3.0.51)
   styles/              emerald.json, burgundy.json, slate.json; parent-hidden/ (see its README)
   inc/
     security.php, security-headers.php   loaded first; malware suppression, header fallbacks
@@ -315,7 +316,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "42"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "43"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -687,7 +688,7 @@ batches applied. A record holds `id`, `slug`, `title`, `excerpt`, `content`,
 It lands only when the post's `post_modified_gmt` still equals
 `base_modified_gmt`, the value in the export; the theme's own steps write
 with `$wpdb` and leave that column alone, so a person's later edit shows and
-the article is left as it is, named in the report. Articles a text guard left alone are listed in the option `bismika_revisions_waiting` (slug => title; journaled); Theme Options, Advanced shows them with a Force update button (`admin_post_bismika_force_revisions`, `manage_options`, nonce) that runs `Bismika_Setup::force_revisions()`: the newest record for each listed slug, guards ignored, `bismika_revisions_applied` untouched. A record with `keep_title` leaves the post's title as the site has it (3.0.54: batch 7 and every forced run). A record with none of `only_if_status`, `base_contains` or `base_modified_gmt` applies unconditionally (3.0.51, batch 7). A record may carry `base_contains` instead (3.0.49, batch 6): it then lands while the live content still holds that phrase from the earlier version, whatever the modified time. Further reading: `inc/further-reading.php` (3.0.49) folds any `p.bismika-further-line` into the one `ul.bismika-further-list` at render time, and the articles step writes list items only. Journal: `post_raw`
+the article is left as it is, named in the report. A record may carry `skip_if_contains` (3.0.52, batch 7): it lands unless the live content already holds that phrase of the new version. Note that `BISMIKA_SETUP_ADDED` is keyed by the version a site upgrades *from*. A record may carry `base_contains` instead (3.0.49, batch 6): it then lands while the live content still holds that phrase from the earlier version, whatever the modified time. Articles a text guard left alone are listed in the option `bismika_revisions_waiting` (slug => title; journaled); Theme Options, Advanced shows them with a Force update button (`admin_post_bismika_force_revisions`, `manage_options`, nonce) that runs `Bismika_Setup::force_revisions()`: the newest record for each listed slug, guards ignored, `bismika_revisions_applied` untouched. A record with `keep_title` leaves the post's title as the site has it (3.0.57: batch 7 and every forced run). A record with none of `only_if_status`, `base_contains` or `base_modified_gmt` applies unconditionally (3.0.54, batch 7). A record may carry `base_contains` instead (3.0.49, batch 6): it then lands while the live content still holds that phrase from the earlier version, whatever the modified time. Further reading: `inc/further-reading.php` (3.0.49) folds any `p.bismika-further-line` into the one `ul.bismika-further-list` at render time, and the articles step writes list items only. Journal: `post_raw`
 (title, content, excerpt, status, dates), `meta`, `post_terms`,
 `post_created` for images, `term_created` for new tags, and the option.
 The first category listed becomes `rank_math_primary_category` (journaled), so the

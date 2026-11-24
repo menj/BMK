@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.57
+Stable tag: 3.0.60
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,26 +146,34 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
-= 3.0.57 =
-Quotes in full, in Arabic and English, the hadith the death of Muhammad article had only named, and Acts and Galatians on Paul. Site Setup version 42 applies it; the title is kept.
+= 3.0.60 =
+Quotes in full, in Arabic and English, the hadith the death of Muhammad article had only named, and Acts and Galatians on Paul. Site Setup version 43 applies it, with batches 7 to 9 where they have not run; the title is kept.
 
-= 3.0.56 =
+= 3.0.59 =
 Quotes in full, in blockquotes, the sources the death of Muhammad article had only named: Qur'an 7:188, 4:43 and 2:187, al-Jurjani, al-Tabari's reports from Ibn 'Abbas, 1 Clement, Eusebius and Jerome. Site Setup version 41 applies it; the title is kept.
 
-= 3.0.55 =
+= 3.0.58 =
 Restores the hadith, Qur'anic and lexicon quotations the death of Muhammad rewrite had cut, and sets the sources it quotes in blockquotes. Site Setup version 40 applies it; the article's title is kept.
 
-= 3.0.54 =
+= 3.0.57 =
 Batch 7 and Force update no longer replace an article's title. No Site Setup change.
 
-= 3.0.53 =
+= 3.0.56 =
 Fixes "(P)" left as typed in the death of Muhammad article, title included: Site Setup version 39 turns it into the ligature.
 
-= 3.0.52 =
+= 3.0.55 =
 Adds a Force update button in Theme Options, Advanced, for revised articles the setup left alone. No Site Setup change.
 
-= 3.0.51 =
+= 3.0.54 =
 Puts the rewritten "Death of Muhammad" article on sites where it still shows the older text, even where batches 5 and 6 left it alone. Site Setup version 38 applies it.
+
+= 3.0.53 =
+Fixes Site Setup so the death of Muhammad rewrite, with its images and kinayah section, really lands, and republishes "The Cross and Ancient Paganism" under its October 2000 date. Site Setup version 39.
+
+= 3.0.52 =
+Republishes "The Creed of Islam" under its July 2000 date, rewritten with 36 notes. Site Setup version 38 adds it.
+= 3.0.51 =
+Adds a Source card: a Group block style and a pattern that point readers to a primary source in an archive. No Site Setup step.
 
 = 3.0.50 =
 Republishes "Is the Comforter the Holy Spirit?" under its May 2000 date, rewritten with 51 notes. Site Setup version 37 adds it.
@@ -348,28 +356,38 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
-= 3.0.57 =
+= 3.0.60 =
 * Changed: the death of Muhammad article quotes in full, in Arabic and English, Bukhari 2617 (Anas and the mark of the poison), Muslim 2190a ("Allah will never give you the power"), Tirmidhi 3046 (the guards dismissed), Bukhari 5648 (the fever) and 5678 ("no disease without its cure"), and in the ESV Acts 9:3-6, Galatians 1:11-12 and 15-17, and Acts 28:3-6.
 
-= 3.0.56 =
+= 3.0.59 =
 * Changed: the death of Muhammad article quotes in full, in blockquotes, Qur'an 7:188, 4:43 and 2:187 (Arabic and Yusuf Ali), the whole of al-Jurjani's definition of kinayah with its examples, al-Tabari's reports from Ibn 'Abbas on 4:43 with their chains, 1 Clement 5 on Paul, Eusebius 2.25.5-8 and Jerome on Paul's death.
 * Fixed: Ibn 'Abbas's words were given as God "is modest and generous"; al-Tabari has "God is generous, and alludes to what He wills". Text and note 25 corrected.
 
-= 3.0.55 =
+= 3.0.58 =
 * Fixed: the death of Muhammad rewrite had dropped quoted passages the earlier article carried: the Arabic and transliteration of Qur'an 5:3, the Arabic of the Abu Dawud and Bukhari reports and the end of the Abu Dawud report, the whole Ibn al-Athir passage on abhar, the entry in al-Qamus, Ibn al-Qayyim, the Safa hadith and Qur'an 53:3. All are back.
 * Changed: sources the rewrite quoted in the running text (Qur'an 69:44-47 and 5:67, Ibn Hajar, al-Jurjani, Deuteronomy, Isaiah, Galatians, Acts, 2 Timothy, Abu Bakr's recitation) now stand in blockquotes. Batch 8 keeps the article's title.
 
-= 3.0.54 =
+= 3.0.57 =
 * Fixed: batch 7 and Force update overwrote the article's title with the one in the batch. A record may carry `keep_title`, and both now do.
 
-= 3.0.53 =
+= 3.0.56 =
 * Fixed: revision batches write "(P)" as typed, and the runs that applied only `revisions` never converted it, so the death of Muhammad title and text showed "(P)" instead of the ligature. `salutations` now follows `revisions` in every partial run, including Force update, and runs once on sites already at version 38.
 
-= 3.0.52 =
+= 3.0.55 =
 * Added: Theme Options, Advanced lists revised articles the setup left alone and offers a Force update button that applies the newest revised text to them; the previous text stays in each article's revisions.
 
-= 3.0.51 =
+= 3.0.54 =
 * Fixed: the death of Muhammad article is replaced by the rewrite (with the fuller kinayah section) on sites where batches 5 and 6 skipped it. Batch 7 carries no guard: it applies whatever the live text holds, and WordPress keeps the previous text as a revision.
+
+= 3.0.53 =
+* Fixed: Site Setup looks up new steps by the version a site was on, and versions 35 to 38 had no entry there, so the revisions step never ran on its own and the death of Muhammad rewrite never landed. The map now covers them, and the rewrite moves to batch 7, which applies wherever its new text is not yet in place.
+* Fixed: the site icon (favicon) and the emblem used in search results had a white square behind them; both are now transparent, and Site Setup replaces the icon in the media library.
+* Added: "The Cross and Ancient Paganism", first published 23 October 2000, rewritten with 31 notes. Published under its original date and updated today.
+
+= 3.0.52 =
+* Added: "The Creed of Islam", first published 7 July 2000 as "The Basic Faith of Islam", rewritten: the Nicene Creed and its history, monogenes, the Shema of Jesus, the shahadah, faith in all the prophets, and al Faruqi on tawhid (36 notes). Published under its original date and updated today.
+= 3.0.51 =
+* Added: Source card, a Group block style and the pattern "Source card" (Patterns, Bismika) for pointing readers to a primary source held in an archive: kind of document, title, author and date. Ivory ground, finial gold rule and a document glyph; the whole card is the link.
 
 = 3.0.50 =
 * Added: "Is the Comforter the Holy Spirit?", first published 8 May 2000, rewritten on the five Paraclete sayings of John with the Greek lexicons, the Sinaitic Syriac, Ibn Ishaq and the early church (51 notes), keeping and strengthening the periklytos and pronoun arguments. Published under its original date and updated today.

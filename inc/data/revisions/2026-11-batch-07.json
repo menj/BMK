@@ -1,5 +1,5 @@
 {
- "label": "Death of Muhammad: the Batch 6 text, applied whatever the live text holds",
+ "label": "Death of Muhammad: the rewrite, applied wherever it is not yet in place",
  "posts": [
   {
    "id": 1006026,
@@ -142,6 +142,7 @@
      }
     }
    ],
+   "skip_if_contains": "Watin and abhar in the classical lexicons",
    "keep_title": true
   }
  ]

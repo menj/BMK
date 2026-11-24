@@ -186,6 +186,10 @@ msgid "Card"
 msgstr ""
 
 #: inc/blocks.php:33
+msgid "Source card"
+msgstr ""
+
+#: inc/blocks.php:33
 msgid "Outline pill"
 msgstr ""
 
@@ -3791,4 +3795,26 @@ msgstr ""
 #: styles/slate.json
 msgctxt "Style variation name"
 msgid "Slate"
+msgstr ""
+
+#: patterns/source-card.php
+msgctxt "Pattern title"
+msgid "Source card"
+msgstr ""
+
+#: patterns/source-card.php
+msgctxt "Pattern description"
+msgid "A card that points the reader to a primary source held in an archive: kind of document, title, author and date, and a link to read it."
+msgstr ""
+
+#: patterns/source-card.php:18
+msgid "Primary source"
+msgstr ""
+
+#: patterns/source-card.php:21
+msgid "Title of the document"
+msgstr ""
+
+#: patterns/source-card.php:24
+msgid "Author, year. Kind of document."
 msgstr ""

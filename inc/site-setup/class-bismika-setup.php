@@ -399,7 +399,7 @@ class Bismika_Setup {
 	const WAITING = 'bismika_revisions_waiting';
 
 	/**
-	 * 3.0.52: apply the newest revised text for each article the last run left
+	 * 3.0.55: apply the newest revised text for each article the last run left
 	 * alone, without the edited-after-the-export checks. WordPress keeps the
 	 * text it replaces as a revision.
 	 *
@@ -458,7 +458,7 @@ class Bismika_Setup {
 					if ( ! in_array( (string) $r['slug'], self::$force, true ) || ( $latest[ (string) $r['slug'] ] ?? '' ) !== $batch ) {
 						continue;
 					}
-					unset( $r['only_if_status'], $r['base_contains'], $r['base_modified_gmt'] );
+					unset( $r['only_if_status'], $r['skip_if_contains'], $r['base_contains'], $r['base_modified_gmt'] );
 					$r['keep_title'] = true;
 				}
 				$post = get_post( (int) $r['id'] );
@@ -472,6 +472,12 @@ class Bismika_Setup {
 				if ( ! empty( $r['only_if_status'] ) ) {
 					/* 3.0.2: applied while the article is still in this state (a draft); WordPress keeps the draft's text as a revision. */
 					if ( $post->post_status !== $r['only_if_status'] ) {
+						$kept[] = get_the_title( $post );
+						continue;
+					}
+				} elseif ( ! empty( $r['skip_if_contains'] ) ) {
+					/* 3.0.52: applied unless the live text already holds this phrase from the new version. */
+					if ( false !== strpos( $post->post_content, (string) $r['skip_if_contains'] ) ) {
 						$kept[] = get_the_title( $post );
 						continue;
 					}
@@ -565,7 +571,7 @@ class Bismika_Setup {
 				}
 				$args = array(
 					'ID'           => $post->ID,
-					'post_title'   => ! empty( $r['keep_title'] ) ? $post->post_title : $r['title'], /* 3.0.54: keep_title leaves the title as the site has it. */
+					'post_title'   => ! empty( $r['keep_title'] ) ? $post->post_title : $r['title'], /* 3.0.57: keep_title leaves the title as the site has it. */
 					'post_content' => $content,
 					'post_excerpt' => $r['excerpt'],
 				);
@@ -2397,7 +2403,7 @@ class Bismika_Setup {
 			return;
 		}
 		$current = (int) get_option( 'site_icon' );
-		if ( $current && 'endmark' === get_post_meta( $current, '_bismika_icon', true ) ) {
+		if ( $current && 'endmark-clear' === get_post_meta( $current, '_bismika_icon', true ) ) { // 3.0.52: the icon on a transparent ground; the white one is replaced.
 			return;
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -2412,7 +2418,7 @@ class Bismika_Setup {
 			return;
 		}
 		self::$journal->created_post( $att );
-		update_post_meta( $att, '_bismika_icon', 'endmark' );
+		update_post_meta( $att, '_bismika_icon', 'endmark-clear' );
 		self::$journal->record_option( 'site_icon' );
 		update_option( 'site_icon', $att );
 		self::row( 'Settings', __( 'Site icon', 'bismika' ), 'set to the endmark, the Bismika seal' );
