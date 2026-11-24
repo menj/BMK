@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.57
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 42 applies batch 10 to the death of Muhammad article, then `salutations`. The title stays as the site has it. Clear any page cache.
+
 ## Upgrading to 3.0.56
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 41 applies batch 9 to the death of Muhammad article, then `salutations`. The title stays as the site has it. Clear any page cache.

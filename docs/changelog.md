@@ -6,6 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.57] - Death of Muhammad: the hadith quoted in full - 2026-11-24
+
+### Changed
+
+- Batch 10 (`inc/data/revisions/2026-11-batch-10.json`, no guard,
+  `keep_title`) sets in blockquotes, with chain and text in Arabic and the
+  English translation, Bukhari 2617, Muslim 2190a, Tirmidhi 3046 (with the
+  grades of Shakir, al-Albani and Zubair Ali Zai, all *hasan*), Bukhari 5648
+  and 5678 (fawazahmed0/hadith-api on jsDelivr, the sunnah.com texts); and
+  Acts 9:3-6, Galatians 1:11-12 and 15-17 and Acts 28:3-6 in the ESV
+  (thebible.exposed). Footnotes are unchanged. Musnad Ahmad (Ibn Mas'ud's
+  oath) is not in that dataset and stays as a reported saying. Site Setup
+  version 42.
+
+---
+
 ## [3.0.56] - Death of Muhammad: named sources quoted in full - 2026-11-24
 
 ### Changed
