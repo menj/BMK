@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.63] - Three recovered pages: every parallel hadith quoted - 2026-11-24
+
+### Changed
+
+- Every hadith number the notes cite is now quoted in full, chain and text
+  in Arabic and the English, the parallels included: 119 reports across the
+  three pages (111 in "The Prophet Muhammad's Miracles"), up from 83. Built
+  from the 3.0.61 text, so nothing is quoted twice. The article files carry
+  it for new sites; batch 12 (`inc/data/revisions/2026-11-batch-12.json`, no
+  guard, `keep_title`) for sites that have the pages. Site Setup version 46.
+
+---
+
 ## [3.0.62] - Three recovered pages: their sources quoted in full - 2026-11-24
 
 ### Changed

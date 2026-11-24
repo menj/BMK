@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.63
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 46 applies batch 12 to the three recovered pages, then `salutations`. Their titles stay as the site has them. Clear any page cache.
+
 ## Upgrading to 3.0.62
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 45 applies batch 11 to the three recovered pages, then `salutations`. Their titles stay as the site has them; the earlier text stays in each page's revisions. Clear any page cache.
