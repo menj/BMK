@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.65] - Death of Muhammad: one sentence removed - 2026-11-24
+
+### Changed
+
+- The sentence "Neither Ibn al-Athir nor Ibn Hajar calls this hadith
+  *kinayah*; the reading is ours, ..." is removed from the kinayah section.
+  It goes through `inc/data/link-wording.json` (step `link_wording`), which
+  takes out that exact sentence and leaves the rest of the live article, any
+  edits included, as it is. Site Setup version 48; sites at 35 to 47 run
+  `link_wording`.
+
+---
+
 ## [3.0.64] - Op-Ed draft: "Before You Convert to Islam" answered - 2026-11-24
 
 ### Added
