@@ -37,10 +37,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   other sites, Answering Islam's rebuttal pages among them. 105 now redirect
   (301, through Rank Math) to the article that replaced each, matched on the
   link text other sites used and the words of the old file name, and checked
-  by hand. The map is `inc/data/legacy-urls.json`. 16 have no fitting article
-  and are left alone: the Johnny Bravo series (`Bible/Shamoun/`, 9 addresses),
-  `Bible/disparaging.htm`, `Paul/paul-islam2.htm`, `Polemics/haddad.htm`,
-  `Polemics/lunar.htm`, `Muhammad/an-nawawi.htm`, `New/2004.htm` and
+  by hand. The map is `inc/data/legacy-urls.json`. `Polemics/haddad.htm` was
+  added later (106): the passages other sites quote from it are in "The Story
+  of the Cranes or the Satanic Verses". 15 have no fitting article and are
+  left alone: the Johnny Bravo series (`Bible/Shamoun/`, 9 addresses),
+  `Bible/disparaging.htm`, `Paul/paul-islam2.htm`, `Polemics/lunar.htm`, `Muhammad/an-nawawi.htm`, `New/2004.htm` and
   `faq/article.php`.
 
 ## [3.0.44] - Sign-in screen, share icons, print initial, kinayah - 2026-11-23
