@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.64
+Stable tag: 3.0.65
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.65 =
+Removes one sentence from the death of Muhammad article. Site Setup version 48.
 
 = 3.0.64 =
 Adds a draft Op-Ed answering the viral "Before you convert to Islam" list. It arrives unpublished for review. Site Setup version 47.
@@ -367,6 +370,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.65 =
+* Changed: the death of Muhammad article no longer says that Ibn al-Athir and Ibn Hajar do not call the hadith kinayah and that "the reading is ours". Only that sentence is removed; the rest of the article, edits included, is left as it is.
 
 = 3.0.64 =
 * Added (draft): Op-Ed "'Before You Convert to Islam': A Viral List of Rules Set Against the Qur'an and Sunnah", answering the list's points on food, dogs, fasting, circumcision, tattoos, sexuality, women, marriage and apostasy, with 39 sources quoted in full. It arrives as a draft for review.

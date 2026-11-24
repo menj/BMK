@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.65
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 48 removes one sentence from the death of Muhammad article. Clear any page cache.
+
 ## Upgrading to 3.0.64
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 47 adds the Op-Ed answering "Before you convert to Islam" as a draft. Review it under Posts, Drafts, add a featured image, and publish. Clear any page cache afterwards.
