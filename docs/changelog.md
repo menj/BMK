@@ -6,6 +6,39 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.69] - Damaged characters in the archive - 2026-11-24
+
+### Fixed
+
+- 71 new entries in `inc/data/garbled.json`, step `garbled`, repair words
+  where a character outside plain ASCII had become "?": the Qur'an family
+  ("Qur'?n", "Qur'?nic", "Qur'?c", "Qur'?" alone, and "Qur'?" run into the
+  next word, as in "Qur'?was"), "All?" before a word, "vis-?-vis", three
+  possessives and dashes between two English words. The archive has 323
+  occurrences. Site Setup version 52; sites at 35 to 51 run `garbled`.
+- Not yet repaired: about 250 transliterated words where the "?" took
+  several letters (for example "S?????bin Mīk"), and quotation marks and
+  dashes standing alone as "?". These need the original pages.
+
+---
+
+## [3.0.68] - Triad sweep of the archive - 2026-11-24
+
+### Changed
+
+- The triad sweep covered the archive articles under Mohd Elfie
+  Nieshaem Juferi's name: 39 hits in 19 articles. Most are lists of four or
+  more, sets of distinct items, or Bible text quoted without quotation
+  marks, and stay. Two are rewritten: the run of sentences opening "The
+  Qur'an condemns and prohibits" (work-of-multiple-hands), given in each
+  spelling the live text may have, and the closing triad of the Zionism
+  abstract, which also used the banned "enduring".
+- Articles by guest authors, and reprints published under the site's name,
+  are left exactly as their authors wrote them.
+- Site Setup version 51.
+
+---
+
 ## [3.0.67] - Triad sweep - 2026-11-24
 
 ### Changed

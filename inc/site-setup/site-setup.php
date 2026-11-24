@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '50';
+const BISMIKA_SETUP_VERSION = '52';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -53,21 +53,23 @@ const BISMIKA_SETUP_ADDED = array(
 	'32' => array( 'link_wording', 'articles', 'featured' ),
 	'33' => array( 'articles', 'featured' ),
 	'34' => array( 'articles', 'featured' ),
-	'35' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'36' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'37' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'38' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'39' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'40' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'41' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'42' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'43' => array( 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording' ),
-	'44' => array( 'revisions', 'salutations', 'articles', 'link_wording' ),
-	'45' => array( 'revisions', 'salutations', 'articles', 'link_wording' ),
-	'46' => array( 'revisions', 'articles', 'link_wording' ),
-	'47' => array( 'revisions', 'link_wording' ),
-	'48' => array( 'revisions', 'link_wording' ),
-	'49' => array( 'link_wording' ),
+	'35' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'36' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'37' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'38' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'39' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'40' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'41' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'42' => array( 'site_icon', 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'43' => array( 'revisions', 'salutations', 'articles', 'featured', 'redirects', 'link_wording', 'garbled' ),
+	'44' => array( 'revisions', 'salutations', 'articles', 'link_wording', 'garbled' ),
+	'45' => array( 'revisions', 'salutations', 'articles', 'link_wording', 'garbled' ),
+	'46' => array( 'revisions', 'articles', 'link_wording', 'garbled' ),
+	'47' => array( 'revisions', 'link_wording', 'garbled' ),
+	'48' => array( 'revisions', 'link_wording', 'garbled' ),
+	'49' => array( 'link_wording', 'garbled' ),
+	'50' => array( 'link_wording', 'garbled' ),
+	'51' => array( 'garbled' ),
 );
 
 require __DIR__ . '/data.php';

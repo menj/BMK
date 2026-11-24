@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.67
+Stable tag: 3.0.69
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,12 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.69 =
+Repairs more of the archive's damaged characters: "Qur'?n" and its forms, "All?", vis-à-vis, possessives and dashes. Site Setup version 52.
+
+= 3.0.68 =
+Two passages in your own archive articles rewritten after the triad sweep. Guest authors' texts are untouched. Site Setup version 51.
 
 = 3.0.67 =
 Rewrites two passages that ran three parallel clauses in a row. Site Setup version 50.
@@ -376,6 +382,13 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.69 =
+* Fixed: 71 more damaged words in the archive, where a character outside plain ASCII had become "?": "Qur'?n" (161 times) and "Qur'?nic", "Qur'?" run into the next word, "All?" before a word, "vis-?-vis", three possessives, and dashes between two words.
+
+= 3.0.68 =
+* Changed: in "The Qur'an: A Work of Multiple Hands?", three sentences that each opened "The Qur'an condemns and prohibits" are joined; the facts are the same.
+* Changed: the abstract of the article on Zionism ends "raising legal and moral questions that remain open" in place of a three-adjective list.
 
 = 3.0.67 =
 * Changed: al-Jurjani's examples of kinayah in the death of Muhammad article, and the witnesses to the Prophet's truthfulness in the reply to Shamoun, no longer repeat one sentence frame three times. The examples and the witnesses are unchanged.
