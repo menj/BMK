@@ -6,6 +6,30 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.55] - Death of Muhammad: quotations restored, sources in blockquotes - 2026-11-24
+
+### Fixed
+
+- The rewrite had cut quoted passages the earlier article carried. Batch 8
+  (`inc/data/revisions/2026-11-batch-08.json`, no guard, `keep_title`)
+  restores them as blockquotes: the Arabic and transliteration of 5:3; the
+  whole Abu Dawud report in Arabic, transliteration and English, with the
+  sentence on the pain of which he died; the Arabic and transliteration of
+  the Bukhari report of the pain; Ibn al-Qayyim, *Zad al-Ma'ad* 3:298; the
+  full Ibn al-Athir passage on *abhar*; the *al-Qamus* entry; the Safa
+  hadith; 53:3; and the transliteration with the Hilali-Khan translation of
+  69:44-46.
+
+### Changed
+
+- Sources the rewrite quoted inside paragraphs now stand in blockquotes:
+  69:44-47, 5:67, Ibn Hajar, al-Jurjani, Muslim's "Allah will never give you
+  the power", Aisha's report of the guards, Deuteronomy 18, Isaiah 8:20,
+  Galatians 1:8, Acts 28, 2 Timothy 4:6, "There is no disease", and Abu Bakr's
+  recitation of 3:144. Footnotes are unchanged. Site Setup version 40.
+
+---
+
 ## [3.0.54] - Revisions keep the title - 2026-11-24
 
 ### Fixed

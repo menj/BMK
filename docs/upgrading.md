@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.55
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 40 runs step `revisions`, which applies batch 8 to the death of Muhammad article whatever it holds now, then `salutations`. The title stays as the site has it; the replaced text stays in the article's revisions. Clear any page cache.
+
 ## Upgrading to 3.0.54
 
 Upload as before (folder named `BMK`). Nothing runs on upgrade. A site that already applied batch 7 keeps the title it got; restore the old one from the article's revisions.
