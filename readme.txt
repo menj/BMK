@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.60
+Stable tag: 3.0.61
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.61 =
+Republishes three recovered pages: the disparaging depictions of the prophets (2002), al-Nawawi on the Prophet's miracles (2003) and a reader's reply to Sam Shamoun on Paul (2003), with their old addresses redirected. Site Setup version 44.
 
 = 3.0.60 =
 Quotes in full, in Arabic and English, the hadith the death of Muhammad article had only named, and Acts and Galatians on Paul. Site Setup version 43 applies it, with batches 7 to 9 where they have not run; the title is kept.
@@ -355,6 +358,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.61 =
+* Added: three recovered pages, rewritten and referenced: "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible" (47 notes), "The Prophet Muhammad's Miracles" by al-Nawawi with every report traced to its source (73 notes), and "A Reader's Reply to Sam Shamoun" on Paul (33 notes). Bible/disparaging.htm, Muhammad/an-nawawi.htm and Paul/paul-islam2.htm now 301 to them through Rank Math.
 
 = 3.0.60 =
 * Changed: the death of Muhammad article quotes in full, in Arabic and English, Bukhari 2617 (Anas and the mark of the poison), Muslim 2190a ("Allah will never give you the power"), Tirmidhi 3046 (the guards dismissed), Bukhari 5648 (the fever) and 5678 ("no disease without its cure"), and in the ESV Acts 9:3-6, Galatians 1:11-12 and 15-17, and Acts 28:3-6.
