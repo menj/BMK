@@ -15,7 +15,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   Arabic with Yusuf Ali (api.quran.com), 83 hadith with chain and text in
   Arabic and the English (fawazahmed0/hadith-api, by sunnah.com number;
   where a note cites a run of parallel reports, the first of each collection
-  is quoted), and 38 Bible passages in the ESV (thebible.exposed). Muslim
+  is quoted), and 40 Bible passages in the ESV (thebible.exposed). Muslim
   3012 is the episode of the two trees from the long hadith of Jabir. A
   source already quoted in the article is not repeated. The notes are
   unchanged; the works of scholars they name (Ibn Kathir, al-Qadi 'Iyad,
