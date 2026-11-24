@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.68] - Triad sweep of the archive - 2026-11-24
+
+### Changed
+
+- The triad sweep covered the archive articles under Mohd Elfie
+  Nieshaem Juferi's name: 39 hits in 19 articles. Most are lists of four or
+  more, sets of distinct items, or Bible text quoted without quotation
+  marks, and stay. Two are rewritten: the run of sentences opening "The
+  Qur'an condemns and prohibits" (work-of-multiple-hands), given in each
+  spelling the live text may have, and the closing triad of the Zionism
+  abstract, which also used the banned "enduring".
+- Articles by guest authors, and reprints published under the site's name,
+  are left exactly as their authors wrote them.
+- Site Setup version 51.
+
+---
+
 ## [3.0.67] - Triad sweep - 2026-11-24
 
 ### Changed
