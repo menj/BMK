@@ -25,8 +25,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   Wasserstrom, Wheeler, Reynolds, Neuwirth, Sinai); and applies the same test
   to Genesis and Gilgamesh, Jude and 1 Enoch, and Jannes and Jambres. The
   personal exchanges of 2000 to 2004 are left out; Shorrosh's title is
-  corrected to *Islam Revealed*. Published under 7 March 2001, updated
-  today; featured photo the Ziggurat of Ur (Almuntadhar Faris, Pexels).
+  corrected to *Islam Revealed*. The exchange with "Jameel" of 2000 to 2004 is
+  kept in its own section, with his posts quoted and dated. Published under 7 March 2001, updated
+  updated today; featured photo the Ziggurat of Ur (Almuntadhar Faris, Pexels).
 - **`modified` in article records**: the day of a revision, set apart from
   the day of first publication.
 
