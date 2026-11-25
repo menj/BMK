@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.81
+Stable tag: 3.0.82
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.82 =
+The article header gains Updated (only after a day), a difficulty badge, view count, references link, video reply badge, and verse and critic pills. No Site Setup step.
 
 = 3.0.81 =
 A Documents page lists every PDF file on the site. Site Setup version 64.
@@ -418,6 +421,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.82 =
+* Added: the article header keeps Category, Written by, Published and Reading time, and gains: **Updated**, shown only when the article was last edited more than 24 hours after it was published; a **difficulty badge** (taxonomy difficulty_level: Introductory, Intermediate, Academic / Technical) linking to /level/ archives; a **view count** (post_views_count), counted from the browser through a REST route so cached pages still count and bots do not, shown as 1.2K views once an article has 100; a **[X] References** link to #footnotes (or #references) counting the article's footnotes, or the references_count field when it has none; a **Video Reply** badge from the video_reply_url field; and **verse** and **critic** pills (taxonomies scripture_verse and critic_addressed, archives at /verse/ and /critic/) under the byline.
 
 = 3.0.81 =
 * Added: a Documents page, an index of the site's five PDF files with each one's author, length, size and a link to its article, built by the new [bismika_documents] shortcode from inc/data/documents.json. It is linked in the footer after the Sitemap. A file is listed only when it is in uploads.

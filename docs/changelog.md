@@ -6,6 +6,29 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.82] - Article metadata - 2026-11-25
+
+### Added
+
+- `inc/article-meta.php`, `assets/js/views.js`, styles in `article.css`.
+  Taxonomies `difficulty_level` (three terms created once), `scripture_verse`
+  and `critic_addressed`, all public and in the REST API, with archives at
+  /level/, /verse/ and /critic/ (rewrite rules flushed once). Post meta
+  `video_reply_url`, `references_count` and `post_views_count`.
+- `[bismika_meta part="updated|facts|pills"]` in `patterns/article-head.php`
+  replaces the always-shown Updated cell: Updated appears only when
+  `get_the_modified_time('U')` exceeds `get_the_time('U')` by more than
+  24 hours.
+- Views: `POST /wp-json/bismika/v1/views/{id}` from the browser after a
+  scroll, pointer move, key press or touch, or four seconds in a visible
+  tab. Crawlers, `navigator.webdriver`, editors and a repeat from the same
+  visitor within six hours (an irreversible hash, nothing stored) are not
+  counted. Shown from 100 views as 1.2K, 1.5M.
+- References: unique footnote ids, `<footnote>` and `[cite]` elements, else
+  `references_count`. The footnotes block gains `id="footnotes"`.
+
+---
+
 ## [3.0.81] - A Documents page - 2026-11-25
 
 ### Added
