@@ -6,6 +6,50 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.71] - Title and heading case; gospel and Gospel - 2026-11-25
+
+### Changed
+
+- Titles: 176 article titles in title case. Articles, coordinating
+  conjunctions and prepositions of three letters or fewer stay lowercase
+  unless they open the title or the subtitle; Arabic article prefixes stay
+  lowercase (al-, an-, ash-); quoted foreign titles are left as written.
+  `inc/data/retitles.json` now lets `from` list every earlier title, and the
+  step converts salutations in the new title before saving it.
+- Headings: 403 h2 to h6 headings in sentence case. A word keeps its capital
+  when the running text of the archive capitalises it mid-sentence more often
+  than not, or when it is part of a name the text writes that way.
+- Gospel: in the articles written by Mohd Elfie Nieshaem Juferi, "gospel" is
+  lowercase for the canonical gospels and other gospel texts (79 places) and
+  "Gospel" is capital for the revelation given to Jesus (one place raised).
+  Blockquotes, quoted words and book titles keep their published form.
+- Greeting: "As-salaamu ala' man ittaba'a al-huda" in straight-path becomes
+  "As-salāmu ʿalā man ittabaʿa al-hudā", no longer italic. The same line
+  opens 17 more replies to a named missionary or missionary piece:
+  ali-sina-understanding-muhammad, an-islamic-response-to-pope-benedict-xvi,
+  answering-islam-preaching-what-they-do-not-practise,
+  evaluation-of-common-missionary-allegations-about-the-personality-of-muhammad,
+  ishmael-father-muhammad, ishmael-father-muhammad-revisited,
+  six-or-eight-days-of-creation, six-or-eight-days-of-creation-revisited,
+  splitting-hairs-jochen-katz, work-of-multiple-hands,
+  psychological-impact-of-the-fatrah,
+  allah-is-the-rimmon-of-syria-a-reply-to-christian-mendacity,
+  allah-moon-god, son-mother-father-responding-banal-missionary-logic,
+  epimenides-paradox-revisited, the-problem-of-paul-regarding-esau,
+  muslims-converting-to-christianity.
+- `bismika_title_parts()` also splits a title after "? ", keeping the
+  question mark on the main title.
+
+### Fixed
+
+- camel-milk-and-urine-hadiths (142 replacements) and
+  the-case-of-jerusalem-the-holy-city (150 replacements): every damaged
+  name, dash and quotation mark restored.
+- All through `inc/data/link-wording.json` and `inc/data/retitles.json`.
+  Site Setup version 54.
+
+---
+
 ## [3.0.70] - A real caption; al-Nawawi's names restored - 2026-11-25
 
 ### Fixed

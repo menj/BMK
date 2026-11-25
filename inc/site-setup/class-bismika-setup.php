@@ -1211,12 +1211,19 @@ class Bismika_Setup {
 			if ( $norm( $post->post_title ) === $norm( $r['to'] ) ) {
 				continue; // already done
 			}
-			if ( $norm( $post->post_title ) !== $norm( $r['from'] ) ) {
+			// 'from' may list every earlier title the article has carried (archive, then a later retitle).
+			$from = array_map( $norm, (array) $r['from'] );
+			if ( ! in_array( $norm( $post->post_title ), $from, true ) ) {
 				$kept[] = $post->post_title;
 				continue;
 			}
+			$to = (string) $r['to'];
+			if ( function_exists( 'bismika_honorifics_convert' ) ) {
+				$st = array();
+				$to = (string) bismika_honorifics_convert( $to, $st ); // the salutations step has already run on titles
+			}
 			self::$journal->record_post_raw( (int) $post->ID, array( 'post_title' ) );
-			$wpdb->update( $wpdb->posts, array( 'post_title' => (string) $r['to'] ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->update( $wpdb->posts, array( 'post_title' => $to ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			clean_post_cache( (int) $post->ID );
 			$done++;
 		}

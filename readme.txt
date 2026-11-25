@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.70
+Stable tag: 3.0.71
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.71 =
+Article titles in title case, section headings in sentence case, "gospel" written lowercase for the four gospels and capital only for the Gospel given to Jesus, the greeting "As-salāmu ʿalā man ittabaʿa al-hudā" set right and opening 17 more replies to missionaries, and two more articles cleared of damaged characters. Site Setup version 54.
 
 = 3.0.70 =
 The al-Zutt article's picture gets a real caption, and al-Nawawi's list of miracles has its damaged names restored. Site Setup version 53.
@@ -385,6 +388,14 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.71 =
+* Changed: 176 article titles set in title case (articles, conjunctions and short prepositions lowercase; everything else capitalised).
+* Changed: 403 section headings set in sentence case. Names, places, books and terms such as the Battle of the Camel, the Black Stone and the Standard Model keep their capitals.
+* Changed: in your own articles, "gospel" is lowercase where it means one of the four gospels or another gospel text, and "Gospel" keeps its capital where it means the Gospel (Injil) given to Jesus. Quotations, book titles and guest authors' texts are untouched.
+* Changed: a title of the form "Question? Subtitle" now splits into title and subtitle the same way "Title: Subtitle" does, so "Did al-Zuṭṭ Ride Muhammad?" shows "A Critical Philological Reassessment of a Modern Anti-Islam Polemic" as its subtitle.
+* Changed: the greeting that opens "The Straight Path" reads "As-salāmu ʿalā man ittabaʿa al-hudā" with its diacritics, in roman type. The same greeting now opens 17 more of your replies to named missionaries or missionary pieces (Sam Shamoun, Jochen Katz, Answering Islam, Robert Morey, Denis Giron, Pope Benedict XVI and others).
+* Fixed: every damaged character in "Camel Milk and Urine Hadiths" and "The Case of Jerusalem: The Holy City", including the names, the dashes and the quotation marks.
 
 = 3.0.70 =
 * Fixed: the caption under the picture in the al-Zutt article was an italic paragraph set apart from the picture. It is now the picture's own caption, styled as a numbered figure, and reworded without "rather than".
