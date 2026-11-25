@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.74] - Damaged characters in three more articles - 2026-11-25
+
+### Fixed
+
+- the-orientalists-and-the-hanifs-the-jeffery-bell-theory (81 replacements),
+  the-quranic-etymologies-of-nazarene-and-gospel-and-their-historical-implications
+  (66) and the-furqan-the-warner-correcting-christoph-hegers-misinterpretation-of-quran-251
+  (41). In the Furqan article each "?" had taken one to four letters with it
+  ("lladh?azzala" for "lladhī nazzala"), so the transliterations of Qur'an
+  25:1, 76:7 and 67:17 and of Abū Dāwūd 3290 are rebuilt from those texts;
+  "S?5:1" and "S?7:17" are Sūrah 25:1 and 67:17. Dashes and quotation marks
+  restored by the same rules as before. Site Setup version 57.
+
+---
+
 ## [3.0.73] - A subtitle for every article - 2026-11-25
 
 ### Changed

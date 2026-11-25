@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.74
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 57 repairs three more articles. Clear any page cache.
+
 ## Upgrading to 3.0.73
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 56 gives every article a subtitle. Titles you edited yourself are left alone and listed. Clear any page cache.
