@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.72
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 55 applies the revised "Whaling a Taqiya" and the name change. Clear any page cache.
+
 ## Upgrading to 3.0.71
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 54 sets the title and heading case, the gospel/Gospel distinction, the greeting and two more repaired articles. A title you edited yourself since the archive is left as it is and listed. Clear any page cache.
