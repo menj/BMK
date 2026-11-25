@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.84
+Stable tag: 3.0.85
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.85 =
+The top difficulty level is called Technical. No Site Setup step.
 
 = 3.0.84 =
 Fixes the article header showing [bismika_meta] as text, and "Updated" notes shown twice. Site Setup version 66 removes the repeated notes.
@@ -428,15 +431,18 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.85 =
+* Changed: the third difficulty level is called Technical, in place of "Academic / Technical". A site that already created the old term has it renamed, with its articles, so no second term appears.
+
 = 3.0.84 =
 * Fixed: the article header printed [bismika_meta part="updated"], [bismika_meta part="facts"] and [bismika_meta part="pills"] as text; shortcodes inside the header pattern now run, so the Updated date, the difficulty, views and references pills and the verse and critic pills show.
 * Fixed: "Updated" notes appeared two or more times at the top of an article. Site Setup's link_wording step added them again on every upgrade; it now adds each once, and a new step, note_dupes, removes the repeats already stored (journaled). Pages also show a repeated note only once.
 
 = 3.0.83 =
-* Added: a difficulty level for all 381 published articles: 103 Introductory, 183 Intermediate, 95 Academic / Technical. It is a first pass: each article is scored on length, number of notes, Arabic, Hebrew and Greek text and technical vocabulary, and about forty are set by hand (the lexicon and manuscript studies are Academic / Technical; the basics of Islam are Introductory). An article that already has a level keeps it. Change any of them in the post editor under Difficulty levels.
+* Added: a difficulty level for all 381 published articles: 103 Introductory, 183 Intermediate, 95 Technical. It is a first pass: each article is scored on length, number of notes, Arabic, Hebrew and Greek text and technical vocabulary, and about forty are set by hand (the lexicon and manuscript studies are Technical; the basics of Islam are Introductory). An article that already has a level keeps it. Change any of them in the post editor under Difficulty levels.
 
 = 3.0.82 =
-* Added: the article header keeps Category, Written by, Published and Reading time, and gains: **Updated**, shown only when the article was last edited more than 24 hours after it was published; a **difficulty badge** (taxonomy difficulty_level: Introductory, Intermediate, Academic / Technical) linking to /level/ archives; a **view count** (post_views_count), counted from the browser through a REST route so cached pages still count and bots do not, shown as 1.2K views once an article has 100; a **[X] References** link to #footnotes (or #references) counting the article's footnotes, or the references_count field when it has none; a **Video Reply** badge from the video_reply_url field; and **verse** and **critic** pills (taxonomies scripture_verse and critic_addressed, archives at /verse/ and /critic/) under the byline.
+* Added: the article header keeps Category, Written by, Published and Reading time, and gains: **Updated**, shown only when the article was last edited more than 24 hours after it was published; a **difficulty badge** (taxonomy difficulty_level: Introductory, Intermediate, Technical) linking to /level/ archives; a **view count** (post_views_count), counted from the browser through a REST route so cached pages still count and bots do not, shown as 1.2K views once an article has 100; a **[X] References** link to #footnotes (or #references) counting the article's footnotes, or the references_count field when it has none; a **Video Reply** badge from the video_reply_url field; and **verse** and **critic** pills (taxonomies scripture_verse and critic_addressed, archives at /verse/ and /critic/) under the byline.
 
 = 3.0.81 =
 * Added: a Documents page, an index of the site's five PDF files with each one's author, length, size and a link to its article, built by the new [bismika_documents] shortcode from inc/data/documents.json. It is linked in the footer after the Sitemap. A file is listed only when it is in uploads.
