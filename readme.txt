@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.72
+Stable tag: 3.0.73
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.73 =
+Every article now has a subtitle: 280 titles gain one, 31 of them under a new main title. Site Setup version 56.
 
 = 3.0.72 =
 "Whaling a Taqiya" gets its subtitle and its sources quoted in full; Surāqah ibn Mālik. Site Setup version 55.
@@ -391,6 +394,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.73 =
+* Changed: the 280 published articles that had no subtitle now have one, written from each article's own content. In 249 the title stays and the subtitle follows it after a colon or a question mark. In 31 the old title reads better as the subtitle, or needed rewording, and the article has a new main title (for example "Burned for Denying the Trinity: Michael Servetus and "On the Errors of the Trinity""). Spelling slips in three titles are corrected (Ottoman, Allegiance, Mother-in-Law). A title you edited yourself is left alone and listed.
 
 = 3.0.72 =
 * Changed: "Whaling a Taqiya" is now "Whaling a Taqiya: What Ibn Kathīr Says About Qur'an 3:28 and 2:256". It quotes Ibn Kathīr's Arabic original on 3:28, 16:106 and 2:256 beside the abridged translation, al-Ṭabarī on 3:28 and 2:256, the story of ʿAmmār ibn Yāsir, al-Bukhārī 6094 and 33 and Muslim 2607 on truthfulness, the Qur'an in Arabic with Yusuf Ali throughout, and 1 Corinthians 9:19–22 and 10:33 in full. It has 15 footnotes and opens with the greeting.
