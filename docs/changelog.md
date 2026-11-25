@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.73] - A subtitle for every article - 2026-11-25
+
+### Changed
+
+- `inc/data/retitles.json`: 280 entries give a subtitle to every published
+  article that had none (249 keep their title as the main title; 31 take a
+  new main title, the old one becoming the subtitle or being reworded).
+  Each `from` lists the archive title and any earlier retitle, so a site
+  that skipped 3.0.71 is still matched. Subtitles follow the title case of
+  3.0.71 and come after ": " or "? ", the two points where the title is
+  split. Site Setup version 56.
+
+---
+
 ## [3.0.72] - Whaling a Taqiya in full; Surāqah ibn Mālik - 2026-11-25
 
 ### Changed

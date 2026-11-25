@@ -1,15 +1,24 @@
 {
 	"john-biddles-twelve-arguments-refuting-deity-holy-spirit": {
-		"from": "John Biddle's \"Twelve Arguments Refuting The Deity of the Holy Spirit\"",
-		"to": "John Biddle's \"Twelve Arguments Refuting the Deity of the Holy Spirit\""
+		"from": [
+			"John Biddle's \"Twelve Arguments Refuting The Deity of the Holy Spirit\"",
+			"John Biddle's \"Twelve Arguments Refuting the Deity of the Holy Spirit\""
+		],
+		"to": "The Father of English Unitarianism: John Biddle's \"Twelve Arguments Refuting the Deity of the Holy Spirit\""
 	},
 	"on-the-errors-of-the-trinity": {
-		"from": "\"On The Errors of the Trinity\" By Michael Servetus",
-		"to": "\"On the Errors of the Trinity\" by Michael Servetus"
+		"from": [
+			"\"On The Errors of the Trinity\" By Michael Servetus",
+			"\"On the Errors of the Trinity\" by Michael Servetus"
+		],
+		"to": "Burned for Denying the Trinity: Michael Servetus and \"On the Errors of the Trinity\""
 	},
 	"excerpt-tom-harpurs-christs-sake": {
-		"from": "Excerpt from Tom Harpur's \"For Christ's Sake\"",
-		"to": "Excerpt From Tom Harpur's \"For Christ's Sake\""
+		"from": [
+			"Excerpt from Tom Harpur's \"For Christ's Sake\"",
+			"Excerpt From Tom Harpur's \"For Christ's Sake\""
+		],
+		"to": "Excerpt From Tom Harpur's \"For Christ's Sake\": An Anglican Priest Questions the Dogmas"
 	},
 	"reevaluation-muhammad-prophet-man": {
 		"from": "Towards A Re-Evaluation of Muhammad: Prophet and Man",
@@ -20,140 +29,233 @@
 		"to": "The Character of the Prophet Muhammad: Common Charges Examined"
 	},
 	"kaab-ibn-al-ashraf": {
-		"from": "What About The Killing of Ka'ab ibn al-Ashraf?",
-		"to": "What About the Killing of Ka'ab ibn al-Ashraf?"
+		"from": [
+			"What About The Killing of Ka'ab ibn al-Ashraf?",
+			"What About the Killing of Ka'ab ibn al-Ashraf?"
+		],
+		"to": "What About the Killing of Ka'ab ibn al-Ashraf? Treason in Wartime Madinah"
 	},
 	"refutation-of-arthur-jefferys-was-muhammad-a-prophet-from-his-infancy": {
-		"from": "Refutation of Arthur Jeffery&#039;s &quot;Was Muhammad A Prophet From His Infancy?&quot;",
-		"to": "Refutation of Arthur Jeffery's \"Was Muhammad a Prophet From His Infancy?\""
+		"from": [
+			"Refutation of Arthur Jeffery&#039;s &quot;Was Muhammad A Prophet From His Infancy?&quot;",
+			"Refutation of Arthur Jeffery's \"Was Muhammad a Prophet From His Infancy?\""
+		],
+		"to": "Muhammad Mohar Ali Answers Arthur Jeffery: \"Was Muhammad a Prophet From His Infancy?\""
 	},
 	"ishmael-father-muhammad": {
-		"from": "Response to Sam Shamoun's \"Ishmael Is Not The Father of Muhammad\"",
-		"to": "Response to Sam Shamoun's \"Ishmael Is Not the Father of Muhammad\""
+		"from": [
+			"Response to Sam Shamoun's \"Ishmael Is Not The Father of Muhammad\"",
+			"Response to Sam Shamoun's \"Ishmael Is Not the Father of Muhammad\""
+		],
+		"to": "Response to Sam Shamoun's \"Ishmael Is Not the Father of Muhammad\": The Genealogy in the Sources"
 	},
 	"ishmael-father-muhammad-revisited": {
-		"from": "Further Comments On \"Ishmael Is Not The Father of Muhammad\" Revisited",
-		"to": "Further Comments on \"Ishmael Is Not the Father of Muhammad\" Revisited"
+		"from": [
+			"Further Comments On \"Ishmael Is Not The Father of Muhammad\" Revisited",
+			"Further Comments on \"Ishmael Is Not the Father of Muhammad\" Revisited"
+		],
+		"to": "Ishmael, the Father of the Arabs: Further Comments on a Missionary's \"Revisited\""
 	},
 	"narratives-marriage-zaynab-prophet": {
-		"from": "The Narratives Concerning The Marriage of Zaynab To The Prophet (P)",
-		"to": "The Narratives Concerning the Marriage of Zaynab to the Prophet (P)"
+		"from": [
+			"The Narratives Concerning The Marriage of Zaynab To The Prophet (P)",
+			"The Narratives Concerning the Marriage of Zaynab to the Prophet (P)"
+		],
+		"to": "The Narratives Concerning the Marriage of Zaynab to the Prophet (P): Adoption, Divorce and Revelation"
 	},
 	"psychological-impact-of-the-fatrah": {
-		"from": "The Psychological Impact of The Fatrah Experience",
-		"to": "The Psychological Impact of the Fatrah Experience"
+		"from": [
+			"The Psychological Impact of The Fatrah Experience",
+			"The Psychological Impact of the Fatrah Experience"
+		],
+		"to": "The Psychological Impact of the Fatrah Experience: A Reply to Sam Shamoun"
 	},
 	"temporal-lobe-epilepsy": {
-		"from": "Temporal Lobe Epilepsy and the Slander towards Muhammad",
-		"to": "Temporal Lobe Epilepsy and the Slander Towards Muhammad"
+		"from": [
+			"Temporal Lobe Epilepsy and the Slander towards Muhammad",
+			"Temporal Lobe Epilepsy and the Slander Towards Muhammad"
+		],
+		"to": "Temporal Lobe Epilepsy and the Slander Towards Muhammad: M. H. Haykal on an Old Charge"
 	},
 	"biblical-prophets-epileptic-symptoms": {
-		"from": "Epileptic Symptoms In The Biblical Prophets?",
-		"to": "Epileptic Symptoms in the Biblical Prophets?"
+		"from": [
+			"Epileptic Symptoms In The Biblical Prophets?",
+			"Epileptic Symptoms in the Biblical Prophets?"
+		],
+		"to": "Epileptic Symptoms in the Biblical Prophets? The Missionary's Eleven Symptoms Turned Around"
 	},
 	"genuineness-prophet-similarity-experiences-biblical-prophets": {
-		"from": "The Genuineness of The Prophet &amp; Its Similarity With The Experiences of the Biblical Prophets",
-		"to": "The Genuineness of the Prophet & Its Similarity With the Experiences of the Biblical Prophets"
+		"from": [
+			"The Genuineness of The Prophet &amp; Its Similarity With The Experiences of the Biblical Prophets",
+			"The Genuineness of the Prophet & Its Similarity With the Experiences of the Biblical Prophets"
+		],
+		"to": "The Genuineness of the Prophet: His Experience of Revelation and the Biblical Prophets"
 	},
 	"lies-about-muhammad": {
-		"from": "Muhammad and The Lies About Him",
-		"to": "Muhammad and the Lies About Him"
+		"from": [
+			"Muhammad and The Lies About Him",
+			"Muhammad and the Lies About Him"
+		],
+		"to": "Muhammad and the Lies About Him: From the Crusades to the Missionaries"
 	},
 	"women-in-islam": {
-		"from": "Women In Islam",
-		"to": "Women in Islam"
+		"from": [
+			"Women In Islam",
+			"Women in Islam"
+		],
+		"to": "Women in Islam: The Status of Muslim Women Beyond the Stereotype"
 	},
 	"divorce-in-islam": {
-		"from": "Women and Divorce From The Islamic Perspective",
-		"to": "Women and Divorce From the Islamic Perspective"
+		"from": [
+			"Women and Divorce From The Islamic Perspective",
+			"Women and Divorce From the Islamic Perspective"
+		],
+		"to": "Women and Divorce From the Islamic Perspective: Reconciliation, 'Iddah and the Wife's Right"
 	},
 	"the-issue-on-inheritance-for-women": {
-		"from": "The Issue On Inheritance For Women",
-		"to": "The Issue on Inheritance for Women"
+		"from": [
+			"The Issue On Inheritance For Women",
+			"The Issue on Inheritance for Women"
+		],
+		"to": "The Issue on Inheritance for Women: What the Qur'an Allots and Why"
 	},
 	"ignaz-goldziher-islam-christianity": {
-		"from": "Ignaz Goldziher On Islam &amp; Christianity",
-		"to": "Ignaz Goldziher on Islam & Christianity"
+		"from": [
+			"Ignaz Goldziher On Islam &amp; Christianity",
+			"Ignaz Goldziher on Islam & Christianity"
+		],
+		"to": "Ignaz Goldziher on Islam & Christianity: The Founder of Islamic Studies Compares the Two"
 	},
 	"crucifixion-jesus-holy-rape-jessica": {
-		"from": "Crucifixion Of Jesus Or The Holy Rape of Jessica?",
-		"to": "Crucifixion of Jesus or the Holy Rape of Jessica?"
+		"from": [
+			"Crucifixion Of Jesus Or The Holy Rape of Jessica?",
+			"Crucifixion of Jesus or the Holy Rape of Jessica?"
+		],
+		"to": "Crucifixion of Jesus or the Holy Rape of Jessica? A Strange Reading of the Christian Scriptures"
 	},
 	"mary-in-the-trinity": {
-		"from": "Does the Qur'an Say About Mary In The Trinity?",
-		"to": "Does the Qur'an Say About Mary in the Trinity?"
+		"from": [
+			"Does the Qur'an Say About Mary In The Trinity?",
+			"Does the Qur'an Say About Mary in the Trinity?"
+		],
+		"to": "Does the Qur'an Say About Mary in the Trinity? Qur'an 5:116 and the Worship of Mary"
 	},
 	"historical-development-trinity-analysis": {
 		"from": "The Historical Development Of The Trinity: An Analysis",
 		"to": "The Historical Development of the Trinity: An Analysis"
 	},
 	"christian-proofs-islamic-falsehood": {
-		"from": "One Hundred Christian Proofs Of Islamic Falsehood",
-		"to": "One Hundred Christian Proofs of Islamic Falsehood"
+		"from": [
+			"One Hundred Christian Proofs Of Islamic Falsehood",
+			"One Hundred Christian Proofs of Islamic Falsehood"
+		],
+		"to": "One Hundred Christian Proofs of Islamic Falsehood: Each Argument Answered"
 	},
 	"kantian-philosophy-islamic-viewpoint": {
-		"from": "Kantian Philosophy From An Islamic Viewpoint",
-		"to": "Kantian Philosophy From an Islamic Viewpoint"
+		"from": [
+			"Kantian Philosophy From An Islamic Viewpoint",
+			"Kantian Philosophy From an Islamic Viewpoint"
+		],
+		"to": "Kantian Philosophy From an Islamic Viewpoint: Reason, Morality and God"
 	},
 	"dar-al-islam-and-dar-al-harb-its-definition-and-significance": {
 		"from": "Dar Al-Islam And Dar Al-Harb: Its Definition and Significance",
 		"to": "Dar al-Islam and Dar al-Harb: Its Definition and Significance"
 	},
 	"an-opinion-on-the-hajj": {
-		"from": "An Opinion on The &quot;Hajj&quot;",
-		"to": "An Opinion on the \"Hajj\""
+		"from": [
+			"An Opinion on The &quot;Hajj&quot;",
+			"An Opinion on the \"Hajj\""
+		],
+		"to": "An Opinion on the \"Hajj\": Snouck Hurgronje on the Pilgrimage to Makkah"
 	},
 	"islam-spread-sword": {
 		"from": "Was Islam Spread By The Sword? A Brief Analysis and Responses to Critics",
 		"to": "Was Islam Spread by the Sword? A Brief Analysis and Responses to Critics"
 	},
 	"non-muslim-observation-about-the-reality-of-the-spread-of-islam": {
-		"from": "Non-Muslim Observation About The Reality of The Spread of Islam",
-		"to": "Non-Muslim Observation About the Reality of the Spread of Islam"
+		"from": [
+			"Non-Muslim Observation About The Reality of The Spread of Islam",
+			"Non-Muslim Observation About the Reality of the Spread of Islam"
+		],
+		"to": "Was Islam Spread by the Sword? Non-Muslim Historians on the Spread of Islam"
 	},
 	"psychological-perspective-prophecies-ezekiel": {
-		"from": "Psychological Perspective On The Prophecies of Ezekiel",
-		"to": "Psychological Perspective on the Prophecies of Ezekiel"
+		"from": [
+			"Psychological Perspective On The Prophecies of Ezekiel",
+			"Psychological Perspective on the Prophecies of Ezekiel"
+		],
+		"to": "Psychological Perspective on the Prophecies of Ezekiel: Dumbness, Paralysis and Visions"
 	},
 	"sectarianism-islam": {
-		"from": "Sectarianism In Islam",
-		"to": "Sectarianism in Islam"
+		"from": [
+			"Sectarianism In Islam",
+			"Sectarianism in Islam"
+		],
+		"to": "Sectarianism in Islam: Sunni, Shia and the Unity of the Ummah"
 	},
 	"pre-islamic-arabia": {
-		"from": "Pre-Islamic Arabia And Its Socio-Religious Condition",
-		"to": "Pre-Islamic Arabia and Its Socio-Religious Condition"
+		"from": [
+			"Pre-Islamic Arabia And Its Socio-Religious Condition",
+			"Pre-Islamic Arabia and Its Socio-Religious Condition"
+		],
+		"to": "Pre-Islamic Arabia and Its Socio-Religious Condition: The Land, the People and the Jahiliyyah"
 	},
 	"legislation-beginning-jihad": {
-		"from": "The Legislation &amp; The Beginning of Jihad",
-		"to": "The Legislation & the Beginning of Jihad"
+		"from": [
+			"The Legislation &amp; The Beginning of Jihad",
+			"The Legislation & the Beginning of Jihad"
+		],
+		"to": "The Legislation & the Beginning of Jihad: Akram Diya al-'Umari on Madinah"
 	},
 	"political-thought-in-islam": {
-		"from": "Political Thought In Islam",
-		"to": "Political Thought in Islam"
+		"from": [
+			"Political Thought In Islam",
+			"Political Thought in Islam"
+		],
+		"to": "Political Thought in Islam: Muhammad Iqbal on the Caliphate and the Ummah"
 	},
 	"people-of-the-book-the-muslims": {
-		"from": "\"People of The Book\" and The Muslims",
-		"to": "\"People of the Book\" and the Muslims"
+		"from": [
+			"\"People of The Book\" and The Muslims",
+			"\"People of the Book\" and the Muslims"
+		],
+		"to": "\"People of the Book\" and the Muslims: The Qur'an on Jews and Christians"
 	},
 	"jewish-acceptance-of-muhammad": {
-		"from": "Theophanes On The Medieval Jewish Acceptance of Muhammad As The Awaited Messiah",
-		"to": "Theophanes on the Medieval Jewish Acceptance of Muhammad as the Awaited Messiah"
+		"from": [
+			"Theophanes On The Medieval Jewish Acceptance of Muhammad As The Awaited Messiah",
+			"Theophanes on the Medieval Jewish Acceptance of Muhammad as the Awaited Messiah"
+		],
+		"to": "Theophanes on the Medieval Jewish Acceptance of Muhammad as the Awaited Messiah: A Byzantine Chronicle"
 	},
 	"marriage-people-book-ahl-alkitab": {
-		"from": "Marriage With The \"People of the Book\" (Ahl al-Kitab)",
-		"to": "Marriage With the \"People of the Book\" (Ahl al-Kitab)"
+		"from": [
+			"Marriage With The \"People of the Book\" (Ahl al-Kitab)",
+			"Marriage With the \"People of the Book\" (Ahl al-Kitab)"
+		],
+		"to": "Marriage With the \"People of the Book\" (Ahl al-Kitab): The Ruling in Islamic Law"
 	},
 	"persecution-of-muslims": {
-		"from": "Persecution of Muslims By Christians",
-		"to": "Persecution of Muslims by Christians"
+		"from": [
+			"Persecution of Muslims By Christians",
+			"Persecution of Muslims by Christians"
+		],
+		"to": "Persecution of Muslims by Christians: From the Crusades to the Inquisition"
 	},
 	"yahweh-divine-name": {
-		"from": "Is Yahweh \"Divine Name\" For God?",
-		"to": "Is Yahweh \"Divine Name\" for God?"
+		"from": [
+			"Is Yahweh \"Divine Name\" For God?",
+			"Is Yahweh \"Divine Name\" for God?"
+		],
+		"to": "Is Yahweh \"Divine Name\" for God? YHWH, Elohim and Allah"
 	},
 	"robert-morey-deceptive-methods": {
-		"from": "Robert Morey's Deceptive Methods",
-		"to": "The Moon-God Claim and Its Sources"
+		"from": [
+			"Robert Morey's Deceptive Methods",
+			"The Moon-God Claim and Its Sources"
+		],
+		"to": "The Moon-God Claim and Its Sources: How Robert Morey Misused His Authorities"
 	},
 	"maalik-vs-molech-the-missionary-name-game": {
 		"from": "Maalik vs Molech: The Missionary Name-Game",
@@ -167,80 +269,125 @@
 		"to": "Ar-Rahman and Rimmon: Is \"The Merciful\" a Syrian Idol?"
 	},
 	"official-vatican-position-on-muslims": {
-		"from": "Official Vatican Position On Muslims",
-		"to": "Official Vatican Position on Muslims"
+		"from": [
+			"Official Vatican Position On Muslims",
+			"Official Vatican Position on Muslims"
+		],
+		"to": "Official Vatican Position on Muslims: What the Catholic Catechism Says"
 	},
 	"allah-moon-god": {
-		"from": "Do Muslims Really Worship Allah The Moon God?",
-		"to": "Do Muslims Really Worship Allah the Moon God?"
+		"from": [
+			"Do Muslims Really Worship Allah The Moon God?",
+			"Do Muslims Really Worship Allah the Moon God?"
+		],
+		"to": "Do Muslims Really Worship Allah the Moon God? Robert Morey's Theory Examined"
 	},
 	"paul-and-the-inspiration-of-scripture": {
-		"from": "Paul and The &#039;Inspiration&#039; of Scripture",
-		"to": "Paul and the 'Inspiration' of Scripture"
+		"from": [
+			"Paul and The &#039;Inspiration&#039; of Scripture",
+			"Paul and the 'Inspiration' of Scripture"
+		],
+		"to": "Paul and the 'Inspiration' of Scripture: What 2 Timothy 3:16 Can Prove"
 	},
 	"the-influence-of-the-pauline-epistles-upon-the-gospels-of-the-new-testament": {
-		"from": "The Influence of the Pauline Epistles Upon The Gospels of The New Testament",
-		"to": "The Influence of the Pauline Epistles Upon the Gospels of the New Testament"
+		"from": [
+			"The Influence of the Pauline Epistles Upon The Gospels of The New Testament",
+			"The Influence of the Pauline Epistles Upon the Gospels of the New Testament"
+		],
+		"to": "The Influence of the Pauline Epistles Upon the Gospels of the New Testament: Dates, Authors and Paul"
 	},
 	"prophet-jesus-noble-quran": {
-		"from": "The Prophet Jesus In the Noble Qur'an",
-		"to": "The Prophet Jesus in the Noble Qur'an"
+		"from": [
+			"The Prophet Jesus In the Noble Qur'an",
+			"The Prophet Jesus in the Noble Qur'an"
+		],
+		"to": "The Prophet Jesus in the Noble Qur'an: The Verses on 'Isa and Maryam"
 	},
 	"jesus-through-the-eyes-of-islam": {
-		"from": "Jesus Through The Eyes Of Islam",
-		"to": "Jesus Through the Eyes of Islam"
+		"from": [
+			"Jesus Through The Eyes Of Islam",
+			"Jesus Through the Eyes of Islam"
+		],
+		"to": "Jesus Through the Eyes of Islam: Seyyed Hossein Nasr on the Christ of the Qur'an"
 	},
 	"do-christians-make-jesus-idolatrous": {
-		"from": "Do Christians make Jesus idolatrous?",
-		"to": "Do Christians Make Jesus Idolatrous?"
+		"from": [
+			"Do Christians make Jesus idolatrous?",
+			"Do Christians Make Jesus Idolatrous?"
+		],
+		"to": "Do Christians Make Jesus Idolatrous? Worship Due to God Alone"
 	},
 	"was-jesus-sent-to-the-children-of-israel-or-to-the-world": {
-		"from": "Was Jesus sent to the Children of Israel or to the world?",
-		"to": "Was Jesus Sent to the Children of Israel or to the World?"
+		"from": [
+			"Was Jesus sent to the Children of Israel or to the world?",
+			"Was Jesus Sent to the Children of Israel or to the World?"
+		],
+		"to": "Was Jesus Sent to the Children of Israel or to the World? The Gospels Answer"
 	},
 	"eli-eli-lama-sabachtani-a-look-at-the-gospel-records": {
 		"from": "&quot;Eli Eli lama sabachtani&quot;? A Look At The Gospel Records",
 		"to": "\"Eli Eli Lama Sabachtani\"? A Look at the Gospel Records"
 	},
 	"criticism-arthur-jefferys-materials-history-text-quran-codices": {
-		"from": "Criticism of Arthur Jeffery's \"Materials For The History Of The Text Of The Qur'an: The Old Codices\"",
-		"to": "Criticism of Arthur Jeffery's \"Materials for the History of the Text of the Qur'an: The Old Codices\""
+		"from": [
+			"Criticism of Arthur Jeffery's \"Materials For The History Of The Text Of The Qur'an: The Old Codices\"",
+			"Criticism of Arthur Jeffery's \"Materials for the History of the Text of the Qur'an: The Old Codices\""
+		],
+		"to": "Yasir Qadhi on Arthur Jeffery's \"Materials for the History of the Text of the Qur'an\""
 	},
 	"the-ahruf-of-the-quraan": {
-		"from": "The Ahruf of The Qur'aan",
-		"to": "The Ahruf of the Qur'aan"
+		"from": [
+			"The Ahruf of The Qur'aan",
+			"The Ahruf of the Qur'aan"
+		],
+		"to": "The Ahruf of the Qur'aan: The Seven Modes of Revelation"
 	},
 	"crescent-moon-in-islam": {
-		"from": "What is the Significance of the Crescent Moon in Islam?",
-		"to": "What Is the Significance of the Crescent Moon in Islam?"
+		"from": [
+			"What is the Significance of the Crescent Moon in Islam?",
+			"What Is the Significance of the Crescent Moon in Islam?"
+		],
+		"to": "What Is the Significance of the Crescent Moon in Islam? A Symbol, Not a Deity"
 	},
 	"can-angels-disobey-the-nature-of-iblis-and-the-reason-for-his-fall": {
 		"from": "Can Angels Disobey? The Nature of Iblis And The Reason For His Fall",
 		"to": "Can Angels Disobey? The Nature of Iblis and the Reason for His Fall"
 	},
 	"israel-response-covenant": {
-		"from": "What was Israel's Response to the Covenant?",
-		"to": "What Was Israel's Response to the Covenant?"
+		"from": [
+			"What was Israel's Response to the Covenant?",
+			"What Was Israel's Response to the Covenant?"
+		],
+		"to": "What Was Israel's Response to the Covenant? \"We Hear and We Disobey\" in the Qur'an and the Bible"
 	},
 	"wife-beating": {
 		"from": "Wife Beating In The Qur'an? Commentary On Sura' An-Nissa' (4):34",
 		"to": "Wife Beating in the Qur'an? Commentary on Sura' an-Nissa' (4):34"
 	},
 	"quranic-commentary-on-sura-an-nissa-489": {
-		"from": "Qur'anic Commentary on Sura' An-Nissa' (4):89",
-		"to": "Qur'anic Commentary on Sura' an-Nissa' (4):89"
+		"from": [
+			"Qur'anic Commentary on Sura' An-Nissa' (4):89",
+			"Qur'anic Commentary on Sura' an-Nissa' (4):89"
+		],
+		"to": "Qur'anic Commentary on Sura' an-Nissa' (4):89: Hypocrites at War, Not Apostates"
 	},
 	"quran-4125-and-christoph-hegers-ignorance": {
 		"from": "Qur'an 4:125 and Christoph Heger's Ignorance",
 		"to": "Qur'an 4:125: God Took Abraham for a Friend and Christoph Heger's Ignorance"
 	},
 	"insights-into-sura-at-tauba": {
-		"from": "Insights Into Sura' At-Tauba",
-		"to": "Insights Into Sura' at-Tauba"
+		"from": [
+			"Insights Into Sura' At-Tauba",
+			"Insights Into Sura' at-Tauba"
+		],
+		"to": "Insights Into Sura' at-Tauba: The Context of the Ninth Sura"
 	},
 	"the-conception-of-jesus-the-perverted-missionary-claims": {
-		"from": "The Conception of Jesus & The Perverted Missionary Claims",
-		"to": "The Conception of Jesus in the Qur'an & Perverted Missionary Claims"
+		"from": [
+			"The Conception of Jesus & The Perverted Missionary Claims",
+			"The Conception of Jesus in the Qur'an & Perverted Missionary Claims"
+		],
+		"to": "The Conception of Jesus in the Qur'an & Perverted Missionary Claims: Qur'an 21:91 and 66:12"
 	},
 	"setting-in-murky-water": {
 		"from": "Of The Sun Setting In Murky Water: Qur'anic Commentary on Sura' Al-Kahf (18):86",
@@ -251,172 +398,295 @@
 		"to": "Sabaan Mina al-Mathani: The Seven Which Are Often Repeated"
 	},
 	"quranic-commentary-on-sura-az-zukhruf-43-63-64": {
-		"from": "Qur'anic Commentary on Sura' Az-Zukhruf (43): 63-64",
-		"to": "Qur'anic Commentary on Sura' az-Zukhruf (43): 63-64"
+		"from": [
+			"Qur'anic Commentary on Sura' Az-Zukhruf (43): 63-64",
+			"Qur'anic Commentary on Sura' az-Zukhruf (43): 63-64"
+		],
+		"to": "Qur'anic Commentary on Sura' az-Zukhruf (43): 63-64: The Message Jesus Preached"
 	},
 	"quranic-commentary-on-sura-al-ikhlas-112": {
-		"from": "Qur'anic Commentary on Sura' Al-Ikhlas (112)",
-		"to": "Qur'anic Commentary on Sura' al-Ikhlas (112)"
+		"from": [
+			"Qur'anic Commentary on Sura' Al-Ikhlas (112)",
+			"Qur'anic Commentary on Sura' al-Ikhlas (112)"
+		],
+		"to": "Qur'anic Commentary on Sura' al-Ikhlas (112): An Atheist's Question About Its Arabic"
 	},
 	"response-claims-eloquence-quran": {
-		"from": "Response To Claims Made Against The Eloquence of the Qur'an",
-		"to": "The Eloquence of the Qur'an and Its Challenge"
+		"from": [
+			"Response To Claims Made Against The Eloquence of the Qur'an",
+			"The Eloquence of the Qur'an and Its Challenge"
+		],
+		"to": "The Eloquence of the Qur'an and Its Challenge: What the Orientalists Really Say"
 	},
 	"early-preservation-transmission-of-the-quran": {
-		"from": "Early Preservation &amp; Transmission Of The Qur'an",
-		"to": "Early Preservation & Transmission of the Qur'an"
+		"from": [
+			"Early Preservation &amp; Transmission Of The Qur'an",
+			"Early Preservation & Transmission of the Qur'an"
+		],
+		"to": "Early Preservation & Transmission of the Qur'an: Bone, Parchment and Memory"
 	},
 	"camel-milk-and-urine-hadiths": {
-		"from": "Camel Milk And Urine Hadiths",
-		"to": "Camel Milk and Urine Hadiths"
+		"from": [
+			"Camel Milk And Urine Hadiths",
+			"Camel Milk and Urine Hadiths"
+		],
+		"to": "Camel Milk and Urine Hadiths: The Medicine of the 'Uraniyyin"
 	},
 	"were-she-monkeys-stoned-for-adultery": {
-		"from": "Were She-Monkeys Stoned For Adultery?",
-		"to": "Were She-Monkeys Stoned for Adultery?"
+		"from": [
+			"Were She-Monkeys Stoned For Adultery?",
+			"Were She-Monkeys Stoned for Adultery?"
+		],
+		"to": "Were She-Monkeys Stoned for Adultery? 'Amr ibn Maymun's Report in al-Bukhari"
 	},
 	"nursing-of-adults": {
-		"from": "Nursing of Adults and  Perverted Missionary Mentality",
-		"to": "Sahla bint Suhayl and the Nursing of an Adult"
+		"from": [
+			"Nursing of Adults and  Perverted Missionary Mentality",
+			"Sahla bint Suhayl and the Nursing of an Adult"
+		],
+		"to": "Sahla bint Suhayl and the Nursing of an Adult: What the Hadith Says and What It Means"
 	},
 	"those-are-the-high-flying-cranes": {
-		"from": "\"Those Are The High Flying Cranes\"",
-		"to": "\"Those Are the High Flying Cranes\""
+		"from": [
+			"\"Those Are The High Flying Cranes\"",
+			"\"Those Are the High Flying Cranes\""
+		],
+		"to": "\"Those Are the High Flying Cranes\": S. M. Darsh on the Story of al-Gharaniq"
 	},
 	"story-of-the-cranes-or-satanic-verses": {
-		"from": "Story of The Cranes or \"Satanic Verses\"",
-		"to": "Story of the Cranes or \"Satanic Verses\""
+		"from": [
+			"Story of The Cranes or \"Satanic Verses\"",
+			"Story of the Cranes or \"Satanic Verses\""
+		],
+		"to": "Story of the Cranes or \"Satanic Verses\": G. F. Haddad on the Chains of the Report"
 	},
 	"the-story-of-the-goddesses": {
-		"from": "The Story of The Goddesses",
-		"to": "The Story of the Goddesses"
+		"from": [
+			"The Story of The Goddesses",
+			"The Story of the Goddesses"
+		],
+		"to": "The Story of the Goddesses: M. H. Haykal Against the Gharaniq Report"
 	},
 	"early-christian-church-scripture": {
-		"from": "The Development of the Concept of \"Scripture\" In The Early Christian Church",
-		"to": "The Development of the Concept of \"Scripture\" in the Early Christian Church"
+		"from": [
+			"The Development of the Concept of \"Scripture\" In The Early Christian Church",
+			"The Development of the Concept of \"Scripture\" in the Early Christian Church"
+		],
+		"to": "The Development of the Concept of \"Scripture\" in the Early Christian Church: Before There Was a New Testament"
 	},
 	"diatessaron-conflict": {
-		"from": "The Diatessaron And Its Conflict With The New Testament Gospels",
-		"to": "The Diatessaron and Its Conflict With the New Testament Gospels"
+		"from": [
+			"The Diatessaron And Its Conflict With The New Testament Gospels",
+			"The Diatessaron and Its Conflict With the New Testament Gospels"
+		],
+		"to": "The Diatessaron and Its Conflict With the New Testament Gospels: Tatian's Harmony"
 	},
 	"inspired-by-god": {
-		"from": "Were The Authors of the New Testament Inspired By God?",
-		"to": "Were the Authors of the New Testament Inspired by God?"
+		"from": [
+			"Were The Authors of the New Testament Inspired By God?",
+			"Were the Authors of the New Testament Inspired by God?"
+		],
+		"to": "Were the Authors of the New Testament Inspired by God? Who Wrote the Books"
 	},
 	"lukes-position-as-a-historian": {
-		"from": "Luke's Position As A Historian",
-		"to": "Luke's Position as a Historian"
+		"from": [
+			"Luke's Position As A Historian",
+			"Luke's Position as a Historian"
+		],
+		"to": "Luke's Position as a Historian: What A. N. Sherwin-White Actually Said"
 	},
 	"on-the-integrity-of-the-bible": {
-		"from": "On The Integrity of the Bible",
-		"to": "On the Integrity of the Bible"
+		"from": [
+			"On The Integrity of the Bible",
+			"On the Integrity of the Bible"
+		],
+		"to": "On the Integrity of the Bible: The Greek Manuscripts Behind the King James Version"
 	},
 	"books-mentioned-in-the-bible-but-is-missing-from-todays-text": {
-		"from": "Books Mentioned in the Bible But Is Missing From Today&#039;s Text",
-		"to": "Books Mentioned in the Bible but Is Missing From Today's Text"
+		"from": [
+			"Books Mentioned in the Bible But Is Missing From Today&#039;s Text",
+			"Books Mentioned in the Bible but Is Missing From Today's Text"
+		],
+		"to": "Books Mentioned in the Bible but Missing From Today's Text: The Lost Books of Scripture"
 	},
 	"excerpts-from-new-testament-origins-by-george-m-lamsa": {
-		"from": "Excerpts From \"New Testament Origins\" By George M. Lamsa",
-		"to": "Excerpts From \"New Testament Origins\" by George M. Lamsa"
+		"from": [
+			"Excerpts From \"New Testament Origins\" By George M. Lamsa",
+			"Excerpts From \"New Testament Origins\" by George M. Lamsa"
+		],
+		"to": "Excerpts From \"New Testament Origins\" by George M. Lamsa: The Old Syriac Gospels and Aramaic Mistranslations"
 	},
 	"work-of-multiple-hands": {
-		"from": "Is The Qur'an Really The Work of Multiple Hands?",
-		"to": "Is the Qur'an Really the Work of Multiple Hands?"
+		"from": [
+			"Is The Qur'an Really The Work of Multiple Hands?",
+			"Is the Qur'an Really the Work of Multiple Hands?"
+		],
+		"to": "Is the Qur'an Really the Work of Multiple Hands? A Reply to Denis Giron"
 	},
 	"bible-difficulties": {
-		"from": "On The Methodology For Determining The Various Bible Difficulties",
-		"to": "On the Methodology for Determining the Various Bible Difficulties"
+		"from": [
+			"On The Methodology For Determining The Various Bible Difficulties",
+			"On the Methodology for Determining the Various Bible Difficulties"
+		],
+		"to": "On the Methodology for Determining the Various Bible Difficulties: Judging the Bible by Its Own Criteria"
 	},
 	"who-fashioned-the-golden-calf": {
-		"from": "Who Fashioned The Golden Calf?",
-		"to": "Who Fashioned the Golden Calf?"
+		"from": [
+			"Who Fashioned The Golden Calf?",
+			"Who Fashioned the Golden Calf?"
+		],
+		"to": "Who Fashioned the Golden Calf? The Qur'an, Exodus and the New Testament"
 	},
 	"what-nation-was-that-gentile-woman-from": {
-		"from": "What Nation Was that Gentile Woman From?",
-		"to": "What Nation Was That Gentile Woman From?"
+		"from": [
+			"What Nation Was that Gentile Woman From?",
+			"What Nation Was That Gentile Woman From?"
+		],
+		"to": "What Nation Was That Gentile Woman From? Canaanite in Matthew, Greek in Mark"
 	},
 	"where-was-jesus-put-on-when-he-was-crucified": {
-		"from": "Where was Jesus put on when he was crucified?",
-		"to": "Where Was Jesus Put On When He Was Crucified?"
+		"from": [
+			"Where was Jesus put on when he was crucified?",
+			"Where Was Jesus Put On When He Was Crucified?"
+		],
+		"to": "Where Was Jesus Put On When He Was Crucified? A Cross or a Tree"
 	},
 	"to-bring-or-not-to-bring-thy-staff": {
-		"from": "To Bring Or Not To Bring Thy Staff?",
-		"to": "To Bring or Not to Bring Thy Staff?"
+		"from": [
+			"To Bring Or Not To Bring Thy Staff?",
+			"To Bring or Not to Bring Thy Staff?"
+		],
+		"to": "To Bring or Not to Bring Thy Staff? Mark 6:8 Against Matthew 10:10"
 	},
 	"egypt-or-nazareth": {
-		"from": "Did Jesus, Mary and Joseph go to Egypt or to Nazareth?",
-		"to": "Did Jesus, Mary and Joseph Go to Egypt or to Nazareth?"
+		"from": [
+			"Did Jesus, Mary and Joseph go to Egypt or to Nazareth?",
+			"Did Jesus, Mary and Joseph Go to Egypt or to Nazareth?"
+		],
+		"to": "Did Jesus, Mary and Joseph Go to Egypt or to Nazareth? Matthew 2:14 Against Luke 2:39"
 	},
 	"when-was-peters-mother-in-law-cured": {
-		"from": "When Was Peter&#039;s Mother in-Law Cured?",
-		"to": "When Was Peter's Mother In-Law Cured?"
+		"from": [
+			"When Was Peter&#039;s Mother in-Law Cured?",
+			"When Was Peter's Mother In-Law Cured?"
+		],
+		"to": "When Was Peter's Mother-in-Law Cured? Before or After the Call of the Disciples"
 	},
 	"ezekiel-23-disgusting-language": {
-		"from": "Ezekiel 23 And Its Disgusting Language",
-		"to": "Ezekiel 23 and Its Disgusting Language"
+		"from": [
+			"Ezekiel 23 And Its Disgusting Language",
+			"Ezekiel 23 and Its Disgusting Language"
+		],
+		"to": "Ezekiel 23 and Its Disgusting Language: Is It Fitting for God?"
 	},
 	"observation-of-answering-islam-response-to-i-am-what-i-am-a-bible-commentary": {
 		"from": "Observation of Answering Islam's Response to \"I AM WHAT I AM: A Bible Commentary\"",
 		"to": "Ego Eimi in John 8:28: A Further Note"
 	},
 	"muslim-passion-christ": {
-		"from": "Muslim Passion for The Christ",
-		"to": "Muslim Passion for the Christ"
+		"from": [
+			"Muslim Passion for The Christ",
+			"Muslim Passion for the Christ"
+		],
+		"to": "Muslim Passion for the Christ: A Muslim Watches Mel Gibson's Film"
 	},
 	"revolt-of-theudas": {
-		"from": "Gamaliel And The Revolt of Theudas",
-		"to": "Gamaliel and the Revolt of Theudas"
+		"from": [
+			"Gamaliel And The Revolt of Theudas",
+			"Gamaliel and the Revolt of Theudas"
+		],
+		"to": "Gamaliel and the Revolt of Theudas: An Anachronism in Acts 5:36"
 	},
 	"census-of-quirinius": {
-		"from": "A Worldwide Census under Quirinius?",
-		"to": "A Worldwide Census Under Quirinius?"
+		"from": [
+			"A Worldwide Census under Quirinius?",
+			"A Worldwide Census Under Quirinius?"
+		],
+		"to": "A Worldwide Census Under Quirinius? Luke 2 and the Roman Records"
 	},
 	"washing-of-hands": {
-		"from": "Washing of Hands Practised by \"All The Jews\"?",
-		"to": "Washing of Hands Practised by \"All the Jews\"?"
+		"from": [
+			"Washing of Hands Practised by \"All The Jews\"?",
+			"Washing of Hands Practised by \"All the Jews\"?"
+		],
+		"to": "Washing of Hands Practised by \"All the Jews\"? Mark 7:3 and Jewish Custom"
 	},
 	"geographical-errors-new-testament": {
-		"from": "Geographical Errors Within The New Testament",
-		"to": "Geographical Errors Within the New Testament"
+		"from": [
+			"Geographical Errors Within The New Testament",
+			"Geographical Errors Within the New Testament"
+		],
+		"to": "Geographical Errors Within the New Testament: Mark's Map of Palestine"
 	},
 	"peace-be-upon-him": {
-		"from": "The Christian Missionaries and the \"Mystery\" of Peace Be Upon Him",
-		"to": "What Does \"Peace Be Upon Him\" Mean?"
+		"from": [
+			"The Christian Missionaries and the \"Mystery\" of Peace Be Upon Him",
+			"What Does \"Peace Be Upon Him\" Mean?"
+		],
+		"to": "What Does \"Peace Be Upon Him\" Mean? The Verb Salla and the Salutation on the Prophet"
 	},
 	"islamic-monotheism": {
-		"from": "Is Islam A Monotheism?",
-		"to": "Is Islam a Monotheism?"
+		"from": [
+			"Is Islam A Monotheism?",
+			"Is Islam a Monotheism?"
+		],
+		"to": "Is Islam a Monotheism? An Arab Muslim Answers Christoph Heger on the Uncreated Qur'an"
 	},
 	"black-stone-kaaba": {
-		"from": "Do Muslims Worship The Black Stone of the Kaaba?",
-		"to": "Do Muslims Worship the Black Stone of the Kaaba?"
+		"from": [
+			"Do Muslims Worship The Black Stone of the Kaaba?",
+			"Do Muslims Worship the Black Stone of the Kaaba?"
+		],
+		"to": "Do Muslims Worship the Black Stone of the Kaaba? What al-Hajar al-Aswad Is and Why It Is Kissed"
 	},
 	"kaaba-and-abrahamic-tradition": {
-		"from": "The Kaaba And The Abrahamic Tradition",
-		"to": "The Kaaba and the Abrahamic Tradition"
+		"from": [
+			"The Kaaba And The Abrahamic Tradition",
+			"The Kaaba and the Abrahamic Tradition"
+		],
+		"to": "The Kaaba and the Abrahamic Tradition: Muhammad Mohar Ali Against William Muir"
 	},
 	"the-position-of-jerusalem-and-haram-as-shareef-in-islam": {
-		"from": "The Position of Jerusalem and Haram As-Shareef in Islam",
-		"to": "The Position of Jerusalem and Haram as-Shareef in Islam"
+		"from": [
+			"The Position of Jerusalem and Haram As-Shareef in Islam",
+			"The Position of Jerusalem and Haram as-Shareef in Islam"
+		],
+		"to": "The Position of Jerusalem and Haram as-Shareef in Islam: Al-Quds in the Qur'an and in History"
 	},
 	"did-abd-al-malik-build-the-dome-of-the-rock-to-shift-the-hajj-from-makkah-to-jerusalem": {
-		"from": "Did Abd al-Malik Build the Dome of the Rock to Shift the Hajj from Makkah to Jerusalem?",
-		"to": "Did Abd al-Malik Build the Dome of the Rock to Shift the Hajj From Makkah to Jerusalem?"
+		"from": [
+			"Did Abd al-Malik Build the Dome of the Rock to Shift the Hajj from Makkah to Jerusalem?",
+			"Did Abd al-Malik Build the Dome of the Rock to Shift the Hajj From Makkah to Jerusalem?"
+		],
+		"to": "Did Abd al-Malik Build the Dome of the Rock to Shift the Hajj From Makkah to Jerusalem? Mustafa al-Siba'i on al-Zuhri"
 	},
 	"confusion-masjid-al-aqsa-qubbat-as-sakhra": {
-		"from": "The Confusion Between Masjid al-Aqsa And Qubbat as-Sakhra",
-		"to": "The Confusion Between Masjid al-Aqsa and Qubbat as-Sakhra"
+		"from": [
+			"The Confusion Between Masjid al-Aqsa And Qubbat as-Sakhra",
+			"The Confusion Between Masjid al-Aqsa and Qubbat as-Sakhra"
+		],
+		"to": "The Confusion Between Masjid al-Aqsa and Qubbat as-Sakhra: Which Building Is Which"
 	},
 	"luxenberg-on-houris": {
-		"from": "Luxenberg On Houris",
-		"to": "Luxenberg on Houris"
+		"from": [
+			"Luxenberg On Houris",
+			"Luxenberg on Houris"
+		],
+		"to": "Luxenberg on Houris: The Verses Read in the Order of Revelation"
 	},
 	"hymns-on-paradise": {
-		"from": "St. Ephrem The Syrian, \"Hymns on Paradise\"",
-		"to": "St. Ephrem the Syrian, \"Hymns on Paradise\""
+		"from": [
+			"St. Ephrem The Syrian, \"Hymns on Paradise\"",
+			"St. Ephrem the Syrian, \"Hymns on Paradise\""
+		],
+		"to": "St. Ephrem the Syrian, \"Hymns on Paradise\": The Seventh Hymn"
 	},
 	"geschichte-des-qorans-theodore-noeldeke": {
-		"from": "\"Geschichte des Qorans\" Of Theodore Noeldeke",
-		"to": "\"Geschichte des Qorans\" of Theodore Noeldeke"
+		"from": [
+			"\"Geschichte des Qorans\" Of Theodore Noeldeke",
+			"\"Geschichte des Qorans\" of Theodore Noeldeke"
+		],
+		"to": "\"Geschichte des Qorans\" of Theodore Noeldeke: Yasir Qadhi on the German Orientalist"
 	},
 	"who-is-jesus-did-he-die-for-the-sins-of-mankind": {
 		"from": "Who is Jesus: Did He \"Die\" For the Sins of Mankind?",
@@ -427,12 +697,18 @@
 		"to": "Can There Be a Son Without a Mother or Father? Responding to Banal Missionary \"Logic\""
 	},
 	"lessons-in-the-story-of-jesus-the-son-of-mary-and-his-most-blessed-mother": {
-		"from": "Lessons In The Story of Jesus, The Son of Mary And His Most Blessed Mother",
-		"to": "Lessons in the Story of Jesus, the Son of Mary and His Most Blessed Mother"
+		"from": [
+			"Lessons In The Story of Jesus, The Son of Mary And His Most Blessed Mother",
+			"Lessons in the Story of Jesus, the Son of Mary and His Most Blessed Mother"
+		],
+		"to": "Lessons in the Story of Jesus, the Son of Mary and His Most Blessed Mother: Habib 'Ali al-Jifri in Beirut"
 	},
 	"review-collection-quran-john-burton": {
-		"from": "Review Of \"The Collection of the Qur'an\" By John Burton",
-		"to": "Review of \"The Collection of the Qur'an\" by John Burton"
+		"from": [
+			"Review Of \"The Collection of the Qur'an\" By John Burton",
+			"Review of \"The Collection of the Qur'an\" by John Burton"
+		],
+		"to": "Review of \"The Collection of the Qur'an\" by John Burton: Yasir Qadhi on Burton's Theory"
 	},
 	"kaaba-hindu-temple": {
 		"from": "Was the Kaaba Originally a Hindu Temple? Refutation of P.N. Oak's Claims Against The Ka'bah",
@@ -450,44 +726,74 @@
 		"to": "Is Sura 96 a Christian Text? Christoph Heger's Problematic \"Reconstruction\" of the Qur'anic Sura 96"
 	},
 	"musiun-expanding": {
-		"from": "What Does Musiʿūn Mean in Qur’an 51:47? A Linguistic Rebuttal",
-		"to": "What Does Mūsiʿūn Mean in Qur’an 51:47?"
+		"from": [
+			"What Does Musiʿūn Mean in Qur’an 51:47? A Linguistic Rebuttal",
+			"What Does Mūsiʿūn Mean in Qur’an 51:47?"
+		],
+		"to": "What Does Mūsiʿūn Mean in Qur’an 51:47? \"We Are Capable of Expanding\""
 	},
 	"library-of-alexandria": {
-		"from": "Who Destroyed The Library of Alexandria?",
-		"to": "Who Destroyed the Library of Alexandria?"
+		"from": [
+			"Who Destroyed The Library of Alexandria?",
+			"Who Destroyed the Library of Alexandria?"
+		],
+		"to": "Who Destroyed the Library of Alexandria? The Story Against Caliph 'Umar"
 	},
 	"on-what-day-did-the-house-of-the-lord-burn-down": {
-		"from": "On what day did the &quot;House of the Lord&quot; burn down?",
-		"to": "On What Day Did the \"House of the Lord\" Burn Down?"
+		"from": [
+			"On what day did the &quot;House of the Lord&quot; burn down?",
+			"On What Day Did the \"House of the Lord\" Burn Down?"
+		],
+		"to": "On What Day Did the \"House of the Lord\" Burn Down? 2 Kings 25:8 Against Jeremiah 52:12"
 	},
 	"on-the-quran-logic-and-the-ftmecca": {
-		"from": "On The Qur&#039;an, Logic And The FTMecca",
-		"to": "On the Qur'an, Logic and the FTMecca"
+		"from": [
+			"On The Qur&#039;an, Logic And The FTMecca",
+			"On the Qur'an, Logic and the FTMecca"
+		],
+		"to": "On the Qur'an, Logic and the FTMecca: An Atheist's \"Error\" Examined"
 	},
 	"hans-kung-on-muhammad": {
-		"from": "Hans Küng On \"Is Muhammad A Prophet\"?",
-		"to": "Hans Küng on \"Is Muhammad a Prophet\"?"
+		"from": [
+			"Hans Küng On \"Is Muhammad A Prophet\"?",
+			"Hans Küng on \"Is Muhammad a Prophet\"?"
+		],
+		"to": "Hans Küng on \"Is Muhammad a Prophet\"? A Christian Theologian's Answer"
 	},
 	"some-notes-on-sam-shamouns-lowly-character": {
-		"from": "Some Notes On Sam Shamoun's Lowly Character",
-		"to": "Some Notes on Sam Shamoun's Lowly Character"
+		"from": [
+			"Some Notes On Sam Shamoun's Lowly Character",
+			"Some Notes on Sam Shamoun's Lowly Character"
+		],
+		"to": "Some Notes on Sam Shamoun's Lowly Character: His E-Mails to Jalal Abualrub"
 	},
 	"splitting-hairs-jochen-katz": {
-		"from": "Splitting Hairs, The \"Jochen Katz\" Way",
-		"to": "Splitting Hairs, the \"Jochen Katz\" Way"
+		"from": [
+			"Splitting Hairs, The \"Jochen Katz\" Way",
+			"Splitting Hairs, the \"Jochen Katz\" Way"
+		],
+		"to": "Splitting Hairs, the \"Jochen Katz\" Way: Answering Islam on Hans Küng"
 	},
 	"homosexuality-in-islam-is-haraam": {
-		"from": "Homosexuality in Islam is Haraam",
-		"to": "Homosexuality in Islam Is Haraam"
+		"from": [
+			"Homosexuality in Islam is Haraam",
+			"Homosexuality in Islam Is Haraam"
+		],
+		"to": "Homosexuality in Islam Is Haraam: Answering the Missionary Who Turned the Tables"
 	},
 	"was-the-ottomon-caliphate-responsible-for-the-armenian-genocide": {
-		"from": "Was The Ottomon Caliphate Responsible for the \"Armenian Genocide\"?",
-		"to": "Was the Ottomon Caliphate Responsible for the \"Armenian Genocide\"?"
+		"from": [
+			"Was The Ottomon Caliphate Responsible for the \"Armenian Genocide\"?",
+			"Was the Ottomon Caliphate Responsible for the \"Armenian Genocide\"?"
+		],
+		"to": "Was the Ottoman Caliphate Responsible for the \"Armenian Genocide\"? The Young Turks and the Caliphate"
 	},
 	"logic-of-trinity": {
-		"from": "A Reasoning To Refute the Logic of Trinity",
-		"to": "A Reasoned Case Against the Trinity"
+		"from": [
+			"A Reasoning To Refute the Logic of Trinity",
+			"A Reasoned Case Against the Trinity"
+		],
+		"to": "A Reasoned Case Against the Trinity: Why Three Cannot Be One"
 	},
 	"abhorable-cartoons-prophet-thoughts": {
 		"from": "Some Thoughts On The Abhorrent Cartoons Of Prophet Muhammad",
@@ -502,12 +808,18 @@
 		"to": "The Destiny of Israel: Review of \"Jerusalem in the Qur'an\""
 	},
 	"trinitarian-ontology-coherent": {
-		"from": "Is The Trinitarian Ontology Coherent?",
-		"to": "Is the Trinitarian Ontology Coherent?"
+		"from": [
+			"Is The Trinitarian Ontology Coherent?",
+			"Is the Trinitarian Ontology Coherent?"
+		],
+		"to": "Is the Trinitarian Ontology Coherent? Can a Tri-Personal Deity Exist?"
 	},
 	"the-true-peaceful-face-of-islam": {
-		"from": "The True, Peaceful Face Of Islam",
-		"to": "The True, Peaceful Face of Islam"
+		"from": [
+			"The True, Peaceful Face Of Islam",
+			"The True, Peaceful Face of Islam"
+		],
+		"to": "The True, Peaceful Face of Islam: Karen Armstrong After September 11"
 	},
 	"missionary-myopia": {
 		"from": "What I Did Not Say And The Missionary Myopia",
@@ -518,56 +830,92 @@
 		"to": "Where Did Jesus Claim to Be God? A Counter-Challenge to Sam Shamoun and the Christian Missionaries"
 	},
 	"an-afternoon-with-the-hijjabed": {
-		"from": "An Afternoon With The Hijjabed",
-		"to": "An Afternoon With the Hijjabed"
+		"from": [
+			"An Afternoon With The Hijjabed",
+			"An Afternoon With the Hijjabed"
+		],
+		"to": "An Afternoon With the Hijjabed: Five Malaysian Women on the Tudung"
 	},
 	"to-do-good-works-or-saved-by-the-blood-of-christ": {
-		"from": "To do good works or saved by the blood of Christ?",
-		"to": "To Do Good Works or Saved by the Blood of Christ?"
+		"from": [
+			"To do good works or saved by the blood of Christ?",
+			"To Do Good Works or Saved by the Blood of Christ?"
+		],
+		"to": "To Do Good Works or Saved by the Blood of Christ? Faith, Works and the Law"
 	},
 	"we-cannot-afford-to-maintain-these-ancient-prejudices-against-islam": {
-		"from": "We cannot afford to maintain these ancient prejudices against Islam",
-		"to": "We Cannot Afford to Maintain These Ancient Prejudices Against Islam"
+		"from": [
+			"We cannot afford to maintain these ancient prejudices against Islam",
+			"We Cannot Afford to Maintain These Ancient Prejudices Against Islam"
+		],
+		"to": "We Cannot Afford to Maintain These Ancient Prejudices Against Islam: Karen Armstrong From Cluny to Today"
 	},
 	"quran-text-divine-origin": {
-		"from": "The Qur'an Cannot Be A Text of Divine Origin",
-		"to": "The Qur'an Cannot Be a Text of Divine Origin"
+		"from": [
+			"The Qur'an Cannot Be A Text of Divine Origin",
+			"The Qur'an Cannot Be a Text of Divine Origin"
+		],
+		"to": "The Qur'an Cannot Be a Text of Divine Origin: What the Qur'an Does Not Say About the Prophets"
 	},
 	"allegience-islam": {
-		"from": "Our Allegience Is Only To Islam",
-		"to": "Our Allegience Is Only to Islam"
+		"from": [
+			"Our Allegience Is Only To Islam",
+			"Our Allegience Is Only to Islam"
+		],
+		"to": "Our Allegiance Is Only to Islam: Yvonne Ridley on Muslim Loyalty"
 	},
 	"beware-the-happy-clappies": {
-		"from": "Beware The Happy Clappies",
-		"to": "Beware the Happy Clappies"
+		"from": [
+			"Beware The Happy Clappies",
+			"Beware the Happy Clappies"
+		],
+		"to": "Beware the Happy Clappies: Yvonne Ridley on Apologetic Muslims"
 	},
 	"book-review-of-the-sword-of-the-prophet-by-serge-trifkovic": {
-		"from": "Book Review Of \"The Sword of the Prophet\" By Serge Trifkovic",
-		"to": "Book Review of \"The Sword of the Prophet\" by Serge Trifkovic"
+		"from": [
+			"Book Review Of \"The Sword of the Prophet\" By Serge Trifkovic",
+			"Book Review of \"The Sword of the Prophet\" by Serge Trifkovic"
+		],
+		"to": "Book Review of \"The Sword of the Prophet\" by Serge Trifkovic: A Pseudo-Expert's History"
 	},
 	"how-tafsir-is-performed": {
-		"from": "How Tafsir is Performed?",
-		"to": "How Tafsir Is Performed?"
+		"from": [
+			"How Tafsir is Performed?",
+			"How Tafsir Is Performed?"
+		],
+		"to": "How Is Tafsir Performed? Ibn Taymiyyah on Explaining the Qur'an by the Qur'an"
 	},
 	"whaling-a-taqiyyah": {
 		"from": "Whaling A Taqiya",
 		"to": "Whaling a Taqiya"
 	},
 	"islam-require-witnesses-rape": {
-		"from": "Does Islam Require Four Witnesses For Rape?",
-		"to": "Does Islam Require Four Witnesses for Rape?"
+		"from": [
+			"Does Islam Require Four Witnesses For Rape?",
+			"Does Islam Require Four Witnesses for Rape?"
+		],
+		"to": "Does Islam Require Four Witnesses for Rape? Adultery and Rape in Islamic Law"
 	},
 	"the-descent-of-jesus-son-of-mary-as-portrayed-in-the-quran": {
-		"from": "The Descent Of Jesus Son Of Mary, As Portrayed In The Quran",
-		"to": "The Descent of Jesus Son of Mary, as Portrayed in the Quran"
+		"from": [
+			"The Descent Of Jesus Son Of Mary, As Portrayed In The Quran",
+			"The Descent of Jesus Son of Mary, as Portrayed in the Quran"
+		],
+		"to": "The Descent of Jesus Son of Mary, as Portrayed in the Quran: The Three References"
 	},
 	"understanding-arabic-grammar": {
-		"from": "Have They No Understanding Of Arabic Grammar?",
-		"to": "Have They No Understanding of Arabic Grammar?"
+		"from": [
+			"Have They No Understanding Of Arabic Grammar?",
+			"Have They No Understanding of Arabic Grammar?"
+		],
+		"to": "Have They No Understanding of Arabic Grammar? The Alleged Grammatical Errors in the Qur'an"
 	},
 	"pagan-origins-of-christmas": {
-		"from": "Discovering The Pagan Origins Of Christmas",
-		"to": "Discovering the Pagan Origins of Christmas"
+		"from": [
+			"Discovering The Pagan Origins Of Christmas",
+			"Discovering the Pagan Origins of Christmas"
+		],
+		"to": "Discovering the Pagan Origins of Christmas: The Festival Before Jesus (P)"
 	},
 	"straight-path": {
 		"from": [
@@ -577,8 +925,11 @@
 		"to": "Surah al-Fātiḥah and the \"Straight Path\": Does It Point to the Trinity?"
 	},
 	"60-questions-christians-answer": {
-		"from": "60 Questions For The Christians To Answer",
-		"to": "60 Questions for the Christians to Answer"
+		"from": [
+			"60 Questions For The Christians To Answer",
+			"60 Questions for the Christians to Answer"
+		],
+		"to": "60 Questions for the Christians to Answer: Trinity, Salvation and the Bible"
 	},
 	"mughal-emperor-aurangzeb-bad-ruler-bad-history": {
 		"from": "Mughal Emperor Aurangzeb: Bad Ruler Or Bad History?",
@@ -589,8 +940,11 @@
 		"to": "Biblical Characters in the Qur'an: Is the Qur'an Corrupted?"
 	},
 	"response-to-jay-smith-biblical-characters-in-the-quran": {
-		"from": "Response to Jay Smith: \"Biblical Characters In The Qur'an\"",
-		"to": "Biblical Characters in the Qur'an (Video Series)"
+		"from": [
+			"Response to Jay Smith: \"Biblical Characters In The Qur'an\"",
+			"Biblical Characters in the Qur'an (Video Series)"
+		],
+		"to": "Biblical Characters in the Qur'an (Video Series): A Reply to Jay Smith"
 	},
 	"shiloh-from-arabia": {
 		"from": "Muhammad in the Bible: The Shiloh from Arabia",
@@ -601,32 +955,50 @@
 		"to": "Accepting Islam: A Young Man Affirms His Shahadah"
 	},
 	"sister-of-abraham": {
-		"from": "Was Sarah The Sister of Abraham?",
-		"to": "Was Sarah the Sister of Abraham?"
+		"from": [
+			"Was Sarah The Sister of Abraham?",
+			"Was Sarah the Sister of Abraham?"
+		],
+		"to": "Was Sarah the Sister of Abraham? Ibn Hazm on Genesis 20:12"
 	},
 	"saviour-gods-mutilated-throughout-antiquity": {
-		"from": "Saviour-gods Mutilated Throughout Antiquity",
-		"to": "Saviour-Gods Mutilated Throughout Antiquity"
+		"from": [
+			"Saviour-gods Mutilated Throughout Antiquity",
+			"Saviour-Gods Mutilated Throughout Antiquity"
+		],
+		"to": "Saviour-Gods Mutilated Throughout Antiquity: Tom Harpur on the Passion Before the Gospels"
 	},
 	"contradictions-jesus-alleged-trials-death-resurrection": {
-		"from": "Contradictions On Jesus' (Alleged) Trials, Death And Resurrection",
-		"to": "Contradictions on Jesus' (Alleged) Trials, Death and Resurrection"
+		"from": [
+			"Contradictions On Jesus' (Alleged) Trials, Death And Resurrection",
+			"Contradictions on Jesus' (Alleged) Trials, Death and Resurrection"
+		],
+		"to": "Contradictions on Jesus' (Alleged) Trials, Death and Resurrection: The Gospels Compared"
 	},
 	"hagarism-story-book-written-infidels": {
 		"from": "Hagarism: The Story Of A Book Written By Infidels For Infidels",
 		"to": "Hagarism: The Story of a Book Written by Infidels for Infidels"
 	},
 	"do-not-be-fooled-by-propaganda": {
-		"from": "Do Not Be Fooled By Propaganda",
-		"to": "Do Not Be Fooled by Propaganda"
+		"from": [
+			"Do Not Be Fooled By Propaganda",
+			"Do Not Be Fooled by Propaganda"
+		],
+		"to": "Do Not Be Fooled by Propaganda: Charley Reese on the Slander Against Islam"
 	},
 	"hijab-muslim-woman": {
-		"from": "The Hijab and The Muslim Woman",
-		"to": "The Hijab and the Muslim Woman"
+		"from": [
+			"The Hijab and The Muslim Woman",
+			"The Hijab and the Muslim Woman"
+		],
+		"to": "The Hijab and the Muslim Woman: Identity, Faith and the Revival of the Veil"
 	},
 	"consensus-homosexuality-illiteracy-christian-polemicists": {
-		"from": "The Consensus on Homosexuality and The Illiteracy of Christian Polemicists",
-		"to": "The Consensus of the Scholars on Homosexuality"
+		"from": [
+			"The Consensus on Homosexuality and The Illiteracy of Christian Polemicists",
+			"The Consensus of the Scholars on Homosexuality"
+		],
+		"to": "The Consensus of the Scholars on Homosexuality: Islamic Law Against the Polemicists"
 	},
 	"response-to-muhammad-as-the-trustworthy": {
 		"from": [
@@ -636,32 +1008,50 @@
 		"to": "Muhammad al-Amīn: How His Enemies Saw Him and the Christian Missionaries"
 	},
 	"another-rational-approach-prophethood-muhammad": {
-		"from": "Another Rational Approach To The Prophethood of Muhammad",
-		"to": "Another Rational Approach to the Prophethood of Muhammad"
+		"from": [
+			"Another Rational Approach To The Prophethood of Muhammad",
+			"Another Rational Approach to the Prophethood of Muhammad"
+		],
+		"to": "Another Rational Approach to the Prophethood of Muhammad: Would God Give a Liar Victory?"
 	},
 	"muslim-christmas": {
-		"from": "What Should Be The Muslim Reaction To Christmas?",
-		"to": "What Should Be the Muslim Reaction to Christmas?"
+		"from": [
+			"What Should Be The Muslim Reaction To Christmas?",
+			"What Should Be the Muslim Reaction to Christmas?"
+		],
+		"to": "What Should Be the Muslim Reaction to Christmas? December 25th, Santa Claus and the Muslim"
 	},
 	"schism-a-muslim-answer-to-fitna": {
-		"from": "Schism -- A Muslim Answer To Fitna",
-		"to": "Schism -- A Muslim Answer to Fitna"
+		"from": [
+			"Schism -- A Muslim Answer To Fitna",
+			"Schism -- A Muslim Answer to Fitna"
+		],
+		"to": "Schism: A Muslim Answer to Fitna"
 	},
 	"concepts-of-divine-love": {
-		"from": "Differences Between The Muslim And Christian Concepts Of Divine Love",
-		"to": "Differences Between the Muslim and Christian Concepts of Divine Love"
+		"from": [
+			"Differences Between The Muslim And Christian Concepts Of Divine Love",
+			"Differences Between the Muslim and Christian Concepts of Divine Love"
+		],
+		"to": "Differences Between the Muslim and Christian Concepts of Divine Love: Murad Hofmann on Loving God"
 	},
 	"christian-multi-problem": {
-		"from": "Resolving The Christian \"I-Know-Nothing\" Multi-Problem In Textual Criticism",
-		"to": "Resolving the Christian \"I-Know-Nothing\" Multi-Problem in Textual Criticism"
+		"from": [
+			"Resolving The Christian \"I-Know-Nothing\" Multi-Problem In Textual Criticism",
+			"Resolving the Christian \"I-Know-Nothing\" Multi-Problem in Textual Criticism"
+		],
+		"to": "Resolving the Christian \"I-Know-Nothing\" Multi-Problem in Textual Criticism: When, Who, Where and How"
 	},
 	"king-abdullah-zionist-invasion": {
 		"from": "King Abdullah I: The Zionist Invasion As Seen by the Arabs",
 		"to": "King Abdullah I: The Zionist Invasion as Seen by the Arabs"
 	},
 	"luke-as-a-historian": {
-		"from": "On The Reliability Of Luke As A Historian",
-		"to": "On the Reliability of Luke as a Historian"
+		"from": [
+			"On The Reliability Of Luke As A Historian",
+			"On the Reliability of Luke as a Historian"
+		],
+		"to": "On the Reliability of Luke as a Historian: Authorship, Inspiration and the Use of Mark"
 	},
 	"resurrection-in-mark": {
 		"from": "Paul Says That Mark Is Futile: No Resurrection In Mark's Gospel",
@@ -680,8 +1070,11 @@
 		"to": "Is the \"Islamic Dilemma\" Really a Dilemma?"
 	},
 	"quran-abraham-and-the-idols": {
-		"from": "Did The Qur'an Plagiarise the Story of Abraham and the Idols?",
-		"to": "Did the Qur'an Plagiarise the Story of Abraham and the Idols?"
+		"from": [
+			"Did The Qur'an Plagiarise the Story of Abraham and the Idols?",
+			"Did the Qur'an Plagiarise the Story of Abraham and the Idols?"
+		],
+		"to": "Did the Qur'an Plagiarise the Story of Abraham and the Idols? The Qur'an and Genesis Rabbah"
 	},
 	"can-god-die": {
 		"from": "Can God Die? The Immortal God Of The Bible And The Missionary Paradox Of The Cross",
@@ -714,5 +1107,601 @@
 	"mariyah-al-qibtiyyah": {
 		"from": "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?",
 		"to": "Mariyah al-Qibtiyyah: Was She the Wife or the Concubine of Muhammad?"
+	},
+	"basic-beliefs": {
+		"from": "The Religion of Islam",
+		"to": "The Religion of Islam: What the Word Means and Who Is a Muslim"
+	},
+	"pillars-islam": {
+		"from": "The Pillars of Islam",
+		"to": "The Pillars of Islam: The Five Duties on Which Islam Is Built"
+	},
+	"the-pillars-of-islamic-belief": {
+		"from": "The Pillars of Islamic Belief",
+		"to": "The Pillars of Islamic Belief: The Six Articles of Faith"
+	},
+	"the-quran-and-hadith": {
+		"from": "The Qur&#039;an and Hadith",
+		"to": "The Qur'an and Hadith: The Two Sources of Islamic Teaching"
+	},
+	"common-misconceptions-muslims-islam": {
+		"from": "Common Misconceptions  About Muslims and Islam",
+		"to": "Common Misconceptions About Muslims and Islam: What Muslims Actually Believe"
+	},
+	"islamic-prayer-importance-muslim-religious-consciousness": {
+		"from": "The Islamic Prayer and Its Importance in the Muslim Religious Consciousness",
+		"to": "The Islamic Prayer and Its Importance in the Muslim Religious Consciousness: The Purpose of Salat"
+	},
+	"the-life-of-muhammad": {
+		"from": "The Life of Muhammad (P)",
+		"to": "The Life of Muhammad (P): From His Birth in Makkah to His Passing"
+	},
+	"killing-abu-afak-asma-bint-marwan": {
+		"from": "The Killing of Abu 'Afak and Asma' bint Marwan?",
+		"to": "The Killing of Abu 'Afak and Asma' bint Marwan? Two Stories Without a Chain"
+	},
+	"before-prophethood": {
+		"from": "The State of Prophet Muhammad's Religious Beliefs Before the Advent of Prophethood",
+		"to": "The State of Prophet Muhammad's Religious Beliefs Before the Advent of Prophethood: Was He Ever a Pagan?"
+	},
+	"the-illiterate-prophet": {
+		"from": "The Illiterate Prophet",
+		"to": "The Illiterate Prophet: What the Word Ummi Means"
+	},
+	"qadi-iyad-on-the-story-of-zayd-and-zaynab": {
+		"from": "Qadi Iyad on the Story of Zayd and Zaynab",
+		"to": "Qadi Iyad on the Story of Zayd and Zaynab: The Prophet's Innocence in al-Shifa"
+	},
+	"the-subjective-consciousness-of-muhammad": {
+		"from": "The Subjective Consciousness of Muhammad",
+		"to": "The Subjective Consciousness of Muhammad: Malik Bennabi on the Prophet's Own Judgement and Revelation"
+	},
+	"demon-possessed-prophet": {
+		"from": "Will the Real \"Demon-Possessed\" Prophet Please Stand Up?",
+		"to": "Will the Real \"Demon-Possessed\" Prophet Please Stand Up? Magic, Jesus and the Gospels"
+	},
+	"the-prophet-muhammads-miracles": {
+		"from": "The Prophet Muhammad&#039;s Miracles",
+		"to": "The Prophet Muhammad's Miracles: Imam al-Nawawi's List"
+	},
+	"a-medieval-christian-patriarch-on-prophet-muhammad": {
+		"from": "A Medieval Christian Patriarch on Prophet Muhammad",
+		"to": "A Medieval Christian Patriarch on Prophet Muhammad: Timothy I Before the Caliph al-Mahdi"
+	},
+	"prophet-muhammad-night-journey-and-ascension-to-heaven": {
+		"from": "Prophet Muhammad's Night Journey and Ascension to Heaven",
+		"to": "Prophet Muhammad's Night Journey and Ascension to Heaven: Muhammad Asad on al-Isra' and al-Mi'raj"
+	},
+	"book-review-of-ibn-warraqs-the-quest-for-the-historical-muhammad-ny-2000": {
+		"from": "Book Review of Ibn Warraq&#039;s &quot;The Quest for the Historical Muhammad&quot;, NY: 2000",
+		"to": "Fred M. Donner Reviews Ibn Warraq's \"The Quest for the Historical Muhammad\""
+	},
+	"what-islam-stands-for": {
+		"from": "What Islam Stands For",
+		"to": "What Islam Stands For: Abul A'la Mawdudi on the One Faith of All the Prophets"
+	},
+	"the-position-of-women-in-islam": {
+		"from": "The Position of Women in Islam",
+		"to": "The Position of Women in Islam: The Rights the Qur'an Gives"
+	},
+	"women-in-quran-bible": {
+		"from": "A Comparison of Women in the Qur'an and the Bible",
+		"to": "A Comparison of Women in the Qur'an and the Bible: The Texts Side by Side"
+	},
+	"were-there-any-influences-of-christianity-in-the-hejaz": {
+		"from": "Were There Any Influences of Christianity in the Hejaz?",
+		"to": "Were There Any Influences of Christianity in the Hejaz? Where the Prophet Could Have Learned"
+	},
+	"islam-christianity-and-societal-problems": {
+		"from": "Islam, Christianity and Societal Problems",
+		"to": "Islam, Christianity and Societal Problems: Which Faith Solves Them?"
+	},
+	"pre-islamic-arabian-thought": {
+		"from": "Pre-Islamic Arabian Thought",
+		"to": "Pre-Islamic Arabian Thought: Shaikh Inayatullah on the Beliefs of Arabia Before Islam"
+	},
+	"jihad-by-sir-thomas-w-arnold": {
+		"from": "\"Jihad\" by Sir Thomas W. Arnold",
+		"to": "\"Jihad\" by Sir Thomas W. Arnold: What the Word Meant to the First Muslims"
+	},
+	"islam-and-other-religions": {
+		"from": "Islam and Other Religions",
+		"to": "Islam and Other Religions: Isma'il al-Faruqi on Meta-Religion"
+	},
+	"jizya-in-islam": {
+		"from": "Jizya in Islam",
+		"to": "Jizya in Islam: The Tax, Its History and Its Treatment of Non-Muslims"
+	},
+	"tawhid-in-islam": {
+		"from": "The Concept of Tawhid in Islam",
+		"to": "The Concept of Tawhid in Islam: The Oneness of Allah and Its Divisions"
+	},
+	"muslims-converting-to-christianity": {
+		"from": "Some Thoughts on Muslims Converting to Christianity and Vice-Versa",
+		"to": "Some Thoughts on Muslims Converting to Christianity and Vice-Versa: Is Conversion Proof of Truth?"
+	},
+	"the-problem-of-paul-regarding-esau": {
+		"from": "The Problem of Paul Regarding Esau",
+		"to": "The Problem of Paul Regarding Esau: Romans 9 Against the Torah"
+	},
+	"the-problem-of-paul": {
+		"from": "The Problem of Paul",
+		"to": "The Problem of Paul: Hyam Maccoby on Jesus and the Mythmaker"
+	},
+	"the-apocryphal-books-of-elijah-paul": {
+		"from": "'The Apocryphal Books of Elijah' &amp; Paul",
+		"to": "'The Apocryphal Books of Elijah' & Paul: Where 1 Corinthians 2:9 Comes From"
+	},
+	"epimenides-paradox-revisited": {
+		"from": "Epimenides Paradox Revisited",
+		"to": "Epimenides Paradox Revisited: Paul, Titus 1:12 and the Liar"
+	},
+	"divinity-of-jesus": {
+		"from": "10 Points Against the Divinity of Jesus",
+		"to": "10 Points Against the Divinity of Jesus: The Gospels Against the Athanasian Creed"
+	},
+	"comparison-of-the-texts-in-the-synoptic-gospels-regarding-jesus": {
+		"from": "Comparison of the Texts in the Synoptic Gospels Regarding Jesus",
+		"to": "Comparison of the Texts in the Synoptic Gospels Regarding Jesus: One Event in Three Accounts"
+	},
+	"the-quranic-etymologies-of-nazarene-and-gospel-and-their-historical-implications": {
+		"from": "The Qur'anic Etymologies of ''Nazarene'' and ''Gospel'' and Their Historical Implications",
+		"to": "The Qur'anic Etymologies of \"Nazarene\" and \"Gospel\": Their Historical Implications"
+	},
+	"yalqut-shamouni": {
+		"from": "Yalqut Shamouni",
+		"to": "Yalqut Shamouni: Sam Shamoun and Jesus in the Rabbinic Traditions"
+	},
+	"the-invalidity-of-the-crucifixion-of-jesus-as-an-atonement-of-sin": {
+		"from": "The Invalidity of the Crucifixion of Jesus as an Atonement of Sin",
+		"to": "The Invalidity of the Crucifixion of Jesus as an Atonement of Sin: The Tanakh's Rules of Sacrifice"
+	},
+	"the-qiraaat-of-the-quran": {
+		"from": "The Qira'aat of the Qur'an",
+		"to": "The Qira'aat of the Qur'an: The Recitations and Their Transmission"
+	},
+	"a-devil-theory-of-islam": {
+		"from": "A Devil Theory of Islam",
+		"to": "A Devil Theory of Islam: Edward W. Said on Judith Miller"
+	},
+	"ali-dashtis-23-years-a-study-of-the-prophetic-career-of-muhammad-a-review": {
+		"from": "Ali Dashti's \"23 Years: A Study of the Prophetic Career of Muhammad\": A Review",
+		"to": "A Review of Ali Dashti's \"23 Years\": A Muslim Reader's Impressions"
+	},
+	"a-review-of-geraldine-brooks-nine-parts-of-desire-the-hidden-world-of-islamic-women": {
+		"from": "A Review of Geraldine Brooks&#039; &quot;Nine Parts of Desire: The Hidden World of Islamic Women&quot;",
+		"to": "A Muslim Woman Reads Geraldine Brooks: A Review of \"Nine Parts of Desire\""
+	},
+	"ibn-warraq-the-origins-of-the-koran": {
+		"from": "Review of Ibn Warraq (ed.), &quot;The Origins of the Koran: Classic Essays on Islam&#039;s Holy Book&quot;, Prometheus Books, NY: 1998",
+		"to": "Todd Lawson Reviews Ibn Warraq: \"The Origins of the Koran\" (Prometheus Books, 1998)"
+	},
+	"simon-hopkins-review-christoph-luxenberg-die-syro-aramaiche-lesart-des-koran": {
+		"from": "Simon Hopkins, Review of \"Christoph Luxenberg\", Die syro-aramaiche Lesart des Koran... [i.e., &quot;The Syro-Aramaic Reading of the Qur'an..]",
+		"to": "Simon Hopkins on \"Christoph Luxenberg\": A Review of \"Die syro-aramäische Lesart des Koran\""
+	},
+	"why-was-the-prophet-polygamous": {
+		"from": "Why Was the Prophet Polygamous?",
+		"to": "Why Was the Prophet Polygamous? Fethullah Gulen on the Marriages of the Prophet (P)"
+	},
+	"lying-in-christianity": {
+		"from": "Lying in Christianity",
+		"to": "Lying in Christianity: Paul and Lying for the Glory of God"
+	},
+	"six-or-eight-days-of-creation": {
+		"from": "Six or Eight Days of Creation?",
+		"to": "Six or Eight Days of Creation? Qur'an 41:9–12 Read in Order"
+	},
+	"six-or-eight-days-of-creation-revisited": {
+		"from": "&quot;Six or Eight Days of Creation&quot; Revisited",
+		"to": "\"Six or Eight Days of Creation\" Revisited: A Short Reply to the Missionary Rebuttal"
+	},
+	"worshipping-the-same-or-a-different-god": {
+		"from": "Worshipping the Same or a Different God?",
+		"to": "Worshipping the Same or a Different God? Sura al-Kafirun and the Missionary \"Error\""
+	},
+	"the-event-of-worship-to-the-golden-calf": {
+		"from": "The Event of Worship to the Golden Calf",
+		"to": "The Event of Worship to the Golden Calf: Aaron, Moses and the Samiri"
+	},
+	"who-suffers-the-consequence-of-sins": {
+		"from": "Who Suffers the Consequence of Sins?",
+		"to": "Who Suffers the Consequence of Sins? No Bearer of Burdens Bears Another's"
+	},
+	"wine-good-or-bad": {
+		"from": "Wine - Good or Bad?",
+		"to": "Wine, Good or Bad? The Wine of This World and the Wine of Paradise"
+	},
+	"talking-ants-in-the-quran": {
+		"from": "Talking Ants in the Qur'an?",
+		"to": "Talking Ants in the Qur'an? Qur'an 27:18–19 and the Science of Ants"
+	},
+	"mary-the-sister-of-aaron": {
+		"from": "Mary, the Sister of Aaron?",
+		"to": "Mary, the Sister of Aaron? The Semitic Usage Behind Qur'an 19:28"
+	},
+	"a-study-of-two-20th-century-quranic-commentaries": {
+		"from": "A Study of Two 20th-Century Qur&#039;anic Commentaries",
+		"to": "A Study of Two 20th-Century Qur'anic Commentaries: Tafsir al-Manar and Tadabbur-i-Qur'an"
+	},
+	"when-the-evangelist-becomes-a-shaikh-the-angels-become-worshippers-of-adam": {
+		"from": "When the Evangelist Becomes a Shaikh, the Angels Become Worshippers of Adam",
+		"to": "When the Evangelist Becomes a Shaikh, the Angels Become Worshippers of Adam: The Meaning of Sujud"
+	},
+	"p-michaelides-no-32": {
+		"from": "P. Michaelides no 32",
+		"to": "P. Michaelides No. 32: Adolf Grohmann on an Early Qur'anic Papyrus"
+	},
+	"were-men-really-60-cubits-tall": {
+		"from": "Were Men Really 60 Cubits Tall?",
+		"to": "Were Men Really 60 Cubits Tall? The Hadith of Adam's Height"
+	},
+	"hadiths-of-the-fly-bacteriophages": {
+		"from": "Hadiths of the Fly (Bacteriophages)",
+		"to": "Hadiths of the Fly: Bacteriophages and the Cure in the Other Wing"
+	},
+	"women-equal-dogs-donkeys": {
+		"from": "Are Women Equal to Dogs and Donkeys?",
+		"to": "Are Women Equal to Dogs and Donkeys? The Hadith on What Interrupts Prayer"
+	},
+	"those-are-their-high-flying-lies-indeed": {
+		"from": "Those Are Their High-Flying Lies Indeed!",
+		"to": "Those Are Their High-Flying Lies Indeed! The \"Satanic Verses\" That Never Were"
+	},
+	"johannine-comma": {
+		"from": "The Controversy of I John 5:7 (Johannine Comma)",
+		"to": "The Controversy of I John 5:7: The Johannine Comma and the Trinity"
+	},
+	"correction-of-mark-by-matthew-and-luke": {
+		"from": "Correction of Mark by Matthew and Luke",
+		"to": "Correction of Mark by Matthew and Luke: How the Later Gospels Changed the Earliest"
+	},
+	"the-spuriousness-of-so-called-pauline-epistles-exemplified-by-the-epistle-to-the-galatians": {
+		"from": "The Spuriousness of So-Called Pauline Epistles Exemplified by the Epistle to the Galatians",
+		"to": "Van den Bergh van Eysinga on Galatians: The Spuriousness of So-Called Pauline Epistles"
+	},
+	"differences-between-modern-bible-translations": {
+		"from": "Differences Between Modern Bible Translations",
+		"to": "Differences Between Modern Bible Translations: KJV, RSV, NIV and Others Compared"
+	},
+	"waraqa-ibn-naufal-and-the-christian-polemics": {
+		"from": "Waraqa ibn Naufal and the Christian Polemics",
+		"to": "Waraqa ibn Naufal and the Christian Polemics: Did Khadijah's Cousin Teach the Prophet?"
+	},
+	"contradictory-accounts-of-the-creation-in-genesis-1-and-genesis-2": {
+		"from": "Contradictory Accounts of the Creation in Genesis 1 and Genesis 2",
+		"to": "Contradictory Accounts of the Creation in Genesis 1 and Genesis 2: Two Authors, Two Orders"
+	},
+	"was-keturah-the-wife-or-the-concubine-of-abraham": {
+		"from": "Was Keturah the Wife or the Concubine of Abraham?",
+		"to": "Was Keturah the Wife or the Concubine of Abraham? Genesis 25 and 1 Chronicles 1"
+	},
+	"various-numerical-contradictions-between-verses-in-the-old-testament": {
+		"from": "Various Numerical Contradictions Between Verses in the Old Testament",
+		"to": "Various Numerical Contradictions Between Verses in the Old Testament: Kings, Chronicles and Samuel"
+	},
+	"who-killed-goliath": {
+		"from": "Who Killed Goliath?",
+		"to": "Who Killed Goliath? David in 1 Samuel 17 and Elhanan in 2 Samuel 21"
+	},
+	"jesus-birth-narratives": {
+		"from": "Problems in Reconciling the Birth Narratives of Jesus",
+		"to": "Problems in Reconciling the Birth Narratives of Jesus: Matthew and Luke Harmonised?"
+	},
+	"to-teach-or-not-to-teach-the-gentiles": {
+		"from": "To Teach or Not to Teach the Gentiles?",
+		"to": "To Teach or Not to Teach the Gentiles? Paul's Mission and the Words of Jesus"
+	},
+	"bible-commentary-on-i-kings-827": {
+		"from": "Bible Commentary on I Kings 8:27",
+		"to": "Bible Commentary on I Kings 8:27: Can the Heavens Contain God?"
+	},
+	"story-of-creation": {
+		"from": "Story of Creation in the Qur'an and Old Testament",
+		"to": "Story of Creation in the Qur'an and Old Testament: Genesis and the Qur'anic Narrative Compared"
+	},
+	"john-8-and-the-birth-of-jesus": {
+		"from": "John 8 and the Birth of Jesus",
+		"to": "John 8 and the Birth of Jesus: What the Debate With the Jews Implies"
+	},
+	"bible-commentary-on-john-1036": {
+		"from": "Bible Commentary on John 10:36",
+		"to": "Bible Commentary on John 10:36: Sanctified and Sent by the Father"
+	},
+	"ignored-teachings-in-the-new-testament": {
+		"from": "Ignored Teachings in the New Testament?",
+		"to": "Ignored Teachings in the New Testament? Commands Christians Do Not Keep"
+	},
+	"the-eclipse-of-matthew-27": {
+		"from": "The Eclipse of Matthew 27?",
+		"to": "The Eclipse of Matthew 27? Darkness at the Crucifixion and the Historians"
+	},
+	"dealing-with-anti-islamic-websites": {
+		"from": "Dealing With Anti-Islamic Websites",
+		"to": "Dealing With Anti-Islamic Websites: Advice for Muslims Online"
+	},
+	"christian-missionaries-sweeping-the-islamic-world": {
+		"from": "Christian Missionaries Sweeping the Islamic World",
+		"to": "Christian Missionaries Sweeping the Islamic World: Salman al-Odah on Their New Methods"
+	},
+	"the-dome-of-the-rock": {
+		"from": "The Dome of the Rock (Qubbat as-Sakhra)",
+		"to": "The Dome of the Rock (Qubbat as-Sakhra): Its History and Its Place in Islam"
+	},
+	"virgins-of-paradise-in-christianity": {
+		"from": "\"Virgins of Paradise\" in Christianity",
+		"to": "\"Virgins of Paradise\" in Christianity: Houris Before the Qur'an"
+	},
+	"the-announcement-of-the-constitution-of-madinah": {
+		"from": "The Announcement of the Constitution of Madinah",
+		"to": "The Announcement of the Constitution of Madinah: The Treaty With the Jews"
+	},
+	"the-prophets-document-between-the-muhajirun-the-ansar-and-the-jews": {
+		"from": "The Prophet&#039;s Document Between the Muhajirun, the Ansar and the Jews",
+		"to": "The Prophet's Document Between the Muhajirun, the Ansar and the Jews: The Text of the Sahifah"
+	},
+	"the-expulsion-of-banu-al-nadir": {
+		"from": "The Expulsion of Banu al Nadir",
+		"to": "The Expulsion of Banu al Nadir: Its Date, Its Cause and the Siege"
+	},
+	"the-expulsion-of-banu-qaynuqa": {
+		"from": "The Expulsion of Banu Qaynuqa",
+		"to": "The Expulsion of Banu Qaynuqa: Its Date, Its Cause and the Siege"
+	},
+	"the-conquest-of-khaybar-and-of-the-remaining-jewish-strongholds-in-al-hijaz": {
+		"from": "The Conquest of Khaybar and of the Remaining Jewish Strongholds in al Hijaz",
+		"to": "The Conquest of Khaybar and of the Remaining Jewish Strongholds in al Hijaz: Akram Diya al-'Umari's Account"
+	},
+	"the-expulsion-of-banu-al-qurayzah": {
+		"from": "The Expulsion of Banu al-Qurayzah",
+		"to": "The Expulsion of Banu al-Qurayzah: The Siege and the Judgement of Sa'd ibn Mu'adh"
+	},
+	"myths-facts-about-the-banu-qurayzah": {
+		"from": "Myths and Facts About the Banu Qurayzah",
+		"to": "Myths and Facts About the Banu Qurayzah: Treason, Siege and Judgement"
+	},
+	"modern-science-finds-god": {
+		"from": "Modern Science Finds God",
+		"to": "Modern Science Finds God: The Universe Points to Its Creator"
+	},
+	"divorce-reconciliation-marriage-islam": {
+		"from": "Divorce and Reconciliation of Marriage in Islam",
+		"to": "Divorce and Reconciliation of Marriage in Islam: The Qur'an and Sunnah Beside the Bible"
+	},
+	"the-bible-and-its-divorce-contradiction": {
+		"from": "The Bible and Its Divorce Contradiction",
+		"to": "The Bible and Its Divorce Contradiction: Mark 10 Against Matthew 19"
+	},
+	"the-miracle-of-isra-and-miraj": {
+		"from": "The Miracle of Isra' and Mi'raj",
+		"to": "The Miracle of Isra' and Mi'raj: Mustafa Sabri on a Bodily Journey"
+	},
+	"thematic-structure-of-sura-2": {
+		"from": "Thematic Structure of Sura 2",
+		"to": "Thematic Structure of Sura 2: David E. Smith on the Structure of al-Baqarah"
+	},
+	"islam-through-western-eyes": {
+		"from": "Islam Through Western Eyes",
+		"to": "Islam Through Western Eyes: Edward W. Said on the Media and \"Islam\""
+	},
+	"the-three-different-jesuses": {
+		"from": "The Three Different Jesuses",
+		"to": "The Three Different Jesuses: Jesus in Judaism, Christianity and Islam"
+	},
+	"the-case-of-jerusalem-the-holy-city": {
+		"from": "The Case of Jerusalem -- The Holy City",
+		"to": "The Case of Jerusalem: The Holy City in Islam"
+	},
+	"the-muslim-scholars-regarding-the-bewitchment-of-the-prophet-muhammad": {
+		"from": "The Muslim Scholars Regarding the \"Bewitchment\" of the Prophet Muhammad",
+		"to": "The Muslim Scholars Regarding the \"Bewitchment\" of the Prophet Muhammad: The Three Views"
+	},
+	"book-review-of-bart-ehrmans-misquoting-jesus-the-story-behind-who-changed-the-bible-and-why": {
+		"from": "Book Review of Bart Ehrman's \"Misquoting Jesus: The Story Behind Who Changed the Bible and Why\"",
+		"to": "Who Changed the Bible and Why: A Review of Bart Ehrman's \"Misquoting Jesus\""
+	},
+	"homosexuality-in-the-bible": {
+		"from": "Homosexuality in the Bible",
+		"to": "Homosexuality in the Bible: Daniel and the Prince of the Eunuchs"
+	},
+	"hans-kung-theological-rubicon": {
+		"from": "Hans Kung's Theological Rubicon",
+		"to": "Hans Kung's Theological Rubicon: Paul F. Knitter on Muhammad and Pluralism"
+	},
+	"allegations-of-atrocities": {
+		"from": "Islam and the False Allegations of Atrocities",
+		"to": "Islam and the False Allegations of Atrocities: What the Sources Say About the Prophet's Wars"
+	},
+	"real-history-of-crusades": {
+		"from": "The Real History of the Crusades",
+		"to": "The Real History of the Crusades: The Holy Wars From the Muslim Side"
+	},
+	"danish-cartoons-islam-vs-freedom-of-expression": {
+		"from": "Danish Cartoons -- Islam vs. Freedom of Expression?",
+		"to": "Danish Cartoons: Islam vs. Freedom of Expression?"
+	},
+	"racism-and-slavery-in-the-bible": {
+		"from": "Racism and Slavery in the Bible",
+		"to": "Racism and Slavery in the Bible: The Texts Behind Christian Identity Theology"
+	},
+	"islam-and-co-existence": {
+		"from": "Islam and Co-Existence",
+		"to": "Islam and Co-Existence: An Interfaith Address in Nashville"
+	},
+	"christians-killed-apostates-too": {
+		"from": "Christians Killed Apostates Too",
+		"to": "Christians Killed Apostates Too: The Abdul Rahman Case and Christian History"
+	},
+	"leadership-qualities": {
+		"from": "Leadership Qualities of Prophet Muhammad",
+		"to": "Leadership Qualities of Prophet Muhammad: Emulating the Uswah Hasanah"
+	},
+	"a-vision-of-the-future": {
+		"from": "A Vision of the Future Without....",
+		"to": "A Vision of the Future Without....: The Missionaries' Call for the End of Islam"
+	},
+	"jesus-and-the-dead-sea-scrolls": {
+		"from": "Jesus and the Dead Sea Scrolls",
+		"to": "Jesus and the Dead Sea Scrolls: Was Jesus a Pacifist?"
+	},
+	"islam-on-freedom-of-religion": {
+		"from": "Islam on Freedom of Religion",
+		"to": "Islam on Freedom of Religion: Apostasy and the Law in Malaysia"
+	},
+	"tarif-khalidi-muslim-jesus": {
+		"from": "Tarif Khalidi, \"The Muslim Jesus\"",
+		"to": "Tarif Khalidi, \"The Muslim Jesus\": Sayings and Stories in Islamic Literature"
+	},
+	"proof-of-the-christians-covert-crusade-in-malaysia": {
+		"from": "Proof of the Christians' Covert Crusade in Malaysia",
+		"to": "Proof of the Christians' Covert Crusade in Malaysia: A Da'wah Worker's Account"
+	},
+	"an-islamic-response-to-pope-benedict-xvi": {
+		"from": "An Islamic Response to Pope Benedict XVI",
+		"to": "An Islamic Response to Pope Benedict XVI: The Regensburg Lecture"
+	},
+	"on-revising-bigotry": {
+		"from": "On Revising Bigotry",
+		"to": "On Revising Bigotry: Khaled Abou El Fadl on Scholarship and Prejudice"
+	},
+	"surah-al-anbiyaa30-and-the-missionary-felix-culpa": {
+		"from": "Surah al-Anbiyaa:30 and the Missionary Felix Culpa",
+		"to": "Surah al-Anbiyaa:30 and the Missionary Felix Culpa: The Big Bang and the Standard Model"
+	},
+	"pope-benedict-islam-and-violence": {
+		"from": "Pope Benedict, Islam and Violence",
+		"to": "Pope Benedict, Islam and Violence: The Covenant of 'Umar in Jerusalem"
+	},
+	"jimmy-carter-palestine-peace-not-apartheid": {
+		"from": "Jimmy Carter, \"Palestine Peace Not Apartheid\"",
+		"to": "Jimmy Carter, \"Palestine Peace Not Apartheid\": A Former President on the Holy Land"
+	},
+	"the-soul-of-hajj": {
+		"from": "The Soul of Hajj",
+		"to": "The Soul of Hajj: What the Pilgrimage Means"
+	},
+	"muslims-celebrating-christmas-ruling": {
+		"from": "Ruling on Celebrating Christmas and Congratulating Them",
+		"to": "Ruling on Celebrating Christmas and Congratulating Them: A Fatwa of Muhammad ibn Salih al-'Uthaymin"
+	},
+	"politics-christianization-albania": {
+		"from": "The Politics of Christianization in Albania",
+		"to": "The Politics of Christianization in Albania: Missions in Europe's Muslim Nation"
+	},
+	"hubal-worship": {
+		"from": "Hubal in the Worship of Pre-Islamic Arab Consciousness",
+		"to": "Hubal in the Worship of Pre-Islamic Arab Consciousness: A Foreign Idol, Not Allah"
+	},
+	"eid-mubarak-on-occasion-of-eid-al-adha-feast-of-sacrifice": {
+		"from": "Eid Mubarak! On Occasion of Eid al-Adha (Feast of Sacrifice)",
+		"to": "Eid Mubarak: On the Occasion of Eid al-Adha, the Feast of Sacrifice"
+	},
+	"why-i-love-the-muslim-veil": {
+		"from": "Why I Love the Muslim Veil",
+		"to": "Why I Love the Muslim Veil: Yvonne Ridley After the Taliban"
+	},
+	"rational-approach-prophethood-muhammad": {
+		"from": "A Rational Approach to the Prophethood of Muhammad",
+		"to": "A Rational Approach to the Prophethood of Muhammad: The Best or the Worst of Mankind"
+	},
+	"classical-islamic-arguments-for-the-existence-of-god": {
+		"from": "Classical Islamic Arguments for the Existence of God",
+		"to": "Classical Islamic Arguments for the Existence of God: Majid Fakhry on the Theologians and Philosophers"
+	},
+	"new-testament-versions": {
+		"from": "The Usage and Significance of the New Testament Versions for Text Critical Purposes",
+		"to": "The Usage and Significance of the New Testament Versions for Text Critical Purposes: How Early Are They?"
+	},
+	"mercy-to-all-the-worlds": {
+		"from": "In Praise of Muhammad, the Mercy to All the Worlds",
+		"to": "In Praise of Muhammad, the Mercy to All the Worlds: Hamza Yusuf on the Prophet's Character"
+	},
+	"apotheosis-jesus-nazareth": {
+		"from": "The Apotheosis of Jesus of Nazareth",
+		"to": "The Apotheosis of Jesus of Nazareth: From Wisdom to God in the Gospels"
+	},
+	"saviors-real": {
+		"from": "The Saviors Were Real",
+		"to": "The Saviors Were Real: Kersey Graves on the Pagan Saviours"
+	},
+	"o-christ-worshippers": {
+		"from": "\"O' Christ-Worshippers!\" A Qasidah Which Refutes Christianity",
+		"to": "\"O' Christ-Worshippers!\" A Qasidah Which Refutes Christianity: Ibn al-Qayyim's Poem"
+	},
+	"lamb-christians": {
+		"from": "The Lamb of the Christians",
+		"to": "The Lamb of the Christians: The Book of Revelation and Its Worship of Two"
+	},
+	"the-pagan-christianity": {
+		"from": "The Pagan Christ(ianity)",
+		"to": "The Pagan Christ(ianity): The Mystery Religions Behind the Trinity and the Incarnation"
+	},
+	"the-authentic-gospel-of-jesus": {
+		"from": "The Authentic Gospel of Jesus",
+		"to": "The Authentic Gospel of Jesus: What Christians Overlook in His Teaching"
+	},
+	"learning-christianity-minutes": {
+		"from": "Learning Christianity in Five Minutes",
+		"to": "Learning Christianity in Five Minutes: A Religion From Paul, Not Jesus"
+	},
+	"missionary-activity-in-kosovo": {
+		"from": "Missionary Activity in Kosovo and the Causes of Muslim Conversions",
+		"to": "Missionary Activity in Kosovo and the Causes of Muslim Conversions: After the War"
+	},
+	"eye-opening-biblical-narration": {
+		"from": "An Eye-Opening Biblical Narration",
+		"to": "An Eye-Opening Biblical Narration: A Story the Polemicists Pass Over"
+	},
+	"christian-origins-and-islam-in-malaysia": {
+		"from": "Christian Origins and Islam in Malaysia",
+		"to": "Christian Origins and Islam in Malaysia: A Video Dialogue"
+	},
+	"how-the-quran-was-revealed-and-compiled": {
+		"from": "How the Qur'an Was Revealed and Compiled",
+		"to": "How the Qur'an Was Revealed and Compiled: A Lecture by Hamza Yusuf"
+	},
+	"myth-moderate-islam": {
+		"from": "The Myth of \"The Myth of Moderate Islam\"",
+		"to": "The Myth of \"The Myth of Moderate Islam\": Vincenzo Oliveti Answers Patrick Sookhdeo"
+	},
+	"ali-sina-understanding-muhammad": {
+		"from": "Ali Sina's \"Understanding Muhammad: A Psychobiography\"",
+		"to": "Ali Sina's \"Understanding Muhammad\": A Psychobiography Without Psychology"
+	},
+	"call-of-the-first-disciples": {
+		"from": "The Gospels' Accounts Regarding the Call of the First Disciples",
+		"to": "The Gospels' Accounts Regarding the Call of the First Disciples: Ibn Hazm Compares the Four"
+	},
+	"muslim-chroniclers-jerusalem-whitewash-myth": {
+		"from": "Two Conquests of Jerusalem and the Myth of the Whitewashed Chronicle",
+		"to": "Two Conquests of Jerusalem and the Myth of the Whitewashed Chronicle: What al-Ṭabarī Recorded"
+	},
+	"is-the-comforter-the-holy-spirit": {
+		"from": "Is the Comforter the Holy Spirit?",
+		"to": "Is the Comforter the Holy Spirit? The Paraclete in John 14 to 16"
+	},
+	"the-creed-of-islam": {
+		"from": "The Creed of Islam",
+		"to": "The Creed of Islam: The Shahadah and the Creed of Nicaea"
+	},
+	"the-cross-and-ancient-paganism": {
+		"from": "The Cross and Ancient Paganism",
+		"to": "The Cross and Ancient Paganism: The Sign Before Christianity"
+	},
+	"disparaging-depictions-of-the-prophets-in-the-bible": {
+		"from": "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible",
+		"to": "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible: The Qur'an Clears Them"
+	},
+	"miracles-of-the-prophet-muhammad-al-nawawi": {
+		"from": "The Prophet Muhammad's Miracles",
+		"to": "The Prophet Muhammad's Miracles: The Qur'an, Imam al-Nawawi and the Proofs of Prophethood"
+	},
+	"reply-to-shamoun-paul-of-tarsus": {
+		"from": "A Reader's Reply to Sam Shamoun's “Response to Paul of Tarsus: The False Apostle According to Islam”",
+		"to": "A Reader's Reply to Sam Shamoun's “Response to Paul of Tarsus”: Paul in the Qur'an and the Sunnah"
+	},
+	"preserved-authenticity-of-the-quran": {
+		"from": "The Preserved Authenticity of the Qur'an",
+		"to": "The Preserved Authenticity of the Qur'an: From the Prophet to the Copies of 'Uthman"
 	}
 }
