@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.79] - The classical lexicons, first three articles - 2026-11-25
+
+### Changed
+
+- musiun-expanding, ahadun and peace-be-upon-him: a new section each,
+  "What the classical lexicons say", inserted before the following heading
+  through `inc/data/link-wording.json`. Every Arabic quotation was checked
+  against the entry on arabiclexicon.hawramani.com before it was written,
+  and each footnote links that entry. On 51:47 both readings the
+  lexicographers record are quoted (Ibn Sīda and Ibn Manẓūr: "We have made
+  a vastness"; al-Jawharī: "rich and able"). Site Setup version 62.
+
+---
+
 ## [3.0.78] - Search titles, gospel everywhere, al-Bukhārī's text, page addresses - 2026-11-25
 
 ### Added
