@@ -96,7 +96,7 @@ class Bismika_Start_Here {
 				continue;
 			}
 
-			$existing = get_page_by_path( $page['slug'], OBJECT, 'page' );
+			$existing = function_exists( 'bismika_page_by_slug' ) ? bismika_page_by_slug( $page['slug'] ) : get_page_by_path( $page['slug'], OBJECT, 'page' );
 			if ( $existing ) {
 				if ( ! empty( $page['rename'] ) ) {
 					self::rename( $args, $report, $existing, $page['rename'], $journal );
@@ -124,7 +124,8 @@ class Bismika_Start_Here {
 		$done = wp_update_post( wp_slash( array(
 			'ID'            => $existing->ID,
 			'post_title'    => $to['title'],
-			'post_name'     => wp_unique_post_slug( $to['slug'], $existing->ID, $existing->post_status, 'page', $existing->post_parent ),
+			/* 3.0.78: a page already renamed past this slug keeps its address. */
+			'post_name'     => ( function_exists( 'bismika_slug_now' ) && bismika_slug_now( $to['slug'] ) === $existing->post_name ) ? $existing->post_name : wp_unique_post_slug( $to['slug'], $existing->ID, $existing->post_status, 'page', $existing->post_parent ),
 			'page_template' => 'default',
 		) ), true );
 		if ( is_wp_error( $done ) ) {

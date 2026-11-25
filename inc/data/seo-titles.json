@@ -1,0 +1,842 @@
+{
+	"label": "3.0.78: Rank Math titles follow the article titles",
+	"titles": {
+		"mustafa-kemal-ataturk": {
+			"from": [
+				"Did Mustafa Kemal Atatürk Hate Islam?",
+				"Mustafa Kemal Atatürk And Islam: The Honest Historical Record %sep% %sitename%"
+			],
+			"to": "Did Mustafa Kemal Atatürk Hate Islam? %sep% %sitename%"
+		},
+		"jewish-acceptance-of-muhammad": {
+			"from": [
+				"Theophanes On The Medieval Jewish Acceptance of Muhammad"
+			],
+			"to": "Theophanes on Jews Who Accepted Muhammad as Messiah %sep% %sitename%"
+		},
+		"elohim-in-the-hebrew-quran": {
+			"from": [
+				"Powerful Proof:  Elohim in the Hebrew Quran",
+				"Elohim In The Hebrew Quran: Powerful Linguistic Parallels %sep% %sitename%"
+			],
+			"to": "The Word \"Elohim\" in the Hebrew Qur'an %sep% %sitename%"
+		},
+		"allah-moon-god": {
+			"from": [
+				"Do Muslims Really Worship Allah The Moon God?",
+				"Moon God: Do Muslims Really Worship Allah? A Clear Answer %sep% %sitename%"
+			],
+			"to": "Do Muslims Really Worship Allah the Moon God? %sep% %sitename%"
+		},
+		"muslims-converting-to-christianity": {
+			"from": [
+				"%title%",
+				"Muslims Converting To Christianity: Honest Thoughts On Both Ways %sep% %sitename%"
+			],
+			"to": "Muslims Converting to Christianity and Vice-Versa %sep% %sitename%"
+		},
+		"setting-in-murky-water": {
+			"from": [
+				"Qur’anic Commentary On Sura’ Al-Kahf (18):86",
+				"Murky Water: A Clear Answer On The Sun Setting In Qur'an 18:86 %sep% %sitename%"
+			],
+			"to": "Of the Sun Setting in Murky Water %sep% %sitename%"
+		},
+		"allah-hazor-statue": {
+			"from": [
+				"Hazor Statue: Refuting Sensational Allah Moon God Hoax",
+				"Hazor Statue: Refuting The Sensational Allah Moon God Hoax %sep% %sitename%"
+			],
+			"to": "The Mysterious Hazor Statue: The \"Allah\" of the Muslims? %sep% %sitename%"
+		},
+		"kaaba-hindu-temple": {
+			"from": [
+				"Was the Kaaba Originally a Hindu Temple?"
+			],
+			"to": "Was the Kaaba Originally a Hindu Temple? %sep% %sitename%"
+		},
+		"abhorable-cartoons-prophet-thoughts": {
+			"from": [
+				"%title%",
+				"Muhammad Cartoons: 5 Essential Lessons From The Prophet's Beautiful Answer %sep% %sitename%"
+			],
+			"to": "Some Thoughts on the Abhorrent Cartoons of Prophet Muhammad %sep% %sitename%"
+		},
+		"immanuel-god-with-us": {
+			"from": [
+				"%title%"
+			],
+			"to": "The Sign of Immanuel: Was It About Jesus? %sep% %sitename%"
+		},
+		"king-abdullah-zionist-invasion": {
+			"from": [
+				"Zionist Invasion of Palestine – King Abdullah I’s Warning"
+			],
+			"to": "King Abdullah I: The Zionist Invasion as Seen by the Arabs %sep% %sitename%"
+		},
+		"ali-sina-understanding-muhammad": {
+			"from": [
+				"%title%",
+				"Ali Sina's Understanding Muhammad: An Honest Review %sep% %sitename%"
+			],
+			"to": "Ali Sina's \"Understanding Muhammad\" %sep% %sitename%"
+		},
+		"nabeel-qureshi": {
+			"from": [
+				"%title%"
+			],
+			"to": "Nabeel Qureshi (1983–2017) %sep% %sitename%"
+		},
+		"al-zutt-riding-allegation": {
+			"from": [
+				"Al-Zuṭṭ Hadith and Muhammad: Critical Philological Analysis",
+				"Al-Zuṭṭ Hadith: A Clear Philological Answer To A Modern Polemic %sep% %sitename%"
+			],
+			"to": "Did al-Zuṭṭ Ride Muhammad? %sep% %sitename%"
+		},
+		"islamic-dilemma": {
+			"from": [
+				"The Truth About The \"Islamic Dilemma\": 4 Premises Answered %sep% %sitename%"
+			],
+			"to": "Is the \"Islamic Dilemma\" Really a Dilemma? %sep% %sitename%"
+		},
+		"john-biddles-twelve-arguments-refuting-deity-holy-spirit": {
+			"from": [
+				"Holy Spirit Not God: John Biddle's 12 Honest Arguments %sep% %sitename%"
+			],
+			"to": "The Father of English Unitarianism %sep% %sitename%"
+		},
+		"the-human-fitrah": {
+			"from": [
+				"Fitrah: The Clear Islamic Case For Man's Natural Religion %sep% %sitename%"
+			],
+			"to": "The Human \"Fitrah\": The Religio Naturalis of Man %sep% %sitename%"
+		},
+		"common-misconceptions-muslims-islam": {
+			"from": [
+				"Misconceptions About Islam: Honest Answers On 9 Common Myths %sep% %sitename%"
+			],
+			"to": "Common Misconceptions About Muslims and Islam %sep% %sitename%"
+		},
+		"on-the-errors-of-the-trinity": {
+			"from": [
+				"Errors Of The Trinity: Michael Servetus' Powerful 1531 Critique %sep% %sitename%"
+			],
+			"to": "Burned for Denying the Trinity %sep% %sitename%"
+		},
+		"the-life-of-muhammad": {
+			"from": [
+				"Life Of Muhammad (P): A Clear Account From Makkah To Madinah %sep% %sitename%"
+			],
+			"to": "The Life of Muhammad (P) %sep% %sitename%"
+		},
+		"evaluation-of-common-missionary-allegations-about-the-personality-of-muhammad": {
+			"from": [
+				"Missionary Allegations Against Muhammad (P): An Honest Evaluation %sep% %sitename%"
+			],
+			"to": "The Character of the Prophet Muhammad %sep% %sitename%"
+		},
+		"kaab-ibn-al-ashraf": {
+			"from": [
+				"Ka'ab ibn al-Ashraf: The Truth About His Killing %sep% %sitename%"
+			],
+			"to": "What About the Killing of Ka'ab ibn al-Ashraf? %sep% %sitename%"
+		},
+		"before-prophethood": {
+			"from": [
+				"Before Prophethood: Prophet Muhammad's Beliefs, A Clear Study %sep% %sitename%"
+			],
+			"to": "Prophet Muhammad's Beliefs Before Prophethood %sep% %sitename%"
+		},
+		"ishmael-father-muhammad": {
+			"from": [
+				"Ishmael, Father Of Muhammad: A Clear Response To The Denial %sep% %sitename%"
+			],
+			"to": "Ishmael, Father of Muhammad: A Reply to Sam Shamoun %sep% %sitename%"
+		},
+		"ishmael-father-muhammad-revisited": {
+			"from": [
+				"Ishmael, Father Of Muhammad: Further Honest Comments %sep% %sitename%"
+			],
+			"to": "Ishmael, the Father of the Arabs %sep% %sitename%"
+		},
+		"marriage-of-aisha": {
+			"from": [
+				"Marriage Of Aisha: The Honest Historical And Moral Answer %sep% %sitename%"
+			],
+			"to": "The Young Marriage of Aisha %sep% %sitename%"
+		},
+		"safiyyah-jewish-wife": {
+			"from": [
+				"Safiyyah: The Remarkable Jewish Wife Of Muhammad (P) %sep% %sitename%"
+			],
+			"to": "Umm ul-Mukminin Safiyyah: The Jewish Wife of Muhammad %sep% %sitename%"
+		},
+		"fatrah-intermission-prophet-muhammad": {
+			"from": [
+				"Fatrah: The Clear Account Of The Prophet's Intermission %sep% %sitename%"
+			],
+			"to": "The Fatrah: Intermission of the Prophet Muhammad %sep% %sitename%"
+		},
+		"psychological-impact-of-the-fatrah": {
+			"from": [
+				"Fatrah: The Powerful Psychological Impact Of The Intermission %sep% %sitename%"
+			],
+			"to": "The Psychological Impact of the Fatrah Experience %sep% %sitename%"
+		},
+		"temporal-lobe-epilepsy": {
+			"from": [
+				"Epilepsy Slander: Temporal Lobe Claims Against Muhammad Exposed %sep% %sitename%"
+			],
+			"to": "Temporal Lobe Epilepsy and the Slander Towards Muhammad %sep% %sitename%"
+		},
+		"genuineness-prophet-similarity-experiences-biblical-prophets": {
+			"from": [
+				"Biblical Prophets And Muhammad (P): A Remarkable Similarity %sep% %sitename%"
+			],
+			"to": "The Genuineness of the Prophet %sep% %sitename%"
+		},
+		"lies-about-muhammad": {
+			"from": [
+				"Lies About Muhammad (P): The Honest Truth Behind The Slanders %sep% %sitename%"
+			],
+			"to": "Muhammad and the Lies About Him %sep% %sitename%"
+		},
+		"the-position-of-women-in-islam": {
+			"from": [
+				"Women In Islam: The Honest Position From The Qur'an %sep% %sitename%"
+			],
+			"to": "The Position of Women in Islam: The Rights the Qur'an Gives %sep% %sitename%"
+		},
+		"the-injunction-of-wearing-the-hijab-in-islam": {
+			"from": [
+				"Hijab In Islam: A Clear Answer To The Critics Of The Injunction %sep% %sitename%"
+			],
+			"to": "The Injunction of Wearing the Hijab in Islam %sep% %sitename%"
+		},
+		"women-in-quran-bible": {
+			"from": [
+				"Women In The Qur'an And The Bible: An Honest Comparison %sep% %sitename%"
+			],
+			"to": "A Comparison of Women in the Qur'an and the Bible %sep% %sitename%"
+		},
+		"mary-in-the-trinity": {
+			"from": [
+				"Mary In The Trinity: Does The Qur'an Say That? A Clear Answer %sep% %sitename%"
+			],
+			"to": "Does the Qur'an Say About Mary in the Trinity? %sep% %sitename%"
+		},
+		"historical-development-trinity-analysis": {
+			"from": [
+				"Trinity: The Historical Development Of A Doctrine, A Clear Analysis %sep% %sitename%"
+			],
+			"to": "The Historical Development of the Trinity: An Analysis %sep% %sitename%"
+		},
+		"hubal-worship": {
+			"from": [
+				"Hubal: The Honest Truth About Pre-Islamic Arab Worship %sep% %sitename%"
+			],
+			"to": "Hubal in the Worship of Pre-Islamic Arab Consciousness %sep% %sitename%"
+		},
+		"non-muslim-observation-about-the-reality-of-the-spread-of-islam": {
+			"from": [
+				"Spread Of Islam: Honest Non-Muslim Observations %sep% %sitename%"
+			],
+			"to": "Was Islam Spread by the Sword? %sep% %sitename%"
+		},
+		"persecution-of-muslims": {
+			"from": [
+				"Persecution Of Muslims By Christians: The Hidden Record Exposed %sep% %sitename%"
+			],
+			"to": "Persecution of Muslims by Christians %sep% %sitename%"
+		},
+		"yahweh-divine-name": {
+			"from": [
+				"Yahweh: Is It Truly The Divine Name For God? A Clear Answer %sep% %sitename%"
+			],
+			"to": "Is Yahweh \"Divine Name\" for God? YHWH, Elohim and Allah %sep% %sitename%"
+		},
+		"maalik-vs-molech-the-missionary-name-game": {
+			"from": [
+				"Molech And Maalik: The Missionary Name-Game Exposed %sep% %sitename%"
+			],
+			"to": "Malik and Molech: Is a Name of God Borrowed From an Idol? %sep% %sitename%"
+		},
+		"allah-is-the-rimmon-of-syria-a-reply-to-christian-mendacity": {
+			"from": [
+				"Rimmon Of Syria: Is Allah Rimmon? A Clear Answer %sep% %sitename%"
+			],
+			"to": "Ar-Rahman and Rimmon: Is \"The Merciful\" a Syrian Idol? %sep% %sitename%"
+		},
+		"the-problem-of-paul-regarding-esau": {
+			"from": [
+				"Paul Regarding Esau: The Hidden Problem In Romans 9 %sep% %sitename%"
+			],
+			"to": "The Problem of Paul Regarding Esau %sep% %sitename%"
+		},
+		"paul-in-islam": {
+			"from": [
+				"Paul In Islam: The False Apostle From Tarsus, A Clear Case %sep% %sitename%"
+			],
+			"to": "Paul in Islam: The False Apostle From Tarsus %sep% %sitename%"
+		},
+		"the-apocryphal-books-of-elijah-paul": {
+			"from": [
+				"Apocryphal Books Of Elijah And Paul: A Clear Case Of A Hidden Source %sep% %sitename%"
+			],
+			"to": "'The Apocryphal Books of Elijah' & Paul %sep% %sitename%"
+		},
+		"epimenides-paradox-was-paul-inspired": {
+			"from": [
+				"Epimenides Paradox: Was Paul Truly Inspired? Titus 1:12 %sep% %sitename%"
+			],
+			"to": "Epimenides Paradox: Was Paul \"Inspired\"? %sep% %sitename%"
+		},
+		"epimenides-paradox-revisited": {
+			"from": [
+				"Epimenides Paradox Revisited: A Clear Answer On Titus 1:12 %sep% %sitename%"
+			],
+			"to": "Epimenides Paradox Revisited: Paul, Titus 1:12 and the Liar %sep% %sitename%"
+		},
+		"pauls-dependency-on-talmudic-writings-evidence-of-new-testament-borrowing": {
+			"from": [
+				"Talmudic Writings And Paul: Clear Evidence Of Borrowing %sep% %sitename%"
+			],
+			"to": "Paul's Dependency on Talmudic Writings %sep% %sitename%"
+		},
+		"the-influence-of-the-pauline-epistles-upon-the-gospels-of-the-new-testament": {
+			"from": [
+				"Pauline Epistles: Their Strong Hidden Influence On The Gospels %sep% %sitename%"
+			],
+			"to": "How Paul's Epistles Shaped the New Testament Gospels %sep% %sitename%"
+		},
+		"is-jesus-god": {
+			"from": [
+				"Is Jesus God? An Honest Answer From The Gospels %sep% %sitename%"
+			],
+			"to": "Is Jesus God? Think About It! %sep% %sitename%"
+		},
+		"divinity-of-jesus": {
+			"from": [
+				"Divinity Of Jesus: 10 Powerful Points Against It %sep% %sitename%"
+			],
+			"to": "10 Points Against the Divinity of Jesus %sep% %sitename%"
+		},
+		"i-am-what-i-am-a-bible-commentary": {
+			"from": [
+				"I Am What I Am: A Clear Bible Commentary On Exodus 3:14 %sep% %sitename%"
+			],
+			"to": "\"I AM What I AM\": A Bible Commentary %sep% %sitename%"
+		},
+		"crescent-moon-in-islam": {
+			"from": [
+				"Crescent Moon In Islam: The Honest Truth About The Symbol %sep% %sitename%"
+			],
+			"to": "What Is the Significance of the Crescent Moon in Islam? %sep% %sitename%"
+		},
+		"lying-in-christianity": {
+			"from": [
+				"Lying In Christianity: The Honest Record From Paul Onward %sep% %sitename%"
+			],
+			"to": "Lying in Christianity: Paul and Lying for the Glory of God %sep% %sitename%"
+		},
+		"six-or-eight-days-of-creation": {
+			"from": [
+				"Days Of Creation: Six Or Eight? A Clear Answer On Qur'an 41:9-12 %sep% %sitename%"
+			],
+			"to": "Six or Eight Days of Creation? Qur'an 41:9–12 Read in Order %sep% %sitename%"
+		},
+		"six-or-eight-days-of-creation-revisited": {
+			"from": [
+				"Days Of Creation Revisited: Six Or Eight In Qur'an 41:10? A Clear Answer %sep% %sitename%"
+			],
+			"to": "\"Six or Eight Days of Creation\" Revisited %sep% %sitename%"
+		},
+		"days-creation-revisited-collection-major-commentaries-quran-4110": {
+			"from": [
+				"Days Of Creation: The Major Commentaries On Qur'an 41:10, A Clear Guide %sep% %sitename%"
+			],
+			"to": "\"Six or Eight Days of Creation\" Revisited %sep% %sitename%"
+		},
+		"worshipping-the-same-or-a-different-god": {
+			"from": [
+				"Same God Or A Different God? An Honest Answer From The Qur'an %sep% %sitename%"
+			],
+			"to": "Worshipping the Same or a Different God? %sep% %sitename%"
+		},
+		"quranic-commentary-on-sura-an-nissa-489": {
+			"from": [
+				"Sura An-Nissa 4:89: A Clear Qur'anic Commentary In Context %sep% %sitename%"
+			],
+			"to": "Qur'anic Commentary on Sura' an-Nissa' (4):89 %sep% %sitename%"
+		},
+		"quranic-commentary-on-sura-az-zukhruf-43-63-64": {
+			"from": [
+				"Az-Zukhruf 43:63-64: A Clear Qur'anic Commentary %sep% %sitename%"
+			],
+			"to": "Qur'anic Commentary on Sura' az-Zukhruf (43) %sep% %sitename%"
+		},
+		"response-claims-eloquence-quran": {
+			"from": [
+				"Eloquence Of The Qur'an: An Honest Response To The Claims %sep% %sitename%"
+			],
+			"to": "The Eloquence of the Qur'an and Its Challenge %sep% %sitename%"
+		},
+		"were-men-really-60-cubits-tall": {
+			"from": [
+				"60 Cubits Tall: Were Men Really That Tall? A Clear Answer %sep% %sitename%"
+			],
+			"to": "Were Men Really 60 Cubits Tall? The Hadith of Adam's Height %sep% %sitename%"
+		},
+		"women-equal-dogs-donkeys": {
+			"from": [
+				"Women Equal To Dogs And Donkeys? The Honest Truth About The Hadith %sep% %sitename%"
+			],
+			"to": "Are Women Equal to Dogs and Donkeys? %sep% %sitename%"
+		},
+		"nursing-of-adults": {
+			"from": [
+				"Nursing Of Adults: The Truth Behind The Hadith Exposed %sep% %sitename%"
+			],
+			"to": "Sahla bint Suhayl and the Nursing of an Adult %sep% %sitename%"
+		},
+		"those-are-their-high-flying-lies-indeed": {
+			"from": [
+				"Satanic Verses: The Honest Truth About Those High-Flying Lies %sep% %sitename%"
+			],
+			"to": "The \"Satanic Verses\" That Never Were %sep% %sitename%"
+		},
+		"johannine-comma": {
+			"from": [
+				"Johannine Comma: The Honest Truth About 1 John 5:7 %sep% %sitename%"
+			],
+			"to": "The Controversy of I John 5:7 %sep% %sitename%"
+		},
+		"inspired-by-god": {
+			"from": [
+				"New Testament Authors: Were They Inspired By God? An Honest Look %sep% %sitename%"
+			],
+			"to": "Were the Authors of the New Testament Inspired by God? %sep% %sitename%"
+		},
+		"differences-between-modern-bible-translations": {
+			"from": [
+				"Bible Translations: 12 Clear Differences Between Modern Versions %sep% %sitename%"
+			],
+			"to": "Differences Between Modern Bible Translations %sep% %sitename%"
+		},
+		"work-of-multiple-hands": {
+			"from": [
+				"Multiple Hands: Is The Qur'an Really Their Work? A Clear Answer %sep% %sitename%"
+			],
+			"to": "Is the Qur'an Really the Work of Multiple Hands? %sep% %sitename%"
+		},
+		"bible-difficulties": {
+			"from": [
+				"Bible Difficulties: A Clear Methodology For Determining Them %sep% %sitename%"
+			],
+			"to": "How to Judge the Bible's Difficulties %sep% %sitename%"
+		},
+		"was-keturah-the-wife-or-the-concubine-of-abraham": {
+			"from": [
+				"Keturah: Wife Or Concubine Of Abraham? The Honest Answer %sep% %sitename%"
+			],
+			"to": "Was Keturah the Wife or the Concubine of Abraham? %sep% %sitename%"
+		},
+		"who-fashioned-the-golden-calf": {
+			"from": [
+				"Golden Calf: Who Truly Fashioned It? A Clear Answer On Exodus 32 %sep% %sitename%"
+			],
+			"to": "Who Fashioned the Golden Calf? %sep% %sitename%"
+		},
+		"egypt-or-nazareth": {
+			"from": [
+				"Egypt Or Nazareth? The Honest Answer On Jesus' Infancy %sep% %sitename%"
+			],
+			"to": "Did Jesus, Mary and Joseph Go to Egypt or to Nazareth? %sep% %sitename%"
+		},
+		"jesus-birth-narratives": {
+			"from": [
+				"Birth Narratives Of Jesus: The Honest Problems In Reconciling Them %sep% %sitename%"
+			],
+			"to": "Problems in Reconciling the Birth Narratives of Jesus %sep% %sitename%"
+		},
+		"ezekiel-23-disgusting-language": {
+			"from": [
+				"Ezekiel 23: The Truth About Its Disgusting Language %sep% %sitename%"
+			],
+			"to": "Ezekiel 23 and Its Disgusting Language %sep% %sitename%"
+		},
+		"revolt-of-theudas": {
+			"from": [
+				"Theudas: Gamaliel And The Revolt, A Clear Problem In Acts 5 %sep% %sitename%"
+			],
+			"to": "Gamaliel and the Revolt of Theudas %sep% %sitename%"
+		},
+		"census-of-quirinius": {
+			"from": [
+				"Census Under Quirinius: Was It Worldwide? The Honest History %sep% %sitename%"
+			],
+			"to": "A Worldwide Census Under Quirinius? %sep% %sitename%"
+		},
+		"washing-of-hands": {
+			"from": [
+				"Washing Of Hands: Did All The Jews Do It? A Clear Answer On Mark 7:3 %sep% %sitename%"
+			],
+			"to": "Washing of Hands Practised by \"All the Jews\"? %sep% %sitename%"
+		},
+		"peace-be-upon-him": {
+			"from": [
+				"Peace Be Upon Him: The Truth About A Missionary Mystery %sep% %sitename%"
+			],
+			"to": "What Does \"Peace Be Upon Him\" Mean? %sep% %sitename%"
+		},
+		"black-stone-kaaba": {
+			"from": [
+				"Black Stone Of The Kaaba: Do Muslims Worship It? Clear Answer %sep% %sitename%"
+			],
+			"to": "Do Muslims Worship the Black Stone of the Kaaba? %sep% %sitename%"
+		},
+		"the-position-of-jerusalem-and-haram-as-shareef-in-islam": {
+			"from": [
+				"Jerusalem And Haram As-Shareef: Their Essential Place In Islam %sep% %sitename%"
+			],
+			"to": "The Position of Jerusalem and Haram as-Shareef in Islam %sep% %sitename%"
+		},
+		"the-dome-of-the-rock": {
+			"from": [
+				"Dome Of The Rock: The Clear History Of Qubbat As-Sakhra %sep% %sitename%"
+			],
+			"to": "The Dome of the Rock (Qubbat as-Sakhra) %sep% %sitename%"
+		},
+		"confusion-masjid-al-aqsa-qubbat-as-sakhra": {
+			"from": [
+				"Masjid Al-Aqsa: The Clear Difference From The Dome Of The Rock %sep% %sitename%"
+			],
+			"to": "The Confusion Between Masjid al-Aqsa and Qubbat as-Sakhra %sep% %sitename%"
+		},
+		"myths-facts-about-the-banu-qurayzah": {
+			"from": [
+				"Banu Qurayzah: The Honest Facts Behind The Myths %sep% %sitename%"
+			],
+			"to": "Myths and Facts About the Banu Qurayzah %sep% %sitename%"
+		},
+		"wood-chopped-down": {
+			"from": [
+				"Christian Missionary Belligerence: A Clear Answer Online %sep% %sitename%"
+			],
+			"to": "Wood Chopped Down %sep% %sitename%"
+		},
+		"son-mother-father-responding-banal-missionary-logic": {
+			"from": [
+				"Son Without A Mother Or Father? A Clear Answer To Banal Missionary Logic %sep% %sitename%"
+			],
+			"to": "Can There Be a Son Without a Mother or Father? %sep% %sitename%"
+		},
+		"divorce-reconciliation-marriage-islam": {
+			"from": [
+				"Reconciliation Before Divorce: The Clear Islamic Path In Marriage %sep% %sitename%"
+			],
+			"to": "Divorce and Reconciliation of Marriage in Islam %sep% %sitename%"
+		},
+		"the-bible-and-its-divorce-contradiction": {
+			"from": [
+				"Divorce Contradiction In The Bible: An Honest Look %sep% %sitename%"
+			],
+			"to": "The Bible and Its Divorce Contradiction %sep% %sitename%"
+		},
+		"musiun-expanding": {
+			"from": [
+				"Musi'un In Qur'an 51:47: A Clear Linguistic Rebuttal %sep% %sitename%"
+			],
+			"to": "What Does Mūsiʿūn Mean in Qur’an 51:47? %sep% %sitename%"
+		},
+		"sources-of-the-quran-question-for-the-critics": {
+			"from": [
+				"Sources Of The Qur'an: An Honest Question For The Critics %sep% %sitename%"
+			],
+			"to": "Sources of the Qur'an: Question for the Critics %sep% %sitename%"
+		},
+		"ahadun": {
+			"from": [
+				"Ahad: The Missionary's Folly On Qur'an 112:1 Exposed %sep% %sitename%"
+			],
+			"to": "Aḥad in Sura al-Ikhlāṣ: Is the Word Misused? %sep% %sitename%"
+		},
+		"splitting-hairs-jochen-katz": {
+			"from": [
+				"Jochen Katz: Splitting Hairs, An Honest Reply %sep% %sitename%"
+			],
+			"to": "Splitting Hairs, the \"Jochen Katz\" Way %sep% %sitename%"
+		},
+		"answering-islam-preaching-what-they-do-not-practise": {
+			"from": [
+				"Answering Islam: Preaching What They Do Not Practise? The Honest Truth %sep% %sitename%"
+			],
+			"to": "Answering Islam: Preaching What They Do Not Practise? %sep% %sitename%"
+		},
+		"was-the-ottomon-caliphate-responsible-for-the-armenian-genocide": {
+			"from": [
+				"Armenian Genocide: Was The Ottoman Caliphate Responsible? The Truth %sep% %sitename%"
+			],
+			"to": "Was the Ottoman Caliphate Behind the \"Armenian Genocide\"? %sep% %sitename%"
+		},
+		"luke-as-a-historian": {
+			"from": [
+				"Luke As A Historian: An Honest Test Of His Reliability %sep% %sitename%"
+			],
+			"to": "On the Reliability of Luke as a Historian %sep% %sitename%"
+		},
+		"whaling-a-taqiyyah": {
+			"from": [
+				"Taqiyyah: The Truth About A Whaling Of A Myth %sep% %sitename%"
+			],
+			"to": "Whaling a Taqiya %sep% %sitename%"
+		},
+		"christian-multi-problem": {
+			"from": [
+				"Textual Criticism: Resolving The Christian I-Know-Nothing Problem %sep% %sitename%"
+			],
+			"to": "When, Who and How Was the Bible Changed? %sep% %sitename%"
+		},
+		"a-vision-of-the-future": {
+			"from": [
+				"Vision Of The Future: An Honest Reflection %sep% %sitename%"
+			],
+			"to": "A Vision of the Future Without.... %sep% %sitename%"
+		},
+		"to-do-good-works-or-saved-by-the-blood-of-christ": {
+			"from": [
+				"Good Works Or Saved By The Blood Of Christ? An Honest Answer %sep% %sitename%"
+			],
+			"to": "To Do Good Works or Saved by the Blood of Christ? %sep% %sitename%"
+		},
+		"an-islamic-response-to-pope-benedict-xvi": {
+			"from": [
+				"Pope Benedict XVI: A Clear Islamic Response To Regensburg %sep% %sitename%"
+			],
+			"to": "An Islamic Response to Pope Benedict XVI %sep% %sitename%"
+		},
+		"islam-require-witnesses-rape": {
+			"from": [
+				"Four Witnesses For Rape? The Truth About Islamic Law %sep% %sitename%"
+			],
+			"to": "Does Islam Require Four Witnesses for Rape? %sep% %sitename%"
+		},
+		"zionism": {
+			"from": [
+				"Zionism Exposed: 12 Critical Facts On Its Ideology And Origins %sep% %sitename%"
+			],
+			"to": "Zionism Exposed %sep% %sitename%"
+		},
+		"pagan-origins-of-christmas": {
+			"from": [
+				"Pagan Origins Of Christmas: The Honest History Discovered %sep% %sitename%"
+			],
+			"to": "Discovering the Pagan Origins of Christmas %sep% %sitename%"
+		},
+		"straight-path": {
+			"from": [
+				"Straight Path: Sura Al-Fatihah And The Missionary's Claim, A Clear Answer %sep% %sitename%"
+			],
+			"to": "Surah al-Fātiḥah and the \"Straight Path\" %sep% %sitename%"
+		},
+		"tony-blair-islam-the-standard-bearer-of-tolerance": {
+			"from": [
+				"Tony Blair: Islam The Standard-Bearer Of Tolerance, In His Own Remarkable Words %sep% %sitename%"
+			],
+			"to": "Tony Blair: Islam the Standard-Bearer of Tolerance %sep% %sitename%"
+		},
+		"response-to-is-the-quran-corrupted-biblical-characters-in-the-quran": {
+			"from": [
+				"Biblical Characters In The Qur'an: A Clear Video Response %sep% %sitename%"
+			],
+			"to": "Biblical Characters in the Qur'an: Is the Qur'an Corrupted? %sep% %sitename%"
+		},
+		"response-to-jay-smith-biblical-characters-in-the-quran": {
+			"from": [
+				"Jay Smith: Biblical Characters In The Qur'an, A Clear Response %sep% %sitename%"
+			],
+			"to": "Biblical Characters in the Qur'an (Video Series) %sep% %sitename%"
+		},
+		"does-god-change-his-mind": {
+			"from": [
+				"Does God Change His Mind? Ibn Hazm On Exodus 32-33, A Clear Critique %sep% %sitename%"
+			],
+			"to": "Does God Change His Mind? Ibn Ḥazm on Exodus 32–33 %sep% %sitename%"
+		},
+		"sister-of-abraham": {
+			"from": [
+				"Sister Of Abraham: Was Sarah Truly His Sister? Honest Answer %sep% %sitename%"
+			],
+			"to": "Was Sarah the Sister of Abraham? Ibn Hazm on Genesis 20:12 %sep% %sitename%"
+		},
+		"contradictions-jesus-alleged-trials-death-resurrection": {
+			"from": [
+				"Contradictions In Jesus' Trials, Death And Resurrection: An Honest Look %sep% %sitename%"
+			],
+			"to": "Contradictions on Jesus' Trials, Death and Resurrection %sep% %sitename%"
+		},
+		"the-pagan-christianity": {
+			"from": [
+				"Pagan Christ: The Honest Case For Christianity's Pagan Roots %sep% %sitename%"
+			],
+			"to": "The Pagan Christ(ianity) %sep% %sitename%"
+		},
+		"consensus-homosexuality-illiteracy-christian-polemicists": {
+			"from": [
+				"Homosexuality: The Clear Consensus And Christian Polemicists %sep% %sitename%"
+			],
+			"to": "The Consensus of the Scholars on Homosexuality %sep% %sitename%"
+		},
+		"learning-christianity-minutes": {
+			"from": [
+				"Learning Christianity In Five Minutes: A Clear Video %sep% %sitename%"
+			],
+			"to": "Learning Christianity in Five Minutes %sep% %sitename%"
+		},
+		"call-of-the-first-disciples": {
+			"from": [
+				"First Disciples: The Gospels' Clear Contradiction On Their Call %sep% %sitename%"
+			],
+			"to": "The Gospels on the Call of the First Disciples %sep% %sitename%"
+		},
+		"state-of-flux": {
+			"from": [
+				"Early Christianity In A State Of Flux: A Clear Look At Contested Doctrines %sep% %sitename%"
+			],
+			"to": "State of Flux: Contested Doctrines in Early Christianity %sep% %sitename%"
+		},
+		"arabic-bible-calligraphy-expression-of-art-or-evidence-for-deception": {
+			"from": [
+				"Arabic Bible Calligraphy: 3 Hidden Signs It Was Made To Mislead %sep% %sitename%"
+			],
+			"to": "Arabic Bible \"Calligraphy\" %sep% %sitename%"
+		},
+		"al-siratul-mustaqiim-missionary-book-deception": {
+			"from": [
+				"Al Siratul Mustaqiim Exposed: 5 Qur'an Verses A Missionary Tract Cut Short %sep% %sitename%"
+			],
+			"to": "Al Siratul Mustaqiim: The Missionary Book of Deception %sep% %sitename%"
+		},
+		"original-sin": {
+			"from": [
+				"Original Sin Or Original Forgiveness? The Truth In 5 Scriptures %sep% %sitename%"
+			],
+			"to": "Original Sin or Original Forgiveness %sep% %sitename%"
+		},
+		"death-of-muhammad": {
+			"from": [
+				"Death Of Muhammad: Why The Poison Argument Fails %sep% %sitename%"
+			],
+			"to": "The Death of Muhammad (P) %sep% %sitename%"
+		},
+		"quran-abraham-and-the-idols": {
+			"from": [
+				"Abraham and the Idols: Did the Qur'an Borrow It? %sep% %sitename%"
+			],
+			"to": "Did the Qur'an Copy the Story of Abraham and the Idols? %sep% %sitename%"
+		},
+		"before-you-convert-to-islam-list-answered": {
+			"from": [
+				"Before You Convert to Islam: A Viral List Answered %sep% %sitename%"
+			],
+			"to": "“Before You Convert to Islam” %sep% %sitename%"
+		},
+		"is-the-comforter-the-holy-spirit": {
+			"from": [
+				"The Paraclete in John %sep% %sitename%"
+			],
+			"to": "Is the Comforter the Holy Spirit? %sep% %sitename%"
+		},
+		"the-creed-of-islam": {
+			"from": [
+				"Shahadah and the Nicene Creed %sep% %sitename%"
+			],
+			"to": "The Creed of Islam: The Shahadah and the Creed of Nicaea %sep% %sitename%"
+		},
+		"the-cross-and-ancient-paganism": {
+			"from": [
+				"Pagan Origins of the Cross %sep% %sitename%"
+			],
+			"to": "The Cross and Ancient Paganism: The Sign Before Christianity %sep% %sitename%"
+		},
+		"can-god-die": {
+			"from": [
+				"Can God Die? The Bible, the Cross and the Qur'an %sep% %sitename%"
+			],
+			"to": "Can God Die? %sep% %sitename%"
+		},
+		"paul-meat-sacrificed-to-idols": {
+			"from": [
+				"Meat Sacrificed to Idols: Paul Against Jesus and Acts 15 %sep% %sitename%"
+			],
+			"to": "Paul, Jesus and Meat Sacrificed to Idols %sep% %sitename%"
+		},
+		"haman-in-the-quran": {
+			"from": [
+				"Haman in the Qur'an: Answering the Anachronism Charge %sep% %sitename%"
+			],
+			"to": "Haman in the Qur'an: A Persian Courtier in Pharaoh's Egypt? %sep% %sitename%"
+		},
+		"abraham-and-the-fatherhood-of-god": {
+			"from": [
+				"The Fatherhood of God: Did Abraham Call God Father? %sep% %sitename%"
+			],
+			"to": "Did Abraham Call God \"Father\"? %sep% %sitename%"
+		},
+		"deuteronomy-22-28-29": {
+			"from": [
+				"Deuteronomy 22:28-29: Rape, Marriage and the Bible %sep% %sitename%"
+			],
+			"to": "Deuteronomy 22:28-29: Must a Raped Virgin Marry Her Rapist? %sep% %sitename%"
+		},
+		"deuteronomy-21-10-14": {
+			"from": [
+				"Deuteronomy 21:10-14: The Captive Woman Law Explained %sep% %sitename%"
+			],
+			"to": "Deuteronomy 21:10-14: Was the Captive Bride Law Humane? %sep% %sitename%"
+		},
+		"disparaging-depictions-of-the-prophets-in-the-bible": {
+			"from": [
+				"Prophets in the Bible and Qur'an %sep% %sitename%"
+			],
+			"to": "How the Bible Depicts the Prophets of God (P) %sep% %sitename%"
+		},
+		"al-faruqi-christian-ethics": {
+			"from": [
+				"al Faruqi on Christian Ethics: Jesus vs Original Sin %sep% %sitename%"
+			],
+			"to": "Al Faruqi on Christian Ethics %sep% %sitename%"
+		},
+		"mariyah-al-qibtiyyah": {
+			"from": [
+				"Mariyah al-Qibtiyyah: Wife or Concubine of the Prophet? %sep% %sitename%"
+			],
+			"to": "Mariyah al-Qibtiyyah %sep% %sitename%"
+		},
+		"muslims-not-leaving-islam-pew-2026": {
+			"from": [
+				"Are Muslims Leaving Islam? What Pew's 2026 Data Show %sep% %sitename%"
+			],
+			"to": "Muslims Are Not Leaving Islam %sep% %sitename%"
+		},
+		"miracles-of-the-prophet-muhammad-al-nawawi": {
+			"from": [
+				"Miracles of the Prophet Muhammad %sep% %sitename%"
+			],
+			"to": "The Prophet Muhammad's Miracles %sep% %sitename%"
+		},
+		"reply-to-shamoun-paul-of-tarsus": {
+			"from": [
+				"Paul in Islam: Reply to Shamoun %sep% %sitename%"
+			],
+			"to": "Paul of Tarsus: A Reader's Reply to Sam Shamoun %sep% %sitename%"
+		},
+		"preserved-authenticity-of-the-quran": {
+			"from": [
+				"Preservation of the Qur'an: How the Text Was Kept %sep% %sitename%"
+			],
+			"to": "The Preserved Authenticity of the Qur'an %sep% %sitename%"
+		}
+	}
+}

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.78
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 61 sets the search titles, the gospel/Gospel change in guest articles, the "Whaling a Taqiya" update and the new page addresses. Check that the footer links (About, Contact, Privacy Policy, Sitemap, Links) open their pages. Clear any page cache.
+
 ## Upgrading to 3.0.77
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 60 restores the last damaged articles. Clear any page cache.

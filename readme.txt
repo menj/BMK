@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.77
+Stable tag: 3.0.78
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.78 =
+Search titles follow the article titles; gospel and Gospel in every article; al-Bukhārī quoted from his own text in "Whaling a Taqiya"; page addresses of 30 to 60 characters. Site Setup version 61.
 
 = 3.0.77 =
 The repair of damaged characters is complete: 64 more articles restored. Site Setup version 60.
@@ -406,6 +409,13 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.78 =
+* Changed: the 138 articles with their own Rank Math search title now use the article title, or its main title where the whole is longer than 60 characters, in place of the earlier keyword titles ("Honest", "Clear", "Powerful" and the like). A search title you edited on the site is kept and listed.
+* Changed: the gospel/Gospel rule now covers guest authors' articles too (248 places): lowercase for the four gospels and other gospel texts, capital only for the Gospel given to Jesus. Quotations and book titles are untouched.
+* Changed: "Whaling a Taqiya" quotes al-Bukhārī's own text, from the Sulṭāniyyah edition: the opening of Kitāb al-Ikrāh, where he calls the concession of Qur'an 3:28 taqiyyah and records al-Ḥasan's saying; and the chapter heading in Kitāb al-Adab with Abū al-Dardāʾ's saying, which al-Bukhārī gives with his weaker form "it is mentioned from". Hadith 6131, which follows that heading, is quoted in full.
+* Changed: "The Prophet Muhammad's Miracles" writes ibn throughout (Sa`d ibn Abī Waqqās, `Umar ibn al-Khattāb and the rest); bint is unchanged.
+* Changed: the nine site pages with short addresses (About, Contact, Privacy Policy, Sitemap, Links, Contribute and Donate and the two reader guides) now have addresses of 30 to 60 characters. Old addresses redirect, and the theme finds each page under its new address.
 
 = 3.0.77 =
 * Fixed: the last 64 articles with damaged characters are restored, which completes the repair across the archive. Damaged names and terms are restored (Abū Lahab, Sa'īd ibn Abī 'Urubah, al-Shawkānī, Ibn Qutaybah, the 'ayn in 'Urwah, 'Uthmān and 'Umar). The Arabic, Aramaic, German and French are rebuilt where whole letters had gone: Qur'an 27:18–19 in "Talking Ants", Daniel 7:11, the letter names in Grohmann's papyrus study, Nöldeke and Fleischer. Dashes, quotation marks and ranges are put back (45–55, 1857–1936), and the logic symbols in "On the Qur'an, Logic and the FTMecca" (→ and ≡). The question marks that remain in the archive are real questions.
