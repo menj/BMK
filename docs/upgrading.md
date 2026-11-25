@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.81
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 64 publishes the Documents page. A site whose footer menu was built earlier does not gain the link by itself: add the page under Appearance, Menus, or run "Run again". Clear any page cache.
+
 ## Upgrading to 3.0.80
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 63 adds the lexicon sections, the new titles, the update notes and the renamed PDFs. Clear any page cache.

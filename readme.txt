@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.80
+Stable tag: 3.0.81
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.81 =
+A Documents page lists every PDF file on the site. Site Setup version 64.
 
 = 3.0.80 =
 Seven more articles quote the classical Arabic dictionaries; new titles for four; dated update notes; the PDF files renamed with descriptive names. Site Setup version 63.
@@ -415,6 +418,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.81 =
+* Added: a Documents page, an index of the site's five PDF files with each one's author, length, size and a link to its article, built by the new [bismika_documents] shortcode from inc/data/documents.json. It is linked in the footer after the Sitemap. A file is listed only when it is in uploads.
 
 = 3.0.80 =
 * Changed: seven more articles gain a section that quotes the classical Arabic dictionaries in full, footnoted to Hawramani's Arabic Lexicon: fiṭrah, "cutting" the prayer (al-Nawawī and al-Ṭībī through al-Fattinī), al-Raḥmān and rummān, Malik, the name Allāh, hilāl, and tuqāt and taqiyyah in "Whaling a Taqiya".

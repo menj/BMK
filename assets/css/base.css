@@ -847,3 +847,11 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 		transform: none;
 	}
 }
+
+/* 3.0.81: the Documents page (inc/helpers.php, [bismika_documents]). */
+.bismika-documents { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 14px; }
+.bismika-documents__item { padding: 16px 20px; border-radius: var(--bm-r-card); background: var(--bm-surface); }
+.bismika-documents__title { font-weight: 600; font-size: 1.1em; }
+.bismika-documents__about, .bismika-documents__meta { margin: 6px 0 0; }
+.bismika-documents__meta { font-size: .9em; opacity: .8; }
+.bismika-documents__read { margin-left: .5em; }

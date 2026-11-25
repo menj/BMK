@@ -277,3 +277,29 @@ function bismika_document_renames() {
 	}
 	return $map;
 }
+
+/**
+ * 3.0.81: the [bismika_documents] list of the site's PDF files, from
+ * inc/data/documents.json. Each file is listed only if it is in uploads.
+ */
+function bismika_documents_render() {
+	$file = BISMIKA_DIR . '/inc/data/documents.json';
+	$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$list = isset( $data['list'] ) && is_array( $data['list'] ) ? $data['list'] : array();
+	$dir  = wp_get_upload_dir();
+	$out  = '';
+	foreach ( $list as $d ) {
+		$path = trailingslashit( $dir['basedir'] ) . $d['file'];
+		if ( ! file_exists( $path ) ) {
+			continue;
+		}
+		$meta = array_filter( array( (string) $d['by'], ! empty( $d['pages'] ) ? sprintf( _n( '%d page', '%d pages', (int) $d['pages'], 'bismika' ), (int) $d['pages'] ) : '', 'PDF, ' . size_format( (int) filesize( $path ), 0 ) ) );
+		$post = ! empty( $d['article'] ) ? bismika_post_by_slug( (string) $d['article'] ) : null;
+		$read = $post && 'publish' === $post->post_status ? ' <a class="bismika-documents__read" href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html__( 'Read the article', 'bismika' ) . '</a>' : '';
+		$out .= '<li class="bismika-documents__item"><a class="bismika-documents__title" href="' . esc_url( trailingslashit( $dir['baseurl'] ) . $d['file'] ) . '" download>' . esc_html( $d['title'] ) . '</a>'
+			. '<p class="bismika-documents__about">' . esc_html( $d['about'] ) . '</p>'
+			. '<p class="bismika-documents__meta">' . esc_html( implode( ' · ', $meta ) ) . $read . '</p></li>';
+	}
+	return '' === $out ? '' : '<ul class="bismika-documents">' . $out . '</ul>';
+}
+add_shortcode( 'bismika_documents', 'bismika_documents_render' );

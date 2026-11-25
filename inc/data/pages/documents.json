@@ -1,0 +1,6 @@
+{
+	"slug": "pdf-documents-and-downloads-from-bismika-allahuma",
+	"title": "Documents",
+	"excerpt": "The PDF files published on Bismika Allahuma, each with its author, length and size, and a link to the article it belongs to.",
+	"content": "<!-- wp:paragraph -->\n<p>These are the PDF files published on Bismika Allahuma. Each opens or downloads as it stands; where a file belongs to an article, a link takes you there.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:shortcode -->\n[bismika_documents]\n<!-- /wp:shortcode -->"
+}
