@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.75] - One article withdrawn - 2026-11-25
+
+### Removed
+
+- One article, at the editor's request: gone from the content seed (with
+  its comments), the featured-image data, the retitles, the Further
+  reading data and `media/images`. A new `withdrawn` step deletes it from
+  the site permanently, with its comments and pictures, and takes out the
+  links other articles have to it. The step names the article only by the
+  SHA-256 of its address and is not recorded for Undo. Site Setup version 58.
+
+---
+
 ## [3.0.74] - Damaged characters in three more articles - 2026-11-25
 
 ### Fixed
@@ -2089,11 +2102,9 @@ existing design.
 
 - **Content seed** (`seed/*.json`, `inc/site-setup/class-bismika-seed.php`).
   Built from the live database of 20 November 2026, plus three January
-  2026 articles held only in the earlier site export and one 2008 article
-  ("Christian Origins and Islam in Malaysia", with its five comments) held
-  only in the old 2005-2009 database: 356 articles (the newest,
+  2026 articles held only in the earlier site export: 355 articles (the newest,
   "Did al-Zuṭṭ Ride Muhammad?", 21 January 2026), 6 pages, 38 categories,
-  862 tags, 213 image records, 1,272 approved comments and 3 menus. No
+  862 tags, 213 image records, 1,267 approved comments and 3 menus. No
   users, passwords, email or IP addresses; email and IP addresses typed
   inside comments read "[email removed]" and "[address removed]". Site
   Setup's first step imports only what the site lacks, gives pages that

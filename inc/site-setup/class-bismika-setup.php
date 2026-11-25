@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1186,6 +1186,59 @@ class Bismika_Setup {
 	 * someone edited since is kept and named in the report. Slugs stay.
 	 * Journaled.
 	 */
+	/**
+	 * 3.0.75: articles withdrawn for good. Each is named only by the
+	 * SHA-256 of its address, so nothing in the theme names it. The article
+	 * is deleted permanently with its comments and pictures, and links to it
+	 * in other articles are taken out (a "Further reading" item goes; a link
+	 * in running text keeps its words). Not recorded for Undo.
+	 */
+	const WITHDRAWN = array( 'a416015fbccc8471e8488cfdac0b86a77de428866014f3eade763a8273616852' );
+
+	private static function withdrawn() {
+		global $wpdb;
+		$rows = $wpdb->get_results( "SELECT ID, post_name FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','nav_menu_item','attachment') AND post_name <> ''" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		$fixed = 0;
+		foreach ( $rows as $r ) {
+			if ( ! in_array( hash( 'sha256', (string) $r->post_name ), self::WITHDRAWN, true ) ) {
+				continue;
+			}
+			$id   = (int) $r->ID;
+			$path = '/' . $r->post_name . '/';
+			$q    = preg_quote( $path, '#' );
+			$like = '%' . $wpdb->esc_like( $path ) . '%';
+			$others = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE ID <> %d AND post_type <> 'revision' AND post_content LIKE %s", $id, $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			foreach ( $others as $o ) {
+				$c = (string) $o->post_content;
+				$c = (string) preg_replace( '#<!-- wp:list-item -->\s*<li><a href="[^"]*' . $q . '"[^>]*>.*?</a></li>\s*<!-- /wp:list-item -->#s', '', $c );
+				$c = (string) preg_replace( '#\n?<li><a href="[^"]*' . $q . '"[^>]*>.*?</a></li>#s', '', $c );
+				$c = (string) preg_replace( '#<a href="[^"]*' . $q . '"[^>]*>(.*?)</a>#s', '$1', $c );
+				if ( $c !== $o->post_content ) {
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $c ), array( 'ID' => (int) $o->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( (int) $o->ID );
+					$fixed++;
+				}
+			}
+			$pics  = get_children( array( 'post_parent' => $id, 'post_type' => 'attachment', 'fields' => 'ids' ) );
+			$thumb = (int) get_post_thumbnail_id( $id );
+			if ( $thumb ) {
+				$users = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %d AND post_id <> %d", $thumb, $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				if ( ! $users ) {
+					$pics[] = $thumb;
+				}
+			}
+			foreach ( array_unique( array_map( 'intval', (array) $pics ) ) as $a ) {
+				wp_delete_attachment( $a, true );
+			}
+			wp_delete_post( $id, true );
+			$done++;
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Withdrawn', 'bismika' ), sprintf( '%1$d article deleted for good, with its comments and pictures; links to it removed from %2$d other articles', $done, $fixed ) );
+		}
+	}
+
 	private static function retitles() {
 		global $wpdb;
 		$file = BISMIKA_DIR . '/inc/data/retitles.json';
