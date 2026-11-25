@@ -1,0 +1,10 @@
+{
+	"label": "3.0.80: PDF files under descriptive names (old name => new name)",
+	"renamed": {
+		"WhoIsJesus.pdf": "who-is-jesus-did-he-die-for-the-sins-of-mankind.pdf",
+		"harvard_referencing.pdf": "harvard-referencing-guide-for-article-submissions.pdf",
+		"luxenberg_review.pdf": "simon-hopkins-review-of-luxenberg-syro-aramaic-reading.pdf",
+		"mawlawi.pdf": "fatwa-faisal-al-mawlawi-on-donations-to-islamic-websites.pdf",
+		"racism_and_slavery.pdf": "racism-and-slavery-in-the-bible-omar-dunlap.pdf"
+	}
+}

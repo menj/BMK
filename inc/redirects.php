@@ -110,6 +110,13 @@ function bismika_redirect_rules() {
 		}
 	}
 
+	/* 3.0.80: PDFs renamed to descriptive names. */
+	if ( function_exists( 'bismika_document_renames' ) ) {
+		foreach ( bismika_document_renames() as $from => $to ) {
+			$add( 'documents:' . $from, array( array( 'wp-content/uploads/' . $from, 'exact' ) ), '/wp-content/uploads/' . $to );
+		}
+	}
+
 	/* Pages that older articles link to under an earlier address. */
 	$about = bismika_page_by_slug( 'about-bismikaallahuma' );
 	if ( $about && 'publish' === $about->post_status && ! get_page_by_path( 'about' ) ) {

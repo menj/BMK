@@ -262,3 +262,18 @@ function bismika_page_by_slug( $path ) {
 	}
 	return bismika_post_by_slug( (string) $path, 'page' );
 }
+
+/**
+ * 3.0.80: PDF files renamed to descriptive names, old name => new name.
+ *
+ * @return array
+ */
+function bismika_document_renames() {
+	static $map = null;
+	if ( null === $map ) {
+		$file = BISMIKA_DIR . '/inc/data/documents.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$map  = isset( $data['renamed'] ) && is_array( $data['renamed'] ) ? $data['renamed'] : array();
+	}
+	return $map;
+}
