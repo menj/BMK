@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.77] - Damaged characters: the repair completed - 2026-11-25
+
+### Fixed
+
+- 607 exact replacements in `inc/data/link-wording.json` restore 65
+  articles, which finishes the repair begun in 3.0.69. Word damage is
+  mapped by hand, article by article, from the text each passage quotes
+  where the damage had taken whole letters (Qur'an 27:18–19, Daniel 7:11,
+  Grohmann's letter names, Nöldeke's and Fleischer's German, Massignon's
+  French). Dashes, quotation marks and apostrophes are restored by the
+  same rules as before. A scan of the whole archive afterwards finds no
+  damaged word; every "?" left is a question mark. Site Setup version 60.
+
+---
+
 ## [3.0.76] - Article addresses of 30 to 60 characters - 2026-11-25
 
 ### Changed

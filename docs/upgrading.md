@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.77
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 60 restores the last damaged articles. Clear any page cache.
+
 ## Upgrading to 3.0.76
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 59 changes 169 article addresses. The old addresses redirect to the new ones. If you have shared links or a search console sitemap, nothing needs doing; resubmitting the sitemap speeds up the change in search results. Clear any page cache.
