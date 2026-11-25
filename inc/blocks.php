@@ -247,6 +247,7 @@ function bismika_nav_definitions() {
 			array( 'For Muslims', 'page', 'for-muslims' ),
 			array( 'Privacy Policy', 'page', 'privacy-policy' ),
 			array( 'Sitemap', 'page', 'sitemap' ),
+			array( 'Documents', 'page', 'pdf-documents-and-downloads-from-bismika-allahuma' ),
 			array( 'Glossary', 'glossary', '' ),
 			array( 'Links', 'page', 'external-links' ),
 			array( 'Contact Us', 'page', 'contact' ),

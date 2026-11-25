@@ -1,10 +1,52 @@
 {
-	"label": "3.0.80: PDF files under descriptive names (old name => new name)",
+	"label": "3.0.81: PDF files under descriptive names (old name => new name) and the Documents page list",
 	"renamed": {
 		"WhoIsJesus.pdf": "who-is-jesus-did-he-die-for-the-sins-of-mankind.pdf",
 		"harvard_referencing.pdf": "harvard-referencing-guide-for-article-submissions.pdf",
 		"luxenberg_review.pdf": "simon-hopkins-review-of-luxenberg-syro-aramaic-reading.pdf",
 		"mawlawi.pdf": "fatwa-faisal-al-mawlawi-on-donations-to-islamic-websites.pdf",
 		"racism_and_slavery.pdf": "racism-and-slavery-in-the-bible-omar-dunlap.pdf"
-	}
+	},
+	"list": [
+		{
+			"file": "who-is-jesus-did-he-die-for-the-sins-of-mankind.pdf",
+			"title": "Who Is Jesus: Did He \"Die\" for the Sins of Mankind?",
+			"by": "Bismika Allahuma",
+			"about": "A two-page summary of the Trinity, the crucifixion and atonement, set against what the Bible itself says about the nature of God.",
+			"article": "who-is-jesus-did-he-die-for-the-sins-of-mankind",
+			"pages": 2
+		},
+		{
+			"file": "racism-and-slavery-in-the-bible-omar-dunlap.pdf",
+			"title": "Racism and Slavery in the Bible",
+			"by": "Omar Dunlap",
+			"about": "The biblical texts behind Christian Identity theology and the defence of slavery, compared with the Islamic law of manumission.",
+			"article": "racism-and-slavery-in-the-bible",
+			"pages": 16
+		},
+		{
+			"file": "simon-hopkins-review-of-luxenberg-syro-aramaic-reading.pdf",
+			"title": "Simon Hopkins: Review of Luxenberg's \"Die syro-aramäische Lesart des Koran\"",
+			"by": "Simon Hopkins",
+			"about": "A scholarly review of Christoph Luxenberg's book, from the Jerusalem Studies in Arabic and Islam, vol. 28 (2003).",
+			"article": "simon-hopkins-review-christoph-luxenberg-die-syro-aramaiche-lesart-des-koran",
+			"pages": 0
+		},
+		{
+			"file": "fatwa-faisal-al-mawlawi-on-donations-to-islamic-websites.pdf",
+			"title": "The Ruling on Giving Donations to Islamic Websites",
+			"by": "Sheikh Faisal al-Mawlawi",
+			"about": "A fatwa on whether zakat may be given to websites that spread and defend Islam.",
+			"article": "",
+			"pages": 2
+		},
+		{
+			"file": "harvard-referencing-guide-for-article-submissions.pdf",
+			"title": "Harvard Referencing Guide",
+			"by": "Curtin Library & Information Service (2005)",
+			"about": "The author-date system of referencing, for writers who send articles to the site.",
+			"article": "",
+			"pages": 9
+		}
+	]
 }

@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2028,6 +2028,26 @@ class Bismika_Setup {
 	 * already published is left as it is. The page is set as the site's
 	 * policy (Settings, Privacy). Journaled.
 	 */
+	/**
+	 * 3.0.81: the Documents page (inc/data/pages/documents.json), an index of
+	 * the site's PDF files. Created when missing, then left as the editor
+	 * has it. Journaled.
+	 */
+	private static function documents_page() {
+		$file = BISMIKA_DIR . '/inc/data/pages/documents.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['content'] ) || bismika_page_by_slug( (string) $data['slug'] ) ) {
+			return;
+		}
+		$saved = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $data['title'], 'post_name' => $data['slug'], 'post_excerpt' => $data['excerpt'] ?? '', 'post_content' => $data['content'] ) ), true );
+		if ( is_wp_error( $saved ) || ! $saved ) {
+			self::row( 'Pages', __( 'Documents', 'bismika' ), 'Not saved' );
+			return;
+		}
+		self::$journal->created_post( (int) $saved );
+		self::row( 'Pages', __( 'Documents', 'bismika' ), sprintf( 'Published at %s: an index of the PDF files', get_permalink( (int) $saved ) ) );
+	}
+
 	private static function privacy() {
 		$file = BISMIKA_DIR . '/inc/data/pages/privacy-policy.json';
 		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions

@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.81] - A Documents page - 2026-11-25
+
+### Added
+
+- `[bismika_documents]` (`bismika_documents_render()` in `inc/helpers.php`),
+  styled in `assets/css/base.css`, and `inc/data/pages/documents.json`:
+  the Documents page, created by the new `documents_page` step when the
+  site lacks it and left as the editor has it afterwards. Its address is
+  /pdf-documents-and-downloads-from-bismika-allahuma/ (30-60 characters).
+  The footer navigation lists it after the Sitemap. Site Setup version 64.
+
+---
+
 ## [3.0.80] - More lexicon sections; titles; update notes; PDF names - 2026-11-25
 
 ### Changed
