@@ -111,7 +111,7 @@ function bismika_redirect_rules() {
 	}
 
 	/* Pages that older articles link to under an earlier address. */
-	$about = get_page_by_path( 'about-bismikaallahuma' );
+	$about = bismika_page_by_slug( 'about-bismikaallahuma' );
 	if ( $about && 'publish' === $about->post_status && ! get_page_by_path( 'about' ) ) {
 		$add( 'pages:about', array( array( 'about', 'exact' ) ), bismika_redirect_path( get_permalink( $about ) ) );
 	}

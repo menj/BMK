@@ -271,7 +271,7 @@ function bismika_nav_item_attrs( array $item ) {
 		return array( 'label' => $label, 'type' => 'category', 'kind' => 'taxonomy', 'id' => (int) $term->term_id, 'url' => get_term_link( $term ) );
 	}
 	if ( 'page' === $kind ) {
-		$page = get_page_by_path( $target );
+		$page = function_exists( 'bismika_page_by_slug' ) ? bismika_page_by_slug( $target ) : get_page_by_path( $target );
 		if ( ! $page || 'publish' !== $page->post_status ) {
 			if ( 'privacy-policy' === $target && (int) get_option( 'wp_page_for_privacy_policy' ) ) {
 				$page = get_post( (int) get_option( 'wp_page_for_privacy_policy' ) );

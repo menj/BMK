@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 function bismika_author_target() {
 	static $url = null;
 	if ( null === $url ) {
-		$about = get_page_by_path( 'about-bismikaallahuma' );
+		$about = function_exists( 'bismika_page_by_slug' ) ? bismika_page_by_slug( 'about-bismikaallahuma' ) : get_page_by_path( 'about-bismikaallahuma' );
 		$url   = ( $about && 'publish' === $about->post_status ) ? get_permalink( $about ) : home_url( '/' );
 	}
 	return $url;

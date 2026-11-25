@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1239,6 +1239,54 @@ class Bismika_Setup {
 		}
 	}
 
+	/**
+	 * 3.0.78: Rank Math titles follow the article titles
+	 * (inc/data/seo-titles.json: slug => from, to). A title changes only
+	 * while it still reads as one of the earlier titles the theme set;
+	 * one edited on the site is kept and listed.
+	 */
+	private static function seo_titles() {
+		$file = BISMIKA_DIR . '/inc/data/seo-titles.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['titles'] ) || ! is_array( $data['titles'] ) ) {
+			return;
+		}
+		$norm = static function ( $t ) {
+			$t = html_entity_decode( (string) $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( function_exists( 'bismika_honorifics_convert' ) ) {
+				$st = array();
+				$t  = bismika_honorifics_convert( $t, $st );
+			}
+			return trim( (string) preg_replace( '/\s+/u', ' ', $t ) );
+		};
+		$done = 0;
+		$kept = array();
+		foreach ( $data['titles'] as $slug => $r ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post || empty( $r['to'] ) ) {
+				continue;
+			}
+			$now = (string) get_post_meta( $post->ID, 'rank_math_title', true );
+			$to  = $norm( $r['to'] );
+			if ( $norm( $now ) === $to ) {
+				continue;
+			}
+			if ( '' !== $now && ! in_array( $norm( $now ), array_map( $norm, (array) $r['from'] ), true ) ) {
+				$kept[] = $post->post_title;
+				continue;
+			}
+			self::$journal->record_meta( (int) $post->ID, 'rank_math_title' );
+			update_post_meta( (int) $post->ID, 'rank_math_title', wp_slash( $to ) );
+			$done++;
+		}
+		if ( $done ) {
+			self::row( 'Rank Math', __( 'Titles', 'bismika' ), sprintf( '%d search titles now follow the article titles', $done ) );
+		}
+		if ( $kept ) {
+			self::row( 'Rank Math', __( 'Titles', 'bismika' ), sprintf( 'Kept as edited on the site: %s', implode( '; ', $kept ) ) );
+		}
+	}
+
 	private static function retitles() {
 		global $wpdb;
 		$file = BISMIKA_DIR . '/inc/data/retitles.json';
@@ -1960,7 +2008,7 @@ class Bismika_Setup {
 		$id   = (int) get_option( 'wp_page_for_privacy_policy' );
 		$page = $id ? get_post( $id ) : null;
 		if ( ! $page || 'page' !== $page->post_type || 'trash' === $page->post_status ) {
-			$page = get_page_by_path( $data['slug'], OBJECT, 'page' );
+			$page = bismika_page_by_slug( (string) $data['slug'] );
 		}
 		$template = $page && false !== strpos( (string) $page->post_content, 'wp-block-privacy-policy-guide' ) || ( $page && false !== strpos( (string) $page->post_content, 'Suggested text:' ) );
 		if ( $page && 'publish' === $page->post_status && ! $template ) {
@@ -2044,7 +2092,7 @@ class Bismika_Setup {
 	 * Journaled.
 	 */
 	private static function contribute_form() {
-		$page = get_page_by_path( 'contribute-and-donate', OBJECT, 'page' );
+		$page = bismika_page_by_slug( 'contribute-and-donate' );
 		if ( ! $page ) {
 			self::row( 'Pages', __( 'Contribute and Donate', 'bismika' ), 'No page at /contribute-and-donate/: add [contact_form mode="contribute"] where readers should find it' );
 			return;
@@ -2095,11 +2143,13 @@ class Bismika_Setup {
 	private static function contact_pages() {
 		global $wpdb;
 
-		$page = get_page_by_path( 'contact', OBJECT, 'page' );
+		$page = bismika_page_by_slug( 'contact' );
 		if ( $page ) {
 			$old    = (string) $page->post_content;
 			$blocks = false !== strpos( $old, '<!-- wp:' );
-			$say    = '<p>Send your article through the form on the <a href="/contribute-and-donate/#contact-form">Contribute and Donate</a> page, as a PDF, a Word (.docx) file or a Google Docs link.</p>';
+			$cd     = bismika_page_by_slug( 'contribute-and-donate' );
+			$cd     = $cd ? wp_make_link_relative( get_permalink( $cd ) ) : '/contribute-and-donate/';
+			$say    = '<p>Send your article through the form on the <a href="' . esc_url( $cd ) . '#contact-form">Contribute and Donate</a> page, as a PDF, a Word (.docx) file or a Google Docs link.</p>';
 			$say    = $blocks ? "<!-- wp:paragraph -->\n" . $say . "\n<!-- /wp:paragraph -->" : $say;
 			$new    = preg_replace( '~(?:<!-- wp:paragraph[^>]*-->\s*)?<p[^>]*>\s*You may send your submission.*?difficulty in editing\.?\s*</p>(?:\s*<!-- /wp:paragraph -->)?~is', $say, $old, 1 );
 			$new    = str_replace( 'Havard Referencing', 'Harvard Referencing', (string) $new );
@@ -2253,7 +2303,7 @@ class Bismika_Setup {
 		}
 
 		/* The Sitemap page carries Rank Math's shortcode, in place of the older plugin's. */
-		$page = get_page_by_path( 'sitemap', OBJECT, 'page' );
+		$page = bismika_page_by_slug( 'sitemap' );
 		$done = '';
 		if ( $page && false === strpos( (string) $page->post_content, '[rank_math_html_sitemap]' ) ) {
 			$content = preg_replace( '~\[(?:wpseo_html_sitemap|bismika_sitemap|aioseo_html_sitemap)[^\]]*\]~', '[rank_math_html_sitemap]', (string) $page->post_content, -1, $n );
@@ -2571,7 +2621,7 @@ class Bismika_Setup {
 			self::row( 'Pages', __( 'Old page templates', 'bismika' ), sprintf( '%d pages moved to the default page template', $reset ) );
 		}
 
-		$sitemap = get_page_by_path( 'sitemap' );
+		$sitemap = bismika_page_by_slug( 'sitemap' );
 		if ( ! $sitemap || 'publish' !== $sitemap->post_status ) {
 			$id = wp_insert_post( wp_slash( array(
 				'post_type'    => 'page',
@@ -2589,7 +2639,7 @@ class Bismika_Setup {
 
 		$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
 		if ( ! $privacy_id ) {
-			$found = get_page_by_path( 'privacy-policy' );
+			$found = bismika_page_by_slug( 'privacy-policy' );
 			if ( $found ) {
 				self::$journal->record_option( 'wp_page_for_privacy_policy' );
 				update_option( 'wp_page_for_privacy_policy', $found->ID );
@@ -2655,7 +2705,7 @@ class Bismika_Setup {
 			return;
 		}
 		/* After the Sitemap link when there is one, else at the end. */
-		$sitemap = get_page_by_path( 'sitemap' );
+		$sitemap = bismika_page_by_slug( 'sitemap' );
 		$at      = false;
 		if ( preg_match_all( '~<!-- wp:navigation-link (\{.*?\}) /-->~s', $content, $m, PREG_OFFSET_CAPTURE ) ) {
 			foreach ( $m[1] as $i => $attrs ) {

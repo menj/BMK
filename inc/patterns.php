@@ -228,7 +228,7 @@ function bismika_p_no_results( $text ) {
 
 /** Page link by path, or ''. */
 function bismika_page_url( $path ) {
-	$page = get_page_by_path( $path );
+	$page = function_exists( 'bismika_page_by_slug' ) ? bismika_page_by_slug( $path ) : get_page_by_path( $path );
 	return ( $page && 'publish' === $page->post_status ) ? get_permalink( $page ) : '';
 }
 

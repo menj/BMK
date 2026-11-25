@@ -47,7 +47,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
  */
 add_filter( 'get_the_excerpt', static function ( $text, $post = null ) {
 	$post = get_post( $post );
-	if ( ! $post || 'page' !== $post->post_type || ! in_array( $post->post_name, array( 'for-muslims', 'for-christians', 'for-researchers' ), true ) ) {
+	if ( ! $post || 'page' !== $post->post_type || ! in_array( $post->post_name, function_exists( 'bismika_slug_now' ) ? array_merge( array( 'for-muslims', 'for-christians', 'for-researchers' ), array_map( 'bismika_slug_now', array( 'for-muslims', 'for-christians', 'for-researchers', 'contribute-and-donate' ) ) ) : array( 'for-muslims', 'for-christians', 'for-researchers' ), true ) ) {
 		return $text;
 	}
 	$text = preg_replace( '/\s+since\s+(?:19|20)\d{2}(?=[.,;])/', '', (string) $text );

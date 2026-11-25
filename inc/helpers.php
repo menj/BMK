@@ -246,3 +246,19 @@ function bismika_post_by_slug( $slug, $types = 'post' ) {
 	}
 	return null;
 }
+
+/**
+ * 3.0.78: a page by its path as the theme names it, under that path, or
+ * under the slug it has had since a rename (inc/data/slugs.json or
+ * WordPress's old slugs).
+ *
+ * @param string $path Page path, e.g. "contact".
+ * @return WP_Post|null
+ */
+function bismika_page_by_slug( $path ) {
+	$page = get_page_by_path( (string) $path, OBJECT, 'page' );
+	if ( $page || false !== strpos( (string) $path, '/' ) ) {
+		return $page;
+	}
+	return bismika_post_by_slug( (string) $path, 'page' );
+}

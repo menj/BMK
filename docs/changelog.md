@@ -6,6 +6,33 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.78] - Search titles, gospel everywhere, al-Bukhārī's text, page addresses - 2026-11-25
+
+### Added
+
+- `seo_titles` step and `inc/data/seo-titles.json`: Rank Math titles of
+  138 articles follow the article titles (main title where the whole
+  exceeds 60 characters; 14 written by hand). A title changes only while it
+  still reads as one the theme set.
+- `bismika_page_by_slug()`: a page under the path the theme names it or
+  under its renamed slug. Used by the About, Contact, Privacy Policy,
+  Sitemap and Contribute and Donate lookups, the footer navigation, the
+  reader guides and Site Setup's page steps.
+
+### Changed
+
+- Revision batch 15 (whaling-a-taqiyyah, guarded on batch 14's text):
+  al-Bukhārī's Kitāb al-Ikrāh heading and Kitāb al-Adab heading quoted
+  from the Sulṭāniyyah edition on Shamela, with *yudhkaru ʿan* explained,
+  and hadith 6131 in full; 18 footnotes.
+- 248 link-wording entries lowercase "gospel" in guest articles where it
+  means the gospels; 13 make "bin" "ibn" in the-prophet-muhammads-miracles.
+- `inc/data/slugs.json`: nine page renames to 30-60 characters. The
+  start-here rename of the old For Muslims page keeps a page already
+  renamed past it. Site Setup version 61.
+
+---
+
 ## [3.0.77] - Damaged characters: the repair completed - 2026-11-25
 
 ### Fixed
