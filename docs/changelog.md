@@ -6,6 +6,31 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.76] - Article addresses of 30 to 60 characters - 2026-11-25
+
+### Changed
+
+- `inc/data/slugs.json`: 169 renames bring every published article's slug
+  within 30-60 characters (168 were shorter, one longer). An earlier rename
+  is pointed straight at the new slug, and the intermediate slug is renamed
+  too, so a site at either stage arrives at the same address. WordPress
+  keeps each old slug in `_wp_old_slug`, so old links redirect.
+- The `slugs` step also renames video posts. Links to the renamed
+  addresses inside the theme's data (link wording, revision batches and
+  article files) now use the new slugs. Revision guard phrases are left as
+  they were, since they are checked before the renames run.
+
+### Fixed
+
+- `bismika_slug_now()` follows a chain of renames, and
+  `bismika_post_by_slug()` also looks up WordPress's old slugs and takes a
+  post type. The revisions, Rank Math, featured, articles and starter-tag
+  lookups use it, so an article renamed since the archive is still found,
+  and the articles step never inserts a second copy of a renamed article.
+  Site Setup version 59.
+
+---
+
 ## [3.0.75] - One article withdrawn - 2026-11-25
 
 ### Removed
