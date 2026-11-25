@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.74
+Stable tag: 3.0.75
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.75 =
+One article withdrawn and deleted for good. Site Setup version 58.
 
 = 3.0.74 =
 Three more articles cleared of damaged characters, including the Arabic transliterations of "The Furqan & the Warner". Site Setup version 57.
@@ -397,6 +400,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.75 =
+* Removed: one article, deleted permanently with its comments and its picture, at the editor's request. Links to it in other articles are taken out. Site Setup does not record this for Undo.
 
 = 3.0.74 =
 * Fixed: every damaged character in "The Orientalists and the Hanifs" (Ismā'īl, Ibrāhīm, 'Īsā, Dāwūd, hunafā', āyah and the dashes), "The Qur'anic Etymologies of 'Nazarene' and 'Gospel'" ('Īsā, 60 times) and "The Furqan & the Warner". In the last, the damage had swallowed whole letters, so the transliterations are rebuilt from the texts they quote: Qur'an 25:1, 8:29, 76:7 and 67:17, Sunan Abī Dāwūd 3290 and al-Bukhārī's Kitāb ar-Riqāq.

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.75
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 58 deletes the withdrawn article for good. This cannot be undone from Site Setup. Clear any page cache.
+
 ## Upgrading to 3.0.74
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 57 repairs three more articles. Clear any page cache.
