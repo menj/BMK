@@ -232,3 +232,13 @@
 	.bismika-rail { display: none !important; }
 	.bismika-reading > .bismika-prose { max-width: none; }
 }
+
+/* 3.0.82: level, views, references, video reply, verses and critics (inc/article-meta.php). */
+.bismika-metafacts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.bismika-badge { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--bm-border); background: var(--bm-surface); color: var(--bm-text); font: 600 .78rem/1.5 var(--bm-sans); text-decoration: none; }
+a.bismika-badge:hover, a.bismika-badge:focus-visible { border-color: currentColor; }
+.bismika-badge--video { background: var(--bm-text); color: #fff; border-color: var(--bm-text); }
+.bismika-metapills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; }
+.bismika-metapills__label { font: 700 .66rem/1 var(--bm-sans); letter-spacing: .12em; text-transform: uppercase; opacity: .65; margin-right: 4px; }
+.bismika-pill-soft { padding: 1px 9px; border-radius: 999px; background: var(--bm-surface); color: var(--bm-text); font: 400 .8rem/1.6 var(--bm-sans); text-decoration: none; opacity: .85; }
+.bismika-pill-soft:hover, .bismika-pill-soft:focus-visible { opacity: 1; text-decoration: underline; }

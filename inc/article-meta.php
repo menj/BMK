@@ -1,0 +1,246 @@
+<?php
+/**
+ * inc/article-meta.php: extra article metadata (3.0.82).
+ *
+ *  - difficulty_level taxonomy (Introductory, Intermediate, Academic / Technical)
+ *  - scripture_verse and critic_addressed taxonomies
+ *  - video_reply_url and references_count post meta
+ *  - post_views_count, counted from the browser through a REST route, so a
+ *    cached page still counts and bots do not
+ *  - [bismika_meta part="updated|facts|pills"], placed in the article header
+ *
+ * @package Bismika
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Fewer views than this and the counter stays hidden. */
+const BISMIKA_VIEWS_MIN = 100;
+
+/* ---------------------------------------------------------------- Taxonomies */
+
+add_action( 'init', function () {
+	$common = array(
+		'public'            => true,
+		'hierarchical'      => false,
+		'show_in_rest'      => true,
+		'show_admin_column' => true,
+		'show_in_nav_menus' => false,
+	);
+	register_taxonomy( 'difficulty_level', 'post', $common + array(
+		'labels'  => array( 'name' => __( 'Difficulty levels', 'bismika' ), 'singular_name' => __( 'Difficulty level', 'bismika' ) ),
+		'rewrite' => array( 'slug' => 'level' ),
+	) );
+	register_taxonomy( 'scripture_verse', 'post', $common + array(
+		'labels'  => array( 'name' => __( 'Scripture verses', 'bismika' ), 'singular_name' => __( 'Scripture verse', 'bismika' ) ),
+		'rewrite' => array( 'slug' => 'verse' ),
+	) );
+	register_taxonomy( 'critic_addressed', 'post', $common + array(
+		'labels'  => array( 'name' => __( 'Critics addressed', 'bismika' ), 'singular_name' => __( 'Critic addressed', 'bismika' ) ),
+		'rewrite' => array( 'slug' => 'critic' ),
+	) );
+
+	register_post_meta( 'post', 'video_reply_url', array(
+		'type' => 'string', 'single' => true, 'show_in_rest' => true, 'default' => '',
+		'sanitize_callback' => 'esc_url_raw',
+		'auth_callback'     => static function () { return current_user_can( 'edit_posts' ); },
+	) );
+	register_post_meta( 'post', 'references_count', array(
+		'type' => 'integer', 'single' => true, 'show_in_rest' => true, 'default' => 0,
+		'sanitize_callback' => 'absint',
+		'auth_callback'     => static function () { return current_user_can( 'edit_posts' ); },
+	) );
+	register_post_meta( 'post', 'post_views_count', array(
+		'type' => 'integer', 'single' => true, 'show_in_rest' => false, 'default' => 0,
+		'sanitize_callback' => 'absint',
+		'auth_callback'     => static function () { return current_user_can( 'manage_options' ); },
+	) );
+} );
+
+/** The three difficulty terms, created once and never renamed behind the editor's back. */
+add_action( 'init', function () {
+	if ( get_option( 'bismika_difficulty_terms' ) || ! taxonomy_exists( 'difficulty_level' ) ) {
+		return;
+	}
+	foreach ( array( 'Introductory', 'Intermediate', 'Academic / Technical' ) as $name ) {
+		if ( ! term_exists( $name, 'difficulty_level' ) ) {
+			wp_insert_term( $name, 'difficulty_level', array( 'slug' => sanitize_title( 'Academic / Technical' === $name ? 'academic-technical' : $name ) ) );
+		}
+	}
+	update_option( 'bismika_difficulty_terms', 1, false );
+}, 20 );
+
+/** The new archive addresses (/level/, /verse/, /critic/) need the rewrite rules flushed once. */
+add_action( 'init', function () {
+	if ( get_option( 'bismika_meta_rewrite' ) !== BISMIKA_VERSION ) {
+		flush_rewrite_rules( false );
+		update_option( 'bismika_meta_rewrite', BISMIKA_VERSION, false );
+	}
+}, 99 );
+
+/* --------------------------------------------------------------- View counts */
+
+/** Format 1234 as 1.2K, 1500000 as 1.5M. */
+function bismika_format_count( $n ) {
+	$n = (int) $n;
+	if ( $n >= 999950 ) {
+		return rtrim( rtrim( number_format( $n / 1000000, 1 ), '0' ), '.' ) . 'M';
+	}
+	if ( $n >= 1000 ) {
+		return rtrim( rtrim( number_format( $n / 1000, 1 ), '0' ), '.' ) . 'K';
+	}
+	return number_format_i18n( $n );
+}
+
+/** A visitor that identifies itself as a crawler, fetcher or script. */
+function bismika_is_bot_request() {
+	$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- matched, never printed.
+	if ( '' === $ua ) {
+		return true;
+	}
+	return (bool) preg_match( '/bot|crawl|spider|slurp|fetch|scan|monitor|preview|facebookexternalhit|embedly|curl|wget|python|java\/|go-http|headless|lighthouse|pingdom|uptime|archive|httpclient|okhttp|axios|node-fetch/i', $ua );
+}
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'bismika/v1', '/views/(?P<id>\d+)', array(
+		'methods'             => 'POST',
+		'permission_callback' => '__return_true',
+		'args'                => array( 'id' => array( 'sanitize_callback' => 'absint' ) ),
+		'callback'            => static function ( WP_REST_Request $req ) {
+			$id   = (int) $req['id'];
+			$post = get_post( $id );
+			$none = new WP_REST_Response( null, 204 );
+			if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status || post_password_required( $post ) ) {
+				return $none;
+			}
+			if ( bismika_is_bot_request() || current_user_can( 'edit_post', $id ) ) {
+				return $none;
+			}
+			/* One count per visitor per article per six hours. The key is a hash; nothing about the visitor is stored. */
+			$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$ua  = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$key = 'bm_v_' . md5( $id . '|' . $ip . '|' . $ua . '|' . wp_salt() );
+			if ( get_transient( $key ) ) {
+				return $none;
+			}
+			set_transient( $key, 1, 6 * HOUR_IN_SECONDS );
+			global $wpdb;
+			$has = metadata_exists( 'post', $id, 'post_views_count' );
+			if ( $has ) {
+				$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = meta_value + 1 WHERE post_id = %d AND meta_key = 'post_views_count'", $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				wp_cache_delete( $id, 'post_meta' );
+			} else {
+				add_post_meta( $id, 'post_views_count', 1, true );
+			}
+			return $none;
+		},
+	) );
+} );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! is_singular( 'post' ) ) {
+		return;
+	}
+	wp_enqueue_script( 'bismika-views', BISMIKA_URI . '/assets/js/views.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_localize_script( 'bismika-views', 'bismikaViews', array(
+		'url' => esc_url_raw( rest_url( 'bismika/v1/views/' . get_queried_object_id() ) ),
+	) );
+} );
+
+/* -------------------------------------------------------------- References */
+
+/** Number of footnotes or citations in the article, else the references_count field. */
+function bismika_references_count( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return 0;
+	}
+	$c  = (string) $post->post_content;
+	$n  = 0;
+	if ( preg_match_all( '/data-fn="([^"]+)"/', $c, $m ) ) {
+		$n = count( array_unique( $m[1] ) );
+	}
+	$n = max( $n, preg_match_all( '/<footnote\b/i', $c ), preg_match_all( '/\[cite\b/i', $c ) );
+	if ( $n < 1 ) {
+		$n = (int) get_post_meta( $post->ID, 'references_count', true );
+	}
+	return (int) $n;
+}
+
+/** Give the footnotes block the address #footnotes, unless it has one. */
+add_filter( 'render_block_core/footnotes', function ( $html ) {
+	return ( is_string( $html ) && false === strpos( $html, ' id="' ) ) ? preg_replace( '/^<ol\b/', '<ol id="footnotes"', ltrim( $html ), 1 ) : $html;
+} );
+
+/* ---------------------------------------------------------- Header rendering */
+
+function bismika_meta_updated() {
+	$post = get_post();
+	if ( ! $post || (int) get_the_modified_time( 'U', $post ) - (int) get_the_time( 'U', $post ) <= DAY_IN_SECONDS ) {
+		return '';
+	}
+	return '<div class="wp-block-group bismika-metabar__cell"><p class="bismika-metabar__label">' . esc_html__( 'Updated', 'bismika' ) . '</p>'
+		. '<p class="bismika-metabar__value"><time datetime="' . esc_attr( get_the_modified_date( 'c', $post ) ) . '">' . esc_html( get_the_modified_date( '', $post ) ) . '</time></p></div>';
+}
+
+function bismika_meta_facts() {
+	$post = get_post();
+	if ( ! $post ) {
+		return '';
+	}
+	$out   = array();
+	$level = get_the_terms( $post, 'difficulty_level' );
+	if ( $level && ! is_wp_error( $level ) ) {
+		$t = reset( $level );
+		$out[] = '<a class="bismika-badge bismika-badge--level" href="' . esc_url( get_term_link( $t ) ) . '" title="' . esc_attr__( 'More articles at this level', 'bismika' ) . '">' . esc_html( $t->name ) . '</a>';
+	}
+	$views = (int) get_post_meta( $post->ID, 'post_views_count', true );
+	if ( $views >= BISMIKA_VIEWS_MIN ) {
+		/* translators: %s: view count such as 1.2K */
+		$out[] = '<span class="bismika-badge bismika-badge--views">' . esc_html( sprintf( _n( '%s view', '%s views', $views, 'bismika' ), bismika_format_count( $views ) ) ) . '</span>';
+	}
+	$refs = bismika_references_count( $post->ID );
+	if ( $refs > 0 ) {
+		$target = ( false !== strpos( (string) $post->post_content, 'data-fn=' ) || false !== strpos( (string) $post->post_content, 'wp:footnotes' ) ) ? '#footnotes' : '#references';
+		/* translators: %s: number of references */
+		$out[] = '<a class="bismika-badge bismika-badge--refs" href="' . esc_attr( $target ) . '">' . esc_html( sprintf( _n( '[%s] Reference', '[%s] References', $refs, 'bismika' ), number_format_i18n( $refs ) ) ) . '</a>';
+	}
+	$video = (string) get_post_meta( $post->ID, 'video_reply_url', true );
+	if ( '' !== $video ) {
+		$out[] = '<a class="bismika-badge bismika-badge--video" href="' . esc_url( $video ) . '" rel="noopener">' . esc_html__( 'Video Reply', 'bismika' ) . '</a>';
+	}
+	return $out ? '<div class="bismika-metafacts">' . implode( '', $out ) . '</div>' : '';
+}
+
+function bismika_meta_pills() {
+	$post = get_post();
+	if ( ! $post ) {
+		return '';
+	}
+	$out = '';
+	foreach ( array( 'scripture_verse' => __( 'Verses', 'bismika' ), 'critic_addressed' => __( 'Responds to', 'bismika' ) ) as $tax => $label ) {
+		$terms = get_the_terms( $post, $tax );
+		if ( ! $terms || is_wp_error( $terms ) ) {
+			continue;
+		}
+		$pills = '';
+		foreach ( $terms as $t ) {
+			$pills .= '<a class="bismika-pill-soft" href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>';
+		}
+		$out .= '<div class="bismika-metapills"><span class="bismika-metapills__label">' . esc_html( $label ) . '</span>' . $pills . '</div>';
+	}
+	return $out;
+}
+
+add_shortcode( 'bismika_meta', static function ( $atts ) {
+	$part = shortcode_atts( array( 'part' => '' ), $atts )['part'];
+	switch ( $part ) {
+		case 'updated':
+			return bismika_meta_updated();
+		case 'facts':
+			return bismika_meta_facts();
+		case 'pills':
+			return bismika_meta_pills();
+	}
+	return '';
+} );

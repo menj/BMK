@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.81' );
+define( 'BISMIKA_VERSION', '3.0.82' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -55,6 +55,7 @@ require BISMIKA_DIR . '/inc/links.php';             // Internal links always on 
 require BISMIKA_DIR . '/inc/content-fixes.php';     // Older articles: BCE/CE, stored tags, ʿayn backticks, code blocks as quotations (3.0.1).
 require BISMIKA_DIR . '/inc/names.php';            // One spelling for Isma’il Raji al Faruqi, as pages are shown (3.0.5).
 require BISMIKA_DIR . '/inc/article.php';          // Reading column, contents rail, subtitles, share links (3.0.6).
+require BISMIKA_DIR . '/inc/article-meta.php';     // Level, verses, critics, views, references, video reply (3.0.82).
 require BISMIKA_DIR . '/inc/login.php';             // The sign-in screen in the site's dress (3.0.1).
 require BISMIKA_DIR . '/inc/blocks.php';            // Block filters: query extensions, primary term, navigation refs.
 require BISMIKA_DIR . '/inc/block-bindings.php';    // bismika/option binding source.
