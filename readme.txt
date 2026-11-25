@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.76
+Stable tag: 3.0.77
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.77 =
+The repair of damaged characters is complete: 65 more articles restored. Site Setup version 60.
 
 = 3.0.76 =
 Every article address is now 30 to 60 characters long: 169 addresses change, and the old ones keep working. Site Setup version 59.
@@ -403,6 +406,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.77 =
+* Fixed: the last 65 articles with damaged characters are restored, which completes the repair across the archive. Damaged names and terms are restored (Abū Lahab, Sa'īd ibn Abī 'Urubah, al-Shawkānī, Ibn Qutaybah, the 'ayn in 'Urwah, 'Uthmān and 'Umar). The Arabic, Aramaic, German and French are rebuilt where whole letters had gone: Qur'an 27:18–19 in "Talking Ants", Daniel 7:11, the letter names in Grohmann's papyrus study, Nöldeke and Fleischer. Dashes, quotation marks and ranges are put back (45–55, 1857–1936), and the logic symbols in "On the Qur'an, Logic and the FTMecca" (→ and ≡). The question marks that remain in the archive are real questions.
 
 = 3.0.76 =
 * Changed: every article's address (slug) is now between 30 and 60 characters. 168 short addresses such as /zionism/ and /ahadun/ become descriptive ones built from the title's keywords (/zionism-ideology-origins-and-impact-in-palestine/, /ahad-in-surah-al-ikhlas-is-the-word-misused/), and the one longer than 60 is shortened. The old addresses redirect to the new ones, and links inside the articles are rewritten.
