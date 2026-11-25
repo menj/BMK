@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.75
+Stable tag: 3.0.76
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.76 =
+Every article address is now 30 to 60 characters long: 169 addresses change, and the old ones keep working. Site Setup version 59.
 
 = 3.0.75 =
 One article withdrawn and deleted for good. Site Setup version 58.
@@ -400,6 +403,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.76 =
+* Changed: every article's address (slug) is now between 30 and 60 characters. 168 short addresses such as /zionism/ and /ahadun/ become descriptive ones built from the title's keywords (/zionism-ideology-origins-and-impact-in-palestine/, /ahad-in-surah-al-ikhlas-is-the-word-misused/), and the one longer than 60 is shortened. The old addresses redirect to the new ones, and links inside the articles are rewritten.
+* Fixed: Site Setup finds an article whose address was changed under any earlier address, so later steps never miss it or add it twice.
 
 = 3.0.75 =
 * Removed: one article, deleted permanently with its comments and its picture, at the editor's request. Links to it in other articles are taken out. Site Setup does not record this for Undo.

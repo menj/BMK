@@ -55,7 +55,7 @@ class Bismika_Start_Here {
 			}
 			$tagged = 0;
 			foreach ( $tag['posts'] as $post_slug ) {
-				$post = get_page_by_path( $post_slug, OBJECT, 'post' );
+				$post = function_exists( 'bismika_post_by_slug' ) ? bismika_post_by_slug( (string) $post_slug ) : get_page_by_path( $post_slug, OBJECT, 'post' );
 				if ( ! $post || 'publish' !== $post->post_status ) {
 					$report[] = array( 'Starter tag', $post_slug, 'article not found, skipped' );
 					continue;

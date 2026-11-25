@@ -211,20 +211,36 @@ function bismika_slug_now( $slug ) {
 		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$map  = isset( $data['slugs'] ) && is_array( $data['slugs'] ) ? $data['slugs'] : array();
 	}
-	return isset( $map[ $slug ] ) ? (string) $map[ $slug ] : (string) $slug;
+	/* 3.0.76: follow a chain of renames (archive slug, then a later one). */
+	$seen = array();
+	$slug = (string) $slug;
+	while ( isset( $map[ $slug ] ) && ! isset( $seen[ $slug ] ) ) {
+		$seen[ $slug ] = true;
+		$slug          = (string) $map[ $slug ];
+	}
+	return $slug;
 }
 
 /**
- * The post an archive slug names, under its slug now or, if a later rename
- * has not happened yet, under the old one.
+ * The post an archive slug names: under its slug now, under the slug it
+ * had in the archive, or under any old slug WordPress keeps for it.
  *
- * @param string $slug Archive slug.
+ * @param string       $slug  Archive slug.
+ * @param string|array $types Post types to look in.
  * @return WP_Post|null
  */
-function bismika_post_by_slug( $slug ) {
+function bismika_post_by_slug( $slug, $types = 'post' ) {
 	foreach ( array_unique( array( bismika_slug_now( $slug ), (string) $slug ) ) as $s ) {
-		$post = get_page_by_path( $s, OBJECT, 'post' );
+		$post = get_page_by_path( $s, OBJECT, $types );
 		if ( $post ) {
+			return $post;
+		}
+	}
+	global $wpdb;
+	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s", (string) $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $ids as $id ) {
+		$post = get_post( (int) $id );
+		if ( $post && 'trash' !== $post->post_status && in_array( $post->post_type, (array) $types, true ) ) {
 			return $post;
 		}
 	}

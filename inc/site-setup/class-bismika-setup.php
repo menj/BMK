@@ -463,7 +463,7 @@ class Bismika_Setup {
 				}
 				$post = get_post( (int) $r['id'] );
 				if ( ! $post || $post->post_name !== $r['slug'] ) {
-					$post = get_page_by_path( $r['slug'], OBJECT, 'post' );
+					$post = bismika_post_by_slug( (string) $r['slug'] );
 				}
 				if ( ! $post ) {
 					$missing[] = $r['title'];
@@ -693,7 +693,7 @@ class Bismika_Setup {
 			foreach ( $data['posts'] as $r ) {
 				$post = get_post( (int) $r['id'] );
 				if ( ! $post || $post->post_name !== $r['slug'] ) {
-					$post = get_page_by_path( $r['slug'], OBJECT, defined( 'BISMIKA_VIDEO' ) ? array( 'post', BISMIKA_VIDEO ) : 'post' );
+					$post = bismika_post_by_slug( (string) $r['slug'], defined( 'BISMIKA_VIDEO' ) ? array( 'post', BISMIKA_VIDEO ) : 'post' );
 				}
 				if ( ! $post ) {
 					$missing[] = $r['title'];
@@ -1446,7 +1446,7 @@ class Bismika_Setup {
 		$data = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/featured.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$want = isset( $data['posts'] ) && is_array( $data['posts'] ) ? $data['posts'] : array();
 		foreach ( $want as $slug => $w ) {
-			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			$post = bismika_post_by_slug( (string) $slug );
 			if ( ! $post ) {
 				continue;
 			}
@@ -1473,7 +1473,7 @@ class Bismika_Setup {
 				if ( empty( $r['slug'] ) || empty( $r['featured']['file'] ) ) {
 					continue;
 				}
-				$post = get_page_by_path( (string) $r['slug'], OBJECT, 'post' );
+				$post = bismika_post_by_slug( (string) $r['slug'] );
 				if ( ! $post || 'publish' !== $post->post_status || has_post_thumbnail( $post ) ) {
 					continue;
 				}
@@ -1659,7 +1659,7 @@ class Bismika_Setup {
 			return;
 		}
 		global $wpdb;
-		$types   = array( 'post', 'page' );
+		$types   = defined( 'BISMIKA_VIDEO' ) ? array( 'post', 'page', BISMIKA_VIDEO ) : array( 'post', 'page' );
 		$renamed = array();
 		$taken   = array();
 		foreach ( $data['slugs'] as $old => $new ) {
@@ -1757,7 +1757,7 @@ class Bismika_Setup {
 				continue;
 			}
 			foreach ( $data['posts'] as $r ) {
-				if ( get_page_by_path( $r['slug'], OBJECT, array( 'post', 'page' ) ) ) {
+				if ( bismika_post_by_slug( (string) $r['slug'], array( 'post', 'page' ) ) ) {
 					self::row( 'Articles', $r['title'], 'Already on the site; left as it is' );
 					continue;
 				}
