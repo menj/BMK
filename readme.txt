@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.78
+Stable tag: 3.0.79
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.79 =
+Three articles gain a section quoting the classical Arabic dictionaries in full. Site Setup version 62.
 
 = 3.0.78 =
 Search titles follow the article titles; gospel and Gospel in every article; al-Bukhārī quoted from his own text in "Whaling a Taqiya"; page addresses of 30 to 60 characters. Site Setup version 61.
@@ -409,6 +412,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.79 =
+* Changed: three articles whose argument turns on an Arabic word now quote the classical dictionaries in full, in Arabic with an English translation, each footnoted to its entry in Hawramani's Arabic Lexicon. "What Does Mūsiʿūn Mean in Qur'an 51:47?" quotes Ibn Fāris, al-Rāghib, al-Jawharī, Ibn Sīda and Ibn Manẓūr, who read the verse as God making a vastness between heaven and earth. "Aḥad in Sura al-Ikhlāṣ" quotes Ibn Manẓūr, al-Rāghib, Abū Ḥayyān and Lane: aḥad as a description is said of God alone. "What Does 'Peace Be Upon Him' Mean?" quotes Abū ʿUbayd (d. 838), al-Jawharī, Ibn Fāris and Ibn Manẓūr: ṣalāh from God is mercy.
 
 = 3.0.78 =
 * Changed: the 138 articles with their own Rank Math search title now use the article title, or its main title where the whole is longer than 60 characters, in place of the earlier keyword titles ("Honest", "Clear", "Powerful" and the like). A search title you edited on the site is kept and listed.
