@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.80
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 63 adds the lexicon sections, the new titles, the update notes and the renamed PDFs. Clear any page cache.
+
 ## Upgrading to 3.0.79
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 62 adds the dictionary sections to three articles. Clear any page cache.

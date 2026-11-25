@@ -6,6 +6,33 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.80] - More lexicon sections; titles; update notes; PDF names - 2026-11-25
+
+### Changed
+
+- Lexicon sections (link wording, each Arabic quotation checked against
+  the entry before writing): the-human-fitrah, women-equal-dogs-donkeys,
+  allah-is-the-rimmon-of-syria-a-reply-to-christian-mendacity,
+  maalik-vs-molech-the-missionary-name-game, allah-moon-god,
+  crescent-moon-in-islam and whaling-a-taqiyyah. Ibn Fāris's r-m-n entry is
+  damaged on the lexicon site and is not quoted; Ibn Sīda and al-Jawharī
+  are quoted for rummān instead.
+- Retitles and search titles: ahadun, musiun-expanding, peace-be-upon-him
+  and the Rimmon article.
+- A `.bismika-note` "Updated 25 November 2026" box at the head of the
+  eleven articles changed today.
+- peace-be-upon-him: the two verses as Arabic text before their images.
+- al-zutt-riding-allegation: link to the Academia.edu paper.
+
+### Added
+
+- `inc/data/documents.json` and `bismika_document_renames()`: the
+  documents step copies the PDFs under their new names, rewrites links in
+  articles and pages, removes the old files, and `redirects.php` sends the
+  old addresses to the new. Site Setup version 63.
+
+---
+
 ## [3.0.79] - The classical lexicons, first three articles - 2026-11-25
 
 ### Changed

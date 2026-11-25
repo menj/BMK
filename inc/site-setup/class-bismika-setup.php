@@ -1086,6 +1086,35 @@ class Bismika_Setup {
 		if ( $copied ) {
 			self::row( 'Documents', __( 'PDF files', 'bismika' ), sprintf( 'Restored to uploads: %s', implode( ', ', $copied ) ) );
 		}
+
+		/* 3.0.80: PDFs under descriptive names (inc/data/documents.json). Links move to the new file, the old file goes, and redirects.php sends the old address on. */
+		$map = bismika_document_renames();
+		if ( $map ) {
+			global $wpdb;
+			$moved = array();
+			foreach ( $map as $from => $to ) {
+				if ( ! file_exists( $base . $to ) ) {
+					continue;
+				}
+				$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page','bismika_video') AND post_content LIKE %s", '%' . $wpdb->esc_like( $from ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				foreach ( $ids as $id ) {
+					$c   = (string) get_post_field( 'post_content', (int) $id );
+					$new = (string) preg_replace( '~(/wp-content/uploads/)' . preg_quote( $from, '~' ) . '~i', '${1}' . $to, $c );
+					if ( $new !== $c ) {
+						self::$journal->record_post_raw( (int) $id, array( 'post_content' ) );
+						$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+						clean_post_cache( (int) $id );
+					}
+				}
+				if ( file_exists( $base . $from ) ) {
+					@unlink( $base . $from ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+				}
+				$moved[] = $from . ' → ' . $to;
+			}
+			if ( $moved ) {
+				self::row( 'Documents', __( 'PDF names', 'bismika' ), sprintf( 'Renamed, links updated and the old address redirected: %s', implode( '; ', $moved ) ) );
+			}
+		}
 		if ( $failed ) {
 			self::row( 'Documents', __( 'PDF files', 'bismika' ), sprintf( 'Could not be copied (check that wp-content/uploads is writable, then run Site Setup again): %s', implode( ', ', $failed ) ) );
 		}
@@ -2108,7 +2137,7 @@ class Bismika_Setup {
 			: "\n\n<h3>Send us your response</h3>\n\n[contact_form mode=\"contribute\"]\n\n";
 		$new    = preg_replace( '~Details on how to submit articles are available\s*<a href="[^"]*">here</a>\.~i', 'Use the form below to send us your response as a PDF, a Word (.docx) file or a Google Docs link, or to write to the editor.', $content, 1 );
 		/* After the referencing guide, else before "Donations", else at the end. */
-		if ( preg_match( '~harvard_referencing\.pdf[^\n]*\n~i', $new, $m, PREG_OFFSET_CAPTURE ) ) {
+		if ( preg_match( '~(?:harvard_referencing|harvard-referencing-guide-for-article-submissions)\.pdf[^\n]*\n~i', $new, $m, PREG_OFFSET_CAPTURE ) ) {
 			$at = $m[0][1] + strlen( $m[0][0] );
 			if ( $blocks && false !== ( $end = strpos( $new, '<!-- /wp:', $at - 1 ) ) ) {
 				$at = strpos( $new, '-->', $end ) + 3;

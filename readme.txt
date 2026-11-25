@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.79
+Stable tag: 3.0.80
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.80 =
+Seven more articles quote the classical Arabic dictionaries; new titles for four; dated update notes; the PDF files renamed with descriptive names. Site Setup version 63.
 
 = 3.0.79 =
 Three articles gain a section quoting the classical Arabic dictionaries in full. Site Setup version 62.
@@ -412,6 +415,14 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.80 =
+* Changed: seven more articles gain a section that quotes the classical Arabic dictionaries in full, footnoted to Hawramani's Arabic Lexicon: fiṭrah, "cutting" the prayer (al-Nawawī and al-Ṭībī through al-Fattinī), al-Raḥmān and rummān, Malik, the name Allāh, hilāl, and tuqāt and taqiyyah in "Whaling a Taqiya".
+* Changed: new titles for four articles: "Allah Is Aḥad", "We Are Making It Vast", "When Allah Blesses the Prophet (P)" and "The Merciful and the Pomegranate", each with a subtitle and a matching search title.
+* Changed: every article updated with new material today opens with a dated note saying so.
+* Changed: the verses of al-Aʿshā and ʿAntarah in the article on ṣallā are given as Arabic text above their original images.
+* Changed: the al-Zuṭṭ article links the paper "The al-Zuṭṭ Ḥadīth, the Night of the Jinn and the Manufacture of Innuendo".
+* Changed: the five PDF files have descriptive names (for example who-is-jesus-did-he-die-for-the-sins-of-mankind.pdf). Links are updated and the old addresses redirect.
 
 = 3.0.79 =
 * Changed: three articles whose argument turns on an Arabic word now quote the classical dictionaries in full, in Arabic with an English translation, each footnoted to its entry in Hawramani's Arabic Lexicon. "What Does Mūsiʿūn Mean in Qur'an 51:47?" quotes Ibn Fāris, al-Rāghib, al-Jawharī, Ibn Sīda and Ibn Manẓūr, who read the verse as God making a vastness between heaven and earth. "Aḥad in Sura al-Ikhlāṣ" quotes Ibn Manẓūr, al-Rāghib, Abū Ḥayyān and Lane: aḥad as a description is said of God alone. "What Does 'Peace Be Upon Him' Mean?" quotes Abū ʿUbayd (d. 838), al-Jawharī, Ibn Fāris and Ibn Manẓūr: ṣalāh from God is mercy.
