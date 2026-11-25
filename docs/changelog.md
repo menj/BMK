@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.83] - Difficulty levels assigned - 2026-11-25
+
+### Added
+
+- `difficulty` step and `inc/data/difficulty.json`: slug => level for 381
+  articles (103 / 183 / 95). The bottom quarter of the score is
+  Introductory, the top quarter Academic / Technical; 21 Introductory and
+  16 Academic / Technical are set by hand. Journaled; an article with a
+  level is left alone. Site Setup version 65.
+
+---
+
 ## [3.0.82] - Article metadata - 2026-11-25
 
 ### Added

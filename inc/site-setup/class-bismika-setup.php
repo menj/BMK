@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2046,6 +2046,35 @@ class Bismika_Setup {
 		}
 		self::$journal->created_post( (int) $saved );
 		self::row( 'Pages', __( 'Documents', 'bismika' ), sprintf( 'Published at %s: an index of the PDF files', get_permalink( (int) $saved ) ) );
+	}
+
+	/**
+	 * 3.0.83: a difficulty level for each article (inc/data/difficulty.json).
+	 * An article that already has a level keeps it. Journaled.
+	 */
+	private static function difficulty() {
+		$file = BISMIKA_DIR . '/inc/data/difficulty.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['levels'] ) || ! taxonomy_exists( 'difficulty_level' ) ) {
+			return;
+		}
+		$set = 0;
+		foreach ( $data['levels'] as $slug => $level ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post || has_term( '', 'difficulty_level', $post ) ) {
+				continue;
+			}
+			$term = term_exists( $level, 'difficulty_level' ) ?: wp_insert_term( $level, 'difficulty_level' );
+			if ( is_wp_error( $term ) ) {
+				continue;
+			}
+			self::$journal->record_post_terms( (int) $post->ID, array( 'difficulty_level' ) );
+			wp_set_object_terms( (int) $post->ID, (int) ( is_array( $term ) ? $term['term_id'] : $term ), 'difficulty_level' );
+			$set++;
+		}
+		if ( $set ) {
+			self::row( 'Articles', __( 'Difficulty levels', 'bismika' ), sprintf( '%d articles given a level (Introductory, Intermediate or Academic / Technical). It is a first pass, scored on length, notes, Arabic and Greek text and technical vocabulary; change any of them in the post editor.', $set ) );
+		}
 	}
 
 	private static function privacy() {

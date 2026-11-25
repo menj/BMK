@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.83
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 65 assigns the levels. They are a first pass; adjust any in the post editor. Clear any page cache.
+
 ## Upgrading to 3.0.82
 
 Upload as before (folder named `BMK`). No Site Setup step runs. The three difficulty levels appear under Posts, Difficulty levels and are chosen in the post editor's sidebar, as are Scripture verses and Critics addressed; Video Reply URL and References count are custom fields (enable "Custom Fields" in the editor's preferences). With a full-page cache, view counts are written by the browser, so cached pages still count; the number shown stays as cached until the cache clears. Clear any page cache.
