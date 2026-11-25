@@ -6,6 +6,29 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.72] - Whaling a Taqiya in full; Surāqah ibn Mālik - 2026-11-25
+
+### Changed
+
+- whaling-a-taqiyyah (batch 14, guarded on the archive's opening line):
+  subtitle "What Ibn Kathīr Says About Qur'an 3:28 and 2:256". The full
+  Arabic commentary is quoted where the abridged translation leaves out
+  what decides the case: Ibn ʿAbbās's "taqiyyah is only by the tongue" on
+  3:28; ʿAmmār ibn Yāsir and "How do you find your heart?" on 16:106; and on
+  2:256 the two views Ibn Kathīr records, with al-Ṭabarī's ruling that the
+  verse is not abrogated. Also al-Ṭabarī no. 6834 (al-Ḍaḥḥāk), al-Bukhārī
+  6094 and 33, Muslim 2607, the Qur'an in Arabic with Yusuf Ali, and the
+  ESV of 1 Corinthians 9:19–22 and 10:33. The sentence saying the act "is
+  not named taqiyyah" is corrected, since Ibn ʿAbbās names it. The
+  sentence saying Islam has no taqiyyah now says Islam knows none beyond
+  words forced out under torture. Typing slips in the quoted abridged
+  translation are corrected ("bear witness", "Hudhafah", "O you who
+  believe").
+- the-prophet-muhammads-miracles: "Surāqah bin Mālik" becomes "Surāqah ibn
+  Mālik" (twice). Site Setup version 55.
+
+---
+
 ## [3.0.71] - Title and heading case; gospel and Gospel - 2026-11-25
 
 ### Changed

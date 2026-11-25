@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '54';
+const BISMIKA_SETUP_VERSION = '55';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -67,11 +67,12 @@ const BISMIKA_SETUP_ADDED = array(
 	'46' => array( 'revisions', 'articles', 'link_wording', 'garbled', 'retitles' ),
 	'47' => array( 'revisions', 'link_wording', 'garbled', 'retitles' ),
 	'48' => array( 'revisions', 'link_wording', 'garbled', 'retitles' ),
-	'49' => array( 'link_wording', 'garbled', 'retitles' ),
-	'50' => array( 'link_wording', 'garbled', 'retitles' ),
-	'51' => array( 'garbled', 'link_wording', 'retitles' ),
-	'52' => array( 'garbled', 'link_wording', 'retitles' ),
-	'53' => array( 'garbled', 'link_wording', 'retitles' ),
+	'49' => array( 'revisions', 'link_wording', 'garbled', 'retitles' ),
+	'50' => array( 'revisions', 'link_wording', 'garbled', 'retitles' ),
+	'51' => array( 'revisions', 'garbled', 'link_wording', 'retitles' ),
+	'52' => array( 'revisions', 'garbled', 'link_wording', 'retitles' ),
+	'53' => array( 'revisions', 'garbled', 'link_wording', 'retitles' ),
+	'54' => array( 'revisions', 'link_wording' ),
 );
 
 require __DIR__ . '/data.php';

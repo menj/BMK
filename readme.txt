@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.71
+Stable tag: 3.0.72
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.72 =
+"Whaling a Taqiya" gets its subtitle and its sources quoted in full; Surāqah ibn Mālik. Site Setup version 55.
 
 = 3.0.71 =
 Article titles in title case, section headings in sentence case, "gospel" written lowercase for the four gospels and capital only for the Gospel given to Jesus, the greeting "As-salāmu ʿalā man ittabaʿa al-hudā" set right and opening 17 more replies to missionaries, and two more articles cleared of damaged characters. Site Setup version 54.
@@ -388,6 +391,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.72 =
+* Changed: "Whaling a Taqiya" is now "Whaling a Taqiya: What Ibn Kathīr Says About Qur'an 3:28 and 2:256". It quotes Ibn Kathīr's Arabic original on 3:28, 16:106 and 2:256 beside the abridged translation, al-Ṭabarī on 3:28 and 2:256, the story of ʿAmmār ibn Yāsir, al-Bukhārī 6094 and 33 and Muslim 2607 on truthfulness, the Qur'an in Arabic with Yusuf Ali throughout, and 1 Corinthians 9:19–22 and 10:33 in full. It has 15 footnotes and opens with the greeting.
+* Changed: "Surāqah ibn Mālik" in "The Prophet Muhammad's Miracles".
 
 = 3.0.71 =
 * Changed: 176 article titles set in title case (articles, conjunctions and short prepositions lowercase; everything else capitalised).
