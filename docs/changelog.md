@@ -10,7 +10,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
-- 607 exact replacements in `inc/data/link-wording.json` restore 65
+- 583 exact replacements in `inc/data/link-wording.json` restore 64
   articles, which finishes the repair begun in 3.0.69. Word damage is
   mapped by hand, article by article, from the text each passage quotes
   where the damage had taken whole letters (Qur'an 27:18–19, Daniel 7:11,
