@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.90
+Stable tag: 3.0.91
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.91 =
+The notice pages rotate their sharper lines again. No Site Setup step.
 
 = 3.0.90 =
 "Hide ads on this post" now stops Google's Auto ads on that post too. No Site Setup step.
@@ -445,6 +448,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.91 =
+* Restored: the rotating lines on the error and maintenance pages (404, 500, 502, 503, 400, 401, 403 and the database outage), aimed at Christian doctrine, Paul and the polemicists the site answers. An audit on 22 November had replaced them with plain wording against the editor's instruction. Two new 404 lines, on Jay Smith and Dan Gibson. Theme Options wording still holding the plain text reads as the sharper default; wording the editor wrote is kept.
 
 = 3.0.90 =
 * Fixed: "Hide ads on this post" removed only the theme's own slots; Auto ads from the script Site Kit prints kept appearing. The theme now blocks Site Kit's AdSense script on that post (googlesitekit_adsense_tag_blocked), and the Ads box shows in the post editor whenever Site Kit runs AdSense, even with the theme's slots off.
