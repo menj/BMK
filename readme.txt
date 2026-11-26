@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.89
+Stable tag: 3.0.90
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.90 =
+"Hide ads on this post" now stops Google's Auto ads on that post too. No Site Setup step.
 
 = 3.0.89 =
 AdSense Auto ads take the theme's frame and label. No Site Setup step.
@@ -442,6 +445,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.90 =
+* Fixed: "Hide ads on this post" removed only the theme's own slots; Auto ads from the script Site Kit prints kept appearing. The theme now blocks Site Kit's AdSense script on that post (googlesitekit_adsense_tag_blocked), and the Ads box shows in the post editor whenever Site Kit runs AdSense, even with the theme's slots off.
 
 = 3.0.89 =
 * Added: Theme Options, Ads, Auto ads, "Fit Auto ads to the theme" (on by default). Units AdSense Auto ads place themselves take the column width, a hairline frame and the Advertisement label; a unit placed after the footer gets a band of its own under a gold rule; units Google cannot fill give their space back; an anchor ad keeps the footer clear. Google's placement, sizes and ad code are untouched.

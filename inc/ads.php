@@ -374,12 +374,29 @@ function bismika_ads_enqueue() {
 }
 
 /*
+ * "Hide ads on this post" stops Site Kit's AdSense script on that post
+ * (3.0.90). The theme's own slots already honoured the switch, but Auto
+ * ads come from the script Site Kit prints on every page, so they kept
+ * appearing. Site Kit's own filters block its tag on a page; its ad
+ * blocking recovery message, which needs the AdSense script, goes with it.
+ */
+function bismika_ads_post_hidden() {
+    return is_singular() && (bool) get_post_meta( get_queried_object_id(), '_bismika_hide_ads', true );
+}
+add_filter( 'googlesitekit_adsense_tag_blocked', static function ( $blocked ) {
+    return $blocked || bismika_ads_post_hidden();
+} );
+add_filter( 'googlesitekit_adsense_tag_amp_blocked', static function ( $blocked ) {
+    return $blocked || bismika_ads_post_hidden();
+} );
+
+/*
  * Auto ads framed to fit the theme (3.0.89). Loads wherever the AdSense
  * script can be on the page: printed by Site Kit, or by the theme.
  */
 add_action( 'wp_enqueue_scripts', 'bismika_ads_auto_enqueue', 21 );
 function bismika_ads_auto_enqueue() {
-    if ( ! bismika_opt( 'bismika_ads_auto_fit' ) || is_admin() || is_feed() || is_embed() ) {
+    if ( ! bismika_opt( 'bismika_ads_auto_fit' ) || is_admin() || is_feed() || is_embed() || bismika_ads_post_hidden() ) {
         return;
     }
     if ( ! bismika_ads_sitekit_places_script() && ! ( bismika_ads_active() && bismika_ads_any_slot_enabled() ) ) {
@@ -422,7 +439,8 @@ add_action( 'init', function () {
 } );
 
 add_action( 'add_meta_boxes_post', function () {
-    if ( ! bismika_opt( 'bismika_ads_enabled' ) ) {
+    // 3.0.90: also when only Site Kit's Auto ads run, since the switch now stops those too.
+    if ( ! bismika_opt( 'bismika_ads_enabled' ) && ! bismika_ads_sitekit_places_script() ) {
         return;
     }
     add_meta_box( 'bismika_ads', __( 'Ads', 'bismika' ), 'bismika_ads_meta_box_render', 'post', 'side', 'low' );
@@ -436,6 +454,7 @@ function bismika_ads_meta_box_render( $post ) {
         <input type="checkbox" name="bismika_hide_ads" value="1" <?php checked( $hidden ); ?>>
         <?php esc_html_e( 'Hide ads on this post', 'bismika' ); ?>
     </label>
+    <p class="description"><?php esc_html_e( 'The theme’s ad slots and Google’s Auto ads, the anchor ad included.', 'bismika' ); ?></p>
     <?php
 }
 

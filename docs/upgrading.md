@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.90
+
+Upload as before (folder named `BMK`). No Site Setup step runs. Posts with "Hide ads on this post" ticked now show no Auto ads either. Clear any page cache.
+
 ## Upgrading to 3.0.89
 
 Upload as before (folder named `BMK`). No Site Setup step runs. Auto ads now take the theme's frame (Theme Options, Ads, Auto ads). In AdSense, Ads, your site, Auto ads: use "Excluded areas" to keep units out of the header and footer, and "Ad load" to set how many appear. Clear any page cache.
