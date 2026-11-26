@@ -194,6 +194,7 @@ function bismika_option_fields() {
 	}
 
 	/* Articles */
+	$f['bismika_tags_max']           = array( 'single', __( 'After the article', 'bismika' ), 'number', __( 'Tags shown under an article, at most', 'bismika' ), 8, __( 'The most used of its tags, in alphabetical order. The article keeps all its tags.', 'bismika' ), array( 1, 30 ) );
 	$f['bismika_show_related']       = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Show Latest Articles after each article', 'bismika' ), 1, '' );
 	$f['bismika_related_count']      = array( 'single', __( 'After the article', 'bismika' ), 'number', __( 'Latest Articles: how many', 'bismika' ), 3, '', array( 2, 6 ) );
 	$f['bismika_share_end']          = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Share links again at the end of the article', 'bismika' ), 1, __( '“Share this response”, above the tags: the same links and menu as the header.', 'bismika' ) );

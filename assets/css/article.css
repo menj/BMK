@@ -367,45 +367,77 @@ a.bismika-fact:hover .bismika-fact__arrow { transform: translateY(2px); }
 .bismika-share-end .bismika-share__panel { top: auto; bottom: calc(100% + 10px); }
 
 /* ---------------------------------------------------------------
-   "Related" line inside the text (3.0.95)
+   Related card inside the text (3.0.96): picture, subject, title,
+   summary and a cue, in a white card under a gold rule. The whole card
+   is the link; it lifts a little on hover.
    --------------------------------------------------------------- */
-.bismika-prose .bismika-inline-related {
+.bismika-prose .bismika-relcard { margin: 2em 0; }
+.bismika-prose .bismika-relcard__link {
+	position: relative;
+	display: grid;
+	grid-template-columns: 168px minmax(0, 1fr);
+	overflow: hidden;
+	border: 1px solid var(--bm-border);
+	border-top: 3px solid var(--bm-gold, #b8913a);
+	border-radius: var(--bm-r-card, 12px);
+	background: #fff;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, .08);
+	color: inherit;
+	text-decoration: none;
+	transition: transform .18s, box-shadow .18s;
+}
+.bismika-prose .bismika-relcard__link:hover,
+.bismika-prose .bismika-relcard__link:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(21, 39, 76, .14); }
+.bismika-prose .bismika-relcard__link:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 3px; }
+.bismika-relcard__media { position: relative; display: block; background: var(--bm-navy); }
+.bismika-prose .bismika-relcard__img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; }
+.bismika-prose .bismika-relcard__img.is-fallback { inset: 22%; width: 56%; height: 56%; object-fit: contain; opacity: .9; }
+.bismika-relcard__body { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 16px; }
+.bismika-relcard__kicker {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 4px 12px;
-	margin: 1.6em 0;
-	padding: 12px 0 12px 16px;
-	border-left: 3px solid var(--bm-gold, #b8913a);
-}
-.bismika-inline-related__label {
-	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	font: 700 10.5px/1 var(--bm-sans);
+	font: 700 10.5px/1.3 var(--bm-sans);
 	letter-spacing: .12em;
 	text-transform: uppercase;
-	color: var(--bm-meta);
+	color: var(--bm-gold, #b8913a);
 }
-.bismika-inline-related__label::after {
-	content: "";
-	width: 5px;
-	height: 5px;
-	background: var(--bm-gold, #b8913a);
-	transform: rotate(45deg);
+.bismika-relcard__cat { display: inline-flex; align-items: center; gap: 8px; color: var(--bm-meta); }
+.bismika-relcard__cat::before { content: ""; width: 5px; height: 5px; background: var(--bm-gold, #b8913a); transform: rotate(45deg); }
+.bismika-relcard__title { font: 700 19px/1.3 var(--bm-serif); color: var(--bm-navy); text-wrap: pretty; }
+.bismika-relcard__sum {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	font: 400 15px/1.5 var(--bm-serif);
+	color: var(--bm-text);
 }
-.bismika-prose .bismika-inline-related__link {
-	font-family: var(--bm-serif);
-	font-size: 1.02em;
-	font-weight: 700;
-	line-height: 1.35;
-	color: var(--bm-navy);
-	text-decoration: none;
-	text-wrap: pretty;
+.bismika-relcard__cue {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 2px;
+	font: 700 11px/1 var(--bm-sans);
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--bm-accent);
 }
-.bismika-prose .bismika-inline-related__link:hover,
-.bismika-prose .bismika-inline-related__link:focus-visible { color: var(--bm-accent); text-decoration: underline; text-underline-offset: 3px; }
+.bismika-relcard__cue svg { transition: transform .18s; }
+.bismika-relcard__link:hover .bismika-relcard__cue svg { transform: translateX(3px); }
+@media (max-width: 699px) {
+	.bismika-prose .bismika-relcard__link { grid-template-columns: 96px minmax(0, 1fr); }
+	.bismika-relcard__body { padding: 12px 14px; gap: 5px; }
+	.bismika-relcard__title { font-size: 16.5px; }
+	.bismika-relcard__sum,
+	.bismika-relcard__cat { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.bismika-prose .bismika-relcard__link,
+	.bismika-relcard__cue svg { transition: none; transform: none !important; }
+}
 @media print {
 	.bismika-share-end,
-	.bismika-inline-related { display: none !important; }
+	.bismika-relcard { display: none !important; }
 }
