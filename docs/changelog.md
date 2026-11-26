@@ -6,6 +6,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.90] - Hidden ads include Auto ads - 2026-11-26
+
+### Fixed
+
+- **"Hide ads on this post" left Auto ads on.** The switch removed the
+  theme's slots only. Auto ads come from the AdSense script Site Kit prints
+  on every page (checked against Site Kit 1.192.0 and 1.193.0: the script
+  carries no placement settings; Google places the units, and AdSense's Auto
+  ads page holds the controls). The theme now returns true from Site Kit's
+  `googlesitekit_adsense_tag_blocked` and `googlesitekit_adsense_tag_amp_blocked`
+  filters on a post with the switch on, so no AdSense script loads there:
+  no Auto ads, no anchor, and no ad blocking recovery message, which needs
+  the same script. `auto-ads.css` is not loaded there either.
+- The Ads box in the post editor showed only with the theme's slots
+  switched on. It now shows whenever Site Kit runs AdSense too, with a line
+  saying the switch covers Auto ads and the anchor.
+
+---
+
 ## [3.0.89] - Auto ads fitted to the theme - 2026-11-26
 
 ### Added
