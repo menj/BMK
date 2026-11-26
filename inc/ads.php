@@ -15,6 +15,12 @@
  * Mobile anchor: turn on Auto ads in AdSense with every format off except
  * "Anchor ads". The theme slots and the anchor then work together.
  *
+ * Auto ads (3.0.89): when Auto ads place in-page units too, Theme Options,
+ * Ads, Auto ads, "Fit Auto ads to the theme" frames each unit Google
+ * places (assets/css/auto-ads.css): the column width, a hairline frame and
+ * the label, a band of its own after the footer, unfilled units collapsed.
+ * Google's own placement, sizes and ad code are left as they are.
+ *
  * Script loading
  *   Google Site Kit normally prints the AdSense script (adsbygoogle.js). The
  *   theme reuses Site Kit's publisher ID and never prints a second copy. If
@@ -365,6 +371,23 @@ function bismika_ads_enqueue() {
     }
     wp_enqueue_style( 'bismika-ads', BISMIKA_URI . '/assets/css/ads.css', [], BISMIKA_VERSION );
     wp_enqueue_script( 'bismika-ads', BISMIKA_URI . '/assets/js/ads.js', [], BISMIKA_VERSION, [ 'in_footer' => true, 'strategy' => 'defer' ] );
+}
+
+/*
+ * Auto ads framed to fit the theme (3.0.89). Loads wherever the AdSense
+ * script can be on the page: printed by Site Kit, or by the theme.
+ */
+add_action( 'wp_enqueue_scripts', 'bismika_ads_auto_enqueue', 21 );
+function bismika_ads_auto_enqueue() {
+    if ( ! bismika_opt( 'bismika_ads_auto_fit' ) || is_admin() || is_feed() || is_embed() ) {
+        return;
+    }
+    if ( ! bismika_ads_sitekit_places_script() && ! ( bismika_ads_active() && bismika_ads_any_slot_enabled() ) ) {
+        return;
+    }
+    wp_enqueue_style( 'bismika-auto-ads', BISMIKA_URI . '/assets/css/auto-ads.css', [], BISMIKA_VERSION );
+    $label = bismika_opt( 'bismika_ads_label' ) ? __( 'Advertisement', 'bismika' ) : '';
+    wp_add_inline_style( 'bismika-auto-ads', ':root{--bm-ad-label:' . ( '' === $label ? 'none' : wp_json_encode( $label ) ) . ';}' );
 }
 
 /*

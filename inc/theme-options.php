@@ -377,6 +377,8 @@ function bismika_option_fields() {
 			$f[ $k . '_format' ] = array( 'ads', $group, 'select', __( 'Ad unit type', 'bismika' ), $slot_def['formats'][0], '', array( 'in-article' => __( 'In-article (fluid)', 'bismika' ), 'display' => __( 'Display (responsive)', 'bismika' ) ) );
 		}
 	}
+	/* 3.0.89: Auto ads placed by Google, framed to match the theme (assets/css/auto-ads.css). */
+	$f['bismika_ads_auto_fit'] = array( 'ads', __( 'Auto ads', 'bismika' ), 'checkbox', __( 'Fit Auto ads to the theme', 'bismika' ), 1, __( 'Units Google places itself take the column width, a hairline frame and the label; one placed after the footer gets a band of its own; unfilled units give their space back. Works whether Site Kit or the theme prints the AdSense script. In AdSense, Auto ads, the page editor\'s “Excluded areas” keeps units out of the header or footer, and “Ad load” sets how many appear.', 'bismika' ) );
 	$in = __( 'Inside the article', 'bismika' );
 	$f['bismika_ads_incontent_after']  = array( 'ads', $in, 'number', __( 'First ad after paragraph', 'bismika' ), 3, '', array( 1, 20 ) );
 	$f['bismika_ads_incontent_repeat'] = array( 'ads', $in, 'number', __( 'Repeat every (paragraphs, 0 = once)', 'bismika' ), 8, '', array( 0, 30 ) );
