@@ -121,3 +121,49 @@
 .bismika-prose .bismika-series__jump a,
 .bismika-prose .bismika-series__kicker a { text-decoration: none; }
 .bismika-prose .bismika-series__link:hover { text-decoration: underline; }
+
+/* 3.0.97: a preamble above an index (inc/data/series-preambles/), e.g. who Sam Shamoun is */
+.bismika-series-preamble {
+	margin: 0 0 2.2em;
+	padding: 1.4em 0 1.2em;
+	border-top: 2px solid var(--bm-gold, #b08d3c);
+	border-bottom: 1px solid var(--bm-border);
+}
+.bismika-series-preamble::after { content: ""; display: block; clear: both; }
+.bismika-series-preamble__portrait {
+	float: right;
+	width: 160px;
+	margin: .2em 0 1em 1.4em;
+}
+.bismika-series-preamble__portrait img {
+	display: block;
+	width: 160px;
+	height: 160px;
+	border-radius: 50%;
+	object-fit: cover;
+	filter: grayscale(.25);
+}
+.bismika-series-preamble__portrait figcaption {
+	margin-top: .5em;
+	font-size: .75rem;
+	text-align: center;
+	color: color-mix(in srgb, var(--bm-text) 75%, transparent);
+}
+.bismika-series-preamble__title { margin: 0 0 .6em; color: var(--bm-navy); }
+.bismika-series-preamble__sub { margin: 1.4em 0 .5em; color: var(--bm-navy); }
+.bismika-series-preamble__ref { font-size: .7em; line-height: 0; }
+.bismika-series-preamble__ref a { text-decoration: none; }
+.bismika-series-preamble__notes {
+	margin: 1.6em 0 0;
+	padding: 1em 0 0 1.4em;
+	border-top: 1px solid var(--bm-border);
+	font-size: .82rem;
+	line-height: 1.55;
+}
+.bismika-series-preamble__notes a[href^="#sp-ref"] { text-decoration: none; }
+@media (max-width: 600px) {
+	.bismika-series-preamble__portrait { float: none; margin: 0 auto 1em; }
+}
+@media print {
+	.bismika-series-preamble__portrait img { filter: none; }
+}
