@@ -1588,7 +1588,8 @@ makes passing, sardonic remarks at the named Islamophobes the site answers
 (David Wood, Robert Spencer, Sam Shamoun, Jochen Katz, Silas, Jay Smith,
 Ali Sina, Walid Shoebat, Ergun Caner, Robert Morey and the like); they are
 to be exposed and shamed. Each remark rests on their public record: what
-they said, wrote, claimed or were shown to have got wrong. No audit or
+they said, wrote, claimed or were shown to have got wrong, checked against
+the primary source or a named news report. Wikipedia is never a source. No audit or
 review tones these down. The earlier "plain wording, no jokes about named
 people or doctrines" note of 22 November was never the editor's
 instruction and is void.
