@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.86
+Stable tag: 3.0.87
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.87 =
+Every picture in an article now carries a caption with words. No Site Setup step.
 
 = 3.0.86 =
 Site Setup version 66 also removes whole sections that appeared twice (the "What the classical lexicons say" sections among them).
@@ -433,6 +436,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.87 =
+* Fixed: featured images whose Media Library caption was only a credit ("Photo by … on Pixabay") showed the credit alone. A written caption now comes before the credit: all 367 featured images carry words.
+* Fixed: pictures in older articles showed no caption when they sat in a centred block, a paragraph with its own alignment, a bare figure, a list, or floated beside the text. They now take a figure and a caption: the words set under the picture where the article has them, otherwise a written caption (191 written for pictures in articles, in inc/data/captions.json).
 
 = 3.0.86 =
 * Fixed: sections added to articles ("What the classical lexicons say about fitrah" and others) appeared twice, for the same reason as the update notes in 3.0.84. Site Setup's note_dupes step removes the second copy (journaled), and link_wording now recognises an added passage even where links, line breaks or the honorific differ, so it is not added again.

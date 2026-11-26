@@ -762,6 +762,14 @@ add_filter( 'render_block_core/post-featured-image', static function ( $html, $b
 	$class = (string) ( $block['attrs']['className'] ?? '' );
 	if ( false !== strpos( $class, 'bismika-article__image' ) && is_singular() && $post_id === get_queried_object_id() ) {
 		$caption = trim( (string) wp_get_attachment_caption( $att ) );
+		/* 3.0.87: a caption that is only a credit, or none, takes the written caption; else a description that reads as a title. */
+		if ( function_exists( 'bismika_caption_compose' ) ) {
+			$written = bismika_written_caption_for( $att );
+			if ( '' === $written && function_exists( 'bismika_caption_from_alt' ) ) {
+				$written = bismika_caption_from_alt( (string) get_post_meta( $att, '_wp_attachment_image_alt', true ) );
+			}
+			$caption = bismika_caption_compose( $caption, $written );
+		}
 		if ( '' !== $caption ) {
 			/* After the frame, which has a fixed shape: a caption inside it would be cut. */
 			$cap  = bismika_caption_credits( '<figcaption class="wp-element-caption">' . wp_kses_post( $caption ) . '</figcaption>' );

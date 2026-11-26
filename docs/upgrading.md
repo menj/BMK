@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.87
+
+Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache so the captions show.
+
 ## Upgrading to 3.0.86
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 66 removes repeated "Updated" notes and sections that were added twice (Undo restores them). Clear any page cache.

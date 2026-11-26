@@ -6,6 +6,34 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.87] - Captions for every picture - 2026-11-26
+
+### Fixed
+
+- **Credit-only captions.** A featured image whose Media Library caption
+  was only a credit ("Photo by freebiespic on Pixabay") printed the credit
+  alone. `bismika_caption_compose()` puts the written caption before the
+  credit; the written captions come from `inc/data/captions.json`, then the
+  titles in `featured-images.json` and `featured.json`, by file name
+  (`bismika_caption_key()`: no folder, size suffix or extension). On the
+  test copy all 367 featured images now carry words.
+- **Pictures with no caption in older articles.** `bismika_auto_captions()`
+  reached only a picture alone in a plain paragraph and block images. A
+  second pass, `bismika_auto_captions_late()` (priority 99, after the older
+  markup is rewritten), reaches the rest: a picture opening a paragraph with
+  attributes, a centred block (`<center>`), or a list it was dropped into; a
+  bare `<figure>`; and a picture floated beside the text, which becomes a
+  floated figure before its paragraph. Words set under a picture after a
+  line break were its caption and become the figcaption ("Figure 3" set
+  under a picture gives way to the written caption, since the label already
+  numbers it). Note markers after a picture move into its caption.
+- 191 written captions for pictures in articles, in `captions.json`.
+  Words drawn as pictures inside a sentence (Arabic, Hebrew, Syriac) stay
+  in the sentence; on the live site the images step has already turned
+  them into text.
+
+---
+
 ## [3.0.86] - Repeated sections - 2026-11-26
 
 ### Fixed
