@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.94
+Stable tag: 3.0.95
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.95 =
+Share links at the end of each article and a Related link inside the text. No Site Setup step.
 
 = 3.0.94 =
 Three more notice lines on David Wood. No Site Setup step.
@@ -457,6 +460,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.95 =
+* Added: "Share this response" at the end of each article, above the tags, with the header's links and menu (Theme Options, Articles, After the article).
+* Added: a "Related" line inside the text: one article sharing the most tags (else the same subject), after paragraph 6 by default, only between two plain paragraphs and never beside a verse, hadith, quotation or in-article ad. Switch and paragraph in Theme Options.
 
 = 3.0.94 =
 * Changed: three notice lines (403, 404, 500) on David Wood's 2025 confession to sex with two underage girls when he was eighteen, set against his calling the Prophet a paedophile. Source: ChurchLeaders, 20 November 2025, reporting his Apologetics Roadshow episode of 9 November 2025.

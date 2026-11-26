@@ -196,6 +196,9 @@ function bismika_option_fields() {
 	/* Articles */
 	$f['bismika_show_related']       = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Show Latest Articles after each article', 'bismika' ), 1, '' );
 	$f['bismika_related_count']      = array( 'single', __( 'After the article', 'bismika' ), 'number', __( 'Latest Articles: how many', 'bismika' ), 3, '', array( 2, 6 ) );
+	$f['bismika_share_end']          = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Share links again at the end of the article', 'bismika' ), 1, __( '“Share this response”, above the tags: the same links and menu as the header.', 'bismika' ) );
+	$f['bismika_related_inline']     = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'A “Related” link inside the text', 'bismika' ), 1, __( 'One article on the same ground (most tags shared, else the same subject), set between two plain paragraphs, never beside a verse, hadith, quotation or ad.', 'bismika' ) );
+	$f['bismika_related_inline_after'] = array( 'single', __( 'After the article', 'bismika' ), 'number', __( '“Related” link: after paragraph', 'bismika' ), 6, __( 'Moves on to the next plain paragraph where needed; left out of articles too short to carry it.', 'bismika' ), array( 2, 20 ) );
 	$f['bismika_show_post_nav']      = array( 'single', __( 'After the article', 'bismika' ), 'checkbox', __( 'Show the “Next in {subject}” panel', 'bismika' ), 1, '' );
 	$f['bismika_comment_policy_url'] = array( 'single', __( 'Discussion', 'bismika' ), 'url', __( 'Comment policy link', 'bismika' ), '', __( 'Leave empty to hide the link.', 'bismika' ) );
 	$f['bismika_comment_note']       = array( 'single', __( 'Discussion', 'bismika' ), 'textarea', __( '“Before you comment” note', 'bismika' ), 'Keep to the argument of the article and cite your sources where you can. Comments that contain links wait for approval, and abusive comments are not published.', '' );

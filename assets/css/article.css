@@ -350,3 +350,62 @@ a.bismika-fact:hover .bismika-fact__arrow { transform: translateY(2px); }
 	.bismika-share__panel { right: auto; left: 0; }
 	.bismika-fact + .bismika-fact::before { margin: 0 3px 0 10px; }
 }
+
+/* ---------------------------------------------------------------
+   Share links at the end of the article (3.0.95)
+   --------------------------------------------------------------- */
+.bismika-share-end {
+	margin-block-start: 2.4em !important;
+	padding: 16px 0 0;
+	border-top: 2px solid var(--bm-navy);
+}
+.bismika-share-end,
+.bismika-share-end > p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.bismika-share-end > p { margin: 0 !important; }
+.bismika-share-end__label { font: 700 10.5px/1 var(--bm-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--bm-meta); }
+.bismika-share-end .bismika-share { margin: 0; }
+.bismika-share-end .bismika-share__panel { top: auto; bottom: calc(100% + 10px); }
+
+/* ---------------------------------------------------------------
+   "Related" line inside the text (3.0.95)
+   --------------------------------------------------------------- */
+.bismika-prose .bismika-inline-related {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	margin: 1.6em 0;
+	padding: 12px 0 12px 16px;
+	border-left: 3px solid var(--bm-gold, #b8913a);
+}
+.bismika-inline-related__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font: 700 10.5px/1 var(--bm-sans);
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--bm-meta);
+}
+.bismika-inline-related__label::after {
+	content: "";
+	width: 5px;
+	height: 5px;
+	background: var(--bm-gold, #b8913a);
+	transform: rotate(45deg);
+}
+.bismika-prose .bismika-inline-related__link {
+	font-family: var(--bm-serif);
+	font-size: 1.02em;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--bm-navy);
+	text-decoration: none;
+	text-wrap: pretty;
+}
+.bismika-prose .bismika-inline-related__link:hover,
+.bismika-prose .bismika-inline-related__link:focus-visible { color: var(--bm-accent); text-decoration: underline; text-underline-offset: 3px; }
+@media print {
+	.bismika-share-end,
+	.bismika-inline-related { display: none !important; }
+}

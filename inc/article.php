@@ -152,8 +152,16 @@ function bismika_share_url( $net, $url, $title, $image = '' ) {
  * device's own share sheet where the browser offers one. Plain links: no
  * third-party scripts or tracking.
  */
-add_shortcode( 'bismika_share', static function () {
+add_shortcode( 'bismika_share', static function ( $atts = array() ) {
 	if ( ! bismika_opt( 'bismika_share_on' ) || ! is_singular() ) {
+		return '';
+	}
+	static $nth = 0;
+	$nth++;
+	$panel_id = 'bismika-share-panel' . ( $nth > 1 ? '-' . $nth : '' );
+	/* 3.0.95: [bismika_share place="end"] closes the article with the same links under a label. */
+	$end = is_array( $atts ) && isset( $atts['place'] ) && 'end' === $atts['place'];
+	if ( $end && ! bismika_opt( 'bismika_share_end' ) ) {
 		return '';
 	}
 	$url   = get_permalink();
@@ -181,17 +189,108 @@ add_shortcode( 'bismika_share', static function () {
 	$menu .= '<button type="button" class="bismika-share__item bismika-share__print" data-bismika-print>' . bismika_share_icon( 'print' ) . '<span>' . esc_html__( 'Print or PDF', 'bismika' ) . '</span></button>';
 	$menu .= '<button type="button" class="bismika-share__item bismika-share__device" data-title="' . esc_attr( $title ) . '" data-url="' . esc_attr( $url ) . '" hidden>' . bismika_share_icon( 'device' ) . '<span>' . esc_html__( 'More apps', 'bismika' ) . '</span></button>';
 	$out .= '<span class="bismika-share__menu">'
-		. '<button type="button" class="bismika-share__btn bismika-share__toggle" aria-expanded="false" aria-controls="bismika-share-panel" aria-label="' . esc_attr__( 'More ways to share', 'bismika' ) . '" title="' . esc_attr__( 'More ways to share', 'bismika' ) . '">' . bismika_share_icon( 'more' ) . '</button>'
-		. '<span class="bismika-share__panel" id="bismika-share-panel" role="group" aria-label="' . esc_attr__( 'Share this article', 'bismika' ) . '">'
+		. '<button type="button" class="bismika-share__btn bismika-share__toggle" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '" aria-label="' . esc_attr__( 'More ways to share', 'bismika' ) . '" title="' . esc_attr__( 'More ways to share', 'bismika' ) . '">' . bismika_share_icon( 'more' ) . '</button>'
+		. '<span class="bismika-share__panel" id="' . esc_attr( $panel_id ) . '" role="group" aria-label="' . esc_attr__( 'Share this article', 'bismika' ) . '">'
 		. '<span class="bismika-share__head">' . esc_html__( 'Share this article', 'bismika' ) . '</span>'
 		. '<span class="bismika-share__grid">' . $menu . '</span></span></span>';
 
 	/* Add as a preferred source on Google: the icon and one word (3.0.18, inc/preferred-source.php). */
-	if ( is_singular( 'post' ) && function_exists( 'bismika_gps_on' ) && bismika_gps_on( 'share' ) ) {
+	if ( ! $end && is_singular( 'post' ) && function_exists( 'bismika_gps_on' ) && bismika_gps_on( 'share' ) ) { // the end row sits under the Google panel already
 		$out .= bismika_gps_chip();
 	}
-	return $out . '</span>';
+	$out .= '</span>';
+	if ( $end ) {
+		/* One run of inline content: the block's wpautop wraps it in a single paragraph, which the stylesheet lays out as a row. */
+		return '<div class="bismika-share-end"><span class="bismika-share-end__label">' . esc_html__( 'Share this response', 'bismika' ) . '</span>' . $out . '</div>';
+	}
+	return $out;
 } );
+
+/* ---------------------------------------------------------------
+   4. A related article inside the text (3.0.95)
+   --------------------------------------------------------------- */
+
+/**
+ * One article on the same ground, for the "Related" line inside the text:
+ * the newest published article sharing the most tags, else the newest in
+ * the primary subject. Cached per article for a day.
+ *
+ * @param int $post_id Article.
+ * @return WP_Post|null
+ */
+function bismika_inline_related_pick( $post_id ) {
+	$key  = 'bismika_inrel_' . (int) $post_id;
+	$have = get_transient( $key );
+	if ( false !== $have ) {
+		$p = $have ? get_post( (int) $have ) : null;
+		return ( $p && 'publish' === $p->post_status ) ? $p : null;
+	}
+	$pick = 0;
+	$tags = wp_get_post_terms( $post_id, 'post_tag', array( 'fields' => 'ids' ) );
+	if ( $tags && ! is_wp_error( $tags ) ) {
+		$cands = get_posts( array( 'tag__in' => $tags, 'post__not_in' => array( $post_id ), 'numberposts' => 20, 'fields' => 'ids', 'no_found_rows' => true ) );
+		$best  = -1;
+		foreach ( $cands as $id ) { // newest first, so the first with the most shared tags wins
+			$shared = count( array_intersect( $tags, (array) wp_get_post_terms( $id, 'post_tag', array( 'fields' => 'ids' ) ) ) );
+			if ( $shared > $best ) {
+				$best = $shared;
+				$pick = (int) $id;
+			}
+		}
+	}
+	if ( ! $pick && function_exists( 'bismika_primary_category' ) ) {
+		$cat = bismika_primary_category( $post_id );
+		$cat = is_object( $cat ) ? (int) $cat->term_id : (int) $cat;
+		if ( $cat ) {
+			$ids  = get_posts( array( 'cat' => $cat, 'post__not_in' => array( $post_id ), 'numberposts' => 1, 'fields' => 'ids', 'no_found_rows' => true ) );
+			$pick = $ids ? (int) $ids[0] : 0;
+		}
+	}
+	set_transient( $key, $pick, DAY_IN_SECONDS );
+	return $pick ? get_post( $pick ) : null;
+}
+
+/*
+ * The "Related" line goes after paragraph N (Theme Options), only between
+ * two plain paragraphs (never beside a verse, hadith or quotation), never
+ * where an in-article ad will stand, and only when at least three
+ * paragraphs follow. It is an <aside>, so the ad slots count past it.
+ */
+add_filter( 'the_content', static function ( $content ) {
+	if ( ! bismika_opt( 'bismika_related_inline' ) || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || ! function_exists( 'bismika_ads_paragraph_ends' ) ) {
+		return $content;
+	}
+	$post = get_post();
+	$rel  = $post ? bismika_inline_related_pick( $post->ID ) : null;
+	if ( ! $rel ) {
+		return $content;
+	}
+	$ends  = bismika_ads_paragraph_ends( $content );
+	$total = count( $ends );
+	$from  = max( 2, (int) bismika_opt( 'bismika_related_inline_after' ) );
+	$ad_at = array();
+	if ( function_exists( 'bismika_get_ad' ) && '' !== bismika_get_ad( 'in_content' ) ) {
+		$a = max( 1, (int) bismika_opt( 'bismika_ads_incontent_after' ) );
+		$r = max( 0, (int) bismika_opt( 'bismika_ads_incontent_repeat' ) );
+		for ( $i = 0; $i < 5; $i++ ) {
+			$ad_at[] = $a + $i * $r;
+			$ad_at[] = $a + $i * $r + 1; // a line on either side of an ad would crowd it
+			if ( ! $r ) {
+				break;
+			}
+		}
+	}
+	for ( $n = $from; $n <= $total - 3; $n++ ) {
+		if ( empty( $ends[ $n - 1 ]['between'] ) || in_array( $n, $ad_at, true ) ) {
+			continue;
+		}
+		$line = '<aside class="bismika-inline-related" aria-label="' . esc_attr__( 'Related article', 'bismika' ) . '">'
+			. '<span class="bismika-inline-related__label">' . esc_html__( 'Related', 'bismika' ) . '</span>'
+			. '<a class="bismika-inline-related__link" href="' . esc_url( get_permalink( $rel ) ) . '">' . esc_html( wp_strip_all_tags( get_the_title( $rel ) ) ) . '</a></aside>';
+		return substr_replace( $content, $line, $ends[ $n - 1 ]['offset'], 0 );
+	}
+	return $content;
+}, 24 );
 
 /* ---------------------------------------------------------------
    Files
