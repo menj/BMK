@@ -6,6 +6,30 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.95] - Share at the end, Related inside the text - 2026-11-26
+
+### Added
+
+- **Share this response.** `[bismika_share place="end"]` in
+  `templates/single.html`, after the text and above the tags: the header's
+  share links and "More" menu under a label, set off by the navy rule. The
+  menu opens upward there. The Google preferred-source chip is left out,
+  since the Google panel stands just above. Each share menu gets its own
+  id. Theme Options, Articles, After the article, "Share links again at the
+  end of the article" (on).
+- **Related line inside the text.** `bismika_inline_related_pick()` picks
+  the newest article sharing the most tags with the one being read, else
+  the newest in its primary subject (cached a day per article). A
+  `the_content` filter (24, before the ad slots) sets it after paragraph N
+  (default 6) as `aside.bismika-inline-related`: a gold rule, "Related" in
+  small capitals with a gold diamond, the title in the serif. It goes only
+  between two plain paragraphs, skips the paragraphs where an in-article ad
+  will stand and the ones beside them, and needs three paragraphs after it.
+  Theme Options: "A Related link inside the text" (on) and "after
+  paragraph" (6).
+
+---
+
 ## [3.0.94] - David Wood's confession - 2026-11-26
 
 ### Changed
