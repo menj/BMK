@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.83
+Stable tag: 3.0.84
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.84 =
+Fixes the article header showing [bismika_meta] as text, and "Updated" notes shown twice. Site Setup version 66 removes the repeated notes.
 
 = 3.0.83 =
 Every article gets a first-pass difficulty level. Site Setup version 65.
@@ -424,6 +427,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.84 =
+* Fixed: the article header printed [bismika_meta part="updated"], [bismika_meta part="facts"] and [bismika_meta part="pills"] as text; shortcodes inside the header pattern now run, so the Updated date, the difficulty, views and references pills and the verse and critic pills show.
+* Fixed: "Updated" notes appeared two or more times at the top of an article. Site Setup's link_wording step added them again on every upgrade; it now adds each once, and a new step, note_dupes, removes the repeats already stored (journaled). Pages also show a repeated note only once.
 
 = 3.0.83 =
 * Added: a difficulty level for all 381 published articles: 103 Introductory, 183 Intermediate, 95 Academic / Technical. It is a first pass: each article is scored on length, number of notes, Arabic, Hebrew and Greek text and technical vocabulary, and about forty are set by hand (the lexicon and manuscript studies are Academic / Technical; the basics of Islam are Introductory). An article that already has a level keeps it. Change any of them in the post editor under Difficulty levels.

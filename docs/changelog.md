@@ -6,6 +6,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.84] - Header shortcodes and repeated update notes - 2026-11-26
+
+### Fixed
+
+- **`[bismika_meta …]` printed as text in the article header.** WordPress
+  runs a template's shortcodes before it expands the patterns inside it, so
+  the three `[bismika_meta]` blocks in `patterns/article-head.php` never ran
+  (the same cause as `[bismika_share]` in 3.0.6). The shortcode-block filter
+  in `inc/article.php` now runs every `[bismika_…]` shortcode, and the
+  Updated date, the difficulty, views and references pills and the verse and
+  critic pills show.
+- **"Updated" notes shown twice or more.** `link_wording` adds a note by
+  replacing the opening of the abstract with the note plus that opening; the
+  opening still matched afterwards, and the step runs on every upgrade
+  (versions 39 to 61), so each upgrade added the note again. An entry that
+  adds text is now skipped when that text is already in the article. Site
+  Setup step `note_dupes` (version 66) removes the repeats already stored,
+  keeping the first, journaled; `bismika_note_dupes()` also hides a repeat
+  when a page is shown.
+
 ## [3.0.83] - Difficulty levels assigned - 2026-11-25
 
 ### Added

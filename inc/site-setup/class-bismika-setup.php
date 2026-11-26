@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1192,6 +1192,16 @@ class Bismika_Setup {
 			if ( ! $post ) {
 				continue;
 			}
+			/*
+			 * 3.0.84: an entry that adds text before or after its "from" (an
+			 * "Updated" note before the abstract) is done once. The step runs on
+			 * every upgrade, and "from" still matches after the first run, so
+			 * each upgrade added the note again.
+			 */
+			$added = trim( str_replace( (string) $r['from'], '', (string) $r['to'] ) );
+			if ( '' !== $added && false !== strpos( (string) $r['to'], (string) $r['from'] ) && false !== strpos( $post->post_content, $added ) ) {
+				continue;
+			}
 			$re = '~' . preg_replace_callback( '~href\\\\="(/[^"]*?)"~', static function ( $m ) { // preg_quote() wrote href\="...".
 				return 'href="(?:https?://[^/"]+)?' . $m[1] . '"';
 			}, preg_quote( (string) $r['from'], '~' ) ) . '~u';
@@ -1205,6 +1215,30 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'Links', 'bismika' ), sprintf( '%d passages that pointed readers to another article now carry the link in the sentence', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.84: one "Updated" note per article. link_wording added its notes
+	 * again on each upgrade; repeats of a note already in the article are
+	 * removed, the first kept. Journaled.
+	 */
+	private static function note_dupes() {
+		global $wpdb;
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_content LIKE '%bismika-note%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( $ids as $id ) {
+			$old = (string) get_post_field( 'post_content', (int) $id, 'raw' );
+			$new = bismika_note_dupes( $old );
+			if ( $new !== $old ) {
+				self::$journal->record_post_raw( (int) $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Update notes', 'bismika' ), sprintf( 1 === $done ? '%d article showed the same "Updated" note more than once; it now shows it once' : '%d articles showed the same "Updated" note more than once; each now shows it once', $done ) );
 		}
 	}
 

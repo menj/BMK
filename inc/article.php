@@ -183,5 +183,33 @@ add_filter( 'body_class', static function ( $classes ) {
  * pattern would print as text. Run it when the block renders.
  */
 add_filter( 'render_block_core/shortcode', static function ( $html ) {
-	return false !== strpos( $html, '[bismika_share' ) ? do_shortcode( $html ) : $html;
+	/* 3.0.84: every theme shortcode, [bismika_meta] in the header included. */
+	return preg_match( '/\[bismika_[a-z_]+/', $html ) ? do_shortcode( $html ) : $html;
 }, 10 );
+
+/**
+ * Remove repeats of an "Updated" note (div.bismika-note) already in the
+ * markup, keeping the first, with the HTML block comments around a repeat
+ * (3.0.84). Used by Site Setup's note_dupes step and when pages are shown.
+ *
+ * @param string $html Article markup.
+ */
+function bismika_note_dupes( $html ) {
+	if ( substr_count( (string) $html, 'bismika-note' ) < 2 ) {
+		return $html;
+	}
+	$seen = array();
+	return preg_replace_callback(
+		'#(?:<!-- wp:html -->\s*)?(<div class="bismika-note">.*?</div>)(?:\s*<!-- /wp:html -->)?\s*#s',
+		static function ( $m ) use ( &$seen ) {
+			$key = preg_replace( '/\s+/', ' ', $m[1] );
+			if ( isset( $seen[ $key ] ) ) {
+				return '';
+			}
+			$seen[ $key ] = true;
+			return $m[0];
+		},
+		(string) $html
+	);
+}
+add_filter( 'the_content', 'bismika_note_dupes', 8 );
