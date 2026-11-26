@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.88
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 67 writes a summary into the 147 articles that had none and gives three titles a subtitle (Undo restores them). Clear any page cache.
+
 ## Upgrading to 3.0.87
 
 Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache so the captions show.

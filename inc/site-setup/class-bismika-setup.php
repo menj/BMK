@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2142,6 +2142,39 @@ class Bismika_Setup {
 		}
 		if ( $set ) {
 			self::row( 'Articles', __( 'Difficulty levels', 'bismika' ), sprintf( '%d articles given a level (Introductory, Intermediate or Technical). It is a first pass, scored on length, notes, Arabic and Greek text and technical vocabulary; change any of them in the post editor.', $set ) );
+		}
+	}
+
+	/**
+	 * 3.0.88: a summary under the title for every article. The articles with
+	 * no excerpt of their own take the one written for them in
+	 * inc/data/ledes.json (by slug); an excerpt already on the site is kept.
+	 */
+	private static function ledes() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/ledes.json';
+		$map  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $map ) || ! $map ) {
+			return;
+		}
+		$set = 0;
+		foreach ( $map as $slug => $lede ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post || '' === trim( (string) $lede ) || '' !== trim( (string) $post->post_excerpt ) ) {
+				continue;
+			}
+			$text = (string) $lede;
+			if ( function_exists( 'bismika_honorifics_convert' ) ) {
+				$st   = array();
+				$text = (string) bismika_honorifics_convert( $text, $st );
+			}
+			self::$journal->record_post_raw( (int) $post->ID, array( 'post_excerpt' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_excerpt' => $text ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $post->ID );
+			$set++;
+		}
+		if ( $set ) {
+			self::row( 'Articles', __( 'Summaries', 'bismika' ), sprintf( '%d articles that had no summary under the title now have one. Edit any of them in the Excerpt box of the post editor.', $set ) );
 		}
 	}
 

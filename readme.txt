@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.87
+Stable tag: 3.0.88
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.88 =
+Site Setup version 67 gives every article a subtitle and a summary under the title.
 
 = 3.0.87 =
 Every picture in an article now carries a caption with words. No Site Setup step.
@@ -436,6 +439,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.88 =
+* Added: a summary under the title for the 147 articles that had none. Site Setup step ledes writes it into the excerpt (journaled); an excerpt already written is kept.
+* Changed: three titles gain a subtitle (the Islamic Dilemma, the Donner and the Yasir Qadhi reviews), and a title whose first part ends in an exclamation mark sets the rest as its subtitle, as a question mark already did.
 
 = 3.0.87 =
 * Fixed: featured images whose Media Library caption was only a credit ("Photo by … on Pixabay") showed the credit alone. A written caption now comes before the credit: all 367 featured images carry words.
