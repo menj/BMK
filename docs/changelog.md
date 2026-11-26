@@ -6,6 +6,50 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.97] - New sections from evangelical and Muslim scholarship - 2026-11-27
+
+### Added
+
+Site Setup version 68 runs `link_wording` again with twelve new entries in
+`inc/data/link-wording.json`, for articles by Mohd Elfie Nieshaem Juferi
+only. Each article gains an "Updated 27 November 2026" note and a section:
+
+- **Wood Chopped Down**: "An Update: The Man of the Tombs and the Man Who
+  Waited to Be Exposed" (David Wood's confession of 9 November 2025, his use
+  of Mark 5, the timing of the confession, his unfalsifiable claim, J.
+  Dudley Woodberry's guideline on comparing ideals with ideals, and a
+  verdict). "Mr." is dropped from "Mr. Wood" throughout.
+- **Muhammad and the Lies About Him**: "The same lies from today's
+  pulpits" (Franklin Graham and Don Richardson, and the "aid evangelism" of
+  1991 and 2003, from Abdul Rashied Omar).
+- **Persecution of Muslims by Christians**: "A lament from the evangelical
+  side" (Wilbert R. Shenk and Alvin C. Dueck on the Crusades and "the
+  collusion of religion and the sword").
+- **Some Thoughts on Muslims Converting to Christianity**: "Conversion
+  bought with aid" (Woodberry's definition of proselytism; Omar on Abdul
+  Rahman and aid evangelism in Iraq).
+- **A Vision of the Future Without Islam**: "The first test they fail"
+  (Woodberry's guideline on each community's right to exist).
+
+Sources: ChurchLeaders (20 November 2025, pages 1 and 2); Mark 5:3–5 and
+5:18–20 (ESV); chapters 10, 14 and 15 of Abu-Nimer and Augsburger (eds.),
+*Peace-Building by, between, and beyond Muslims and Evangelical
+Christians* (Lexington Books, 2009), cited by chapter because the ebook
+edition carries no page numbers.
+
+### Changed
+
+- `link_wording` entries may carry `"all": true` to replace every match
+  (used to drop "Mr." from "Mr. Wood").
+
+### Fixed
+
+- `bismika_compare_text()`: a stray byte of invalid UTF-8 in an old
+  article made its `/u` patterns return null and raised a deprecation
+  notice; the text is now repaired first.
+
+---
+
 ## [3.0.96] - Related card, eight tags - 2026-11-26
 
 ### Changed

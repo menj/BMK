@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.96
+Stable tag: 3.0.97
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.97 =
+Site Setup version 68 adds new sections to five of the editor's articles.
 
 = 3.0.96 =
 A Related card inside the text, and at most eight tags under an article. No Site Setup step.
@@ -463,6 +466,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.97 =
+* Added: new sections, each with an "Updated" note, in five articles by Mohd Elfie Nieshaem Juferi: Wood Chopped Down (David Wood's 2025 confession and Mark 5; "Mr." dropped throughout), Muhammad and the Lies About Him, Persecution of Muslims by Christians, Some Thoughts on Muslims Converting to Christianity, and A Vision of the Future Without Islam. Sources: ChurchLeaders, the ESV, and chapters by J. Dudley Woodberry, Abdul Rashied Omar, and Wilbert R. Shenk with Alvin C. Dueck in Peace-Building by, between, and beyond Muslims and Evangelical Christians (Lexington, 2009).
+* Fixed: a stray byte in an old article no longer stops the text comparison used by Site Setup.
 
 = 3.0.96 =
 * Changed: the Related line inside the text is now a card: the article's picture, its subject, the title, its summary and "Read the response", under a gold rule; the whole card is the link.

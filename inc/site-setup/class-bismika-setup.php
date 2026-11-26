@@ -1206,7 +1206,8 @@ class Bismika_Setup {
 			$re = '~' . preg_replace_callback( '~href\\\\="(/[^"]*?)"~', static function ( $m ) { // preg_quote() wrote href\="...".
 				return 'href="(?:https?://[^/"]+)?' . $m[1] . '"';
 			}, preg_quote( (string) $r['from'], '~' ) ) . '~u';
-			$new = preg_replace( $re, (string) $r['to'], $post->post_content, 1, $n );
+			/* 3.0.97: "all" replaces every match (a form of address dropped through an article). */
+			$new = preg_replace( $re, (string) $r['to'], $post->post_content, empty( $r['all'] ) ? 1 : -1, $n );
 			if ( $n && null !== $new ) {
 				self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
 				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery

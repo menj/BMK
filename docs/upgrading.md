@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.97
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 68 adds the new sections to five articles (Undo restores them). Clear any page cache.
+
 ## Upgrading to 3.0.96
 
 Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache.
