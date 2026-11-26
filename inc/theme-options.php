@@ -391,16 +391,16 @@ function bismika_option_fields() {
 	$f['bismika_notice_htaccess'] = array( 'notices', $np, 'checkbox', __( 'Use them for errors the web server answers itself (400, 401, 403, 500, 502, 503)', 'bismika' ), 1, __( 'Adds ErrorDocument lines to .htaccess, between “Bismika notice pages” markers. Apache and LiteSpeed only.', 'bismika' ) );
 	$mm = __( 'Maintenance mode', 'bismika' );
 	$f['bismika_maint_on']    = array( 'notices', $mm, 'checkbox', __( 'Show visitors the maintenance page', 'bismika' ), 0, __( 'Signed-in editors keep seeing the site. Search engines receive 503 with Retry-After, so rankings hold. WordPress shows the same page during its own updates.', 'bismika' ) );
-	$f['bismika_maint_title'] = array( 'notices', $mm, 'text', __( 'Heading', 'bismika' ), 'Closed for scheduled work', '' );
-	$f['bismika_maint_text']  = array( 'notices', $mm, 'textarea', __( 'Message', 'bismika' ), 'Bismika Allahuma is closed for scheduled work. Every response will be back where you left it shortly.', '' );
+	$f['bismika_maint_title'] = array( 'notices', $mm, 'text', __( 'Heading', 'bismika' ), 'Back after three days, at most', '' );
+	$f['bismika_maint_text']  = array( 'notices', $mm, 'textarea', __( 'Message', 'bismika' ), 'Bismika Allahuma is closed for scheduled work. We hear three days is the traditional interval for a comeback, and we intend to beat it. Every response will be back where you left it, with its footnotes intact.', '' );
 	$f['bismika_maint_when']  = array( 'notices', $mm, 'text', __( 'Expected return', 'bismika' ), 'We expect to reopen within the hour.', __( 'Leave empty to hide.', 'bismika' ) );
 	$nw = __( 'Wording', 'bismika' );
-	$f['bismika_notice_404_title'] = array( 'notices', $nw, 'text', __( '404: heading', 'bismika' ), 'This page could not be found', '' );
-	$f['bismika_notice_404_text']  = array( 'notices', $nw, 'textarea', __( '404: message', 'bismika' ), 'The address may have changed or been mistyped. Search the archive below, or start from the newest responses.', '' );
-	$f['bismika_notice_500_title'] = array( 'notices', $nw, 'text', __( '500: heading', 'bismika' ), 'Something went wrong', '' );
-	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page could not be built. The fault is recorded under the reference below. Please try again in a moment.', '' );
+	$f['bismika_notice_404_title'] = array( 'notices', $nw, 'text', __( '404: heading', 'bismika' ), 'Lost, like the original Gospels', '' );
+	$f['bismika_notice_404_text']  = array( 'notices', $nw, 'textarea', __( '404: message', 'bismika' ), 'No original manuscript of any Gospel survives, and neither does this page. Unlike the Gospels, our archive has an index: search it, or start from the newest responses below.', '' );
+	$f['bismika_notice_500_title'] = array( 'notices', $nw, 'text', __( '500: heading', 'bismika' ), 'An error, and we admit it', '' );
+	$f['bismika_notice_500_text']  = array( 'notices', $nw, 'textarea', __( '500: message', 'bismika' ), 'The page broke while it was being built. Unlike David Wood, we own our mistakes the moment they happen: this one is recorded under the reference below. Try again in a moment.', '' );
 	$f['bismika_notice_db_title']  = array( 'notices', $nw, 'text', __( 'Database outage: heading', 'bismika' ), 'The archive is out of reach', '' );
-	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. Please try again in a few minutes.', '' );
+	$f['bismika_notice_db_text']   = array( 'notices', $nw, 'textarea', __( 'Database outage: message', 'bismika' ), 'Our server cannot reach the database that holds the articles. The sources are missing for now, which makes this page read like a Jihad Watch article, except that ours will be back. Please try again in a few minutes.', '' );
 
 	/* Languages: translations told to search engines (3.0.2, inc/languages/languages.php) */
 	$lg = __( 'Translations', 'bismika' );
@@ -813,18 +813,20 @@ add_filter( 'theme_mod_bismika_copyright', static function ( $text ) {
 } );
 
 /*
- * The notice pages speak plainly (3.0.1): a heading or message still
- * holding an earlier build's wording reads as the current wording.
+ * Earlier wording saved in Theme Options reads as the current wording: the
+ * editor's note from the first build, and the plain notice wording 3.0.1
+ * used before the sharper lines came back in 3.0.91. Wording the editor
+ * wrote is kept.
  */
 foreach ( array(
-	'bismika_maint_title' => 'Back after three days, at most',
-	'bismika_maint_text' => 'Bismika Allahuma is closed for scheduled work. We hear three days is the traditional interval for a comeback, and we intend to beat it. Every response will be back where you left it, with its footnotes intact.',
-	'bismika_notice_404_title' => 'Lost, like the original Gospels',
-	'bismika_notice_404_text' => 'No original manuscript of any Gospel survives, and neither does this page. Unlike the Gospels, our archive has an index: search it, or start from the newest responses below.',
-	'bismika_notice_500_title' => 'An error, and we admit it',
-	'bismika_notice_500_text' => 'The page broke while it was being built. Unlike David Wood, we own our mistakes the moment they happen: this one is recorded under the reference below. Try again in a moment.',
 	'bismika_editor_text' => 'Every response on this site passes through my desk. If you have met a claim we have not yet answered, write to me.',
-	'bismika_notice_db_text' => 'Our server cannot reach the database that holds the articles. The sources are missing for now, which makes this page read like a Jihad Watch article, except that ours will be back. Please try again in a few minutes.',
+	'bismika_maint_title' => 'Closed for scheduled work',
+	'bismika_maint_text' => 'Bismika Allahuma is closed for scheduled work. Every response will be back where you left it shortly.',
+	'bismika_notice_404_title' => 'This page could not be found',
+	'bismika_notice_404_text' => 'The address may have changed or been mistyped. Search the archive below, or start from the newest responses.',
+	'bismika_notice_500_title' => 'Something went wrong',
+	'bismika_notice_500_text' => 'The page could not be built. The fault is recorded under the reference below. Please try again in a moment.',
+	'bismika_notice_db_text' => 'Our server cannot reach the database that holds the articles. Please try again in a few minutes.',
 	) as $bismika_mod => $bismika_old ) {
 	add_filter( 'theme_mod_' . $bismika_mod, static function ( $value ) use ( $bismika_mod, $bismika_old ) {
 		if ( (string) $value !== $bismika_old ) {

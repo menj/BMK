@@ -6,6 +6,30 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.91] - The notice pages bite again - 2026-11-26
+
+### Fixed
+
+- **Rotating lines restored.** The editor's instruction for the notice
+  pages is snarky, rotating lines jabbing Christian doctrine, Paul and the
+  polemicists the site answers, never the disciples of Jesus. The live audit
+  of 22 November (commit 459c0e1) replaced them with plain wording and
+  emptied `bismika_notice_quips()`. Restored: the pools for 400, 401, 403,
+  404, 500, 502, 503 and the database outage (Ali Sina, Jochen Katz, Sam
+  Shamoun, Robert Spencer, Nabeel Qureshi's public claims, Silas, David
+  Wood, Paul, Nicaea, the Comma Johanneum, the ending of Mark), the sharper
+  headings and messages for 400, 401, 403 and 502, and the Theme Options
+  defaults for 404, 500, 503 and the database outage. Two new 404 lines: Jay
+  Smith's missing Makkah and Dan Gibson's Petra qiblas.
+- Theme Options wording that still holds the plain 3.0.1 text reads as the
+  sharper default (`theme_mod_` filter); wording the editor wrote is kept.
+- Three lines reworded for the house rules: no site age ("for years"), and
+  no "not X but Y" turns. The saved notice pages rebuild on the version
+  change; the live 404 picks a line in PHP and `notice.js` picks again on
+  the saved pages.
+
+---
+
 ## [3.0.90] - Hidden ads include Auto ads - 2026-11-26
 
 ### Fixed
