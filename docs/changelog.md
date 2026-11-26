@@ -6,6 +6,28 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.86] - Repeated sections - 2026-11-26
+
+### Fixed
+
+- **Sections shown twice.** The sections `link_wording` adds to articles
+  ("What the classical lexicons say about *fitrah*", *ṣallā*, *aḥad* and
+  others) were repeated on upgrade like the notes in 3.0.84. The 3.0.84
+  guard compared the whole passage, and the stored copy differs (links
+  rewritten, line breaks, the honorific turned into ﷺ in one copy), so it
+  would not have stopped a third copy either. `bismika_text_contains()`
+  now compares the passage's opening as text, ignoring tags, spacing and
+  the form of the honorific; `bismika_insert_dupes()` removes a second copy
+  that follows the first and reads the same. Site Setup step `note_dupes`
+  (version 66) runs it for every added passage, journaled; on the test copy
+  it removed three.
+- The articles step stopped with "Call to undefined function
+  bismika_opt_further_html()" when it ran without the Rank Math step in the
+  same run, so a new article's "Further reading" link in related articles
+  was not added. It now loads `optimise.php` itself.
+
+---
+
 ## [3.0.85] - The level is called Technical - 2026-11-26
 
 ### Changed

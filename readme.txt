@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.85
+Stable tag: 3.0.86
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.86 =
+Site Setup version 66 also removes whole sections that appeared twice (the "What the classical lexicons say" sections among them).
 
 = 3.0.85 =
 The top difficulty level is called Technical. No Site Setup step.
@@ -430,6 +433,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.86 =
+* Fixed: sections added to articles ("What the classical lexicons say about fitrah" and others) appeared twice, for the same reason as the update notes in 3.0.84. Site Setup's note_dupes step removes the second copy (journaled), and link_wording now recognises an added passage even where links, line breaks or the honorific differ, so it is not added again.
+* Fixed: the step that publishes new articles stopped with "Call to undefined function bismika_opt_further_html()" when it ran on its own.
 
 = 3.0.85 =
 * Changed: the third difficulty level is called Technical, in place of "Academic / Technical". A site that already created the old term has it renamed, with its articles, so no second term appears.

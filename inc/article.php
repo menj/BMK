@@ -213,3 +213,77 @@ function bismika_note_dupes( $html ) {
 	);
 }
 add_filter( 'the_content', 'bismika_note_dupes', 8 );
+
+/**
+ * Plain text for comparing two copies of a passage: no tags, no
+ * honorific in any of its forms, single spaces (3.0.86).
+ *
+ * @param string $html Markup.
+ */
+function bismika_compare_text( $html ) {
+	$t = html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$t = preg_replace( '/\x{FDFA}|\((?:P|p|pbuh|PBUH|SAW|saw|SAWS|s\.a\.w\.)\)|\(peace be upon him\)|peace be upon him/u', '', $t );
+	return trim( preg_replace( '/\s+/u', ' ', $t ) );
+}
+
+/** Whether markup already holds a passage, compared as text (3.0.86). */
+function bismika_text_contains( $html, $passage ) {
+	$needle = bismika_compare_text( $passage );
+	if ( '' === $needle ) {
+		return false;
+	}
+	/* The opening of the passage is enough, and survives later edits further in. */
+	$needle = mb_substr( $needle, 0, 160 );
+	return false !== mb_strpos( bismika_compare_text( $html ), $needle );
+}
+
+/**
+ * Remove a second copy of an inserted passage that follows the first and
+ * reads the same (3.0.86). The passage is found by its opening markup up
+ * to the first link or line break; the copies are compared as text.
+ *
+ * @param string $html  Article markup.
+ * @param string $added The inserted passage as the data file has it.
+ */
+function bismika_insert_dupes( $html, $added ) {
+	$marker = preg_split( '/href=|\r|\n/', (string) $added )[0];
+	$marker = trim( mb_substr( $marker, 0, 160 ) );
+	if ( mb_strlen( $marker ) < 12 ) {
+		return $html;
+	}
+	$a = strpos( $html, $marker );
+	while ( false !== $a ) {
+		$b = strpos( $html, $marker, $a + strlen( $marker ) );
+		if ( false === $b ) {
+			break;
+		}
+		$first  = substr( $html, $a, $b - $a );
+		$second = substr( $html, $b, strlen( $first ) );
+		/* The second copy may differ in length (honorific forms): take it up to where the first's ending text recurs. */
+		$tail = mb_substr( bismika_compare_text( $first ), -60 );
+		if ( bismika_compare_text( $second ) !== bismika_compare_text( $first ) ) {
+			$len = strlen( $first );
+			$found = false;
+			for ( $d = -12; $d <= 12; $d++ ) {
+				$try = substr( $html, $b, $len + $d );
+				if ( bismika_compare_text( $try ) === bismika_compare_text( $first ) ) {
+					$second = $try;
+					$found  = true;
+					break;
+				}
+			}
+			if ( ! $found ) {
+				$a = $b;
+				continue;
+			}
+		}
+		unset( $tail );
+		$html = substr( $html, 0, $b ) . substr( $html, $b + strlen( $second ) );
+		$a    = strpos( $html, $marker );
+		$a    = false === $a ? false : $a; // look again from the first copy for a third
+		if ( false !== $a && false === strpos( $html, $marker, $a + strlen( $marker ) ) ) {
+			break;
+		}
+	}
+	return $html;
+}

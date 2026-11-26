@@ -1199,7 +1199,8 @@ class Bismika_Setup {
 			 * each upgrade added the note again.
 			 */
 			$added = trim( str_replace( (string) $r['from'], '', (string) $r['to'] ) );
-			if ( '' !== $added && false !== strpos( (string) $r['to'], (string) $r['from'] ) && false !== strpos( $post->post_content, $added ) ) {
+			/* 3.0.86: matched as text, since the stored copy differs in links, line breaks and honorifics. */
+			if ( '' !== $added && false !== strpos( (string) $r['to'], (string) $r['from'] ) && bismika_text_contains( $post->post_content, $added ) ) {
 				continue;
 			}
 			$re = '~' . preg_replace_callback( '~href\\\\="(/[^"]*?)"~', static function ( $m ) { // preg_quote() wrote href\="...".
@@ -1239,6 +1240,38 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'Update notes', 'bismika' ), sprintf( 1 === $done ? '%d article showed the same "Updated" note more than once; it now shows it once' : '%d articles showed the same "Updated" note more than once; each now shows it once', $done ) );
+		}
+
+		/*
+		 * 3.0.86: whole sections added by link_wording (the "What the classical
+		 * lexicons say" sections, among others) were repeated the same way.
+		 * A second copy that follows the first and reads the same, ignoring
+		 * links, spacing and the form of the honorific, is removed.
+		 */
+		$file = BISMIKA_DIR . '/inc/data/link-wording.json';
+		$rows = file_exists( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$sections = 0;
+		$names    = array();
+		foreach ( (array) $rows as $r ) {
+			if ( empty( $r['slug'] ) || empty( $r['from'] ) || empty( $r['to'] ) || false === strpos( (string) $r['to'], (string) $r['from'] ) || $r['to'] === $r['from'] ) {
+				continue;
+			}
+			$post = bismika_post_by_slug( (string) $r['slug'] );
+			if ( ! $post ) {
+				continue;
+			}
+			$old = (string) get_post_field( 'post_content', $post->ID, 'raw' );
+			$new = bismika_insert_dupes( $old, trim( str_replace( (string) $r['from'], '', (string) $r['to'] ) ) );
+			if ( $new !== $old ) {
+				self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $post->ID );
+				$sections++;
+				$names[ $post->ID ] = get_the_title( $post );
+			}
+		}
+		if ( $sections ) {
+			self::row( 'Articles', __( 'Repeated sections', 'bismika' ), sprintf( '%d added sections appeared twice; the second copy is removed: %s', $sections, implode( '; ', array_unique( $names ) ) ) );
 		}
 	}
 
@@ -2009,6 +2042,7 @@ class Bismika_Setup {
 						$content = substr( $content, 0, $list_end ) . $item . substr( $content, $list_end );
 					} else {
 						/* 3.0.49: no list yet, so the new article starts one: a plain title, no announced line. */
+						require_once __DIR__ . '/optimise.php'; // 3.0.86: loaded by another step only, so this failed when run alone.
 						$block   = bismika_opt_further_html( __( 'Further reading', 'bismika' ), array( array( $url, $r['title'] ) ), array(), has_blocks( $content ) ) . "\n\n";
 						$at      = strrpos( $content, '<!-- wp:footnotes' );
 						$content = false !== $at ? substr( $content, 0, $at ) . $block . substr( $content, $at ) : rtrim( $content ) . "\n\n" . $block;
