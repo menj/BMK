@@ -101,47 +101,91 @@ add_filter( 'render_block_core/post-content', static function ( $html, $block ) 
    --------------------------------------------------------------- */
 
 /**
- * The share links' icons. X, Facebook and WhatsApp are the owner's
- * Minimalist Social Icons Pack (assets/images/social/, 3.0.43), as in the
- * footer; copy link, email and print, which the pack has no mark for, are
+ * The share links' icons. Networks use the owner's Minimalist Social Icons
+ * Pack (assets/images/social/), as in the footer; copy link, email, print
+ * and the device's own share sheet, which the pack has no mark for, are
  * small line icons drawn to sit with them.
  */
 function bismika_share_icon( $name ) {
-	if ( in_array( $name, array( 'x', 'facebook', 'whatsapp' ), true ) && function_exists( 'bismika_brand_icon' ) ) {
+	if ( function_exists( 'bismika_brand_icon' ) && ! in_array( $name, array( 'link', 'email', 'print', 'more', 'device' ), true ) ) {
 		$mark = bismika_brand_icon( $name, 16 );
 		if ( '' !== $mark ) {
 			return $mark;
 		}
 	}
 	$paths = array(
-		'link'     => '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
-		'email'    => '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
-		'print'    => '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="1.5"/><path d="M7 14h10v6.5H7z"/><path d="M17 11.5h.01"/>',
+		'link'   => '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+		'email'  => '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+		'print'  => '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="1.5"/><path d="M7 14h10v6.5H7z"/><path d="M17 11.5h.01"/>',
+		'more'   => '<path d="M12 5v14M5 12h14"/>',
+		'device' => '<path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
 	);
 	return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' . ( $paths[ $name ] ?? '' ) . '</svg>';
 }
 
+/** The address that shares the article on one network. */
+function bismika_share_url( $net, $url, $title, $image = '' ) {
+	$u  = rawurlencode( $url );
+	$t  = rawurlencode( $title );
+	$ut = rawurlencode( $title . ' ' . $url );
+	switch ( $net ) {
+		case 'x':         return 'https://x.com/intent/post?url=' . $u . '&text=' . $t;
+		case 'facebook':  return 'https://www.facebook.com/sharer/sharer.php?u=' . $u;
+		case 'whatsapp':  return 'https://wa.me/?text=' . $ut;
+		case 'telegram':  return 'https://t.me/share/url?url=' . $u . '&text=' . $t;
+		case 'linkedin':  return 'https://www.linkedin.com/sharing/share-offsite/?url=' . $u;
+		case 'reddit':    return 'https://www.reddit.com/submit?url=' . $u . '&title=' . $t;
+		case 'bluesky':   return 'https://bsky.app/intent/compose?text=' . $ut;
+		case 'threads':   return 'https://www.threads.net/intent/post?text=' . $ut;
+		case 'pinterest': return 'https://www.pinterest.com/pin/create/button/?url=' . $u . '&description=' . $t . ( $image ? '&media=' . rawurlencode( $image ) : '' );
+		case 'tumblr':    return 'https://www.tumblr.com/widgets/share/tool?canonicalUrl=' . $u . '&title=' . $t;
+		case 'line':      return 'https://social-plugins.line.me/lineit/share?url=' . $u;
+		case 'email':     return 'mailto:?subject=' . $t . '&body=' . $u;
+	}
+	return '';
+}
+
+/*
+ * The share links (3.0.6; 3.0.93 a fuller menu). The row keeps copy link
+ * and the four networks the site's readers use most; "More" opens a menu
+ * with every network switched on in Theme Options, email, print, and the
+ * device's own share sheet where the browser offers one. Plain links: no
+ * third-party scripts or tracking.
+ */
 add_shortcode( 'bismika_share', static function () {
 	if ( ! bismika_opt( 'bismika_share_on' ) || ! is_singular() ) {
 		return '';
 	}
 	$url   = get_permalink();
 	$title = wp_strip_all_tags( get_the_title() );
-	$u     = rawurlencode( $url );
-	$t     = rawurlencode( $title );
-	$links = array(
-		array( 'x', __( 'Share on X', 'bismika' ), 'https://x.com/intent/post?url=' . $u . '&text=' . $t ),
-		array( 'facebook', __( 'Share on Facebook', 'bismika' ), 'https://www.facebook.com/sharer/sharer.php?u=' . $u ),
-		array( 'whatsapp', __( 'Share on WhatsApp', 'bismika' ), 'https://wa.me/?text=' . rawurlencode( $title . ' ' . $url ) ),
-		array( 'email', __( 'Share by email', 'bismika' ), 'mailto:?subject=' . $t . '&body=' . $u ),
-	);
+	$image = (string) get_the_post_thumbnail_url( null, 'large' );
+	$on    = array_intersect( array_keys( bismika_share_networks() ), (array) bismika_opt( 'bismika_share_networks' ) );
+	$names = bismika_share_networks();
+	$link  = static function ( $net, $class, $with_label ) use ( $url, $title, $image, $names ) {
+		/* translators: %s: a social network, such as Telegram */
+		$aria = 'email' === $net ? __( 'Share by email', 'bismika' ) : sprintf( __( 'Share on %s', 'bismika' ), $names[ $net ] );
+		return '<a class="' . $class . ' bismika-share--' . $net . '" href="' . esc_url( bismika_share_url( $net, $url, $title, $image ) ) . '"' . ( 'email' === $net ? '' : ' target="_blank" rel="noopener nofollow"' ) . ( $with_label ? '' : ' aria-label="' . esc_attr( $aria ) . '" title="' . esc_attr( $aria ) . '"' ) . '>' . bismika_share_icon( $net ) . ( $with_label ? '<span>' . esc_html( $names[ $net ] ) . '</span>' : '' ) . '</a>';
+	};
+
 	$out  = '<span class="bismika-share">';
 	$out .= '<button type="button" class="bismika-share__btn bismika-share__copy" data-url="' . esc_attr( $url ) . '" data-done="' . esc_attr__( 'Link copied', 'bismika' ) . '" aria-label="' . esc_attr__( 'Copy the link', 'bismika' ) . '" title="' . esc_attr__( 'Copy the link', 'bismika' ) . '">' . bismika_share_icon( 'link' ) . '</button>';
-	foreach ( $links as $l ) {
-		$out .= '<a class="bismika-share__btn" href="' . esc_url( $l[2] ) . '" target="_blank" rel="noopener nofollow" aria-label="' . esc_attr( $l[1] ) . '" title="' . esc_attr( $l[1] ) . '">' . bismika_share_icon( $l[0] ) . '</a>';
+	foreach ( array_slice( array_values( array_intersect( array( 'x', 'facebook', 'whatsapp', 'telegram' ), $on ) ), 0, 4 ) as $net ) {
+		$out .= $link( $net, 'bismika-share__btn', false );
 	}
-	/* Print, or Save as PDF from the browser's print dialog, in the journal layout (3.0.15). */
-	$out .= '<button type="button" class="bismika-share__btn bismika-share__print" data-bismika-print aria-label="' . esc_attr__( 'Print or save as PDF', 'bismika' ) . '" title="' . esc_attr__( 'Print or save as PDF', 'bismika' ) . '">' . bismika_share_icon( 'print' ) . '</button>';
+
+	/* The menu: every network, email, print, the device's share sheet. */
+	$menu = '';
+	foreach ( $on as $net ) {
+		$menu .= $link( $net, 'bismika-share__item', true );
+	}
+	$menu .= '<button type="button" class="bismika-share__item bismika-share__print" data-bismika-print>' . bismika_share_icon( 'print' ) . '<span>' . esc_html__( 'Print or PDF', 'bismika' ) . '</span></button>';
+	$menu .= '<button type="button" class="bismika-share__item bismika-share__device" data-title="' . esc_attr( $title ) . '" data-url="' . esc_attr( $url ) . '" hidden>' . bismika_share_icon( 'device' ) . '<span>' . esc_html__( 'More apps', 'bismika' ) . '</span></button>';
+	$out .= '<span class="bismika-share__menu">'
+		. '<button type="button" class="bismika-share__btn bismika-share__toggle" aria-expanded="false" aria-controls="bismika-share-panel" aria-label="' . esc_attr__( 'More ways to share', 'bismika' ) . '" title="' . esc_attr__( 'More ways to share', 'bismika' ) . '">' . bismika_share_icon( 'more' ) . '</button>'
+		. '<span class="bismika-share__panel" id="bismika-share-panel" role="group" aria-label="' . esc_attr__( 'Share this article', 'bismika' ) . '">'
+		. '<span class="bismika-share__head">' . esc_html__( 'Share this article', 'bismika' ) . '</span>'
+		. '<span class="bismika-share__grid">' . $menu . '</span></span></span>';
+
 	/* Add as a preferred source on Google: the icon and one word (3.0.18, inc/preferred-source.php). */
 	if ( is_singular( 'post' ) && function_exists( 'bismika_gps_on' ) && bismika_gps_on( 'share' ) ) {
 		$out .= bismika_gps_chip();
@@ -184,7 +228,12 @@ add_filter( 'body_class', static function ( $classes ) {
  */
 add_filter( 'render_block_core/shortcode', static function ( $html ) {
 	/* 3.0.84: every theme shortcode, [bismika_meta] in the header included. */
-	return preg_match( '/\[bismika_[a-z_]+/', $html ) ? do_shortcode( $html ) : $html;
+	if ( ! preg_match( '/\[bismika_[a-z_]+/', $html ) ) {
+		return $html;
+	}
+	$html = do_shortcode( $html );
+	/* 3.0.93: the block wraps its text in <p>; a theme part that is a block of its own (a cell, the facts line) is unwrapped, so no empty paragraphs open gaps around it. */
+	return preg_replace( '~^\s*<p>\s*(<div\b.*</div>)\s*</p>\s*$~s', '$1', $html );
 }, 10 );
 
 /**

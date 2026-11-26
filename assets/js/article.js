@@ -4,6 +4,9 @@
  * 1. The contents beside the article (inc/article.php) marks the section
  *    being read, and keeps that line in view inside its own box.
  * 2. The copy-link button in the share links.
+ * 3. The share menu (3.0.93): opens and closes, closes on Escape or a
+ *    click elsewhere, and offers the device's own share sheet where the
+ *    browser has one (navigator.share).
  */
 ( function () {
 	'use strict';
@@ -112,9 +115,60 @@
 		} );
 	}
 
+	/* 3. The share menu */
+	function shareMenu() {
+		var menus = document.querySelectorAll( '.bismika-share__menu' );
+		if ( ! menus.length ) {
+			return;
+		}
+		function close( menu, focus ) {
+			var btn = menu.querySelector( '.bismika-share__toggle' );
+			menu.classList.remove( 'is-open' );
+			btn.setAttribute( 'aria-expanded', 'false' );
+			if ( focus ) {
+				btn.focus();
+			}
+		}
+		Array.prototype.forEach.call( menus, function ( menu ) {
+			var btn = menu.querySelector( '.bismika-share__toggle' );
+			var device = menu.querySelector( '.bismika-share__device' );
+			menu.classList.add( 'is-ready' );
+			btn.addEventListener( 'click', function ( e ) {
+				var open = ! menu.classList.contains( 'is-open' );
+				menu.classList.toggle( 'is-open', open );
+				btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+				if ( open && 0 === e.detail ) { // opened from the keyboard: move into the menu
+					var first = menu.querySelector( '.bismika-share__item' );
+					if ( first ) {
+						first.focus();
+					}
+				}
+			} );
+			if ( device && navigator.share ) {
+				device.hidden = false;
+				device.addEventListener( 'click', function () {
+					navigator.share( { title: device.getAttribute( 'data-title' ), url: device.getAttribute( 'data-url' ) } ).catch( function () {} );
+				} );
+			}
+			menu.addEventListener( 'keydown', function ( e ) {
+				if ( 'Escape' === e.key && menu.classList.contains( 'is-open' ) ) {
+					close( menu, true );
+				}
+			} );
+		} );
+		document.addEventListener( 'click', function ( e ) {
+			Array.prototype.forEach.call( menus, function ( menu ) {
+				if ( menu.classList.contains( 'is-open' ) && ! menu.contains( e.target ) ) {
+					close( menu, false );
+				}
+			} );
+		} );
+	}
+
 	function init() {
 		railCurrent();
 		copyLink();
+		shareMenu();
 	}
 	if ( 'loading' === document.readyState ) {
 		document.addEventListener( 'DOMContentLoaded', init );

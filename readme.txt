@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.92
+Stable tag: 3.0.93
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.93 =
+A fuller share menu and a facts line under the article header. No Site Setup step.
 
 = 3.0.92 =
 Every notice page rotates 21 lines. No Site Setup step.
@@ -451,6 +454,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.93 =
+* Changed: the level, references, views and video reply pills under the article header are now a facts line set as the metadata bar's last row: small capitals, gold diamonds between, a three-step meter beside the level, the reference count linking to the notes.
+* Added: Telegram joins the share row, and a "More" button opens a menu with twelve networks from the owner's icon pack (X, Facebook, WhatsApp, Telegram, LinkedIn, Reddit, Bluesky, Threads, Pinterest, Tumblr, LINE, email), print, and the phone's own share sheet. Theme Options, Articles, Reading, "Share networks" switches each network.
+* Fixed: theme parts placed in the header by shortcode no longer sit inside empty paragraphs that opened gaps around them.
 
 = 3.0.92 =
 * Changed: every notice page (400, 401, 403, 404, 500, 502, 503 and the database outage) now rotates 21 lines, 130 of them new, so a reader who meets the same error twice rarely sees the same line. More of them name the Islamophobes the site answers: David Wood, Robert Spencer, Pamela Geller, Sam Shamoun, Jochen Katz, Ali Sina, Walid Shoebat, Ergun Caner and Robert Morey.
