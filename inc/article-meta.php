@@ -195,6 +195,13 @@ function bismika_meta_updated() {
 		. '<p class="bismika-metabar__value"><time datetime="' . esc_attr( get_the_modified_date( 'c', $post ) ) . '">' . esc_html( get_the_modified_date( '', $post ) ) . '</time></p></div>';
 }
 
+/**
+ * The facts line under the metadata bar (3.0.93): the level with a
+ * three-step meter, the number of references (a link to the notes), the
+ * views once they pass the threshold, and the video reply. Set in the
+ * metadata bar's small capitals, joined by gold diamonds, so it reads as
+ * the bar's last line.
+ */
 function bismika_meta_facts() {
 	$post = get_post();
 	if ( ! $post ) {
@@ -203,23 +210,26 @@ function bismika_meta_facts() {
 	$out   = array();
 	$level = get_the_terms( $post, 'difficulty_level' );
 	if ( $level && ! is_wp_error( $level ) ) {
-		$t = reset( $level );
-		$out[] = '<a class="bismika-badge bismika-badge--level" href="' . esc_url( get_term_link( $t ) ) . '" title="' . esc_attr__( 'More articles at this level', 'bismika' ) . '">' . esc_html( $t->name ) . '</a>';
-	}
-	$views = (int) get_post_meta( $post->ID, 'post_views_count', true );
-	if ( $views >= BISMIKA_VIEWS_MIN ) {
-		/* translators: %s: view count such as 1.2K */
-		$out[] = '<span class="bismika-badge bismika-badge--views">' . esc_html( sprintf( _n( '%s view', '%s views', $views, 'bismika' ), bismika_format_count( $views ) ) ) . '</span>';
+		$t    = reset( $level );
+		$step = array( 'introductory' => 1, 'intermediate' => 2, 'technical' => 3 );
+		$n    = $step[ $t->slug ] ?? 0;
+		$out[] = '<a class="bismika-fact bismika-fact--level" href="' . esc_url( get_term_link( $t ) ) . '" title="' . esc_attr__( 'More articles at this level', 'bismika' ) . '">'
+			. ( $n ? '<span class="bismika-fact__meter is-' . $n . '" aria-hidden="true"><i></i><i></i><i></i></span>' : '' )
+			. '<span class="screen-reader-text">' . esc_html__( 'Level:', 'bismika' ) . ' </span>' . esc_html( $t->name ) . '</a>';
 	}
 	$refs = bismika_references_count( $post->ID );
 	if ( $refs > 0 ) {
 		$target = ( false !== strpos( (string) $post->post_content, 'data-fn=' ) || false !== strpos( (string) $post->post_content, 'wp:footnotes' ) ) ? '#footnotes' : '#references';
 		/* translators: %s: number of references */
-		$out[] = '<a class="bismika-badge bismika-badge--refs" href="' . esc_attr( $target ) . '">' . esc_html( sprintf( _n( '[%s] Reference', '[%s] References', $refs, 'bismika' ), number_format_i18n( $refs ) ) ) . '</a>';
+		$out[] = '<a class="bismika-fact bismika-fact--refs" href="' . esc_attr( $target ) . '"><b>' . esc_html( number_format_i18n( $refs ) ) . '</b> ' . esc_html( _n( 'reference', 'references', $refs, 'bismika' ) ) . '<span class="bismika-fact__arrow" aria-hidden="true">&darr;</span></a>';
+	}
+	$views = (int) get_post_meta( $post->ID, 'post_views_count', true );
+	if ( $views >= BISMIKA_VIEWS_MIN ) {
+		$out[] = '<span class="bismika-fact bismika-fact--views"><b>' . esc_html( bismika_format_count( $views ) ) . '</b> ' . esc_html( _n( 'view', 'views', $views, 'bismika' ) ) . '</span>';
 	}
 	$video = (string) get_post_meta( $post->ID, 'video_reply_url', true );
 	if ( '' !== $video ) {
-		$out[] = '<a class="bismika-badge bismika-badge--video" href="' . esc_url( $video ) . '" rel="noopener">' . esc_html__( 'Video Reply', 'bismika' ) . '</a>';
+		$out[] = '<a class="bismika-fact bismika-fact--video" href="' . esc_url( $video ) . '" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>' . esc_html__( 'Video reply', 'bismika' ) . '</a>';
 	}
 	return $out ? '<div class="bismika-metafacts">' . implode( '', $out ) . '</div>' : '';
 }

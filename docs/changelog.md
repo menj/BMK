@@ -6,6 +6,40 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.93] - Facts line and share menu - 2026-11-26
+
+### Changed
+
+- **Facts line.** `bismika_meta_facts()` drew the level, views, references
+  and video reply as loose pills well below the metadata bar (and its
+  `.bismika-badge` class collided with the comments' AUTHOR badge). They
+  are now `.bismika-fact` items in one line closed up under the bar
+  (`assets/css/article.css`): the bar's small capitals, gold diamonds
+  between items, a three-bar meter filled to the level (Introductory 1,
+  Intermediate 2, Technical 3), the reference count in the serif linking
+  to the notes, a play mark on the video reply. The verse and critic pills
+  below take the bar's label style and white soft pills.
+- **Empty paragraphs around header parts.** The shortcode block wraps its
+  output in `<p>`; a part that is a block of its own (a metadata cell, the
+  facts line) is now unwrapped in `render_block_core/shortcode`, which
+  removes the gap the browser's empty paragraphs opened.
+
+### Added
+
+- **Share menu.** The row keeps copy link and X, Facebook, WhatsApp and
+  now Telegram; a "More" button opens a card with every network switched
+  on: X, Facebook, WhatsApp, Telegram, LinkedIn, Reddit, Bluesky, Threads,
+  Pinterest (with the featured image), Tumblr, LINE and email, plus print
+  and, where the browser has one, the device's own share sheet
+  (`navigator.share`). Icons from the owner's Minimalist Social Icons Pack
+  (Tumblr and LINE added to `assets/images/social/`). The menu closes on
+  Escape or a click elsewhere, moves focus in when opened from the
+  keyboard, and opens on focus without JavaScript. Plain links, no
+  third-party scripts. Theme Options, Articles, Reading, "Share networks"
+  (`bismika_share_networks`, all on).
+
+---
+
 ## [3.0.92] - Twenty-one lines a notice - 2026-11-26
 
 ### Changed

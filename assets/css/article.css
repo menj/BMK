@@ -233,12 +233,120 @@
 	.bismika-reading > .bismika-prose { max-width: none; }
 }
 
-/* 3.0.82: level, views, references, video reply, verses and critics (inc/article-meta.php). */
-.bismika-metafacts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
-.bismika-badge { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--bm-border); background: var(--bm-surface); color: var(--bm-text); font: 600 .78rem/1.5 var(--bm-sans); text-decoration: none; }
-a.bismika-badge:hover, a.bismika-badge:focus-visible { border-color: currentColor; }
-.bismika-badge--video { background: var(--bm-text); color: #fff; border-color: var(--bm-text); }
-.bismika-metapills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; }
-.bismika-metapills__label { font: 700 .66rem/1 var(--bm-sans); letter-spacing: .12em; text-transform: uppercase; opacity: .65; margin-right: 4px; }
-.bismika-pill-soft { padding: 1px 9px; border-radius: 999px; background: var(--bm-surface); color: var(--bm-text); font: 400 .8rem/1.6 var(--bm-sans); text-decoration: none; opacity: .85; }
-.bismika-pill-soft:hover, .bismika-pill-soft:focus-visible { opacity: 1; text-decoration: underline; }
+/* ---------------------------------------------------------------
+   Facts line under the metadata bar (3.0.93): level with its meter,
+   references, views, video reply; then the verses and critics. Set in
+   the bar's small capitals and joined by gold diamonds, so the line reads
+   as the bar's own last row.
+   --------------------------------------------------------------- */
+.bismika-metafacts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 8px;
+	margin: 0 !important;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--bm-border);
+	font: 700 11px/1.4 var(--bm-sans);
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--bm-meta);
+}
+/* The header is a flex column with a gap (18px, 14px on phones); the facts line closes it up to read as the bar's last row. */
+.bismika-metabar + .bismika-metafacts { margin-top: -18px !important; }
+.bismika-fact {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	color: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.bismika-fact + .bismika-fact::before {
+	content: "";
+	width: 5px;
+	height: 5px;
+	margin: 0 7px 0 14px;
+	background: var(--bm-gold, #b8913a);
+	transform: rotate(45deg);
+}
+.bismika-fact b { font: 700 13px/1 var(--bm-serif); letter-spacing: 0; color: var(--bm-ink); }
+a.bismika-fact:hover,
+a.bismika-fact:focus-visible { color: var(--bm-accent); }
+a.bismika-fact:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 3px; border-radius: 2px; }
+.bismika-fact__arrow { font-size: 12px; letter-spacing: 0; transition: transform .15s; }
+a.bismika-fact:hover .bismika-fact__arrow { transform: translateY(2px); }
+.bismika-fact--video { color: var(--bm-accent); }
+.bismika-fact--video svg { flex: 0 0 14px; }
+
+/* The level meter: three rising bars, filled up to the article's level. */
+.bismika-fact__meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.bismika-fact__meter i { display: block; width: 3px; border-radius: 1px; background: var(--bm-border); }
+.bismika-fact__meter i:nth-child(1) { height: 5px; }
+.bismika-fact__meter i:nth-child(2) { height: 8px; }
+.bismika-fact__meter i:nth-child(3) { height: 12px; }
+.bismika-fact__meter.is-1 i:nth-child(-n+1),
+.bismika-fact__meter.is-2 i:nth-child(-n+2),
+.bismika-fact__meter.is-3 i { background: var(--bm-gold, #b8913a); }
+
+/* Verses and critics: a labelled row of soft pills under the facts. */
+.bismika-metapills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0 !important; }
+.bismika-metafacts + .bismika-metapills { margin-top: 14px !important; }
+.bismika-metapills + .bismika-metapills { margin-top: 8px !important; }
+.bismika-metapills__label { font: 700 10.5px/1 var(--bm-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--bm-meta); margin-right: 6px; }
+.bismika-pill-soft { padding: 3px 11px; border: 1px solid var(--bm-border); border-radius: 999px; background: #fff; color: var(--bm-ink); font: 400 13px/1.5 var(--bm-serif); text-decoration: none; transition: border-color .15s, color .15s; }
+.bismika-pill-soft:hover, .bismika-pill-soft:focus-visible { border-color: var(--bm-accent); color: var(--bm-accent); }
+
+/* ---------------------------------------------------------------
+   Share menu (3.0.93): "More" opens every network, print and the
+   device's share sheet in a small card under the button.
+   --------------------------------------------------------------- */
+.bismika-share { position: relative; }
+.bismika-share__menu { display: inline-flex; }
+.bismika-share__toggle[aria-expanded="true"] { border-color: var(--bm-navy); background: var(--bm-navy); color: #fff; }
+.bismika-share__toggle svg { transition: transform .2s; }
+.bismika-share__toggle[aria-expanded="true"] svg { transform: rotate(45deg); }
+.bismika-share__panel {
+	position: absolute;
+	z-index: 30;
+	top: calc(100% + 10px);
+	right: 0;
+	display: none;
+	box-sizing: border-box;
+	width: 300px;
+	max-width: calc(100vw - 32px);
+	padding: 14px;
+	border: 1px solid var(--bm-border);
+	border-top: 3px solid var(--bm-gold, #b8913a);
+	border-radius: var(--bm-r-card, 12px);
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(21, 39, 76, .16);
+}
+.bismika-share__menu.is-open .bismika-share__panel,
+.bismika-share__menu:not(.is-ready):focus-within .bismika-share__panel { display: block; }
+.bismika-share__head { display: block; margin: 0 2px 10px; font: 700 10.5px/1 var(--bm-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--bm-meta); }
+.bismika-share__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.bismika-share__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--bm-ink);
+	font: 500 13.5px/1.2 var(--bm-sans);
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+.bismika-share__item[hidden] { display: none; }
+.bismika-share__item svg { flex: 0 0 16px; width: 16px; height: 16px; color: var(--bm-navy); }
+.bismika-share__item:hover,
+.bismika-share__item:focus-visible { background: var(--bm-surface); color: var(--bm-navy); }
+.bismika-share__item:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 0; }
+@media (max-width: 699px) {
+	.bismika-metabar + .bismika-metafacts { margin-top: -14px !important; }
+	.bismika-share__panel { right: auto; left: 0; }
+	.bismika-fact + .bismika-fact::before { margin: 0 3px 0 10px; }
+}
