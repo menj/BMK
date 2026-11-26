@@ -459,7 +459,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.94 =
-* Changed: three notice lines (403, 404, 500) on David Wood's 2025 confession to sex with two underage girls when he was eighteen, set against his calling the Prophet a paedophile. Source: ChurchLeaders, 20 November 2025, and Premier Christian News, on his Apologetics Roadshow episode of 9 November 2025.
+* Changed: three notice lines (403, 404, 500) on David Wood's 2025 confession to sex with two underage girls when he was eighteen, set against his calling the Prophet a paedophile. Source: ChurchLeaders, 20 November 2025, reporting his Apologetics Roadshow episode of 9 November 2025.
 
 = 3.0.93 =
 * Changed: the level, references, views and video reply pills under the article header are now a facts line set as the metadata bar's last row: small capitals, gold diamonds between, a three-step meter beside the level, the reference count linking to the notes.
