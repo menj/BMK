@@ -167,3 +167,10 @@
 @media print {
 	.bismika-series-preamble__portrait img { filter: none; }
 }
+.bismika-series-preamble mark {
+	padding: .05em .15em;
+	border-radius: 2px;
+	background: color-mix(in srgb, var(--bm-gold, #b08d3c) 22%, transparent);
+	color: inherit;
+}
+@media print { .bismika-series-preamble mark { background: none; font-weight: 600; } }
