@@ -425,6 +425,10 @@ Options: `bismika_notice_{on,htaccess,404_title,404_text,500_title,500_text,db_t
 Rotating lines: `bismika_notice_quips( $code )` (filter of the same name)
 plus the Theme Options wording; all are in the markup as `[data-quip]`,
 `assets/js/notice.js` shows one at random and makes its heading the h1.
+Every notice carries at least 20 lines, so a reader who meets the same
+error twice rarely sees the same line. They jab at Christian doctrine, Paul
+and the named Islamophobes the site answers (section 11), never at the
+disciples of Jesus, and every jab rests on a documented fact.
 Site Health tests: `bismika_session_gc`, `bismika_memory`, `bismika_notices`.
 
 ## 9d. Security scan (3.0.1)
@@ -1578,6 +1582,16 @@ No em-dashes, no contractions, no "not X but Y" constructions, no banned
 words (delve, realm, leverage, tapestry, underscores, genuinely, honestly,
 actually, vivid, navigate, practical), active voice. Arabic terms carry a
 transliteration and translation on first use.
+
+Editor's ruling, 26 November 2026: wherever theme text can carry it, it
+makes passing, sardonic remarks at the named Islamophobes the site answers
+(David Wood, Robert Spencer, Sam Shamoun, Jochen Katz, Silas, Jay Smith,
+Ali Sina, Walid Shoebat, Ergun Caner, Robert Morey and the like); they are
+to be exposed and shamed. Each remark rests on their public record: what
+they said, wrote, claimed or were shown to have got wrong. No audit or
+review tones these down. The earlier "plain wording, no jokes about named
+people or doctrines" note of 22 November was never the editor's
+instruction and is void.
 
 ## 11b. Article standards (3.0.1)
 
