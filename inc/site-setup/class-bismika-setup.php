@@ -2107,7 +2107,7 @@ class Bismika_Setup {
 			$set++;
 		}
 		if ( $set ) {
-			self::row( 'Articles', __( 'Difficulty levels', 'bismika' ), sprintf( '%d articles given a level (Introductory, Intermediate or Academic / Technical). It is a first pass, scored on length, notes, Arabic and Greek text and technical vocabulary; change any of them in the post editor.', $set ) );
+			self::row( 'Articles', __( 'Difficulty levels', 'bismika' ), sprintf( '%d articles given a level (Introductory, Intermediate or Technical). It is a first pass, scored on length, notes, Arabic and Greek text and technical vocabulary; change any of them in the post editor.', $set ) );
 		}
 	}
 

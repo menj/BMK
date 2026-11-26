@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.85] - The level is called Technical - 2026-11-26
+
+### Changed
+
+- The third `difficulty_level` term is "Technical" (slug `technical`)
+  throughout: the term setup, `inc/data/difficulty.json` and the notes of
+  3.0.82 and 3.0.83. An existing "Academic / Technical" term is renamed
+  once, keeping its articles. No Site Setup step.
+
+---
+
 ## [3.0.84] - Header shortcodes and repeated update notes - 2026-11-26
 
 ### Fixed
@@ -26,14 +37,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   keeping the first, journaled; `bismika_note_dupes()` also hides a repeat
   when a page is shown.
 
+---
+
 ## [3.0.83] - Difficulty levels assigned - 2026-11-25
 
 ### Added
 
 - `difficulty` step and `inc/data/difficulty.json`: slug => level for 381
   articles (103 / 183 / 95). The bottom quarter of the score is
-  Introductory, the top quarter Academic / Technical; 21 Introductory and
-  16 Academic / Technical are set by hand. Journaled; an article with a
+  Introductory, the top quarter Technical; 21 Introductory and
+  16 Technical are set by hand. Journaled; an article with a
   level is left alone. Site Setup version 65.
 
 ---

@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.85
+
+Upload as before (folder named `BMK`). No Site Setup step runs; a term already named "Academic / Technical" is renamed to "Technical" on the first page load. Clear any page cache.
+
+## Upgrading to 3.0.84
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 66 removes "Updated" notes that appear more than once in an article (Undo restores them). The article header's Updated date, difficulty, views and references pills and verse and critic pills now show in place of `[bismika_meta …]` text. Clear any page cache.
+
 ## Upgrading to 3.0.83
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 65 assigns the levels. They are a first pass; adjust any in the post editor. Clear any page cache.

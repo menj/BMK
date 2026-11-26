@@ -2,7 +2,7 @@
 /**
  * inc/article-meta.php: extra article metadata (3.0.82).
  *
- *  - difficulty_level taxonomy (Introductory, Intermediate, Academic / Technical)
+ *  - difficulty_level taxonomy (Introductory, Intermediate, Technical)
  *  - scripture_verse and critic_addressed taxonomies
  *  - video_reply_url and references_count post meta
  *  - post_views_count, counted from the browser through a REST route, so a
@@ -57,14 +57,26 @@ add_action( 'init', function () {
 	) );
 } );
 
+/** 3.0.85: the top level was first called "Academic / Technical"; a site that created it keeps its articles under the new name. */
+add_action( 'init', function () {
+	if ( get_option( 'bismika_difficulty_renamed' ) || ! taxonomy_exists( 'difficulty_level' ) ) {
+		return;
+	}
+	$old = get_term_by( 'name', 'Academic / Technical', 'difficulty_level' );
+	if ( $old && ! term_exists( 'Technical', 'difficulty_level' ) ) {
+		wp_update_term( (int) $old->term_id, 'difficulty_level', array( 'name' => 'Technical', 'slug' => 'technical' ) );
+	}
+	update_option( 'bismika_difficulty_renamed', 1, false );
+}, 15 );
+
 /** The three difficulty terms, created once and never renamed behind the editor's back. */
 add_action( 'init', function () {
 	if ( get_option( 'bismika_difficulty_terms' ) || ! taxonomy_exists( 'difficulty_level' ) ) {
 		return;
 	}
-	foreach ( array( 'Introductory', 'Intermediate', 'Academic / Technical' ) as $name ) {
+	foreach ( array( 'Introductory', 'Intermediate', 'Technical' ) as $name ) {
 		if ( ! term_exists( $name, 'difficulty_level' ) ) {
-			wp_insert_term( $name, 'difficulty_level', array( 'slug' => sanitize_title( 'Academic / Technical' === $name ? 'academic-technical' : $name ) ) );
+			wp_insert_term( $name, 'difficulty_level', array( 'slug' => sanitize_title( $name ) ) );
 		}
 	}
 	update_option( 'bismika_difficulty_terms', 1, false );
