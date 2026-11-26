@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.94] - David Wood's confession - 2026-11-26
+
+### Changed
+
+- Three notice lines, one each on 403, 404 and 500, on David Wood's
+  confession, on his Apologetics Roadshow episode of 9 November 2025, to
+  sexual activity with two underage girls when he was eighteen and out on
+  bail in 1994; he said he came forward because someone was about to
+  expose him. Sources: Stephanie Martin, ChurchLeaders, 20 November 2025
+  ("Apologist David Wood Admits Statutory Rapes, Says Muhammad's Crime Was
+  Worse"); Premier Christian News ("Popular Christian apologist confesses to
+  sexual activity with minors"). The reports differ on the girls' ages
+  (13 and 15, or 14 and 17), so the lines give none. Each line sets the
+  confession against his calling the Prophet a paedophile.
+
+---
+
 ## [3.0.93] - Facts line and share menu - 2026-11-26
 
 ### Changed

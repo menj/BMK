@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.94
+
+Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache.
+
 ## Upgrading to 3.0.93
 
 Upload as before (folder named `BMK`). No Site Setup step runs. Pick the share networks in Theme Options, Articles, Reading. Clear any page cache.

@@ -171,6 +171,7 @@ function bismika_notice_quips( $code ) {
 			array( __( 'Interdict, in miniature', 'bismika' ), __( 'Popes once laid whole kingdoms under interdict and shut every church at once. Our firewall shut one door to one request. If a link on our own site brought you here, tell the editor.', 'bismika' ) ),
 			array( __( 'On Ali Sina’s terms', 'bismika' ), __( 'Ali Sina dares the world to prove him wrong on his own site, under rules he wrote. Our firewall needed no rules of that kind to refuse this request. If a link on our own site brought you here, tell the editor.', 'bismika' ) ),
 			array( __( 'Perish everlastingly', 'bismika' ), __( 'The Athanasian Creed warns that whoever does not keep it whole will perish everlastingly. Our firewall is milder: this request is refused, and that is all. If a link on our own site brought you here, tell the editor.', 'bismika' ) ),
+			array( __( 'Two standards, one firewall', 'bismika' ), __( 'David Wood spends his videos calling the Prophet a paedophile, and in 2025 he admitted to sex with two underage girls when he was eighteen. Our firewall keeps one standard for every request. If a link on our own site brought you here, tell the editor.', 'bismika' ) ),
 		),
 		'404' => array(
 			array( __( 'Three persons, still no page', 'bismika' ), __( 'We searched the Father, the Son and the Holy Spirit, and the page is in none of them. Try the search box below, which is only one.', 'bismika' ) ),
@@ -193,6 +194,7 @@ function bismika_notice_quips( $code ) {
 			array( __( 'Added later, like an article of the creed', 'bismika' ), __( 'The Holy Spirit gained a full article of the creed at Constantinople in 381, fifty-six years after Nicaea. This page never gained an address. Search the archive below.', 'bismika' ) ),
 			array( __( 'A premise that is not there', 'bismika' ), __( 'David Wood’s Islamic Dilemma rests on a premise the Qur’an never states. This link rests on a page we never wrote. Search the archive below.', 'bismika' ) ),
 			array( __( 'Gone, unlike Answering Islam’s errors', 'bismika' ), __( 'Jochen Katz keeps pages online decades after we answered them. We took the opposite course with this one: it is gone. Search the archive below.', 'bismika' ) ),
+			array( __( 'Hidden for thirty years', 'bismika' ), __( 'David Wood kept his sex with two underage girls quiet for three decades and confessed in 2025 only when someone was about to expose him. We hide nothing: this page simply does not exist. Search the archive below.', 'bismika' ) ),
 		),
 		'500' => array(
 			array( __( 'A contradiction in our code', 'bismika' ), __( 'Unlike the two genealogies of Jesus, this one gets fixed, with no harmonising. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
@@ -215,6 +217,7 @@ function bismika_notice_quips( $code ) {
 			array( __( 'Ten years apart', 'bismika' ), __( 'Matthew sets the birth of Jesus under Herod and Luke at the census of Quirinius, about ten years later. We can date this error to the second. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
 			array( __( 'Name the thorn', 'bismika' ), __( 'Paul never said what his thorn in the flesh was. We can say exactly what went wrong here. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
 			array( __( 'Two Easters', 'bismika' ), __( 'East and West still keep Easter on different Sundays. Our server failed on a single date. It is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
+			array( __( 'Confessed only when cornered', 'bismika' ), __( 'David Wood confessed to sex with two underage girls thirty years late, and only because someone was about to expose him. Our server confesses its faults at once: this one is recorded under the reference below. Try again in a moment.', 'bismika' ) ),
 		),
 		'502' => array(
 			array( __( 'Running on Paul’s timetable', 'bismika' ), __( 'Paul expected to be alive at the return. Our server expects to answer within a minute or two, and its record is better. Please try again shortly.', 'bismika' ) ),

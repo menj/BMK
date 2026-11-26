@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.93
+Stable tag: 3.0.94
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.94 =
+Three more notice lines on David Wood. No Site Setup step.
 
 = 3.0.93 =
 A fuller share menu and a facts line under the article header. No Site Setup step.
@@ -454,6 +457,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.94 =
+* Changed: three notice lines (403, 404, 500) on David Wood's 2025 confession to sex with two underage girls when he was eighteen, set against his calling the Prophet a paedophile. Source: ChurchLeaders, 20 November 2025, and Premier Christian News, on his Apologetics Roadshow episode of 9 November 2025.
 
 = 3.0.93 =
 * Changed: the level, references, views and video reply pills under the article header are now a facts line set as the metadata bar's last row: small capitals, gold diamonds between, a three-step meter beside the level, the reference count linking to the notes.
