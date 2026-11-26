@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.97
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 68 runs `article_fixes`, which adds the missing Abstracts, shortens long excerpts and adds a section to the two short articles. The Sam Shamoun index shows its new preamble at once. Clear any page cache.
+
 ## Upgrading to 3.0.96
 
 Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache.

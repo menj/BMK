@@ -6,6 +6,32 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.97] - Content rules for ten articles; who Sam Shamoun is - 2026-11-26
+
+### Fixed
+
+- New Site Setup step **`article_fixes`**, from `inc/data/article-fixes.json`:
+  an Abstract box for ten articles that lacked one (`can-god-die`,
+  `paul-meat-sacrificed-to-idols`, `haman-in-the-quran`,
+  `abraham-and-the-fatherhood-of-god`, `deuteronomy-22-28-29`,
+  `deuteronomy-21-10-14`, `al-faruqi-christian-ethics`, `mariyah-al-qibtiyyah`,
+  `muslims-not-leaving-islam-pew-2026`, `before-you-convert-to-islam-list-answered`);
+  excerpts over 150 characters replaced; "The dialogue al Faruqi wanted" and
+  "What Pew Found Before", each with notes, for the two articles under 2,500
+  words. Only what is missing is added; notes are renumbered in the order they
+  appear and the footnotes meta reordered. Journaled; in every
+  `BISMIKA_SETUP_ADDED` entry; Site Setup version 68.
+
+### Added
+
+- **Preamble to the Sam Shamoun index**: `bismika_series_preamble()` in
+  `inc/series/series.php` prints `inc/data/series-preambles/<key>.html` above
+  an index. It sets out, with paragraph citations, what the Illinois courts
+  found in *In re Marriage of Gabriel*, 2020 IL App (1st) 182710 and 191840,
+  and the point on which his appeal succeeded. The opinions are in
+  `assets/documents/court/`; the portrait, cropped to him alone, in
+  `assets/images/critics/`; styles in `assets/css/series.css`.
+
 ## [3.0.96] - Related card, eight tags - 2026-11-26
 
 ### Changed
