@@ -37,11 +37,11 @@ defined( 'ABSPATH' ) || exit;
  * @param string $html Title markup (the heading, possibly with a link).
  */
 function bismika_title_parts( $html ) {
-	if ( ( false === strpos( $html, ': ' ) && false === strpos( $html, '? ' ) ) || false !== strpos( $html, 'bismika-title__sub' ) ) {
+	if ( ( false === strpos( $html, ': ' ) && false === strpos( $html, '? ' ) && false === strpos( $html, '! ' ) ) || false !== strpos( $html, 'bismika-title__sub' ) ) {
 		return $html;
 	}
 	return preg_replace_callback(
-		'/>([^<>]*?\S)([:?])\s+([^<>]+)</u',
+		'/>([^<>]*?\S)([:?!])\s+([^<>]+)</u',
 		static function ( $m ) {
 			$main = $m[1];
 			$sub  = $m[3];
@@ -49,8 +49,8 @@ function bismika_title_parts( $html ) {
 			if ( $open || str_word_count( wp_strip_all_tags( $sub ) ) < 2 || mb_strlen( trim( $main ) ) < 3 ) {
 				return $m[0];
 			}
-			// A question keeps its mark on the main title; a colon is set apart so the stylesheet can hide it.
-			$mark = '?' === $m[2] ? '?' : '<span class="bismika-title__colon">:</span>';
+			// A question or an exclamation keeps its mark on the main title; a colon is set apart so the stylesheet can hide it.
+			$mark = ':' !== $m[2] ? $m[2] : '<span class="bismika-title__colon">:</span>';
 			return '><span class="bismika-title__main">' . $main . $mark . '</span> <span class="bismika-title__sub">' . $sub . '</span><';
 		},
 		$html,

@@ -332,9 +332,10 @@
 	"criticism-arthur-jefferys-materials-history-text-quran-codices": {
 		"from": [
 			"Criticism of Arthur Jeffery's \"Materials For The History Of The Text Of The Qur'an: The Old Codices\"",
-			"Criticism of Arthur Jeffery's \"Materials for the History of the Text of the Qur'an: The Old Codices\""
+			"Criticism of Arthur Jeffery's \"Materials for the History of the Text of the Qur'an: The Old Codices\"",
+			"Yasir Qadhi on Arthur Jeffery's \"Materials for the History of the Text of the Qur'an\""
 		],
-		"to": "Yasir Qadhi on Arthur Jeffery's \"Materials for the History of the Text of the Qur'an\""
+		"to": "Yasir Qadhi on Arthur Jeffery: \"Materials for the History of the Text of the Qur'an\""
 	},
 	"the-ahruf-of-the-quraan": {
 		"from": [
@@ -1072,8 +1073,11 @@
 		"to": "Sage and Prophet on Trial: A Buddhist Indictment of Muhammad (P) Re-Examined"
 	},
 	"islamic-dilemma": {
-		"from": "Is The \"Islamic Dilemma\" Really A Dilemma?",
-		"to": "Is the \"Islamic Dilemma\" Really a Dilemma?"
+		"from": [
+			"Is The \"Islamic Dilemma\" Really A Dilemma?",
+			"Is the \"Islamic Dilemma\" Really a Dilemma?"
+		],
+		"to": "Is the \"Islamic Dilemma\" Really a Dilemma? Four Premises Tested on the Qur'an's Own Terms"
 	},
 	"quran-abraham-and-the-idols": {
 		"from": [
@@ -1179,8 +1183,11 @@
 		"to": "Prophet Muhammad's Night Journey and Ascension to Heaven: Muhammad Asad on al-Isra' and al-Mi'raj"
 	},
 	"book-review-of-ibn-warraqs-the-quest-for-the-historical-muhammad-ny-2000": {
-		"from": "Book Review of Ibn Warraq&#039;s &quot;The Quest for the Historical Muhammad&quot;, NY: 2000",
-		"to": "Fred M. Donner Reviews Ibn Warraq's \"The Quest for the Historical Muhammad\""
+		"from": [
+			"Book Review of Ibn Warraq&#039;s &quot;The Quest for the Historical Muhammad&quot;, NY: 2000",
+			"Fred M. Donner Reviews Ibn Warraq's \"The Quest for the Historical Muhammad\""
+		],
+		"to": "Fred M. Donner Reviews Ibn Warraq: \"The Quest for the Historical Muhammad\""
 	},
 	"what-islam-stands-for": {
 		"from": "What Islam Stands For",

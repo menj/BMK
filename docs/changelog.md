@@ -6,6 +6,31 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.88] - A subtitle and a summary for every article - 2026-11-26
+
+### Added
+
+- **Summaries under the title.** 147 articles showed no summary under the
+  title, because the article header shows only a written excerpt. Each now
+  has one, written from the article and approved by the editor, in
+  `inc/data/ledes.json` (by slug). Site Setup step `ledes` (version 67)
+  writes it into the excerpt with `$wpdb`, journaled, only where the
+  excerpt is empty; a summary edited on the site is never replaced.
+
+### Changed
+
+- **Subtitles.** `bismika_title_parts()` treats an exclamation mark like a
+  question mark: "Those Are Their High-Flying Lies Indeed! The "Satanic
+  Verses" That Never Were" now sets its second part as the subtitle. Three
+  titles gain one through `retitles.json`: "Is the "Islamic Dilemma"
+  Really a Dilemma? Four Premises Tested on the Qur'an's Own Terms",
+  "Fred M. Donner Reviews Ibn Warraq: "The Quest for the Historical
+  Muhammad"" and "Yasir Qadhi on Arthur Jeffery: "Materials for the History
+  of the Text of the Qur'an"". Addresses are unchanged. On the test copy all
+  367 articles now show a subtitle and a summary.
+
+---
+
 ## [3.0.87] - Captions for every picture - 2026-11-26
 
 ### Fixed
