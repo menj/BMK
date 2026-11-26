@@ -6,6 +6,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.96] - Related card, eight tags - 2026-11-26
+
+### Changed
+
+- **Related card.** `bismika_inline_related_card()` replaces the 3.0.95
+  line with `aside.bismika-relcard`: the article's picture (the navy circle
+  logo when it has none) in a 168px column, "Related" and its subject as a
+  kicker, the title in the serif, its summary clamped to two lines and a
+  "Read the response" cue with an arrow. White card, gold top rule, the
+  theme's card radius and shadow; the whole card is one link and lifts on
+  hover (no motion with reduced motion). Phones: a 96px picture, no
+  summary or subject.
+- **Eight tags at most.** Under an article, `core/post-terms` for tags
+  shows at most `bismika_tags_max` (8): the most used of the article's
+  tags, then sorted by name, through a `get_the_terms` filter that runs
+  only while that block renders. The article keeps all its tags. Theme
+  Options, Articles, After the article.
+
+---
+
 ## [3.0.95] - Share at the end, Related inside the text - 2026-11-26
 
 ### Added

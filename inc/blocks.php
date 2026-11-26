@@ -154,6 +154,37 @@ function bismika_trending_exclude( $args, $taxonomies ) {
 /* -------------------------------------------------------------
  * 2. Primary category pill
  * ----------------------------------------------------------- */
+/*
+ * At most N tags under an article (3.0.96, Theme Options, Articles, After
+ * the article; 8 by default): the most used tags, so each leads to a page
+ * with other articles on it. The article keeps all its tags; only the list
+ * shown is shorter.
+ */
+add_filter( 'pre_render_block', static function ( $pre, $block ) {
+	if ( 'core/post-terms' === ( $block['blockName'] ?? '' ) && 'post_tag' === ( $block['attrs']['term'] ?? '' ) && is_singular( 'post' ) ) {
+		add_filter( 'get_the_terms', 'bismika_tags_shown', 10, 3 );
+	}
+	return $pre;
+}, 10, 2 );
+add_filter( 'render_block_core/post-terms', static function ( $html ) {
+	remove_filter( 'get_the_terms', 'bismika_tags_shown', 10 );
+	return $html;
+}, 1 );
+function bismika_tags_shown( $terms, $post_id, $taxonomy ) {
+	$max = (int) bismika_opt( 'bismika_tags_max' );
+	if ( 'post_tag' !== $taxonomy || ! is_array( $terms ) || $max < 1 || count( $terms ) <= $max ) {
+		return $terms;
+	}
+	usort( $terms, static function ( $a, $b ) {
+		return ( (int) $b->count <=> (int) $a->count ) ?: strcasecmp( $a->name, $b->name );
+	} );
+	$terms = array_slice( $terms, 0, $max );
+	usort( $terms, static function ( $a, $b ) {
+		return strcasecmp( $a->name, $b->name );
+	} );
+	return $terms;
+}
+
 add_filter( 'render_block_core/post-terms', function ( $html, $block, $instance ) {
 	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
 	if ( false === strpos( $class, 'is-style-primary' ) ) {

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.96
+
+Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache.
+
 ## Upgrading to 3.0.95
 
 Upload as before (folder named `BMK`). No Site Setup step runs. The end-of-article share row and the Related line are on by default (Theme Options, Articles, After the article). Clear any page cache.

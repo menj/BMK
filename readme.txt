@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.95
+Stable tag: 3.0.96
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.96 =
+A Related card inside the text, and at most eight tags under an article. No Site Setup step.
 
 = 3.0.95 =
 Share links at the end of each article and a Related link inside the text. No Site Setup step.
@@ -460,6 +463,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.96 =
+* Changed: the Related line inside the text is now a card: the article's picture, its subject, the title, its summary and "Read the response", under a gold rule; the whole card is the link.
+* Changed: at most eight tags show under an article, the most used of them in alphabetical order (Theme Options, Articles, After the article). Articles keep all their tags.
 
 = 3.0.95 =
 * Added: "Share this response" at the end of each article, above the tags, with the header's links and menu (Theme Options, Articles, After the article).

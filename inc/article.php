@@ -250,6 +250,35 @@ function bismika_inline_related_pick( $post_id ) {
 	return $pick ? get_post( $pick ) : null;
 }
 
+/**
+ * The Related card (3.0.96): the article's picture, its subject as a
+ * kicker, the title in the serif, its summary in one or two lines and a
+ * "Read the response" cue. The whole card is the link.
+ *
+ * @param WP_Post $rel Article to show.
+ */
+function bismika_inline_related_card( $rel ) {
+	$url   = get_permalink( $rel );
+	$title = wp_strip_all_tags( get_the_title( $rel ) );
+	$sum   = trim( (string) $rel->post_excerpt );
+	$sum   = '' !== $sum ? wp_trim_words( wp_strip_all_tags( $sum ), 24, '…' ) : '';
+	$cat   = function_exists( 'bismika_primary_category' ) ? bismika_primary_category( $rel->ID ) : null;
+	$cat   = is_object( $cat ) ? $cat->name : '';
+	$thumb = has_post_thumbnail( $rel ) ? get_the_post_thumbnail( $rel, 'medium', array( 'class' => 'bismika-relcard__img', 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ) : '';
+	if ( '' === $thumb ) {
+		$thumb = '<img class="bismika-relcard__img is-fallback" src="' . esc_url( BISMIKA_LOGO_NAVY_URL ) . '" alt="" loading="lazy" decoding="async">';
+	}
+	return '<aside class="bismika-relcard" aria-label="' . esc_attr__( 'Related response', 'bismika' ) . '">'
+		. '<a class="bismika-relcard__link" href="' . esc_url( $url ) . '">'
+		. '<span class="bismika-relcard__media">' . $thumb . '</span>'
+		. '<span class="bismika-relcard__body">'
+		. '<span class="bismika-relcard__kicker">' . esc_html__( 'Related', 'bismika' ) . ( '' !== $cat ? '<span class="bismika-relcard__cat">' . esc_html( $cat ) . '</span>' : '' ) . '</span>'
+		. '<span class="bismika-relcard__title">' . esc_html( $title ) . '</span>'
+		. ( '' !== $sum ? '<span class="bismika-relcard__sum">' . esc_html( $sum ) . '</span>' : '' )
+		. '<span class="bismika-relcard__cue">' . esc_html__( 'Read the response', 'bismika' ) . '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
+		. '</span></a></aside>';
+}
+
 /*
  * The "Related" line goes after paragraph N (Theme Options), only between
  * two plain paragraphs (never beside a verse, hadith or quotation), never
@@ -284,9 +313,7 @@ add_filter( 'the_content', static function ( $content ) {
 		if ( empty( $ends[ $n - 1 ]['between'] ) || in_array( $n, $ad_at, true ) ) {
 			continue;
 		}
-		$line = '<aside class="bismika-inline-related" aria-label="' . esc_attr__( 'Related article', 'bismika' ) . '">'
-			. '<span class="bismika-inline-related__label">' . esc_html__( 'Related', 'bismika' ) . '</span>'
-			. '<a class="bismika-inline-related__link" href="' . esc_url( get_permalink( $rel ) ) . '">' . esc_html( wp_strip_all_tags( get_the_title( $rel ) ) ) . '</a></aside>';
+		$line = bismika_inline_related_card( $rel );
 		return substr_replace( $content, $line, $ends[ $n - 1 ]['offset'], 0 );
 	}
 	return $content;
