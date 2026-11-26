@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.86
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 66 removes repeated "Updated" notes and sections that were added twice (Undo restores them). Clear any page cache.
+
 ## Upgrading to 3.0.85
 
 Upload as before (folder named `BMK`). No Site Setup step runs; a term already named "Academic / Technical" is renamed to "Technical" on the first page load. Clear any page cache.
