@@ -6,6 +6,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.92] - Twenty-one lines a notice - 2026-11-26
+
+### Changed
+
+- **Each notice rotates 21 lines.** `bismika_notice_quips()` carries 20
+  lines for each of 400, 401, 403, 404, 500, 502, 503 and the database
+  outage, plus the Theme Options heading and message: 130 new lines, every
+  heading unique within its page. They follow the editor's ruling of 26
+  November: passing, sardonic remarks at the named Islamophobes the site
+  answers, each resting on the public record (Robert Spencer and Pamela
+  Geller barred from Britain in 2013; Walid Shoebat's story checked by CNN
+  in 2011; Ergun Caner's Turkish boyhood placed in Ohio; Ali Sina's prize
+  on his own terms; David Wood's Islamic Dilemma; Robert Morey's moon god),
+  with Christian doctrine, councils, canons and manuscripts beside them.
+  Never the disciples of Jesus.
+- `docs/ssot.md`: the ruling is written into section 11 (writing rules) and
+  9c (notice pages); the 22 November "plain wording" note is struck from
+  the changelog as void.
+
+---
+
 ## [3.0.91] - The notice pages bite again - 2026-11-26
 
 ### Fixed
@@ -2293,10 +2314,11 @@ existing design.
   read ʿ again; code blocks used for quotations are drawn as quotations.
 - **Sitemap page** draws the site's map (pages, then every subject with
   its articles) in place of the raw [wpseo_html_sitemap] shortcode.
-- **Error pages speak plainly**: the jokes about the Trinity, named
+- ~~**Error pages speak plainly**: the jokes about the Trinity, named
   critics and the Gospels are gone from the 400 to 503 and database
-  notices; saved Theme Options text from the earlier build reads as the
-  new text.
+  notices.~~ Revoked by the editor: this was never his instruction, and
+  3.0.91 restored the lines. The editor's rule is the opposite (ssot.md,
+  section 11).
 - **Layout**: the Discussion band has the page's side margins; Topic
   Index cards keep "View all" at the foot so long subject names no longer
   collide with it; the list of notes is readable size; the Videos page

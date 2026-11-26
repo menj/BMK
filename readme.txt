@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.91
+Stable tag: 3.0.92
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.92 =
+Every notice page rotates 21 lines. No Site Setup step.
 
 = 3.0.91 =
 The notice pages rotate their sharper lines again. No Site Setup step.
@@ -448,6 +451,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.92 =
+* Changed: every notice page (400, 401, 403, 404, 500, 502, 503 and the database outage) now rotates 21 lines, 130 of them new, so a reader who meets the same error twice rarely sees the same line. More of them name the Islamophobes the site answers: David Wood, Robert Spencer, Pamela Geller, Sam Shamoun, Jochen Katz, Ali Sina, Walid Shoebat, Ergun Caner and Robert Morey.
+* Docs: the 22 November note "plain wording, no jokes about named people or doctrines" is void; the editor's ruling (ssot.md, section 11) is to expose and shame the named Islamophobes wherever theme text allows.
 
 = 3.0.91 =
 * Restored: the rotating lines on the error and maintenance pages (404, 500, 502, 503, 400, 401, 403 and the database outage), aimed at Christian doctrine, Paul and the polemicists the site answers. An audit on 22 November had replaced them with plain wording against the editor's instruction. Two new 404 lines, on Jay Smith and Dan Gibson. Theme Options wording still holding the plain text reads as the sharper default; wording the editor wrote is kept.
