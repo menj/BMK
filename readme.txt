@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.88
+Stable tag: 3.0.89
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.89 =
+AdSense Auto ads take the theme's frame and label. No Site Setup step.
 
 = 3.0.88 =
 Site Setup version 67 gives every article a subtitle and a summary under the title.
@@ -439,6 +442,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.89 =
+* Added: Theme Options, Ads, Auto ads, "Fit Auto ads to the theme" (on by default). Units AdSense Auto ads place themselves take the column width, a hairline frame and the Advertisement label; a unit placed after the footer gets a band of its own under a gold rule; units Google cannot fill give their space back; an anchor ad keeps the footer clear. Google's placement, sizes and ad code are untouched.
 
 = 3.0.88 =
 * Added: a summary under the title for the 147 articles that had none. Site Setup step ledes writes it into the excerpt (journaled); an excerpt already written is kept.

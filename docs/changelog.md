@@ -6,6 +6,30 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.89] - Auto ads fitted to the theme - 2026-11-26
+
+### Added
+
+- **Auto ads in the theme's frame.** With AdSense Auto ads placing in-page
+  units, each unit arrived in a bare `div.google-auto-placed` wherever
+  Google chose, one of them below the footer. `assets/css/auto-ads.css`
+  frames them: the reading column's width inside an article and the content
+  width elsewhere, centred, a hairline above and below, and the
+  "Advertisement" label the theme's own slots carry (off when Theme Options
+  turns the label off). A unit placed after the footer sits on a band of its
+  own under the footer's gold rule. A unit AdSense marks `unfilled` gives its
+  space back; a filled unit is never hidden, and Google's placement, sizes
+  and ad code are left as they are. An anchor ad at the foot of the screen
+  pads the page so the footer's last line stays clear.
+- Theme Options, Ads, Auto ads: "Fit Auto ads to the theme" (on). The file
+  loads wherever the AdSense script can print, from Site Kit or the theme.
+  The hint points to AdSense's own controls: "Excluded areas" in the Auto
+  ads page editor keeps units out of the header and footer, and "Ad load"
+  sets how many appear. The theme's fixed slots still skip verses, hadith
+  and quotations; Auto ads cannot be told to.
+
+---
+
 ## [3.0.88] - A subtitle and a summary for every article - 2026-11-26
 
 ### Added

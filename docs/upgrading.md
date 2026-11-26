@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.89
+
+Upload as before (folder named `BMK`). No Site Setup step runs. Auto ads now take the theme's frame (Theme Options, Ads, Auto ads). In AdSense, Ads, your site, Auto ads: use "Excluded areas" to keep units out of the header and footer, and "Ad load" to set how many appear. Clear any page cache.
+
 ## Upgrading to 3.0.88
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 67 writes a summary into the 147 articles that had none and gives three titles a subtitle (Undo restores them). Clear any page cache.
