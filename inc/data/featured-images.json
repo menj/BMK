@@ -2710,5 +2710,41 @@
 		"width": 1280,
 		"height": 720,
 		"photo_id": 39027267
+	},
+	"how-the-new-testament-became-scripture": {
+		"file": "images/bible/how-the-new-testament-became-scripture-photo.webp",
+		"title": "A dimly lit open Bible displayed on a wooden altar, highlighting its pages.",
+		"alt": "A dimly lit open Bible displayed on a wooden altar, highlighting its pages.",
+		"credit": "Photo by Wendy van Zyl on Pexels",
+		"creator": "Wendy van Zyl",
+		"source": "https://www.pexels.com/photo/tilt-shift-photography-of-opened-bible-7076710/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 7076710
+	},
+	"taqiyya": {
+		"file": "images/islam/taqiyya-photo.webp",
+		"title": "A person reads the Quran inside a mosque with intricate carpet design, reflecting peace and spirituality.",
+		"alt": "A person reads the Quran inside a mosque with intricate carpet design, reflecting peace and spirituality.",
+		"credit": "Photo by Emre Ateşoğlu on Pexels",
+		"creator": "Emre Ateşoğlu",
+		"source": "https://www.pexels.com/photo/devout-reading-of-the-quran-in-mosque-interior-30890556/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 30890556
+	},
+	"before-you-convert-to-islam-list-answered": {
+		"file": "images/islam/before-you-convert-to-islam-list-answered-photo.webp",
+		"title": "Elegant interior shot of Cairo mosque with stunning chandeliers and reflections.",
+		"alt": "Elegant interior shot of Cairo mosque with stunning chandeliers and reflections.",
+		"credit": "Photo by Ahmed Salama on Pexels",
+		"creator": "Ahmed Salama",
+		"source": "https://www.pexels.com/photo/majestic-interior-of-the-mosque-in-cairo-33914010/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 33914010
 	}
 }
