@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.106
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 75 publishes "What Is Taqiyya?", adds three glossary entries and retargets the death of Muhammad. Add a featured image to the taqiyya article.
+
 ## Upgrading to 3.0.105
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 74 rewrites the Mary in the Trinity article. Clear any page cache.

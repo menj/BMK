@@ -1925,7 +1925,8 @@ class Bismika_Setup {
 				if ( ! empty( $r['date'] ) ) {
 					$gmt  = ! empty( $r['date_gmt'] ) ? $r['date_gmt'] : get_gmt_from_date( (string) $r['date'] );
 					$args = array_merge( $args, array(
-						'post_status'   => strtotime( $gmt . ' UTC' ) > time() ? 'future' : 'publish',
+						/* 3.0.106: a file marked as a draft stays a draft, whatever its date. */
+						'post_status'   => 'draft' === ( $r['status'] ?? '' ) ? 'draft' : ( strtotime( $gmt . ' UTC' ) > time() ? 'future' : 'publish' ),
 						'post_date'     => $r['date'],
 						'post_date_gmt' => $gmt,
 					) );

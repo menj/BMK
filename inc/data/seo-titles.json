@@ -730,9 +730,10 @@
 		},
 		"death-of-muhammad": {
 			"from": [
-				"Death Of Muhammad: Why The Poison Argument Fails %sep% %sitename%"
+				"Death Of Muhammad: Why The Poison Argument Fails %sep% %sitename%",
+				"The Death of Muhammad (P) %sep% %sitename%"
 			],
-			"to": "The Death of Muhammad (P) %sep% %sitename%"
+			"to": "How Did Muhammad Die? %sep% %sitename%"
 		},
 		"quran-abraham-and-the-idols": {
 			"from": [
