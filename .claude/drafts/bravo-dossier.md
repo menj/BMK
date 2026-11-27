@@ -309,3 +309,23 @@ Scholars Refuting the Status of the NT as An Inspired
 - Bravo has opted to attack the Holy Bible.
 - Hence, Bravo is in a no win situation since to accept the Quran is to accept the Holy Bible.
 - In light of this, Bravo's appeal to atheists and unbelievers to attack the Holy Bible only demonstrates just how desperate and weak Bravo's arguments truly are.
+---
+
+# Recent scholarship, checked 2026-11-27 (publisher records, catalogues or reviews)
+
+| Stage of the argument | Work | Checked details |
+|---|---|---|
+| Canon lists | Edmon L. Gallagher and John D. Meade, *The Biblical Canon Lists from Early Christianity: Texts and Analysis* | Oxford University Press, 2017 (some listings 2018); reviewed by L. M. McDonald, RBL 10/2018 |
+| Canon formation | Lee Martin McDonald, *The Formation of the Biblical Canon*, 2 vols. | Bloomsbury T&T Clark, 2017 (WorldCat print 2018); vol. 2 the New Testament; revises *The Biblical Canon* (2006) |
+| Canon, the case for an early canon (to be answered) | Michael J. Kruger, *Canon Revisited* (Crossway, 2012); *The Question of Canon* (IVP Academic, 2013); *Christianity at the Crossroads* (IVP Academic, 2018) | "intrinsic" model of canon |
+| Canon, overview | John Barton, *A History of the Bible: The Book and Its Faiths* | Allen Lane, 2019; no council legislated the canon, usage did |
+| Dating the papyri | Brent Nongbri, *God's Library: The Archaeology of the Earliest Christian Manuscripts* | Yale University Press, 2018; palaeographic dates less precise than claimed |
+| Manuscripts as artefacts | Larry W. Hurtado, *The Earliest Christian Artifacts* | Eerdmans, 2006 (some listings 2005) |
+| The text as transmitted | D. C. Parker, *The Living Text of the Gospels* (Cambridge, 1997); *Textual Scholarship and the Making of the New Testament* (Oxford, 2012, Lyell Lectures) | |
+| Variants, the conservative calibration (to be answered) | Elijah Hixson and Peter J. Gurry, eds., *Myths and Mistakes in New Testament Textual Criticism* | IVP Academic, 2019; Gurry: about 500,000 variants excluding spelling |
+| Pseudepigraphy | Bart D. Ehrman, *Forgery and Counterforgery* | Oxford University Press, 2012 (some listings 2013/2014); 2 Peter about 120 CE |
+| 2 Peter | Jörg Frey, *The Letter of Jude and the Second Letter of Peter: A Theological Commentary*, trans. Kathleen Ess | Baylor University Press, 2018 (German 2015); 2 Peter a witness to second-century debate |
+| 2 Peter | Kelsie Rodenbiker, *Novum Testamentum* (2023), on 2 Peter as pseudepigraphal "exemplarity" | issue and pages to confirm |
+| Pastorals | Raymond F. Collins, *1 & 2 Timothy and Titus* (NTL, 2002); a new HNT commentary by Krauter (Mohr Siebeck, 2026) replacing Dibelius | Krauter title to confirm |
+
+Still to search when the limit resets: the Greek style of the New Testament (recent studies on Koine and Septuagintal style); recent work on the Apostolic Fathers' use of New Testament writings (e.g. Gregory and Tuckett, eds., *The Reception of the New Testament in the Apostolic Fathers*, Oxford 2005); Muratorian Fragment dating (fourth-century proposals); Athanasius' 39th Festal Letter; recent journal articles (NTS, JBL, NovT, JECS) on canon and pseudepigraphy; Qur'anic manuscript studies to answer the variants objection (already in our articles: Sadeghi and Goudarzi; van Putten).
