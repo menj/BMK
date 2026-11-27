@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.98
+Stable tag: 3.0.99
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.99 =
+The writer's own commentary removed from the Sam Shamoun preamble and the Haman article. Site Setup version 70.
 
 = 3.0.98 =
 Bible references point to the verse on the primary Bible reference, with no source named in the text. Site Setup version 69.
@@ -469,6 +472,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.99 =
+* Changed: sentences in which the writer comments on the text itself ("neither do we", "we leave them aside", "we do not claim that", "honesty requires us to say") are removed from the Sam Shamoun preamble and the article on Haman in the Qur'an; caveats the evidence needs are kept as statements of fact. Site Setup version 70 makes the change on the live article.
 
 = 3.0.98 =
 * Changed: every honorific for God becomes a ligature, the four (﷾ ﷿ ﷻ ﵎) taken in turn where the original names no formula; bracketed ligatures such as "(ﷺ)" lose their brackets, and spelled-out blessings in brackets become ﷺ. Site Setup converts the archive.

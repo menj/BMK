@@ -9,6 +9,15 @@
 - Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
 - Before finalising content, search it for `(P)` and the other bracketed forms; none may remain.
 
+## No commentary of our own (owner's standing rule, set 2026-11-27)
+
+Applies to ALL content: articles, sections, preambles, notes, summaries, captions, notices.
+
+- **State the evidence and the argument; never narrate the writer.** No sentences in which "we" comment on what the text does or declines to do: "neither do we", "we leave them aside", "what concerns us is", "we do not claim that", "we claim only that", "honesty requires us to say", "we do not follow them", "we do not rest the case on it", "everything below is taken from", "this note asks", "taken alone, settles nothing", "answered on their merits".
+- A caveat the evidence requires is stated as a fact about the evidence ("The reading is disputed.", "The dating of Joseph is contested."), never as the writer's disclaimer.
+- The editorial "we" stays where it carries the argument or the verdict ("We know what came: …").
+- Before finalising content, search it for these forms; none may remain.
+
 ## Bible references (owner's standing rule, set 2026-11-26)
 
 These are permanent, mandatory, project-wide requirements unless the owner amends or revokes them.

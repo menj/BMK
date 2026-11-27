@@ -6,6 +6,32 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.99] - No commentary of our own - 2026-11-27
+
+### Changed
+
+- **Owner's rule, for all content:** state the evidence and the argument;
+  never narrate the writer. Recorded in `.claude/CLAUDE.md`.
+- `inc/data/series-preambles/sam-shamoun.html`: removed "This note asks a
+  prior question, insha'Allah", "Everything below is taken from those
+  opinions and quoted as the court wrote it", "The private affairs of his
+  former wife and their two children are theirs, and we leave them aside.
+  What concerns us is what the courts found about him", "The opinions do not
+  describe that conduct, and neither do we", and "A man's private failures,
+  taken alone, settle nothing about his arguments, and the articles below
+  answer those arguments on their merits". The preamble is read from the
+  file, so the change shows as soon as the theme is uploaded.
+- Haman in the Qur'an (`haman-in-the-quran`): four hedges rewritten as
+  statements of fact ("The reading is disputed.", "The dating of Joseph is
+  contested.", "The Qur'an's case does not rest on it.", and the Bucaille
+  sentence without "We do not follow them"), in
+  `inc/data/articles/2026-11-debate-answers.json` and, for the live article,
+  four `link_wording` entries.
+- Site Setup version 70 runs `link_wording` and `salutations`; every
+  earlier entry in `BISMIKA_SETUP_ADDED` now lists both.
+
+---
+
 ## [3.0.98] - Bible references to the verse itself - 2026-11-27
 
 ### Changed
