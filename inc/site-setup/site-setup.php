@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '73';
+const BISMIKA_SETUP_VERSION = '74';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -79,17 +79,18 @@ const BISMIKA_SETUP_ADDED = array(
 	'58' => array( 'slugs', 'link_wording', 'note_dupes', 'revisions', 'seo_titles', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'salutations', 'articles', 'image_sizes', 'redirects' ),
 	'59' => array( 'link_wording', 'note_dupes', 'revisions', 'seo_titles', 'slugs', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'salutations', 'articles', 'image_sizes', 'redirects' ),
 	'60' => array( 'revisions', 'seo_titles', 'slugs', 'link_wording', 'note_dupes', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'salutations', 'articles', 'image_sizes', 'redirects' ),
-	'61' => array( 'link_wording', 'note_dupes', 'documents', 'retitles', 'seo_titles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects' ),
-	'62' => array( 'documents_page', 'difficulty', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects' ),
-	'64' => array( 'difficulty', 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects' ),
-	'65' => array( 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects' ),
-	'66' => array( 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects' ),
-	'67' => array( 'article_fixes', 'bible_links', 'salutations', 'link_wording', 'articles', 'image_sizes', 'slugs', 'redirects' ),
-	'68' => array( 'bible_links', 'salutations', 'link_wording', 'articles', 'image_sizes', 'article_fixes', 'slugs', 'redirects' ),
-	'69' => array( 'link_wording', 'salutations', 'articles', 'image_sizes', 'article_fixes', 'slugs', 'redirects' ),
-	'70' => array( 'articles', 'image_sizes', 'salutations', 'article_fixes', 'slugs', 'redirects' ),
-	'71' => array( 'article_fixes', 'salutations', 'slugs', 'redirects' ),
-	'72' => array( 'slugs', 'redirects', 'article_fixes' ),
+	'61' => array( 'link_wording', 'note_dupes', 'documents', 'retitles', 'seo_titles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects', 'revisions' ),
+	'62' => array( 'documents_page', 'difficulty', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects', 'revisions' ),
+	'64' => array( 'difficulty', 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects', 'revisions' ),
+	'65' => array( 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects', 'revisions' ),
+	'66' => array( 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes', 'slugs', 'redirects', 'revisions' ),
+	'67' => array( 'article_fixes', 'bible_links', 'salutations', 'link_wording', 'articles', 'image_sizes', 'slugs', 'redirects', 'revisions' ),
+	'68' => array( 'bible_links', 'salutations', 'link_wording', 'articles', 'image_sizes', 'article_fixes', 'slugs', 'redirects', 'revisions' ),
+	'69' => array( 'link_wording', 'salutations', 'articles', 'image_sizes', 'article_fixes', 'slugs', 'redirects', 'revisions' ),
+	'70' => array( 'articles', 'image_sizes', 'salutations', 'article_fixes', 'slugs', 'redirects', 'revisions' ),
+	'71' => array( 'article_fixes', 'salutations', 'slugs', 'redirects', 'revisions' ),
+	'72' => array( 'slugs', 'redirects', 'article_fixes', 'revisions', 'salutations' ),
+	'73' => array( 'revisions', 'salutations' ),
 );
 
 require __DIR__ . '/data.php';
