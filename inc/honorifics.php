@@ -175,13 +175,36 @@ function bismika_honorifics_convert( $text, array &$stats ) {
 	$stats += array( 'done' => 0, 'left' => 0 );
 	$text   = (string) $text;
 
+	/* 3.0.98: a ligature already written in brackets, "(ﷺ)", loses its brackets. */
+	$text = (string) preg_replace_callback( '~\((?:[\s\x{00A0}]*)([\x{FD40}-\x{FDFF}])(?:[\s\x{00A0}]*)\)~u', static function ( $m ) use ( &$stats ) {
+		$stats['done']++;
+		return $m[1];
+	}, $text );
+
 	/* God: "Allah Subhana Wa Ta'ala", "(SWT)", "(T)" (3.0.98, also as <sup>(T)</sup>), "ʿazza wa jall" and the rest, after His name or "He". */
 	$god  = '(?:Allaah|Allah|Allāh|God|Lord|He|Him|His)[\s\x{00A0}]*(?:<(?:em|i)>[\s\x{00A0}]*)?';
 	$divine = array(
-		"\u{FDFE}" => '\(?(?:[Ss]ubh?ana(?:hu)?|[Ss]ubhan)[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Tt]a[\'’`]?[Aa]laa?\)?|\(?(?:SWT|S\.W\.T\.?|swt|s\.w\.t\.?)\)?|(?:<sup\b[^>]*>[\s\x{00A0}]*)?\(T\)(?:[\s\x{00A0}]*<\/sup>)?',
+		"\u{FDFE}" => '\(?(?:[Ss]ubh?ana(?:hu)?|[Ss]ubhan)[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Tt]a[\'’`]?[Aa]laa?\)?|\(?(?:SWT|S\.W\.T\.?|swt|s\.w\.t\.?)\)?',
 		"\u{FDFF}" => '\(?[`ʿ\']?[Aa]zza[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Jj]all?\)?|\(AWJ\)',
 		"\u{FDFB}" => '\(?[Jj]alla[\s\x{00A0}-]*[Jj]alaa?luhu\)?|\(JJ\)',
 		"\u{FD4E}" => '\(?[Tt]abaraka?[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Tt]a[\'’`]?[Aa]laa?\)?',
+	);
+	/*
+	 * 3.0.98: a mark that names no particular formula ("(T)", "(glory be to
+	 * Him)", "(the Glorious and Exalted)", "(Exalted is He)") takes the four
+	 * ligatures for God in turn, so a text does not repeat one throughout.
+	 */
+	$turns = array( "\u{FDFE}", "\u{FDFF}", "\u{FDFB}", "\u{FD4E}" );
+	$turn  = 0;
+	$text  = (string) preg_replace_callback(
+		'/(' . $god . ')(?:(?:<sup\b[^>]*>[\s\x{00A0}]*)?\(T\)(?:[\s\x{00A0}]*<\/sup>)?|\((?:[Tt]he )?[Gg]lorious and [Ee]xalted\)|\([Gg]lory be to [Hh]im\)|\((?:[Gg]lorified and )?[Ee]xalted is [Hh]e\))(?:[\s\x{00A0}]*<\/(?:em|i)>)?/u',
+		static function ( $m ) use ( $turns, &$turn, &$stats ) {
+			$stats['done']++;
+			$name = preg_replace( '/[\s\x{00A0}]*<(?:em|i)>[\s\x{00A0}]*$/u', ' ', $m[1] );
+			$lig  = $turns[ $turn++ % 4 ];
+			return ( preg_match( '/[\s\x{00A0}]$/u', $name ) ? $name : $name . ' ' ) . $lig;
+		},
+		$text
 	);
 	foreach ( $divine as $lig => $re ) {
 		$text = (string) preg_replace_callback( '/(' . $god . ')(?:' . $re . ')(?![\p{L}])(?:[\s\x{00A0}]*<\/(?:em|i)>)?/u', static function ( $m ) use ( $lig, &$stats ) {
@@ -197,7 +220,7 @@ function bismika_honorifics_convert( $text, array &$stats ) {
 		return $text;
 	}
 	$main  = bismika_honorific_main( $text );
-	$forms = 'P|p|PBUH|pbuh|Pbuh|SAW|saw|SAWS|saws|S\.A\.W\.?|s\.a\.w\.?|S\.A\.W\.S\.?|AS|A\.S\.?|S|s|RA|ra|Ra|R\.A\.?|r\.a\.?|[Pp]eace be upon him|[Pp]eace be upon her|[Pp]eace be upon them|[Rr]adi(?:y?a)?[\s-]?[Aa]llahu? [Aa]nh[ua]';
+	$forms = 'P|p|PBUH|pbuh|Pbuh|SAW|saw|SAWS|saws|S\.A\.W\.?|s\.a\.w\.?|S\.A\.W\.S\.?|AS|A\.S\.?|S|s|RA|ra|Ra|R\.A\.?|r\.a\.?|[Mm]ay (?:[Aa]llah|God) bless him and grant him peace|[Mm]ay (?:peace|pface) be (?:upon )?him|[Pp]eace be upon him|[Pp]eace be upon her|[Pp]eace be upon them|[Rr]adi(?:y?a)?[\s-]?[Aa]llahu? [Aa]nh[ua]';
 	$re    = '~(?<=[\s\x{00A0}>;\p{L}\'’`?])(?:<sup\b[^>]*>\s*)?\((' . $forms . ')\)(?:\s*</sup>)?~u';
 	return (string) preg_replace_callback( $re, static function ( $m ) use ( $text, $main, &$stats ) {
 		$start = $m[0][1];

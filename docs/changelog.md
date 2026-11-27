@@ -19,7 +19,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   content and to the footnotes meta; journaled. Every destination was checked
   (page 200, `id="v<n>"` present). The seed snapshot and the optimise and
   revision records are updated to match. Site Setup version 69.
-- Honorifics: "(T)" after Allah, God or "He", also written `<sup>(T)</sup>`, now becomes the ligature ﷾ like "(SWT)", with one space before it; "Allaah" is recognised as a name. The `salutations` step runs again (in `BISMIKA_SETUP_ADDED` 67 and 68), converting the 18 such marks in the archive and any (P) left in new text. The Sam Shamoun preamble and the new Abstracts use ﷺ.
+- Honorifics, retroactive by the owner's ruling: every honorific for God becomes a ligature. "(T)" (also `<sup>(T)</sup>`), "(glory be to Him)", "(the Glorious and Exalted)" and "(Exalted is He)" take the four ligatures for God (﷾ ﷿ ﷻ ﵎) in turn within a text; a spelled-out formula keeps its own. A ligature in brackets, "(ﷺ)", loses them (166 in the archive), and "(may peace be upon him)", "(may God bless him and grant him peace)" and their misspellings become ﷺ. One space always stands before the ligature; "Allaah" is recognised as a name. The `salutations` step runs again (in `BISMIKA_SETUP_ADDED` 67 and 68), converting the 18 such marks in the archive and any (P) left in new text. The Sam Shamoun preamble and the new Abstracts use ﷺ.
 - Kept on purpose: a scholarly commentary (Robertson's *Word Pictures*), a
   lexicon entry and a version comparison that the primary reference does not
   yet carry, and missionary pages cited as the object of a reply.
