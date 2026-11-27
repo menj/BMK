@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.104
+Stable tag: 3.0.105
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.105 =
+"Does the Qur'an Say About Mary in the Trinity?" rewritten on Qur'an 5:116 and the worship of Mary. Site Setup version 74.
 
 = 3.0.104 =
 Short article addresses again: the keyword addresses of 3.0.76 shortened (for example /mary-in-the-trinity/), each with a Rank Math 301 from the long one. Site Setup version 73.
@@ -486,6 +489,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.105 =
+* Changed: "Does the Qur'an Say About Mary in the Trinity?" (/mary-in-the-trinity/) rewritten, 3,100 words with an Abstract and 30 notes: Qur'an 4:171, 5:73, 5:75 and 5:116 read together; the Sub tuum praesidium, the Collyridians, Theotokos, the Hail Mary, the Salve Regina, Liguori and Lumen Gentium 62; latria and hyperdulia weighed against Qur'an 35:13-14.
 
 = 3.0.104 =
 * Changed: the 173 article and page addresses lengthened in 3.0.76 are short again, mostly their archive slugs (/mary-in-the-trinity/, /marriage-of-aisha/, /contact/); a few vague or misspelt ones get a short keyword slug instead. Each long address is kept as an old slug, so Rank Math holds its 301; links inside articles are rewritten.

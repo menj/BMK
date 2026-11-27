@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.105] - Mary in the Trinity, rewritten - 2026-11-27
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-16.json`: "Does the Qur'an Say About Mary in
+  the Trinity?" rewritten (3,100 words, Abstract, 30 notes), keeping its
+  2005 date and the address `/mary-in-the-trinity/`.
+- Site Setup version 74 runs `revisions` and `salutations`.
+
 ## [3.0.104] - Short addresses again - 2026-11-27
 
 ### Changed
