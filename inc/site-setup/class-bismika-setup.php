@@ -2176,7 +2176,7 @@ class Bismika_Setup {
 		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ) ) );
 		$done  = array();
 		foreach ( $slugs as $slug ) {
-			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			$post = bismika_post_by_slug( $slug );
 			if ( ! $post ) {
 				continue;
 			}
@@ -3103,7 +3103,7 @@ class Bismika_Setup {
 		$sticky = (array) get_option( 'sticky_posts', array() );
 		$added  = 0;
 		foreach ( bismika_setup_editors_picks() as $slug ) {
-			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			$post = bismika_post_by_slug( $slug );
 			if ( $post && ! in_array( $post->ID, $sticky, true ) ) {
 				$sticky[] = $post->ID;
 				$added++;

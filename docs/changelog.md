@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.104] - Short addresses again - 2026-11-27
+
+### Changed
+
+- `inc/data/slugs.json`: the 173 addresses lengthened in 3.0.76 are mapped
+  back to short ones, mostly their archive slugs (`mary-in-the-trinity`,
+  `marriage-of-aisha`, `contact`); vague or misspelt ones get a short keyword
+  slug (`ahad-in-surah-al-ikhlas`, `qiraat-of-the-quran`, `john-10-36`).
+  The long address stays as `_wp_old_slug`, from which the `redirects` step
+  writes the 301 into Rank Math. `bismika_slug_now()` follows the chain.
+
+### Fixed
+
+- `article_fixes`, the editors' picks and the `legacy-urls.json` redirects
+  look articles up with `bismika_post_by_slug()`, so a renamed article is
+  still found.
+- Site Setup version 73 runs `slugs` and `redirects` for every site.
+
 ## [3.0.103] - Shamoun on the PBD Podcast, answered - 2026-11-27
 
 ### Added

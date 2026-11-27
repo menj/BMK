@@ -33,4 +33,10 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Mandatory compliance check before finalising any content**: run `python3 .claude/tools/bible_compliance.py`. It must report no visible mention of the domain or site name and no link to another Bible text site outside the documented exceptions in `.claude/bible-gaps.md`.
 - Live content is changed through a Site Setup step (see `bible_links` and `inc/data/bible-links.json`), never by editing the seed alone.
 
+## Addresses (owner's standing rule, set 2026-11-27)
+
+- **Slugs are short and keyword-led**: a few words naming the subject a reader searches for (`mary-in-the-trinity`, `marriage-of-aisha`, `jizya-in-islam`), never a sentence or the full title. Aim for 35 characters or fewer.
+- Never lengthen an existing address for SEO. Change one only when it is vague, misspelt or long-winded, through `inc/data/slugs.json` and the `slugs` step.
+- **Every 301 is held by Rank Math.** The old slug stays as `_wp_old_slug` and the `redirects` step writes the redirect into Rank Math; never add redirects in .htaccess, a plugin or theme code alone.
+
 Keep the five base documents to the theme-docs standard whenever a change affects what they describe.
