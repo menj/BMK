@@ -2193,13 +2193,24 @@ class Bismika_Setup {
 
 			$ins = $data['inserts'][ $slug ] ?? null;
 			if ( is_array( $ins ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
-				$at = strpos( $content, (string) $ins['before'] );
-				$at = false !== $at ? strrpos( substr( $content, 0, $at ), '<!-- wp:heading' ) : false;
+				/* 3.0.103: 'raw' places the insert straight before the last occurrence of 'before' (e.g. "[cite]"). */
+				if ( 'raw' === ( $ins['at'] ?? '' ) ) {
+					$at = strrpos( $content, (string) $ins['before'] );
+				} else {
+					$at = strpos( $content, (string) $ins['before'] );
+					$at = false !== $at ? strrpos( substr( $content, 0, $at ), '<!-- wp:heading' ) : false;
+				}
 				if ( false === $at ) {
 					$at = strrpos( $content, '<!-- wp:footnotes' );
 				}
 				if ( false !== $at ) {
 					$content = substr( $content, 0, $at ) . (string) $ins['html'] . substr( $content, $at );
+					$changed[] = 'added section';
+					if ( empty( $ins['notes'] ) ) {
+						$ins = null; // Notes in the article's own inline form; the Footnotes block is left alone.
+					}
+				}
+				if ( is_array( $ins ) && false !== $at ) {
 					$notes   = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
 					$notes   = is_array( $notes ) ? $notes : array();
 					foreach ( (array) ( $ins['notes'] ?? array() ) as $n ) {
@@ -2208,7 +2219,6 @@ class Bismika_Setup {
 					if ( false === strpos( $content, '<!-- wp:footnotes' ) ) {
 						$content = rtrim( $content ) . "\n\n<!-- wp:footnotes /-->";
 					}
-					$changed[] = 'added section';
 				}
 			}
 

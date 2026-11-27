@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.102
+Stable tag: 3.0.103
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.103 =
+Sam Shamoun's claims on the PBD Podcast answered in the articles on Aisha, the jizya and the virgins of paradise, and in his index preamble. Site Setup version 72.
 
 = 3.0.102 =
 Faster pages: one stylesheet request, the text fonts preloaded, and smaller copies of large pictures made in the background. Site Setup version 71.
@@ -480,6 +483,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.103 =
+* Added: sections answering Sam Shamoun's claims on the PBD Podcast (episode 684) in "The Young Marriage of Aisha", "Jizya in Islam" and "'Virgins of Paradise' in Christianity", and "In his own words" in the preamble to his index; the podcast linked with rel="nofollow noopener", each citation at its timestamp.
 
 = 3.0.102 =
 * Performance: the theme's stylesheets for a page are joined into one cached file in uploads/bismika-cache/ (about ten blocking requests become one; 16.5 KB compressed on the home page); EB Garamond regular and semibold are preloaded; pictures wider than 650 pixels get 600, 900 and 1,200-pixel copies, made a few each minute, so cards no longer download 1,400-pixel files.

@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '71';
+const BISMIKA_SETUP_VERSION = '72';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -85,9 +85,10 @@ const BISMIKA_SETUP_ADDED = array(
 	'65' => array( 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes' ),
 	'66' => array( 'retitles', 'ledes', 'article_fixes', 'bible_links', 'link_wording', 'salutations', 'articles', 'image_sizes' ),
 	'67' => array( 'article_fixes', 'bible_links', 'salutations', 'link_wording', 'articles', 'image_sizes' ),
-	'68' => array( 'bible_links', 'salutations', 'link_wording', 'articles', 'image_sizes' ),
-	'69' => array( 'link_wording', 'salutations', 'articles', 'image_sizes' ),
-	'70' => array( 'articles', 'image_sizes', 'salutations' ),
+	'68' => array( 'bible_links', 'salutations', 'link_wording', 'articles', 'image_sizes', 'article_fixes' ),
+	'69' => array( 'link_wording', 'salutations', 'articles', 'image_sizes', 'article_fixes' ),
+	'70' => array( 'articles', 'image_sizes', 'salutations', 'article_fixes' ),
+	'71' => array( 'article_fixes', 'salutations' ),
 );
 
 require __DIR__ . '/data.php';
