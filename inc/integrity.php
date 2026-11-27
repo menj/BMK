@@ -156,6 +156,7 @@ function bismika_security_scan() {
 
 	/* 4. Every PHP file under wp-content, plus PHP handlers in uploads. */
 	$sigs  = bismika_scan_signatures();
+	$js_sigs = function_exists( 'bismika_security_iocs' ) ? (array) bismika_security_iocs( 'js_signatures' ) : array();
 	$roots = array( WP_CONTENT_DIR );
 	/* Folders whose code names malware on purpose (this theme, security plugins): file names are still checked, contents are not. */
 	$quiet = array( wp_normalize_path( BISMIKA_DIR ) . '/' );
@@ -178,6 +179,23 @@ function bismika_security_scan() {
 				$h = (string) file_get_contents( $path, false, null, 0, 8192 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 				if ( preg_match( '/(AddHandler|SetHandler|AddType)[^\n]*(php|x-httpd)/i', $h ) || preg_match( '/<Files[^>]*\.php/i', $h ) && preg_match( '/Allow\s+from\s+all|Require\s+all\s+granted/i', $h ) ) {
 					$add( 'file', $path, __( '.htaccess in uploads that lets PHP run there', 'bismika' ) );
+				}
+				continue;
+			}
+			/* 3.0.99: script files in plugins and themes, for a loader appended to them (found 27 November 2026 in a FAQ plugin). */
+			if ( ! $in_uploads && preg_match( '/\.js$/i', $name ) && $file->getSize() < 2000000 ) {
+				$skip = false;
+				foreach ( $quiet as $q ) {
+					$skip = $skip || 0 === strpos( $path, $q );
+				}
+				if ( ! $skip && $js_sigs ) {
+					$js = (string) file_get_contents( $path, false, null, 0, BISMIKA_SCAN_READ ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+					foreach ( $js_sigs as $key => $rx ) {
+						if ( @preg_match( $rx, $js ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+							$add( 'file', $path, 'js_domain' === $key ? __( 'Script that loads code from the domain the 2026 attacker used', 'bismika' ) : __( 'Script with an obfuscated loader that runs hidden code', 'bismika' ) );
+							break;
+						}
+					}
 				}
 				continue;
 			}

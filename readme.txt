@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.98
+Stable tag: 3.0.99
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.99 =
+Security: the plugin "Convert Rank Math FAQ to Accordion" was found carrying an injected loader; the theme no longer loads its files and does the accordion itself. Deactivate and delete the plugin. Also faster first paint and stronger security headers.
 
 = 3.0.98 =
 Bible references point to the verse on the primary Bible reference, with no source named in the text. Site Setup version 69.
@@ -469,6 +472,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.99 =
+* Security: the live copy of the plugin "Convert Rank Math FAQ to Accordion" had an obfuscated loader appended to its script, which pulled code from latoem.biz. The theme removes the plugin's script and stylesheets and shows the Rank Math FAQ as an accordion with its own (inc/faq-accordion.php, no jQuery). The security scan now reads scripts in plugins and themes for such loaders.
+* Performance: the first cover image of a page loads at once and first (it was lazy, LCP 11.4 s); the masthead logo is a 266-pixel copy with its size given; the book cover has its size.
+* Security headers: HSTS on HTTPS, Cross-Origin-Opener-Policy, and object-src 'none' and base-uri 'self' in the Content-Security-Policy.
 
 = 3.0.98 =
 * Changed: every honorific for God becomes a ligature, the four (﷾ ﷿ ﷻ ﵎) taken in turn where the original names no formula; bracketed ligatures such as "(ﷺ)" lose their brackets, and spelled-out blessings in brackets become ﷺ. Site Setup converts the archive.

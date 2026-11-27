@@ -6,6 +6,45 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.99] - Compromised FAQ plugin script; PageSpeed fixes - 2026-11-27
+
+### Security
+
+- PageSpeed Insights (mobile, 27 November 2026) logged a failed request to
+  `latoem.biz/wordpresscheck/api.js`. The source was the plugin
+  **Convert Rank Math FAQ to Accordion** (`inb-rm-faq-accordion.min.js`,
+  1.1.0): after the plugin's own 1,701 bytes, an obfuscated loader decodes a
+  hidden string and runs it as code. The file was not run or decoded here.
+- `inc/faq-accordion.php` dequeues and deregisters the plugin's script and
+  both stylesheets (with their inline settings), refuses any script URL from
+  the plugin's folder, and shows the Rank Math FAQ as a numbered accordion with
+  `assets/js/faq-accordion.js` (buttons with `aria-expanded` and
+  `aria-controls`, one answer open, no jQuery) and
+  `assets/css/faq-accordion.css` (the active colour scheme). The plugin can be
+  deleted.
+- The security scan (`inc/integrity.php`) now reads `.js` files in plugins and
+  themes for `js_signatures` in `inc/data/dropper-iocs.json`: the
+  `String.fromCharCode` loader shape that ends in a `globalThis` call, and the
+  attacker's domain. Tested against the infected file (found) and against
+  jQuery and the theme's own scripts (not found).
+- `inc/security-headers.php`: `Strict-Transport-Security: max-age=31536000;
+  includeSubDomains` on HTTPS responses, `Cross-Origin-Opener-Policy:
+  same-origin-allow-popups` (ads and consent still open pop-ups), and
+  `object-src 'none'; base-uri 'self'` added to the CSP.
+
+### Performance
+
+- `inc/performance.php`: the first `core/cover` block's image loses
+  `loading="lazy"` and gains `fetchpriority="high"` (the report's LCP element,
+  11.4 s).
+- Masthead logo: `assets/images/logo-header-266.avif` (13 KB, was 29 KB),
+  `width`/`height` 133, `fetchpriority="high"`.
+- Book cover on the home page: `width="480" height="645"`, lazy.
+- Not in the theme: cache lifetimes of 4 hours on static files (set a long
+  `Cache-Control` for `/wp-content/` at the server or Cloudflare), the 823 ms
+  server response, and featured images served at 1400 px into 600 px cards
+  (needs resized copies generated on the server).
+
 ## [3.0.98] - Bible references to the verse itself - 2026-11-27
 
 ### Changed

@@ -26,7 +26,7 @@ $cover   = '' !== $cover ? $cover : get_theme_file_uri( 'assets/images/book-cove
 <?php if ( $book_on ) : ?>
 <!-- wp:group {"className":"bismika-book","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-book">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bismika-book__cover"} --><figure class="wp-block-image size-full bismika-book__cover"><a href="<?php echo esc_url( bismika_opt( 'bismika_book_url' ) ); ?>"><img src="<?php echo esc_url( $cover ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: %s: book title */ __( 'Cover of %s', 'bismika' ), bismika_opt( 'bismika_book_title' ) ) ); ?>"/></a></figure><!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bismika-book__cover"} --><figure class="wp-block-image size-full bismika-book__cover"><a href="<?php echo esc_url( bismika_opt( 'bismika_book_url' ) ); ?>"><img src="<?php echo esc_url( $cover ); ?>" width="480" height="645" loading="lazy" decoding="async" alt="<?php echo esc_attr( sprintf( /* translators: %s: book title */ __( 'Cover of %s', 'bismika' ), bismika_opt( 'bismika_book_title' ) ) ); ?>"/></a></figure><!-- /wp:image -->
 <!-- wp:group {"className":"bismika-book__body","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-book__body">
 <!-- wp:paragraph {"className":"bismika-kicker"} --><p class="bismika-kicker"><?php esc_html_e( 'A book by the site’s editor', 'bismika' ); ?></p><!-- /wp:paragraph -->

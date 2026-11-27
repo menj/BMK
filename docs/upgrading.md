@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.99
+
+Upload as before (folder named `BMK`). Then, in Plugins, deactivate and delete **Convert Rank Math FAQ to Accordion**: its script on the live site carries an injected loader, and the theme now does its job. Run Theme Options, Advanced, Security scan, and treat any further script it lists the same way. Clear any page cache, including Cloudflare's.
+
 ## Upgrading to 3.0.98
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 69 runs `bible_links`, which moves the remaining links to other Bible sites to the verse itself. Clear any page cache.
