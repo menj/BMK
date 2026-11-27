@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2248,6 +2248,68 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'Content rules', 'bismika' ), implode( '; ', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.98: links to other Bible sites point to the verse on the primary
+	 * Bible reference instead (inc/data/bible-links.json, each target
+	 * verified). In the text and in the notes; journaled.
+	 */
+	private static function bible_links() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/bible-links.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$from = array();
+		$to   = array();
+		foreach ( (array) ( $data['links'] ?? array() ) as $pair ) {
+			foreach ( array_unique( array( $pair[0], str_replace( '&', '&amp;', $pair[0] ), str_replace( '/', '\/', $pair[0] ), str_replace( array( '/', '&' ), array( '\/', '&amp;' ), $pair[0] ) ) ) as $f ) {
+				$from[] = 'href="' . $f . '"';
+				$to[]   = 'href="' . $pair[1] . '"';
+				$from[] = 'href=\"' . $f . '\"';
+				$to[]   = 'href=\"' . str_replace( '/', '\/', $pair[1] ) . '\"';
+			}
+		}
+		$absent = (array) ( $data['absent'] ?? array() );
+		/* Any esv.org verse address, and the visible "at ESV.org" after it. */
+		$esv = static function ( $text ) use ( $absent ) {
+			$text = preg_replace_callback(
+				'~https?:(\\\\?/)\\\\?/(?:www\.)?esv\.org\\\\?/verses\\\\?/([1-3]?\+?[A-Za-z]+)\+(\d+):(\d+)\\\\?/~',
+				static function ( $m ) use ( $absent ) {
+					$book = str_replace( '+', ' ', $m[2] );
+					$url  = bismika_bible_url( $book, $m[3], $m[4] );
+					if ( in_array( $book . ' ' . $m[3] . ':' . $m[4], $absent, true ) ) {
+						$url = preg_replace( '~#v\d+$~', '', $url );
+					}
+					return '\\' === substr( $m[1], 0, 1 ) ? str_replace( '/', '\\/', $url ) : $url;
+				},
+				$text
+			);
+			return str_replace( array( ', at ESV.org', ' at ESV.org' ), '', $text );
+		};
+		$n = 0;
+		$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','draft','pending','private','future')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			$post = get_post( (int) $id );
+			$new  = $esv( str_replace( $from, $to, (string) $post->post_content ) );
+			if ( $new !== $post->post_content ) {
+				self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $post->ID );
+				$n++;
+			}
+			$notes = (string) get_post_meta( $post->ID, 'footnotes', true );
+			if ( '' !== $notes ) {
+				$fixed = $esv( str_replace( $from, $to, $notes ) );
+				if ( $fixed !== $notes ) {
+					self::$journal->record_meta( $post->ID, 'footnotes' );
+					update_post_meta( $post->ID, 'footnotes', wp_slash( $fixed ) );
+					$n++;
+				}
+			}
+		}
+		if ( $n ) {
+			self::row( 'Articles', __( 'Bible links', 'bismika' ), sprintf( '%d texts or notes now link to the verse itself', $n ) );
 		}
 	}
 

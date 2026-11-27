@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.98] - Bible references to the verse itself - 2026-11-27
+
+### Changed
+
+- New Site Setup step **`bible_links`**, from `inc/data/bible-links.json`:
+  seven links to Blue Letter Bible, Bible Gateway, bible.gospelcom.net and
+  esv.org move to the verse on the primary Bible reference, and every
+  `esv.org/verses/<Book>+<c>:<v>/` link is rewritten with
+  `bismika_bible_url()`; a verse the ESV leaves out (Matthew 17:21) links to
+  its chapter. The visible words "at ESV.org" are removed. Applied to post
+  content and to the footnotes meta; journaled. Every destination was checked
+  (page 200, `id="v<n>"` present). The seed snapshot and the optimise and
+  revision records are updated to match. Site Setup version 69.
+- Kept on purpose: a scholarly commentary (Robertson's *Word Pictures*), a
+  lexicon entry and a version comparison that the primary reference does not
+  yet carry, and missionary pages cited as the object of a reply.
+
 ## [3.0.97] - Content rules for ten articles; who Sam Shamoun is - 2026-11-26
 
 ### Fixed
