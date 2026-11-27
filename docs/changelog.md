@@ -6,6 +6,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.106] - Taqiyya, and the first keyword-gap batch - 2026-11-27
+
+### Added
+
+- `inc/data/articles/2026-11-taqiyya.json`: "What Is Taqiyya?" at `/taqiyya/`.
+- `inc/data/glossary.json`: Mohammedan, Dhimmi, Taqiyya.
+
+### Changed
+
+- `inc/data/optimise/2026-11-optimise-02.json` and `seo-titles.json`: the
+  death of Muhammad aimed at "how did Muhammad die".
+### Fixed
+
+- The `articles` step published a dated article even when its file said
+  `"status": "draft"`; a draft now stays a draft.
+
+### Notes
+
+- Site Setup version 75 runs `articles`, `optimise`, `seo_titles`,
+  `glossary` and `salutations`.
+
 ## [3.0.105] - Mary in the Trinity, rewritten - 2026-11-27
 
 ### Changed

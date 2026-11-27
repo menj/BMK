@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.105
+Stable tag: 3.0.106
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.106 =
+New article "What Is Taqiyya?"; the death of Muhammad aimed at "how did Muhammad die"; glossary entries for Mohammedan, dhimmi and taqiyya. Site Setup version 75.
 
 = 3.0.105 =
 "Does the Qur'an Say About Mary in the Trinity?" rewritten on Qur'an 5:116 and the worship of Mary. Site Setup version 74.
@@ -489,6 +492,12 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.106 =
+* Added: "What Is Taqiyya? The Doctrine, the Sources and the Myth" (/taqiyya/), 2,600 words, 26 notes: Qur'an 3:28 and 16:106 in Ibn Kathir (checked on shamela.ws), 'Ammar ibn Yasir, the three cases hadith, Imami taqiyya, and deception in the Bible and the Church Fathers.
+* Added: glossary entries Mohammedan, Dhimmi and Taqiyya.
+* Fixed: a new article marked as a draft was published if it carried a date; it now stays a draft.
+* Changed: "The Death of Muhammad" focus keyword, SEO title and description aimed at "how did Muhammad die".
 
 = 3.0.105 =
 * Changed: "Does the Qur'an Say About Mary in the Trinity?" (/mary-in-the-trinity/) rewritten, 3,100 words with an Abstract and 30 notes: Qur'an 4:171, 5:73, 5:75 and 5:116 read together; the Sub tuum praesidium, the Collyridians, Theotokos, the Hail Mary, the Salve Regina, Liguori and Lumen Gentium 62; latria and hyperdulia weighed against Qur'an 35:13-14.
