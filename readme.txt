@@ -471,6 +471,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.98 =
+* Changed: "(T)" after Allah becomes the ligature ﷾, shown as its picture, like "(SWT)"; Site Setup converts the archive's remaining (T) and (P) marks.
 * Changed: links to other Bible sites (Blue Letter Bible, Bible Gateway, gospelcom, esv.org) now go to the verse itself on the primary Bible reference, each destination checked; the visible words "at ESV.org" are gone from the Further reading entries. New Site Setup step bible_links (inc/data/bible-links.json), applied to the text and the notes.
 
 = 3.0.97 =

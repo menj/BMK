@@ -175,10 +175,10 @@ function bismika_honorifics_convert( $text, array &$stats ) {
 	$stats += array( 'done' => 0, 'left' => 0 );
 	$text   = (string) $text;
 
-	/* God: "Allah Subhana Wa Ta'ala", "(SWT)", "ʿazza wa jall" and the rest, after His name or "He". */
-	$god  = '(?:Allah|Allāh|God|Lord|He|Him|His)[\s\x{00A0}]*(?:<(?:em|i)>[\s\x{00A0}]*)?';
+	/* God: "Allah Subhana Wa Ta'ala", "(SWT)", "(T)" (3.0.98, also as <sup>(T)</sup>), "ʿazza wa jall" and the rest, after His name or "He". */
+	$god  = '(?:Allaah|Allah|Allāh|God|Lord|He|Him|His)[\s\x{00A0}]*(?:<(?:em|i)>[\s\x{00A0}]*)?';
 	$divine = array(
-		"\u{FDFE}" => '\(?(?:[Ss]ubh?ana(?:hu)?|[Ss]ubhan)[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Tt]a[\'’`]?[Aa]laa?\)?|\(?(?:SWT|S\.W\.T\.?|swt|s\.w\.t\.?)\)?',
+		"\u{FDFE}" => '\(?(?:[Ss]ubh?ana(?:hu)?|[Ss]ubhan)[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Tt]a[\'’`]?[Aa]laa?\)?|\(?(?:SWT|S\.W\.T\.?|swt|s\.w\.t\.?)\)?|(?:<sup\b[^>]*>[\s\x{00A0}]*)?\(T\)(?:[\s\x{00A0}]*<\/sup>)?',
 		"\u{FDFF}" => '\(?[`ʿ\']?[Aa]zza[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Jj]all?\)?|\(AWJ\)',
 		"\u{FDFB}" => '\(?[Jj]alla[\s\x{00A0}-]*[Jj]alaa?luhu\)?|\(JJ\)',
 		"\u{FD4E}" => '\(?[Tt]abaraka?[\s\x{00A0}-]*[Ww]a[\s\x{00A0}-]*[Tt]a[\'’`]?[Aa]laa?\)?',
@@ -187,7 +187,9 @@ function bismika_honorifics_convert( $text, array &$stats ) {
 		$text = (string) preg_replace_callback( '/(' . $god . ')(?:' . $re . ')(?![\p{L}])(?:[\s\x{00A0}]*<\/(?:em|i)>)?/u', static function ( $m ) use ( $lig, &$stats ) {
 			$stats['done']++;
 			/* The italic tag that held the transliteration goes with it. */
-			return preg_replace( '/[\s\x{00A0}]*<(?:em|i)>[\s\x{00A0}]*$/u', ' ', $m[1] ) . $lig;
+			$name = preg_replace( '/[\s\x{00A0}]*<(?:em|i)>[\s\x{00A0}]*$/u', ' ', $m[1] );
+			/* One space between the name and its ligature (3.0.98: "Allah(T)" had none). */
+			return ( preg_match( '/[\s\x{00A0}]$/u', $name ) ? $name : $name . ' ' ) . $lig;
 		}, $text );
 	}
 

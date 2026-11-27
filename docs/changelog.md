@@ -19,6 +19,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   content and to the footnotes meta; journaled. Every destination was checked
   (page 200, `id="v<n>"` present). The seed snapshot and the optimise and
   revision records are updated to match. Site Setup version 69.
+- Honorifics: "(T)" after Allah, God or "He", also written `<sup>(T)</sup>`, now becomes the ligature ﷾ like "(SWT)", with one space before it; "Allaah" is recognised as a name. The `salutations` step runs again (in `BISMIKA_SETUP_ADDED` 67 and 68), converting the 18 such marks in the archive and any (P) left in new text. The Sam Shamoun preamble and the new Abstracts use ﷺ.
 - Kept on purpose: a scholarly commentary (Robertson's *Word Pictures*), a
   lexicon entry and a version comparison that the primary reference does not
   yet carry, and missionary pages cited as the object of a reply.

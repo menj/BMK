@@ -3,7 +3,7 @@
 ## Honorifics (owner's standing rule)
 
 - **Honorifics in brackets are retired.** Never write (P), (PBUH), (SAW), (SAWS), (AS), (RA), "(peace be upon him)" or similar in any new or revised content, data file or preamble.
-- **Use the Unicode ligature**, one space after the name, chosen by who is named (the scheme in `inc/honorifics.php`): the Prophet Muhammad ﷺ (U+FDFA); another prophet or an angel ؑ U+FD47 (﵇); Maryam, Hajar, Asiya U+FD4D (﵍); plurals, "the prophets", U+FD48 (﵈); a Companion U+FD41 (﵁); a woman Companion U+FD42 (﵂); God U+FDFE (﷾). The theme shows each as its picture and handles repeats and possessives; do not add them by hand twice in one sentence.
+- **Use the Unicode ligature**, one space after the name, chosen by who is named (the scheme in `inc/honorifics.php`): the Prophet Muhammad ﷺ (U+FDFA); another prophet or an angel ؑ U+FD47 (﵇); Maryam, Hajar, Asiya U+FD4D (﵍); plurals, "the prophets", U+FD48 (﵈); a Companion U+FD41 (﵁); a woman Companion U+FD42 (﵂); God U+FDFE (﷾); "(T)", "(SWT)" and "Subhana wa Ta'ala" after Allah become ﷾, which the theme shows as its picture (`assets/images/honorifics/subhanahu-wa-taala.webp`, with azza-wa-jall, jalla-jalaluhu and tabaraka-wa-taala for the others). The theme shows each as its picture and handles repeats and possessives; do not add them by hand twice in one sentence.
 - Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
 - Before finalising content, search it for `(P)` and the other bracketed forms; none may remain.
 
