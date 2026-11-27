@@ -415,7 +415,9 @@ function bismika_series_preamble( $key ) {
 		return '';
 	}
 	$html = str_replace( '{theme}', esc_url( BISMIKA_URI ), (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-	return wp_kses_post( $html );
+	$html = wp_kses_post( $html );
+	/* The index is a shortcode (priority 11), after the_content draws the ligatures (10); draw them here. */
+	return function_exists( 'bismika_honorifics_render' ) ? bismika_honorifics_render( $html ) : $html;
 }
 
 /** The index page body: [bismika_series key="sam-shamoun"]. */
