@@ -6,6 +6,45 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.104] - Short addresses again - 2026-11-27
+
+### Changed
+
+- `inc/data/slugs.json`: the 173 addresses lengthened in 3.0.76 are mapped
+  back to short ones, mostly their archive slugs (`mary-in-the-trinity`,
+  `marriage-of-aisha`, `contact`); vague or misspelt ones get a short keyword
+  slug (`ahad-in-surah-al-ikhlas`, `qiraat-of-the-quran`, `john-10-36`).
+  The long address stays as `_wp_old_slug`, from which the `redirects` step
+  writes the 301 into Rank Math. `bismika_slug_now()` follows the chain.
+
+### Fixed
+
+- `article_fixes`, the editors' picks and the `legacy-urls.json` redirects
+  look articles up with `bismika_post_by_slug()`, so a renamed article is
+  still found.
+- Site Setup version 73 runs `slugs` and `redirects` for every site.
+
+## [3.0.103] - Shamoun on the PBD Podcast, answered - 2026-11-27
+
+### Added
+
+- `inc/data/series-preambles/sam-shamoun.html`: section "In his own words"
+  (his schooling and training, the "nine wives" claim against Khadijah and
+  Ibrahim, the unsourced "90% of converts" figure, "Muhammad is an
+  antichrist" against Isaiah 63:16). The podcast is linked with
+  `rel="nofollow noopener"`, each timestamp to its moment in the video.
+- Through `article_fixes` (`inc/data/article-fixes.json`, `inserts`):
+  "“Did you know she was nine?”" in `young-marriage-of-aisha-and-moral-implications`
+  (before its FAQ, with the Protevangelium of James on Mary's age);
+  "“Fight those who do not believe”" in `jizya-in-islam-its-history-and-non-muslims`
+  (Qur'an 9:13, Tabuk, Muslim no. 1731); "“What no eye has seen”" in
+  `virgins-of-paradise-in-christianity` (Qur'an 78:31–33, the hadith qudsi,
+  1 Corinthians 2:9, Qur'an 13:23 and 43:70). Notes follow each article's own
+  form (`{{…}}` or `<footnote>`).
+- `article_fixes`: an insert may set `"at": "raw"` to go straight before the
+  last occurrence of `before` (here `[cite]`); an insert without `notes` leaves
+  the article's Footnotes block and meta untouched. Site Setup version 72.
+
 ## [3.0.102] - One stylesheet, preloaded fonts, smaller picture copies - 2026-11-27
 
 ### Performance

@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.104
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 73 shortens the article addresses and writes a 301 for each long one into Rank Math (its Redirections module must be on). Purge Cloudflare's cache.
+
+## Upgrading to 3.0.103
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 72 adds the three sections answering the PBD Podcast. Clear any page cache.
+
 ## Upgrading to 3.0.102
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 71 queues the library for smaller picture copies, made in the background over the following hours. `wp-content/uploads/` must be writable for the stylesheet bundle (`bismika-cache/`). Purge Cloudflare's cache, then rerun PageSpeed Insights.

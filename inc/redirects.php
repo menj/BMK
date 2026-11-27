@@ -146,7 +146,7 @@ function bismika_redirect_rules() {
 	 */
 	$legacy = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/legacy-urls.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	foreach ( (array) $legacy as $from => $slug ) {
-		$post = get_page_by_path( (string) $slug, OBJECT, array( 'post', 'page' ) );
+		$post = bismika_post_by_slug( (string) $slug, array( 'post', 'page' ) );
 		if ( $post && 'publish' === $post->post_status ) {
 			$add( 'legacy:' . $from, array( array( trim( (string) $from, '/' ), 'exact' ) ), bismika_redirect_path( get_permalink( $post ) ) );
 		}
