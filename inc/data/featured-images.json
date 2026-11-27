@@ -2782,5 +2782,53 @@
 		"width": 1280,
 		"height": 854,
 		"photo_id": 32398256
+	},
+	"talut-and-saul": {
+		"file": "images/quran/talut-and-saul-photo.webp",
+		"title": "Ancient stone bridge over lush river in Aghwar Shamaliyah, Jordan, beneath a bright cloudy sky.",
+		"alt": "Ancient stone bridge over lush river in Aghwar Shamaliyah, Jordan, beneath a bright cloudy sky.",
+		"credit": "Photo by Uri Baruch on Pexels",
+		"creator": "Uri Baruch",
+		"source": "https://www.pexels.com/photo/bridge-and-grass-5559876/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 5559876
+	},
+	"abrogation": {
+		"file": "images/quran/abrogation-photo.webp",
+		"title": "A detailed view of ancient book pages showcasing intricate Arabic calligraphy.",
+		"alt": "A detailed view of ancient book pages showcasing intricate Arabic calligraphy.",
+		"credit": "Photo by Adam Noor on Pexels",
+		"creator": "Adam Noor",
+		"source": "https://www.pexels.com/photo/old-book-with-handwriting-18491910/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 18491910
+	},
+	"violent-verses-quran": {
+		"file": "images/islam/violent-verses-quran-photo.webp",
+		"title": "Historic walls of Ichan Kala in Khiva, Uzbekistan, under a clear blue sky.",
+		"alt": "Historic walls of Ichan Kala in Khiva, Uzbekistan, under a clear blue sky.",
+		"credit": "Photo by AXP Photography on Pexels",
+		"creator": "AXP Photography",
+		"source": "https://www.pexels.com/photo/wall-of-itchan-kala-castle-in-khiva-in-uzbekistan-19473609/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 19473609
+	},
+	"allah-and-yahweh": {
+		"file": "images/allah-god/allah-and-yahweh-photo.webp",
+		"title": "Explore the blend of ancient stone architecture and vibrant skyline in Jerusalem on a sunny day.",
+		"alt": "Explore the blend of ancient stone architecture and vibrant skyline in Jerusalem on a sunny day.",
+		"credit": "Photo by Karolína Balogová on Pexels",
+		"creator": "Karolína Balogová",
+		"source": "https://www.pexels.com/photo/stone-walls-in-an-old-town-and-clouds-in-a-blue-sky-6159081/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 6159081
 	}
 }

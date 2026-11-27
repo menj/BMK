@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.110] - Four more articles for 2027 - 2026-11-27
+
+### Added
+
+- `inc/data/articles/2026-11-talut.json`, `-abrogation.json`,
+  `-violent-verses.json` and `-allah-yahweh.json`, scheduled for 14 May,
+  11 June, 16 July and 13 August 2027, with photographs.
+- Site Setup version 79 runs `articles`, `photos` and `salutations`.
+
 ## [3.0.109] - Three overview articles for 2027 - 2026-11-27
 
 ### Added
