@@ -6,6 +6,50 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.98] - Bible references to the verse itself - 2026-11-27
+
+### Changed
+
+- New Site Setup step **`bible_links`**, from `inc/data/bible-links.json`:
+  seven links to Blue Letter Bible, Bible Gateway, bible.gospelcom.net and
+  esv.org move to the verse on the primary Bible reference, and every
+  `esv.org/verses/<Book>+<c>:<v>/` link is rewritten with
+  `bismika_bible_url()`; a verse the ESV leaves out (Matthew 17:21) links to
+  its chapter. The visible words "at ESV.org" are removed. Applied to post
+  content and to the footnotes meta; journaled. Every destination was checked
+  (page 200, `id="v<n>"` present). The seed snapshot and the optimise and
+  revision records are updated to match. Site Setup version 69.
+- Honorifics, retroactive by the owner's ruling: every honorific for God becomes a ligature. "(T)" (also `<sup>(T)</sup>`), "(glory be to Him)", "(the Glorious and Exalted)" and "(Exalted is He)" take the four ligatures for God (﷾ ﷿ ﷻ ﵎) in turn within a text; a spelled-out formula keeps its own. A ligature in brackets, "(ﷺ)", loses them (166 in the archive), and "(may peace be upon him)", "(may God bless him and grant him peace)" and their misspellings become ﷺ. One space always stands before the ligature; "Allaah" is recognised as a name. The `salutations` step runs again (in `BISMIKA_SETUP_ADDED` 67 and 68), converting the 18 such marks in the archive and any (P) left in new text. The Sam Shamoun preamble and the new Abstracts use ﷺ.
+- Kept on purpose: a scholarly commentary (Robertson's *Word Pictures*), a
+  lexicon entry and a version comparison that the primary reference does not
+  yet carry, and missionary pages cited as the object of a reply.
+
+## [3.0.97] - Content rules for ten articles; who Sam Shamoun is - 2026-11-26
+
+### Fixed
+
+- New Site Setup step **`article_fixes`**, from `inc/data/article-fixes.json`:
+  an Abstract box for ten articles that lacked one (`can-god-die`,
+  `paul-meat-sacrificed-to-idols`, `haman-in-the-quran`,
+  `abraham-and-the-fatherhood-of-god`, `deuteronomy-22-28-29`,
+  `deuteronomy-21-10-14`, `al-faruqi-christian-ethics`, `mariyah-al-qibtiyyah`,
+  `muslims-not-leaving-islam-pew-2026`, `before-you-convert-to-islam-list-answered`);
+  excerpts over 150 characters replaced; "The dialogue al Faruqi wanted" and
+  "What Pew Found Before", each with notes, for the two articles under 2,500
+  words. Only what is missing is added; notes are renumbered in the order they
+  appear and the footnotes meta reordered. Journaled; in every
+  `BISMIKA_SETUP_ADDED` entry; Site Setup version 68.
+
+### Added
+
+- **Preamble to the Sam Shamoun index**: `bismika_series_preamble()` in
+  `inc/series/series.php` prints `inc/data/series-preambles/<key>.html` above
+  an index. It sets out, with paragraph citations, what the Illinois courts
+  found in *In re Marriage of Gabriel*, 2020 IL App (1st) 182710 and 191840,
+  and the point on which his appeal succeeded. The opinions are in
+  `assets/documents/court/`; the portrait, cropped to him alone, in
+  `assets/images/critics/`; styles in `assets/css/series.css`.
+
 ## [3.0.96] - Related card, eight tags - 2026-11-26
 
 ### Changed

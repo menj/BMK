@@ -402,6 +402,24 @@ function bismika_series_groups( $key, array $ids ) {
 	return $groups;
 }
 
+/**
+ * 3.0.97: a preamble above an index, from inc/data/series-preambles/<key>.html
+ * (the Sam Shamoun index: who he is, from the Illinois court record).
+ *
+ * @param string $key Index key.
+ * @return string
+ */
+function bismika_series_preamble( $key ) {
+	$file = BISMIKA_DIR . '/inc/data/series-preambles/' . sanitize_key( $key ) . '.html';
+	if ( ! is_readable( $file ) ) {
+		return '';
+	}
+	$html = str_replace( '{theme}', esc_url( BISMIKA_URI ), (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$html = wp_kses_post( $html );
+	/* The index is a shortcode (priority 11), after the_content draws the ligatures (10); draw them here. */
+	return function_exists( 'bismika_honorifics_render' ) ? bismika_honorifics_render( $html ) : $html;
+}
+
 /** The index page body: [bismika_series key="sam-shamoun"]. */
 function bismika_series_render( $atts ) {
 	$atts = shortcode_atts( array( 'key' => '' ), $atts, 'bismika_series' );
@@ -427,6 +445,7 @@ function bismika_series_render( $atts ) {
 	$out .= '<div class="bismika-series__tools"><span class="bismika-series__count">' . esc_html( sprintf( $noun, number_format_i18n( count( $ids ) ) ) ) . '</span>';
 	$out .= '<label class="bismika-series__filter"><span class="screen-reader-text">' . esc_html__( 'Filter this index', 'bismika' ) . '</span><input type="search" placeholder="' . esc_attr__( 'Filter by title or word…', 'bismika' ) . '" data-bismika-series-filter></label></div>';
 	$out .= '</header>';
+	$out .= bismika_series_preamble( $key );
 	if ( count( $groups ) > 1 ) {
 		$out .= '<nav class="bismika-series__jump" aria-label="' . esc_attr__( 'Sections of this index', 'bismika' ) . '">';
 		foreach ( $groups as $label => $list ) {

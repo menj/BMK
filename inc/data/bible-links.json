@@ -1,0 +1,36 @@
+{
+ "note": "3.0.98: links to other Bible sites moved to the verse on the primary Bible reference; each target page and anchor verified on 2026-11-26. Any esv.org verse link is moved as well; a verse the ESV leaves out (listed under \"absent\") links to its chapter.",
+ "links": [
+  [
+   "http://www.blueletterbible.org/cgi-bin/c.pl?book=Mar&chapter=15&verse=34&version=kjv",
+   "https://thebible.exposed/bible/mark/15/#v34"
+  ],
+  [
+   "http://www.blueletterbible.org/cgi-bin/c.pl?book=Mat&chapter=27&verse=46&version=kjv",
+   "https://thebible.exposed/bible/matthew/27/#v46"
+  ],
+  [
+   "http://www.blueletterbible.org/cgi-bin/c.pl?book=Psa&chapter=22&verse=2&version=kjv",
+   "https://thebible.exposed/bible/psalms/22/#v1"
+  ],
+  [
+   "http://www.blueletterbible.org/tmp_dir/c/1033119802-2443.html",
+   "https://thebible.exposed/bible/1-kings/8/#v27"
+  ],
+  [
+   "http://bible.gospelcom.net/bible?Ezekiel+23",
+   "https://thebible.exposed/bible/ezekiel/23/"
+  ],
+  [
+   "http://www.biblegateway.com/cgi-bin/bible?passage=matt+27%3A45&NIV_version=yes&NASB_version=yes&MSG_version=yes&_version=yes&NLT_version=yes&KJV_version=yes&ESV_version=yes&CEV_version=yes&NKJV_version=yes&KJ21_version=yes&ASV_version=yes&WE_version=yes&YLT_version=yes&DARBY_version=yes&WYC_version=yes&NIV-UK_version=yes&language=english",
+   "https://thebible.exposed/bible/matthew/27/#v45"
+  ],
+  [
+   "https://www.esv.org/verses/Ezekiel+18:20/",
+   "https://thebible.exposed/bible/ezekiel/18/#v20"
+  ]
+ ],
+ "absent": [
+  "Matthew 17:21"
+ ]
+}

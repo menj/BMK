@@ -1,0 +1,25 @@
+# Working on this repository
+
+## Honorifics (owner's standing rule)
+
+- **Honorifics in brackets are retired.** Never write (P), (PBUH), (SAW), (SAWS), (AS), (RA), "(peace be upon him)" or similar in any new or revised content, data file or preamble.
+- **Use the Unicode ligature**, one space after the name, chosen by who is named (the scheme in `inc/honorifics.php`): the Prophet Muhammad ﷺ (U+FDFA); another prophet or an angel ؑ U+FD47 (﵇); Maryam, Hajar, Asiya U+FD4D (﵍); plurals, "the prophets", U+FD48 (﵈); a Companion U+FD41 (﵁); a woman Companion U+FD42 (﵂); God U+FDFE (﷾); "(T)", "(SWT)" and "Subhana wa Ta'ala" after Allah become ﷾, which the theme shows as its picture (`assets/images/honorifics/subhanahu-wa-taala.webp`, with azza-wa-jall, jalla-jalaluhu and tabaraka-wa-taala for the others). The theme shows each as its picture and handles repeats and possessives; do not add them by hand twice in one sentence.
+- **All honorifics for God are ligatures, retroactively** (owner's ruling, 2026-11-27). There are four: ﷾ subḥānahu wa-taʿālā (U+FDFE), ﷿ ʿazza wa-jall (U+FDFF), ﷻ jalla jalāluhu (U+FDFB), ﵎ tabāraka wa-taʿālā (U+FD4E). A spelled-out formula keeps its own ligature; a mark that names none, such as (T), "(glory be to Him)" or "(the Glorious and Exalted)", takes the four in turn within a text. When writing new content, alternate them the same way.
+- A ligature is never put in brackets: "(ﷺ)" is written ﷺ.
+- Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
+- Before finalising content, search it for `(P)` and the other bracketed forms; none may remain.
+
+## Bible references (owner's standing rule, set 2026-11-26)
+
+These are permanent, mandatory, project-wide requirements unless the owner amends or revokes them.
+
+- **thebible.exposed is the primary reference** for every biblical verse, quotation, passage, theological discussion and related material, in articles, pages, notes, citations, bibliographies, captions, annotations and appendices, published, draft or scheduled, and in all future content.
+- **Link, never name.** Hyperlink the reference itself or natural contextual anchor text to the exact page: a verse is `https://thebible.exposed/bible/<book-slug>/<chapter>/#v<verse>` (`psalms`, `1-kings`, `song-of-songs` style slugs; build it with `bismika_bible_url()` in `inc/site-setup/bible-esv.php`); a commentary is `/commentary/<slug>/`; a glossary entry is `/glossary/<slug>/`. A note reads simply "1 Timothy 5:8, ESV." with "1 Timothy 5:8" linked.
+- **The domain and the site's name never appear in visible text**: not as anchor text, source description or attribution. Phrases such as "linked on…", "according to…", "available at…" or "as printed at The Bible Exposed" are prohibited. The site's ownership, management or connection to us is never disclosed or implied either way; where explicit attribution or disclosure would be required, use another source or flag it to the owner privately.
+- **Keep scholarly sources** (lexicons, commentaries, critical editions, journals) where the argument needs them. Missionary pages cited as the object of a reply are not Bible references and stay as they are.
+- **Verify every destination** before it is used: the page returns 200 and the `id="v<n>"` anchor exists (a verse the ESV omits, such as Matthew 17:21, links to its chapter). Never invent a URL.
+- **Gaps**: when the material does not exist on thebible.exposed, tell the owner privately (topic, proposed title, URL slug, content requirements) and record it in `.claude/bible-gaps.md`. When the owner publishes the page, update the affected references and mark the gap closed.
+- **Mandatory compliance check before finalising any content**: run `python3 .claude/tools/bible_compliance.py`. It must report no visible mention of the domain or site name and no link to another Bible text site outside the documented exceptions in `.claude/bible-gaps.md`.
+- Live content is changed through a Site Setup step (see `bible_links` and `inc/data/bible-links.json`), never by editing the seed alone.
+
+Keep the five base documents to the theme-docs standard whenever a change affects what they describe.

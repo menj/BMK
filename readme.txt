@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.96
+Stable tag: 3.0.98
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,12 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.98 =
+Bible references point to the verse on the primary Bible reference, with no source named in the text. Site Setup version 69.
+
+= 3.0.97 =
+Ten articles get the Abstract, excerpt and length the content rules require, and the Sam Shamoun index gains a preamble from the Illinois court record. Site Setup version 68.
 
 = 3.0.96 =
 A Related card inside the text, and at most eight tags under an article. No Site Setup step.
@@ -463,6 +469,14 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.98 =
+* Changed: every honorific for God becomes a ligature, the four (﷾ ﷿ ﷻ ﵎) taken in turn where the original names no formula; bracketed ligatures such as "(ﷺ)" lose their brackets, and spelled-out blessings in brackets become ﷺ. Site Setup converts the archive.
+* Changed: links to other Bible sites (Blue Letter Bible, Bible Gateway, gospelcom, esv.org) now go to the verse itself on the primary Bible reference, each destination checked; the visible words "at ESV.org" are gone from the Further reading entries. New Site Setup step bible_links (inc/data/bible-links.json), applied to the text and the notes.
+
+= 3.0.97 =
+* Fixed: ten articles that lacked an Abstract get one; excerpts over 150 characters are shortened; "al Faruqi on Christian Ethics" and "Muslims Are Not Leaving Islam" gain a referenced section each to pass 2,500 words. New Site Setup step article_fixes (inc/data/article-fixes.json) adds only what is missing and renumbers the notes.
+* Added: a preamble above the Sam Shamoun response index, "Who is Sam Shamoun?", drawn from In re Marriage of Gabriel, 2020 IL App (1st) 182710 and 191840, with the two opinions hosted in assets/documents/court/.
 
 = 3.0.96 =
 * Changed: the Related line inside the text is now a card: the article's picture, its subject, the title, its summary and "Read the response", under a gold rule; the whole card is the link.

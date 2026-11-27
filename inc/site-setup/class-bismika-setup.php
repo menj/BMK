@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2150,6 +2150,169 @@ class Bismika_Setup {
 	 * no excerpt of their own take the one written for them in
 	 * inc/data/ledes.json (by slug); an excerpt already on the site is kept.
 	 */
+	/**
+	 * 3.0.97: what the content rules require and some articles lacked, from
+	 * inc/data/article-fixes.json: an Abstract box at the head of the text,
+	 * an excerpt within 150 characters, and added sections (with their notes)
+	 * for the two articles under 2,500 words. Only what is missing is added,
+	 * so a later edit of the article is kept; notes are renumbered in the
+	 * order they appear. Journaled.
+	 */
+	private static function article_fixes() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/article-fixes.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $data ) ) {
+			return;
+		}
+		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ) ) );
+		$done  = array();
+		foreach ( $slugs as $slug ) {
+			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			if ( ! $post ) {
+				continue;
+			}
+			$content = (string) $post->post_content;
+			$excerpt = (string) $post->post_excerpt;
+			$changed = array();
+			$notes   = null;
+
+			$abstract = (string) ( $data['abstracts'][ $slug ] ?? '' );
+			if ( '' !== $abstract && ! preg_match( '~<!-- wp:(?:abstract-box/abstract|bismika/abstract)\b~', $content ) ) {
+				$content   = "<!-- wp:abstract-box/abstract {\"title\":\"Abstract\",\"titleTag\":\"h2\"} -->\n<!-- wp:paragraph -->\n<p>" . wp_kses_post( $abstract ) . "</p>\n<!-- /wp:paragraph -->\n<!-- /wp:abstract-box/abstract -->\n\n" . ltrim( $content );
+				$changed[] = 'Abstract';
+			}
+
+			$ins = $data['inserts'][ $slug ] ?? null;
+			if ( is_array( $ins ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
+				$at = strpos( $content, (string) $ins['before'] );
+				$at = false !== $at ? strrpos( substr( $content, 0, $at ), '<!-- wp:heading' ) : false;
+				if ( false === $at ) {
+					$at = strrpos( $content, '<!-- wp:footnotes' );
+				}
+				if ( false !== $at ) {
+					$content = substr( $content, 0, $at ) . (string) $ins['html'] . substr( $content, $at );
+					$notes   = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
+					$notes   = is_array( $notes ) ? $notes : array();
+					foreach ( (array) ( $ins['notes'] ?? array() ) as $n ) {
+						$notes[] = array( 'content' => (string) $n['content'], 'id' => (string) $n['id'] );
+					}
+					if ( false === strpos( $content, '<!-- wp:footnotes' ) ) {
+						$content = rtrim( $content ) . "\n\n<!-- wp:footnotes /-->";
+					}
+					$changed[] = 'added section';
+				}
+			}
+
+			if ( null !== $notes ) {
+				/* Numbers and notes in the order they now appear. */
+				$order   = array();
+				$content = preg_replace_callback(
+					'~<sup data-fn="([^"]+)" class="fn"><a href="#\1" id="\1-link">\d+</a></sup>~',
+					static function ( $m ) use ( &$order ) {
+						if ( ! in_array( $m[1], $order, true ) ) {
+							$order[] = $m[1];
+						}
+						$n = array_search( $m[1], $order, true ) + 1;
+						return '<sup data-fn="' . $m[1] . '" class="fn"><a href="#' . $m[1] . '" id="' . $m[1] . '-link">' . $n . '</a></sup>';
+					},
+					$content
+				);
+				$by = array();
+				foreach ( $notes as $n ) {
+					$by[ $n['id'] ] = $n;
+				}
+				$sorted = array();
+				foreach ( $order as $id ) {
+					if ( isset( $by[ $id ] ) ) {
+						$sorted[] = $by[ $id ];
+						unset( $by[ $id ] );
+					}
+				}
+				self::$journal->record_meta( $post->ID, 'footnotes' );
+				update_post_meta( $post->ID, 'footnotes', wp_slash( wp_json_encode( array_merge( $sorted, array_values( $by ) ), JSON_UNESCAPED_UNICODE ) ) );
+			}
+
+			$new_ex = (string) ( $data['excerpts'][ $slug ] ?? '' );
+			if ( '' !== $new_ex && mb_strlen( $excerpt ) > 150 ) {
+				$excerpt   = $new_ex;
+				$changed[] = 'excerpt';
+			}
+
+			if ( $changed ) {
+				self::$journal->record_post_raw( $post->ID, array( 'post_content', 'post_excerpt' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $content, 'post_excerpt' => $excerpt ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $post->ID );
+				$done[] = get_the_title( $post ) . ' (' . implode( ', ', $changed ) . ')';
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Content rules', 'bismika' ), implode( '; ', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.98: links to other Bible sites point to the verse on the primary
+	 * Bible reference instead (inc/data/bible-links.json, each target
+	 * verified). In the text and in the notes; journaled.
+	 */
+	private static function bible_links() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/bible-links.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$from = array();
+		$to   = array();
+		foreach ( (array) ( $data['links'] ?? array() ) as $pair ) {
+			foreach ( array_unique( array( $pair[0], str_replace( '&', '&amp;', $pair[0] ), str_replace( '/', '\/', $pair[0] ), str_replace( array( '/', '&' ), array( '\/', '&amp;' ), $pair[0] ) ) ) as $f ) {
+				$from[] = 'href="' . $f . '"';
+				$to[]   = 'href="' . $pair[1] . '"';
+				$from[] = 'href=\"' . $f . '\"';
+				$to[]   = 'href=\"' . str_replace( '/', '\/', $pair[1] ) . '\"';
+			}
+		}
+		$absent = (array) ( $data['absent'] ?? array() );
+		/* Any esv.org verse address, and the visible "at ESV.org" after it. */
+		$esv = static function ( $text ) use ( $absent ) {
+			$text = preg_replace_callback(
+				'~https?:(\\\\?/)\\\\?/(?:www\.)?esv\.org\\\\?/verses\\\\?/([1-3]?\+?[A-Za-z]+)\+(\d+):(\d+)\\\\?/~',
+				static function ( $m ) use ( $absent ) {
+					$book = str_replace( '+', ' ', $m[2] );
+					$url  = bismika_bible_url( $book, $m[3], $m[4] );
+					if ( in_array( $book . ' ' . $m[3] . ':' . $m[4], $absent, true ) ) {
+						$url = preg_replace( '~#v\d+$~', '', $url );
+					}
+					return '\\' === substr( $m[1], 0, 1 ) ? str_replace( '/', '\\/', $url ) : $url;
+				},
+				$text
+			);
+			return str_replace( array( ', at ESV.org', ' at ESV.org' ), '', $text );
+		};
+		$n = 0;
+		$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','draft','pending','private','future')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			$post = get_post( (int) $id );
+			$new  = $esv( str_replace( $from, $to, (string) $post->post_content ) );
+			if ( $new !== $post->post_content ) {
+				self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $post->ID );
+				$n++;
+			}
+			$notes = (string) get_post_meta( $post->ID, 'footnotes', true );
+			if ( '' !== $notes ) {
+				$fixed = $esv( str_replace( $from, $to, $notes ) );
+				if ( $fixed !== $notes ) {
+					self::$journal->record_meta( $post->ID, 'footnotes' );
+					update_post_meta( $post->ID, 'footnotes', wp_slash( $fixed ) );
+					$n++;
+				}
+			}
+		}
+		if ( $n ) {
+			self::row( 'Articles', __( 'Bible links', 'bismika' ), sprintf( '%d texts or notes now link to the verse itself', $n ) );
+		}
+	}
+
 	private static function ledes() {
 		global $wpdb;
 		$file = BISMIKA_DIR . '/inc/data/ledes.json';
