@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.108
+Stable tag: 3.0.109
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.109 =
+Three new articles scheduled for 2027: How Many Versions of the Qur'an Are There? (February), Contradictions in the Qur'an? (March) and Is Muhammad in the Bible? (April). Site Setup version 78.
 
 = 3.0.108 =
 Featured photographs for How the New Testament Became Scripture, What Is Taqiyya? and the Before You Convert draft; every article now has one. Site Setup version 77.
@@ -498,6 +501,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.109 =
+* Added: "How Many Versions of the Qur'an Are There?" (/versions-of-the-quran/, 12 Feb 2027), "Contradictions in the Qur'an?" (/quran-contradictions/, 12 Mar 2027) and "Is Muhammad in the Bible?" (/muhammad-in-the-bible/, 16 Apr 2027), each over 2,500 words with notes and a featured photograph, scheduled.
 
 = 3.0.108 =
 * Added: featured photographs (Pexels) for the three articles that had none; every published, scheduled and draft article now has one, a fixed rule recorded in SSOT.

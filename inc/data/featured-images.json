@@ -2746,5 +2746,41 @@
 		"width": 1280,
 		"height": 854,
 		"photo_id": 33914010
+	},
+	"versions-of-the-quran": {
+		"file": "images/quran/versions-of-the-quran-photo.webp",
+		"title": "Detailed close-up of an open book showcasing Arabic script, featuring ornamental design and elegant calligraphy.",
+		"alt": "Detailed close-up of an open book showcasing Arabic script, featuring ornamental design and elegant calligraphy.",
+		"credit": "Photo by Sherif Emad on Pexels",
+		"creator": "Sherif Emad",
+		"source": "https://www.pexels.com/photo/book-with-arabic-writing-5203380/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 5203380
+	},
+	"quran-contradictions": {
+		"file": "images/quran/quran-contradictions-photo.webp",
+		"title": "A hand holding a magnifying glass over an antique book page, revealing intricate text and design.",
+		"alt": "A hand holding a magnifying glass over an antique book page, revealing intricate text and design.",
+		"credit": "Photo by Pixabay on Pexels",
+		"creator": "Pixabay",
+		"source": "https://www.pexels.com/photo/person-holding-magnifying-glass-pointing-on-book-207681/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 207681
+	},
+	"muhammad-in-the-bible": {
+		"file": "images/bible/muhammad-in-the-bible-photo.webp",
+		"title": "A vast and tranquil desert landscape with rolling sand dunes in Riyadh, Saudi Arabia.",
+		"alt": "A vast and tranquil desert landscape with rolling sand dunes in Riyadh, Saudi Arabia.",
+		"credit": "Photo by Ajmal Ali Paleri on Pexels",
+		"creator": "Ajmal Ali Paleri",
+		"source": "https://www.pexels.com/photo/expansive-sand-dunes-in-riyadh-saudi-arabia-32398256/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 32398256
 	}
 }

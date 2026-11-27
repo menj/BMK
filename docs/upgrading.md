@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.109
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 78 schedules three articles for February to April 2027, each with its photograph.
+
 ## Upgrading to 3.0.108
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 77 sets the three new featured photographs.
