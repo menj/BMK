@@ -1,5 +1,5 @@
 /**
- * assets/js/faq-accordion.js: the Rank Math FAQ as an accordion (3.0.99).
+ * assets/js/faq-accordion.js: the Rank Math FAQ as an accordion (3.0.100).
  * One answer open at a time; each question is a button with aria-expanded
  * and aria-controls. No jQuery.
  */

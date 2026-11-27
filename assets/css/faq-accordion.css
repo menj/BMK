@@ -1,5 +1,5 @@
 /**
- * assets/css/faq-accordion.css: the Rank Math FAQ as an accordion (3.0.99),
+ * assets/css/faq-accordion.css: the Rank Math FAQ as an accordion (3.0.100),
  * numbered, in the active colour scheme. Replaces the plugin's two stylesheets.
  */
 #rank-math-faq { counter-reset: bm-faq; }

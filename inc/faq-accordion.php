@@ -1,6 +1,6 @@
 <?php
 /**
- * inc/faq-accordion.php: the Rank Math FAQ as an accordion, from the theme (3.0.99).
+ * inc/faq-accordion.php: the Rank Math FAQ as an accordion, from the theme (3.0.100).
  *
  * The plugin "Convert Rank Math FAQ to Accordion" did this before. On
  * 27 November 2026 its script on the live site (assets/js/
@@ -13,7 +13,7 @@
  * Deactivate and delete the plugin; nothing here depends on it.
  *
  * @package Bismika_Allahuma
- * @since   3.0.99
+ * @since   3.0.100
  */
 
 defined( 'ABSPATH' ) || exit;

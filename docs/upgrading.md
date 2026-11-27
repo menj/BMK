@@ -8,17 +8,20 @@ version changes.
 
 ---
 
-## Upgrading to 3.0.101
+## Upgrading to 3.0.102
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 71 queues the library for smaller picture copies, made in the background over the following hours. `wp-content/uploads/` must be writable for the stylesheet bundle (`bismika-cache/`). Purge Cloudflare's cache, then rerun PageSpeed Insights.
 
+## Upgrading to 3.0.101
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 71 adds "How the New Testament Became Scripture" as a draft. Review it under Posts, Drafts, add a featured image, and publish when ready.
+
 ## Upgrading to 3.0.100
 
-Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 70 adds "How the New Testament Became Scripture" as a draft. Review it under Posts, Drafts, add a featured image, and publish when ready.
-
+Upload as before (folder named `BMK`). Then, in Plugins, deactivate and delete **Convert Rank Math FAQ to Accordion**: its script on the live site carries an injected loader, and the theme now does its job. Run Theme Options, Advanced, Security scan, and treat any further script it lists the same way. Clear any page cache, including Cloudflare's.
 ## Upgrading to 3.0.99
 
-Upload as before (folder named `BMK`). Then, in Plugins, deactivate and delete **Convert Rank Math FAQ to Accordion**: its script on the live site carries an injected loader, and the theme now does its job. Run Theme Options, Advanced, Security scan, and treat any further script it lists the same way. Clear any page cache, including Cloudflare's.
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 70 rewrites four sentences in the Haman article (Undo restores them). Clear any page cache.
 
 ## Upgrading to 3.0.98
 

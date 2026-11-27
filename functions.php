@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.101' );
+define( 'BISMIKA_VERSION', '3.0.102' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -96,8 +96,8 @@ require BISMIKA_DIR . '/inc/languages/languages.php';     // Translations told t
 require BISMIKA_DIR . '/inc/unlisted/unlisted.php';       // Articles kept off every list, open by link (3.0.2).
 require BISMIKA_DIR . '/inc/consent/consent.php';         // Cookie consent: the shared consent interface and the reader's bar (3.0.2).
 require BISMIKA_DIR . '/inc/sign-in/sign-in.php';         // A private sign-in address (3.0.2).
-require BISMIKA_DIR . '/inc/performance.php';           // The largest picture loads first (3.0.99).
-require BISMIKA_DIR . '/inc/faq-accordion.php';         // The FAQ accordion, replacing a compromised plugin's files (3.0.99).
+require BISMIKA_DIR . '/inc/performance.php';           // The largest picture loads first (3.0.100).
+require BISMIKA_DIR . '/inc/faq-accordion.php';         // The FAQ accordion, replacing a compromised plugin's files (3.0.100).
 require BISMIKA_DIR . '/inc/hardening.php';               // WordPress core advisories: pingbacks, XML-RPC, stale sign-up keys (3.0.2).
 require BISMIKA_DIR . '/inc/site-setup/site-setup.php';
 require BISMIKA_DIR . '/inc/integrity.php';               // Read-only check for the 2026 infection (3.0.1).

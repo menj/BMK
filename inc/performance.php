@@ -1,6 +1,6 @@
 <?php
 /**
- * inc/performance.php: loading order for the largest picture (3.0.99).
+ * inc/performance.php: loading order for the largest picture (3.0.100).
  *
  * PageSpeed Insights (mobile, 27 November 2026) measured a Largest Contentful
  * Paint of 11.4 s on the home page: the picture was the cover image of the
@@ -8,13 +8,13 @@
  * now loads at once and with high priority.
  *
  * @package Bismika_Allahuma
- * @since   3.0.99
+ * @since   3.0.100
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /*
- * 3.0.99: the first cover image of a page is its largest picture; it loads at
+ * 3.0.100: the first cover image of a page is its largest picture; it loads at
  * once and first, never lazily (PageSpeed, 27 November 2026: LCP 11.4 s on a
  * lazy cover image).
  */
@@ -33,7 +33,7 @@ add_filter( 'render_block_core/cover', static function ( $html ) {
 /* ------------------------------------------------------------------ */
 
 /*
- * 3.0.101: one stylesheet request. The theme's own stylesheets for a page
+ * 3.0.102: one stylesheet request. The theme's own stylesheets for a page
  * (assets/css/*.css, media all) are joined, in their dependency order, into
  * one file in uploads/bismika-cache/, named by a hash of the handles and
  * their file times, and loaded in their place. Each old handle stays
@@ -135,7 +135,7 @@ function bismika_bundle_clear() {
 /* ------------------------------------------------------------------ */
 
 /*
- * 3.0.101: smaller copies of large pictures. A 1,400-pixel featured image was
+ * 3.0.102: smaller copies of large pictures. A 1,400-pixel featured image was
  * being sent to a 600-pixel card. Proportional copies 600, 900 and 1,200
  * pixels wide are made for every WebP, JPEG or PNG in the library wider than
  * that, in the background (a few each minute), and added to the image's

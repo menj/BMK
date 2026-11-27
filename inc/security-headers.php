@@ -11,8 +11,8 @@
  *   - X-Content-Type-Options: nosniff
  *   - Referrer-Policy: strict-origin-when-cross-origin
  *   - Permissions-Policy: a small deny-list of features the theme does not use
- *   - Strict-Transport-Security (3.0.99, HTTPS only, one year, no preload)
- *   - Cross-Origin-Opener-Policy: same-origin-allow-popups (3.0.99)
+ *   - Strict-Transport-Security (3.0.100, HTTPS only, one year, no preload)
+ *   - Cross-Origin-Opener-Policy: same-origin-allow-popups (3.0.100)
  *   - Content-Security-Policy: frame-ancestors 'self' (3.0.3), so other sites
  *     cannot frame the pages; WordPress's own /embed/ views stay frameable.
  *     It limits who frames this site, not what this site embeds.
@@ -52,7 +52,7 @@ function bismika_send_security_headers( $wp = null ) {
 	if ( ! $is_embed ) {
 		$defaults['Content-Security-Policy'] = "frame-ancestors 'self'; object-src 'none'; base-uri 'self'";
 	}
-	/* 3.0.99: HSTS on HTTPS responses (one year, no preload), and window isolation that still lets ads and consent open their pop-ups. */
+	/* 3.0.100: HSTS on HTTPS responses (one year, no preload), and window isolation that still lets ads and consent open their pop-ups. */
 	if ( is_ssl() ) {
 		$defaults['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
 	}

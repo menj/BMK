@@ -182,7 +182,7 @@ function bismika_security_scan() {
 				}
 				continue;
 			}
-			/* 3.0.99: script files in plugins and themes, for a loader appended to them (found 27 November 2026 in a FAQ plugin). */
+			/* 3.0.100: script files in plugins and themes, for a loader appended to them (found 27 November 2026 in a FAQ plugin). */
 			if ( ! $in_uploads && preg_match( '/\.js$/i', $name ) && $file->getSize() < 2000000 ) {
 				$skip = false;
 				foreach ( $quiet as $q ) {

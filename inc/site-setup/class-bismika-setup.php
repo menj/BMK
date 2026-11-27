@@ -2158,7 +2158,7 @@ class Bismika_Setup {
 	 * so a later edit of the article is kept; notes are renumbered in the
 	 * order they appear. Journaled.
 	 */
-	/** 3.0.101: queue the library for its 600, 900 and 1,200-pixel copies (inc/performance.php), made in the background. */
+	/** 3.0.102: queue the library for its 600, 900 and 1,200-pixel copies (inc/performance.php), made in the background. */
 	private static function image_sizes() {
 		if ( function_exists( 'bismika_resize_queue' ) ) {
 			$n = bismika_resize_queue();
