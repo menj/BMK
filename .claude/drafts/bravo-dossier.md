@@ -336,3 +336,17 @@ Still to search when the limit resets: the Greek style of the New Testament (rec
 - The opponent's rebuttal is covered in full, without naming him, as the arguments of "the defender" or "a common reply", and refuted.
 - **No concessions.** Each objection is answered and turned; none is granted, even in part. (Sources are still quoted accurately and in context; a fuller quotation is used to show it does not help the objection.)
 - Update with the latest books and journal articles, each checked.
+
+## Further scholarship checked 2026-11-27 (second pass)
+
+| Stage | Work | Checked details |
+|---|---|---|
+| Apostolic Fathers' use of NT writings | Andrew F. Gregory and Christopher M. Tuckett, eds., *The Reception of the New Testament in the Apostolic Fathers* | Oxford University Press, 2005; companion vol. *Trajectories through the New Testament and the Apostolic Fathers* (2005); chapter by Gregory on what counts as "use" |
+| Muratorian Fragment, late date | Clare K. Rothschild, *The Muratorian Fragment: Text, Translation, Commentary* (STAC 132) | Mohr Siebeck, 2022; fourth century, the orbit of Ambrosiaster; earlier essay "The Muratorian Fragment as Roman Fake" (2018) |
+| Muratorian Fragment, late date | Geoffrey Mark Hahneman, *The Muratorian Fragment and the Development of the Canon* | Oxford Theological Monographs, 1992; about 375; following A. C. Sundberg (1973) |
+| First list of the 27 books | David Brakke, "Canon Formation and Social Conflict in Fourth-Century Egypt: Athanasius of Alexandria's Thirty-Ninth Festal Letter" | *Harvard Theological Review* 87 (1994): 395–419; new Greek fragment, *HTR* 103 (2010): 47–66; Brakke and Gwynn, translation of the festal letters (2022) |
+| Books and their readers | Harry Y. Gamble, *Books and Readers in the Early Church* (Yale, 1995); *The New Testament Canon: Its Making and Meaning* (Fortress, 1985) | |
+| Language | Adolf Deissmann on the New Testament as everyday Koine; *New Testament Studies* (1974), "The Literary Character of New Testament Greek" (author and pages to confirm) | |
+| 1 Timothy 5:18 | Commentators divided on whether "Scripture" governs the second clause; Mark 7:10 and Acts 1:20 as parallels for a combined formula; to confirm in Marshall (ICC) or Fee | |
+
+Still to confirm against the texts themselves: Origen, *Contra Celsum* on the apostles' plain style (book and chapter); the Kenyon passage on p. 3 in context; the Interpreter's Dictionary entry Bravo quoted.
