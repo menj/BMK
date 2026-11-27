@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.101
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 71 queues the library for smaller picture copies, made in the background over the following hours. `wp-content/uploads/` must be writable for the stylesheet bundle (`bismika-cache/`). Purge Cloudflare's cache, then rerun PageSpeed Insights.
+
 ## Upgrading to 3.0.100
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 70 adds "How the New Testament Became Scripture" as a draft. Review it under Posts, Drafts, add a featured image, and publish when ready.

@@ -6,6 +6,37 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.101] - One stylesheet, preloaded fonts, smaller picture copies - 2026-11-27
+
+### Performance
+
+- **Stylesheet bundle** (`inc/performance.php`, `bismika_bundle_styles()`):
+  the theme's `assets/css/*.css` handles with media `all` are joined in
+  dependency order, comments and spare whitespace removed and relative
+  `url()` made absolute, into `uploads/bismika-cache/bundle-<hash>.css`
+  (hash of handles, file times and version). Each old handle stays
+  registered without a file, depending on the bundle, so dependents load and
+  inline styles print. Print and other media stay separate. Off when
+  `SCRIPT_DEBUG` is on, in the Customizer, or by
+  `add_filter( 'bismika_bundle_styles', '__return_false' )`; bundles are
+  cleared on theme update or switch. Checked: an article page is
+  pixel-identical with and without it at 412 and 1280 pixels, and 443 home
+  page elements have identical computed styles.
+- **Fonts**: `eb-garamond-regular.woff2` and `eb-garamond-semibold.woff2`
+  preloaded with the two Bell MT faces (`inc/assets.php`).
+- **Picture copies**: image sizes `bismika-w600`, `bismika-w900`,
+  `bismika-w1200` (proportional). Site Setup step `image_sizes` queues the
+  library; WP-Cron hook `bismika_resize_images` makes the copies, about
+  20 seconds' work a minute, with the server's image editor (WebP, JPEG, PNG;
+  AVIF originals are skipped where the editor cannot read them) and adds them
+  to the metadata, so `srcset` offers them. Large pictures get
+  `sizes="(max-width: 760px) 100vw, 760px"`.
+
+### Fixed
+
+- `BISMIKA_SETUP_ADDED` entries 69 and 70 (69 was lost in 3.0.100). Site
+  Setup version 71; `image_sizes` in every entry.
+
 ## [3.0.100] - Draft: How the New Testament Became Scripture - 2026-11-27
 
 ### Added
