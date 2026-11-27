@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.107
+Stable tag: 3.0.108
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.108 =
+Featured photographs for How the New Testament Became Scripture, What Is Taqiyya? and the Before You Convert draft; every article now has one. Site Setup version 77.
 
 = 3.0.107 =
 The ten recent articles stay live with their dates staggered weekly from 18 September to 20 November 2026; What Is Taqiyya? is scheduled for 15 January 2027. Site Setup version 76.
@@ -495,6 +498,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.108 =
+* Added: featured photographs (Pexels) for the three articles that had none; every published, scheduled and draft article now has one, a fixed rule recorded in SSOT.
 
 = 3.0.107 =
 * Added: Site Setup step `schedule` (inc/data/schedule.json) redates articles once each: a past date keeps an article published, a date ahead schedules it.

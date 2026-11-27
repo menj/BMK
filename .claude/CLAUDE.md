@@ -33,6 +33,13 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Mandatory compliance check before finalising any content**: run `python3 .claude/tools/bible_compliance.py`. It must report no visible mention of the domain or site name and no link to another Bible text site outside the documented exceptions in `.claude/bible-gaps.md`.
 - Live content is changed through a Site Setup step (see `bible_links` and `inc/data/bible-links.json`), never by editing the seed alone.
 
+## Images (owner's fixed rule, set 2026-11-27)
+
+- **Every article has a featured image**, published, scheduled or draft, new or revised. None is released without one; see SSOT §9e-ii.
+- Sources: Wikimedia Commons (no key), Pexels and Pixabay (their APIs), Flickr only where the photo's page shows a reusable Creative Commons licence. Record creator, source page and licence in `inc/data/featured-images.json`; 1280 px wide, WebP with AVIF beside it, in `media/images/<subject>/`.
+- One photograph per article across the site (`photo_id` unique). No picture of a prophet, no devotional figure, nothing immodest, no alcohol.
+- The Pexels and Pixabay keys are in SSOT §9e-ii (owner's order). `docs/.htaccess` keeps that folder off the web; check it still returns 403 after each upload.
+
 ## Addresses (owner's standing rule, set 2026-11-27)
 
 - **Slugs are short and keyword-led**: a few words naming the subject a reader searches for (`mary-in-the-trinity`, `marriage-of-aisha`, `jizya-in-islam`), never a sentence or the full title. Aim for 35 characters or fewer.

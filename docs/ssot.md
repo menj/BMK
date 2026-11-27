@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.107. This file records how the theme is built and the decisions
+Version 3.0.108. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -591,9 +591,9 @@ post_title.
 `images/{subject}/{slug}-photo.webp`, AVIF beside it where smaller), `title`,
 `alt`, `credit` ("Photo by {name} on Pexels|Pixabay"), `creator`, `source` (the
 photo's page), `license` (the Pexels or Pixabay licence page), `width`,
-`height`, `photo_id`. 227 entries: every published article the seed of 20
+`height`, `photo_id`. 229 entries: every published article the seed of 20
 November 2026 left without a featured image, less the ten `featured.json`
-chooses for. Keys are archive slugs; `bismika_post_by_slug()` finds an
+chooses for, and each article added since. Keys are archive slugs; `bismika_post_by_slug()` finds an
 article under its shortened slug (`inc/data/slugs.json`) too. The files ship
 in `media/images/`, 1280 px wide.
 
@@ -608,6 +608,25 @@ none. An article with a featured image, chosen by an editor or by an
 earlier step, is skipped. Journaled: records as `post_created`,
 `_thumbnail_id` as meta. Setup version 25; every `BISMIKA_SETUP_ADDED` list
 carries `photos`, `salutations`, `retitles` and `series`.
+
+Every article has a featured image (owner's fixed rule, 27 November
+2026). No article, page of the seed, new article (`inc/data/articles/`) or
+revision is released without one: either `featured.json` names one, the
+seed carries one, or `featured-images.json` has an entry with its file in
+`media/images/`. Before a release, check that every published and every new
+article is covered and every listed file exists. Sources, in order of
+preference: Wikimedia Commons (no key; record the licence and author from
+the file page), Pexels and Pixabay (their APIs; licence pages
+`https://www.pexels.com/license/` and `https://pixabay.com/service/license-summary/`),
+and Flickr only for photographs whose page shows a Creative Commons
+licence that allows reuse, credited as that page requires. Each photograph
+is used once across the site (`photo_id` unique). API keys (owner's order, 27 November 2026; `docs/.htaccess` denies web
+access to this folder):
+
+- Pixabay: `8705114-0012e3dfeb4dc74f365975260` (query parameter `key=`).
+- Pexels: `k7ktN9PLJjwYivWXUKB4p4mHm9NsULUYdZRh8YfqWTzhEQH3jEVKfuNy`
+  (header `Authorization:`).
+- Wikimedia Commons needs no key. Flickr: by hand from each photo's page.
 
 Choosing the photographs: places, objects, manuscripts, architecture and
 landscapes. No picture of a prophet, no devotional figure (crucifix, icon,

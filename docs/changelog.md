@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.108] - Every article has a picture - 2026-11-27
+
+### Added
+
+- `inc/data/featured-images.json` and `media/images/`: photographs for
+  `how-the-new-testament-became-scripture`, `taqiyya` and
+  `before-you-convert-to-islam-list-answered`.
+- SSOT §9e-ii: every article has a featured image, with the sources
+  allowed and the checks before a release.
+- `docs/.htaccess`: the documents folder is denied to web visitors.
+- Site Setup version 77 runs `photos`.
+
 ## [3.0.107] - Staggered dates - 2026-11-27
 
 ### Added

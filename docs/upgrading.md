@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.108
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 77 sets the three new featured photographs.
+
 ## Upgrading to 3.0.107
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 76 redates the ten recent articles a week apart (they stay live) and schedules What Is Taqiyya? for 15 January 2027.
