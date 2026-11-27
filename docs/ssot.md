@@ -1583,6 +1583,13 @@ words (delve, realm, leverage, tapestry, underscores, genuinely, honestly,
 actually, vivid, navigate, practical), active voice. Arabic terms carry a
 transliteration and translation on first use.
 
+Editor's fixed rule, 27 November 2026: no commentary of our own is
+inserted into any content without his instruction. The text states the
+evidence and the argument and never narrates the writer ("neither do we",
+"we leave them aside", "we do not claim that", "honesty requires us to
+say"); a caveat the evidence needs is written as a fact about the evidence.
+The full list of forms is in `.claude/CLAUDE.md`.
+
 Editor's ruling, 26 November 2026: wherever theme text can carry it, it
 makes passing, sardonic remarks at the named Islamophobes the site answers
 (David Wood, Robert Spencer, Sam Shamoun, Jochen Katz, Silas, Jay Smith,

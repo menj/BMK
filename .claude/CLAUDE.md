@@ -9,9 +9,11 @@
 - Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
 - Before finalising content, search it for `(P)` and the other bracketed forms; none may remain.
 
-## No commentary of our own (owner's standing rule, set 2026-11-27)
+## No commentary of our own (owner's fixed rule, set 2026-11-27)
 
-Applies to ALL content: articles, sections, preambles, notes, summaries, captions, notices.
+Applies to ALL content: articles, sections, preambles, notes, summaries, captions, notices, and anything written for the site in future.
+
+- **Never insert commentary of your own without the owner's instruction.** Write what the owner asked for and what the sources support, nothing more.
 
 - **State the evidence and the argument; never narrate the writer.** No sentences in which "we" comment on what the text does or declines to do: "neither do we", "we leave them aside", "what concerns us is", "we do not claim that", "we claim only that", "honesty requires us to say", "we do not follow them", "we do not rest the case on it", "everything below is taken from", "this note asks", "taken alone, settles nothing", "answered on their merits".
 - A caveat the evidence requires is stated as a fact about the evidence ("The reading is disputed.", "The dating of Joseph is contested."), never as the writer's disclaimer.
