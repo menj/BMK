@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2115,6 +2115,52 @@ class Bismika_Setup {
 		}
 		self::$journal->created_post( (int) $saved );
 		self::row( 'Pages', __( 'Documents', 'bismika' ), sprintf( 'Published at %s: an index of the PDF files', get_permalink( (int) $saved ) ) );
+	}
+
+	/**
+	 * 3.0.107: recent articles redated (inc/data/schedule.json, slug =>
+	 * site-time date), once each, so they do not all carry the same week.
+	 * A past date keeps the article published; a date ahead makes it
+	 * Scheduled. One in the Trash is left alone. Journaled.
+	 */
+	private static function schedule() {
+		$file = BISMIKA_DIR . '/inc/data/schedule.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['posts'] ) || ! is_array( $data['posts'] ) ) {
+			return;
+		}
+		$done = (array) get_option( 'bismika_schedule_applied', array() );
+		self::$journal->record_option( 'bismika_schedule_applied' );
+		$set  = array();
+		foreach ( $data['posts'] as $slug => $when ) {
+			if ( in_array( $slug, $done, true ) ) {
+				continue;
+			}
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post ) {
+				$post = get_posts( array( 'name' => bismika_slug_now( (string) $slug ), 'post_type' => 'post', 'post_status' => array( 'draft', 'future', 'pending', 'private' ), 'numberposts' => 1 ) );
+				$post = $post ? $post[0] : null;
+			}
+			if ( ! $post || 'trash' === $post->post_status ) {
+				continue;
+			}
+			$gmt = get_gmt_from_date( (string) $when );
+			self::$journal->record_post( $post->ID );
+			wp_update_post( array(
+				'ID'            => $post->ID,
+				'post_status'   => strtotime( $gmt . ' UTC' ) > time() ? 'future' : 'publish',
+				'post_date'     => $when,
+				'post_date_gmt' => $gmt,
+				'edit_date'     => true,
+			) );
+			$done[] = $slug;
+			$set[]  = html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) . ' (' . mysql2date( 'j M Y', $when ) . ')';
+		}
+		update_option( 'bismika_schedule_applied', array_values( array_unique( $done ) ), false );
+		if ( $set ) {
+			delete_transient( 'bismika_redirect_rules' );
+			self::row( 'Articles', __( 'Schedule', 'bismika' ), sprintf( '%1$d redated: %2$s', count( $set ), implode( '; ', $set ) ) );
+		}
 	}
 
 	/**

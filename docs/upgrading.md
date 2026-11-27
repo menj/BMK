@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.107
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 76 redates the ten recent articles a week apart (they stay live) and schedules What Is Taqiyya? for 15 January 2027.
+
 ## Upgrading to 3.0.106
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 75 publishes "What Is Taqiyya?", adds three glossary entries and retargets the death of Muhammad. Add a featured image to the taqiyya article.

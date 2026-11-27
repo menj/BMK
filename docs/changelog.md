@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.107] - Staggered dates - 2026-11-27
+
+### Added
+
+- Site Setup step `schedule` reading `inc/data/schedule.json` (slug =>
+  site-time date), applied once per article (`bismika_schedule_applied`):
+  a past date keeps the article published, a date ahead makes it Scheduled.
+
+### Changed
+
+- The ten articles added in November are dated weekly from 18 September to
+  20 November 2026 and stay live.
+- `inc/data/articles/2026-11-taqiyya.json`: scheduled for 15 January 2027.
+- Site Setup version 76 runs `schedule` and `articles`.
+
 ## [3.0.106] - Taqiyya, and the first keyword-gap batch - 2026-11-27
 
 ### Added
