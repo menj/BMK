@@ -21,7 +21,7 @@ $actions = bismika_action_links();
 <div class="wp-block-group bismika-masthead__band">
 <!-- wp:group {"className":"bismika-masthead__brand","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-masthead__brand">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bismika-masthead__logo"} --><figure class="wp-block-image size-full bismika-masthead__logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( BISMIKA_LOGO_URL ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"/></a></figure><!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bismika-masthead__logo"} --><figure class="wp-block-image size-full bismika-masthead__logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( BISMIKA_URI . '/assets/images/logo-header-266.avif' ); ?>" width="133" height="133" fetchpriority="high" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"/></a></figure><!-- /wp:image -->
 <!-- wp:group {"className":"bismika-masthead__titles","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-masthead__titles">
 <!-- wp:site-title {"level":0,"className":"bismika-masthead__title"} /-->

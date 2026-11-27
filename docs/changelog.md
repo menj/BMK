@@ -6,6 +6,93 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.102] - One stylesheet, preloaded fonts, smaller picture copies - 2026-11-27
+
+### Performance
+
+- **Stylesheet bundle** (`inc/performance.php`, `bismika_bundle_styles()`):
+  the theme's `assets/css/*.css` handles with media `all` are joined in
+  dependency order, comments and spare whitespace removed and relative
+  `url()` made absolute, into `uploads/bismika-cache/bundle-<hash>.css`
+  (hash of handles, file times and version). Each old handle stays
+  registered without a file, depending on the bundle, so dependents load and
+  inline styles print. Print and other media stay separate. Off when
+  `SCRIPT_DEBUG` is on, in the Customizer, or by
+  `add_filter( 'bismika_bundle_styles', '__return_false' )`; bundles are
+  cleared on theme update or switch. Checked: an article page is
+  pixel-identical with and without it at 412 and 1280 pixels, and 443 home
+  page elements have identical computed styles.
+- **Fonts**: `eb-garamond-regular.woff2` and `eb-garamond-semibold.woff2`
+  preloaded with the two Bell MT faces (`inc/assets.php`).
+- **Picture copies**: image sizes `bismika-w600`, `bismika-w900`,
+  `bismika-w1200` (proportional). Site Setup step `image_sizes` queues the
+  library; WP-Cron hook `bismika_resize_images` makes the copies, about
+  20 seconds' work a minute, with the server's image editor (WebP, JPEG, PNG;
+  AVIF originals are skipped where the editor cannot read them) and adds them
+  to the metadata, so `srcset` offers them. Large pictures get
+  `sizes="(max-width: 760px) 100vw, 760px"`.
+
+### Fixed
+
+- `BISMIKA_SETUP_ADDED`: merged with 3.0.99's entries; every entry lists
+  `articles`, `image_sizes`, `link_wording` and `salutations`, and entry 70
+  runs `articles`, `image_sizes` and `salutations`. Site Setup version 71.
+
+## [3.0.101] - Draft: How the New Testament Became Scripture - 2026-11-27
+
+### Added
+
+- **Draft** `how-the-new-testament-became-scripture`
+  (`inc/data/articles/2026-11-nt-scripture.json`, status `draft`, no author):
+  the argument of the Johnny Bravo (Usman Sheikh) series rebuilt as one
+  narrative, from the books' writing to Athanasius' list of 367, with the
+  opposing rebuttal answered throughout without naming its author. Sources
+  include Metzger (1987), Gregory and Tuckett (2005), Parker (1997, 2012),
+  Hixson and Gurry (2019), Nongbri (2018), Knust and Wasserman (2019), Brown
+  (1997), Frey (2018), Ehrman (2012), Rothschild (2022), Brakke (1994, 2010),
+  Gallagher and Meade (2017), McDonald (2017), Barton (2019) and Kruger (2012,
+  2013). Working dossier: `.claude/drafts/bravo-dossier.md`.
+- `BISMIKA_SETUP_ADDED`: `articles` now in every entry, so a site on any
+  earlier version adds new article records.
+
+## [3.0.100] - Compromised FAQ plugin script; PageSpeed fixes - 2026-11-27
+
+### Security
+
+- PageSpeed Insights (mobile, 27 November 2026) logged a failed request to
+  `latoem.biz/wordpresscheck/api.js`. The source was the plugin
+  **Convert Rank Math FAQ to Accordion** (`inb-rm-faq-accordion.min.js`,
+  1.1.0): after the plugin's own 1,701 bytes, an obfuscated loader decodes a
+  hidden string and runs it as code. The file was not run or decoded here.
+- `inc/faq-accordion.php` dequeues and deregisters the plugin's script and
+  both stylesheets (with their inline settings), refuses any script URL from
+  the plugin's folder, and shows the Rank Math FAQ as a numbered accordion with
+  `assets/js/faq-accordion.js` (buttons with `aria-expanded` and
+  `aria-controls`, one answer open, no jQuery) and
+  `assets/css/faq-accordion.css` (the active colour scheme). The plugin can be
+  deleted.
+- The security scan (`inc/integrity.php`) now reads `.js` files in plugins and
+  themes for `js_signatures` in `inc/data/dropper-iocs.json`: the
+  `String.fromCharCode` loader shape that ends in a `globalThis` call, and the
+  attacker's domain. Tested against the infected file (found) and against
+  jQuery and the theme's own scripts (not found).
+- `inc/security-headers.php`: `Strict-Transport-Security: max-age=31536000;
+  includeSubDomains` on HTTPS responses, `Cross-Origin-Opener-Policy:
+  same-origin-allow-popups` (ads and consent still open pop-ups), and
+  `object-src 'none'; base-uri 'self'` added to the CSP.
+
+### Performance
+
+- `inc/performance.php`: the first `core/cover` block's image loses
+  `loading="lazy"` and gains `fetchpriority="high"` (the report's LCP element,
+  11.4 s).
+- Masthead logo: `assets/images/logo-header-266.avif` (13 KB, was 29 KB),
+  `width`/`height` 133, `fetchpriority="high"`.
+- Book cover on the home page: `width="480" height="645"`, lazy.
+- Not in the theme: cache lifetimes of 4 hours on static files (set a long
+  `Cache-Control` for `/wp-content/` at the server or Cloudflare), the 823 ms
+  server response, and featured images served at 1400 px into 600 px cards
+  (needs resized copies generated on the server).
 ## [3.0.99] - No commentary of our own - 2026-11-27
 
 ### Changed

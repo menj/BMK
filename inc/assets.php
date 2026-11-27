@@ -16,7 +16,8 @@
  * "/" key, Esc to close) and handles the back-to-top link.
  *
  * Fonts are declared in theme.json (fontFace), so WordPress prints the
- * @font-face rules; this file only preloads the two used above the fold.
+ * @font-face rules; this file only preloads the faces used above the fold
+ * (Bell MT for the masthead, EB Garamond regular and semibold, 3.0.102).
  *
  * @package Bismika_Allahuma
  * @since   1.0.0
@@ -30,6 +31,9 @@ function bismika_preload_fonts() {
 	$f = BISMIKA_URI . '/assets/fonts';
 	echo '<link rel="preload" href="' . esc_url( $f . '/bell-mt-grassetto.woff' ) . '" as="font" type="font/woff" crossorigin>' . "\n";
 	echo '<link rel="preload" href="' . esc_url( $f . '/bell-mt.woff' ) . '" as="font" type="font/woff" crossorigin>' . "\n";
+	/* 3.0.102: the text faces above the fold, found late in the critical path (PageSpeed, 27 November 2026). */
+	echo '<link rel="preload" href="' . esc_url( $f . '/eb-garamond-regular.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	echo '<link rel="preload" href="' . esc_url( $f . '/eb-garamond-semibold.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 }
 
 /** Register a theme stylesheet from assets/css/. */

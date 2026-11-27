@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.99
+Stable tag: 3.0.102
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,6 +146,14 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.102 =
+Faster pages: one stylesheet request, the text fonts preloaded, and smaller copies of large pictures made in the background. Site Setup version 71.
+
+= 3.0.101 =
+Adds the draft "How the New Testament Became Scripture" for review. Site Setup version 71.
+
+= 3.0.100 =
+Security: the plugin "Convert Rank Math FAQ to Accordion" was found carrying an injected loader; the theme no longer loads its files and does the accordion itself. Deactivate and delete the plugin. Also faster first paint and stronger security headers.
 = 3.0.99 =
 The writer's own commentary removed from the Sam Shamoun preamble and the Haman article. Site Setup version 70.
 
@@ -473,6 +481,17 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.102 =
+* Performance: the theme's stylesheets for a page are joined into one cached file in uploads/bismika-cache/ (about ten blocking requests become one; 16.5 KB compressed on the home page); EB Garamond regular and semibold are preloaded; pictures wider than 650 pixels get 600, 900 and 1,200-pixel copies, made a few each minute, so cards no longer download 1,400-pixel files.
+* Fixed: every Site Setup entry adds new articles and picture copies, so the new draft is added on every site.
+
+= 3.0.101 =
+* Added (draft, not published): "How the New Testament Became Scripture: What Christian Scholars Record", the Johnny Bravo series rebuilt as one argument with current scholarship, 3,535 words and 44 notes, no author.
+
+= 3.0.100 =
+* Security: the live copy of the plugin "Convert Rank Math FAQ to Accordion" had an obfuscated loader appended to its script, which pulled code from latoem.biz. The theme removes the plugin's script and stylesheets and shows the Rank Math FAQ as an accordion with its own (inc/faq-accordion.php, no jQuery). The security scan now reads scripts in plugins and themes for such loaders.
+* Performance: the first cover image of a page loads at once and first (it was lazy, LCP 11.4 s); the masthead logo is a 266-pixel copy with its size given; the book cover has its size.
+* Security headers: HSTS on HTTPS, Cross-Origin-Opener-Policy, and object-src 'none' and base-uri 'self' in the Content-Security-Policy.
 = 3.0.99 =
 * Changed: sentences in which the writer comments on the text itself ("neither do we", "we leave them aside", "we do not claim that", "honesty requires us to say") are removed from the Sam Shamoun preamble and the article on Haman in the Qur'an; caveats the evidence needs are kept as statements of fact. Site Setup version 70 makes the change on the live article.
 

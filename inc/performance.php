@@ -1,0 +1,216 @@
+<?php
+/**
+ * inc/performance.php: loading order for the largest picture (3.0.100).
+ *
+ * PageSpeed Insights (mobile, 27 November 2026) measured a Largest Contentful
+ * Paint of 11.4 s on the home page: the picture was the cover image of the
+ * Opinions block, marked loading="lazy". The first cover image a page renders
+ * now loads at once and with high priority.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.100
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/*
+ * 3.0.100: the first cover image of a page is its largest picture; it loads at
+ * once and first, never lazily (PageSpeed, 27 November 2026: LCP 11.4 s on a
+ * lazy cover image).
+ */
+add_filter( 'render_block_core/cover', static function ( $html ) {
+	static $done = false;
+	if ( $done || is_admin() || false === strpos( (string) $html, '<img' ) ) {
+		return $html;
+	}
+	$done = true;
+	return (string) preg_replace_callback( '~<img\b[^>]*>~', static function ( $m ) {
+		$tag = str_replace( array( ' loading="lazy"', " loading='lazy'" ), '', $m[0] );
+		return false === strpos( $tag, 'fetchpriority' ) ? str_replace( '<img ', '<img fetchpriority="high" ', $tag ) : $tag;
+	}, (string) $html, 1 );
+}, 20 );
+
+/* ------------------------------------------------------------------ */
+
+/*
+ * 3.0.102: one stylesheet request. The theme's own stylesheets for a page
+ * (assets/css/*.css, media all) are joined, in their dependency order, into
+ * one file in uploads/bismika-cache/, named by a hash of the handles and
+ * their file times, and loaded in their place. Each old handle stays
+ * registered without a file, depending on the bundle, so anything that
+ * depends on it still loads and its inline styles still print. Relative
+ * url() paths are made absolute. Print and other media stay separate. If the
+ * folder cannot be written, the stylesheets load as before.
+ */
+add_action( 'wp_enqueue_scripts', 'bismika_bundle_styles', PHP_INT_MAX );
+function bismika_bundle_styles() {
+	if ( is_admin() || is_customize_preview() || ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! apply_filters( 'bismika_bundle_styles', true ) ) {
+		return;
+	}
+	$styles = wp_styles();
+	$base   = BISMIKA_URI . '/assets/css/';
+	$styles->all_deps( $styles->queue );
+	$order        = $styles->to_do;
+	$styles->to_do = array();
+	$styles->done  = array();
+
+	$take = array();
+	$deps = array();
+	foreach ( $order as $h ) {
+		$r = $styles->registered[ $h ] ?? null;
+		if ( ! $r || ! is_string( $r->src ) || 0 !== strpos( $r->src, $base ) || ( $r->args && 'all' !== $r->args ) || ! empty( $r->extra['conditional'] ) || ! empty( $r->extra['alt'] ) ) {
+			continue;
+		}
+		$file = BISMIKA_DIR . '/assets/css/' . substr( $r->src, strlen( $base ) );
+		if ( ! is_readable( $file ) ) {
+			continue;
+		}
+		$take[ $h ] = $file;
+	}
+	if ( count( $take ) < 2 ) {
+		return;
+	}
+	foreach ( array_keys( $take ) as $h ) {
+		foreach ( (array) $styles->registered[ $h ]->deps as $dep ) {
+			if ( ! isset( $take[ $dep ] ) ) {
+				$deps[ $dep ] = $dep;
+			}
+		}
+	}
+
+	$key = '';
+	foreach ( $take as $h => $file ) {
+		$key .= $h . ':' . filemtime( $file ) . ';';
+	}
+	$name    = 'bundle-' . substr( md5( $key . BISMIKA_VERSION ), 0, 12 ) . '.css';
+	$uploads = wp_get_upload_dir();
+	$dir     = trailingslashit( $uploads['basedir'] ) . 'bismika-cache';
+	$path    = $dir . '/' . $name;
+	if ( ! file_exists( $path ) ) {
+		if ( ! wp_mkdir_p( $dir ) || ! wp_is_writable( $dir ) ) {
+			return;
+		}
+		$css = '';
+		foreach ( $take as $h => $file ) {
+			$url = trailingslashit( dirname( $styles->registered[ $h ]->src ) );
+			$raw = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$raw = preg_replace_callback( '~url\(\s*([\'"]?)(?!data:|https?:|//|/|#)([^\'")]+)\1\s*\)~i', static function ( $m ) use ( $url ) {
+				return 'url(' . $m[1] . $url . $m[2] . $m[1] . ')';
+			}, $raw );
+			/* Comments and spare whitespace out; the rules unchanged. */
+			$raw  = preg_replace( '~/\*.*?\*/~s', '', $raw );
+			$raw  = preg_replace( '~\s+~', ' ', $raw );
+			$raw  = preg_replace( '~\s*([{};,>])\s*~', '$1', $raw );
+			$css .= "/*{$h}*/" . trim( $raw ) . "\n";
+		}
+		$tmp = $path . '.' . wp_generate_password( 6, false ) . '.tmp';
+		if ( false === file_put_contents( $tmp, $css ) || ! rename( $tmp, $path ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+			@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			return;
+		}
+	}
+
+	wp_register_style( 'bismika-bundle', trailingslashit( $uploads['baseurl'] ) . 'bismika-cache/' . $name, array_values( $deps ), null );
+	foreach ( array_keys( $take ) as $h ) {
+		$after = $styles->get_data( $h, 'after' );
+		$styles->remove( $h );
+		$styles->add( $h, false, array( 'bismika-bundle' ) );
+		if ( $after ) {
+			$styles->add_data( $h, 'after', $after );
+		}
+	}
+	wp_enqueue_style( 'bismika-bundle' );
+}
+
+/* Bundles from earlier versions are removed when the theme is updated or switched. */
+add_action( 'after_switch_theme', 'bismika_bundle_clear' );
+add_action( 'upgrader_process_complete', 'bismika_bundle_clear' );
+function bismika_bundle_clear() {
+	$dir = trailingslashit( wp_get_upload_dir()['basedir'] ) . 'bismika-cache';
+	foreach ( (array) glob( $dir . '/bundle-*.css' ) as $f ) {
+		@unlink( $f ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+}
+
+/* ------------------------------------------------------------------ */
+
+/*
+ * 3.0.102: smaller copies of large pictures. A 1,400-pixel featured image was
+ * being sent to a 600-pixel card. Proportional copies 600, 900 and 1,200
+ * pixels wide are made for every WebP, JPEG or PNG in the library wider than
+ * that, in the background (a few each minute), and added to the image's
+ * metadata, so WordPress offers them in srcset. New uploads get them at once.
+ */
+add_action( 'after_setup_theme', static function () {
+	add_image_size( 'bismika-w600', 600, 0, false );
+	add_image_size( 'bismika-w900', 900, 0, false );
+	add_image_size( 'bismika-w1200', 1200, 0, false );
+}, 20 );
+
+const BISMIKA_RESIZE_HOOK = 'bismika_resize_images';
+add_action( BISMIKA_RESIZE_HOOK, 'bismika_resize_batch' );
+
+/** Queue every image that lacks the copies; the Site Setup step calls this. */
+function bismika_resize_queue() {
+	global $wpdb;
+	$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type IN ('image/webp','image/jpeg','image/png')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	update_option( 'bismika_resize_queue', array_map( 'intval', $ids ), false );
+	if ( ! wp_next_scheduled( BISMIKA_RESIZE_HOOK ) ) {
+		wp_schedule_event( time() + 60, 'bismika_minute', BISMIKA_RESIZE_HOOK );
+	}
+	return count( $ids );
+}
+
+/** Make the copies for the next few images in the queue. */
+function bismika_resize_batch() {
+	$queue = (array) get_option( 'bismika_resize_queue', array() );
+	if ( ! $queue ) {
+		wp_clear_scheduled_hook( BISMIKA_RESIZE_HOOK );
+		return;
+	}
+	$widths = array( 'bismika-w600' => 600, 'bismika-w900' => 900, 'bismika-w1200' => 1200 );
+	$start  = microtime( true );
+	while ( $queue && microtime( true ) - $start < 20 ) {
+		$id   = (int) array_shift( $queue );
+		$meta = wp_get_attachment_metadata( $id );
+		$file = get_attached_file( $id );
+		if ( ! is_array( $meta ) || ! $file || ! file_exists( $file ) || empty( $meta['width'] ) ) {
+			continue;
+		}
+		$meta['sizes'] = isset( $meta['sizes'] ) && is_array( $meta['sizes'] ) ? $meta['sizes'] : array();
+		$need          = array();
+		foreach ( $widths as $name => $w ) {
+			if ( (int) $meta['width'] > $w + 50 && empty( $meta['sizes'][ $name ] ) ) {
+				$need[ $name ] = $w;
+			}
+		}
+		if ( ! $need ) {
+			continue;
+		}
+		$editor = wp_get_image_editor( $file );
+		if ( is_wp_error( $editor ) ) {
+			continue;
+		}
+		$made = $editor->multi_resize( array_map( static function ( $w ) {
+			return array( 'width' => $w, 'height' => 0, 'crop' => false );
+		}, $need ) );
+		if ( is_array( $made ) ) {
+			foreach ( $made as $name => $info ) {
+				$meta['sizes'][ $name ] = $info;
+			}
+			wp_update_attachment_metadata( $id, $meta );
+		}
+	}
+	update_option( 'bismika_resize_queue', array_values( $queue ), false );
+	if ( ! $queue ) {
+		wp_clear_scheduled_hook( BISMIKA_RESIZE_HOOK );
+	}
+}
+
+/* The large featured picture is shown at most about 760 pixels wide. */
+add_filter( 'wp_calculate_image_sizes', static function ( $sizes, $size ) {
+	if ( is_array( $size ) && ! empty( $size[0] ) && (int) $size[0] > 760 ) {
+		return '(max-width: 760px) 100vw, 760px';
+	}
+	return $sizes;
+}, 10, 2 );
