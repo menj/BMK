@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.109] - Three overview articles for 2027 - 2026-11-27
+
+### Added
+
+- `inc/data/articles/2026-11-versions-quran.json`, `-quran-contradictions.json`
+  and `-muhammad-in-the-bible.json`, scheduled for 12 February, 12 March and
+  16 April 2027, with photographs in `featured-images.json`.
+
+### Fixed
+
+- `.claude/CLAUDE.md`: the Song of Solomon's address on the Bible site is
+  `song-of-solomon`, not `song-of-songs`.
+- Site Setup version 78 runs `articles`, `photos` and `salutations`.
+
 ## [3.0.108] - Every article has a picture - 2026-11-27
 
 ### Added
