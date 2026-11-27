@@ -329,3 +329,10 @@ Scholars Refuting the Status of the NT as An Inspired
 | Pastorals | Raymond F. Collins, *1 & 2 Timothy and Titus* (NTL, 2002); a new HNT commentary by Krauter (Mohr Siebeck, 2026) replacing Dibelius | Krauter title to confirm |
 
 Still to search when the limit resets: the Greek style of the New Testament (recent studies on Koine and Septuagintal style); recent work on the Apostolic Fathers' use of New Testament writings (e.g. Gregory and Tuckett, eds., *The Reception of the New Testament in the Apostolic Fathers*, Oxford 2005); Muratorian Fragment dating (fourth-century proposals); Athanasius' 39th Festal Letter; recent journal articles (NTS, JBL, NovT, JECS) on canon and pseudepigraphy; Qur'anic manuscript studies to answer the variants objection (already in our articles: Sadeghi and Goudarzi; van Putten).
+
+## Owner's instructions for the article (2026-11-27)
+- No author assigned.
+- Build a narrative around one thesis: the New Testament's status as inspired Scripture was conferred by the church over centuries, as Christian scholarship itself records.
+- The opponent's rebuttal is covered in full, without naming him, as the arguments of "the defender" or "a common reply", and refuted.
+- **No concessions.** Each objection is answered and turned; none is granted, even in part. (Sources are still quoted accurately and in context; a fuller quotation is used to show it does not help the objection.)
+- Update with the latest books and journal articles, each checked.
