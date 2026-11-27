@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '69';
+const BISMIKA_SETUP_VERSION = '70';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -65,28 +65,28 @@ const BISMIKA_SETUP_ADDED = array(
 	'44' => array( 'revisions', 'salutations', 'articles', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
 	'45' => array( 'revisions', 'salutations', 'articles', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
 	'46' => array( 'revisions', 'articles', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'47' => array( 'revisions', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'48' => array( 'revisions', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'49' => array( 'revisions', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'50' => array( 'revisions', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'51' => array( 'revisions', 'garbled', 'link_wording', 'note_dupes', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'52' => array( 'revisions', 'garbled', 'link_wording', 'note_dupes', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'53' => array( 'revisions', 'garbled', 'link_wording', 'note_dupes', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'54' => array( 'revisions', 'link_wording', 'note_dupes', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'55' => array( 'retitles', 'link_wording', 'note_dupes', 'withdrawn', 'slugs', 'revisions', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'56' => array( 'link_wording', 'note_dupes', 'withdrawn', 'slugs', 'revisions', 'seo_titles', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'57' => array( 'withdrawn', 'slugs', 'link_wording', 'note_dupes', 'revisions', 'seo_titles', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'58' => array( 'slugs', 'link_wording', 'note_dupes', 'revisions', 'seo_titles', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'59' => array( 'link_wording', 'note_dupes', 'revisions', 'seo_titles', 'slugs', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'60' => array( 'revisions', 'seo_titles', 'slugs', 'link_wording', 'note_dupes', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'61' => array( 'link_wording', 'note_dupes', 'documents', 'retitles', 'seo_titles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'61' => array( 'documents', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links' ),
-	'62' => array( 'documents_page', 'difficulty', 'retitles', 'ledes', 'article_fixes', 'bible_links' ),
-	'64' => array( 'difficulty', 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links' ),
-	'65' => array( 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links' ),
-	'66' => array( 'retitles', 'ledes', 'article_fixes', 'bible_links' ),
-	'67' => array( 'article_fixes', 'bible_links', 'salutations' ),
-	'68' => array( 'bible_links', 'salutations' ),
+	'47' => array( 'revisions', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'48' => array( 'revisions', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'49' => array( 'revisions', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'50' => array( 'revisions', 'link_wording', 'note_dupes', 'garbled', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'51' => array( 'revisions', 'garbled', 'link_wording', 'note_dupes', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'52' => array( 'revisions', 'garbled', 'link_wording', 'note_dupes', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'53' => array( 'revisions', 'garbled', 'link_wording', 'note_dupes', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'54' => array( 'revisions', 'link_wording', 'note_dupes', 'retitles', 'withdrawn', 'slugs', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'55' => array( 'retitles', 'link_wording', 'note_dupes', 'withdrawn', 'slugs', 'revisions', 'seo_titles', 'documents', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'56' => array( 'link_wording', 'note_dupes', 'withdrawn', 'slugs', 'revisions', 'seo_titles', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'57' => array( 'withdrawn', 'slugs', 'link_wording', 'note_dupes', 'revisions', 'seo_titles', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'58' => array( 'slugs', 'link_wording', 'note_dupes', 'revisions', 'seo_titles', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'59' => array( 'link_wording', 'note_dupes', 'revisions', 'seo_titles', 'slugs', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'60' => array( 'revisions', 'seo_titles', 'slugs', 'link_wording', 'note_dupes', 'documents', 'retitles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'61' => array( 'link_wording', 'note_dupes', 'documents', 'retitles', 'seo_titles', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'61' => array( 'documents', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'62' => array( 'documents_page', 'difficulty', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'64' => array( 'difficulty', 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'65' => array( 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'66' => array( 'retitles', 'ledes', 'article_fixes', 'bible_links', 'articles' ),
+	'67' => array( 'article_fixes', 'bible_links', 'salutations', 'articles' ),
+	'68' => array( 'bible_links', 'salutations', 'articles' ),
 );
 
 require __DIR__ . '/data.php';

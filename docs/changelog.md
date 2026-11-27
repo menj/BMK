@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.100] - Draft: How the New Testament Became Scripture - 2026-11-27
+
+### Added
+
+- **Draft** `how-the-new-testament-became-scripture`
+  (`inc/data/articles/2026-11-nt-scripture.json`, status `draft`, no author):
+  the argument of the Johnny Bravo (Usman Sheikh) series rebuilt as one
+  narrative, from the books' writing to Athanasius' list of 367, with the
+  opposing rebuttal answered throughout without naming its author. Sources
+  include Metzger (1987), Gregory and Tuckett (2005), Parker (1997, 2012),
+  Hixson and Gurry (2019), Nongbri (2018), Knust and Wasserman (2019), Brown
+  (1997), Frey (2018), Ehrman (2012), Rothschild (2022), Brakke (1994, 2010),
+  Gallagher and Meade (2017), McDonald (2017), Barton (2019) and Kruger (2012,
+  2013). Working dossier: `.claude/drafts/bravo-dossier.md`.
+- `BISMIKA_SETUP_ADDED`: `articles` now in every entry, so a site on any
+  earlier version adds new article records. Site Setup version 70.
+
 ## [3.0.99] - Compromised FAQ plugin script; PageSpeed fixes - 2026-11-27
 
 ### Security

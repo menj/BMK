@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.99
+Stable tag: 3.0.100
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.100 =
+Adds the draft "How the New Testament Became Scripture" for review. Site Setup version 70.
 
 = 3.0.99 =
 Security: the plugin "Convert Rank Math FAQ to Accordion" was found carrying an injected loader; the theme no longer loads its files and does the accordion itself. Deactivate and delete the plugin. Also faster first paint and stronger security headers.
@@ -472,6 +475,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.100 =
+* Added (draft, not published): "How the New Testament Became Scripture: What Christian Scholars Record", the Johnny Bravo series rebuilt as one argument with current scholarship, 3,535 words and 44 notes, no author.
 
 = 3.0.99 =
 * Security: the live copy of the plugin "Convert Rank Math FAQ to Accordion" had an obfuscated loader appended to its script, which pulled code from latoem.biz. The theme removes the plugin's script and stylesheets and shows the Rank Math FAQ as an accordion with its own (inc/faq-accordion.php, no jQuery). The security scan now reads scripts in plugins and themes for such loaders.
