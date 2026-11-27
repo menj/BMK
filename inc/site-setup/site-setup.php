@@ -85,8 +85,8 @@ const BISMIKA_SETUP_ADDED = array(
 	'64' => array( 'difficulty', 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links' ),
 	'65' => array( 'note_dupes', 'retitles', 'ledes', 'article_fixes', 'bible_links' ),
 	'66' => array( 'retitles', 'ledes', 'article_fixes', 'bible_links' ),
-	'67' => array( 'article_fixes', 'bible_links' ),
-	'68' => array( 'bible_links' ),
+	'67' => array( 'article_fixes', 'bible_links', 'salutations' ),
+	'68' => array( 'bible_links', 'salutations' ),
 );
 
 require __DIR__ . '/data.php';
