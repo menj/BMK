@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.112
+Stable tag: 3.0.113
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.113 =
+Jerome on Hebrews and the Apocalypse is quoted in "How the New Testament Became Scripture", through Westcott. Site Setup version 81.
 
 = 3.0.112 =
 "How the New Testament Became Scripture" is replaced by its full text, with every Bible, Qur'an, hadith and Church Father source quoted in a blockquote; its photograph is attached. Site Setup version 80.
@@ -510,6 +513,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.113 =
+* Changed: "How the New Testament Became Scripture" now quotes Jerome's statement on the Epistle to the Hebrews and the Apocalypse (Letter 129 to Dardanus, section 3). The quotation is B. F. Westcott's own sentence from *A General Survey of the History of the Canon of the New Testament*, 5th edition (1881), p. 452, followed by the Latin of the letter as Westcott prints it in his note 2. No English translation of Letter 129 could be quoted: the standard Nicene and Post-Nicene Fathers volume only summarises it.
 
 = 3.0.112 =
 * Fixed: "How the New Testament Became Scripture" on the site was the first version inserted, shorter than the article in the theme, because Site Setup never replaces an article that exists. A revision now replaces it with the full text: six sections it lacked, and 44 notes.

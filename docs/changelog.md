@@ -6,6 +6,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.113] - Jerome, Letter 129, through Westcott - 2026-11-28
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard: `skip_if_contains`
+  "General Survey of the History of the Canon"): note 30 is quoted. Westcott,
+  *A General Survey of the History of the Canon of the New Testament*, 5th
+  ed. (Cambridge and London: Macmillan, 1881), p. 452: "With regard to the
+  Epistle to the Hebrews and the Apocalypse, he professed 'to be influenced
+  not so much by the custom of his own time, as by the authority of the
+  ancients, and so he received them both.'" and, from his note 2, Jerome's
+  Latin of Letter 129.3. The Latin agrees in the fourth and fifth editions
+  and a third scan; "æ" is printed as Westcott prints it.
+- Not used: the English of Letter 129 in the SermonIndex "Writings of
+  Jerome" PDF, which states that it was made by ChatGPT 3.5. Site Setup
+  version 81.
+
+---
+
 ## [3.0.112] - How the New Testament Became Scripture, in full - 2026-11-28
 
 ### Fixed
