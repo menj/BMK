@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.110
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 79 removes one sentence from the Aḥad article. Clear any page cache.
+
 ## Upgrading to 3.0.109
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 78 schedules three articles for February to April 2027, each with its photograph.

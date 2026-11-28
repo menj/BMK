@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.110] - One sentence of narration removed - 2026-11-28
+
+### Changed
+
+- ahadun: a link-wording entry removes "We therefore let the dictionaries
+  the Arabs wrote speak." (3.0.79), which narrates the writer. Site Setup
+  version 79, with `salutations`.
+
+---
+
 ## [3.0.109] - Three overview articles for 2027 - 2026-11-27
 
 ### Added
