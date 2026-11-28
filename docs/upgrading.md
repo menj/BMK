@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.113
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 81 adds the Jerome quotation to "How the New Testament Became Scripture". Clear any page cache.
+
 ## Upgrading to 3.0.112
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 80 replaces "How the New Testament Became Scripture" with its full text and attaches its photograph. Clear any page cache.
