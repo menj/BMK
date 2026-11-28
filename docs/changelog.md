@@ -6,6 +6,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.114] - Three more sources quoted - 2026-11-28
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard now `skip_if_contains`
+  "Crombie, in Ante-Nicene Fathers"): blockquotes added after note 9 and
+  note 36. Deissmann, *Light from the Ancient East*, rev. ed. (1927), p. 72,
+  from the archive.org scan; Origen, *Against Celsus* 1.62, trans. Crombie,
+  ANF vol. 4, New Advent; Athanasius, Festal Letter 39 sections 5-6, NPNF
+  second series vol. 4, New Advent. Note 9 cited Chadwick's translation,
+  which was not the text quoted, so it now cites Crombie's. Site Setup
+  version 82.
+- Still unquoted (no accessible text): Gurry, Parker, Knust and Wasserman,
+  van Putten, Nongbri, Hurtado, Metzger beyond the lines already quoted,
+  Collins, Gregory and Tuckett, Rothschild, Hahneman, Brown, Dibelius and
+  Conzelmann, Frey, Ehrman, Brakke, Gallagher and Meade, McDonald, Barton,
+  Kruger.
+
+---
+
 ## [3.0.113] - Jerome, Letter 129, through Westcott - 2026-11-28
 
 ### Changed
