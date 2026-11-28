@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.113
+Stable tag: 3.0.114
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.114 =
+Three more sources are quoted in "How the New Testament Became Scripture": Deissmann, Origen and Athanasius. Site Setup version 82.
 
 = 3.0.113 =
 Jerome on Hebrews and the Apocalypse is quoted in "How the New Testament Became Scripture", through Westcott. Site Setup version 81.
@@ -513,6 +516,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.114 =
+* Changed: "How the New Testament Became Scripture" quotes Deissmann (*Light from the Ancient East*, 1927, p. 72), Origen (*Against Celsus* 1.62, Crombie's translation) and Athanasius (Festal Letter 39, sections 5 and 6), from public-domain texts. Note 9 now cites Crombie's translation, which is the one quoted.
 
 = 3.0.113 =
 * Changed: "How the New Testament Became Scripture" now quotes Jerome's statement on the Epistle to the Hebrews and the Apocalypse (Letter 129 to Dardanus, section 3). The quotation is B. F. Westcott's own sentence from *A General Survey of the History of the Canon of the New Testament*, 5th edition (1881), p. 452, followed by the Latin of the letter as Westcott prints it in his note 2. No English translation of Letter 129 could be quoted: the standard Nicene and Post-Nicene Fathers volume only summarises it.
