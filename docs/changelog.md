@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.111] - Print: no anchor ad on every page - 2026-11-28
+
+### Fixed
+
+- `assets/css/print.css`: Google's anchor and auto-placed ad containers
+  (`ins.adsbygoogle`, `.google-auto-placed`, `ins[data-anchor-status]`,
+  `iframe[id^="google_ads_iframe"]`, `[id^="aswift"]`), Funding Choices
+  banners and chat-widget frames are in the "Left out" list. A
+  `position: fixed` element prints on every page, so the anchor ad covered
+  the foot of each one. No Site Setup step.
+
+---
+
 ## [3.0.110] - One sentence of narration removed - 2026-11-28
 
 ### Changed

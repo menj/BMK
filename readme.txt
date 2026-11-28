@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.110
+Stable tag: 3.0.111
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.111 =
+Printed articles no longer carry Google's anchor ad on every page. No Site Setup step.
 
 = 3.0.110 =
 One sentence of ours removed from the Aḥad article under the no-commentary rule. Site Setup version 79.
@@ -504,6 +507,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.111 =
+* Fixed: a printed article (or a PDF saved from the print dialog) showed a grey box with a small arrow over the foot of every page, covering the last lines and the figure captions. It was Google's anchor ad, which sits fixed at the bottom of the window and so repeats on every printed page. The print stylesheet now leaves out Google's ad containers and chat-widget frames.
 
 = 3.0.110 =
 * Changed: the Aḥad article no longer says "We therefore let the dictionaries the Arabs wrote speak", a sentence of narration added in 3.0.79 that the no-commentary rule does not allow.
