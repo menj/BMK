@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.115] - Gurry, van Putten, Nongbri, Brakke quoted - 2026-11-28
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard now `skip_if_contains`
+  "Number of Variants in the Greek New Testament: A Proposed Estimate,”
+  New Testament Studies 62, no. 1 (2016): 97–121, abstract"): blockquotes
+  after notes 12, 17, 19 and 36. Gurry, NTS 62.1: abstract and the 500,000
+  estimate (full text of the article; the chapter in *Myths and Mistakes*
+  was not accessible, so the note now also cites the article); van Putten,
+  BSOAS 82.2: abstract and conclusion (CC BY 4.0); Nongbri, JSNT 42.1, p. 85
+  and his 2015 guest post on dating manuscripts; Brakke, HTR 87.4: the
+  opening paragraph published by Cambridge Core. Site Setup version 83.
+- Not quoted: Nongbri's claim about obscured circumstances of discovery in
+  *God's Library* (no accessible text).
+
+---
+
 ## [3.0.114] - Three more sources quoted - 2026-11-28
 
 ### Changed

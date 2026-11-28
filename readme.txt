@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.114
+Stable tag: 3.0.115
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.115 =
+Gurry, van Putten, Nongbri and Brakke are quoted in "How the New Testament Became Scripture". Site Setup version 83.
 
 = 3.0.114 =
 Three more sources are quoted in "How the New Testament Became Scripture": Deissmann, Origen and Athanasius. Site Setup version 82.
@@ -516,6 +519,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.115 =
+* Changed: "How the New Testament Became Scripture" quotes Gurry (*New Testament Studies* 2016, the estimate behind the chapter cited), van Putten (*BSOAS* 2019, open access), Nongbri (*JSNT* 2019 and a 2015 guest post) and the published opening of Brakke's 1994 article.
 
 = 3.0.114 =
 * Changed: "How the New Testament Became Scripture" quotes Deissmann (*Light from the Ancient East*, 1927, p. 72), Origen (*Against Celsus* 1.62, Crombie's translation) and Athanasius (Festal Letter 39, sections 5 and 6), from public-domain texts. Note 9 now cites Crombie's translation, which is the one quoted.
