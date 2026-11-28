@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.111
+Stable tag: 3.0.112
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.112 =
+"How the New Testament Became Scripture" is replaced by its full text, with every Bible, Qur'an, hadith and Church Father source quoted in a blockquote; its photograph is attached. Site Setup version 80.
 
 = 3.0.111 =
 Printed articles no longer carry Google's anchor ad on every page. No Site Setup step.
@@ -507,6 +510,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.112 =
+* Fixed: "How the New Testament Became Scripture" on the site was the first version inserted, shorter than the article in the theme, because Site Setup never replaces an article that exists. A revision now replaces it with the full text: six sections it lacked, and 44 notes.
+* Changed: every primary source the article cites is quoted in full in a blockquote after the paragraph that cites it: the ESV for each Bible passage (linked to the verse), the Qur'an in Arabic with Yusuf Ali, Bukhārī 4986, 4987 and 4990 in Arabic and English, Eusebius, *Ecclesiastical History* 3.25 and 3.39.4 (McGiffert) and 1 Clement 47 and 63 (Keith). The Kenyon, Interpreter's Dictionary and Metzger quotations move from the running text into blockquotes. The Clement quotations in the text follow the translation now quoted.
+* Fixed: the article's photograph is attached when Site Setup runs, so the home page card shows it in place of the site seal.
 
 = 3.0.111 =
 * Fixed: a printed article (or a PDF saved from the print dialog) showed a grey box with a small arrow over the foot of every page, covering the last lines and the figure captions. It was Google's anchor ad, which sits fixed at the bottom of the window and so repeats on every printed page. The print stylesheet now leaves out Google's ad containers and chat-widget frames.
