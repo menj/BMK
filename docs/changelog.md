@@ -6,6 +6,33 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.112] - How the New Testament Became Scripture, in full - 2026-11-28
+
+### Fixed
+
+- `inc/data/revisions/2026-11-batch-17.json`: the article file
+  `2026-11-nt-scripture.json` reaches the live site. The `articles` step only
+  inserts a missing slug, so the first version stayed live; the revision
+  (guarded by `skip_if_contains` "The Greek of the New Testament", title
+  kept) replaces it. Site Setup version 80 runs `revisions`, `photos` and
+  `salutations`.
+
+### Changed
+
+- 43 blockquotes, each after the paragraph with the note that cites it:
+  ESV passages linked to their verse (Luke 1:1-3; 1 Cor 7:12, 7:25; 2 Cor
+  11:17, 11:6; Rom 16:22; Gal 6:11; 2 Thess 3:17, 2:2; John 21:24; Acts 4:13;
+  Mark 16:9-20; John 7:53-8:11; 1 John 5:6-8; 1 Tim 5:18; Deut 25:4; Luke
+  10:7; 2 Pet 3:16, 3:4; Jude 4-18), the Qur'an passages of notes 1, 10 and
+  40 to 43 in Arabic with Yusuf Ali, Bukhari 4986, 4987 and 4990,
+  Eusebius 3.25.1-7 and 3.39.4, 1 Clement 47:1-3 and 63:2. The Kenyon,
+  Interpreter's Dictionary and Metzger quotations become blockquotes.
+- Not quoted: Jerome, Letter 129 (no complete text could be retrieved) and
+  the scholarly books of notes 7, 9, 12, 13, 14 (Knust and Wasserman), 17,
+  19, 21 (beyond the lines already quoted), 23, 24, 31 to 33, 35 to 39.
+
+---
+
 ## [3.0.111] - Print: no anchor ad on every page - 2026-11-28
 
 ### Fixed

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.112
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 80 replaces "How the New Testament Became Scripture" with its full text and attaches its photograph. Clear any page cache.
+
 ## Upgrading to 3.0.111
 
 Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache, and print or "Save as PDF" an article to check the foot of each page is clear.
