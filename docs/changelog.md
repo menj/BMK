@@ -13,6 +13,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `inc/data/articles/2026-11-slavery.json`, `-did-muhammad-kill.json` and
   `-allah-forgives.json`, scheduled for 17 September, 15 October and
   12 November 2027, with photographs.
+### Checked
+
+- Every hadith number in the 3.0.106 to 3.0.117 articles was looked up on
+  shamela.ws (al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi, Ibn Majah, Ahmad);
+  all match. Ahmad 23489 reads "red over black", corrected; al-Tirmidhi
+  3942 noted as weak by al-Albani; the 'Asma' and Abu 'Afak reports now
+  cite the critics' judgements as shamela.ws records them.
+
 - Site Setup version 85 runs `articles`, `photos` and `salutations`.
 
 ## [3.0.116] - Four more articles for 2027 - 2026-11-29
