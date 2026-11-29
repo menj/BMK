@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.110
+Stable tag: 3.0.116
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,8 +146,25 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.116 =
+Four more articles scheduled for 2027: Saul in the Qur'an (May), Abrogation (June), Violent Verses in the Qur'an (July) and Is Allah the Same God as Yahweh? (August). Site Setup version 84.
+= 3.0.115 =
+Gurry, van Putten, Nongbri and Brakke are quoted in "How the New Testament Became Scripture". Site Setup version 83.
+
+= 3.0.114 =
+Three more sources are quoted in "How the New Testament Became Scripture": Deissmann, Origen and Athanasius. Site Setup version 82.
+
+= 3.0.113 =
+Jerome on Hebrews and the Apocalypse is quoted in "How the New Testament Became Scripture", through Westcott. Site Setup version 81.
+
+= 3.0.112 =
+"How the New Testament Became Scripture" is replaced by its full text, with every Bible, Qur'an, hadith and Church Father source quoted in a blockquote; its photograph is attached. Site Setup version 80.
+
+= 3.0.111 =
+Printed articles no longer carry Google's anchor ad on every page. No Site Setup step.
+
 = 3.0.110 =
-Four more articles scheduled for 2027: Saul in the Qur'an (May), Abrogation (June), Violent Verses in the Qur'an (July) and Is Allah the Same God as Yahweh? (August). Site Setup version 79.
+One sentence of ours removed from the Aḥad article under the no-commentary rule. Site Setup version 79.
 
 = 3.0.109 =
 Three new articles scheduled for 2027: How Many Versions of the Qur'an Are There? (February), Contradictions in the Qur'an? (March) and Is Muhammad in the Bible? (April). Site Setup version 78.
@@ -505,8 +522,27 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
-= 3.0.110 =
+= 3.0.116 =
 * Added: "Who Is Saul in the Qur'an?" (/talut-and-saul/, 14 May 2027), "Abrogation in the Qur'an" (/abrogation/, 11 June), "Violent Verses in the Qur'an?" (/violent-verses-quran/, 16 July) and "Is Allah the Same God as Yahweh?" (/allah-and-yahweh/, 13 August), each over 2,500 words with notes and a featured photograph, scheduled.
+= 3.0.115 =
+* Changed: "How the New Testament Became Scripture" quotes Gurry (*New Testament Studies* 2016, the estimate behind the chapter cited), van Putten (*BSOAS* 2019, open access), Nongbri (*JSNT* 2019 and a 2015 guest post) and the published opening of Brakke's 1994 article.
+
+= 3.0.114 =
+* Changed: "How the New Testament Became Scripture" quotes Deissmann (*Light from the Ancient East*, 1927, p. 72), Origen (*Against Celsus* 1.62, Crombie's translation) and Athanasius (Festal Letter 39, sections 5 and 6), from public-domain texts. Note 9 now cites Crombie's translation, which is the one quoted.
+
+= 3.0.113 =
+* Changed: "How the New Testament Became Scripture" now quotes Jerome's statement on the Epistle to the Hebrews and the Apocalypse (Letter 129 to Dardanus, section 3). The quotation is B. F. Westcott's own sentence from *A General Survey of the History of the Canon of the New Testament*, 5th edition (1881), p. 452, followed by the Latin of the letter as Westcott prints it in his note 2. No English translation of Letter 129 could be quoted: the standard Nicene and Post-Nicene Fathers volume only summarises it.
+
+= 3.0.112 =
+* Fixed: "How the New Testament Became Scripture" on the site was the first version inserted, shorter than the article in the theme, because Site Setup never replaces an article that exists. A revision now replaces it with the full text: six sections it lacked, and 44 notes.
+* Changed: every primary source the article cites is quoted in full in a blockquote after the paragraph that cites it: the ESV for each Bible passage (linked to the verse), the Qur'an in Arabic with Yusuf Ali, Bukhārī 4986, 4987 and 4990 in Arabic and English, Eusebius, *Ecclesiastical History* 3.25 and 3.39.4 (McGiffert) and 1 Clement 47 and 63 (Keith). The Kenyon, Interpreter's Dictionary and Metzger quotations move from the running text into blockquotes. The Clement quotations in the text follow the translation now quoted.
+* Fixed: the article's photograph is attached when Site Setup runs, so the home page card shows it in place of the site seal.
+
+= 3.0.111 =
+* Fixed: a printed article (or a PDF saved from the print dialog) showed a grey box with a small arrow over the foot of every page, covering the last lines and the figure captions. It was Google's anchor ad, which sits fixed at the bottom of the window and so repeats on every printed page. The print stylesheet now leaves out Google's ad containers and chat-widget frames.
+
+= 3.0.110 =
+* Changed: the Aḥad article no longer says "We therefore let the dictionaries the Arabs wrote speak", a sentence of narration added in 3.0.79 that the no-commentary rule does not allow.
 
 = 3.0.109 =
 * Added: "How Many Versions of the Qur'an Are There?" (/versions-of-the-quran/, 12 Feb 2027), "Contradictions in the Qur'an?" (/quran-contradictions/, 12 Mar 2027) and "Is Muhammad in the Bible?" (/muhammad-in-the-bible/, 16 Apr 2027), each over 2,500 words with notes and a featured photograph, scheduled.

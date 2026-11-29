@@ -6,14 +6,120 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.110] - Four more articles for 2027 - 2026-11-27
+## [3.0.116] - Four more articles for 2027 - 2026-11-29
 
 ### Added
 
 - `inc/data/articles/2026-11-talut.json`, `-abrogation.json`,
   `-violent-verses.json` and `-allah-yahweh.json`, scheduled for 14 May,
   11 June, 16 July and 13 August 2027, with photographs.
-- Site Setup version 79 runs `articles`, `photos` and `salutations`.
+- Site Setup version 84 runs `articles`, `photos` and `salutations`.
+## [3.0.115] - Gurry, van Putten, Nongbri, Brakke quoted - 2026-11-28
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard now `skip_if_contains`
+  "Number of Variants in the Greek New Testament: A Proposed Estimate,”
+  New Testament Studies 62, no. 1 (2016): 97–121, abstract"): blockquotes
+  after notes 12, 17, 19 and 36. Gurry, NTS 62.1: abstract and the 500,000
+  estimate (full text of the article; the chapter in *Myths and Mistakes*
+  was not accessible, so the note now also cites the article); van Putten,
+  BSOAS 82.2: abstract and conclusion (CC BY 4.0); Nongbri, JSNT 42.1, p. 85
+  and his 2015 guest post on dating manuscripts; Brakke, HTR 87.4: the
+  opening paragraph published by Cambridge Core. Site Setup version 83.
+- Not quoted: Nongbri's claim about obscured circumstances of discovery in
+  *God's Library* (no accessible text).
+
+---
+
+## [3.0.114] - Three more sources quoted - 2026-11-28
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard now `skip_if_contains`
+  "Crombie, in Ante-Nicene Fathers"): blockquotes added after note 9 and
+  note 36. Deissmann, *Light from the Ancient East*, rev. ed. (1927), p. 72,
+  from the archive.org scan; Origen, *Against Celsus* 1.62, trans. Crombie,
+  ANF vol. 4, New Advent; Athanasius, Festal Letter 39 sections 5-6, NPNF
+  second series vol. 4, New Advent. Note 9 cited Chadwick's translation,
+  which was not the text quoted, so it now cites Crombie's. Site Setup
+  version 82.
+- Still unquoted (no accessible text): Gurry, Parker, Knust and Wasserman,
+  van Putten, Nongbri, Hurtado, Metzger beyond the lines already quoted,
+  Collins, Gregory and Tuckett, Rothschild, Hahneman, Brown, Dibelius and
+  Conzelmann, Frey, Ehrman, Brakke, Gallagher and Meade, McDonald, Barton,
+  Kruger.
+
+---
+
+## [3.0.113] - Jerome, Letter 129, through Westcott - 2026-11-28
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard: `skip_if_contains`
+  "General Survey of the History of the Canon"): note 30 is quoted. Westcott,
+  *A General Survey of the History of the Canon of the New Testament*, 5th
+  ed. (Cambridge and London: Macmillan, 1881), p. 452: "With regard to the
+  Epistle to the Hebrews and the Apocalypse, he professed 'to be influenced
+  not so much by the custom of his own time, as by the authority of the
+  ancients, and so he received them both.'" and, from his note 2, Jerome's
+  Latin of Letter 129.3. The Latin agrees in the fourth and fifth editions
+  and a third scan; "æ" is printed as Westcott prints it.
+- Not used: the English of Letter 129 in the SermonIndex "Writings of
+  Jerome" PDF, which states that it was made by ChatGPT 3.5. Site Setup
+  version 81.
+
+---
+
+## [3.0.112] - How the New Testament Became Scripture, in full - 2026-11-28
+
+### Fixed
+
+- `inc/data/revisions/2026-11-batch-17.json`: the article file
+  `2026-11-nt-scripture.json` reaches the live site. The `articles` step only
+  inserts a missing slug, so the first version stayed live; the revision
+  (guarded by `skip_if_contains` "The Greek of the New Testament", title
+  kept) replaces it. Site Setup version 80 runs `revisions`, `photos` and
+  `salutations`.
+
+### Changed
+
+- 43 blockquotes, each after the paragraph with the note that cites it:
+  ESV passages linked to their verse (Luke 1:1-3; 1 Cor 7:12, 7:25; 2 Cor
+  11:17, 11:6; Rom 16:22; Gal 6:11; 2 Thess 3:17, 2:2; John 21:24; Acts 4:13;
+  Mark 16:9-20; John 7:53-8:11; 1 John 5:6-8; 1 Tim 5:18; Deut 25:4; Luke
+  10:7; 2 Pet 3:16, 3:4; Jude 4-18), the Qur'an passages of notes 1, 10 and
+  40 to 43 in Arabic with Yusuf Ali, Bukhari 4986, 4987 and 4990,
+  Eusebius 3.25.1-7 and 3.39.4, 1 Clement 47:1-3 and 63:2. The Kenyon,
+  Interpreter's Dictionary and Metzger quotations become blockquotes.
+- Not quoted: Jerome, Letter 129 (no complete text could be retrieved) and
+  the scholarly books of notes 7, 9, 12, 13, 14 (Knust and Wasserman), 17,
+  19, 21 (beyond the lines already quoted), 23, 24, 31 to 33, 35 to 39.
+
+---
+
+## [3.0.111] - Print: no anchor ad on every page - 2026-11-28
+
+### Fixed
+
+- `assets/css/print.css`: Google's anchor and auto-placed ad containers
+  (`ins.adsbygoogle`, `.google-auto-placed`, `ins[data-anchor-status]`,
+  `iframe[id^="google_ads_iframe"]`, `[id^="aswift"]`), Funding Choices
+  banners and chat-widget frames are in the "Left out" list. A
+  `position: fixed` element prints on every page, so the anchor ad covered
+  the foot of each one. No Site Setup step.
+
+---
+
+## [3.0.110] - One sentence of narration removed - 2026-11-28
+
+### Changed
+
+- ahadun: a link-wording entry removes "We therefore let the dictionaries
+  the Arabs wrote speak." (3.0.79), which narrates the writer. Site Setup
+  version 79, with `salutations`.
+
+---
 
 ## [3.0.109] - Three overview articles for 2027 - 2026-11-27
 

@@ -8,9 +8,32 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.116
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 84 schedules four articles for May to August 2027, each with its photograph.
+## Upgrading to 3.0.115
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 83 adds four quotations to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.114
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 82 adds three quotations to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.113
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 81 adds the Jerome quotation to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.112
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 80 replaces "How the New Testament Became Scripture" with its full text and attaches its photograph. Clear any page cache.
+
+## Upgrading to 3.0.111
+
+Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache, and print or "Save as PDF" an article to check the foot of each page is clear.
+
 ## Upgrading to 3.0.110
 
-Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 79 schedules four articles for May to August 2027, each with its photograph.
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 79 removes one sentence from the Aḥad article. Clear any page cache.
 
 ## Upgrading to 3.0.109
 
