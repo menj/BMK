@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.119
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 87 relinks the sources in about fifty articles so no library site is named in the text.
+
 ## Upgrading to 3.0.118
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 86 updates the eleven new articles with their checked sources; scheduled ones stay scheduled.

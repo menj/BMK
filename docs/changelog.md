@@ -6,6 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.119] - Sources linked, not named - 2026-11-29
+
+### Changed
+
+- New Site Setup step `source_names` (`Bismika_Setup::source_names_clean()`):
+  in every article and page, text and footnotes, a source read on shamela.ws,
+  sunnah.com or quran.com is linked from the cited words and the site is not
+  named. Footnotes are updated on articles and pages only; WordPress writes a
+  revision's meta to its parent.
+- The same cleaning applied to the seed data in `inc/data/` (articles,
+  revisions, `optimise` further-reading labels).
+- The eleven new articles link their checked Arabic sources and hadith
+  numbers to the pages; revision batch 19 and 20 carry them to the site.
+- `.claude/CLAUDE.md`: the owner's rule, "Sources online".
+- Site Setup version 87 runs `revisions`, `source_names` and `salutations`.
+
 ## [3.0.118] - Arabic sources checked on shamela.ws - 2026-11-29
 
 ### Changed

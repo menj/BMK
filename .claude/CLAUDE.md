@@ -33,6 +33,11 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Mandatory compliance check before finalising any content**: run `python3 .claude/tools/bible_compliance.py`. It must report no visible mention of the domain or site name and no link to another Bible text site outside the documented exceptions in `.claude/bible-gaps.md`.
 - Live content is changed through a Site Setup step (see `bible_links` and `inc/data/bible-links.json`), never by editing the seed alone.
 
+## Sources online (owner's fixed rule, set 2026-11-29)
+
+- **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the number or the volume and page linked to the exact page. Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
+- The `source_names` Site Setup step enforces this on the live site; search new content for these site names before finalising.
+
 ## Images (owner's fixed rule, set 2026-11-27)
 
 - **Every article has a featured image**, published, scheduled or draft, new or revised. None is released without one; see SSOT §9e-ii.

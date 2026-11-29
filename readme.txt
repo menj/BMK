@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.118
+Stable tag: 3.0.119
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.119 =
+Sources are linked, never named: no more "via sunnah.com" or "at Quran.com"; the Arabic sources and hadith of the new articles link to their pages. Site Setup version 87.
 
 = 3.0.118 =
 The Arabic sources of the eleven new articles checked on shamela.ws, with page references added and four corrections. Site Setup version 86.
@@ -527,6 +530,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.119 =
+* Changed: across the site, the library or hadith site a source was read on is linked, never named; "via sunnah.com", "at Quran.com" and "Hadith numbers follow sunnah.com" are gone, the cited words carrying the link instead (Site Setup step `source_names`, article text and footnotes).
+* Changed: the eleven new articles link each checked Arabic source to its page and each hadith number to its place in the collection; Talut's tribe stated as the cited edition of Ibn Kathir gives it.
 
 = 3.0.118 =
 * Changed: the eleven articles added from 3.0.106 cite their Arabic sources by volume and page as shamela.ws prints them (Ibn al-Jazari, Ibn Mujahid, al-Dani, al-Suyuti, al-Zarkashi, Ibn Salamah, al-Razi, Ibn Qudamah, Ibn Sa'd, Ibn Qayyim, Ibn 'Ashur, al-Nawawi, Ibn al-Kalbi, al-Khatib). Corrected: al-Suyuti lists twenty-one abrogated verses, not twenty; Hubal's origin as Ibn Hisham and Ibn al-Kalbi each give it; the maxim on freedom is the jurists', with Ibn 'Ashur's own wording beside it; Ahmad's saying on the maghazi cited from al-Khatib. Copies already on the site are updated by revision batch 19.
