@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.120
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 88 updates the new articles with the corrected quotations.
+
 ## Upgrading to 3.0.119
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 87 relinks the sources in about fifty articles so no library site is named in the text.

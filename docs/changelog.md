@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.120] - Western sources checked - 2026-11-29
+
+### Changed
+
+- Quotations in the new articles checked against the published texts:
+  Clement, *Stromata* 7.9, and Chrysostom, *On the Priesthood* 1, as the
+  ANF and NPNF print them; *Nostra Aetate* 3 and *Lumen Gentium* 16 as the
+  Vatican prints them; the Birmingham result, 95.4 per cent; Arafat, *JRAS*
+  108. Citations confirmed against Crossref: Gurry, Sadeghi and Goudarzi,
+  Kohlberg, Bergstrasser, Powers.
+- Revision batch 19 carries them to the site. Site Setup version 88 runs
+  `revisions` and `salutations`.
+
 ## [3.0.119] - Sources linked, not named - 2026-11-29
 
 ### Changed

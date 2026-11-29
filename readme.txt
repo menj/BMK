@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.119
+Stable tag: 3.0.120
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.120 =
+The Western and church sources of the new articles checked against their texts; five quotations corrected. Site Setup version 88.
 
 = 3.0.119 =
 Sources are linked, never named: no more "via sunnah.com" or "at Quran.com"; the Arabic sources and hadith of the new articles link to their pages. Site Setup version 87.
@@ -530,6 +533,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.120 =
+* Changed: quotations checked against the published texts and corrected: Clement of Alexandria ("tell an untruth"), John Chrysostom on deception (his own words, "stratagem"), Nostra Aetate 3 and Lumen Gentium 16 as the Vatican prints them, the Birmingham radiocarbon result (95.4 per cent); Arafat's article given its volume. Confirmed: Lumen Gentium 62, Catechism 971, John Paul II at Casablanca, Gurry, Sadeghi and Goudarzi, Kohlberg, Bergstrasser, Powers, and the Herald case dates.
 
 = 3.0.119 =
 * Changed: across the site, the library or hadith site a source was read on is linked, never named; "via sunnah.com", "at Quran.com" and "Hadith numbers follow sunnah.com" are gone, the cited words carrying the link instead (Site Setup step `source_names`, article text and footnotes).
