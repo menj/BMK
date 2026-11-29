@@ -2830,5 +2830,41 @@
 		"width": 1280,
 		"height": 854,
 		"photo_id": 6159081
+	},
+	"muhammad-and-slavery": {
+		"file": "images/islam/muhammad-and-slavery-photo.webp",
+		"title": "Close-up shot of a rusty metal chain wrapped around a weathered post.",
+		"alt": "Close-up shot of a rusty metal chain wrapped around a weathered post.",
+		"credit": "Photo by Engin Akyurt on Pexels",
+		"creator": "Engin Akyurt",
+		"source": "https://www.pexels.com/photo/close-up-shot-of-a-metal-chain-9756168/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 9756168
+	},
+	"did-muhammad-kill": {
+		"file": "images/islam/did-muhammad-kill-photo.webp",
+		"title": "Captured in Medina, this image showcases a beautiful mosque against a backdrop of mountains and blue sky.",
+		"alt": "Captured in Medina, this image showcases a beautiful mosque against a backdrop of mountains and blue sky.",
+		"credit": "Photo by Afif Ramdhasuma on Pexels",
+		"creator": "Afif Ramdhasuma",
+		"source": "https://www.pexels.com/photo/people-walking-near-beige-concrete-building-9741288/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 720,
+		"photo_id": 9741288
+	},
+	"allah-forgives-all-sins": {
+		"file": "images/islam/allah-forgives-all-sins-photo.webp",
+		"title": "A person raising hands in prayer inside a mosque with Arabic calligraphy.",
+		"alt": "A person raising hands in prayer inside a mosque with Arabic calligraphy.",
+		"credit": "Photo by Firman Marek_Brew on Pexels",
+		"creator": "Firman Marek_Brew",
+		"source": "https://www.pexels.com/photo/hands-raised-in-prayer-at-mosque-interior-36319737/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 811,
+		"photo_id": 36319737
 	}
 }
