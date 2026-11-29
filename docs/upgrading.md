@@ -8,6 +8,9 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.116
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 84 schedules four articles for May to August 2027, each with its photograph.
 ## Upgrading to 3.0.115
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 83 adds four quotations to "How the New Testament Became Scripture". Clear any page cache.

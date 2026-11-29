@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.115
+Stable tag: 3.0.116
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,6 +146,8 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.116 =
+Four more articles scheduled for 2027: Saul in the Qur'an (May), Abrogation (June), Violent Verses in the Qur'an (July) and Is Allah the Same God as Yahweh? (August). Site Setup version 84.
 = 3.0.115 =
 Gurry, van Putten, Nongbri and Brakke are quoted in "How the New Testament Became Scripture". Site Setup version 83.
 
@@ -520,6 +522,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.116 =
+* Added: "Who Is Saul in the Qur'an?" (/talut-and-saul/, 14 May 2027), "Abrogation in the Qur'an" (/abrogation/, 11 June), "Violent Verses in the Qur'an?" (/violent-verses-quran/, 16 July) and "Is Allah the Same God as Yahweh?" (/allah-and-yahweh/, 13 August), each over 2,500 words with notes and a featured photograph, scheduled.
 = 3.0.115 =
 * Changed: "How the New Testament Became Scripture" quotes Gurry (*New Testament Studies* 2016, the estimate behind the chapter cited), van Putten (*BSOAS* 2019, open access), Nongbri (*JSNT* 2019 and a 2015 guest post) and the published opening of Brakke's 1994 article.
 
