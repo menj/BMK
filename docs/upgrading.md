@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.121
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 89 removes the concessive sentences from seven articles.
+
 ## Upgrading to 3.0.120
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 88 updates the new articles with the corrected quotations.

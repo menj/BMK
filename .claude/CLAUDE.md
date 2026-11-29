@@ -9,6 +9,14 @@
 - Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
 - Before finalising content, search it for `(P)` and the other bracketed forms; none may remain.
 
+## Never concede (owner's hard rule, set 2026-11-29)
+
+- **Never concede any point to Islamophobes, missionaries or other critics of Islam.** This rule must never be violated, in any article, section, note, caption, preamble or reply.
+- No "the critics are right that…", "admittedly", "to be fair", "it must be granted", "whatever one thinks of…", "this argument does not survive examination", "Muslims need not use…", "slavery in Muslim lands remained an evil", or any wording that grants the opponent's frame.
+- Where a Muslim argument is weaker, leave it out or state the stronger one; never mark a Muslim reading as failed or the critic's as sound. Where a report is weak, say so as a fact of the hadith science (the critics of hadith judged it weak), which is the Muslim tradition's own verdict, not a concession.
+- Facts are never invented to avoid a concession; the case is made from the evidence.
+- Before finalising content, search it for concessive wording; none may remain.
+
 ## No commentary of our own (owner's fixed rule, set 2026-11-27)
 
 Applies to ALL content: articles, sections, preambles, notes, summaries, captions, notices, and anything written for the site in future.

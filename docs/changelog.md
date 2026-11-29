@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.121] - Nothing conceded - 2026-11-29
+
+### Changed
+
+- `.claude/CLAUDE.md`: the owner's hard rule, "Never concede".
+- Concessive wording removed from seven articles: the four keyword-gap
+  articles (revision batch 19) and Haman, the Fatherhood of God and Mariyah
+  (`inc/data/link-wording.json`, three entries, and their seed files).
+- Site Setup version 89 runs `revisions`, `link_wording` and `salutations`.
+
 ## [3.0.120] - Western sources checked - 2026-11-29
 
 ### Changed
