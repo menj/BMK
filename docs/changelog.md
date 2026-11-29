@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.118] - Arabic sources checked on shamela.ws - 2026-11-29
+
+### Changed
+
+- The eleven articles from 3.0.106 on cite their Arabic sources by volume
+  and page, checked on shamela.ws. Corrections: al-Suyuti's list is
+  twenty-one verses (`al-Itqan` 3:76); Hubal's origin as Ibn Hisham and
+  Ibn al-Kalbi each give it; the freedom maxim credited to the jurists, with
+  Ibn 'Ashur's `Maqasid` 3:372–374 beside it; Ahmad's saying on the
+  `maghazi` from al-Khatib, `al-Jami'` 2:162.
+- `inc/data/revisions/2026-11-batch-19.json` carries the corrected text to
+  copies already on the site, keeping each article's status and date.
+- Site Setup version 86 runs `revisions` and `salutations`.
+
 ## [3.0.117] - Three more articles for 2027 - 2026-11-29
 
 ### Added

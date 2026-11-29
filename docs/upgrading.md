@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.118
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 86 updates the eleven new articles with their checked sources; scheduled ones stay scheduled.
+
 ## Upgrading to 3.0.117
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 85 schedules three articles for September to November 2027, each with its photograph.
