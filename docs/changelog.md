@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.117] - Three more articles for 2027 - 2026-11-29
+
+### Added
+
+- `inc/data/articles/2026-11-slavery.json`, `-did-muhammad-kill.json` and
+  `-allah-forgives.json`, scheduled for 17 September, 15 October and
+  12 November 2027, with photographs.
+- Site Setup version 85 runs `articles`, `photos` and `salutations`.
+
 ## [3.0.116] - Four more articles for 2027 - 2026-11-29
 
 ### Added
