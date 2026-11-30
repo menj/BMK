@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.134
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 100 adds CE to ancient years in the site's own articles. Clear any page cache.
+
 ## Upgrading to 3.0.133
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 99 removes "CE" from modern years in the footnotes. Clear any page cache.

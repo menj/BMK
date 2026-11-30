@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.133
+Stable tag: 3.0.134
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.134 =
+Ancient years in the site's own articles carry CE. Site Setup version 100.
 
 = 3.0.133 =
 "CE" is removed from modern years in the footnotes as well as the text. Site Setup version 99.
@@ -572,6 +575,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.134 =
+* Fixed: bare ancient years in the site's own articles carry CE ("Council of Nicaea in 325 CE", "Ibn Ishaq (d. 767 CE)", "about 200 CE"), in the stored articles, the revisions and, through 55 `link-wording.json` entries, the live copies. Years of the Seleucid era and years already followed by BCE are left alone; guest articles are not touched.
 
 = 3.0.133 =
 * Fixed: "2026 CE" and any other modern year with CE is now plain in the footnotes as well as the text of every article. New Site Setup step `modern_years`.
