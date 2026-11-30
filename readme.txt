@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.128
+Stable tag: 3.0.129
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.129 =
+Six more sources are quoted in "How the New Testament Became Scripture": Rothschild, Brown, Metzger, Kruger, Hurtado, Knust and Wasserman. Site Setup version 95.
 
 = 3.0.128 =
 Parker, Ehrman and Gallagher and Meade are quoted in "How the New Testament Became Scripture". Site Setup version 94.
@@ -557,6 +560,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.129 =
+* Changed: "How the New Testament Became Scripture" quotes Rothschild (publisher's sample of *The Muratorian Fragment*), Brown (abridged *Introduction*, on the Pastoral Letters), Metzger (Ignatius and the Didache), Kruger (*Canon Revisited*, chapter 4), Hurtado (open-access paper on early manuscripts) and Knust and Wasserman (their conclusions, as quoted in a published review).
 
 = 3.0.128 =
 * Changed: "How the New Testament Became Scripture" quotes Parker (*The Living Text of the Gospels*, pp. 3-4, 197, 211), Ehrman (*Forgery and Counterforgery* on 2 Peter) and Gallagher and Meade (*The Biblical Canon Lists*, Introduction). The statement that Ehrman dates 2 Peter to about 120 is removed: the book gives no such date.
