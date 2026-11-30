@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.126
+Stable tag: 3.0.127
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.127 =
+On phones the footer's logo sits above the site name and tagline. No Site Setup step.
 
 = 3.0.126 =
 Three answers to David Wood's stream: Did Muhammad Wear Women's Clothes?, The Womb and al-Samad, and Cousin Marriage in Islam and the Bible. Years now carry CE. Site Setup version 93.
@@ -551,6 +554,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.127 =
+* Changed: on phones the footer's logo sits above the site name and tagline, all on the left edge, with the social links below; the tagline keeps its 15px on one line down to 320px.
 
 = 3.0.126 =
 * Added: "Did Muhammad Wear Women's Clothes? The Hadith of the Blanket" (/muhammad-cross-dressing/), "The Womb and al-Samad: Two Texts the Missionaries Mock" (/rahim-and-samad/) and "Cousin Marriage in Islam and the Bible" (/cousin-marriage/), each with notes and a featured photograph.
