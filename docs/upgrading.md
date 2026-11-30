@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.124
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 92 adds the section "The cave, the fish and the birds of clay" to "Shared Source, Corrected Testimony". Clear any page cache.
+
 ## Upgrading to 3.0.123
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 91 adds five sections on Dhul-Qarnayn and the Syriac legend of Alexander to "Of the Sun Setting in Murky Water", and one paragraph to "Where Does the Sun Go?". Clear any page cache.

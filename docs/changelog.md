@@ -6,6 +6,26 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.124] - The cave, the fish and the birds of clay - 2026-11-30
+
+### Added
+
+- Through `article_fixes` (`inc/data/article-fixes.json`, `inserts`): the
+  section "The cave, the fish and the birds of clay" in
+  `bible-borrowing-theory-quran-revisited`, before "The standard applied to
+  the Bible" (marker `bm:wood-cave-fish-birds`, five notes in the Footnotes
+  block), answering David Wood's stream on the Seven Sleepers (Qur'an 18:22,
+  18:25), the fish of Musa (Qur'an 18:60-82, Tamid 32a, al-Bukhari 4725), the
+  birds of clay (Qur'an 3:49, the Infancy Gospel of Thomas) and the names of
+  the prophets (Qur'an 37:139 and 21:87; Genesis 19:26, 39:7, Exodus 2:5).
+- `.claude/drafts/wood-dq-stream.md`: where each point of the stream is
+  answered, and briefs for three articles still to write (the *lihaf*
+  hadith, al-*rahim* and al-Samad, cousin marriage).
+- Checked: al-Bukhari 4725, 3775, 5885 and 5987 against their pages; the
+  three Bible verses against their pages.
+- Site Setup version 92 runs `article_fixes`, `source_names` and
+  `salutations`.
+
 ## [3.0.123] - Dhul-Qarnayn and the Syriac legend, answered - 2026-11-30
 
 ### Added
