@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.131] - Barton quoted through a review - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "Alison Salvesen, review of John Barton"): blockquote after note 38, from Alison Salvesen's review of Barton (Oxford Research Archive). Site Setup version 97.
+- Still unquoted (no accessible text): Collins, Gregory and Tuckett, Hahneman, Dibelius and Conzelmann, Frey, McDonald, Nongbri's *God's Library*.
+
+---
+
 ## [3.0.130] - No CE on modern years - 2026-11-30
 
 ### Fixed
