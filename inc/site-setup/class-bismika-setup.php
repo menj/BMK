@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2115,6 +2115,85 @@ class Bismika_Setup {
 		}
 		self::$journal->created_post( (int) $saved );
 		self::row( 'Pages', __( 'Documents', 'bismika' ), sprintf( 'Published at %s: an index of the PDF files', get_permalink( (int) $saved ) ) );
+	}
+
+	/**
+	 * 3.0.119: the library or hadith site a source was read on is linked,
+	 * never named (owner's rule). In every article's text and footnotes,
+	 * "…, via <a>sunnah.com</a>" becomes a link on the cited words, a link
+	 * whose text is a site's address takes the citation before it as its
+	 * text, and "Hadith numbers follow sunnah.com" reads "Hadith are cited
+	 * by their standard numbers". Journaled.
+	 */
+	public static function source_names_clean( $t ) {
+		if ( '' === (string) $t || ! preg_match( '~shamela\.ws|sunnah\.com|quran\.com|dorar\.net~i', (string) $t ) ) {
+			return $t;
+		}
+		$d = '(?:[a-z]+\.)?(?:shamela\.ws|sunnah\.com|quran\.com|surahquran\.com|dorar\.net)[^<]*';
+		$t = preg_replace_callback( '~([^,;.()<>]+?)[,;] (?:via )?<a href="([^"]+)"( rel="[^"]*")?>' . $d . '</a>~u', static function ( $m ) {
+			return '<a href="' . $m[2] . '"' . ( '' !== $m[3] ? $m[3] : ' rel="noopener"' ) . '>' . trim( $m[1] ) . '</a>';
+		}, $t );
+		$t = preg_replace( '~(?:Arabic text at|Arabic at) <a href="([^"]+)"( rel="[^"]*")?>' . $d . '</a>~u', '<a href="$1"$2>Arabic</a>', $t );
+		$t = preg_replace( '~English abridgement as published by <a href="([^"]+)"( rel="[^"]*")?>' . $d . '</a>~u', '<a href="$1"$2>English abridgement</a>', $t );
+		while ( preg_match( '~[,;] via <a href="([^"]+)"[^>]*>' . $d . '</a>~u', $t, $m, PREG_OFFSET_CAPTURE ) ) {
+			$head = substr( $t, 0, $m[0][1] );
+			$tail = substr( $t, $m[0][1] + strlen( $m[0][0] ) );
+			if ( preg_match_all( '~no\. (\d+[a-z]?)~u', $head, $nn, PREG_OFFSET_CAPTURE ) ) {
+				$last = end( $nn[0] );
+				$head = substr( $head, 0, $last[1] ) . '<a href="' . $m[1][0] . '" rel="noopener">' . $last[0] . '</a>' . substr( $head, $last[1] + strlen( $last[0] ) );
+			}
+			$t = $head . $tail;
+		}
+		$t = preg_replace( '~Hadith numbers follow (?:the numbering of )?sunnah\.com:~u', 'Hadith are cited by their standard numbers:', $t );
+		$t = preg_replace( '~[,;] via (?:sunnah\.com|shamela\.ws|quran\.com)(?=[.;,)])~u', '', $t );
+		$t = str_replace( ' as published by quran.com', '', $t );
+		$t = preg_replace( '~, at (?:Quran|Sunnah|Shamela)\.(?:com|ws)(?=</a>)~u', '', $t );
+		return $t;
+	}
+
+	private static function source_names() {
+		global $wpdb;
+		$like = "(post_content LIKE '%shamela.ws%' OR post_content LIKE '%sunnah.com%' OR post_content LIKE '%quran.com%')";
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND {$like}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+		/* Articles and pages only: update_post_meta() on a stored revision writes to its parent, which would put old notes back. */
+		$meta = $wpdb->get_col( "SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = 'footnotes' AND p.post_type IN ('post','page') AND p.post_status IN ('publish','future','draft','private') AND (m.meta_value LIKE '%shamela.ws%' OR m.meta_value LIKE '%sunnah.com%' OR m.meta_value LIKE '%quran.com%')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( array_unique( array_map( 'intval', array_merge( $ids, $meta ) ) ) as $id ) {
+			$changed = false;
+			$c       = (string) get_post_field( 'post_content', $id, 'raw' );
+			$n       = self::source_names_clean( $c );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$changed = true;
+			}
+			$f     = (string) get_post_meta( $id, 'footnotes', true );
+			$notes = '' !== $f ? json_decode( $f, true ) : null;
+			if ( is_array( $notes ) ) {
+				$touched = false;
+				foreach ( $notes as $k => $note ) {
+					if ( isset( $note['content'] ) ) {
+						$x = self::source_names_clean( (string) $note['content'] );
+						if ( $x !== $note['content'] ) {
+							$notes[ $k ]['content'] = $x;
+							$touched                = true;
+						}
+					}
+				}
+				if ( $touched ) {
+					self::$journal->record_meta( $id, 'footnotes' );
+					update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+					$changed = true;
+				}
+			}
+			if ( $changed ) {
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Sources', 'bismika' ), sprintf( '%d articles: source sites linked, not named', $done ) );
+		}
 	}
 
 	/**

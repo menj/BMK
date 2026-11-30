@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.117
+Stable tag: 3.0.122
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,21 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.122 =
+Concessive framing purged from the rest of the site: fifteen passages in fifteen older articles rewritten. Site Setup version 90.
+
+= 3.0.121 =
+No point conceded to the critics: concessive sentences removed from seven articles. Site Setup version 89.
+
+= 3.0.120 =
+The Western and church sources of the new articles checked against their texts; five quotations corrected. Site Setup version 88.
+
+= 3.0.119 =
+Sources are linked, never named: no more "via sunnah.com" or "at Quran.com"; the Arabic sources and hadith of the new articles link to their pages. Site Setup version 87.
+
+= 3.0.118 =
+The Arabic sources of the eleven new articles checked on shamela.ws, with page references added and four corrections. Site Setup version 86.
 
 = 3.0.117 =
 Three more articles scheduled for 2027: Did Muhammad Have Slaves? (September), Did Muhammad Kill Anyone? (October) and Does Allah Forgive All Sins? (November). Site Setup version 85.
@@ -524,6 +539,22 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.122 =
+* Changed: the whole site scanned for concessive framing (397 articles); fifteen passages that granted a critic's point rewritten, among them "That's a valid point" (eloquence of the Qur'an), "While we concede that…" (the monkeys report), "It is true that many Muslim scholars claim…" (the myth of moderate Islam), "It cannot be denied that…" (Islam spread by the sword) and "Whilst it is true that… he has gathered a large following" (Ali Sina). Texts by named authors quoted in full (al Faruqi, Edward Said) are left as they wrote them.
+
+= 3.0.121 =
+* Changed: concessive wording removed, the owner's hard rule: Muhammad in the Bible (the paragraph marking Muslim readings as weak, the periklytos and mahmadim remarks, "more contested"), Abrogation and Allah and Yahweh ("whatever one thinks"), Did Muhammad Have Slaves? ("remained an evil"), Haman in the Qur'an and the Fatherhood of God ("it is true that"), Mariyah al-Qibtiyyah ("even if every detail were granted").
+
+= 3.0.120 =
+* Changed: quotations checked against the published texts and corrected: Clement of Alexandria ("tell an untruth"), John Chrysostom on deception (his own words, "stratagem"), Nostra Aetate 3 and Lumen Gentium 16 as the Vatican prints them, the Birmingham radiocarbon result (95.4 per cent); Arafat's article given its volume. Confirmed: Lumen Gentium 62, Catechism 971, John Paul II at Casablanca, Gurry, Sadeghi and Goudarzi, Kohlberg, Bergstrasser, Powers, and the Herald case dates.
+
+= 3.0.119 =
+* Changed: across the site, the library or hadith site a source was read on is linked, never named; "via sunnah.com", "at Quran.com" and "Hadith numbers follow sunnah.com" are gone, the cited words carrying the link instead (Site Setup step `source_names`, article text and footnotes).
+* Changed: the eleven new articles link each checked Arabic source to its page and each hadith number to its place in the collection; Talut's tribe stated as the cited edition of Ibn Kathir gives it.
+
+= 3.0.118 =
+* Changed: the eleven articles added from 3.0.106 cite their Arabic sources by volume and page as shamela.ws prints them (Ibn al-Jazari, Ibn Mujahid, al-Dani, al-Suyuti, al-Zarkashi, Ibn Salamah, al-Razi, Ibn Qudamah, Ibn Sa'd, Ibn Qayyim, Ibn 'Ashur, al-Nawawi, Ibn al-Kalbi, al-Khatib). Corrected: al-Suyuti lists twenty-one abrogated verses, not twenty; Hubal's origin as Ibn Hisham and Ibn al-Kalbi each give it; the maxim on freedom is the jurists', with Ibn 'Ashur's own wording beside it; Ahmad's saying on the maghazi cited from al-Khatib. Copies already on the site are updated by revision batch 19.
 
 = 3.0.117 =
 * Added: "Did Muhammad Have Slaves?" (/muhammad-and-slavery/, 17 Sep 2027), "Did Muhammad Kill Anyone?" (/did-muhammad-kill/, 15 Oct 2027) and "Does Allah Forgive All Sins?" (/allah-forgives-all-sins/, 12 Nov 2027), each over 2,500 words with notes and a featured photograph, scheduled.

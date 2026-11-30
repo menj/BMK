@@ -8,6 +8,26 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.122
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 90 rewrites the fifteen concessive passages on the live site.
+
+## Upgrading to 3.0.121
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 89 removes the concessive sentences from seven articles.
+
+## Upgrading to 3.0.120
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 88 updates the new articles with the corrected quotations.
+
+## Upgrading to 3.0.119
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 87 relinks the sources in about fifty articles so no library site is named in the text.
+
+## Upgrading to 3.0.118
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 86 updates the eleven new articles with their checked sources; scheduled ones stay scheduled.
+
 ## Upgrading to 3.0.117
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 85 schedules three articles for September to November 2027, each with its photograph.

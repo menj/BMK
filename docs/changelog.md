@@ -6,6 +6,68 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.122] - Concessive framing purged - 2026-11-30
+
+### Changed
+
+- Site-wide scan of article text for concessive framing; fifteen passages
+  rewritten in `seed/posts.json` and carried to the live site by fifteen
+  `inc/data/link-wording.json` entries.
+- Site Setup version 90 runs `link_wording` and `salutations`.
+
+## [3.0.121] - Nothing conceded - 2026-11-29
+
+### Changed
+
+- `.claude/CLAUDE.md`: the owner's hard rule, "Never concede".
+- Concessive wording removed from seven articles: the four keyword-gap
+  articles (revision batch 19) and Haman, the Fatherhood of God and Mariyah
+  (`inc/data/link-wording.json`, three entries, and their seed files).
+- Site Setup version 89 runs `revisions`, `link_wording` and `salutations`.
+
+## [3.0.120] - Western sources checked - 2026-11-29
+
+### Changed
+
+- Quotations in the new articles checked against the published texts:
+  Clement, *Stromata* 7.9, and Chrysostom, *On the Priesthood* 1, as the
+  ANF and NPNF print them; *Nostra Aetate* 3 and *Lumen Gentium* 16 as the
+  Vatican prints them; the Birmingham result, 95.4 per cent; Arafat, *JRAS*
+  108. Citations confirmed against Crossref: Gurry, Sadeghi and Goudarzi,
+  Kohlberg, Bergstrasser, Powers.
+- Revision batch 19 carries them to the site. Site Setup version 88 runs
+  `revisions` and `salutations`.
+
+## [3.0.119] - Sources linked, not named - 2026-11-29
+
+### Changed
+
+- New Site Setup step `source_names` (`Bismika_Setup::source_names_clean()`):
+  in every article and page, text and footnotes, a source read on shamela.ws,
+  sunnah.com or quran.com is linked from the cited words and the site is not
+  named. Footnotes are updated on articles and pages only; WordPress writes a
+  revision's meta to its parent.
+- The same cleaning applied to the seed data in `inc/data/` (articles,
+  revisions, `optimise` further-reading labels).
+- The eleven new articles link their checked Arabic sources and hadith
+  numbers to the pages; revision batch 19 and 20 carry them to the site.
+- `.claude/CLAUDE.md`: the owner's rule, "Sources online".
+- Site Setup version 87 runs `revisions`, `source_names` and `salutations`.
+
+## [3.0.118] - Arabic sources checked on shamela.ws - 2026-11-29
+
+### Changed
+
+- The eleven articles from 3.0.106 on cite their Arabic sources by volume
+  and page, checked on shamela.ws. Corrections: al-Suyuti's list is
+  twenty-one verses (`al-Itqan` 3:76); Hubal's origin as Ibn Hisham and
+  Ibn al-Kalbi each give it; the freedom maxim credited to the jurists, with
+  Ibn 'Ashur's `Maqasid` 3:372–374 beside it; Ahmad's saying on the
+  `maghazi` from al-Khatib, `al-Jami'` 2:162.
+- `inc/data/revisions/2026-11-batch-19.json` carries the corrected text to
+  copies already on the site, keeping each article's status and date.
+- Site Setup version 86 runs `revisions` and `salutations`.
+
 ## [3.0.117] - Three more articles for 2027 - 2026-11-29
 
 ### Added

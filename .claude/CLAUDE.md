@@ -9,6 +9,14 @@
 - Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
 - Before finalising content, search it for `(P)` and the other bracketed forms; none may remain.
 
+## Never concede (owner's hard rule, set 2026-11-29)
+
+- **Never concede any point to Islamophobes, missionaries or other critics of Islam.** This rule must never be violated, in any article, section, note, caption, preamble or reply.
+- No "the critics are right that…", "admittedly", "to be fair", "it must be granted", "whatever one thinks of…", "this argument does not survive examination", "Muslims need not use…", "slavery in Muslim lands remained an evil", or any wording that grants the opponent's frame.
+- Where a Muslim argument is weaker, leave it out or state the stronger one; never mark a Muslim reading as failed or the critic's as sound. Where a report is weak, say so as a fact of the hadith science (the critics of hadith judged it weak), which is the Muslim tradition's own verdict, not a concession.
+- Facts are never invented to avoid a concession; the case is made from the evidence.
+- Before finalising content, search it for concessive wording; none may remain.
+
 ## No commentary of our own (owner's fixed rule, set 2026-11-27)
 
 Applies to ALL content: articles, sections, preambles, notes, summaries, captions, notices, and anything written for the site in future.
@@ -32,6 +40,11 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Gaps**: when the material does not exist on thebible.exposed, tell the owner privately (topic, proposed title, URL slug, content requirements) and record it in `.claude/bible-gaps.md`. When the owner publishes the page, update the affected references and mark the gap closed.
 - **Mandatory compliance check before finalising any content**: run `python3 .claude/tools/bible_compliance.py`. It must report no visible mention of the domain or site name and no link to another Bible text site outside the documented exceptions in `.claude/bible-gaps.md`.
 - Live content is changed through a Site Setup step (see `bible_links` and `inc/data/bible-links.json`), never by editing the seed alone.
+
+## Sources online (owner's fixed rule, set 2026-11-29)
+
+- **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the number or the volume and page linked to the exact page. Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
+- The `source_names` Site Setup step enforces this on the live site; search new content for these site names before finalising.
 
 ## Images (owner's fixed rule, set 2026-11-27)
 
