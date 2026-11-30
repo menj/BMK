@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.132
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 98 adds CE to the ancient years in "How the New Testament Became Scripture". Clear any page cache.
+
 ## Upgrading to 3.0.131
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 97 adds one quotation to "How the New Testament Became Scripture". Clear any page cache.
