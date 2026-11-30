@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.124. This file records how the theme is built and the decisions
+Version 3.0.125. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -887,8 +887,18 @@ out. Theme Options, Articles, Wikipedia previews: `bismika_wiki_on`,
 Loads only on a singular page whose text has a `wikipedia.org/wiki/` link
 or a `data-wikipedia-preview` word, and only while the plugin is not
 running. Card colours come from the scheme through the library's
-`--wikipediapreview-*` properties. The cards carry Wikipedia's name and
-licence, which its content licence requires.
+`--wikipediapreview-*` properties, set on `.wikipediapreview` with its
+light or dark theme class: the library sets them there itself, so a
+`:root` value never reaches the card. The library injects its own
+stylesheet after the theme's, so every rule in `wiki-preview.css` carries
+one class more than the library's. The card (3.0.125): a 3px rule in the
+scheme's dark colour at the top, the pointer in the same colour, the
+picture and wordmark on a tinted band, the text in the site's serif, the
+first bold name in the dark colour, the link to the full article as an
+outlined button, one shadow (on `.wp-popup`). Linked words carry a dotted
+accent underline and a tint on hover; `bismika_wiki_mark` "plain" removes
+both. The cards carry Wikipedia's name and licence, which its content
+licence requires.
 
 ## 9m. Absorbed plugins taken over automatically (3.0.1)
 
