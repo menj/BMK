@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.122
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 90 rewrites the fifteen concessive passages on the live site.
+
 ## Upgrading to 3.0.121
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 89 removes the concessive sentences from seven articles.

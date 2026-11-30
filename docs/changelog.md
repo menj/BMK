@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.122] - Concessive framing purged - 2026-11-30
+
+### Changed
+
+- Site-wide scan of article text for concessive framing; fifteen passages
+  rewritten in `seed/posts.json` and carried to the live site by fifteen
+  `inc/data/link-wording.json` entries.
+- Site Setup version 90 runs `link_wording` and `salutations`.
+
 ## [3.0.121] - Nothing conceded - 2026-11-29
 
 ### Changed
