@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.138
+Stable tag: 3.0.139
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.139 =
+Nongbri, Hahneman and Frey are quoted through published reviews in "How the New Testament Became Scripture". Site Setup version 105.
 
 = 3.0.138 =
 al-Nihawandi's death year reads 337–340 AH. Site Setup version 104.
@@ -587,6 +590,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.139 =
+* Changed: "How the New Testament Became Scripture" quotes Donatella Tronca's review of Nongbri's *God's Library*, Peter M. Head's review of Hahneman's *The Muratorian Fragment*, and the *Journal of Biblical and Theological Studies* review of Frey's commentary.
 
 = 3.0.138 =
 * Fixed: al-Nihawandi's death year in "The Qira'at of the Qur'an" reads "337–340 AH", since the sources give 337 and 340 (and 339).

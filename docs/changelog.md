@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.139] - Nongbri, Hahneman, Frey quoted through reviews - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "Peter M. Head, review of Geoffrey Mark Hahneman"): blockquotes after notes 19, 31 and 35 from published reviews: Tronca in the Bryn Mawr Classical Review 2020.05.02 (the discovery histories in *God's Library*); Head in Themelios 21.3 (Hahneman's fourth-century argument); the Journal of Biblical and Theological Studies review of Frey (2 Peter dated 140 to 160, pseudepigraphal). Notes 19, 31 and 35 cite the review used. Site Setup version 105.
+- Still unquoted (no accessible text): Collins, Gregory and Tuckett, Dibelius and Conzelmann, McDonald.
+
+---
+
 ## [3.0.138] - al-Nihawandi 337–340 AH - 2026-11-30
 
 ### Fixed
