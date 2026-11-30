@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.136] - Death years marked AH or CE - 2026-11-30
+
+### Fixed
+
+- 21 `link-wording.json` entries mark the bare death years in `refutation-of-arthur-jefferys…`, `the-qiraaat-of-the-quran`, `camel-milk-and-urine-hadiths`, `hadiths-of-the-fly-bacteriophages`, `story-of-the-cranes-or-satanic-verses`, `the-announcement-of-the-constitution-of-madinah` and `classical-islamic-arguments…`. Each person was checked: the classical scholars (al-Tabari, Ibn Mujahid, al-Dani, Ibn Sa'd, al-Waqidi, al-Baghawi, al-Jassas, al-Tha'alibi, Abu al-Su'ud, Ibn al-Qayyim, Ibn al-Baytar, Ibn Asakir, al-Suwaydi and the rest) take AH; al-Kindi takes CE. Four-digit years (d. 1037) were left plain. Site Setup version 102.
+
+---
+
 ## [3.0.135] - CE on ancient years in the older articles - 2026-11-30
 
 ### Fixed
