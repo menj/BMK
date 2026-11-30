@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.126
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 93 publishes "Did Muhammad Wear Women's Clothes?", "The Womb and al-Samad" and "Cousin Marriage in Islam and the Bible", each with its photograph, and adds CE to the years in the sections added by 3.0.123 and 3.0.124. Clear any page cache.
+
 ## Upgrading to 3.0.125
 
 Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache, then hover over a Wikipedia link in an article to see the new card.

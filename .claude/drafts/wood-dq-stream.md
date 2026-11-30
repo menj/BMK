@@ -17,9 +17,9 @@ Live stream with Mary and AP. Quotes are from the auto-transcript the owner supp
 | 9 | Q 65:4 "prepubescent girls"; al-Kafi on Aisha at ten | 79:57, 168:23 | marriage-of-aisha (65:4 already treated; the al-Kafi report is Shi'i and would need a revision batch, the article's one insert being used) | already answered (65:4) |
 | 10 | "Islamic dilemma": only option is worldwide corruption by 630 | 78:01 | islamic-dilemma ("One Injil, given to Isa"; "The category the Islamic Dilemma leaves out") | already answered |
 | 11 | Zutt jokes | 17:23, 104:01 | al-zutt-riding-allegation | already answered |
-| 12 | Muhammad a crossdresser, "prancing in his wife's garments" | 157:47-158:20 | none | draft A below |
-| 13 | "A disembodied uterus assaulted Allah"; "Allah has no anus" (al-Samad) | 149:00-149:15, 159:52-160:31 | none | draft B below |
-| 14 | "Generations of first-cousin marriage" | 127:10, 151:59 | none | draft C below |
+| 12 | Muhammad a crossdresser, "prancing in his wife's garments" | 157:47-158:20 | muhammad-cross-dressing | done, 3.0.126 |
+| 13 | "A disembodied uterus assaulted Allah"; "Allah has no anus" (al-Samad) | 149:00-149:15, 159:52-160:31 | rahim-and-samad | done, 3.0.126 |
+| 14 | "Generations of first-cousin marriage" | 127:10, 151:59 | cousin-marriage | done, 3.0.126 |
 | 15 | Ottoman treatment of Greeks and Armenians; prayer-app mockery; Elvis, Spider-Man, Harry Potter, Trump analogies | various | none | drop: no argument to answer |
 
 ## Draft A: Did Muhammad ﷺ wear women's clothes?
