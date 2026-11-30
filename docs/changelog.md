@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.137] - Two death years corrected - 2026-11-30
+
+### Fixed
+
+- `link-wording.json`: al-Tha'alibi, author of *al-Jawahir al-Hisan*, "d. 876" becomes "d. 875 AH" (Wikipedia; National Library of Israel authority record, 1470 or 1471 CE; Fihrist). al-Nihawandi, "d. 332" becomes "d. 337 AH" (Mapping the Islamic Sciences record, 337 AH, 949 CE; one source). Two extra entries correct copies that already ran 3.0.136. Site Setup version 103.
+
+---
+
 ## [3.0.136] - Death years marked AH or CE - 2026-11-30
 
 ### Fixed

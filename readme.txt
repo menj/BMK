@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.136
+Stable tag: 3.0.137
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.137 =
+Two death years corrected: al-Tha'alibi 875 AH, al-Nihawandi 337 AH. Site Setup version 103.
 
 = 3.0.136 =
 Death years in the older articles are marked AH or CE. Site Setup version 102.
@@ -581,6 +584,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.137 =
+* Fixed: al-Tha'alibi's death year reads 875 AH (was 876) in "Story of the Cranes", and al-Nihawandi's reads 337 AH (was 332) in "The Qira'at of the Qur'an".
 
 = 3.0.136 =
 * Fixed: 21 bare death years in the older articles are marked: Hijri for the classical scholars ("al-Tabari (d. 310 AH)", "Ibn Sa'd (d. 230 AH)", "Ibn al-Qayyim (d. 751 AH)") and CE for al-Kindi.
