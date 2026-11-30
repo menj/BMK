@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.130
+Stable tag: 3.0.131
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.131 =
+Barton on the canon councils is quoted through a published review. Site Setup version 97.
 
 = 3.0.130 =
 Modern years no longer carry "CE" (November 2026, not November 2026 CE). Site Setup version 96.
@@ -563,6 +566,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.131 =
+* Changed: "How the New Testament Became Scripture" quotes Alison Salvesen's review of Barton's *A History of the Bible* for his position that the councils did not decide the canon.
 
 = 3.0.130 =
 * Fixed: "CE" removed from modern years ("November 2026 CE" is now "November 2026") in the three Wood-stream articles, the Alexander the Great citations and "Setting in Murky Water". CE and BCE are kept only where the context needs them.
