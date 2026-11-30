@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.140] - Gregory and Tuckett quoted through a review - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "Dan Batovici, review of Andrew F. Gregory"): blockquote after note 24 from Dan Batovici's review in TC 14 (pre-print), quoting the editors on the minimalist criterion for deciding use. Note 24 cites the review. Site Setup version 106.
+- Still unquoted (no accessible text): Collins, Dibelius and Conzelmann, McDonald.
+
+---
+
 ## [3.0.139] - Nongbri, Hahneman, Frey quoted through reviews - 2026-11-30
 
 ### Changed

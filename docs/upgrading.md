@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.140
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 106 adds one quotation to "How the New Testament Became Scripture". Clear any page cache.
+
 ## Upgrading to 3.0.139
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 105 adds three quotations to "How the New Testament Became Scripture". Clear any page cache.
