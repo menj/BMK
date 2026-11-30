@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.138] - al-Nihawandi 337–340 AH - 2026-11-30
+
+### Fixed
+
+- `link-wording.json`: "d. 332" becomes "d. 337–340 AH" for Abu al-Qasim ʿAbd al-Rahman ibn Ishaq al-Zajjaji al-Nihawandi. Mapping the Islamic Sciences (two records) and a catalogue entry give 337 AH; an Arabic-language encyclopedia and a narrator database give 340; one biographical dictionary is reported to give 340, with 339 also reported. An extra entry corrects copies that ran 3.0.137. Site Setup version 104.
+
+---
+
 ## [3.0.137] - Two death years corrected - 2026-11-30
 
 ### Fixed

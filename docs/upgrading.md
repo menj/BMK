@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.138
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 104 corrects one death year. Clear any page cache.
+
 ## Upgrading to 3.0.137
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 103 corrects two death years. Clear any page cache.
