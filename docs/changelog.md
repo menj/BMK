@@ -6,6 +6,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.129] - Six more sources quoted - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard now `skip_if_contains`
+  "Canon Revisited: ... (Wheaton: Crossway, 2012), ch. 4, pp. 125–133"):
+  blockquotes after notes 14, 19, 21, 31, 32 and 39. Rothschild, Chapter
+  One, pp. 3-4 (Mohr Siebeck's free sample); Brown, abridged ed., p. 232
+  (80 to 90 percent of critical scholarship holds the Pastoral Letters
+  pseudonymous); Metzger pp. 49 and 51 (archive.org scan); Kruger, ch. 4,
+  pp. 125-133 (reprint); Hurtado's open-access paper on early manuscripts;
+  Knust and Wasserman pp. 343-344 as quoted in the BMCR review. Notes 14,
+  19, 32 and 39 cite the third-party text used. Site Setup version 95.
+- Still unquoted (no accessible text): Collins, Gregory and Tuckett,
+  Hahneman, Dibelius and Conzelmann, Frey, McDonald, Barton, Nongbri's
+  *God's Library*.
+
+---
+
 ## [3.0.128] - Parker, Ehrman, Gallagher and Meade quoted - 2026-11-30
 
 ### Changed
