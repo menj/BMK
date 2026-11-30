@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.134] - CE on ancient years across the site's own articles - 2026-11-30
+
+### Fixed
+
+- A sweep of `inc/data/articles`, `inc/data/revisions`, `link-wording.json` and `article-fixes.json` for bare years from 100 to 999 after "in", "about", "around", "d.", "to", "and" and similar words (86 places). Each now reads "in 325 CE". Left alone: Seleucid-era years, years followed by BCE, years of 1000 and later, and chapter and verse numbers.
+- The live copies are corrected by 55 new `link-wording.json` entries, each tied to its article and to the words around the year; entries that no longer match are skipped. Guest articles are untouched. Site Setup version 100 (`link_wording`, `revisions`, `salutations`).
+
+---
+
 ## [3.0.133] - Modern years without CE, in the footnotes too - 2026-11-30
 
 ### Added
