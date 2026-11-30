@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.135] - CE on ancient years in the older articles - 2026-11-30
+
+### Fixed
+
+- 24 `link-wording.json` entries add CE or BCE to bare years in older articles where the year names a Gregorian event: Nicaea, Chalcedon, Hippo and Carthage, the Muslim conquest of Jerusalem, the Year of the Elephant and similar. Site Setup version 101.
+- Not changed, on purpose: death years written "(d. 310)", "(d. 230)" and the like in the older articles. They are Hijri in most of them, so CE would be wrong, and the text does not say which. Articles that already mark their years A.D., C.E. or A.H. keep their own convention.
+
+---
+
 ## [3.0.134] - CE on ancient years across the site's own articles - 2026-11-30
 
 ### Fixed
