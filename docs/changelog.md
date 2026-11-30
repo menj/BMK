@@ -6,6 +6,34 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.123] - Dhul-Qarnayn and the Syriac legend, answered - 2026-11-30
+
+### Added
+
+- Through `article_fixes` (`inc/data/article-fixes.json`, `inserts`):
+  five sections in `setting-in-murky-water`, before its Conclusions
+  (`"at": "raw"`, marker `bm:wood-dq-legend`, notes in the article's own
+  `<footnote>` form), answering David Wood's live stream "Farid Responds to
+  the Quran's Alexander the Great Blunder" (November 2026): "Dhul-Qarnayn
+  and the Syriac legend of Alexander" (the shared motifs in Josephus, the
+  Greek romance and Ezekiel; what the Qur'an leaves out of the legend), "Who
+  asked, and what they knew" (Ibn Ishaq's unnamed shaykh, the Alexander of
+  Josephus and the Talmud, the *al-ha'ila* report as al-Bayhaqi judges it,
+  Ka'b al-Ahbar and the two readings of 18:86, al-Bukhari 7361 and 7362),
+  "The two horns" (the meanings of *qarn*, the coins of Lysimachus,
+  al-Mundhir III), "The dating of the legend" (the Seleucid years 826 and
+  940, the Turkic campaign of 627-628, Mingana 1572a) and "Was Dhul-Qarnayn
+  the Macedonian?" (Ibn Taymiyya and Ibn Kathir, Gog and Magog in Ezekiel and
+  Revelation, Qur'an 18:98 and al-Bukhari 3346).
+- One paragraph in `prostrating-sun-shooting-star-language-of-appearance`,
+  before "The language of appearance" (marker `bm:wood-dq-window`, one note
+  in the Footnotes block): the legend's "window of heaven" set beside the
+  hadith of the prostrating sun, with a link to the article above.
+- Checked: al-Bukhari 7361, 7362 and 3346 against their pages; Ezekiel 38:2
+  and Revelation 20:8 against their verse pages.
+- Site Setup version 91 runs `article_fixes`, `source_names` and
+  `salutations`.
+
 ## [3.0.122] - Concessive framing purged - 2026-11-30
 
 ### Changed
