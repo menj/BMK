@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.135
+Stable tag: 3.0.136
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.136 =
+Death years in the older articles are marked AH or CE. Site Setup version 102.
 
 = 3.0.135 =
 Unambiguous ancient years in older articles carry CE or BCE. Site Setup version 101.
@@ -578,6 +581,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.136 =
+* Fixed: 21 bare death years in the older articles are marked: Hijri for the classical scholars ("al-Tabari (d. 310 AH)", "Ibn Sa'd (d. 230 AH)", "Ibn al-Qayyim (d. 751 AH)") and CE for al-Kindi.
 
 = 3.0.135 =
 * Fixed: 24 bare ancient years in older articles that name a Gregorian event ("Council of Nicaea in 325 CE", "the Syro-Ephraimite war of 734 BCE", "Jerusalem in 638 CE") carry CE or BCE.

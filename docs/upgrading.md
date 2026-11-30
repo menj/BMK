@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.136
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 102 marks the death years AH or CE. Clear any page cache.
+
 ## Upgrading to 3.0.135
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 101 adds CE or BCE to ancient years in older articles. Clear any page cache.
