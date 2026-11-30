@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.130] - No CE on modern years - 2026-11-30
+
+### Fixed
+
+- "November 2026 CE" is "November 2026" in `inc/data/articles/2026-11-wood-stream-answers.json` and `inc/data/article-fixes.json`; `link-wording.json` reverses the ten earlier "2026 CE" insertions in `setting-in-murky-water` and strips the phrase from the three live Wood-stream articles. Site Setup version 96 (`link_wording`, `article_fixes`, `salutations`).
+- The dates rule in `.claude/CLAUDE.md` now says CE and BCE are used only where the context requires them.
+
+---
+
 ## [3.0.129] - Six more sources quoted - 2026-11-30
 
 ### Changed
