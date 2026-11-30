@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.125
+Stable tag: 3.0.126
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.126 =
+Three answers to David Wood's stream: Did Muhammad Wear Women's Clothes?, The Womb and al-Samad, and Cousin Marriage in Islam and the Bible. Years now carry CE. Site Setup version 93.
 
 = 3.0.125 =
 Wikipedia preview cards redesigned in the site's colours and type. No Site Setup step.
@@ -548,6 +551,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.126 =
+* Added: "Did Muhammad Wear Women's Clothes? The Hadith of the Blanket" (/muhammad-cross-dressing/), "The Womb and al-Samad: Two Texts the Missionaries Mock" (/rahim-and-samad/) and "Cousin Marriage in Islam and the Bible" (/cousin-marriage/), each with notes and a featured photograph.
+* Changed: years in the Dhul-Qarnayn and borrowing sections carry CE.
 
 = 3.0.125 =
 * Changed: Wikipedia preview cards in the site's colours and type, with a rule at the top, a tinted header, the text in the serif and the full-article link as a button.

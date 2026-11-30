@@ -2866,5 +2866,41 @@
 		"width": 1280,
 		"height": 811,
 		"photo_id": 36319737
+	},
+	"muhammad-cross-dressing": {
+		"file": "images/muhammad/muhammad-cross-dressing-photo.webp",
+		"title": "Rolled woven blankets stacked on shelves.",
+		"alt": "Rolled woven cotton blankets in many colours, stacked on shelves in a shop.",
+		"credit": "Photo by Engin Akyurt on Pexels",
+		"creator": "Engin Akyurt",
+		"source": "https://www.pexels.com/photo/stack-of-rolled-blankets-14933840/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 960,
+		"photo_id": 14933840
+	},
+	"rahim-and-samad": {
+		"file": "images/hadith/rahim-and-samad-photo.webp",
+		"title": "Intertwined tree roots.",
+		"alt": "Pale tree roots twisted and grown together into one dense mass.",
+		"credit": "Photo by Sharath G. on Pexels",
+		"creator": "Sharath G.",
+		"source": "https://www.pexels.com/photo/intricate-intertwined-tree-roots-texture-32547467/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 32547467
+	},
+	"cousin-marriage": {
+		"file": "images/islam/cousin-marriage-photo.webp",
+		"title": "Two wedding rings in an open box beside documents.",
+		"alt": "Two gold wedding rings in an open black box, with a marriage register open on the table behind.",
+		"credit": "Photo by Mai Quin on Pexels",
+		"creator": "Mai Quin",
+		"source": "https://www.pexels.com/photo/elegant-wedding-rings-in-open-box-on-table-30649703/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 30649703
 	}
 }

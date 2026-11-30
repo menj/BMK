@@ -6,6 +6,38 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.126] - Three answers to David Wood's stream; years carry CE - 2026-11-30
+
+### Added
+
+- `inc/data/articles/2026-11-wood-stream-answers.json`, three articles,
+  published on install, each with notes and a featured photograph:
+  "Did Muhammad Wear Women's Clothes? The Hadith of the Blanket"
+  (`/muhammad-cross-dressing/`: al-Bukhari 3775, 2581, 2, 5885, 5886; Abu
+  Dawud 4098; Qur'an 2:187; Deuteronomy 22:5), "The Womb and al-Samad: Two
+  Texts the Missionaries Mock" (`/rahim-and-samad/`: Abu Dawud 1694;
+  al-Bukhari 5987 and 4974; al-Tabari on Qur'an 112:2; Qur'an 4:1, 5:75,
+  19:88-92, 41:11, 42:11, 47:22; Psalm 85:10, Proverbs 8:1, Genesis 18 and
+  32) and "Cousin Marriage in Islam and the Bible" (`/cousin-marriage/`:
+  Qur'an 4:23-24, 33:50; al-Bukhari 5090; Genesis 20:12, 24:15, 28:2, 28:9,
+  29; Exodus 6:20; Leviticus 18:9, 18:12; Numbers 36:10-11; Judges 1:12-13).
+  One crosslink each, from `al-zutt-riding-allegation`, `can-god-die` and
+  `marriage-of-aisha`.
+- Photographs from Pexels (Engin Akyurt, Sharath G., Mai Quin) in
+  `media/images/`, recorded in `inc/data/featured-images.json`.
+- `.claude/CLAUDE.md`: the owner's rule, "Dates": every Gregorian year
+  carries BCE or CE after the number.
+
+### Changed
+
+- The inserts of 3.0.123 and 3.0.124 (`setting-in-murky-water`,
+  `bible-borrowing-theory-quran-revisited`) give their years with CE, in
+  `inc/data/article-fixes.json` and, for sites that already have them,
+  through sixteen `inc/data/link-wording.json` entries.
+- `.claude/drafts/wood-dq-stream.md`: drafts A, B and C marked written.
+- Site Setup version 93 runs `articles`, `photos`, `link_wording`,
+  `article_fixes`, `source_names` and `salutations`.
+
 ## [3.0.125] - Wikipedia preview cards redesigned - 2026-11-30
 
 ### Changed
