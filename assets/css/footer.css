@@ -188,11 +188,14 @@
 }
 @media (max-width: 640px) {
 	.bismika-footer__main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 36px; }
-	.bismika-footer__logo img { width: 60px; height: 60px; }
-	/* The tagline stays on one line down to 320px: its size follows the room
-	   beside the 60px logo (it runs about 17.3 times its font size). */
-	.bismika-footer__name > span { font-size: min(15px, calc((100vw - 2 * clamp(16px, 2.8vw, 40px) - 74px) / 17.6)); }
-	.bismika-footer__social { margin-top: 0 !important; }
+	/* Phones (3.0.127): the logo above the name and tagline, the social
+	   links below them, all on the left edge. With the full width free,
+	   the tagline keeps its 15px on one line down to 320px. */
+	.bismika-footer__brand { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; }
+	.bismika-footer__logo { grid-column: 1; grid-row: 1; }
+	.bismika-footer__name { grid-column: 1; grid-row: 2; }
+	.bismika-footer__social { grid-column: 1; grid-row: 3; margin-top: 0 !important; }
+	.bismika-footer__logo img { width: 72px; height: 72px; }
 	.bismika-footer__col .wp-block-navigation__container { columns: 2; column-gap: 24px; }
 	.bismika-footer__legal { justify-content: center; padding-top: 18px; text-align: center; }
 	.bismika-footer__legal p { text-align: center; text-wrap: balance; }

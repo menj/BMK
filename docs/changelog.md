@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.127] - Footer logo above the name on phones - 2026-11-30
+
+### Changed
+
+- **Footer brand on phones** (up to 640px): the logo (72px) sits above
+  the site name and tagline, all on the left edge, with the social links
+  below them. The tagline keeps its 15px on one line down to 320px; the
+  size formula that fitted it beside the logo is gone. Wider screens keep
+  the logo beside the name and tagline (3.0.30).
+
 ## [3.0.126] - Three answers to David Wood's stream; years carry CE - 2026-11-30
 
 ### Added
