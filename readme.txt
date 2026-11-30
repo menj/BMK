@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.122
+Stable tag: 3.0.123
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.123 =
+David Wood's case that Dhul-Qarnayn was copied from a Syriac Alexander legend is answered in "Of the Sun Setting in Murky Water", with a paragraph in "Where Does the Sun Go?". Site Setup version 91.
 
 = 3.0.122 =
 Concessive framing purged from the rest of the site: fifteen passages in fifteen older articles rewritten. Site Setup version 90.
@@ -539,6 +542,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.123 =
+* Added: five sections in "Of the Sun Setting in Murky Water" (/setting-in-murky-water/) on Dhul-Qarnayn and the Syriac legend of Alexander, and one paragraph in "Where Does the Sun Go?", through Site Setup step `article_fixes`.
 
 = 3.0.122 =
 * Changed: the whole site scanned for concessive framing (397 articles); fifteen passages that granted a critic's point rewritten, among them "That's a valid point" (eloquence of the Qur'an), "While we concede that…" (the monkeys report), "It is true that many Muslim scholars claim…" (the myth of moderate Islam), "It cannot be denied that…" (Islam spread by the sword) and "Whilst it is true that… he has gathered a large following" (Ali Sina). Texts by named authors quoted in full (al Faruqi, Edward Said) are left as they wrote them.
