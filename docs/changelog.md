@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.132] - CE on ancient years in the New Testament article - 2026-11-30
+
+### Fixed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "for Easter in 367 CE."): 367, 180, 200, 393 and 397 take CE, since a bare ancient year is unclear. 2010 and 2019 stay plain. Site Setup version 98.
+
+---
+
 ## [3.0.131] - Barton quoted through a review - 2026-11-30
 
 ### Changed
