@@ -17,12 +17,11 @@
 - Facts are never invented to avoid a concession; the case is made from the evidence.
 - Before finalising content, search it for concessive wording; none may remain.
 
-## Dates (owner's fixed rule, set 2026-11-30)
+## Dates (owner's fixed rule, amended 2026-11-30)
 
-- **Every Gregorian year carries BCE or CE after the number**: "628 CE", "514–515 CE", "the 4th century BCE", "November 2026 CE". This applies to all content: articles, sections, notes, abstracts, captions, preambles and anything written for the site in future.
-- Write "CE" and "BCE", never "AD", "A.D.", "BC" or "B.C.", and never before the number.
-- A century written out ("the seventh century") takes CE or BCE where the era is not plain from the sentence.
-- Before finalising content, search it for bare four-digit years and for AD and BC; none may remain, except the imprint year of a printed book in a note ("(Cambridge, 1889)").
+- **BCE and CE are used only where the context requires them**: to tell a year before the Common Era from one after it ("the 4th century BCE", "in 30 BCE"), or where a year of the first centuries could be misread. A modern year is written plain ("November 2026", "2019"); never "2026 CE".
+- Write "CE" and "BCE" when they are needed, never "AD", "A.D.", "BC" or "B.C.", and never before the number.
+- Before finalising content, search it for AD and BC; none may remain.
 
 ## No commentary of our own (owner's fixed rule, set 2026-11-27)
 
