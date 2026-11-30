@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.128] - Parker, Ehrman, Gallagher and Meade quoted - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard now `skip_if_contains`
+  "Parker, The Living Text of the Gospels, p. 211"): blockquotes after
+  notes 13, 35 and 37, from the archive.org full-text scans. Parker pp. 3-4,
+  197 and 211; Ehrman on 2 Peter being widely recognised as forged;
+  Gallagher and Meade on what the canon lists do and do not show.
+- Removed "dates it to about 120" from the sentence on Ehrman: *Forgery and
+  Counterforgery* gives no date for 2 Peter. Site Setup version 94.
+- Still unquoted (no accessible text): Knust and Wasserman, Hurtado,
+  Collins, Gregory and Tuckett, Rothschild, Hahneman, Brown, Dibelius and
+  Conzelmann, Frey, McDonald, Barton, Kruger, Metzger beyond the lines
+  already quoted.
+
+---
+
 ## [3.0.127] - Footer logo above the name on phones - 2026-11-30
 
 ### Changed

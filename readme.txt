@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.127
+Stable tag: 3.0.128
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.128 =
+Parker, Ehrman and Gallagher and Meade are quoted in "How the New Testament Became Scripture". Site Setup version 94.
 
 = 3.0.127 =
 On phones the footer's logo sits above the site name and tagline. No Site Setup step.
@@ -554,6 +557,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.128 =
+* Changed: "How the New Testament Became Scripture" quotes Parker (*The Living Text of the Gospels*, pp. 3-4, 197, 211), Ehrman (*Forgery and Counterforgery* on 2 Peter) and Gallagher and Meade (*The Biblical Canon Lists*, Introduction). The statement that Ehrman dates 2 Peter to about 120 is removed: the book gives no such date.
 
 = 3.0.127 =
 * Changed: on phones the footer's logo sits above the site name and tagline, all on the left edge, with the social links below; the tagline keeps its 15px on one line down to 320px.

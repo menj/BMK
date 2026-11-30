@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.128
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 94 adds the Parker, Ehrman and Gallagher and Meade quotations to "How the New Testament Became Scripture". Clear any page cache.
+
 ## Upgrading to 3.0.127
 
 Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
