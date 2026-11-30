@@ -1,40 +1,203 @@
 /**
- * Bismika Allahuma: wiki-preview.css (3.0.1)
+ * Bismika Allahuma: wiki-preview.css (3.0.1, redesigned 3.0.125)
  *
- * The preview cards in the scheme's colours, above the masthead, and a
- * quiet sign on the words that open one.
+ * The Wikipedia preview cards in the site's own dress: a navy rule at the
+ * top, the picture and the Wikipedia wordmark on a tinted band, the
+ * opening of the article in the site's serif, and the link to the full
+ * article as a small button. Words that open a card carry a dotted
+ * underline in the accent colour.
+ *
+ * The library sets its colours on the card itself (.wikipediapreview with
+ * its light or dark theme class), so the scheme's colours are set there
+ * too, at the same specificity plus one, or they would never reach it.
  *
  * @package Bismika_Allahuma
  * @since   3.0.1
  */
 
-:root {
+/* ---- Colours: the card and its pointer, light and dark ---------------- */
+
+.wikipediapreview.wikipediapreview-light-theme,
+.wikipediapreview.wikipediapreview-light-theme + .wp-popup-arrow,
+.wp-popup .wikipediapreview.wikipediapreview-light-theme {
 	--wikipediapreview-primary-background-color: #fff;
 	--wikipediapreview-secondary-background-color: var(--bm-light);
 	--wikipediapreview-primary-color: var(--bm-ink);
 	--wikipediapreview-cta-color: var(--bm-accent);
 	--wikipediapreview-cta-visited-color: var(--bm-navy);
+	--bismika-wiki-band: var(--bm-light);
+	--bismika-wiki-rule: var(--bm-navy);
+	--bismika-wiki-line: var(--bm-border);
 }
+
+.wikipediapreview.wikipediapreview-dark-theme,
+.wikipediapreview.wikipediapreview-dark-theme + .wp-popup-arrow,
+.wp-popup .wikipediapreview.wikipediapreview-dark-theme {
+	--wikipediapreview-primary-background-color: var(--bm-navy);
+	--wikipediapreview-secondary-background-color: rgba(255, 255, 255, .06);
+	--wikipediapreview-primary-color: #e8edf7;
+	--wikipediapreview-cta-color: #b9c8e6;
+	--wikipediapreview-cta-visited-color: #d6def0;
+	--bismika-wiki-band: rgba(255, 255, 255, .06);
+	--bismika-wiki-rule: var(--bm-accent);
+	--bismika-wiki-line: rgba(255, 255, 255, .14);
+}
+
+/* The pointer takes the colour of the rule it points from. */
+.wp-popup > .wp-popup-arrow,
+.wikipediapreview + .wp-popup-arrow {
+	background-color: var(--bismika-wiki-rule, var(--bm-navy)) !important;
+}
+
+/* ---- Words that open a card ------------------------------------------- */
 
 .bismika-prose a[href*="wikipedia.org/wiki/"],
 [data-wikipedia-preview] {
 	text-decoration-line: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: .2em;
+	text-decoration-style: dotted;
+	text-decoration-thickness: 1.5px;
+	text-decoration-color: var(--bm-accent);
+	text-underline-offset: .22em;
+	border-radius: 2px;
 	cursor: pointer;
+	transition: background-color .15s ease, text-decoration-color .15s ease;
 }
-[data-wikipedia-preview] { text-decoration-color: var(--bm-accent); }
+.bismika-prose a[href*="wikipedia.org/wiki/"]:hover,
+.bismika-prose a[href*="wikipedia.org/wiki/"]:focus-visible,
+[data-wikipedia-preview]:hover,
+[data-wikipedia-preview]:focus-visible {
+	background-color: var(--bm-light);
+	text-decoration-style: solid;
+}
 
-.wikipediapreview {
+/* ---- The card ---------------------------------------------------------- */
+
+/* One shadow, on the popup that holds the card (the library's own), softened. */
+.wp-popup,
+.wp-touch-popup {
 	z-index: 100000 !important;
+	border-radius: var(--bm-r-card);
+	box-shadow: 0 18px 44px -12px rgba(21, 39, 76, .32), 0 0 0 1px rgba(21, 39, 76, .08) !important;
+}
+
+.wikipediapreview.wikipediapreview {
+	position: relative;
+	width: 360px;
 	font-family: var(--bm-sans) !important;
 	border-radius: var(--bm-r-card) !important;
-	box-shadow: var(--bm-shadow-lift) !important;
+	border-top: 3px solid var(--bismika-wiki-rule);
 	overflow: hidden;
+	-webkit-font-smoothing: antialiased;
 }
-.wikipediapreview-header { border-bottom: 1px solid var(--bm-border); }
-.wikipediapreview-body p { font-family: var(--bm-serif); }
+.wikipediapreview.wikipediapreview.mobile { width: auto; }
+
+/* Header: a tinted band holding the picture and the wordmark. */
+.wikipediapreview .wikipediapreview-header {
+	align-items: center;
+	min-height: 0;
+	margin: 0;
+	padding: 14px 16px;
+	line-height: 1;
+	background: var(--bismika-wiki-band);
+	border-bottom: 1px solid var(--bismika-wiki-line);
+}
+.wikipediapreview .wikipediapreview-header-no-thumb { min-height: 0; margin: 0; padding: 12px 16px; }
+.wikipediapreview .wikipediapreview-header-image {
+	flex: none;
+	width: 60px;
+	height: 60px;
+	margin: 0 14px 0 0;
+	border: 0;
+	border-radius: 8px;
+	background-size: cover !important;
+	box-shadow: 0 0 0 1px var(--bismika-wiki-line);
+}
+.wikipediapreview .wikipediapreview-header-wordmark {
+	height: 22px;
+	margin-left: 0;
+	background-size: 112px;
+	opacity: .78;
+}
+.wikipediapreview .wikipediapreview-header-closebtn { width: 44px; height: 44px; margin-right: -10px; }
+
+/* Body: the opening of the article in the site's serif. */
+.wikipediapreview .wikipediapreview-body {
+	max-height: 232px;
+	margin-bottom: 0;
+	padding: 16px 0 8px;
+}
+.wikipediapreview .wikipediapreview-body p {
+	padding: 0 20px;
+	font-family: var(--bm-serif);
+	font-size: 16.5px;
+	line-height: 1.62;
+	color: var(--wikipediapreview-primary-color);
+	hyphens: auto;
+}
+.wikipediapreview .wikipediapreview-body p b:first-child {
+	font-weight: 700;
+	color: var(--bismika-wiki-rule);
+}
+.wikipediapreview.wikipediapreview-dark-theme .wikipediapreview-body p b:first-child { color: #fff; }
+.wikipediapreview .wikipediapreview-scroll-cue { width: 100%; height: 48px; }
+
+/* Gallery (three pictures or more): square tiles with a little air. */
+.wikipediapreview .wikipediapreview-gallery { padding: 4px 20px 0; }
+.wikipediapreview .wikipediapreview-gallery-image {
+	border-radius: 6px;
+	box-shadow: 0 0 0 1px var(--bismika-wiki-line);
+}
+
+/* Footer: the full article as a small button, with the licence line kept. */
+.wikipediapreview .wikipediapreview-footer {
+	justify-content: flex-start;
+	height: auto;
+	padding: 12px 20px 16px;
+	border-top: 1px solid var(--bismika-wiki-line);
+	background: var(--wikipediapreview-primary-background-color);
+}
+.wikipediapreview .wikipediapreview-footer-link { margin: 0; }
+.wikipediapreview .wikipediapreview-footer-link-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1.5px solid currentColor;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: .01em;
+	transition: background-color .15s ease, color .15s ease;
+}
+.wikipediapreview .wikipediapreview-footer-link-cta:hover,
+.wikipediapreview .wikipediapreview-footer-link-cta:focus-visible {
+	text-decoration: none;
+	color: #fff;
+	background: var(--wikipediapreview-cta-color);
+	border-color: var(--wikipediapreview-cta-color);
+}
+.wikipediapreview.wikipediapreview-dark-theme .wikipediapreview-footer-link-cta:hover,
+.wikipediapreview.wikipediapreview-dark-theme .wikipediapreview-footer-link-cta:focus-visible { color: var(--bm-navy); }
+.wikipediapreview .wikipediapreview-footer-link-cta:focus-visible { outline: 2px solid var(--bm-accent); outline-offset: 2px; }
+
+/* Loading: the placeholder lines in the scheme's tint. */
+.wikipediapreview .wikipediapreview-body-loading-line { background-color: var(--bismika-wiki-band) !important; border-radius: 4px; }
+
+/* Message states (offline, error, disambiguation): the site's sans, quieter. */
+.wikipediapreview .wikipediapreview-body-message { font-family: var(--bm-sans); font-size: 14px; line-height: 1.55; }
+
+@media (prefers-reduced-motion: reduce) {
+	.bismika-prose a[href*="wikipedia.org/wiki/"],
+	[data-wikipedia-preview],
+	.wikipediapreview .wikipediapreview-footer-link-cta { transition: none; }
+}
 
 @media print {
+	.wp-popup,
+	.wp-touch-popup,
 	.wikipediapreview { display: none !important; }
+	.bismika-prose a[href*="wikipedia.org/wiki/"],
+	[data-wikipedia-preview] { text-decoration-style: solid; background: none; }
 }

@@ -6,6 +6,37 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.125] - Wikipedia preview cards redesigned - 2026-11-30
+
+### Changed
+
+- **Wikipedia preview cards** (`assets/css/wiki-preview.css`) in the site's
+  own dress: a 3px rule in the scheme's dark colour along the top, with the
+  pointer in the same colour; the picture (60px, rounded) and the
+  Wikipedia wordmark on a tinted band; the opening of the article in the
+  site's serif at 16.5px with hyphenation, its first bold name in the dark
+  colour; "Read full article on Wikipedia" as an outlined button that fills
+  on hover; one softer shadow; the card 360px wide. The dark card takes the
+  scheme's dark colour in place of the library's grey. Linked words carry a
+  dotted accent underline that turns solid, with a light tint, on hover or
+  keyboard focus.
+
+### Fixed
+
+- The scheme's colours never reached the cards: the library sets its
+  `--wikipediapreview-*` colours on the card itself, which overrode the
+  theme's `:root` values. They are now set on the card, light and dark.
+- The library's stylesheet loads after the theme's and won every tie, so
+  the radius, header spacing and border never applied. Each rule now
+  carries one class more.
+- Two shadows (the library's on the popup and the theme's on the card)
+  are one.
+- "Like any other link" (Theme Options, Articles, Wikipedia previews) also
+  drops the hover tint (`inc/wiki-preview/wiki-preview.php`). No Site
+  Setup step.
+
+---
+
 ## [3.0.124] - The cave, the fish and the birds of clay - 2026-11-30
 
 ### Added

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.125
+
+Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache, then hover over a Wikipedia link in an article to see the new card.
+
 ## Upgrading to 3.0.124
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 92 adds the section "The cave, the fish and the birds of clay" to "Shared Source, Corrected Testimony". Clear any page cache.

@@ -68,7 +68,10 @@ add_action( 'wp_enqueue_scripts', static function () {
 		'lang'        => '' !== $lang ? $lang : 'en',
 	) );
 	wp_enqueue_style( 'bismika-wiki', BISMIKA_URI . '/assets/css/wiki-preview.css', array( 'bismika-base' ), BISMIKA_VERSION );
-	wp_add_inline_style( 'bismika-wiki', '.bismika-prose a[href*="wikipedia.org/wiki/"],[data-wikipedia-preview]{' . ( 'plain' === bismika_opt( 'bismika_wiki_mark' ) ? 'text-decoration:inherit' : 'text-decoration-style:dotted' ) . '}' );
+	if ( 'plain' === bismika_opt( 'bismika_wiki_mark' ) ) {
+		// "Like any other link": no dotted line and no tint on hover (3.0.125).
+		wp_add_inline_style( 'bismika-wiki', '.bismika-prose a[href*="wikipedia.org/wiki/"],[data-wikipedia-preview],.bismika-prose a[href*="wikipedia.org/wiki/"]:hover,[data-wikipedia-preview]:hover{text-decoration:inherit;background-color:transparent}' );
+	}
 }, 30 );
 
 /* Per-article switch in the editor sidebar, beside the closing mark's. */

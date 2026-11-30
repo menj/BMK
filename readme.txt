@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.124
+Stable tag: 3.0.125
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.125 =
+Wikipedia preview cards redesigned in the site's colours and type. No Site Setup step.
 
 = 3.0.124 =
 The Seven Sleepers, the fish of Musa, the birds of clay and the names of the prophets are answered in "Shared Source, Corrected Testimony". Site Setup version 92.
@@ -545,6 +548,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.125 =
+* Changed: Wikipedia preview cards in the site's colours and type, with a rule at the top, a tinted header, the text in the serif and the full-article link as a button.
+* Fixed: the scheme's colours, the radius and the header spacing now reach the cards; one shadow in place of two.
 
 = 3.0.124 =
 * Added: the section "The cave, the fish and the birds of clay" in "Shared Source, Corrected Testimony" (/bible-borrowing-theory-quran-revisited/), through Site Setup step `article_fixes`.
