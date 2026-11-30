@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.133
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 99 removes "CE" from modern years in the footnotes. Clear any page cache.
+
 ## Upgrading to 3.0.132
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 98 adds CE to the ancient years in "How the New Testament Became Scripture". Clear any page cache.

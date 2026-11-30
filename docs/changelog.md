@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.133] - Modern years without CE, in the footnotes too - 2026-11-30
+
+### Added
+
+- Site Setup step `modern_years` (`Bismika_Setup::modern_years_clean()`): removes "CE" after a year from 2000 to 2099 in the text and the footnotes of every article and page. 3.0.130 reached only the text of the three Wood-stream articles and "Setting in Murky Water", so their footnotes still read "November 2026 CE" on the live site. Ancient years keep CE. Journaled. Site Setup version 99 (`modern_years`, `salutations`).
+
+---
+
 ## [3.0.132] - CE on ancient years in the New Testament article - 2026-11-30
 
 ### Fixed

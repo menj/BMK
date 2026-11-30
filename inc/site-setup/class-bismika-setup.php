@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2193,6 +2193,61 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'Sources', 'bismika' ), sprintf( '%d articles: source sites linked, not named', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.133: a modern year is written plain ("November 2026", not "November
+	 * 2026 CE"). CE stays on ancient years, where a bare number is unclear.
+	 */
+	public static function modern_years_clean( $t ) {
+		return ( '' === (string) $t || ! preg_match( '~\b20\d\d CE\b~', (string) $t ) ) ? $t : preg_replace( '~\b(20\d\d) CE\b~', '$1', (string) $t );
+	}
+
+	/**
+	 * 3.0.133: strips CE from modern years in the text and the footnotes of
+	 * every article and page. Journaled.
+	 */
+	private static function modern_years() {
+		global $wpdb;
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content REGEXP '20[0-9][0-9] CE'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$meta = $wpdb->get_col( "SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = 'footnotes' AND p.post_type IN ('post','page') AND p.post_status IN ('publish','future','draft','private') AND m.meta_value REGEXP '20[0-9][0-9] CE'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( array_unique( array_map( 'intval', array_merge( $ids, $meta ) ) ) as $id ) {
+			$changed = false;
+			$c       = (string) get_post_field( 'post_content', $id, 'raw' );
+			$n       = self::modern_years_clean( $c );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$changed = true;
+			}
+			$f     = (string) get_post_meta( $id, 'footnotes', true );
+			$notes = '' !== $f ? json_decode( $f, true ) : null;
+			if ( is_array( $notes ) ) {
+				$touched = false;
+				foreach ( $notes as $k => $note ) {
+					if ( isset( $note['content'] ) ) {
+						$x = self::modern_years_clean( (string) $note['content'] );
+						if ( $x !== $note['content'] ) {
+							$notes[ $k ]['content'] = $x;
+							$touched                = true;
+						}
+					}
+				}
+				if ( $touched ) {
+					self::$journal->record_meta( $id, 'footnotes' );
+					update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+					$changed = true;
+				}
+			}
+			if ( $changed ) {
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Years', 'bismika' ), sprintf( '%d articles: modern years written without CE', $done ) );
 		}
 	}
 

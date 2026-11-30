@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.132
+Stable tag: 3.0.133
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.133 =
+"CE" is removed from modern years in the footnotes as well as the text. Site Setup version 99.
 
 = 3.0.132 =
 Ancient years in "How the New Testament Became Scripture" carry CE (367 CE, 393 CE). Site Setup version 98.
@@ -569,6 +572,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.133 =
+* Fixed: "2026 CE" and any other modern year with CE is now plain in the footnotes as well as the text of every article. New Site Setup step `modern_years`.
 
 = 3.0.132 =
 * Fixed: ancient years in "How the New Testament Became Scripture" carry CE (367 CE, 180 CE, 200 CE, 393 CE, 397 CE); modern years stay plain.
