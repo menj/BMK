@@ -14,6 +14,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Claim D on the David Wood index quotes the three reports (al-Bukhari 2581 and 3775, Muslim 2442), Ibn Hajar on 2581 and the lexicon entries for liḥāf, each read in the Arabic texts and linked to its page.
 - `article-fixes.json` inserts two paragraphs into "Wood Chopped Down": a link to `/responses/david-wood/` at the top, and at the end the publisher and year of the biographies it names (Lings 1983, Haykal 1976, Mubarakpuri 2002) with the same link. Site Setup version 119 runs `article_fixes`.
 
 ---

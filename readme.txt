@@ -650,6 +650,7 @@ See docs/changelog.md for the full version history.
 
 = 3.0.158 =
 * Changed: the David Wood index keeps the 2023 update, the 2026 claims and the seven answers, and links to the 2005 review; the 2005 introduction, conclusions and their notes are removed from it.
+* Added: Claim D on the David Wood index quotes al-Bukhari 2581 and 3775, Muslim 2442, Ibn Hajar and the lexicons on liḥāf.
 * Added: Wood Chopped Down links to the David Wood response index at the top and the end, and gives the publisher and year of the three biographies it names.
 
 = 3.0.157 =
