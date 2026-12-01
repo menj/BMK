@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.167] - A closing for the David Wood index - 2026-12-01
+
+### Added
+
+- `inc/data/series-preambles/david-wood.html` ends with a two-sentence closing and the closing formula. The 2005 conclusions had been removed from the index in 3.0.158 (they stay in "Wood Chopped Down"), which left the page without one. A scan of the site's own articles for a missing opening or closing found the rest complete: of 38 flagged, all but this page open with a lead and close with a closing paragraph.
+
+---
+
 ## [3.0.166] - The reinventing-the-wheel line stays - 2026-12-01
 
 ### Fixed
