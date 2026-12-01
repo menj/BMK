@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.161] - Klar on the Alexander thesis - 2026-12-01
+
+### Added
+
+- Marianna Klar, "Qur'anic Exempla and Late Antique Narratives" (Oxford Handbook of Qur'anic Studies, OUP, 2020, uncorrected proofs read in full): cited under Claims A and C on the David Wood index, and as a new section ("What the specialist literature says of the Alexander thesis", marker `bm:wood-dq-klar`) in "Of the Sun Setting in Murky Water". Page numbers are those of the proofs.
+
+---
+
 ## [3.0.160] - Verdicts for the recent claims - 2026-12-01
 
 ### Added

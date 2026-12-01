@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.160
+Stable tag: 3.0.161
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.161 =
+Marianna Klar's review of the Alexander thesis is cited on the David Wood index and in the Dhul-Qarnayn article. Site Setup version 121.
 
 = 3.0.160 =
 The six recent claims on the David Wood index carry verdict ratings. Site Setup version 120.
@@ -653,6 +656,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.161 =
+* Added: Klar, "Qur'anic Exempla and Late Antique Narratives" (Oxford Handbook of Qur'anic Studies, 2020), cited under Claims A and C on the David Wood index and in a new section of the Dhul-Qarnayn article.
 
 = 3.0.160 =
 * Added: a verdict rating under each of the six recent claims (A to F) on the David Wood index, in the same wording as the seven older claims.
