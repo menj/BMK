@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.149
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 112 links the stream in the notes that cite it. Clear any page cache.
+
 ## Upgrading to 3.0.148
 
 Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.

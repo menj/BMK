@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.149] - The stream source linked, nofollow - 2026-12-01
+
+### Changed
+
+- The note for "Farid Responds to the Quran's Alexander the Great Blunder" (Apologetics Roadshow, streamed live 29 November 2026) links https://www.youtube.com/watch?v=mEPirxUkypE with `rel="nofollow noopener"`, in `inc/data/article-fixes.json` (14 places) and `inc/data/articles/2026-11-wood-stream-answers.json` (4). New Site Setup step `stream_source` (`Bismika_Setup::stream_source_clean()`) makes the same change in the text and footnotes of the published articles. Site Setup version 112.
+
+---
+
 ## [3.0.148] - No ads in the polemics panel - 2026-12-01
 
 ### Changed
