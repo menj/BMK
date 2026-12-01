@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.150] - The twelve problems of "The Quran's Biggest Blunder" - 2026-12-01
+
+### Added
+
+- `inc/data/article-fixes.json`: a second insert (marker `bm:wood-dq-talk`) in "Of the Sun Setting in Murky Water", before Conclusions. David Wood's talk (https://www.youtube.com/watch?v=vbgU6YWhdbs, linked with `rel="nofollow noopener"`, Apologetics Roadshow, 24 September 2026) numbers twelve problems with Qur'an 18:83-101. The section answers them from the texts: Qur'an 16:103 and Ibn Kathir on it (the accusation of a foreign teacher); Mufti Muhammad Shafi on the name, the identity and whether Dhul-Qarnayn was a prophet (the scholars differ); Ibn Kathir on 18:86 (the sun seen as setting in the sea, not a place in the sky; such tales "come from the myths of the People of the Book"), on 18:90 (a people without buildings or trees; Qatada on their tunnels), and on 18:93 and 18:98 (the barrier, the hole already opened in it, "All of this will happen before the Day of Resurrection"). Timestamps are those of the transcript supplied.
+- `Bismika_Setup::article_fixes()` accepts a list of inserts for one article, each with its own marker; the first insert in this article is untouched. Site Setup version 113 (`article_fixes`, `salutations`).
+
+---
+
 ## [3.0.149] - The stream source linked, nofollow - 2026-12-01
 
 ### Changed

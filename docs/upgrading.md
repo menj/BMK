@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.150
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 113 adds the new section to "Of the Sun Setting in Murky Water". Clear any page cache.
+
 ## Upgrading to 3.0.149
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 112 links the stream in the notes that cite it. Clear any page cache.

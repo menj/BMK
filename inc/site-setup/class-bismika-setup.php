@@ -2440,7 +2440,10 @@ class Bismika_Setup {
 				$changed[] = 'Abstract';
 			}
 
-			$ins = $data['inserts'][ $slug ] ?? null;
+			/* 3.0.150: one insert, or a list of them, for an article. */
+			$inserts = $data['inserts'][ $slug ] ?? array();
+			$inserts = ( is_array( $inserts ) && isset( $inserts[0] ) ) ? $inserts : array( $inserts );
+			foreach ( $inserts as $ins ) {
 			if ( is_array( $ins ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
 				/* 3.0.103: 'raw' places the insert straight before the last occurrence of 'before' (e.g. "[cite]"). */
 				if ( 'raw' === ( $ins['at'] ?? '' ) ) {
@@ -2469,6 +2472,7 @@ class Bismika_Setup {
 						$content = rtrim( $content ) . "\n\n<!-- wp:footnotes /-->";
 					}
 				}
+			}
 			}
 
 			if ( null !== $notes ) {

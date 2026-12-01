@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.149
+Stable tag: 3.0.150
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.150 =
+"Of the Sun Setting in Murky Water" answers the twelve problems of David Wood's talk "The Quran's Biggest Blunder". Site Setup version 113.
 
 = 3.0.149 =
 The note on the "Alexander the Great Blunder" live stream links its source (nofollow). Site Setup version 112.
@@ -620,6 +623,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.150 =
+* Added: a section in "Of the Sun Setting in Murky Water" answers David Wood's talk "The Quran's Biggest Blunder: Dhul-Qarnayn" (Apologetics Roadshow, 24 September 2026; linked, nofollow) problem by problem, from Ibn Kathir's Tafsir and Mufti Muhammad Shafi's Ma'ariful Qur'an.
 
 = 3.0.149 =
 * Changed: every note citing David Wood's live stream "Farid Responds to the Quran's Alexander the Great Blunder" now links the stream on YouTube (rel="nofollow noopener") and names the channel, Apologetics Roadshow, and the date it was streamed, 29 November 2026.
