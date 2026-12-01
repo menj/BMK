@@ -105,6 +105,34 @@
 		} );
 	}
 
+	/*
+	 * An auto ad that Google drops straight into a list leaves a div among
+	 * the items, which screen readers announce badly (PageSpeed, 1 December
+	 * 2026). It is given the role of a list item instead of being moved.
+	 */
+	if ( 'MutationObserver' in window ) {
+		var fixAds = function ( root ) {
+			var ads = root.querySelectorAll ? root.querySelectorAll( 'ul > .google-auto-placed, ol > .google-auto-placed' ) : [];
+			for ( var i = 0; i < ads.length; i++ ) {
+				ads[ i ].setAttribute( 'role', 'listitem' );
+			}
+		};
+		new MutationObserver( function ( list ) {
+			for ( var i = 0; i < list.length; i++ ) {
+				for ( var j = 0; j < list[ i ].addedNodes.length; j++ ) {
+					var n = list[ i ].addedNodes[ j ];
+					if ( 1 === n.nodeType ) {
+						if ( n.classList && n.classList.contains( 'google-auto-placed' ) && n.parentNode && /^(UL|OL)$/.test( n.parentNode.nodeName ) ) {
+							n.setAttribute( 'role', 'listitem' );
+						}
+						fixAds( n );
+					}
+				}
+			}
+		} ).observe( document.documentElement, { childList: true, subtree: true } );
+		fixAds( document );
+	}
+
 	/* Back to top */
 	document.addEventListener( 'click', function ( e ) {
 		var link = e.target.closest( '.bismika-totop' );

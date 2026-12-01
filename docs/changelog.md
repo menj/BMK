@@ -6,6 +6,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.145] - PageSpeed fixes - 2026-12-01
+
+### Fixed
+
+PageSpeed Insights, 1 December 2026, home page: mobile 45 (LCP 4.7 s, CLS 0.493, TBT 470 ms), desktop 68 (LCP 1.1 s, CLS 0.274, TBT 280 ms); accessibility 97, best practices 100, SEO 100.
+
+- **Improve image delivery** (533 KiB desktop, 98 KiB mobile): `bismika_picture()` builds the AVIF `<source>` only from candidates whose AVIF copy exists. The copies made in the background by `bismika_resize_batch()` (600, 900 and 1,200 pixels) never got one, so the source held the full-size AVIF alone and the browser took it for a 380-pixel card. `bismika_resize_batch()` now calls `bismika_avif_siblings()` for each size it makes and for sizes already made. Site Setup step `image_sizes` queues the library again.
+- **Use efficient cache lifetimes** (1,155 KiB desktop, 688 KiB mobile; every file at 4 hours): `inc/performance.php` adds a "BISMIKA cache" block (`mod_expires`, `mod_headers`; one year, immutable for images and fonts) to the WordPress rewrite rules; the new Site Setup step `cache_rules` saves them into `.htaccess`. Where the server ignores `.htaccess`, or Cloudflare's Browser Cache TTL overrides origin headers, set it to "Respect Existing Headers".
+- **Network dependency tree** (Montserrat faces at 2.7 s): `bismika_preload_fonts()` preloads regular, semibold and bold.
+- **Render-blocking requests** (600 ms): `consent.js` loads with `defer`; the cover and navigation block styles print inline (`styles_inline_size_limit` 12,000).
+- Smaller WebP and AVIF copies (`wp_editor_set_quality` 72): thumbnails flagged for compression.
+- **Lists do not contain only li** (accessibility): an auto ad dropped directly into a list gets `role="listitem"` (`assets/js/theme.js`).
+- Site Setup version 111 (`image_sizes`, `cache_rules`).
+
+### Not in the theme
+
+- Server response 811 ms (page cache and host), Cloudflare's beacon, and Google's ad, consent and tag scripts (unused JavaScript, forced reflow, main-thread time) come from outside the theme.
+- The layout shift (0.274 and 0.493) is the unit Google inserts above the home page's main block ("Discover more"); its format is set in AdSense, under Auto ads.
+
+---
+
 ## [3.0.144] - Four short addresses made clearer - 2026-12-01
 
 ### Changed

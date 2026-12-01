@@ -185,6 +185,10 @@ function bismika_resize_batch() {
 			}
 		}
 		if ( ! $need ) {
+			/* 3.0.145: sizes already made still need their AVIF copies. */
+			if ( function_exists( 'bismika_avif_siblings' ) ) {
+				bismika_avif_siblings( $meta, $id );
+			}
 			continue;
 		}
 		$editor = wp_get_image_editor( $file );
@@ -199,6 +203,10 @@ function bismika_resize_batch() {
 				$meta['sizes'][ $name ] = $info;
 			}
 			wp_update_attachment_metadata( $id, $meta );
+			/* 3.0.145: an AVIF copy of each new size, so the picture's AVIF source offers small candidates too. */
+			if ( function_exists( 'bismika_avif_siblings' ) ) {
+				bismika_avif_siblings( $meta, $id );
+			}
 		}
 	}
 	update_option( 'bismika_resize_queue', array_values( $queue ), false );
@@ -214,3 +222,42 @@ add_filter( 'wp_calculate_image_sizes', static function ( $sizes, $size ) {
 	}
 	return $sizes;
 }, 10, 2 );
+
+/* ------------------------------------------------------------------ */
+
+/*
+ * 3.0.145 (PageSpeed, 1 December 2026): the theme's small block stylesheets
+ * (cover, navigation) are printed inline, not fetched, so they no longer
+ * hold up the first paint.
+ */
+add_filter( 'styles_inline_size_limit', static function ( $limit ) {
+	return max( (int) $limit, 12000 );
+} );
+
+/* 3.0.145: smaller WebP and AVIF copies; the default of 82 is more than a photograph at card size needs. */
+add_filter( 'wp_editor_set_quality', static function ( $quality, $mime ) {
+	return in_array( $mime, array( 'image/webp', 'image/avif' ), true ) ? min( (int) $quality, 72 ) : $quality;
+}, 10, 2 );
+
+/*
+ * 3.0.145: long browser caching for files that never change under the same
+ * name (images, fonts, stylesheets and scripts carry a version or a hash in
+ * the address). PageSpeed reported a 4-hour lifetime on every file, which on
+ * this site is what Cloudflare adds when the server sends none. The rules go
+ * into the WordPress block of .htaccess, written whenever permalinks are
+ * saved, and only where the server reads .htaccess.
+ */
+add_filter( 'mod_rewrite_rules', static function ( $rules ) {
+	if ( false !== strpos( (string) $rules, 'BISMIKA cache' ) ) {
+		return $rules;
+	}
+	$block  = "# BEGIN BISMIKA cache\n";
+	$block .= "<IfModule mod_expires.c>\nExpiresActive On\n";
+	foreach ( array( 'image/avif', 'image/webp', 'image/jpeg', 'image/png', 'image/gif', 'image/svg+xml', 'image/x-icon', 'font/woff2', 'font/woff', 'application/font-woff2', 'text/css', 'application/javascript', 'text/javascript' ) as $type ) {
+		$block .= 'ExpiresByType ' . $type . " \"access plus 1 year\"\n";
+	}
+	$block .= "</IfModule>\n";
+	$block .= "<IfModule mod_headers.c>\n<FilesMatch \"\\.(avif|webp|jpe?g|png|gif|svg|ico|woff2?)$\">\nHeader set Cache-Control \"public, max-age=31536000, immutable\"\n</FilesMatch>\n<FilesMatch \"\\.(css|js)$\">\nHeader set Cache-Control \"public, max-age=31536000\"\n</FilesMatch>\n</IfModule>\n";
+	$block .= "# END BISMIKA cache\n";
+	return $block . $rules;
+} );
