@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.141] - Comment-page addresses of renamed articles redirect - 2026-12-01
+
+### Fixed
+
+- `inc/redirects.php`: the redirect for each earlier slug gains a regex source, `^<old-slug>/comment-page-[0-9]+$`, so "/did-mustafa-kemal-ataturk-hate-islam/comment-page-1" (now `/mustafa-kemal-ataturk/`), "/a-vision-of-the-future-without-islam/comment-page-1", "/islam-on-freedom-of-religion-and-apostasy/comment-page-1", "/on-revising-bigotry-khaled-abou-el-fadl/comment-page-1" and "/nabeel-qureshi-the-truth-behind-an-ex-muslim-martyr/comment-page-1" reach the renamed article in one step. A general rule `comments:pages` sends any "/slug/comment-page-N" to "/slug/". Both are written into Rank Math by the `redirects` step (existing rules are updated in place). Site Setup version 107.
+
+---
+
 ## [3.0.140] - Gregory and Tuckett quoted through a review - 2026-11-30
 
 ### Changed

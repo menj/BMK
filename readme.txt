@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.140
+Stable tag: 3.0.141
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.141 =
+An earlier address with "/comment-page-1" now redirects to the article. Site Setup version 107.
 
 = 3.0.140 =
 Gregory and Tuckett are quoted through Dan Batovici's review in "How the New Testament Became Scripture". Site Setup version 106.
@@ -593,6 +596,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.141 =
+* Fixed: "/did-mustafa-kemal-ataturk-hate-islam/comment-page-1" and the same address of four other renamed articles ended in a 404. Each earlier address now redirects with its comment pages, held by Rank Math, and any other "/slug/comment-page-N" goes to its article.
 
 = 3.0.140 =
 * Changed: "How the New Testament Became Scripture" quotes Dan Batovici's review of Gregory and Tuckett's *The Reception of the New Testament in the Apostolic Fathers* on the method for deciding that an Apostolic Father used a New Testament writing.
