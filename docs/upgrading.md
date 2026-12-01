@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.152
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 114 replaces the earlier section on David Wood's talk, where a site has it, with the corrected one. Clear any page cache.
+
 ## Upgrading to 3.0.151
 
 Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step: a site that has already run version 113 has the earlier wording of the new section; delete that section's marker paragraph and re-run Site Setup, or ask for a link-wording patch.

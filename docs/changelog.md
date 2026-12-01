@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.152] - 3.0.151's section reaches sites that ran 3.0.150 - 2026-12-01
+
+### Fixed
+
+- A section is added once, by its marker, so a site at Site Setup version 113 kept the 3.0.150 wording of "The twelve “problems” of “The Quran’s Biggest Blunder”" and never received 3.0.151's changes (Jalalayn read and quoted). `Bismika_Setup::article_fixes()` now honours `supersedes` on an insert: when the old marker comment is present and the new marker is not, the old section (from its marker comment to the next heading after its own) is removed and the new one added in its place. The section's marker is now `bm:wood-dq-talk-2` and it supersedes `bm:wood-dq-talk`. Fresh installs and sites that never ran 113 get the new section directly. Site Setup version 114 (`article_fixes`, `salutations`).
+
+---
+
 ## [3.0.151] - Jalalayn checked and quoted - 2026-12-01
 
 ### Changed
