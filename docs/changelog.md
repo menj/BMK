@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.155] - The five sections checked against the book - 2026-12-01
+
+### Fixed
+
+- With the book's text (the epub supplied), the entries added in 3.0.153 were checked line by line. Confirmed word for word: Shenk and Dueck's lament and "collusion of religion and the sword" (ch. 10); Woodberry's definition of proselytism, the guideline on the legal right to exist, the guideline on comparing ideals with ideals, and 1 Peter 3:15 (ch. 14); Omar's account of Franklin Graham ("a very evil and wicked religion"), Don Richardson (*Secrets of the Koran*), the 30,000 Arabic Bibles of the 1991 Gulf War, the Time report of April 2003 (the International Mission Board and Samaritan's Purse on the Jordanian border, "aid evangelism"), and Abdul Rahman (converted in 1990 as a medical assistant for a Christian aid group in Peshawar; arrested February 2006) (ch. 15). The authors' titles agree with the contributors' notes.
+- Corrected: Woodberry writes that he has "felt free to adopt and adapt materials" from the reports of two consultations (Chambésy 1976; Hartford 15 October 1999), so the guidelines are described as adapted from them, in "Wood Chopped Down" and in "A Vision of the Future Without Islam". In the note on 1 Peter 3:15 the words "ESV" are removed, since Woodberry's wording is not that translation. Site Setup version 117.
+
+---
+
 ## [3.0.154] - The Wood Chopped Down update checked against its source - 2026-12-01
 
 ### Fixed
