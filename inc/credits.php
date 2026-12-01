@@ -40,6 +40,14 @@ function bismika_is_credit_line( $inner ) {
 	return false;
 }
 
+/** The writers named in the Writer field of the article being drawn, lower case. */
+function bismika_credit_names() {
+	$meta = defined( 'BISMIKA_AUTHOR_META' ) ? (string) get_post_meta( (int) get_the_ID(), BISMIKA_AUTHOR_META, true ) : '';
+	return array_filter( array_map( static function ( $n ) {
+		return strtolower( trim( $n ) );
+	}, explode( ',', str_replace( array( ' & ', ' and ' ), ', ', $meta ) ) ) );
+}
+
 /**
  * Gather the credit lines at the head of the article into one block.
  *
@@ -58,6 +66,13 @@ function bismika_credit_block( $html ) {
 		}
 		if ( '' === $m[2][0] && ! bismika_is_credit_line( $inner ) ) {
 			break;
+		}
+		$author = function_exists( 'bismika_credit_names' ) ? bismika_credit_names() : array();
+		$plain  = strtolower( trim( preg_replace( '#\s+#', ' ', str_replace( array( ' & ', ' and ' ), ', ', html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES, 'UTF-8' ) ) ) ) );
+		$names  = array_filter( array_map( 'trim', explode( ',', $plain ) ) );
+		if ( $author && $names && ! array_diff( $names, $author ) ) {
+			$pos = $m[0][1] + strlen( $m[0][0] );
+			continue; /* The name is in the Writer field and shows in the byline. */
 		}
 		$lines[] = '<p class="bismika-credit__line">' . trim( $inner ) . '</p>';
 		$pos     = $m[0][1] + strlen( $m[0][0] );

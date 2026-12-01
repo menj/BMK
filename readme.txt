@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.162 =
-Notes numbered by hand become real footnotes, and a credit line at the top of an article no longer takes the drop cap. No Site Setup change: version 121.
+Notes numbered by hand become real footnotes, and a credit line at the top of an article no longer takes the drop cap. Site Setup version 122.
 
 = 3.0.161 =
 Marianna Klar's review of the Alexander thesis is cited on the David Wood index and in the Dhul-Qarnayn article. Site Setup version 121.

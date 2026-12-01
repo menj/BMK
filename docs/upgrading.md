@@ -10,7 +10,7 @@ version changes.
 
 ## Upgrading to 3.0.162
 
-Upload as before (folder named `BMK`). No Site Setup change: version 121. Clear any page cache.
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 122 puts the authors of 59 reprinted and signed articles in the Writer field. Clear any page cache.
 
 ## Upgrading to 3.0.161
 

@@ -14,6 +14,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `inc/credits.php`: the credit and byline lines at the head of an article ("Chapter 10 of ... Compiled by ...", "Review taken from ...", an author's name in bold, a `div.author`) are gathered into one block under the title, small, with a gold rule (`.bismika-credit`, `single.css`); 89 articles.
 - `inc/headings.php`: one heading order. The first heading in an article is an h2, then h3, then h4, with no level skipped; 69 articles opened at h3 or jumped levels (h3 to h5; h5 and h6 used for sections, as in "Wood Chopped Down"). Headings in quotations, figures, boxes, lists and tables are left alone. Re-levelled when the page is drawn.
 - `inc/footnotes/notes-unify.php`: the notes list headed "Notes & References" is recognised (two articles).
+- `inc/footnotes/hand-notes.php`: notes in small `<ul>` blocks after the quotations are made footnotes ("Jihad" by Arnold, 3 notes); a reprinted book's page numbers ("[446]" in bold between rules) become a small margin mark.
+- `inc/data/writers.json`: the authors of 59 reprinted and signed articles are named in the Writer field (Site Setup `writers`, version 122), and a line that repeats the Writer is left out of the credit block. Existing values are kept.
+- `.claude/tools/article_standard.py` and `docs/article-standard.md`: the standard for the site's own articles, and a script that measures it.
 - `inc/footnotes/hand-notes.php`: a "}}" with no "{{" before it is dropped ("Musiun, expanding").
 - `inc/blocks.php`: the drop cap passes over a credit or byline line at the top. Nine articles had the large letter on the credit line (Ahruf, Review of Burton, Qadi Iyad on Zayd and Zaynab, Taken from Sharif, Adapted from Shabbir Ally, Jeffery materials, de Blois on Luxenberg, Gospel Fictions, the tape lecture).
 

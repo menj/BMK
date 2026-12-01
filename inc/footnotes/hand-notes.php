@@ -155,9 +155,55 @@ function bismika_stray_note_closers( $html ) {
 	return implode( '', $parts );
 }
 
+/**
+ * Notes set in small <ul> blocks after the quotations ("[1] i.e., throughout
+ * the book ..."), with "[1]" in the text and numbering that starts again
+ * (Arnold, "Jihad"). Each "[n]" in the text takes the next note, in order,
+ * when the counts are equal; the blocks are removed.
+ *
+ * @param string $html Article HTML.
+ * @return string
+ */
+function bismika_ul_notes( $html ) {
+	if ( false !== strpos( $html, '<footnote' ) || false !== strpos( $html, '{{' ) || ! preg_match_all( '#<ul>\s*(?:<p[^>]*>\s*)?(\[\d{1,2}\].*?)</ul>#is', $html, $blocks ) ) {
+		return $html;
+	}
+	$notes = array();
+	foreach ( $blocks[1] as $inner ) {
+		$inner = preg_replace( '#</?p\b[^>]*>#i', "\n", $inner );
+		$parts = preg_split( '#(?:^|\n|<br\s*/?>)\s*\[\d{1,2}\]\s*#', $inner );
+		foreach ( $parts as $part ) {
+			$part = trim( preg_replace( '#\s*(?:<br\s*/?>|\n)+\s*#', ' ', $part ) );
+			if ( '' !== $part ) {
+				$notes[] = $part;
+			}
+		}
+	}
+	$without = preg_replace( '#<ul>\s*(?:<p[^>]*>\s*)?\[\d{1,2}\].*?</ul>(?:\s*</p>)?#is', "\x01", $html );
+	if ( ! $notes || ! preg_match_all( '#\[(\d{1,2})\]#', $without, $marks ) || count( $marks[0] ) !== count( $notes ) ) {
+		return $html;
+	}
+	$k       = 0;
+	$without = preg_replace_callback( '#\[(\d{1,2})\]#', static function () use ( &$k, $notes ) {
+		return '<footnote>' . $notes[ $k++ ] . '</footnote>';
+	}, $without );
+	return preg_replace( '#\s*\x01\s*#', "\n", $without );
+}
+
+/**
+ * The page numbers of a reprinted book, set as a rule and a bold "[446]" in
+ * the middle of the running text, become a small marginal page mark.
+ *
+ * @param string $html Article HTML.
+ * @return string
+ */
+function bismika_page_marks( $html ) {
+	return preg_replace( '#(?:<hr\s*/?>\s*)?<p>\s*<strong>\s*\[(\d{2,4})\]\s*</strong>\s*</p>#i', '<p class="bismika-pagemark" aria-label="Page $1"><span>$1</span></p>', $html );
+}
+
 add_filter( 'the_content', static function ( $html ) {
 	if ( ! is_singular( 'post' ) || is_feed() || ! bismika_fn_on() ) {
 		return $html;
 	}
-	return bismika_handnotes_convert( bismika_stray_note_closers( $html ) );
+	return bismika_handnotes_convert( bismika_ul_notes( bismika_page_marks( bismika_stray_note_closers( $html ) ) ) );
 }, 11 );

@@ -100,6 +100,17 @@
 }
 .bismika-prose .bismika-credit__line { margin: .15em 0; }
 .bismika-prose .bismika-credit__line strong { color: var(--bm-ink); font-weight: 600; }
+/* A reprinted book's page numbers, set as a small mark in the margin of the running text (3.0.162). */
+.bismika-prose p.bismika-pagemark {
+	margin: 0 0 .4em;
+	text-align: right;
+	font-size: .72em;
+	line-height: 1;
+	letter-spacing: .06em;
+	color: var(--bm-ink-soft, color-mix(in srgb, var(--bm-ink) 60%, transparent));
+}
+.bismika-prose p.bismika-pagemark span { padding: 0 .5em; border-top: 1px solid currentColor; }
+.bismika-prose p.bismika-pagemark span::before { content: "p. "; }
 /* The drop cap goes on the paragraph inc/blocks.php marks: the article's first real paragraph, never a note. */
 .bismika-prose p.bismika-dropcap::first-letter {
 	float: left;
