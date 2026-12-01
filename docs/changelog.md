@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.165] - Wood Chopped Down checked and updated - 2026-12-01
+
+### Changed
+
+- The article was assembled as it reads after Site Setup and read through. `link-wording.json` (12 entries, slug `wood-chopped-down`): the introduction now matches the new answers ("Each claim is set out below with its verdict, a detailed answer and a link to the full discussion"); the lines that narrated the writer ("we are not interested in reinventing the wheel", "We will not make secret of the fact", "We also demand evidence") are reworded to statements about Wood and the claims.
+
+### Fixed
+
+- "Martin Ling" to "Martin Lings"; "Zwemmer" to "Zwemer"; "ever-intolerent" and "fanatical intolerence"; "Wood continue to persist". Site Setup version 125 runs `link_wording`.
+
+---
+
 ## [3.0.164] - Cousin marriage: the health section in context - 2026-12-01
 
 ### Changed
