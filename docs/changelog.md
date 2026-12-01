@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.151] - Jalalayn checked and quoted - 2026-12-01
+
+### Changed
+
+- `inc/data/article-fixes.json`, insert `bm:wood-dq-talk`: the *Tafsīr al-Jalālayn* is read, not taken from Wood. On 18:83 it reads ذي القرنين اسمه الإسكندر ولم يكن نبيا ("whose name was Alexander; he was not a prophet"); on 18:90 it says the people of the east are the Zanj, "their land does not bear building" and "they have burrows in which they vanish at sunrise". Both are now quoted and cited. A site that ran Site Setup version 113 before this release keeps the earlier wording of that section (the insert is made once, by its marker). No Site Setup step.
+
+---
+
 ## [3.0.150] - The twelve problems of "The Quran's Biggest Blunder" - 2026-12-01
 
 ### Added
