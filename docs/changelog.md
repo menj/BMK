@@ -15,6 +15,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- The David Wood page carries the fundraiser facts (created 19 April 2023, goal $20,000, $214,702 raised in the 2024 capture) and the full screenshot with only the child's face and two donors' names covered. Originals and the evidence note are in `docs/evidence/` (see `docs/evidence/david-wood.md`).
 - Rank Math redirects `/david-wood/` and `/polemical-rebuttals/david-wood/` to the index (`inc/redirects.php`).
 - Site Setup version 118 runs `slugs` and `redirects` on sites upgrading from 117.
 
