@@ -97,7 +97,7 @@ if ( $guide ) :
 <div class="wp-block-group bismika-editor">
 <!-- wp:group {"className":"bismika-editor__id","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group bismika-editor__id">
-<!-- wp:image {"sizeSlug":"full","className":"bismika-editor__photo is-style-rounded"} --><figure class="wp-block-image size-full bismika-editor__photo is-style-rounded"><img src="<?php echo esc_url( $portrait ); ?>" alt="<?php echo esc_attr( bismika_opt( 'bismika_editor_name' ) ); ?>"/></figure><!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full","className":"bismika-editor__photo is-style-rounded"} --><figure class="wp-block-image size-full bismika-editor__photo is-style-rounded"><img src="<?php echo esc_url( $portrait ); ?>" width="64" height="64" loading="lazy" decoding="async" alt="<?php echo esc_attr( bismika_opt( 'bismika_editor_name' ) ); ?>"/></figure><!-- /wp:image -->
 <!-- wp:group {"className":"bismika-editor__who","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-editor__who"><!-- wp:paragraph {"className":"bismika-kicker"} --><p class="bismika-kicker"><?php esc_html_e( 'From the Managing Editor', 'bismika' ); ?></p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bismika-editor__name"} --><p class="bismika-editor__name"><?php echo esc_html( bismika_opt( 'bismika_editor_name' ) ); ?></p><!-- /wp:paragraph --></div>

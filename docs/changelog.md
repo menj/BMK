@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.147] - GTmetrix image and animation fixes - 2026-12-01
+
+### Fixed
+
+GTmetrix, 30 November 2026 (Chrome 154, Lighthouse 12.6.1; theme 3.0.140): Performance 51%, Structure 96%, LCP 1.9 s, TBT 513 ms, CLS 0.18. Most findings were met by 3.0.145 and 3.0.146; these remained.
+
+- **Defer offscreen images and Properly size images:** `assets/images/logo-circle-white-128.webp` (new, 7.6 KiB) replaces the 300-pixel file in the footer and the search overlay, both shown at 64 and 52 pixels, with `loading="lazy"`, `decoding="async"` and their size attributes (`BISMIKA_LOGO_CIRCLE_URL`). The editor portrait in "New Here? Start Here" is lazy with its 64-pixel size. The header logo carries `srcset`: `logo-header-133.avif` (6.6 KiB, new) at 1x, `logo-header-266.avif` at 2x.
+- **Avoid non-composited animations:** `.bismika-consent__btn` no longer transitions `border-color`.
+- No Site Setup step.
+- Not changed: server response (956 ms), the DOM size (1,557 elements), Google's scripts and the fonts that Google's consent dialog loads from fonts.gstatic.com.
+
+---
+
 ## [3.0.146] - Ad scripts load on the first interaction - 2026-12-01
 
 ### Changed

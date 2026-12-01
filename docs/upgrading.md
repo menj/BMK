@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.147
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
 ## Upgrading to 3.0.146
 
 Upload as before (folder named `BMK`) and clear any page cache (a cached page keeps the old script tags). No Site Setup step. Check an article and the home page with an ad slot: the ads appear after the first scroll.

@@ -19,12 +19,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.146' );
+define( 'BISMIKA_VERSION', '3.0.147' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
 define( 'BISMIKA_LOGO_URL', BISMIKA_URI . '/assets/images/logo-header.avif' );
-define( 'BISMIKA_LOGO_CIRCLE_URL', BISMIKA_URI . '/assets/images/logo-circle-white.webp' );
+define( 'BISMIKA_LOGO_CIRCLE_URL', BISMIKA_URI . '/assets/images/logo-circle-white-128.webp' );
 define( 'BISMIKA_LOGO_NAVY_URL', BISMIKA_URI . '/assets/images/logo-circle-navy.webp' );
 define( 'BISMIKA_HEADER_BG', BISMIKA_URI . '/assets/images/bg-site.avif' );
 define( 'BISMIKA_PLACEHOLDER', BISMIKA_URI . '/assets/images/placeholder.svg' );
