@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.142
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 108 adds one quotation to "How the New Testament Became Scripture". Clear any page cache.
+
 ## Upgrading to 3.0.141
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 107 writes the new redirects into Rank Math. Clear any page cache.
