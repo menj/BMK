@@ -662,6 +662,9 @@ See docs/changelog.md for the full version history.
 
 = 3.0.162 =
 * Fixed: the Ahruf and Qira'aat chapters (Yasir Qadhi) and any article built like them: plain numbered paragraphs at the foot, with the same figures typed into the text, now show as the theme's footnotes. A hand-typed number placed before a note (three places in "New Testament Versions") is dropped.
+* Fixed: credit and byline lines at the head of an article are gathered into one styled block under the title (89 articles).
+* Fixed: headings keep one order in every article: h2, then h3, then h4, no level skipped (69 articles).
+* Fixed: the notes list headed "Notes & References" is recognised; a stray "}}" is dropped.
 * Fixed: a credit or byline line at the top ("Chapter 10 of ... Compiled by ...", "Review taken from ...", "Translated by ...", "Taken from ...", a line of bold and italic runs) no longer takes the drop cap; nine articles had it on the credit line.
 
 = 3.0.161 =

@@ -11,6 +11,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - `inc/footnotes/hand-notes.php`: articles whose notes are plain numbered paragraphs at the foot, with the figures typed into the text, now get the theme's footnotes: "The Ahruf of the Qur'aan" (33 notes) and "The Qira'aat of the Qur'an" (51). A typed superscript number placed before a note is dropped ("New Testament Versions", three places). The stored articles are not changed; the conversion runs when the page is drawn.
+- `inc/credits.php`: the credit and byline lines at the head of an article ("Chapter 10 of ... Compiled by ...", "Review taken from ...", an author's name in bold, a `div.author`) are gathered into one block under the title, small, with a gold rule (`.bismika-credit`, `single.css`); 89 articles.
+- `inc/headings.php`: one heading order. The first heading in an article is an h2, then h3, then h4, with no level skipped; 69 articles opened at h3 or jumped levels (h3 to h5; h5 and h6 used for sections, as in "Wood Chopped Down"). Headings in quotations, figures, boxes, lists and tables are left alone. Re-levelled when the page is drawn.
+- `inc/footnotes/notes-unify.php`: the notes list headed "Notes & References" is recognised (two articles).
+- `inc/footnotes/hand-notes.php`: a "}}" with no "{{" before it is dropped ("Musiun, expanding").
 - `inc/blocks.php`: the drop cap passes over a credit or byline line at the top. Nine articles had the large letter on the credit line (Ahruf, Review of Burton, Qadi Iyad on Zayd and Zaynab, Taken from Sharif, Adapted from Shabbir Ally, Jeffery materials, de Blois on Luxenberg, Gospel Fictions, the tape lecture).
 
 ---

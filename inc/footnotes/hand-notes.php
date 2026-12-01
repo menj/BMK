@@ -122,9 +122,42 @@ function bismika_handnotes_convert( $html ) {
 	return rtrim( $body ) . ( '' !== trim( strip_tags( $tail ) ) ? "\n" . ltrim( preg_replace( '#^(?:\s*<p>\s*</p>)*#i', '', $tail ) ) : '' );
 }
 
+/**
+ * A "}}" with no "{{" before it (a note closed twice by the writer) shows on
+ * the page as two stray braces. It is dropped; text inside tags, comments and
+ * code is left alone.
+ *
+ * @param string $html Article HTML.
+ * @return string
+ */
+function bismika_stray_note_closers( $html ) {
+	if ( false === strpos( $html, '}}' ) || false === strpos( $html, '{{' ) ) {
+		return $html;
+	}
+	$parts = preg_split( '#(<!--.*?-->|<(?:script|style|pre|code)\b.*?</(?:script|style|pre|code)>|<[^>]+>)#s', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$depth = 0;
+	foreach ( $parts as $k => $p ) {
+		if ( '' === $p || '<' === $p[0] ) {
+			continue;
+		}
+		$parts[ $k ] = preg_replace_callback( '#\{\{|\}\}#', static function ( $x ) use ( &$depth ) {
+			if ( '{{' === $x[0] ) {
+				$depth++;
+				return $x[0];
+			}
+			if ( $depth > 0 ) {
+				$depth--;
+				return $x[0];
+			}
+			return '';
+		}, $p );
+	}
+	return implode( '', $parts );
+}
+
 add_filter( 'the_content', static function ( $html ) {
 	if ( ! is_singular( 'post' ) || is_feed() || ! bismika_fn_on() ) {
 		return $html;
 	}
-	return bismika_handnotes_convert( $html );
+	return bismika_handnotes_convert( bismika_stray_note_closers( $html ) );
 }, 11 );

@@ -726,10 +726,8 @@ function bismika_dropcap( $html ) {
 		$note = preg_match( '#^(?:N\.?\s?B\.?\b|Note\b|Editor|Update\b|\[|\()#i', $text )
 			|| ( preg_match( '#^<(em|i|strong|b)\b[^>]*>.*</\1>[\s.,;:]*$#is', $inner ) && '' === trim( wp_strip_all_tags( preg_replace( '#<(em|i|strong|b)\b[^>]*>.*?</\1>#is', '', $inner ) ), " \t\n\r\0\x0B.,;:" ) )
 			|| false !== strpos( (string) $m[1][ $i ][0], 'bismika-further-line' ); // 3.0.2: a "Further reading" line added by Site Setup.
-		/* 3.0.162: a credit or byline line at the top (Chapter 10 of ..., Compiled by ..., Review taken from ..., or a line made wholly of bold and italic runs) is no prose either. */
-		$credit = preg_match( '#^(?:Review taken from|Chapter\s+\d+\s+of\b|Compiled by|Translated by|Adapted from|Edited by|Taken from|Excerpts?\s+from|Written by|Source:|Originally\s+(?:published|appeared)|Courtesy of|By\s+[A-Z]|Author.s note\b|The following (?:extract|is a (?:video )?lecture))#u', $text )
-			|| ( preg_match( '#\b(?:Compiled|Edited|Translated) by\b#u', $text ) && str_word_count( $text ) < 40 )
-			|| ( preg_match( '#^<(em|i|strong|b)\b#i', $inner ) && '' === trim( wp_strip_all_tags( preg_replace( '#<(em|i|strong|b)\b[^>]*>.*?</\1>#is', '', $inner ) ), " \t\n\r\0\x0B.,;:\xc2\xa0" ) );
+		/* 3.0.162: a credit or byline line at the top is no prose (inc/credits.php). */
+		$credit = function_exists( 'bismika_is_credit_line' ) && bismika_is_credit_line( $inner );
 		if ( $note || $credit ) {
 			continue;
 		}

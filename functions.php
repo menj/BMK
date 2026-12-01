@@ -84,6 +84,8 @@ require BISMIKA_DIR . '/inc/further-reading.php';         // One Further reading
 require BISMIKA_DIR . '/inc/footnotes/footnotes.php';       // Footnotes, from Theme Options, Footnotes (3.0.1).
 require BISMIKA_DIR . '/inc/footnotes/notes-unify.php';    // Every article's notes in one form (3.0.40).
 require BISMIKA_DIR . '/inc/footnotes/hand-notes.php';     // Notes numbered by hand become notes (3.0.162).
+require BISMIKA_DIR . '/inc/headings.php';                  // One heading order in every article (3.0.162).
+require BISMIKA_DIR . '/inc/credits.php';                   // Credit and byline lines in one block (3.0.162).
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
 require BISMIKA_DIR . '/inc/series/series.php';             // Response indexes: one page per argument or critic (3.0.1).
 require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
