@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.162] - Hand-numbered notes and credit lines - 2026-12-01
+
+### Fixed
+
+- `inc/footnotes/hand-notes.php`: articles whose notes are plain numbered paragraphs at the foot, with the figures typed into the text, now get the theme's footnotes: "The Ahruf of the Qur'aan" (33 notes) and "The Qira'aat of the Qur'an" (51). A typed superscript number placed before a note is dropped ("New Testament Versions", three places). The stored articles are not changed; the conversion runs when the page is drawn.
+- `inc/credits.php`: the credit and byline lines at the head of an article ("Chapter 10 of ... Compiled by ...", "Review taken from ...", an author's name in bold, a `div.author`) are gathered into one block under the title, small, with a gold rule (`.bismika-credit`, `single.css`); 89 articles.
+- `inc/headings.php`: one heading order. The first heading in an article is an h2, then h3, then h4, with no level skipped; 69 articles opened at h3 or jumped levels (h3 to h5; h5 and h6 used for sections, as in "Wood Chopped Down"). Headings in quotations, figures, boxes, lists and tables are left alone. Re-levelled when the page is drawn.
+- `inc/footnotes/notes-unify.php`: the notes list headed "Notes & References" is recognised (two articles).
+- `inc/footnotes/hand-notes.php`: notes in small `<ul>` blocks after the quotations are made footnotes ("Jihad" by Arnold, 3 notes); a reprinted book's page numbers ("[446]" in bold between rules) become a small margin mark.
+- "Cousin Marriage in Islam and the Bible" (`article-fixes.json`, marker `bm:cousin-research`, three new sections and eight footnotes): Ibn Kathir on Qur'an 33:50 (his comparison with the Jewish and Christian rules), the Talmud (Yebamoth 62b) on marriage to a sister's daughter, Fourth Lateran Council canon 50, Goody and Brundage on the Church's prohibited degrees, Darwin and Emma Wedgwood, and three studies: Bittles and Black (PNAS 2010), Hamamy and others (Genetics in Medicine 2011), Tadmouri and others (Reproductive Health 2009). Every quotation was read in its source; Site Setup version 122 runs `article_fixes`.
+- `inc/data/writers.json`: the authors of 59 reprinted and signed articles are named in the Writer field (Site Setup `writers`, version 122), and a line that repeats the Writer is left out of the credit block. Existing values are kept.
+- `.claude/tools/article_standard.py` and `docs/article-standard.md`: the standard for the site's own articles, and a script that measures it.
+- `inc/footnotes/hand-notes.php`: a "}}" with no "{{" before it is dropped ("Musiun, expanding").
+- `inc/blocks.php`: the drop cap passes over a credit or byline line at the top. Nine articles had the large letter on the credit line (Ahruf, Review of Burton, Qadi Iyad on Zayd and Zaynab, Taken from Sharif, Adapted from Shabbir Ally, Jeffery materials, de Blois on Luxenberg, Gospel Fictions, the tape lecture).
+
+---
+
 ## [3.0.161] - Klar on the Alexander thesis - 2026-12-01
 
 ### Added

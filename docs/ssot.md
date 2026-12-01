@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.161. This file records how the theme is built and the decisions
+Version 3.0.162. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1119,6 +1119,10 @@ writer's Person. Editor panel, classic meta box, list column.
 (markers configurable) and `<footnote>note</footnote>` become numbered
 links and a Notes list before Further reading; `{{ref:N}}`,
 `<!--startnum=N-->`, per-article `footnote_style`.
+
+**Notes numbered by hand** (`inc/footnotes/hand-notes.php`, 3.0.162). A run of five or more plain numbered paragraphs at the foot of an article ("382 as-Suyootee, vol. 1, p. 45.") whose numbers are typed into the text becomes `<footnote>` notes (the Ahruf and Qira'aat chapters, 33 and 51 notes). Nothing changes unless every number is found in order (up to three the source never printed are joined to the note before), and the line "Notes and References" that headed the list goes with it. A typed superscript number right before a `<footnote>` is dropped (three in "New Testament Versions"). Priority 11.
+
+**Headings** (`inc/headings.php`, 3.0.162). The title is the h1; in the article the first heading is an h2, then h3 and h4, none skipped, never deeper than h4. Archive articles that opened at h3 or jumped levels are re-levelled as the page is drawn; headings inside quotations, figures, boxes, lists and tables are left alone. **Credit lines** (`inc/credits.php`): the lines at the head of a reprinted article (author, "Compiled by", "Review taken from", "Chapter N of") become one `.bismika-credit` block; the drop cap passes over it.
 
 **One form of notes** (`inc/footnotes/notes-unify.php`, 3.0.40). The
 Footnotes block (`render_block_core/footnotes`) and the older articles'

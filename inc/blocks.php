@@ -726,7 +726,9 @@ function bismika_dropcap( $html ) {
 		$note = preg_match( '#^(?:N\.?\s?B\.?\b|Note\b|Editor|Update\b|\[|\()#i', $text )
 			|| ( preg_match( '#^<(em|i|strong|b)\b[^>]*>.*</\1>[\s.,;:]*$#is', $inner ) && '' === trim( wp_strip_all_tags( preg_replace( '#<(em|i|strong|b)\b[^>]*>.*?</\1>#is', '', $inner ) ), " \t\n\r\0\x0B.,;:" ) )
 			|| false !== strpos( (string) $m[1][ $i ][0], 'bismika-further-line' ); // 3.0.2: a "Further reading" line added by Site Setup.
-		if ( $note ) {
+		/* 3.0.162: a credit or byline line at the top is no prose (inc/credits.php). */
+		$credit = function_exists( 'bismika_is_credit_line' ) && bismika_is_credit_line( $inner );
+		if ( $note || $credit ) {
 			continue;
 		}
 		$prose = true;

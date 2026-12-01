@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.161' );
+define( 'BISMIKA_VERSION', '3.0.162' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -83,6 +83,9 @@ require BISMIKA_DIR . '/inc/abstract/abstract.php';         // Abstract box (3.0
 require BISMIKA_DIR . '/inc/further-reading.php';         // One Further reading list, no announced lines (3.0.49).
 require BISMIKA_DIR . '/inc/footnotes/footnotes.php';       // Footnotes, from Theme Options, Footnotes (3.0.1).
 require BISMIKA_DIR . '/inc/footnotes/notes-unify.php';    // Every article's notes in one form (3.0.40).
+require BISMIKA_DIR . '/inc/footnotes/hand-notes.php';     // Notes numbered by hand become notes (3.0.162).
+require BISMIKA_DIR . '/inc/headings.php';                  // One heading order in every article (3.0.162).
+require BISMIKA_DIR . '/inc/credits.php';                   // Credit and byline lines in one block (3.0.162).
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
 require BISMIKA_DIR . '/inc/series/series.php';             // Response indexes: one page per argument or critic (3.0.1).
 require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
