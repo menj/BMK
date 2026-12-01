@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.156] - David Wood index - 2026-12-01
+
+### Changed
+
+- `inc/data/series-preambles/david-wood.html` holds the answer to David Wood (introductions of 2005 and 2023 and seven claims with their answers), shown on `/responses/david-wood/`.
+- The article "Wood Chopped Down" takes the slug `wood-chopped-down` (`slugs.json` chain); `missionary-belligerence` redirects.
+
+### Added
+
+- Rank Math redirects `/david-wood/` and `/polemical-rebuttals/david-wood/` to the index (`inc/redirects.php`).
+- Site Setup version 118 runs `slugs` and `redirects` on sites upgrading from 117.
+
+---
+
 ## [3.0.155] - The five sections checked against the book - 2026-12-01
 
 ### Fixed

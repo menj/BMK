@@ -126,6 +126,12 @@ function bismika_redirect_rules() {
 		$add( 'pages:about', array( array( 'about', 'exact' ) ), bismika_redirect_path( get_permalink( $about ) ) );
 	}
 
+	/* The old David Wood rebuttal page now lives on the critic's index. */
+	$wood = get_page_by_path( 'responses/david-wood' );
+	if ( $wood && 'publish' === $wood->post_status ) {
+		$add( 'pages:david-wood', array( array( 'david-wood', 'exact' ), array( 'polemical-rebuttals/david-wood', 'exact' ) ), bismika_redirect_path( get_permalink( $wood ) ) );
+	}
+
 	/* Earlier slugs of each article. */
 	global $wpdb;
 	$old = $wpdb->get_results( "SELECT m.post_id, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_wp_old_slug' AND p.post_status = 'publish' AND p.post_type IN ('post','page','bismika_video')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
