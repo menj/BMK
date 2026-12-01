@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.155
+Stable tag: 3.0.156
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.156 =
+The David Wood index carries the answer to his claims, and the Wood Chopped Down article moves to /wood-chopped-down/. Site Setup version 118.
 
 = 3.0.155 =
 The five new sections are checked against the book they cite. Site Setup version 117.
@@ -638,6 +641,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.156 =
+* Changed: the David Wood index (/responses/david-wood/) now opens with the seven-claim answer to him from the old rebuttal page, with the 2023 update.
+* Changed: the article at /missionary-belligerence/ takes the address /wood-chopped-down/; the old address redirects.
+* Added: Rank Math redirects from /david-wood/ and /polemical-rebuttals/david-wood/ to the index.
 
 = 3.0.155 =
 * Fixed: the five sections added in 3.0.153 were read against *Peace-Building by, between, and beyond Muslims and Evangelical Christians* (Lexington Books, 2009). Every quotation and figure agrees with the book. Woodberry's guidelines are described as he describes them, adapted from two Christian–Muslim consultations (Chambésy 1976, Hartford 1999), not drawn up by him with Muslim colleagues, and the note on 1 Peter 3:15 no longer calls his wording the ESV.
