@@ -10,7 +10,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- "Cousin Marriage in Islam and the Bible" (`article-fixes.json`, marker `bm:cousin-health`, five footnotes): the health findings of the cited studies with their qualifiers, as the authors state them. Bittles and Black (mortality in first-cousin progeny about 3.5 per cent higher, with the demographic, social and economic factors, the shift to morbidity, the expected decline); Tadmouri and others (recessive disorders; the contested links to fertility and fetal wastage; rates rising in Qatar, Yemen and the UAE; 25 to 30 per cent first-cousin marriages in Arab countries); Modell and Darr (Nature Reviews Genetics 2002: counselling and carrier testing, not discouragement); the Geneva workshop (2011); a practice resource of 2021 (Journal of Genetic Counseling). Quotations read in the abstracts.
+- "Cousin Marriage in Islam and the Bible" (`article-fixes.json`, marker `bm:cousin-health`, five footnotes): the health findings of the cited studies with their qualifiers, as the authors state them, set against what Wood's co-hosts did with the word "inbreeding". Bittles and Black (mortality in first-cousin progeny about 3.5 per cent higher, with the demographic, social and economic factors, the shift to morbidity, the expected decline); Tadmouri and others (recessive disorders; the contested links to fertility and fetal wastage; rates rising in Qatar, Yemen and the UAE; 25 to 30 per cent first-cousin marriages in Arab countries); Modell and Darr (Nature Reviews Genetics 2002: counselling and carrier testing, not discouragement); the Geneva workshop (2011); a practice resource of 2021 (Journal of Genetic Counseling). Quotations read in the abstracts.
 
 ---
 
