@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.155
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 117. Clear any page cache.
+
 ## Upgrading to 3.0.154
 
 Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 116. Clear any page cache.
