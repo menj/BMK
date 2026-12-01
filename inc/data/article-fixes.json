@@ -89,6 +89,42 @@
             "content": "Robin L. Bennett and others, “Genetic Counseling and Screening of Consanguineous Couples and Their Offspring: Practice Resource, Focused Revision”, <em>Journal of Genetic Counseling</em> 30, no. 5 (2021): 1354–1357, doi:<a href=\"https://doi.org/10.1002/jgc4.1477\" rel=\"noopener\">10.1002/jgc4.1477</a>."
          }
       ]
+   },
+   {
+      "before": "Ancestry is no argument",
+      "marker": "bm:cousin-health-2",
+      "supersedes": "bm:cousin-health",
+      "html": "<!-- bm:cousin-health-2 -->\n<!-- wp:heading {\"anchor\":\"what-the-research-says-about-health\"} -->\n<h2 class=\"wp-block-heading\" id=\"what-the-research-says-about-health\">What the research says about health</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The strongest recent evidence is the Born in Bradford cohort, which followed 13,776 babies. Of the 11,396 for whom questionnaires were returned, 386 (3 per cent) had a congenital anomaly. Eighteen per cent of the babies were the children of first-cousin unions, and consanguinity was associated with “a doubling of risk for congenital anomaly” (RR 2.19, 95% CI 1.67–2.85), a risk that “remains even after adjustment for deprivation”. The authors attribute 31 per cent of the anomalies in children of Pakistani origin to consanguinity.<sup data-fn=\"25cae9c8-b416-5489-a48d-1bd05e00fa90\" class=\"fn\"><a href=\"#25cae9c8-b416-5489-a48d-1bd05e00fa90\" id=\"25cae9c8-b416-5489-a48d-1bd05e00fa90-link\">0</a></sup></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The same study sets the figure in its context. Doubling a baseline of 3 per cent leaves the great majority of children unaffected. Mothers of white British origin older than 34 showed a similar relative risk (RR 1.83), and education to degree level was protective (RR 0.53) “irrespective of ethnic origin”.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Bittles and Black put mortality in first-cousin progeny at “approximately 3.5% higher than in nonconsanguineous offspring, although demographic, social, and economic factors can significantly influence the outcome”, and expect better health care to shift the burden “from infant and childhood mortality to extended morbidity”.<sup data-fn=\"8b61a0d7-3299-55f9-b036-9920e7f0bc15\" class=\"fn\"><a href=\"#8b61a0d7-3299-55f9-b036-9920e7f0bc15\" id=\"8b61a0d7-3299-55f9-b036-9920e7f0bc15-link\">0</a></sup> Tadmouri and colleagues name the main effect: “an increase in the rate of homozygotes for autosomal recessive genetic disorders”. The links to fertility and fetal wastage are, in their word, “controversial”.<sup data-fn=\"499019c4-b858-522a-9979-0375ee40d172\" class=\"fn\"><a href=\"#499019c4-b858-522a-9979-0375ee40d172\" id=\"499019c4-b858-522a-9979-0375ee40d172-link\">0</a></sup></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The medical response is counselling. The National Society of Genetic Counselors’ working group concluded that “beyond a thorough medical family history with follow-up of significant findings, no additional preconception screening is recommended for consanguineous couples”, who “should be offered similar genetic screening as suggested for any couple of their ethnic group”, with fetal ultrasound and serum-marker screening in pregnancy and newborn screening for hearing and treatable metabolic disorders.<sup data-fn=\"96cb9e28-a6f3-56f2-9c36-78a188e79099\" class=\"fn\"><a href=\"#96cb9e28-a6f3-56f2-9c36-78a188e79099\" id=\"96cb9e28-a6f3-56f2-9c36-78a188e79099-link\">0</a></sup> The Bradford authors ask for “sensitive advice about the risks” to couples in consanguineous unions.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Modell and Darr report the conclusion of several expert groups: discouraging the custom on medical grounds “is inconsistent with the ethical principles of genetic counselling, overlooks the social importance of consanguineous marriage and is ineffective”, and the groups recommend “risk information and carrier testing when feasible”.<sup data-fn=\"64e4b0eb-a286-5bc7-ab96-6e2201323cf1\" class=\"fn\"><a href=\"#64e4b0eb-a286-5bc7-ab96-6e2201323cf1\" id=\"64e4b0eb-a286-5bc7-ab96-6e2201323cf1-link\">0</a></sup> The Geneva workshop of 2010 weighs “the possible health risks to offspring” against “the social benefits of consanguineous marriages”, and a practice resource of 2021 states that “there are no evidence-based guidelines to inform genetic counseling for consanguineous couples and their offspring”.<sup data-fn=\"f243feff-ed6b-5714-8032-cada951bd282\" class=\"fn\"><a href=\"#f243feff-ed6b-5714-8032-cada951bd282\" id=\"f243feff-ed6b-5714-8032-cada951bd282-link\">0</a></sup><sup data-fn=\"ec6242fe-eed8-5034-9615-70e3ae1c3fa7\" class=\"fn\"><a href=\"#ec6242fe-eed8-5034-9615-70e3ae1c3fa7\" id=\"ec6242fe-eed8-5034-9615-70e3ae1c3fa7-link\">0</a></sup></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Wood’s co-hosts attached a medical word to a man’s argument. The papers attach counselling to a family history. They report anomalies, mortality and recessive disease, and the remark on the stream, that ancestry leaves a man unable to follow an argument, appears in none of their abstracts. It falls first on Wood’s own scripture, which commands cousin marriage for Jacob and for the daughters of Zelophehad.</p>\n<!-- /wp:paragraph -->\n\n",
+      "notes": [
+         {
+            "id": "25cae9c8-b416-5489-a48d-1bd05e00fa90",
+            "content": "Eamonn Sheridan, John Wright, Neil Small, Philip C. Corry, Sam Oddie, Christine Whibley, Emily S. Petherick and others, “Risk Factors for Congenital Anomaly in a Multiethnic Birth Cohort: An Analysis of the Born in Bradford Study”, <em>The Lancet</em> 382, no. 9901 (2013): 1350–1359, doi:<a href=\"https://doi.org/10.1016/S0140-6736(13)61132-0\" rel=\"noopener\">10.1016/S0140-6736(13)61132-0</a>. Recruitment ran from 2007 to 2011."
+         },
+         {
+            "id": "8b61a0d7-3299-55f9-b036-9920e7f0bc15",
+            "content": "Bittles and Black, “Consanguinity, Human Evolution, and Complex Diseases”, <em>Proceedings of the National Academy of Sciences</em> 107, supplement 1 (2010): 1779–1786, doi:<a href=\"https://doi.org/10.1073/pnas.0906079106\" rel=\"noopener\">10.1073/pnas.0906079106</a>."
+         },
+         {
+            "id": "499019c4-b858-522a-9979-0375ee40d172",
+            "content": "Tadmouri and others, “Consanguinity and Reproductive Health among Arabs”, <em>Reproductive Health</em> 6 (2009): article 17, doi:<a href=\"https://doi.org/10.1186/1742-4755-6-17\" rel=\"noopener\">10.1186/1742-4755-6-17</a>."
+         },
+         {
+            "id": "96cb9e28-a6f3-56f2-9c36-78a188e79099",
+            "content": "Robin L. Bennett, Arno G. Motulsky, Alan Bittles, Louanne Hudgins and others, “Genetic Counseling and Screening of Consanguineous Couples and Their Offspring: Recommendations of the National Society of Genetic Counselors”, <em>Journal of Genetic Counseling</em> 11, no. 2 (2002): 97–119, doi:<a href=\"https://doi.org/10.1023/A:1014593404915\" rel=\"noopener\">10.1023/A:1014593404915</a>."
+         },
+         {
+            "id": "64e4b0eb-a286-5bc7-ab96-6e2201323cf1",
+            "content": "Bernadette Modell and Alan Darr, “Science and Society: Genetic Counselling and Customary Consanguineous Marriage”, <em>Nature Reviews Genetics</em> 3, no. 3 (2002): 225–229, doi:<a href=\"https://doi.org/10.1038/nrg754\" rel=\"noopener\">10.1038/nrg754</a>."
+         },
+         {
+            "id": "f243feff-ed6b-5714-8032-cada951bd282",
+            "content": "Hamamy and others, “Consanguineous Marriages, Pearls and Perils: Geneva International Consanguinity Workshop Report”, <em>Genetics in Medicine</em> 13, no. 9 (2011): 841–847, doi:<a href=\"https://doi.org/10.1097/GIM.0b013e318217477f\" rel=\"noopener\">10.1097/GIM.0b013e318217477f</a>."
+         },
+         {
+            "id": "ec6242fe-eed8-5034-9615-70e3ae1c3fa7",
+            "content": "Robin L. Bennett and others, “Genetic Counseling and Screening of Consanguineous Couples and Their Offspring: Practice Resource, Focused Revision”, <em>Journal of Genetic Counseling</em> 30, no. 5 (2021): 1354–1357, doi:<a href=\"https://doi.org/10.1002/jgc4.1477\" rel=\"noopener\">10.1002/jgc4.1477</a>."
+         }
+      ]
    }
 ],
    "wood-chopped-down": [

@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.165
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 125 corrects "Wood Chopped Down". Clear any page cache.
+
+## Upgrading to 3.0.164
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 124 replaces the health section of "Cousin Marriage in Islam and the Bible". Clear any page cache.
+
 ## Upgrading to 3.0.163
 
 Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 123 adds the health section to "Cousin Marriage in Islam and the Bible". Clear any page cache.
