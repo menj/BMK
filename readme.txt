@@ -663,6 +663,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.163 =
+* Added: a section on the health findings in "Cousin Marriage in Islam and the Bible": Bittles and Black (mortality, 3.5 per cent, and its qualifiers), Tadmouri and others, Modell and Darr (genetic counselling), the Geneva workshop and a 2021 practice resource, with five more sources.
+
 = 3.0.162 =
 * Fixed: the Ahruf and Qira'aat chapters (Yasir Qadhi) and any article built like them: plain numbered paragraphs at the foot, with the same figures typed into the text, now show as the theme's footnotes. A hand-typed number placed before a note (three places in "New Testament Versions") is dropped.
 * Added: "Cousin Marriage in Islam and the Bible" gains three sections with eight sources: Ibn Kathir, the Talmud, the Fourth Lateran Council, Goody, Brundage, Darwin and three journal studies.
