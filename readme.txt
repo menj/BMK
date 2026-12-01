@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.157
+Stable tag: 3.0.158
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.158 =
+The David Wood index no longer repeats the 2005 review, which stays in Wood Chopped Down; the article links to the index. Site Setup version 119.
 
 = 3.0.157 =
 The three biographies cited on the David Wood index now carry publisher and year. Site Setup version 118.
@@ -644,6 +647,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.158 =
+* Changed: the David Wood index keeps the 2023 update, the 2026 claims and the seven answers, and links to the 2005 review; the 2005 introduction, conclusions and their notes are removed from it.
+* Added: Wood Chopped Down links to the David Wood response index at the top and the end, and gives the publisher and year of the three biographies it names.
 
 = 3.0.157 =
 * Changed: the biographies by Lings, Haykal and Mubarakpuri cited on the David Wood index carry their publisher and year.
