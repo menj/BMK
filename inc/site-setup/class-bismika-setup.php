@@ -2444,6 +2444,22 @@ class Bismika_Setup {
 			$inserts = $data['inserts'][ $slug ] ?? array();
 			$inserts = ( is_array( $inserts ) && isset( $inserts[0] ) ) ? $inserts : array( $inserts );
 			foreach ( $inserts as $ins ) {
+			/*
+			 * 3.0.152: an insert may replace an earlier version of itself: the
+			 * old section, from its marker comment to the next heading after
+			 * its own, is removed first, and the new one is added below.
+			 */
+			if ( is_array( $ins ) && ! empty( $ins['supersedes'] ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
+				$old = strpos( $content, '<!-- ' . $ins['supersedes'] . ' -->' );
+				if ( false !== $old ) {
+					$own = strpos( $content, '<!-- wp:heading', $old );
+					$end = false !== $own ? strpos( $content, '<!-- wp:heading', $own + 10 ) : false;
+					if ( false !== $end ) {
+						$content   = substr( $content, 0, $old ) . substr( $content, $end );
+						$changed[] = 'section replaced';
+					}
+				}
+			}
 			if ( is_array( $ins ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
 				/* 3.0.103: 'raw' places the insert straight before the last occurrence of 'before' (e.g. "[cite]"). */
 				if ( 'raw' === ( $ins['at'] ?? '' ) ) {
