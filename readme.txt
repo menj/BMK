@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.162
+Stable tag: 3.0.163
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.163 =
+"Cousin Marriage in Islam and the Bible" gives the health findings of the studies it cites, in full. Site Setup version 123.
 
 = 3.0.162 =
 Notes numbered by hand become real footnotes, and a credit line at the top of an article no longer takes the drop cap. Site Setup version 122.
@@ -659,6 +662,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.163 =
+* Added: a section on the health findings in "Cousin Marriage in Islam and the Bible": Bittles and Black (mortality, 3.5 per cent, and its qualifiers), Tadmouri and others, Modell and Darr (genetic counselling), the Geneva workshop and a 2021 practice resource, with five more sources.
 
 = 3.0.162 =
 * Fixed: the Ahruf and Qira'aat chapters (Yasir Qadhi) and any article built like them: plain numbered paragraphs at the foot, with the same figures typed into the text, now show as the theme's footnotes. A hand-typed number placed before a note (three places in "New Testament Versions") is dropped.
