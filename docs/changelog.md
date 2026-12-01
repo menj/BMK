@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.162] - Hand-numbered notes and credit lines - 2026-12-01
+
+### Fixed
+
+- `inc/footnotes/hand-notes.php`: articles whose notes are plain numbered paragraphs at the foot, with the figures typed into the text, now get the theme's footnotes: "The Ahruf of the Qur'aan" (33 notes) and "The Qira'aat of the Qur'an" (51). A typed superscript number placed before a note is dropped ("New Testament Versions", three places). The stored articles are not changed; the conversion runs when the page is drawn.
+- `inc/blocks.php`: the drop cap passes over a credit or byline line at the top. Nine articles had the large letter on the credit line (Ahruf, Review of Burton, Qadi Iyad on Zayd and Zaynab, Taken from Sharif, Adapted from Shabbir Ally, Jeffery materials, de Blois on Luxenberg, Gospel Fictions, the tape lecture).
+
+---
+
 ## [3.0.161] - Klar on the Alexander thesis - 2026-12-01
 
 ### Added

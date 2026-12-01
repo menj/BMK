@@ -1,0 +1,130 @@
+<?php
+/**
+ * inc/footnotes/hand-notes.php: notes numbered by hand (3.0.162).
+ *
+ * Some reprinted chapters carry their notes as plain numbered paragraphs at
+ * the foot ("382 as-Suyootee, vol. 1, p. 45.") with the same bare number
+ * typed into the text ("... in seven ahruf. 382 Some of these ..."). Those
+ * numbers are turned into the theme's own notes, so every article's notes
+ * look the same. A hand-typed superscript number placed right before a note
+ * is dropped: the note supplies the number.
+ *
+ * Nothing is changed unless every number in the run of notes is found in the
+ * text, in order. Priority 11: after wpautop, before footnotes.php (12).
+ *
+ * @package Bismika
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * @param string $html Article HTML (paragraphs as <p>…</p>).
+ * @return string
+ */
+function bismika_handnotes_convert( $html ) {
+	/* A typed superscript number right before a note: the note numbers itself. */
+	$html = preg_replace( '#<sup[^>]*>\s*\[?\d{1,3}\]?\s*</sup>((?:\s|</?(?:strong|em|b|i)>)*)(?=<footnote>)#i', '$1', $html );
+	if ( false !== strpos( $html, '<footnote' ) || false !== strpos( $html, '{{' ) || false !== strpos( $html, 'wp:footnotes' ) ) {
+		return $html;
+	}
+	if ( ! preg_match_all( '#<p(?:\s[^>]*)?>(.*?)</p>#is', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $html;
+	}
+	$run = array();
+	for ( $i = count( $m[0] ) - 1; $i >= 0; $i-- ) {
+		$t = trim( html_entity_decode( strip_tags( $m[1][ $i ][0] ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' === $t || '[cite]' === $t ) {
+			if ( $run ) {
+				break;
+			}
+			continue;
+		}
+		if ( ! preg_match( '#^(\d{1,3})\s+\S#u', $t, $mm ) ) {
+			break;
+		}
+		$n = (int) $mm[1];
+		if ( $run && $n !== $run[0]['n'] - 1 ) {
+			break;
+		}
+		array_unshift( $run, array( 'i' => $i, 'n' => $n ) );
+	}
+	if ( count( $run ) < 5 ) {
+		return $html;
+	}
+	$start = $m[0][ $run[0]['i'] ][1];
+	/* The line that headed the list of notes goes with them. */
+	if ( $run[0]['i'] > 0 && preg_match( '#^(?:Notes(?: and References)?|References|Footnotes|Endnotes)[\s.:]*$#i', trim( html_entity_decode( strip_tags( $m[1][ $run[0]['i'] - 1 ][0] ), ENT_QUOTES, 'UTF-8' ) ) ) ) {
+		$start = $m[0][ $run[0]['i'] - 1 ][1];
+	}
+	$body = substr( $html, 0, $start );
+	/* Each number, in order, as a bare figure after the sentence it belongs to. */
+	$marks = array();
+	$from  = 0;
+	$gaps  = 0;
+	foreach ( $run as $r ) {
+		$re    = '#(?<=[^\d\s>])([ \t\x{00a0}]*)(?<!\d)' . $r['n'] . '(?!\d)(?=[\s<"\x{0027}\x{201D}\x{2019})\]]|$)#u';
+		$found = false;
+		$off   = $from;
+		while ( preg_match( $re, $body, $x, PREG_OFFSET_CAPTURE, $off ) ) {
+			$at     = $x[0][1];
+			$before = substr( $body, max( 0, $at - 8 ), 8 );
+			if ( preg_match( '#(?:\bpp?\.|\bno\.|\bvol\.|\bv\.|\#|\bch\.|\bsura|\bverse|\bAH|\bA\.H\.)\s*$#i', $before ) || preg_match( '#\d[,.]$#', substr( $body, max( 0, $at - 2 ), 2 ) ) ) {
+				$off = $at + 1;
+				continue;
+			}
+			$found = array( $at, strlen( $x[0][0] ) );
+			break;
+		}
+		if ( ! $found ) {
+			/* A figure the source never printed in the text: its note joins the one before. */
+			if ( ! $marks || ++$gaps > 3 ) {
+				return $html;
+			}
+			$marks[] = null;
+			continue;
+		}
+		$marks[] = $found;
+		$from    = $found[0] + $found[1];
+	}
+	/* A last figure whose note the source dropped goes too. */
+	$next = $run[ count( $run ) - 1 ]['n'] + 1;
+	if ( preg_match( '#(?<=[^\d\s>])[ \t\x{00a0}]*(?<!\d)' . $next . '(?!\d)(?=\s*(?:</p>|$))#u', $body, $x, PREG_OFFSET_CAPTURE, $from ) ) {
+		$drop = array( $x[0][1], strlen( $x[0][0] ) );
+	}
+	/* Build the notes, then swap the numbers for them, last first. */
+	$notes = array();
+	foreach ( $run as $k => $r ) {
+		$inner       = $m[1][ $r['i'] ][0];
+		$notes[ $k ] = trim( preg_replace( '#^\s*(?:<[^>]+>\s*)*' . $r['n'] . '\s*#', '', $inner, 1 ) );
+		if ( '' === trim( strip_tags( $notes[ $k ] ) ) ) {
+			return $html;
+		}
+	}
+	if ( ! empty( $drop ) ) {
+		$body = substr_replace( $body, '', $drop[0], $drop[1] );
+	}
+	for ( $k = count( $marks ) - 1; $k > 0; $k-- ) {
+		if ( null === $marks[ $k ] ) {
+			$j = $k - 1;
+			while ( $j > 0 && null === $marks[ $j ] ) {
+				$j--;
+			}
+			$notes[ $j ] .= ' ' . $notes[ $k ];
+		}
+	}
+	for ( $k = count( $marks ) - 1; $k >= 0; $k-- ) {
+		if ( null === $marks[ $k ] ) {
+			continue;
+		}
+		$body = substr_replace( $body, '<footnote>' . $notes[ $k ] . '</footnote>', $marks[ $k ][0], $marks[ $k ][1] );
+	}
+	$tail = substr( $html, $m[0][ end( $run )['i'] ][1] + strlen( $m[0][ end( $run )['i'] ][0] ) );
+	return rtrim( $body ) . ( '' !== trim( strip_tags( $tail ) ) ? "\n" . ltrim( preg_replace( '#^(?:\s*<p>\s*</p>)*#i', '', $tail ) ) : '' );
+}
+
+add_filter( 'the_content', static function ( $html ) {
+	if ( ! is_singular( 'post' ) || is_feed() || ! bismika_fn_on() ) {
+		return $html;
+	}
+	return bismika_handnotes_convert( $html );
+}, 11 );
