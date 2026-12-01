@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.150
+Stable tag: 3.0.151
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.151 =
+The reply to "The Quran's Biggest Blunder" quotes the Tafsir al-Jalalayn. No Site Setup step.
 
 = 3.0.150 =
 "Of the Sun Setting in Murky Water" answers the twelve problems of David Wood's talk "The Quran's Biggest Blunder". Site Setup version 113.
@@ -623,6 +626,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.151 =
+* Changed: the reply to David Wood's talk "The Quran's Biggest Blunder" quotes the Tafsir al-Jalalayn itself on 18:83 ("whose name was Alexander; he was not a prophet") and 18:90 (the people of the east and their burrows), checked against its text.
 
 = 3.0.150 =
 * Added: a section in "Of the Sun Setting in Murky Water" answers David Wood's talk "The Quran's Biggest Blunder: Dhul-Qarnayn" (Apologetics Roadshow, 24 September 2026; linked, nofollow) problem by problem, from Ibn Kathir's Tafsir and Mufti Muhammad Shafi's Ma'ariful Qur'an.
