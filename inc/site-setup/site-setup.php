@@ -138,7 +138,7 @@ const BISMIKA_SETUP_ADDED = array(
 	'118' => array( 'article_fixes', 'salutations' ),
 	'119' => array( 'article_fixes', 'salutations' ),
 	'120' => array( 'article_fixes', 'salutations' ),
-	'121' => array( 'writers', 'salutations' ),
+	'121' => array( 'writers', 'article_fixes', 'salutations' ),
 );
 
 require __DIR__ . '/data.php';

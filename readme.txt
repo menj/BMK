@@ -662,6 +662,8 @@ See docs/changelog.md for the full version history.
 
 = 3.0.162 =
 * Fixed: the Ahruf and Qira'aat chapters (Yasir Qadhi) and any article built like them: plain numbered paragraphs at the foot, with the same figures typed into the text, now show as the theme's footnotes. A hand-typed number placed before a note (three places in "New Testament Versions") is dropped.
+* Added: "Cousin Marriage in Islam and the Bible" gains three sections with eight sources: Ibn Kathir, the Talmud, the Fourth Lateran Council, Goody, Brundage, Darwin and three journal studies.
+* Fixed: the authors of 59 reprinted and signed articles are named in the Writer field.
 * Fixed: credit and byline lines at the head of an article are gathered into one styled block under the title (89 articles).
 * Fixed: headings keep one order in every article: h2, then h3, then h4, no level skipped (69 articles).
 * Fixed: the notes list headed "Notes & References" is recognised; a stray "}}" is dropped.
