@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.159
+Stable tag: 3.0.160
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.160 =
+The six recent claims on the David Wood index carry verdict ratings. Site Setup version 120.
 
 = 3.0.159 =
 Wood Chopped Down gives a detailed answer to each of Wood's seven claims. Site Setup version 120.
@@ -650,6 +653,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.160 =
+* Added: a verdict rating under each of the six recent claims (A to F) on the David Wood index, in the same wording as the seven older claims.
 
 = 3.0.159 =
 * Added: a detailed answer under each of the seven claims in Wood Chopped Down, from the Qur'an, al-Bukhari 3, 3231 and 3894, the Ibn Ishaq account, the Bible and the site's own studies.

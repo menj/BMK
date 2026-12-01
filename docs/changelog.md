@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.160] - Verdicts for the recent claims - 2026-12-01
+
+### Added
+
+- A "Verdict:" line under each of Claims A to F on the David Wood index (`inc/data/series-preambles/david-wood.html`), in the wording used for the seven older claims. The "Verdict" lines in "Wood Chopped Down" are unchanged.
+
+---
+
 ## [3.0.159] - Detailed answers in Wood Chopped Down - 2026-12-01
 
 ### Added

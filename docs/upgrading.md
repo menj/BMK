@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.160
+
+Upload as before (folder named `BMK`). No Site Setup change: version 120. Clear any page cache.
+
 ## Upgrading to 3.0.159
 
 Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 120 adds the seven answers to "Wood Chopped Down". Clear any page cache.
