@@ -308,7 +308,7 @@ add_action( 'wp_enqueue_scripts', static function () {
 		return;
 	}
 	$mode = bismika_consent_mode();
-	wp_enqueue_script( 'bismika-consent', BISMIKA_URI . '/assets/js/consent.js', array(), BISMIKA_VERSION, array( 'in_footer' => false ) );
+	wp_enqueue_script( 'bismika-consent', BISMIKA_URI . '/assets/js/consent.js', array(), BISMIKA_VERSION, array( 'in_footer' => false, 'strategy' => 'defer' ) );
 	wp_localize_script( 'bismika-consent', 'consent_api', array(
 		'consent_type'         => function_exists( 'wp_get_consent_type' ) ? wp_get_consent_type() : $mode,
 		'waitfor_consent_hook' => (bool) apply_filters( 'wp_consent_api_waitfor_consent_hook', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.144
+Stable tag: 3.0.145
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.145 =
+PageSpeed fixes: AVIF copies of every image size, long browser caching, fonts preloaded, consent script deferred, small block styles inline. Site Setup version 111.
 
 = 3.0.144 =
 Four of the new short addresses are made clearer. Site Setup version 110.
@@ -605,6 +608,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.145 =
+* Fixed (PageSpeed, 1 December 2026: mobile 45, desktop 68): the AVIF source of each picture offered only the full-size file, so cards of 380 pixels downloaded 1,880-pixel images (533 KiB wasted); every size made in the background now gets an AVIF copy. Long browser caching for images, fonts, stylesheets and scripts (the report showed 4 hours). The three Montserrat faces are preloaded. consent.js is deferred, no longer blocking the first paint. Small block stylesheets print inline. Smaller WebP and AVIF copies. Auto ads placed straight inside a list get the role of a list item. Site Setup version 111.
 
 = 3.0.144 =
 * Changed: four of the 3.0.143 addresses are clearer: "allegations-about-muhammad", "i-am-what-i-am-reply" (the plain "i-am-what-i-am" could be taken for the article it answers), "disparaging-depictions" and "kantian-philosophy-islam". Each earlier address redirects.

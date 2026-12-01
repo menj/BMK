@@ -34,6 +34,10 @@ function bismika_preload_fonts() {
 	/* 3.0.102: the text faces above the fold, found late in the critical path (PageSpeed, 27 November 2026). */
 	echo '<link rel="preload" href="' . esc_url( $f . '/eb-garamond-regular.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	echo '<link rel="preload" href="' . esc_url( $f . '/eb-garamond-semibold.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	/* 3.0.145: the sans faces were last in the critical path, 2.7 s in (PageSpeed, 1 December 2026). */
+	foreach ( array( 'regular', 'semibold', 'bold' ) as $w ) {
+		echo '<link rel="preload" href="' . esc_url( $f . '/montserrat-' . $w . '.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	}
 }
 
 /** Register a theme stylesheet from assets/css/. */

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.145
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 111 queues AVIF copies of every image size (a few each minute) and writes the browser-cache rules into `.htaccess`. Clear any page cache, and in Cloudflare set Browser Cache TTL to "Respect Existing Headers".
+
 ## Upgrading to 3.0.144
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 110 renames four addresses and writes their 301s into Rank Math. Clear any page cache.

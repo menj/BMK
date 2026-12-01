@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2339,11 +2339,20 @@ class Bismika_Setup {
 	 * so a later edit of the article is kept; notes are renumbered in the
 	 * order they appear. Journaled.
 	 */
+	/**
+	 * 3.0.145: long browser caching written into .htaccess (inc/performance.php,
+	 * the mod_rewrite_rules filter) by saving the rewrite rules once.
+	 */
+	private static function cache_rules() {
+		flush_rewrite_rules( true );
+		self::row( 'Performance', __( 'Browser caching', 'bismika' ), 'Images, fonts, stylesheets and scripts are served with a one-year cache lifetime where the server reads .htaccess' );
+	}
+
 	/** 3.0.102: queue the library for its 600, 900 and 1,200-pixel copies (inc/performance.php), made in the background. */
 	private static function image_sizes() {
 		if ( function_exists( 'bismika_resize_queue' ) ) {
 			$n = bismika_resize_queue();
-			self::row( 'Images', __( 'Smaller copies', 'bismika' ), sprintf( '%d images queued for 600, 900 and 1,200-pixel copies, made a few each minute', $n ) );
+			self::row( 'Images', __( 'Smaller copies', 'bismika' ), sprintf( '%d images queued for 600, 900 and 1,200-pixel copies and their AVIF copies, made a few each minute', $n ) );
 		}
 	}
 
