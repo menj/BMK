@@ -87,3 +87,13 @@ html[data-theme="dark"] .google-auto-placed::before { color: #a0aec0; }
 @media print {
 	.google-auto-placed { display: none !important; }
 }
+
+/* ---------------------------------------------------------------
+   Areas without ads (3.0.148)
+   The home page's polemics panel and its list, and any element marked
+   data-bismika-no-ads. Auto ads are not told where not to go; a unit
+   placed there is removed as it arrives (assets/js/theme.js), before it
+   fills, and its frame is hidden meanwhile. Google's link annotations are
+   told to skip the area with the class google-anno-skip.
+   --------------------------------------------------------------- */
+:is(.bismika-polemics, [data-bismika-no-ads]) :is(.google-auto-placed, [class*="google-anno-t"], [class*="google-anno-c"], ins.adsbygoogle) { display: none !important; }

@@ -24,8 +24,8 @@ $item .= bismika_p_title( 3, 'bismika-numbered__title' );
 $item .= bismika_p_byline( 'date' );
 $item .= '</article><!-- /wp:group -->';
 ?>
-<!-- wp:group {"tagName":"section","className":"bismika-section bismika-polemics","layout":{"type":"default"}} -->
-<section class="wp-block-group bismika-section bismika-polemics">
+<!-- wp:group {"tagName":"section","className":"bismika-section bismika-polemics google-anno-skip","layout":{"type":"default"}} -->
+<section class="wp-block-group bismika-section bismika-polemics google-anno-skip">
 <!-- wp:group {"className":"bismika-polemics__panel","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-polemics__panel">
 <?php

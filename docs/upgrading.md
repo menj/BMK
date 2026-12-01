@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.148
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
 ## Upgrading to 3.0.147
 
 Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
