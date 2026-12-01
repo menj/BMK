@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.148
+Stable tag: 3.0.149
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.149 =
+The note on the "Alexander the Great Blunder" live stream links its source (nofollow). Site Setup version 112.
 
 = 3.0.148 =
 No auto ads or link ads in the home page's polemics panel and list. No Site Setup step.
@@ -617,6 +620,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.149 =
+* Changed: every note citing David Wood's live stream "Farid Responds to the Quran's Alexander the Great Blunder" now links the stream on YouTube (rel="nofollow noopener") and names the channel, Apologetics Roadshow, and the date it was streamed, 29 November 2026.
 
 = 3.0.148 =
 * Changed: no AdSense auto ad ("Discover more") and no Google link ad ("Find Prayer Mats") in the home page's polemics panel and list. Any element carrying `data-bismika-no-ads` is kept clear of them too.
