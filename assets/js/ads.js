@@ -16,6 +16,10 @@
 	var SRC = 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 
 	function scriptIsLive() {
+		/* 3.0.146: the library may be held back until the first interaction (inc/ads-delay.php). */
+		if ( document.querySelector( 'script[type="text/bm-delayed"][data-bm-src*="' + SRC + '"]' ) ) {
+			return true;
+		}
 		var s = document.querySelector( 'script[src*="' + SRC + '"]' );
 		if ( ! s ) {
 			return false;

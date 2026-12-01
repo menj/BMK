@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.145
+Stable tag: 3.0.146
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.146 =
+Google's ad and funding-choices scripts load on the first interaction, not with the page. No Site Setup step.
 
 = 3.0.145 =
 PageSpeed fixes: AVIF copies of every image size, long browser caching, fonts preloaded, consent script deferred, small block styles inline. Site Setup version 111.
@@ -608,6 +611,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.146 =
+* Changed: the AdSense library and the funding-choices script are held back and loaded on the first scroll, wheel, touch, click, key press or mouse move (or after 20 seconds for a visitor who only reads). PageSpeed (1 December 2026) counted about 420 KiB of Google ad scripts in the first load, with most of the main-thread time and the layout shift from units inserted above the page. Ad slots and Auto ads code stay in the page and are filled when the library arrives. A script that consent has blocked is left alone. Filter `bismika_ads_delay` turns it off.
 
 = 3.0.145 =
 * Fixed (PageSpeed, 1 December 2026: mobile 45, desktop 68): the AVIF source of each picture offered only the full-size file, so cards of 380 pixels downloaded 1,880-pixel images (533 KiB wasted); every size made in the background now gets an AVIF copy. Long browser caching for images, fonts, stylesheets and scripts (the report showed 4 hours). The three Montserrat faces are preloaded. consent.js is deferred, no longer blocking the first paint. Small block stylesheets print inline. Smaller WebP and AVIF copies. Auto ads placed straight inside a list get the role of a list item. Site Setup version 111.

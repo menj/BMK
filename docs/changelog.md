@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.146] - Ad scripts load on the first interaction - 2026-12-01
+
+### Changed
+
+- New `inc/ads-delay.php`. An output buffer from `template_redirect` rewrites each normally running `<script src>` for `pagead2.googlesyndication.com/pagead/js/adsbygoogle.js` or `fundingchoicesmessages.google.com` to `type="text/bm-delayed"` with the address in `data-bm-src`. A small inline loader (`#bismika-ads-delay`, `wp_footer` priority 100) starts them on the first scroll, wheel, touch, pointer, key or mouse event, or after 20 seconds; `window.bismikaAdsStart()` starts them at once. Skipped: admin, feeds, AJAX, REST, 404s and the Customizer, and any script whose type consent has already set (`text/plain`). The `bismika_ads_delay` filter turns it off.
+- `assets/js/ads.js`: a held-back library counts as live, so the theme's slots are not removed before it loads; their `adsbygoogle.push()` calls queue and are served when the library arrives.
+- Expect fewer ad impressions from visitors who leave before interacting. No Site Setup step.
+
+---
+
 ## [3.0.145] - PageSpeed fixes - 2026-12-01
 
 ### Fixed

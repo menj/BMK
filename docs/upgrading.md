@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.146
+
+Upload as before (folder named `BMK`) and clear any page cache (a cached page keeps the old script tags). No Site Setup step. Check an article and the home page with an ad slot: the ads appear after the first scroll.
+
 ## Upgrading to 3.0.145
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 111 queues AVIF copies of every image size (a few each minute) and writes the browser-cache rules into `.htaccess`. Clear any page cache, and in Cloudflare set Browser Cache TTL to "Respect Existing Headers".
