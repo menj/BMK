@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.163
+Stable tag: 3.0.164
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.164 =
+The health section of the cousin marriage article now sets the Born in Bradford findings and the genetic counsellors' recommendations in their context. Site Setup version 124.
 
 = 3.0.163 =
 "Cousin Marriage in Islam and the Bible" gives the health findings of the studies it cites, in full. Site Setup version 123.
@@ -662,6 +665,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.164 =
+* Changed: the health section of "Cousin Marriage in Islam and the Bible" (marker `bm:cousin-health-2`, replacing `bm:cousin-health`) adds the Born in Bradford cohort (Lancet 2013) and the National Society of Genetic Counselors' recommendations (2002), with the baseline, the same relative risk for maternal age over 34 and the protective effect of education.
 
 = 3.0.163 =
 * Added: a section on the health findings in "Cousin Marriage in Islam and the Bible": Bittles and Black (mortality, 3.5 per cent, and its qualifiers), Tadmouri and others, Modell and Darr (genetic counselling), the Geneva workshop and a 2021 practice resource, with five more sources.

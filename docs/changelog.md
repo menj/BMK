@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.164] - Cousin marriage: the health section in context - 2026-12-01
+
+### Changed
+
+- "Cousin Marriage in Islam and the Bible": the health section is replaced (`bm:cousin-health-2` supersedes `bm:cousin-health`, `article-fixes.json`). It now opens with the Born in Bradford cohort (Sheridan and others, Lancet 382, 2013: 13,776 babies, 3 per cent with an anomaly, 18 per cent first-cousin unions, RR 2.19, 31 per cent of anomalies in Pakistani-origin children), then the context in the same paper (baseline; RR 1.83 for mothers over 34; degree-level education RR 0.53), Bittles and Black, Tadmouri and others, the National Society of Genetic Counselors' recommendations (Bennett and others, 2002), Modell and Darr, the Geneva workshop and the 2021 practice resource. Quotations read in the abstracts. Site Setup version 124.
+
+---
+
 ## [3.0.163] - Cousin marriage: the health findings - 2026-12-01
 
 ### Added
