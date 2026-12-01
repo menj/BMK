@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.166
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 126 restores one sentence in "Wood Chopped Down". Clear any page cache.
+
 ## Upgrading to 3.0.165
 
 Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 125 corrects "Wood Chopped Down". Clear any page cache.

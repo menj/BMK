@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.165
+Stable tag: 3.0.166
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.166 =
+"Wood Chopped Down" keeps its line "we are not interested in reinventing the wheel and waste our time in responding". Site Setup version 126.
 
 = 3.0.165 =
 Wood Chopped Down: the introduction matches the new answers, four slips are corrected and the writer-narrating lines are reworded. Site Setup version 125.
@@ -668,6 +671,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.166 =
+* Fixed: the editor's sentence "we are not interested in reinventing the wheel and waste our time in responding" stays in "Wood Chopped Down". The two entries of 3.0.165 that reworded it are removed, and entries that put the original wording back are added for any site that already ran them.
 
 = 3.0.165 =
 * Changed: "Wood Chopped Down" (`link-wording.json`, 13 entries): the paragraph that promised only links now says each claim has its verdict, a detailed answer and a link; "we are not interested in reinventing the wheel" and "We will not make secret of the fact" are reworded; "We also demand evidence from" becomes "Evidence is owed by".

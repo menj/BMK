@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.166] - The reinventing-the-wheel line stays - 2026-12-01
+
+### Fixed
+
+- Editor's instruction: keep "we are not interested in reinventing the wheel and waste our time in responding" in "Wood Chopped Down". The two `link-wording.json` entries of 3.0.165 that reworded it ("are not new to Muslims, and to show that" and "the answers to them have been available for a long time") are removed; two reverse entries restore the original on a site that already applied them. Site Setup version 126 runs `link_wording`.
+
+---
+
 ## [3.0.165] - Wood Chopped Down checked and updated - 2026-12-01
 
 ### Changed
