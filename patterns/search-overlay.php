@@ -26,7 +26,7 @@ $card .= '</article><!-- /wp:group -->';
 <div id="bismika-search" class="wp-block-group bismika-overlay">
 <!-- wp:group {"className":"bismika-overlay__top","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"nowrap"}} -->
 <div class="wp-block-group bismika-overlay__top">
-<!-- wp:paragraph {"className":"bismika-overlay__brand"} --><p class="bismika-overlay__brand"><img src="<?php echo esc_url( BISMIKA_LOGO_CIRCLE_URL ); ?>" alt="" width="52" height="52"/><span><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span></p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bismika-overlay__brand"} --><p class="bismika-overlay__brand"><img src="<?php echo esc_url( BISMIKA_LOGO_CIRCLE_URL ); ?>" alt="" width="52" height="52" loading="lazy" decoding="async"/><span><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span></p><!-- /wp:paragraph -->
 <!-- wp:html --><button type="button" class="bismika-overlay__close" data-bismika-close><span class="screen-reader-text"><?php esc_html_e( 'Close search', 'bismika' ); ?></span><?php echo bismika_icon( 'close', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button><!-- /wp:html -->
 </div>
 <!-- /wp:group -->

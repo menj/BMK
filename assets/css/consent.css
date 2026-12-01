@@ -83,7 +83,7 @@
 	letter-spacing: .08em;
 	text-transform: uppercase;
 	cursor: pointer;
-	transition: background-color .15s, color .15s, border-color .15s;
+	transition: background-color .15s, color .15s;
 }
 .bismika-consent__btn:hover,
 .bismika-consent__btn:focus-visible { background: var(--bm-light, #f0f3f9); }
