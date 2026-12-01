@@ -1858,7 +1858,7 @@ class Bismika_Setup {
 			}
 			delete_transient( 'bismika_redirect_rules' );
 		}
-		self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( '%1$d addresses over 60 characters shortened, each with a 301 from the old one; %2$d links in articles updated', count( $renamed ), $links ) );
+		self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( '%1$d addresses shortened, each with a 301 from the old one; %2$d links in articles updated', count( $renamed ), $links ) );
 		if ( $taken ) {
 			self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( 'Left as they were, the shorter name being in use: %s', implode( ', ', $taken ) ) );
 		}
@@ -1909,7 +1909,7 @@ class Bismika_Setup {
 					'post_type'      => 'post',
 					'post_status'    => in_array( $r['status'] ?? 'publish', array( 'publish', 'draft', 'pending' ), true ) ? ( $r['status'] ?? 'publish' ) : 'draft',
 					'post_title'     => $r['title'],
-					'post_name'      => $r['slug'],
+					'post_name'      => bismika_slug_now( (string) $r['slug'] ),
 					'post_excerpt'   => $r['excerpt'],
 					'post_content'   => $r['content'],
 					'post_author'    => (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID', 'orderby' => 'ID' ) )[0] ?? 1 ),

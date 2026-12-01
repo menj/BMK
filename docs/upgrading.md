@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.143
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 109 shortens the article addresses and writes the 301s into Rank Math. Check Redirections in Rank Math afterwards; clear any page cache.
+
 ## Upgrading to 3.0.142
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 108 adds one quotation to "How the New Testament Became Scripture". Clear any page cache.
