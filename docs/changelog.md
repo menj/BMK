@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.144] - Four short addresses made clearer - 2026-12-01
+
+### Changed
+
+- `inc/data/slugs.json`: `allegations-on-muhammad` is `allegations-about-muhammad`; `i-am-what-i-am` is `i-am-what-i-am-reply`; `depictions-of-prophets` is `disparaging-depictions`; `kantian-philosophy` is `kantian-philosophy-islam`. The chain keeps every earlier address redirecting. Site Setup version 110 (`slugs`, `redirects`).
+- Reviewed and kept: the other hand-cut addresses from 3.0.143.
+
+---
+
 ## [3.0.143] - Shorter article addresses, articles dropped - 2026-12-01
 
 ### Changed
