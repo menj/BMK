@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.167
+Stable tag: 3.0.168
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.168 =
+Paragraphs over 120 words in the site's own articles are cut at a sentence end. Site Setup version 127.
 
 = 3.0.167 =
 The David Wood index ends with a closing. No Site Setup change: version 126.
@@ -674,6 +677,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.168 =
+* Fixed: Rank Math's 120-word paragraph limit. Site Setup step `long_paragraphs` cuts each longer paragraph of the site's own articles at a sentence end near its middle, again until none is over the limit (467 paragraphs in 99 of 193 articles; 26 have no sentence end to cut at). Guest articles are left as written. The words are unchanged.
 
 = 3.0.167 =
 * Added: a closing paragraph on the David Wood index (the 3.0.158 cut of the 2005 conclusions had left the page without one).

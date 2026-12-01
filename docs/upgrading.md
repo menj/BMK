@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.168
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 127 cuts paragraphs over 120 words in the site's own articles (Undo restores them). Clear any page cache.
+
 ## Upgrading to 3.0.167
 
 Upload as before (folder named `BMK`). No Site Setup change: version 126. Clear any page cache.

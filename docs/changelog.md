@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.168] - Paragraphs over 120 words - 2026-12-01
+
+### Fixed
+
+- `inc/site-setup/paragraphs.php` and Site Setup step `long_paragraphs` (version 127): a paragraph of more than 120 words in the site's own articles is cut at a sentence end near its middle, each half at least 25 words, again until none is over the limit. Run over the 193 own articles in the data files: 467 long paragraphs became 26 (no cut that keeps both halves at 25 words), in 99 articles, with the text word for word identical. Never inside a tag, a note or after an abbreviation or an initial. Guest articles (a Writer other than the editor or the team) are left as written. Journaled, so Undo restores them.
+
+---
+
 ## [3.0.167] - A closing for the David Wood index - 2026-12-01
 
 ### Added
