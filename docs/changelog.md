@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.142] - Dibelius and Conzelmann quoted through an article - 2026-12-01
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "as quoted in Pancha Wiguna Yahya"): blockquote after note 33, the passage on 1 Timothy 2:1-7 (p. 39) as quoted in Pancha Wiguna Yahya, Diligentia 2.1 (open access). Note 33 cites the article. Site Setup version 108.
+- Still unquoted (no accessible text): Collins, McDonald (*Formation of the Biblical Canon*, vol. 2; the review found concerns a different McDonald book).
+
+---
+
 ## [3.0.141] - Comment-page addresses of renamed articles redirect - 2026-12-01
 
 ### Fixed
