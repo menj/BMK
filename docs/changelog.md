@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.159] - Detailed answers in Wood Chopped Down - 2026-12-01
+
+### Added
+
+- Under each of the seven claims in "Wood Chopped Down", a section headed "The answer" (`article-fixes.json`, markers `bm:wood-claim-1` to `bm:wood-claim-7`). Sources: the Qur'an (Yusuf Ali), al-Bukhari 3, 3231 and 3894 read in the Arabic text, Ibn Ishaq in Guillaume for Ka'b ibn al-Ashraf, the Bible (ESV, linked verse by verse), and the site's own studies. Site Setup version 120 runs `article_fixes`.
+
+---
+
 ## [3.0.158] - One home for the 2005 review - 2026-12-01
 
 ### Changed
