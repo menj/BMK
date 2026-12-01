@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.153
+Stable tag: 3.0.154
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.154 =
+The Wood Chopped Down update is made exact to its source and its Bible references are linked. Site Setup version 116.
 
 = 3.0.153 =
 Site Setup version 115 adds new sections to five of the editor's articles.
@@ -632,6 +635,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.154 =
+* Fixed: the update to "Wood Chopped Down" now follows its source (ChurchLeaders, 20 November 2025, read in full): the two incidents were before he went to jail and while he was out on bond awaiting trial in Virginia, not "in the months before"; the quotation reads "Whenever you attack [me], it points people to the power of the gospel to transform lives"; "twentieth-century Virginia" is dropped from the press's description of his conduct; the notes link the two pages, nofollow; Mark 5:3–5, Mark 5:18–20 and 1 Peter 3:15 are linked.
 
 = 3.0.153 =
 * Added: new sections, each with an "Updated" note, in five articles by Mohd Elfie Nieshaem Juferi: Wood Chopped Down (David Wood's 2025 confession and Mark 5; "Mr." dropped throughout), Muhammad and the Lies About Him, Persecution of Muslims by Christians, Some Thoughts on Muslims Converting to Christianity, and A Vision of the Future Without Islam. Sources: ChurchLeaders, the ESV, and chapters by J. Dudley Woodberry, Abdul Rashied Omar, and Wilbert R. Shenk with Alvin C. Dueck in Peace-Building by, between, and beyond Muslims and Evangelical Christians (Lexington, 2009).
