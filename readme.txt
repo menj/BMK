@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.147
+Stable tag: 3.0.148
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.148 =
+No auto ads or link ads in the home page's polemics panel and list. No Site Setup step.
 
 = 3.0.147 =
 Smaller logos, lazy footer and portrait images, no animated border on the consent button. No Site Setup step.
@@ -614,6 +617,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.148 =
+* Changed: no AdSense auto ad ("Discover more") and no Google link ad ("Find Prayer Mats") in the home page's polemics panel and list. Any element carrying `data-bismika-no-ads` is kept clear of them too.
 
 = 3.0.147 =
 * Fixed (GTmetrix, 30 November 2026): the footer logo, the search overlay logo and the editor portrait load lazily; the footer and overlay logo is a 128-pixel file (7.6 KiB, was 24 KiB at 300 pixels, shown at 64); the header logo offers a 133-pixel file at 1x and the 266-pixel file at 2x; the consent button no longer transitions its border colour, which could not be composited.

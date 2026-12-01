@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.148] - No ads in the polemics panel - 2026-12-01
+
+### Changed
+
+- The home page's polemics section (`.bismika-polemics`: the lead panel, the numbered list and the "All polemical rebuttals" button) takes no auto ads. AdSense cannot be told in code where not to place a unit, so: `assets/js/theme.js` removes a `.google-auto-placed` unit (or an `ins`) the moment it is inserted inside `.bismika-polemics` or any `[data-bismika-no-ads]` element, before it fills; `assets/css/auto-ads.css` hides the frame and Google's link annotations (`google-anno-t`, `google-anno-c`) there meanwhile; `patterns/home-polemics.php` carries `google-anno-skip`, the class Google reads to leave an area's text alone, which keeps the "Find Prayer Mats" pill out of the lead excerpt.
+- To keep ads out of another area, give it `data-bismika-no-ads` (HTML attribute on a block's Advanced settings) or add its class to the `noAds` selector in `theme.js` and to the `auto-ads.css` rule. The AdSense account's Auto ads, Ad placement exclusions can also exclude the area by page and element.
+- No Site Setup step.
+
+---
+
 ## [3.0.147] - GTmetrix image and animation fixes - 2026-12-01
 
 ### Fixed
