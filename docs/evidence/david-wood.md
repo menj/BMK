@@ -57,6 +57,26 @@ Restored or retained (substantiated or opinion, and attributed): the hammer inci
 2. The two child photographs (`terencat-akal.png`), excluded.
 3. Whether a frame of the 2013 video should stay as a still on the page or be reduced to a link only.
 
+## Owner's final editorial decisions (1 December 2026). Settled; not reopened.
+
+1. **GoFundMe screenshot:** retained complete, at its original dimensions (1437 x 723), layout and context. Only the privacy redactions needed are applied: the child's face and the names of two private donors. Amounts, dates, headings, goal, raised, organiser and beneficiary line are unredacted. Unredacted original archived.
+2. **Original photographs:** retained in the non-public archive for manual editorial review (this folder, denied to the web by `docs/.htaccess`; the repository is private). Provenance is recorded below.
+3. **2013 frame:** retained as a still. Source, authenticity and relevance are established (see the third reconsideration). Neutral factual caption and a source link are on the page.
+
+### Provenance record of the archived photographs
+
+| File | What | Original publication context | Source known | Notes |
+|---|---|---|---|---|
+| `old-page-featured-image-cross-dresser-1536x864.jpg` | Featured image of the old page, alt/caption "david wood the cross-dresser" | Published on the old page at `.../wp-content/uploads/david-wood-cross-dresser-jpeg.webp` (Wayback captures of 1 November 2023 and 9 May 2024) | The scene is a frame of Wood's own video of 1 February 2013 (Internet Archive item `davidwoodmuhammadcrossdressingandthelondonmuslimpatrol`); who made this particular 1536 x 864 file is not recorded | **Altered:** smoothed and regenerated (face redrawn, cross pendant missing) compared with the video frames. Not published. The authentic frame is on the page. |
+| `old-page-image-terencat-akal-600x297.png` | Two frames of two children, labelled on the old page in Malay with the phrase for "mentally handicapped" | Published on the old page at `.../wp-content/uploads/david-wood-terencat-akal.png` (Wayback capture of 1 November 2023); the frames' own first publication was not found | **Not established** | Subjects: a disabled child, now deceased, and a sibling. Held for manual editorial review. |
+| `gofundme-screenshot-2024-original.png` | Unredacted fundraiser screenshot | Published on the old page (capture of 9 May 2024; the screenshot's own date was not recorded) | Public fundraiser page, created 19 April 2023 | Public copy is redacted for the child's face and two donors' names. |
+| `video-2013-frame-000030-original-thumb.jpg` | Internet Archive thumbnail of Wood's 2013 video, frame at 30 s | Published by the Internet Archive as a derivative of the item | Established | Used on the page. |
+
+### Mandatory restrictions remaining (separate from editorial decisions)
+
+- None bars any permitted item.
+- The archive is protected only by Apache `docs/.htaccess` and a private repository. Before the theme is uploaded, confirm the live `docs/evidence/` URLs return 403; on a server that ignores `.htaccess` (nginx) the folder would be readable.
+
 ## Archive security check (1 December 2026)
 
 - The repository is private.
