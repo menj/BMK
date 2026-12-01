@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.157] - Publisher and year for the cited biographies - 2026-12-01
+
+### Changed
+
+- The David Wood index gives the publisher and year of the three biographies it cites: Lings (London: George Allen & Unwin and the Islamic Texts Society, 1983), Haykal (Indianapolis: North American Trust Publications, 1976) and Mubarakpuri (Riyadh: Darussalam, 2002), checked against a library catalogue.
+
+---
+
 ## [3.0.156] - David Wood index - 2026-12-01
 
 ### Changed
