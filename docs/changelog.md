@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.154] - The Wood Chopped Down update checked against its source - 2026-12-01
+
+### Fixed
+
+- The 3.0.153 entries were read against their sources. ChurchLeaders (Stephanie Martin, 20 November 2025, pages 1 and 2) confirms: Wood, 49, confessed on the 9 November episode to sex with a 13-year-old and a 15-year-old when he was 18, "before I went to jail" (his 1994 arrest for assaulting his father with a hammer), while out on bond awaiting trial in Virginia; he said someone was going to "expose" him; the Mark 5:1-20 passage and the three quotations. Three wordings are corrected (see readme) and the notes link both pages with `rel="nofollow noopener"`. The Bible references in the Wood entry link to the verse. Site Setup version 116.
+- Not checked, for lack of the book's text: the quotations from Woodberry, Shenk and Dueck and Omar in *Peace-Building by, between, and beyond Muslims and Evangelical Christians* (Lexington Books, 2009), chapters 10, 14 and 15; and Omar's figures (30,000 Arabic Bibles in 1991; Abdul Rahman's conversion in 1990 in Peshawar).
+
+---
+
 ## [3.0.153] - New sections from evangelical and Muslim scholarship - 2026-12-01
 
 ### Added
