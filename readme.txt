@@ -670,7 +670,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.165 =
-* Changed: "Wood Chopped Down" (`link-wording.json`, 12 entries): the paragraph that promised only links now says each claim has its verdict, a detailed answer and a link; "we are not interested in reinventing the wheel" and "We will not make secret of the fact" are reworded; "We also demand evidence from" becomes "Evidence is owed by".
+* Changed: "Wood Chopped Down" (`link-wording.json`, 13 entries): the paragraph that promised only links now says each claim has its verdict, a detailed answer and a link; "we are not interested in reinventing the wheel" and "We will not make secret of the fact" are reworded; "We also demand evidence from" becomes "Evidence is owed by".
 * Fixed: "Martin Ling" to "Martin Lings", "Zwemmer" to "Zwemer", "intolerent" and "intolerence", "continue to persist".
 
 = 3.0.164 =

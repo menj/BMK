@@ -10,7 +10,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- The article was assembled as it reads after Site Setup and read through. `link-wording.json` (12 entries, slug `wood-chopped-down`): the introduction now matches the new answers ("Each claim is set out below with its verdict, a detailed answer and a link to the full discussion"); the lines that narrated the writer ("we are not interested in reinventing the wheel", "We will not make secret of the fact", "We also demand evidence") are reworded to statements about Wood and the claims.
+- The article was assembled as it reads after Site Setup and read through. `link-wording.json` (13 entries, slug `wood-chopped-down`): the introduction now matches the new answers ("Each claim is set out below with its verdict, a detailed answer and a link to the full discussion"); the lines that narrated the writer ("we are not interested in reinventing the wheel", "We will not make secret of the fact", "We also demand evidence", "we are not disturbed by the secret desires") are reworded to statements about Wood and the claims.
 
 ### Fixed
 
