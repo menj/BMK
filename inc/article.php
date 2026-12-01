@@ -397,8 +397,11 @@ add_filter( 'the_content', 'bismika_note_dupes', 8 );
  */
 function bismika_compare_text( $html ) {
 	$t = html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-	$t = preg_replace( '/\x{FDFA}|\((?:P|p|pbuh|PBUH|SAW|saw|SAWS|s\.a\.w\.)\)|\(peace be upon him\)|peace be upon him/u', '', $t );
-	return trim( preg_replace( '/\s+/u', ' ', $t ) );
+	if ( function_exists( 'mb_check_encoding' ) && ! mb_check_encoding( $t, 'UTF-8' ) ) { // 3.0.97: a stray byte in an old article made the /u patterns return null
+		$t = mb_convert_encoding( $t, 'UTF-8', 'UTF-8' );
+	}
+	$t = (string) preg_replace( '/\x{FDFA}|\((?:P|p|pbuh|PBUH|SAW|saw|SAWS|s\.a\.w\.)\)|\(peace be upon him\)|peace be upon him/u', '', $t );
+	return trim( (string) preg_replace( '/\s+/u', ' ', $t ) );
 }
 
 /** Whether markup already holds a passage, compared as text (3.0.86). */

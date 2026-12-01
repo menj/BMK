@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.152
+Stable tag: 3.0.153
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.153 =
+Site Setup version 115 adds new sections to five of the editor's articles.
 
 = 3.0.152 =
 Sites that ran 3.0.150 get the corrected reply to "The Quran's Biggest Blunder" in place of the first. Site Setup version 114.
@@ -629,6 +632,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.153 =
+* Added: new sections, each with an "Updated" note, in five articles by Mohd Elfie Nieshaem Juferi: Wood Chopped Down (David Wood's 2025 confession and Mark 5; "Mr." dropped throughout), Muhammad and the Lies About Him, Persecution of Muslims by Christians, Some Thoughts on Muslims Converting to Christianity, and A Vision of the Future Without Islam. Sources: ChurchLeaders, the ESV, and chapters by J. Dudley Woodberry, Abdul Rashied Omar, and Wilbert R. Shenk with Alvin C. Dueck in Peace-Building by, between, and beyond Muslims and Evangelical Christians (Lexington, 2009).
+* Fixed: a stray byte in an old article no longer stops the text comparison used by Site Setup.
 
 = 3.0.152 =
 * Fixed: a site that already ran 3.0.150 now has its earlier section on David Wood's talk replaced by the version with the Tafsir al-Jalalayn quoted (3.0.151), not left with the first wording. An insert in `article-fixes.json` can name the earlier marker it supersedes.
