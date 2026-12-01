@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.143] - Shorter article addresses, articles dropped - 2026-12-01
+
+### Changed
+
+- `inc/data/slugs.json`: 170 new entries, each from the address an article has now to its new one. A leading "a", "an" or "the" is dropped; where that leaves more than 35 characters the articles inside are dropped too, and where it is still too long a short keyword address is used by hand ("dar-al-islam-dar-al-harb", "eid-al-adha", "zionism-exposed"). Every address is 35 characters or fewer. `bismika_slug_now()` follows the chain, so the original archive address, the 3.0.104 address and the new one all reach the article; the `slugs` step renames each post once, keeps the old names as `_wp_old_slug` and rewrites links in other articles.
+- The `redirects` step writes the old addresses, with their `/comment-page-N` forms, into Rank Math (existing rules are updated in place).
+- `articles` step: a new article is created under its address in `slugs.json`, so a fresh install never makes a long one.
+- `inc/data/series-preambles/sam-shamoun.html`: one link updated. Site Setup version 109 (`slugs`, `redirects`).
+
+---
+
 ## [3.0.142] - Dibelius and Conzelmann quoted through an article - 2026-12-01
 
 ### Changed

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.142
+Stable tag: 3.0.143
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.143 =
+Article addresses lose a leading "a", "an" or "the" and are cut to 35 characters or fewer; every old address redirects. Site Setup version 109.
 
 = 3.0.142 =
 Dibelius and Conzelmann are quoted through an open-access article in "How the New Testament Became Scripture". Site Setup version 108.
@@ -599,6 +602,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.143 =
+* Changed: 170 article addresses shortened under the shorter-addresses rule. A leading "a", "an" or "the" is dropped ("a-vision-of-the-future" is "vision-of-the-future"), a few-word keyword address replaces anything over 35 characters, and a slug that still needs it loses the articles inside it. Every earlier address, including the original long ones, redirects to the new one through Rank Math.
 
 = 3.0.142 =
 * Changed: "How the New Testament Became Scripture" quotes Dibelius and Conzelmann's *The Pastoral Epistles* (p. 39) as quoted in an open-access article in *Diligentia*.
