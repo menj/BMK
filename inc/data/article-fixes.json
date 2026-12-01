@@ -23,6 +23,20 @@
   "deuteronomy-22-28-29": "Must a raped virgin marry her rapist? Read Deuteronomy 22:28-29 in the Hebrew, with the rabbis, and see how Islam treats the victim."
  },
  "inserts": {
+   "wood-chopped-down": [
+      {
+         "before": "<!-- wp:paragraph -->\n<p>From the beginning of Orientalism",
+         "at": "raw",
+         "marker": "bm:wood-index-top",
+         "html": "<!-- bm:wood-index-top -->\n<!-- wp:paragraph -->\n<p>More answers to David Wood, including his claims since 2023, are on <a href=\"/responses/david-wood/\">the David Wood response index</a>.</p>\n<!-- /wp:paragraph -->\n\n"
+      },
+      {
+         "before": "<!-- wp:paragraph -->\n<p>And with that, we say that only God knows best",
+         "at": "raw",
+         "marker": "bm:wood-index-bib",
+         "html": "<!-- bm:wood-index-bib -->\n<!-- wp:paragraph -->\n<p>The biographies named above: Martin Lings, <em>Muhammad: His Life Based on the Earliest Sources</em> (London: George Allen &amp; Unwin and the Islamic Texts Society, 1983); M. H. Haykal, <em>The Life of Muhammad</em> (Indianapolis: North American Trust Publications, 1976); Safiur Rahman Mubarakpuri, <em>The Sealed Nectar</em> (Riyadh: Darussalam, 2002).</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The answers to David Wood since 2023 are gathered on <a href=\"/responses/david-wood/\">the David Wood response index</a>.</p>\n<!-- /wp:paragraph -->\n\n"
+      }
+   ],
   "al-faruqi-christian-ethics": {
    "before": "What this means for our readers</h2>",
    "marker": "5cb6504c-92a9-5c7d-89b1-91ee72e9d138",

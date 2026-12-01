@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.158] - One home for the 2005 review - 2026-12-01
+
+### Changed
+
+- `inc/data/series-preambles/david-wood.html` no longer repeats the 2005 review that the article "Wood Chopped Down" already holds: the 2005 introduction, the conclusions and the Renan and Numbers 31 notes are removed. The 2023 update, the 2026 claims and the seven answers stay, with a link to `/wood-chopped-down/`.
+
+### Added
+
+- Claim D on the David Wood index quotes the three reports (al-Bukhari 2581 and 3775, Muslim 2442), Ibn Hajar on 2581 and the lexicon entries for liḥāf, each read in the Arabic texts and linked to its page.
+- `article-fixes.json` inserts two paragraphs into "Wood Chopped Down": a link to `/responses/david-wood/` at the top, and at the end the publisher and year of the biographies it names (Lings 1983, Haykal 1976, Mubarakpuri 2002) with the same link. Site Setup version 119 runs `article_fixes`.
+
+---
+
 ## [3.0.157] - Publisher and year for the cited biographies - 2026-12-01
 
 ### Changed

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.158
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 119 adds the two links and the biography details to "Wood Chopped Down". Clear any page cache.
+
 ## Upgrading to 3.0.157
 
 Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup stays at version 118. Clear any page cache.
