@@ -26,10 +26,22 @@ Held by the owner, not copied into the repository: the two SingleFile captures o
 - **Not published as fact:** that Wood "never disclosed", that he took a "money grab" (the 2023 image name), or any misuse. No source located supports them.
 - **Editorial commentary:** the old page's wording "eyebrow-raising", "leverage this tragedy for financial gain" and its image name "money grab" is not carried over (owner's rule: no commentary of our own; no source for the motive).
 
-## Changelog of this PR's handling of the old page's images and passages
+## Revised item-by-item decisions (second reconsideration)
 
-1. **Lingerie photograph (`cross-dresser.jpg`): excluded.** Reason: it is not a source document and supports none of the page's factual statements; it shows a real person in a demeaning way. Alternative: the facts it was used to suggest are not needed; if an event is in issue, cite the source video with a nofollow link.
-2. **Two photographs of the deceased child (`terencat-akal.png`): excluded.** Reason: private-person, disability and bereavement; no evidential value beyond the fundraiser page. Alternative: the fundraiser screenshot, with the child's face covered.
-3. **GoFundMe screenshot: restored in full, redacted only where needed.** Replaced my earlier cropped excerpt, which cut away the surrounding context. Covered: the child's face; the names of two private donors (amounts and dates kept). Kept: title, goal, amount raised, donation count, organiser and beneficiary line, the date of the capture in the caption. Unredacted original archived.
-4. **"Funeral expenses" passage: restored as an attributed statement,** with the documentary facts beside it; the accusatory wording is not carried over (see above).
-5. **Subsequent accounting:** searched; none located; limits stated on the page and above.
+Mandatory restrictions found: none apply to these items. The platform restriction on content targeting a *private* individual does not cover Wood, a public figure. Every exclusion below is therefore a privacy consideration, insufficient evidence, or a discretionary editorial judgment, and is labelled so.
+
+| Item | Provenance / context | Decision | Basis |
+|---|---|---|---|
+| Lingerie photograph (`cross-dresser.jpg`) | The old page used it as its featured image titled "david wood the cross-dresser". Its original source (who published it, when, where) is not recorded and could not be verified from the image. | Not republished. No reference possible without a source. | **Discretionary editorial judgment**, with **insufficient evidence** of provenance. No statement on the page depends on it. If the owner supplies the original public source (for example a video URL published by Wood), a nofollow contextual link to that source, naming the event it documents, can be added; republication would then be a separate decision. |
+| Two photographs of the child (`terencat-akal.png`) | Frames of the child; source not recorded; the old page labelled them with the Malay phrase for "mentally handicapped". | Not republished. The photograph the family itself published on the fundraiser page is linked through the fundraiser link and appears in the screenshot with the face covered. | **Privacy** (a disabled child, now deceased) and **discretionary editorial judgment**; relevance to any stated fact is nil. Not a mandatory restriction. |
+| GoFundMe screenshot, child's face | Published by the organiser on a public fundraiser page. | Face covered on the public page; unredacted original archived. | **Privacy / discretionary.** The covering removes none of the evidential content (title, goal, raised, count, organiser, beneficiary). The live source is linked, so any reader can see the original publication. |
+| GoFundMe screenshot, two donors' names | Private individuals who gave $100 and $5 on a public list. | Covered; amounts and relative dates kept. | **Privacy** of third parties with no role in the subject. |
+| "Funeral expenses" claim | The old page's 2023 text. | Present as an attributed statement beside the documentary facts. | Supported as a statement the old page made; not supported as a documented act by Wood (the organiser is McCray, on behalf of the family). |
+| Accountability observation | Target $20,000; raised more than ten times that; no update on the page; no public accounting located. | **Added**, as figures and a stated search limit. | Legitimate public-accountability question stated as fact, without charging misconduct. |
+| "Money grab", "eyebrow-raising", "never disclosed", "leverage this tragedy" | Old page wording. | Not published. | **Insufficient evidence** for motive or non-disclosure; the search limits are stated instead. |
+
+## Archive security check (1 December 2026)
+
+- The repository is private.
+- `docs/.htaccess` denies all web access to the folder, which now holds `docs/evidence/`. Live probes of `/wp-content/themes/BMK/docs/ssot.md` and `/wp-content/themes/BMK/docs/evidence/david-wood.md` both returned 403. The evidence files are not on the live site yet, so the probe tests the directory rule and not the files; after the upload, check that `.../docs/evidence/david-wood/gofundme-screenshot-2024-original.png` returns 403.
+- The rule is an Apache `.htaccess` rule. On a server that ignores `.htaccess` (nginx) it does not apply; the owner's existing practice for the SSOT is the same control.
