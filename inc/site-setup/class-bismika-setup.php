@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2203,6 +2203,39 @@ class Bismika_Setup {
 	 */
 	public static function modern_years_clean( $t ) {
 		return ( '' === (string) $t || ! preg_match( '~\b20\d\d CE\b~', (string) $t ) ) ? $t : preg_replace( '~\b(20\d\d) CE\b~', '$1', (string) $t );
+	}
+
+	/**
+	 * 3.0.168: paragraphs of more than 120 words are cut at a sentence end
+	 * near the middle (Rank Math's limit, and easier to read). The site's own
+	 * articles only: an article whose Writer field names someone other than
+	 * the editor or the team is a guest article and is left as written. The
+	 * words are unchanged. Journaled.
+	 */
+	private static function long_paragraphs() {
+		global $wpdb;
+		require_once __DIR__ . '/paragraphs.php';
+		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( array_unique( array_map( 'intval', $ids ) ) as $id ) {
+			$writer = strtolower( trim( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) );
+			$names  = array_filter( array_map( 'trim', preg_split( '/,|&/', $writer ) ) );
+			if ( $names && array_diff( $names, $own ) ) {
+				continue;
+			}
+			$c = (string) get_post_field( 'post_content', $id, 'raw' );
+			$n = bismika_split_long_paragraphs( $c );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Paragraphs', 'bismika' ), sprintf( '%d articles: paragraphs over 120 words cut at a sentence end', $done ) );
+		}
 	}
 
 	/**
