@@ -16,6 +16,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Site Setup step `hadith_grades` and `inc/data/hadith-grades.json`: 28
+  reports from Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah and Ahmad carry
+  their gradings, checked in the editions and linked; written once, in the
+  text or the notes. Revision batch 19 carries them for the new articles.
+- `.claude/CLAUDE.md`: the Hadith rule (every hadith checked, grading stated).
 - `.claude/CLAUDE.md`: modern years take no era label. Two in older
   articles fixed (`link-wording.json`, seed).
 - Site Setup version 128 runs `articles`, `photos`, `link_wording` and

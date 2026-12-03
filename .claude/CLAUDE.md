@@ -52,6 +52,12 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the number or the volume and page linked to the exact page. Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
 - The `source_names` Site Setup step enforces this on the live site; search new content for these site names before finalising.
 
+## Hadith (owner's fixed rule, set 2026-12-03)
+
+- **Every hadith cited is checked against its collection and its grading is stated.** Al-Bukhari and Muslim are cited by number. Every other report (Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah, Ahmad, al-Hakim, al-Tabarani and the rest) carries the judgment of the critics as the editions record it: the compiler's own grading where he gives one (al-Tirmidhi's *hasan*, *gharib*), al-Albani's, and the *Musnad* editors' for Ahmad, each linked to its page.
+- Where the chain is disputed, name the narrator at issue and what the critics said of him (for example Bashir ibn al-Muhajir: Ibn Ma'in "reliable", Ahmad "*munkar al-hadith*"), and give the verdicts on both sides.
+- A weak report is said to be weak as a fact of the hadith science, never hidden and never presented as sound.
+
 ## Images (owner's fixed rule, set 2026-11-27)
 
 - **Every article has a featured image**, published, scheduled or draft, new or revised. None is released without one; see SSOT §9e-ii.

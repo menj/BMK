@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.169 =
-New article "Does the Qur'an Intercede?", scheduled for 10 December 2027; modern years lose their era label. Site Setup version 128.
+New article "Does the Qur'an Intercede?", scheduled for 10 December 2027; modern years lose their era label; every hadith outside al-Bukhari and Muslim carries its grading. Site Setup version 128.
 = 3.0.168 =
 Paragraphs over 120 words in the site's own articles are cut at a sentence end. Site Setup version 127.
 
@@ -683,6 +683,7 @@ See docs/changelog.md for the full version history.
 = 3.0.169 =
 * Added: "Does the Qur'an Intercede? The Clouds, the Pale Man and the Ransom Hadith" (/quran-intercession-hadith/, 10 Dec 2027): Muslim 804 and 2767, Ibn Majah 3781 and 4341, Ahmad 6626 and 18534, al-Tirmidhi 961 and 2883 with al-Tirmidhi's explanation, al-Bukhari's Khalq Af'al al-'Ibad, al-Nawawi on 2767, Ibn Kathir on 5:29; every source checked and linked.
 * Changed: modern years written without CE or AD ("1599", "1900"), the owner's rule.
+* Added: Site Setup step `hadith_grades` (inc/data/hadith-grades.json, 28 reports): each hadith cited from Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah or Ahmad carries the critics' grading (al-Tirmidhi's own, al-Albani's, the Musnad editors'), checked in the editions and linked. The pale man report (Ibn Majah 3781) now gives its chain: Bashir ibn al-Muhajir, with the verdicts on both sides.
 = 3.0.168 =
 * Fixed: Rank Math's 120-word paragraph limit. Site Setup step `long_paragraphs` cuts each longer paragraph of the site's own articles at a sentence end near its middle, again until none is over the limit (467 paragraphs in 99 of 193 articles; 26 have no sentence end to cut at). Guest articles are left as written. The words are unchanged.
 

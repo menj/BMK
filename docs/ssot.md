@@ -1357,6 +1357,7 @@ Site Setup at 3.0.2 (version 11):
 | `domains` | `inc/data/domains.json` | links to moved sites rewritten in posts, fields, terms, comments, Theme Options |
 | `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
 | `source_names` | (code) | source sites linked from the cited words, never named, in text and footnotes |
+| `hadith_grades` | `hadith-grades.json` | the critics' grading written once after each hadith cited outside al-Bukhari and Muslim (al-Tirmidhi's own, al-Albani's, the *Musnad* editors'), in text and footnotes |
 | `modern_years` | (code) | "CE" removed from modern years (2000 to 2099) in text and footnotes; ancient years keep it |
 | `schedule` | `inc/data/schedule.json` | articles redated once each; a past date stays published, a date ahead is Scheduled |
 | `slugs` | `inc/data/slugs.json` | addresses kept short and keyword-led (3.0.104 undid the long 3.0.76 ones); old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |
