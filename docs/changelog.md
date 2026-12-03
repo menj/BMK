@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.123] - The Qur'an that intercedes - 2026-12-03
+
+### Added
+
+- `inc/data/articles/2026-12-quran-intercession.json`, scheduled for 10
+  December 2027, with its photograph; every hadith and source verified and
+  linked to its page.
+
+### Changed
+
+- `.claude/CLAUDE.md`: modern years take no era label. Two in older
+  articles fixed (`link-wording.json`, seed).
+- Site Setup version 91 runs `articles`, `photos`, `link_wording` and
+  `salutations`.
+
 ## [3.0.122] - Concessive framing purged - 2026-11-30
 
 ### Changed

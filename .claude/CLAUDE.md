@@ -46,6 +46,10 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the number or the volume and page linked to the exact page. Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
 - The `source_names` Site Setup step enforces this on the live site; search new content for these site names before finalising.
 
+## Dates (owner's rule, set 2026-12-03)
+
+- **Modern years take no era label**: write 1900, 1599, 2015, never "1900 AD" or "2015 CE". CE stays only on early dates where it helps (391 CE, 628 CE) and beside a Hijri date ("654 AH (1256 CE)").
+
 ## Images (owner's fixed rule, set 2026-11-27)
 
 - **Every article has a featured image**, published, scheduled or draft, new or revised. None is released without one; see SSOT §9e-ii.

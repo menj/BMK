@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.123
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 91 schedules "Does the Qur'an Intercede?" for December 2027.
+
 ## Upgrading to 3.0.122
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 90 rewrites the fifteen concessive passages on the live site.

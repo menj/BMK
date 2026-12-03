@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.122
+Stable tag: 3.0.123
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.123 =
+New article "Does the Qur'an Intercede?", scheduled for 10 December 2027; modern years lose their era label. Site Setup version 91.
 
 = 3.0.122 =
 Concessive framing purged from the rest of the site: fifteen passages in fifteen older articles rewritten. Site Setup version 90.
@@ -539,6 +542,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.123 =
+* Added: "Does the Qur'an Intercede? The Clouds, the Pale Man and the Ransom Hadith" (/quran-intercession-hadith/, 10 Dec 2027): Muslim 804 and 2767, Ibn Majah 3781 and 4341, Ahmad 6626 and 18534, al-Tirmidhi 961 and 2883 with al-Tirmidhi's explanation, al-Bukhari's Khalq Af'al al-'Ibad, al-Nawawi on 2767, Ibn Kathir on 5:29; every source checked and linked.
+* Changed: modern years written without CE or AD ("1599", "1900"), the owner's rule.
 
 = 3.0.122 =
 * Changed: the whole site scanned for concessive framing (397 articles); fifteen passages that granted a critic's point rewritten, among them "That's a valid point" (eloquence of the Qur'an), "While we concede that…" (the monkeys report), "It is true that many Muslim scholars claim…" (the myth of moderate Islam), "It cannot be denied that…" (Islam spread by the sword) and "Whilst it is true that… he has gathered a large following" (Ali Sina). Texts by named authors quoted in full (al Faruqi, Edward Said) are left as they wrote them.
