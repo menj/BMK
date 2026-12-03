@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1206,7 +1206,8 @@ class Bismika_Setup {
 			$re = '~' . preg_replace_callback( '~href\\\\="(/[^"]*?)"~', static function ( $m ) { // preg_quote() wrote href\="...".
 				return 'href="(?:https?://[^/"]+)?' . $m[1] . '"';
 			}, preg_quote( (string) $r['from'], '~' ) ) . '~u';
-			$new = preg_replace( $re, (string) $r['to'], $post->post_content, 1, $n );
+			/* 3.0.97: "all" replaces every match (a form of address dropped through an article). */
+			$new = preg_replace( $re, (string) $r['to'], $post->post_content, empty( $r['all'] ) ? 1 : -1, $n );
 			if ( $n && null !== $new ) {
 				self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
 				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -1858,7 +1859,7 @@ class Bismika_Setup {
 			}
 			delete_transient( 'bismika_redirect_rules' );
 		}
-		self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( '%1$d addresses over 60 characters shortened, each with a 301 from the old one; %2$d links in articles updated', count( $renamed ), $links ) );
+		self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( '%1$d addresses shortened, each with a 301 from the old one; %2$d links in articles updated', count( $renamed ), $links ) );
 		if ( $taken ) {
 			self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( 'Left as they were, the shorter name being in use: %s', implode( ', ', $taken ) ) );
 		}
@@ -1909,7 +1910,7 @@ class Bismika_Setup {
 					'post_type'      => 'post',
 					'post_status'    => in_array( $r['status'] ?? 'publish', array( 'publish', 'draft', 'pending' ), true ) ? ( $r['status'] ?? 'publish' ) : 'draft',
 					'post_title'     => $r['title'],
-					'post_name'      => $r['slug'],
+					'post_name'      => bismika_slug_now( (string) $r['slug'] ),
 					'post_excerpt'   => $r['excerpt'],
 					'post_content'   => $r['content'],
 					'post_author'    => (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID', 'orderby' => 'ID' ) )[0] ?? 1 ),
@@ -2197,6 +2198,94 @@ class Bismika_Setup {
 	}
 
 	/**
+	 * 3.0.133: a modern year is written plain ("November 2026", not "November
+	 * 2026 CE"). CE stays on ancient years, where a bare number is unclear.
+	 */
+	public static function modern_years_clean( $t ) {
+		return ( '' === (string) $t || ! preg_match( '~\b20\d\d CE\b~', (string) $t ) ) ? $t : preg_replace( '~\b(20\d\d) CE\b~', '$1', (string) $t );
+	}
+
+	/**
+	 * 3.0.168: paragraphs of more than 120 words are cut at a sentence end
+	 * near the middle (Rank Math's limit, and easier to read). The site's own
+	 * articles only: an article whose Writer field names someone other than
+	 * the editor or the team is a guest article and is left as written. The
+	 * words are unchanged. Journaled.
+	 */
+	private static function long_paragraphs() {
+		global $wpdb;
+		require_once __DIR__ . '/paragraphs.php';
+		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( array_unique( array_map( 'intval', $ids ) ) as $id ) {
+			$writer = strtolower( trim( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) );
+			$names  = array_filter( array_map( 'trim', preg_split( '/,|&/', $writer ) ) );
+			if ( $names && array_diff( $names, $own ) ) {
+				continue;
+			}
+			$c = (string) get_post_field( 'post_content', $id, 'raw' );
+			$n = bismika_split_long_paragraphs( $c );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Paragraphs', 'bismika' ), sprintf( '%d articles: paragraphs over 120 words cut at a sentence end', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.133: strips CE from modern years in the text and the footnotes of
+	 * every article and page. Journaled.
+	 */
+	private static function modern_years() {
+		global $wpdb;
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content REGEXP '20[0-9][0-9] CE'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$meta = $wpdb->get_col( "SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = 'footnotes' AND p.post_type IN ('post','page') AND p.post_status IN ('publish','future','draft','private') AND m.meta_value REGEXP '20[0-9][0-9] CE'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( array_unique( array_map( 'intval', array_merge( $ids, $meta ) ) ) as $id ) {
+			$changed = false;
+			$c       = (string) get_post_field( 'post_content', $id, 'raw' );
+			$n       = self::modern_years_clean( $c );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$changed = true;
+			}
+			$f     = (string) get_post_meta( $id, 'footnotes', true );
+			$notes = '' !== $f ? json_decode( $f, true ) : null;
+			if ( is_array( $notes ) ) {
+				$touched = false;
+				foreach ( $notes as $k => $note ) {
+					if ( isset( $note['content'] ) ) {
+						$x = self::modern_years_clean( (string) $note['content'] );
+						if ( $x !== $note['content'] ) {
+							$notes[ $k ]['content'] = $x;
+							$touched                = true;
+						}
+					}
+				}
+				if ( $touched ) {
+					self::$journal->record_meta( $id, 'footnotes' );
+					update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+					$changed = true;
+				}
+			}
+			if ( $changed ) {
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Years', 'bismika' ), sprintf( '%d articles: modern years written without CE', $done ) );
+		}
+	}
+
+	/**
 	 * 3.0.107: recent articles redated (inc/data/schedule.json, slug =>
 	 * site-time date), once each, so they do not all carry the same week.
 	 * A past date keeps the article published; a date ahead makes it
@@ -2284,11 +2373,79 @@ class Bismika_Setup {
 	 * so a later edit of the article is kept; notes are renumbered in the
 	 * order they appear. Journaled.
 	 */
+	/**
+	 * 3.0.149: the note on David Wood's live stream "Farid Responds to the
+	 * Quran's Alexander the Great Blunder" names its channel and date and
+	 * links the stream, rel="nofollow noopener". Text and footnotes of every
+	 * article; a note already linked is left. Journaled.
+	 */
+	public static function stream_source_clean( $t ) {
+		if ( '' === (string) $t || false === strpos( (string) $t, 'Alexander the Great Blunder' ) ) {
+			return $t;
+		}
+		$re  = '~live stream (?:“|&\#8220;)Farid Responds to the Quran(?:’|&\#8217;)s Alexander the Great Blunder(?:”|&\#8221;), November 2026,~u';
+		$new = 'live stream &#8220;<a href="https://www.youtube.com/watch?v=mEPirxUkypE" rel="nofollow noopener">Farid Responds to the Quran&#8217;s Alexander the Great Blunder</a>&#8221;, Apologetics Roadshow, 29 November 2026,';
+		return preg_replace( $re, $new, (string) $t );
+	}
+
+	private static function stream_source() {
+		global $wpdb;
+		$like = "LIKE '%Alexander the Great Blunder%'";
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content {$like}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$meta = $wpdb->get_col( "SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = 'footnotes' AND p.post_type IN ('post','page') AND p.post_status IN ('publish','future','draft','private') AND m.meta_value {$like}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( array_unique( array_map( 'intval', array_merge( $ids, $meta ) ) ) as $id ) {
+			$changed = false;
+			$c       = (string) get_post_field( 'post_content', $id, 'raw' );
+			$n       = self::stream_source_clean( $c );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$changed = true;
+			}
+			$f     = (string) get_post_meta( $id, 'footnotes', true );
+			$notes = '' !== $f ? json_decode( $f, true ) : null;
+			if ( is_array( $notes ) ) {
+				$touched = false;
+				foreach ( $notes as $k => $note ) {
+					if ( isset( $note['content'] ) ) {
+						$x = self::stream_source_clean( (string) $note['content'] );
+						if ( $x !== $note['content'] ) {
+							$notes[ $k ]['content'] = $x;
+							$touched                = true;
+						}
+					}
+				}
+				if ( $touched ) {
+					self::$journal->record_meta( $id, 'footnotes' );
+					update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+					$changed = true;
+				}
+			}
+			if ( $changed ) {
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Sources', 'bismika' ), sprintf( '%d articles: the live stream note links its source, nofollow', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.145: long browser caching written into .htaccess (inc/performance.php,
+	 * the mod_rewrite_rules filter) by saving the rewrite rules once.
+	 */
+	private static function cache_rules() {
+		flush_rewrite_rules( true );
+		self::row( 'Performance', __( 'Browser caching', 'bismika' ), 'Images, fonts, stylesheets and scripts are served with a one-year cache lifetime where the server reads .htaccess' );
+	}
+
 	/** 3.0.102: queue the library for its 600, 900 and 1,200-pixel copies (inc/performance.php), made in the background. */
 	private static function image_sizes() {
 		if ( function_exists( 'bismika_resize_queue' ) ) {
 			$n = bismika_resize_queue();
-			self::row( 'Images', __( 'Smaller copies', 'bismika' ), sprintf( '%d images queued for 600, 900 and 1,200-pixel copies, made a few each minute', $n ) );
+			self::row( 'Images', __( 'Smaller copies', 'bismika' ), sprintf( '%d images queued for 600, 900 and 1,200-pixel copies and their AVIF copies, made a few each minute', $n ) );
 		}
 	}
 
@@ -2317,7 +2474,26 @@ class Bismika_Setup {
 				$changed[] = 'Abstract';
 			}
 
-			$ins = $data['inserts'][ $slug ] ?? null;
+			/* 3.0.150: one insert, or a list of them, for an article. */
+			$inserts = $data['inserts'][ $slug ] ?? array();
+			$inserts = ( is_array( $inserts ) && isset( $inserts[0] ) ) ? $inserts : array( $inserts );
+			foreach ( $inserts as $ins ) {
+			/*
+			 * 3.0.152: an insert may replace an earlier version of itself: the
+			 * old section, from its marker comment to the next heading after
+			 * its own, is removed first, and the new one is added below.
+			 */
+			if ( is_array( $ins ) && ! empty( $ins['supersedes'] ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
+				$old = strpos( $content, '<!-- ' . $ins['supersedes'] . ' -->' );
+				if ( false !== $old ) {
+					$own = strpos( $content, '<!-- wp:heading', $old );
+					$end = false !== $own ? strpos( $content, '<!-- wp:heading', $own + 10 ) : false;
+					if ( false !== $end ) {
+						$content   = substr( $content, 0, $old ) . substr( $content, $end );
+						$changed[] = 'section replaced';
+					}
+				}
+			}
 			if ( is_array( $ins ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
 				/* 3.0.103: 'raw' places the insert straight before the last occurrence of 'before' (e.g. "[cite]"). */
 				if ( 'raw' === ( $ins['at'] ?? '' ) ) {
@@ -2346,6 +2522,7 @@ class Bismika_Setup {
 						$content = rtrim( $content ) . "\n\n<!-- wp:footnotes /-->";
 					}
 				}
+			}
 			}
 
 			if ( null !== $notes ) {

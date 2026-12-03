@@ -87,7 +87,7 @@ function bismika_notes_bracketed( $html ) {
 	if ( false === strpos( $html, '[1]' ) ) {
 		return $html;
 	}
-	$words = '(?:Notes?|References?|End\s?notes|Foot\s?notes?|Sources)';
+	$words = '(?:Notes?(?:\s*(?:&amp;|&|and)\s*References?)?|References?|End\s?notes|Foot\s?notes?|Sources)';
 	$head  = '~<(p|h[2-6])\b[^>]*>\s*(?:<(?:strong|b|em|span|u)\b[^>]*>\s*)*' . $words . '\s*:?\s*(?:</(?:strong|b|em|span|u)>\s*)*</\1>\s*~i';
 	$item  = '~\G\s*<p\b[^>]*>\s*(?:<(?:a|sup|span|strong|b)\b[^>]*>\s*)*\[(\d{1,3})\]\s*(?:</(?:a|sup|span|strong|b)>\s*)*(.*?)</p>~s';
 	if ( ! preg_match_all( $head, $html, $heads, PREG_OFFSET_CAPTURE ) ) {

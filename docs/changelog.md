@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.123] - The Qur'an that intercedes - 2026-12-03
+## [3.0.169] - The Qur'an that intercedes - 2026-12-03
 
 ### Added
 
@@ -18,7 +18,574 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 - `.claude/CLAUDE.md`: modern years take no era label. Two in older
   articles fixed (`link-wording.json`, seed).
-- Site Setup version 91 runs `articles`, `photos`, `link_wording` and
+- Site Setup version 128 runs `articles`, `photos`, `link_wording` and
+## [3.0.168] - Paragraphs over 120 words - 2026-12-01
+
+### Fixed
+
+- `inc/site-setup/paragraphs.php` and Site Setup step `long_paragraphs` (version 127): a paragraph of more than 120 words in the site's own articles is cut at a sentence end near its middle, each half at least 25 words, again until none is over the limit. Run over the 193 own articles in the data files: 467 long paragraphs became 26 (no cut that keeps both halves at 25 words), in 99 articles, with the text word for word identical. Never inside a tag, a note or after an abbreviation or an initial. Guest articles (a Writer other than the editor or the team) are left as written. Journaled, so Undo restores them.
+
+---
+
+## [3.0.167] - A closing for the David Wood index - 2026-12-01
+
+### Added
+
+- `inc/data/series-preambles/david-wood.html` ends with a two-sentence closing and the closing formula. The 2005 conclusions had been removed from the index in 3.0.158 (they stay in "Wood Chopped Down"), which left the page without one. A scan of the site's own articles for a missing opening or closing found the rest complete: of 38 flagged, all but this page open with a lead and close with a closing paragraph.
+
+---
+
+## [3.0.166] - The reinventing-the-wheel line stays - 2026-12-01
+
+### Fixed
+
+- Editor's instruction: keep "we are not interested in reinventing the wheel and waste our time in responding" in "Wood Chopped Down". The two `link-wording.json` entries of 3.0.165 that reworded it ("are not new to Muslims, and to show that" and "the answers to them have been available for a long time") are removed; two reverse entries restore the original on a site that already applied them. Site Setup version 126 runs `link_wording`.
+
+---
+
+## [3.0.165] - Wood Chopped Down checked and updated - 2026-12-01
+
+### Changed
+
+- The article was assembled as it reads after Site Setup and read through. `link-wording.json` (13 entries, slug `wood-chopped-down`): the introduction now matches the new answers ("Each claim is set out below with its verdict, a detailed answer and a link to the full discussion"); the lines that narrated the writer ("we are not interested in reinventing the wheel", "We will not make secret of the fact", "We also demand evidence", "we are not disturbed by the secret desires") are reworded to statements about Wood and the claims.
+
+### Fixed
+
+- "Martin Ling" to "Martin Lings"; "Zwemmer" to "Zwemer"; "ever-intolerent" and "fanatical intolerence"; "Wood continue to persist". Site Setup version 125 runs `link_wording`.
+
+---
+
+## [3.0.164] - Cousin marriage: the health section in context - 2026-12-01
+
+### Changed
+
+- "Cousin Marriage in Islam and the Bible": the health section is replaced (`bm:cousin-health-2` supersedes `bm:cousin-health`, `article-fixes.json`). It now opens with the Born in Bradford cohort (Sheridan and others, Lancet 382, 2013: 13,776 babies, 3 per cent with an anomaly, 18 per cent first-cousin unions, RR 2.19, 31 per cent of anomalies in Pakistani-origin children), then the context in the same paper (baseline; RR 1.83 for mothers over 34; degree-level education RR 0.53), Bittles and Black, Tadmouri and others, the National Society of Genetic Counselors' recommendations (Bennett and others, 2002), Modell and Darr, the Geneva workshop and the 2021 practice resource. Quotations read in the abstracts. Site Setup version 124.
+
+---
+
+## [3.0.163] - Cousin marriage: the health findings - 2026-12-01
+
+### Added
+
+- "Cousin Marriage in Islam and the Bible" (`article-fixes.json`, marker `bm:cousin-health`, five footnotes): the health findings of the cited studies with their qualifiers, as the authors state them, set against what Wood's co-hosts did with the word "inbreeding". Bittles and Black (mortality in first-cousin progeny about 3.5 per cent higher, with the demographic, social and economic factors, the shift to morbidity, the expected decline); Tadmouri and others (recessive disorders; the contested links to fertility and fetal wastage; rates rising in Qatar, Yemen and the UAE; 25 to 30 per cent first-cousin marriages in Arab countries); Modell and Darr (Nature Reviews Genetics 2002: counselling and carrier testing, not discouragement); the Geneva workshop (2011); a practice resource of 2021 (Journal of Genetic Counseling). Quotations read in the abstracts.
+
+---
+
+## [3.0.162] - Hand-numbered notes and credit lines - 2026-12-01
+
+### Fixed
+
+- `inc/footnotes/hand-notes.php`: articles whose notes are plain numbered paragraphs at the foot, with the figures typed into the text, now get the theme's footnotes: "The Ahruf of the Qur'aan" (33 notes) and "The Qira'aat of the Qur'an" (51). A typed superscript number placed before a note is dropped ("New Testament Versions", three places). The stored articles are not changed; the conversion runs when the page is drawn.
+- `inc/credits.php`: the credit and byline lines at the head of an article ("Chapter 10 of ... Compiled by ...", "Review taken from ...", an author's name in bold, a `div.author`) are gathered into one block under the title, small, with a gold rule (`.bismika-credit`, `single.css`); 89 articles.
+- `inc/headings.php`: one heading order. The first heading in an article is an h2, then h3, then h4, with no level skipped; 69 articles opened at h3 or jumped levels (h3 to h5; h5 and h6 used for sections, as in "Wood Chopped Down"). Headings in quotations, figures, boxes, lists and tables are left alone. Re-levelled when the page is drawn.
+- `inc/footnotes/notes-unify.php`: the notes list headed "Notes & References" is recognised (two articles).
+- `inc/footnotes/hand-notes.php`: notes in small `<ul>` blocks after the quotations are made footnotes ("Jihad" by Arnold, 3 notes); a reprinted book's page numbers ("[446]" in bold between rules) become a small margin mark.
+- "Cousin Marriage in Islam and the Bible" (`article-fixes.json`, marker `bm:cousin-research`, three new sections and eight footnotes): Ibn Kathir on Qur'an 33:50 (his comparison with the Jewish and Christian rules), the Talmud (Yebamoth 62b) on marriage to a sister's daughter, Fourth Lateran Council canon 50, Goody and Brundage on the Church's prohibited degrees, Darwin and Emma Wedgwood, and three studies: Bittles and Black (PNAS 2010), Hamamy and others (Genetics in Medicine 2011), Tadmouri and others (Reproductive Health 2009). Every quotation was read in its source; Site Setup version 122 runs `article_fixes`.
+- `inc/data/writers.json`: the authors of 59 reprinted and signed articles are named in the Writer field (Site Setup `writers`, version 122), and a line that repeats the Writer is left out of the credit block. Existing values are kept.
+- `.claude/tools/article_standard.py` and `docs/article-standard.md`: the standard for the site's own articles, and a script that measures it.
+- `inc/footnotes/hand-notes.php`: a "}}" with no "{{" before it is dropped ("Musiun, expanding").
+- `inc/blocks.php`: the drop cap passes over a credit or byline line at the top. Nine articles had the large letter on the credit line (Ahruf, Review of Burton, Qadi Iyad on Zayd and Zaynab, Taken from Sharif, Adapted from Shabbir Ally, Jeffery materials, de Blois on Luxenberg, Gospel Fictions, the tape lecture).
+
+---
+
+## [3.0.161] - Klar on the Alexander thesis - 2026-12-01
+
+### Added
+
+- Marianna Klar, "Qur'anic Exempla and Late Antique Narratives" (Oxford Handbook of Qur'anic Studies, OUP, 2020, uncorrected proofs read in full): cited under Claims A and C on the David Wood index, and as a new section ("What the specialist literature says of the Alexander thesis", marker `bm:wood-dq-klar`) in "Of the Sun Setting in Murky Water". Page numbers are those of the proofs.
+
+---
+
+## [3.0.160] - Verdicts for the recent claims - 2026-12-01
+
+### Added
+
+- A "Verdict:" line under each of Claims A to F on the David Wood index (`inc/data/series-preambles/david-wood.html`), in the wording used for the seven older claims. The "Verdict" lines in "Wood Chopped Down" are unchanged.
+
+---
+
+## [3.0.159] - Detailed answers in Wood Chopped Down - 2026-12-01
+
+### Added
+
+- Under each of the seven claims in "Wood Chopped Down", a section headed "The answer" (`article-fixes.json`, markers `bm:wood-claim-1` to `bm:wood-claim-7`). Sources: the Qur'an (Yusuf Ali), al-Bukhari 3, 3231 and 3894 read in the Arabic text, Ibn Ishaq in Guillaume for Ka'b ibn al-Ashraf, the Bible (ESV, linked verse by verse), and the site's own studies. Site Setup version 120 runs `article_fixes`.
+
+---
+
+## [3.0.158] - One home for the 2005 review - 2026-12-01
+
+### Changed
+
+- `inc/data/series-preambles/david-wood.html` no longer repeats the 2005 review that the article "Wood Chopped Down" already holds: the 2005 introduction, the conclusions and the Renan and Numbers 31 notes are removed. The 2023 update, the 2026 claims and the seven answers stay, with a link to `/wood-chopped-down/`.
+
+### Added
+
+- Claim D on the David Wood index quotes the three reports (al-Bukhari 2581 and 3775, Muslim 2442), Ibn Hajar on 2581 and the lexicon entries for liḥāf, each read in the Arabic texts and linked to its page.
+- `article-fixes.json` inserts two paragraphs into "Wood Chopped Down": a link to `/responses/david-wood/` at the top, and at the end the publisher and year of the biographies it names (Lings 1983, Haykal 1976, Mubarakpuri 2002) with the same link. Site Setup version 119 runs `article_fixes`.
+
+---
+
+## [3.0.157] - Publisher and year for the cited biographies - 2026-12-01
+
+### Changed
+
+- The David Wood index gives the publisher and year of the three biographies it cites: Lings (London: George Allen & Unwin and the Islamic Texts Society, 1983), Haykal (Indianapolis: North American Trust Publications, 1976) and Mubarakpuri (Riyadh: Darussalam, 2002), checked against a library catalogue.
+
+---
+
+## [3.0.156] - David Wood index - 2026-12-01
+
+### Changed
+
+- `inc/data/series-preambles/david-wood.html` holds the answer to David Wood (introductions of 2005 and 2023 and seven claims with their answers), shown on `/responses/david-wood/`.
+- The article "Wood Chopped Down" takes the slug `wood-chopped-down` (`slugs.json` chain); `missionary-belligerence` redirects.
+
+### Added
+
+- The David Wood page carries the fundraiser facts (created 19 April 2023, goal $20,000, $214,702 raised in the 2024 capture) and the full screenshot with only the child's face and two donors' names covered. Originals and the evidence note are in `docs/evidence/` (see `docs/evidence/david-wood.md`).
+- Rank Math redirects `/david-wood/` and `/polemical-rebuttals/david-wood/` to the index (`inc/redirects.php`).
+- Site Setup version 118 runs `slugs` and `redirects` on sites upgrading from 117.
+
+---
+
+## [3.0.155] - The five sections checked against the book - 2026-12-01
+
+### Fixed
+
+- With the book's text (the epub supplied), the entries added in 3.0.153 were checked line by line. Confirmed word for word: Shenk and Dueck's lament and "collusion of religion and the sword" (ch. 10); Woodberry's definition of proselytism, the guideline on the legal right to exist, the guideline on comparing ideals with ideals, and 1 Peter 3:15 (ch. 14); Omar's account of Franklin Graham ("a very evil and wicked religion"), Don Richardson (*Secrets of the Koran*), the 30,000 Arabic Bibles of the 1991 Gulf War, the Time report of April 2003 (the International Mission Board and Samaritan's Purse on the Jordanian border, "aid evangelism"), and Abdul Rahman (converted in 1990 as a medical assistant for a Christian aid group in Peshawar; arrested February 2006) (ch. 15). The authors' titles agree with the contributors' notes.
+- Corrected: Woodberry writes that he has "felt free to adopt and adapt materials" from the reports of two consultations (Chambésy 1976; Hartford 15 October 1999), so the guidelines are described as adapted from them, in "Wood Chopped Down" and in "A Vision of the Future Without Islam". In the note on 1 Peter 3:15 the words "ESV" are removed, since Woodberry's wording is not that translation. Site Setup version 117.
+
+---
+
+## [3.0.154] - The Wood Chopped Down update checked against its source - 2026-12-01
+
+### Fixed
+
+- The 3.0.153 entries were read against their sources. ChurchLeaders (Stephanie Martin, 20 November 2025, pages 1 and 2) confirms: Wood, 49, confessed on the 9 November episode to sex with a 13-year-old and a 15-year-old when he was 18, "before I went to jail" (his 1994 arrest for assaulting his father with a hammer), while out on bond awaiting trial in Virginia; he said someone was going to "expose" him; the Mark 5:1-20 passage and the three quotations. Three wordings are corrected (see readme) and the notes link both pages with `rel="nofollow noopener"`. The Bible references in the Wood entry link to the verse. Site Setup version 116.
+- Not checked, for lack of the book's text: the quotations from Woodberry, Shenk and Dueck and Omar in *Peace-Building by, between, and beyond Muslims and Evangelical Christians* (Lexington Books, 2009), chapters 10, 14 and 15; and Omar's figures (30,000 Arabic Bibles in 1991; Abdul Rahman's conversion in 1990 in Peshawar).
+
+---
+
+## [3.0.153] - New sections from evangelical and Muslim scholarship - 2026-12-01
+
+### Added
+
+Site Setup version 115 runs `link_wording` again with twelve new entries in
+`inc/data/link-wording.json`, for articles by Mohd Elfie Nieshaem Juferi
+only. Each article gains an "Updated 27 November 2026" note and a section:
+
+- **Wood Chopped Down**: "An Update: The Man of the Tombs and the Man Who
+  Waited to Be Exposed" (David Wood's confession of 9 November 2025, his use
+  of Mark 5, the timing of the confession, his unfalsifiable claim, J.
+  Dudley Woodberry's guideline on comparing ideals with ideals, and a
+  verdict). "Mr." is dropped from "Mr. Wood" throughout.
+- **Muhammad and the Lies About Him**: "The same lies from today's
+  pulpits" (Franklin Graham and Don Richardson, and the "aid evangelism" of
+  1991 and 2003, from Abdul Rashied Omar).
+- **Persecution of Muslims by Christians**: "A lament from the evangelical
+  side" (Wilbert R. Shenk and Alvin C. Dueck on the Crusades and "the
+  collusion of religion and the sword").
+- **Some Thoughts on Muslims Converting to Christianity**: "Conversion
+  bought with aid" (Woodberry's definition of proselytism; Omar on Abdul
+  Rahman and aid evangelism in Iraq).
+- **A Vision of the Future Without Islam**: "The first test they fail"
+  (Woodberry's guideline on each community's right to exist).
+
+Sources: ChurchLeaders (20 November 2025, pages 1 and 2); Mark 5:3–5 and
+5:18–20 (ESV); chapters 10, 14 and 15 of Abu-Nimer and Augsburger (eds.),
+*Peace-Building by, between, and beyond Muslims and Evangelical
+Christians* (Lexington Books, 2009), cited by chapter because the ebook
+edition carries no page numbers.
+
+### Changed
+
+- `link_wording` entries may carry `"all": true` to replace every match
+  (used to drop "Mr." from "Mr. Wood").
+
+### Fixed
+
+- `bismika_compare_text()`: a stray byte of invalid UTF-8 in an old
+  article made its `/u` patterns return null and raised a deprecation
+  notice; the text is now repaired first.
+
+---
+
+---
+
+## [3.0.152] - 3.0.151's section reaches sites that ran 3.0.150 - 2026-12-01
+
+### Fixed
+
+- A section is added once, by its marker, so a site at Site Setup version 113 kept the 3.0.150 wording of "The twelve “problems” of “The Quran’s Biggest Blunder”" and never received 3.0.151's changes (Jalalayn read and quoted). `Bismika_Setup::article_fixes()` now honours `supersedes` on an insert: when the old marker comment is present and the new marker is not, the old section (from its marker comment to the next heading after its own) is removed and the new one added in its place. The section's marker is now `bm:wood-dq-talk-2` and it supersedes `bm:wood-dq-talk`. Fresh installs and sites that never ran 113 get the new section directly. Site Setup version 114 (`article_fixes`, `salutations`).
+
+---
+
+## [3.0.151] - Jalalayn checked and quoted - 2026-12-01
+
+### Changed
+
+- `inc/data/article-fixes.json`, insert `bm:wood-dq-talk`: the *Tafsīr al-Jalālayn* is read, not taken from Wood. On 18:83 it reads ذي القرنين اسمه الإسكندر ولم يكن نبيا ("whose name was Alexander; he was not a prophet"); on 18:90 it says the people of the east are the Zanj, "their land does not bear building" and "they have burrows in which they vanish at sunrise". Both are now quoted and cited. A site that ran Site Setup version 113 before this release keeps the earlier wording of that section (the insert is made once, by its marker). No Site Setup step.
+
+---
+
+## [3.0.150] - The twelve problems of "The Quran's Biggest Blunder" - 2026-12-01
+
+### Added
+
+- `inc/data/article-fixes.json`: a second insert (marker `bm:wood-dq-talk`) in "Of the Sun Setting in Murky Water", before Conclusions. David Wood's talk (https://www.youtube.com/watch?v=vbgU6YWhdbs, linked with `rel="nofollow noopener"`, Apologetics Roadshow, 24 September 2026) numbers twelve problems with Qur'an 18:83-101. The section answers them from the texts: Qur'an 16:103 and Ibn Kathir on it (the accusation of a foreign teacher); Mufti Muhammad Shafi on the name, the identity and whether Dhul-Qarnayn was a prophet (the scholars differ); Ibn Kathir on 18:86 (the sun seen as setting in the sea, not a place in the sky; such tales "come from the myths of the People of the Book"), on 18:90 (a people without buildings or trees; Qatada on their tunnels), and on 18:93 and 18:98 (the barrier, the hole already opened in it, "All of this will happen before the Day of Resurrection"). Timestamps are those of the transcript supplied.
+- `Bismika_Setup::article_fixes()` accepts a list of inserts for one article, each with its own marker; the first insert in this article is untouched. Site Setup version 113 (`article_fixes`, `salutations`).
+
+---
+
+## [3.0.149] - The stream source linked, nofollow - 2026-12-01
+
+### Changed
+
+- The note for "Farid Responds to the Quran's Alexander the Great Blunder" (Apologetics Roadshow, streamed live 29 November 2026) links https://www.youtube.com/watch?v=mEPirxUkypE with `rel="nofollow noopener"`, in `inc/data/article-fixes.json` (14 places) and `inc/data/articles/2026-11-wood-stream-answers.json` (4). New Site Setup step `stream_source` (`Bismika_Setup::stream_source_clean()`) makes the same change in the text and footnotes of the published articles. Site Setup version 112.
+
+---
+
+## [3.0.148] - No ads in the polemics panel - 2026-12-01
+
+### Changed
+
+- The home page's polemics section (`.bismika-polemics`: the lead panel, the numbered list and the "All polemical rebuttals" button) takes no auto ads. AdSense cannot be told in code where not to place a unit, so: `assets/js/theme.js` removes a `.google-auto-placed` unit (or an `ins`) the moment it is inserted inside `.bismika-polemics` or any `[data-bismika-no-ads]` element, before it fills; `assets/css/auto-ads.css` hides the frame and Google's link annotations (`google-anno-t`, `google-anno-c`) there meanwhile; `patterns/home-polemics.php` carries `google-anno-skip`, the class Google reads to leave an area's text alone, which keeps the "Find Prayer Mats" pill out of the lead excerpt.
+- To keep ads out of another area, give it `data-bismika-no-ads` (HTML attribute on a block's Advanced settings) or add its class to the `noAds` selector in `theme.js` and to the `auto-ads.css` rule. The AdSense account's Auto ads, Ad placement exclusions can also exclude the area by page and element.
+- No Site Setup step.
+
+---
+
+## [3.0.147] - GTmetrix image and animation fixes - 2026-12-01
+
+### Fixed
+
+GTmetrix, 30 November 2026 (Chrome 154, Lighthouse 12.6.1; theme 3.0.140): Performance 51%, Structure 96%, LCP 1.9 s, TBT 513 ms, CLS 0.18. Most findings were met by 3.0.145 and 3.0.146; these remained.
+
+- **Defer offscreen images and Properly size images:** `assets/images/logo-circle-white-128.webp` (new, 7.6 KiB) replaces the 300-pixel file in the footer and the search overlay, both shown at 64 and 52 pixels, with `loading="lazy"`, `decoding="async"` and their size attributes (`BISMIKA_LOGO_CIRCLE_URL`). The editor portrait in "New Here? Start Here" is lazy with its 64-pixel size. The header logo carries `srcset`: `logo-header-133.avif` (6.6 KiB, new) at 1x, `logo-header-266.avif` at 2x.
+- **Avoid non-composited animations:** `.bismika-consent__btn` no longer transitions `border-color`.
+- No Site Setup step.
+- Not changed: server response (956 ms), the DOM size (1,557 elements), Google's scripts and the fonts that Google's consent dialog loads from fonts.gstatic.com.
+
+---
+
+## [3.0.146] - Ad scripts load on the first interaction - 2026-12-01
+
+### Changed
+
+- New `inc/ads-delay.php`. An output buffer from `template_redirect` rewrites each normally running `<script src>` for `pagead2.googlesyndication.com/pagead/js/adsbygoogle.js` or `fundingchoicesmessages.google.com` to `type="text/bm-delayed"` with the address in `data-bm-src`. A small inline loader (`#bismika-ads-delay`, `wp_footer` priority 100) starts them on the first scroll, wheel, touch, pointer, key or mouse event, or after 20 seconds; `window.bismikaAdsStart()` starts them at once. Skipped: admin, feeds, AJAX, REST, 404s and the Customizer, and any script whose type consent has already set (`text/plain`). The `bismika_ads_delay` filter turns it off.
+- `assets/js/ads.js`: a held-back library counts as live, so the theme's slots are not removed before it loads; their `adsbygoogle.push()` calls queue and are served when the library arrives.
+- Expect fewer ad impressions from visitors who leave before interacting. No Site Setup step.
+
+---
+
+## [3.0.145] - PageSpeed fixes - 2026-12-01
+
+### Fixed
+
+PageSpeed Insights, 1 December 2026, home page: mobile 45 (LCP 4.7 s, CLS 0.493, TBT 470 ms), desktop 68 (LCP 1.1 s, CLS 0.274, TBT 280 ms); accessibility 97, best practices 100, SEO 100.
+
+- **Improve image delivery** (533 KiB desktop, 98 KiB mobile): `bismika_picture()` builds the AVIF `<source>` only from candidates whose AVIF copy exists. The copies made in the background by `bismika_resize_batch()` (600, 900 and 1,200 pixels) never got one, so the source held the full-size AVIF alone and the browser took it for a 380-pixel card. `bismika_resize_batch()` now calls `bismika_avif_siblings()` for each size it makes and for sizes already made. Site Setup step `image_sizes` queues the library again.
+- **Use efficient cache lifetimes** (1,155 KiB desktop, 688 KiB mobile; every file at 4 hours): `inc/performance.php` adds a "BISMIKA cache" block (`mod_expires`, `mod_headers`; one year, immutable for images and fonts) to the WordPress rewrite rules; the new Site Setup step `cache_rules` saves them into `.htaccess`. Where the server ignores `.htaccess`, or Cloudflare's Browser Cache TTL overrides origin headers, set it to "Respect Existing Headers".
+- **Network dependency tree** (Montserrat faces at 2.7 s): `bismika_preload_fonts()` preloads regular, semibold and bold.
+- **Render-blocking requests** (600 ms): `consent.js` loads with `defer`; the cover and navigation block styles print inline (`styles_inline_size_limit` 12,000).
+- Smaller WebP and AVIF copies (`wp_editor_set_quality` 72): thumbnails flagged for compression.
+- **Lists do not contain only li** (accessibility): an auto ad dropped directly into a list gets `role="listitem"` (`assets/js/theme.js`).
+- Site Setup version 111 (`image_sizes`, `cache_rules`).
+
+### Not in the theme
+
+- Server response 811 ms (page cache and host), Cloudflare's beacon, and Google's ad, consent and tag scripts (unused JavaScript, forced reflow, main-thread time) come from outside the theme.
+- The layout shift (0.274 and 0.493) is the unit Google inserts above the home page's main block ("Discover more"); its format is set in AdSense, under Auto ads.
+
+---
+
+## [3.0.144] - Four short addresses made clearer - 2026-12-01
+
+### Changed
+
+- `inc/data/slugs.json`: `allegations-on-muhammad` is `allegations-about-muhammad`; `i-am-what-i-am` is `i-am-what-i-am-reply`; `depictions-of-prophets` is `disparaging-depictions`; `kantian-philosophy` is `kantian-philosophy-islam`. The chain keeps every earlier address redirecting. Site Setup version 110 (`slugs`, `redirects`).
+- Reviewed and kept: the other hand-cut addresses from 3.0.143.
+
+---
+
+## [3.0.143] - Shorter article addresses, articles dropped - 2026-12-01
+
+### Changed
+
+- `inc/data/slugs.json`: 170 new entries, each from the address an article has now to its new one. A leading "a", "an" or "the" is dropped; where that leaves more than 35 characters the articles inside are dropped too, and where it is still too long a short keyword address is used by hand ("dar-al-islam-dar-al-harb", "eid-al-adha", "zionism-exposed"). Every address is 35 characters or fewer. `bismika_slug_now()` follows the chain, so the original archive address, the 3.0.104 address and the new one all reach the article; the `slugs` step renames each post once, keeps the old names as `_wp_old_slug` and rewrites links in other articles.
+- The `redirects` step writes the old addresses, with their `/comment-page-N` forms, into Rank Math (existing rules are updated in place).
+- `articles` step: a new article is created under its address in `slugs.json`, so a fresh install never makes a long one.
+- `inc/data/series-preambles/sam-shamoun.html`: one link updated. Site Setup version 109 (`slugs`, `redirects`).
+
+---
+
+## [3.0.142] - Dibelius and Conzelmann quoted through an article - 2026-12-01
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "as quoted in Pancha Wiguna Yahya"): blockquote after note 33, the passage on 1 Timothy 2:1-7 (p. 39) as quoted in Pancha Wiguna Yahya, Diligentia 2.1 (open access). Note 33 cites the article. Site Setup version 108.
+- Still unquoted (no accessible text): Collins, McDonald (*Formation of the Biblical Canon*, vol. 2; the review found concerns a different McDonald book).
+
+---
+
+## [3.0.141] - Comment-page addresses of renamed articles redirect - 2026-12-01
+
+### Fixed
+
+- `inc/redirects.php`: the redirect for each earlier slug gains a regex source, `^<old-slug>/comment-page-[0-9]+$`, so "/did-mustafa-kemal-ataturk-hate-islam/comment-page-1" (now `/mustafa-kemal-ataturk/`), "/a-vision-of-the-future-without-islam/comment-page-1", "/islam-on-freedom-of-religion-and-apostasy/comment-page-1", "/on-revising-bigotry-khaled-abou-el-fadl/comment-page-1" and "/nabeel-qureshi-the-truth-behind-an-ex-muslim-martyr/comment-page-1" reach the renamed article in one step. A general rule `comments:pages` sends any "/slug/comment-page-N" to "/slug/". Both are written into Rank Math by the `redirects` step (existing rules are updated in place). Site Setup version 107.
+
+---
+
+## [3.0.140] - Gregory and Tuckett quoted through a review - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "Dan Batovici, review of Andrew F. Gregory"): blockquote after note 24 from Dan Batovici's review in TC 14 (pre-print), quoting the editors on the minimalist criterion for deciding use. Note 24 cites the review. Site Setup version 106.
+- Still unquoted (no accessible text): Collins, Dibelius and Conzelmann, McDonald.
+
+---
+
+## [3.0.139] - Nongbri, Hahneman, Frey quoted through reviews - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "Peter M. Head, review of Geoffrey Mark Hahneman"): blockquotes after notes 19, 31 and 35 from published reviews: Tronca in the Bryn Mawr Classical Review 2020.05.02 (the discovery histories in *God's Library*); Head in Themelios 21.3 (Hahneman's fourth-century argument); the Journal of Biblical and Theological Studies review of Frey (2 Peter dated 140 to 160, pseudepigraphal). Notes 19, 31 and 35 cite the review used. Site Setup version 105.
+- Still unquoted (no accessible text): Collins, Gregory and Tuckett, Dibelius and Conzelmann, McDonald.
+
+---
+
+## [3.0.138] - al-Nihawandi 337–340 AH - 2026-11-30
+
+### Fixed
+
+- `link-wording.json`: "d. 332" becomes "d. 337–340 AH" for Abu al-Qasim ʿAbd al-Rahman ibn Ishaq al-Zajjaji al-Nihawandi. Mapping the Islamic Sciences (two records) and a catalogue entry give 337 AH; an Arabic-language encyclopedia and a narrator database give 340; one biographical dictionary is reported to give 340, with 339 also reported. An extra entry corrects copies that ran 3.0.137. Site Setup version 104.
+
+---
+
+## [3.0.137] - Two death years corrected - 2026-11-30
+
+### Fixed
+
+- `link-wording.json`: al-Tha'alibi, author of *al-Jawahir al-Hisan*, "d. 876" becomes "d. 875 AH" (Wikipedia; National Library of Israel authority record, 1470 or 1471 CE; Fihrist). al-Nihawandi, "d. 332" becomes "d. 337 AH" (Mapping the Islamic Sciences record, 337 AH, 949 CE; one source). Two extra entries correct copies that already ran 3.0.136. Site Setup version 103.
+
+---
+
+## [3.0.136] - Death years marked AH or CE - 2026-11-30
+
+### Fixed
+
+- 21 `link-wording.json` entries mark the bare death years in `refutation-of-arthur-jefferys…`, `the-qiraaat-of-the-quran`, `camel-milk-and-urine-hadiths`, `hadiths-of-the-fly-bacteriophages`, `story-of-the-cranes-or-satanic-verses`, `the-announcement-of-the-constitution-of-madinah` and `classical-islamic-arguments…`. Each person was checked: the classical scholars (al-Tabari, Ibn Mujahid, al-Dani, Ibn Sa'd, al-Waqidi, al-Baghawi, al-Jassas, al-Tha'alibi, Abu al-Su'ud, Ibn al-Qayyim, Ibn al-Baytar, Ibn Asakir, al-Suwaydi and the rest) take AH; al-Kindi takes CE. Four-digit years (d. 1037) were left plain. Site Setup version 102.
+
+---
+
+## [3.0.135] - CE on ancient years in the older articles - 2026-11-30
+
+### Fixed
+
+- 24 `link-wording.json` entries add CE or BCE to bare years in older articles where the year names a Gregorian event: Nicaea, Chalcedon, Hippo and Carthage, the Muslim conquest of Jerusalem, the Year of the Elephant and similar. Site Setup version 101.
+- Not changed, on purpose: death years written "(d. 310)", "(d. 230)" and the like in the older articles. They are Hijri in most of them, so CE would be wrong, and the text does not say which. Articles that already mark their years A.D., C.E. or A.H. keep their own convention.
+
+---
+
+## [3.0.134] - CE on ancient years across the site's own articles - 2026-11-30
+
+### Fixed
+
+- A sweep of `inc/data/articles`, `inc/data/revisions`, `link-wording.json` and `article-fixes.json` for bare years from 100 to 999 after "in", "about", "around", "d.", "to", "and" and similar words (86 places). Each now reads "in 325 CE". Left alone: Seleucid-era years, years followed by BCE, years of 1000 and later, and chapter and verse numbers.
+- The live copies are corrected by 55 new `link-wording.json` entries, each tied to its article and to the words around the year; entries that no longer match are skipped. Guest articles are untouched. Site Setup version 100 (`link_wording`, `revisions`, `salutations`).
+
+---
+
+## [3.0.133] - Modern years without CE, in the footnotes too - 2026-11-30
+
+### Added
+
+- Site Setup step `modern_years` (`Bismika_Setup::modern_years_clean()`): removes "CE" after a year from 2000 to 2099 in the text and the footnotes of every article and page. 3.0.130 reached only the text of the three Wood-stream articles and "Setting in Murky Water", so their footnotes still read "November 2026 CE" on the live site. Ancient years keep CE. Journaled. Site Setup version 99 (`modern_years`, `salutations`).
+
+---
+
+## [3.0.132] - CE on ancient years in the New Testament article - 2026-11-30
+
+### Fixed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "for Easter in 367 CE."): 367, 180, 200, 393 and 397 take CE, since a bare ancient year is unclear. 2010 and 2019 stay plain. Site Setup version 98.
+
+---
+
+## [3.0.131] - Barton quoted through a review - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard `skip_if_contains` "Alison Salvesen, review of John Barton"): blockquote after note 38, from Alison Salvesen's review of Barton (Oxford Research Archive). Site Setup version 97.
+- Still unquoted (no accessible text): Collins, Gregory and Tuckett, Hahneman, Dibelius and Conzelmann, Frey, McDonald, Nongbri's *God's Library*.
+
+---
+
+## [3.0.130] - No CE on modern years - 2026-11-30
+
+### Fixed
+
+- "November 2026 CE" is "November 2026" in `inc/data/articles/2026-11-wood-stream-answers.json` and `inc/data/article-fixes.json`; `link-wording.json` reverses the ten earlier "2026 CE" insertions in `setting-in-murky-water` and strips the phrase from the three live Wood-stream articles. Site Setup version 96 (`link_wording`, `article_fixes`, `salutations`).
+- The dates rule in `.claude/CLAUDE.md` now says CE and BCE are used only where the context requires them.
+
+---
+
+## [3.0.129] - Six more sources quoted - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard now `skip_if_contains`
+  "Canon Revisited: ... (Wheaton: Crossway, 2012), ch. 4, pp. 125–133"):
+  blockquotes after notes 14, 19, 21, 31, 32 and 39. Rothschild, Chapter
+  One, pp. 3-4 (Mohr Siebeck's free sample); Brown, abridged ed., p. 232
+  (80 to 90 percent of critical scholarship holds the Pastoral Letters
+  pseudonymous); Metzger pp. 49 and 51 (archive.org scan); Kruger, ch. 4,
+  pp. 125-133 (reprint); Hurtado's open-access paper on early manuscripts;
+  Knust and Wasserman pp. 343-344 as quoted in the BMCR review. Notes 14,
+  19, 32 and 39 cite the third-party text used. Site Setup version 95.
+- Still unquoted (no accessible text): Collins, Gregory and Tuckett,
+  Hahneman, Dibelius and Conzelmann, Frey, McDonald, Barton, Nongbri's
+  *God's Library*.
+
+---
+
+## [3.0.128] - Parker, Ehrman, Gallagher and Meade quoted - 2026-11-30
+
+### Changed
+
+- `inc/data/revisions/2026-11-batch-18.json` (guard now `skip_if_contains`
+  "Parker, The Living Text of the Gospels, p. 211"): blockquotes after
+  notes 13, 35 and 37, from the archive.org full-text scans. Parker pp. 3-4,
+  197 and 211; Ehrman on 2 Peter being widely recognised as forged;
+  Gallagher and Meade on what the canon lists do and do not show.
+- Removed "dates it to about 120" from the sentence on Ehrman: *Forgery and
+  Counterforgery* gives no date for 2 Peter. Site Setup version 94.
+- Still unquoted (no accessible text): Knust and Wasserman, Hurtado,
+  Collins, Gregory and Tuckett, Rothschild, Hahneman, Brown, Dibelius and
+  Conzelmann, Frey, McDonald, Barton, Kruger, Metzger beyond the lines
+  already quoted.
+
+---
+
+## [3.0.127] - Footer logo above the name on phones - 2026-11-30
+
+### Changed
+
+- **Footer brand on phones** (up to 640px): the logo (72px) sits above
+  the site name and tagline, all on the left edge, with the social links
+  below them. The tagline keeps its 15px on one line down to 320px; the
+  size formula that fitted it beside the logo is gone. Wider screens keep
+  the logo beside the name and tagline (3.0.30).
+
+## [3.0.126] - Three answers to David Wood's stream; years carry CE - 2026-11-30
+
+### Added
+
+- `inc/data/articles/2026-11-wood-stream-answers.json`, three articles,
+  published on install, each with notes and a featured photograph:
+  "Did Muhammad Wear Women's Clothes? The Hadith of the Blanket"
+  (`/muhammad-cross-dressing/`: al-Bukhari 3775, 2581, 2, 5885, 5886; Abu
+  Dawud 4098; Qur'an 2:187; Deuteronomy 22:5), "The Womb and al-Samad: Two
+  Texts the Missionaries Mock" (`/rahim-and-samad/`: Abu Dawud 1694;
+  al-Bukhari 5987 and 4974; al-Tabari on Qur'an 112:2; Qur'an 4:1, 5:75,
+  19:88-92, 41:11, 42:11, 47:22; Psalm 85:10, Proverbs 8:1, Genesis 18 and
+  32) and "Cousin Marriage in Islam and the Bible" (`/cousin-marriage/`:
+  Qur'an 4:23-24, 33:50; al-Bukhari 5090; Genesis 20:12, 24:15, 28:2, 28:9,
+  29; Exodus 6:20; Leviticus 18:9, 18:12; Numbers 36:10-11; Judges 1:12-13).
+  One crosslink each, from `al-zutt-riding-allegation`, `can-god-die` and
+  `marriage-of-aisha`.
+- Photographs from Pexels (Engin Akyurt, Sharath G., Mai Quin) in
+  `media/images/`, recorded in `inc/data/featured-images.json`.
+- `.claude/CLAUDE.md`: the owner's rule, "Dates": every Gregorian year
+  carries BCE or CE after the number.
+
+### Changed
+
+- The inserts of 3.0.123 and 3.0.124 (`setting-in-murky-water`,
+  `bible-borrowing-theory-quran-revisited`) give their years with CE, in
+  `inc/data/article-fixes.json` and, for sites that already have them,
+  through sixteen `inc/data/link-wording.json` entries.
+- `.claude/drafts/wood-dq-stream.md`: drafts A, B and C marked written.
+- Site Setup version 93 runs `articles`, `photos`, `link_wording`,
+  `article_fixes`, `source_names` and `salutations`.
+
+## [3.0.125] - Wikipedia preview cards redesigned - 2026-11-30
+
+### Changed
+
+- **Wikipedia preview cards** (`assets/css/wiki-preview.css`) in the site's
+  own dress: a 3px rule in the scheme's dark colour along the top, with the
+  pointer in the same colour; the picture (60px, rounded) and the
+  Wikipedia wordmark on a tinted band; the opening of the article in the
+  site's serif at 16.5px with hyphenation, its first bold name in the dark
+  colour; "Read full article on Wikipedia" as an outlined button that fills
+  on hover; one softer shadow; the card 360px wide. The dark card takes the
+  scheme's dark colour in place of the library's grey. Linked words carry a
+  dotted accent underline that turns solid, with a light tint, on hover or
+  keyboard focus.
+
+### Fixed
+
+- The scheme's colours never reached the cards: the library sets its
+  `--wikipediapreview-*` colours on the card itself, which overrode the
+  theme's `:root` values. They are now set on the card, light and dark.
+- The library's stylesheet loads after the theme's and won every tie, so
+  the radius, header spacing and border never applied. Each rule now
+  carries one class more.
+- Two shadows (the library's on the popup and the theme's on the card)
+  are one.
+- "Like any other link" (Theme Options, Articles, Wikipedia previews) also
+  drops the hover tint (`inc/wiki-preview/wiki-preview.php`). No Site
+  Setup step.
+
+---
+
+## [3.0.124] - The cave, the fish and the birds of clay - 2026-11-30
+
+### Added
+
+- Through `article_fixes` (`inc/data/article-fixes.json`, `inserts`): the
+  section "The cave, the fish and the birds of clay" in
+  `bible-borrowing-theory-quran-revisited`, before "The standard applied to
+  the Bible" (marker `bm:wood-cave-fish-birds`, five notes in the Footnotes
+  block), answering David Wood's stream on the Seven Sleepers (Qur'an 18:22,
+  18:25), the fish of Musa (Qur'an 18:60-82, Tamid 32a, al-Bukhari 4725), the
+  birds of clay (Qur'an 3:49, the Infancy Gospel of Thomas) and the names of
+  the prophets (Qur'an 37:139 and 21:87; Genesis 19:26, 39:7, Exodus 2:5).
+- `.claude/drafts/wood-dq-stream.md`: where each point of the stream is
+  answered, and briefs for three articles still to write (the *lihaf*
+  hadith, al-*rahim* and al-Samad, cousin marriage).
+- Checked: al-Bukhari 4725, 3775, 5885 and 5987 against their pages; the
+  three Bible verses against their pages.
+- Site Setup version 92 runs `article_fixes`, `source_names` and
+  `salutations`.
+
+## [3.0.123] - Dhul-Qarnayn and the Syriac legend, answered - 2026-11-30
+
+### Added
+
+- Through `article_fixes` (`inc/data/article-fixes.json`, `inserts`):
+  five sections in `setting-in-murky-water`, before its Conclusions
+  (`"at": "raw"`, marker `bm:wood-dq-legend`, notes in the article's own
+  `<footnote>` form), answering David Wood's live stream "Farid Responds to
+  the Quran's Alexander the Great Blunder" (November 2026): "Dhul-Qarnayn
+  and the Syriac legend of Alexander" (the shared motifs in Josephus, the
+  Greek romance and Ezekiel; what the Qur'an leaves out of the legend), "Who
+  asked, and what they knew" (Ibn Ishaq's unnamed shaykh, the Alexander of
+  Josephus and the Talmud, the *al-ha'ila* report as al-Bayhaqi judges it,
+  Ka'b al-Ahbar and the two readings of 18:86, al-Bukhari 7361 and 7362),
+  "The two horns" (the meanings of *qarn*, the coins of Lysimachus,
+  al-Mundhir III), "The dating of the legend" (the Seleucid years 826 and
+  940, the Turkic campaign of 627-628, Mingana 1572a) and "Was Dhul-Qarnayn
+  the Macedonian?" (Ibn Taymiyya and Ibn Kathir, Gog and Magog in Ezekiel and
+  Revelation, Qur'an 18:98 and al-Bukhari 3346).
+- One paragraph in `prostrating-sun-shooting-star-language-of-appearance`,
+  before "The language of appearance" (marker `bm:wood-dq-window`, one note
+  in the Footnotes block): the legend's "window of heaven" set beside the
+  hadith of the prostrating sun, with a link to the article above.
+- Checked: al-Bukhari 7361, 7362 and 3346 against their pages; Ezekiel 38:2
+  and Revelation 20:8 against their verse pages.
+- Site Setup version 91 runs `article_fixes`, `source_names` and
   `salutations`.
 
 ## [3.0.122] - Concessive framing purged - 2026-11-30

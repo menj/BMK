@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.123
+Stable tag: 3.0.169
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,8 +146,145 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
+= 3.0.169 =
+New article "Does the Qur'an Intercede?", scheduled for 10 December 2027; modern years lose their era label. Site Setup version 128.
+= 3.0.168 =
+Paragraphs over 120 words in the site's own articles are cut at a sentence end. Site Setup version 127.
+
+= 3.0.167 =
+The David Wood index ends with a closing. No Site Setup change: version 126.
+
+= 3.0.166 =
+"Wood Chopped Down" keeps its line "we are not interested in reinventing the wheel and waste our time in responding". Site Setup version 126.
+
+= 3.0.165 =
+Wood Chopped Down: the introduction matches the new answers, four slips are corrected and the writer-narrating lines are reworded. Site Setup version 125.
+
+= 3.0.164 =
+The health section of the cousin marriage article now sets the Born in Bradford findings and the genetic counsellors' recommendations in their context. Site Setup version 124.
+
+= 3.0.163 =
+"Cousin Marriage in Islam and the Bible" gives the health findings of the studies it cites, in full. Site Setup version 123.
+
+= 3.0.162 =
+Notes numbered by hand become real footnotes, and a credit line at the top of an article no longer takes the drop cap. Site Setup version 122.
+
+= 3.0.161 =
+Marianna Klar's review of the Alexander thesis is cited on the David Wood index and in the Dhul-Qarnayn article. Site Setup version 121.
+
+= 3.0.160 =
+The six recent claims on the David Wood index carry verdict ratings. Site Setup version 120.
+
+= 3.0.159 =
+Wood Chopped Down gives a detailed answer to each of Wood's seven claims. Site Setup version 120.
+
+= 3.0.158 =
+The David Wood index no longer repeats the 2005 review, which stays in Wood Chopped Down; the article links to the index. Site Setup version 119.
+
+= 3.0.157 =
+The three biographies cited on the David Wood index now carry publisher and year. Site Setup version 118.
+
+= 3.0.156 =
+The David Wood index carries the answer to his claims, and the Wood Chopped Down article moves to /wood-chopped-down/. Site Setup version 118.
+
+= 3.0.155 =
+The five new sections are checked against the book they cite. Site Setup version 117.
+
+= 3.0.154 =
+The Wood Chopped Down update is made exact to its source and its Bible references are linked. Site Setup version 116.
+
+= 3.0.153 =
+Site Setup version 115 adds new sections to five of the editor's articles.
+
+= 3.0.152 =
+Sites that ran 3.0.150 get the corrected reply to "The Quran's Biggest Blunder" in place of the first. Site Setup version 114.
+
+= 3.0.151 =
+The reply to "The Quran's Biggest Blunder" quotes the Tafsir al-Jalalayn. No Site Setup step.
+
+= 3.0.150 =
+"Of the Sun Setting in Murky Water" answers the twelve problems of David Wood's talk "The Quran's Biggest Blunder". Site Setup version 113.
+
+= 3.0.149 =
+The note on the "Alexander the Great Blunder" live stream links its source (nofollow). Site Setup version 112.
+
+= 3.0.148 =
+No auto ads or link ads in the home page's polemics panel and list. No Site Setup step.
+
+= 3.0.147 =
+Smaller logos, lazy footer and portrait images, no animated border on the consent button. No Site Setup step.
+
+= 3.0.146 =
+Google's ad and funding-choices scripts load on the first interaction, not with the page. No Site Setup step.
+
+= 3.0.145 =
+PageSpeed fixes: AVIF copies of every image size, long browser caching, fonts preloaded, consent script deferred, small block styles inline. Site Setup version 111.
+
+= 3.0.144 =
+Four of the new short addresses are made clearer. Site Setup version 110.
+
+= 3.0.143 =
+Article addresses lose a leading "a", "an" or "the" and are cut to 35 characters or fewer; every old address redirects. Site Setup version 109.
+
+= 3.0.142 =
+Dibelius and Conzelmann are quoted through an open-access article in "How the New Testament Became Scripture". Site Setup version 108.
+
+= 3.0.141 =
+An earlier address with "/comment-page-1" now redirects to the article. Site Setup version 107.
+
+= 3.0.140 =
+Gregory and Tuckett are quoted through Dan Batovici's review in "How the New Testament Became Scripture". Site Setup version 106.
+
+= 3.0.139 =
+Nongbri, Hahneman and Frey are quoted through published reviews in "How the New Testament Became Scripture". Site Setup version 105.
+
+= 3.0.138 =
+al-Nihawandi's death year reads 337–340 AH. Site Setup version 104.
+
+= 3.0.137 =
+Two death years corrected: al-Tha'alibi 875 AH, al-Nihawandi 337 AH. Site Setup version 103.
+
+= 3.0.136 =
+Death years in the older articles are marked AH or CE. Site Setup version 102.
+
+= 3.0.135 =
+Unambiguous ancient years in older articles carry CE or BCE. Site Setup version 101.
+
+= 3.0.134 =
+Ancient years in the site's own articles carry CE. Site Setup version 100.
+
+= 3.0.133 =
+"CE" is removed from modern years in the footnotes as well as the text. Site Setup version 99.
+
+= 3.0.132 =
+Ancient years in "How the New Testament Became Scripture" carry CE (367 CE, 393 CE). Site Setup version 98.
+
+= 3.0.131 =
+Barton on the canon councils is quoted through a published review. Site Setup version 97.
+
+= 3.0.130 =
+Modern years no longer carry "CE" (November 2026, not November 2026 CE). Site Setup version 96.
+
+= 3.0.129 =
+Six more sources are quoted in "How the New Testament Became Scripture": Rothschild, Brown, Metzger, Kruger, Hurtado, Knust and Wasserman. Site Setup version 95.
+
+= 3.0.128 =
+Parker, Ehrman and Gallagher and Meade are quoted in "How the New Testament Became Scripture". Site Setup version 94.
+
+= 3.0.127 =
+On phones the footer's logo sits above the site name and tagline. No Site Setup step.
+
+= 3.0.126 =
+Three answers to David Wood's stream: Did Muhammad Wear Women's Clothes?, The Womb and al-Samad, and Cousin Marriage in Islam and the Bible. Years now carry CE. Site Setup version 93.
+
+= 3.0.125 =
+Wikipedia preview cards redesigned in the site's colours and type. No Site Setup step.
+
+= 3.0.124 =
+The Seven Sleepers, the fish of Musa, the birds of clay and the names of the prophets are answered in "Shared Source, Corrected Testimony". Site Setup version 92.
+
 = 3.0.123 =
-New article "Does the Qur'an Intercede?", scheduled for 10 December 2027; modern years lose their era label. Site Setup version 91.
+David Wood's case that Dhul-Qarnayn was copied from a Syriac Alexander legend is answered in "Of the Sun Setting in Murky Water", with a paragraph in "Where Does the Sun Go?". Site Setup version 91.
 
 = 3.0.122 =
 Concessive framing purged from the rest of the site: fifteen passages in fifteen older articles rewritten. Site Setup version 90.
@@ -543,9 +680,160 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
-= 3.0.123 =
+= 3.0.169 =
 * Added: "Does the Qur'an Intercede? The Clouds, the Pale Man and the Ransom Hadith" (/quran-intercession-hadith/, 10 Dec 2027): Muslim 804 and 2767, Ibn Majah 3781 and 4341, Ahmad 6626 and 18534, al-Tirmidhi 961 and 2883 with al-Tirmidhi's explanation, al-Bukhari's Khalq Af'al al-'Ibad, al-Nawawi on 2767, Ibn Kathir on 5:29; every source checked and linked.
 * Changed: modern years written without CE or AD ("1599", "1900"), the owner's rule.
+= 3.0.168 =
+* Fixed: Rank Math's 120-word paragraph limit. Site Setup step `long_paragraphs` cuts each longer paragraph of the site's own articles at a sentence end near its middle, again until none is over the limit (467 paragraphs in 99 of 193 articles; 26 have no sentence end to cut at). Guest articles are left as written. The words are unchanged.
+
+= 3.0.167 =
+* Added: a closing paragraph on the David Wood index (the 3.0.158 cut of the 2005 conclusions had left the page without one).
+
+= 3.0.166 =
+* Fixed: the editor's sentence "we are not interested in reinventing the wheel and waste our time in responding" stays in "Wood Chopped Down". The two entries of 3.0.165 that reworded it are removed, and entries that put the original wording back are added for any site that already ran them.
+
+= 3.0.165 =
+* Changed: "Wood Chopped Down" (`link-wording.json`, 13 entries): the paragraph that promised only links now says each claim has its verdict, a detailed answer and a link; "we are not interested in reinventing the wheel" and "We will not make secret of the fact" are reworded; "We also demand evidence from" becomes "Evidence is owed by".
+* Fixed: "Martin Ling" to "Martin Lings", "Zwemmer" to "Zwemer", "intolerent" and "intolerence", "continue to persist".
+
+= 3.0.164 =
+* Changed: the health section of "Cousin Marriage in Islam and the Bible" (marker `bm:cousin-health-2`, replacing `bm:cousin-health`) adds the Born in Bradford cohort (Lancet 2013) and the National Society of Genetic Counselors' recommendations (2002), with the baseline, the same relative risk for maternal age over 34 and the protective effect of education.
+
+= 3.0.163 =
+* Added: a section on the health findings in "Cousin Marriage in Islam and the Bible": Bittles and Black (mortality, 3.5 per cent, and its qualifiers), Tadmouri and others, Modell and Darr (genetic counselling), the Geneva workshop and a 2021 practice resource, with five more sources.
+
+= 3.0.162 =
+* Fixed: the Ahruf and Qira'aat chapters (Yasir Qadhi) and any article built like them: plain numbered paragraphs at the foot, with the same figures typed into the text, now show as the theme's footnotes. A hand-typed number placed before a note (three places in "New Testament Versions") is dropped.
+* Added: "Cousin Marriage in Islam and the Bible" gains three sections with eight sources: Ibn Kathir, the Talmud, the Fourth Lateran Council, Goody, Brundage, Darwin and three journal studies.
+* Fixed: the authors of 59 reprinted and signed articles are named in the Writer field.
+* Fixed: credit and byline lines at the head of an article are gathered into one styled block under the title (89 articles).
+* Fixed: headings keep one order in every article: h2, then h3, then h4, no level skipped (69 articles).
+* Fixed: the notes list headed "Notes & References" is recognised; a stray "}}" is dropped.
+* Fixed: a credit or byline line at the top ("Chapter 10 of ... Compiled by ...", "Review taken from ...", "Translated by ...", "Taken from ...", a line of bold and italic runs) no longer takes the drop cap; nine articles had it on the credit line.
+
+= 3.0.161 =
+* Added: Klar, "Qur'anic Exempla and Late Antique Narratives" (Oxford Handbook of Qur'anic Studies, 2020), cited under Claims A and C on the David Wood index and in a new section of the Dhul-Qarnayn article.
+
+= 3.0.160 =
+* Added: a verdict rating under each of the six recent claims (A to F) on the David Wood index, in the same wording as the seven older claims.
+
+= 3.0.159 =
+* Added: a detailed answer under each of the seven claims in Wood Chopped Down, from the Qur'an, al-Bukhari 3, 3231 and 3894, the Ibn Ishaq account, the Bible and the site's own studies.
+
+= 3.0.158 =
+* Changed: the David Wood index keeps the 2023 update, the 2026 claims and the seven answers, and links to the 2005 review; the 2005 introduction, conclusions and their notes are removed from it.
+* Added: Claim D on the David Wood index quotes al-Bukhari 2581 and 3775, Muslim 2442, Ibn Hajar and the lexicons on liḥāf.
+* Added: Wood Chopped Down links to the David Wood response index at the top and the end, and gives the publisher and year of the three biographies it names.
+
+= 3.0.157 =
+* Changed: the biographies by Lings, Haykal and Mubarakpuri cited on the David Wood index carry their publisher and year.
+
+= 3.0.156 =
+* Changed: the David Wood index (/responses/david-wood/) now opens with the seven-claim answer to him from the old rebuttal page, with the 2023 update.
+* Changed: the article at /missionary-belligerence/ takes the address /wood-chopped-down/; the old address redirects.
+* Added: Rank Math redirects from /david-wood/ and /polemical-rebuttals/david-wood/ to the index.
+
+= 3.0.155 =
+* Fixed: the five sections added in 3.0.153 were read against *Peace-Building by, between, and beyond Muslims and Evangelical Christians* (Lexington Books, 2009). Every quotation and figure agrees with the book. Woodberry's guidelines are described as he describes them, adapted from two Christian–Muslim consultations (Chambésy 1976, Hartford 1999), not drawn up by him with Muslim colleagues, and the note on 1 Peter 3:15 no longer calls his wording the ESV.
+
+= 3.0.154 =
+* Fixed: the update to "Wood Chopped Down" now follows its source (ChurchLeaders, 20 November 2025, read in full): the two incidents were before he went to jail and while he was out on bond awaiting trial in Virginia, not "in the months before"; the quotation reads "Whenever you attack [me], it points people to the power of the gospel to transform lives"; "twentieth-century Virginia" is dropped from the press's description of his conduct; the notes link the two pages, nofollow; Mark 5:3–5, Mark 5:18–20 and 1 Peter 3:15 are linked.
+
+= 3.0.153 =
+* Added: new sections, each with an "Updated" note, in five articles by Mohd Elfie Nieshaem Juferi: Wood Chopped Down (David Wood's 2025 confession and Mark 5; "Mr." dropped throughout), Muhammad and the Lies About Him, Persecution of Muslims by Christians, Some Thoughts on Muslims Converting to Christianity, and A Vision of the Future Without Islam. Sources: ChurchLeaders, the ESV, and chapters by J. Dudley Woodberry, Abdul Rashied Omar, and Wilbert R. Shenk with Alvin C. Dueck in Peace-Building by, between, and beyond Muslims and Evangelical Christians (Lexington, 2009).
+* Fixed: a stray byte in an old article no longer stops the text comparison used by Site Setup.
+
+= 3.0.152 =
+* Fixed: a site that already ran 3.0.150 now has its earlier section on David Wood's talk replaced by the version with the Tafsir al-Jalalayn quoted (3.0.151), not left with the first wording. An insert in `article-fixes.json` can name the earlier marker it supersedes.
+
+= 3.0.151 =
+* Changed: the reply to David Wood's talk "The Quran's Biggest Blunder" quotes the Tafsir al-Jalalayn itself on 18:83 ("whose name was Alexander; he was not a prophet") and 18:90 (the people of the east and their burrows), checked against its text.
+
+= 3.0.150 =
+* Added: a section in "Of the Sun Setting in Murky Water" answers David Wood's talk "The Quran's Biggest Blunder: Dhul-Qarnayn" (Apologetics Roadshow, 24 September 2026; linked, nofollow) problem by problem, from Ibn Kathir's Tafsir and Mufti Muhammad Shafi's Ma'ariful Qur'an.
+
+= 3.0.149 =
+* Changed: every note citing David Wood's live stream "Farid Responds to the Quran's Alexander the Great Blunder" now links the stream on YouTube (rel="nofollow noopener") and names the channel, Apologetics Roadshow, and the date it was streamed, 29 November 2026.
+
+= 3.0.148 =
+* Changed: no AdSense auto ad ("Discover more") and no Google link ad ("Find Prayer Mats") in the home page's polemics panel and list. Any element carrying `data-bismika-no-ads` is kept clear of them too.
+
+= 3.0.147 =
+* Fixed (GTmetrix, 30 November 2026): the footer logo, the search overlay logo and the editor portrait load lazily; the footer and overlay logo is a 128-pixel file (7.6 KiB, was 24 KiB at 300 pixels, shown at 64); the header logo offers a 133-pixel file at 1x and the 266-pixel file at 2x; the consent button no longer transitions its border colour, which could not be composited.
+
+= 3.0.146 =
+* Changed: the AdSense library and the funding-choices script are held back and loaded on the first scroll, wheel, touch, click, key press or mouse move (or after 20 seconds for a visitor who only reads). PageSpeed (1 December 2026) counted about 420 KiB of Google ad scripts in the first load, with most of the main-thread time and the layout shift from units inserted above the page. Ad slots and Auto ads code stay in the page and are filled when the library arrives. A script that consent has blocked is left alone. Filter `bismika_ads_delay` turns it off.
+
+= 3.0.145 =
+* Fixed (PageSpeed, 1 December 2026: mobile 45, desktop 68): the AVIF source of each picture offered only the full-size file, so cards of 380 pixels downloaded 1,880-pixel images (533 KiB wasted); every size made in the background now gets an AVIF copy. Long browser caching for images, fonts, stylesheets and scripts (the report showed 4 hours). The three Montserrat faces are preloaded. consent.js is deferred, no longer blocking the first paint. Small block stylesheets print inline. Smaller WebP and AVIF copies. Auto ads placed straight inside a list get the role of a list item. Site Setup version 111.
+
+= 3.0.144 =
+* Changed: four of the 3.0.143 addresses are clearer: "allegations-about-muhammad", "i-am-what-i-am-reply" (the plain "i-am-what-i-am" could be taken for the article it answers), "disparaging-depictions" and "kantian-philosophy-islam". Each earlier address redirects.
+
+= 3.0.143 =
+* Changed: 170 article addresses shortened under the shorter-addresses rule. A leading "a", "an" or "the" is dropped ("a-vision-of-the-future" is "vision-of-the-future"), a few-word keyword address replaces anything over 35 characters, and a slug that still needs it loses the articles inside it. Every earlier address, including the original long ones, redirects to the new one through Rank Math.
+
+= 3.0.142 =
+* Changed: "How the New Testament Became Scripture" quotes Dibelius and Conzelmann's *The Pastoral Epistles* (p. 39) as quoted in an open-access article in *Diligentia*.
+
+= 3.0.141 =
+* Fixed: "/did-mustafa-kemal-ataturk-hate-islam/comment-page-1" and the same address of four other renamed articles ended in a 404. Each earlier address now redirects with its comment pages, held by Rank Math, and any other "/slug/comment-page-N" goes to its article.
+
+= 3.0.140 =
+* Changed: "How the New Testament Became Scripture" quotes Dan Batovici's review of Gregory and Tuckett's *The Reception of the New Testament in the Apostolic Fathers* on the method for deciding that an Apostolic Father used a New Testament writing.
+
+= 3.0.139 =
+* Changed: "How the New Testament Became Scripture" quotes Donatella Tronca's review of Nongbri's *God's Library*, Peter M. Head's review of Hahneman's *The Muratorian Fragment*, and the *Journal of Biblical and Theological Studies* review of Frey's commentary.
+
+= 3.0.138 =
+* Fixed: al-Nihawandi's death year in "The Qira'at of the Qur'an" reads "337–340 AH", since the sources give 337 and 340 (and 339).
+
+= 3.0.137 =
+* Fixed: al-Tha'alibi's death year reads 875 AH (was 876) in "Story of the Cranes", and al-Nihawandi's reads 337 AH (was 332) in "The Qira'at of the Qur'an".
+
+= 3.0.136 =
+* Fixed: 21 bare death years in the older articles are marked: Hijri for the classical scholars ("al-Tabari (d. 310 AH)", "Ibn Sa'd (d. 230 AH)", "Ibn al-Qayyim (d. 751 AH)") and CE for al-Kindi.
+
+= 3.0.135 =
+* Fixed: 24 bare ancient years in older articles that name a Gregorian event ("Council of Nicaea in 325 CE", "the Syro-Ephraimite war of 734 BCE", "Jerusalem in 638 CE") carry CE or BCE.
+
+= 3.0.134 =
+* Fixed: bare ancient years in the site's own articles carry CE ("Council of Nicaea in 325 CE", "Ibn Ishaq (d. 767 CE)", "about 200 CE"), in the stored articles, the revisions and, through 55 `link-wording.json` entries, the live copies. Years of the Seleucid era and years already followed by BCE are left alone; guest articles are not touched.
+
+= 3.0.133 =
+* Fixed: "2026 CE" and any other modern year with CE is now plain in the footnotes as well as the text of every article. New Site Setup step `modern_years`.
+
+= 3.0.132 =
+* Fixed: ancient years in "How the New Testament Became Scripture" carry CE (367 CE, 180 CE, 200 CE, 393 CE, 397 CE); modern years stay plain.
+
+= 3.0.131 =
+* Changed: "How the New Testament Became Scripture" quotes Alison Salvesen's review of Barton's *A History of the Bible* for his position that the councils did not decide the canon.
+
+= 3.0.130 =
+* Fixed: "CE" removed from modern years ("November 2026 CE" is now "November 2026") in the three Wood-stream articles, the Alexander the Great citations and "Setting in Murky Water". CE and BCE are kept only where the context needs them.
+
+= 3.0.129 =
+* Changed: "How the New Testament Became Scripture" quotes Rothschild (publisher's sample of *The Muratorian Fragment*), Brown (abridged *Introduction*, on the Pastoral Letters), Metzger (Ignatius and the Didache), Kruger (*Canon Revisited*, chapter 4), Hurtado (open-access paper on early manuscripts) and Knust and Wasserman (their conclusions, as quoted in a published review).
+
+= 3.0.128 =
+* Changed: "How the New Testament Became Scripture" quotes Parker (*The Living Text of the Gospels*, pp. 3-4, 197, 211), Ehrman (*Forgery and Counterforgery* on 2 Peter) and Gallagher and Meade (*The Biblical Canon Lists*, Introduction). The statement that Ehrman dates 2 Peter to about 120 is removed: the book gives no such date.
+
+= 3.0.127 =
+* Changed: on phones the footer's logo sits above the site name and tagline, all on the left edge, with the social links below; the tagline keeps its 15px on one line down to 320px.
+
+= 3.0.126 =
+* Added: "Did Muhammad Wear Women's Clothes? The Hadith of the Blanket" (/muhammad-cross-dressing/), "The Womb and al-Samad: Two Texts the Missionaries Mock" (/rahim-and-samad/) and "Cousin Marriage in Islam and the Bible" (/cousin-marriage/), each with notes and a featured photograph.
+* Changed: years in the Dhul-Qarnayn and borrowing sections carry CE.
+
+= 3.0.125 =
+* Changed: Wikipedia preview cards in the site's colours and type, with a rule at the top, a tinted header, the text in the serif and the full-article link as a button.
+* Fixed: the scheme's colours, the radius and the header spacing now reach the cards; one shadow in place of two.
+
+= 3.0.124 =
+* Added: the section "The cave, the fish and the birds of clay" in "Shared Source, Corrected Testimony" (/bible-borrowing-theory-quran-revisited/), through Site Setup step `article_fixes`.
+
+= 3.0.123 =
+* Added: five sections in "Of the Sun Setting in Murky Water" (/setting-in-murky-water/) on Dhul-Qarnayn and the Syriac legend of Alexander, and one paragraph in "Where Does the Sun Go?", through Site Setup step `article_fixes`.
 
 = 3.0.122 =
 * Changed: the whole site scanned for concessive framing (397 articles); fifteen passages that granted a critic's point rewritten, among them "That's a valid point" (eloquence of the Qur'an), "While we concede that…" (the monkeys report), "It is true that many Muslim scholars claim…" (the myth of moderate Islam), "It cannot be denied that…" (Islam spread by the sword) and "Whilst it is true that… he has gathered a large following" (Ali Sina). Texts by named authors quoted in full (al Faruqi, Edward Said) are left as they wrote them.

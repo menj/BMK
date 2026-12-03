@@ -95,6 +95,9 @@ function bismika_redirect_rules() {
 	), '/' );
 	$add( 'feed:path', array( array( '^(.+?)/(?:comments/)?feed(?:/(?:rss|rss2|atom|rdf))?$', 'regex' ) ), '/$1/' );
 
+	/* 3.0.141: any article's comment pages ("/slug/comment-page-2") go to the article. */
+	$add( 'comments:pages', array( array( '^(.+?)/comment-page-[0-9]+$', 'regex' ) ), '/$1/' );
+
 	/* Videos. */
 	if ( function_exists( 'bismika_videos_on' ) && bismika_videos_on() && post_type_exists( 'bismika_video' ) ) {
 		$hub = bismika_redirect_path( get_post_type_archive_link( 'bismika_video' ) );
@@ -123,6 +126,12 @@ function bismika_redirect_rules() {
 		$add( 'pages:about', array( array( 'about', 'exact' ) ), bismika_redirect_path( get_permalink( $about ) ) );
 	}
 
+	/* The old David Wood rebuttal page now lives on the critic's index. */
+	$wood = get_page_by_path( 'responses/david-wood' );
+	if ( $wood && 'publish' === $wood->post_status ) {
+		$add( 'pages:david-wood', array( array( 'david-wood', 'exact' ), array( 'polemical-rebuttals/david-wood', 'exact' ) ), bismika_redirect_path( get_permalink( $wood ) ) );
+	}
+
 	/* Earlier slugs of each article. */
 	global $wpdb;
 	$old = $wpdb->get_results( "SELECT m.post_id, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_wp_old_slug' AND p.post_status = 'publish' AND p.post_type IN ('post','page','bismika_video')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -133,6 +142,8 @@ function bismika_redirect_rules() {
 			continue; // A live address of its own: never redirected.
 		}
 		$by[ (int) $o->post_id ][] = array( $slug, 'exact' );
+		/* 3.0.141: an earlier address with a comment page ("/old-slug/comment-page-1") goes straight to the article. */
+		$by[ (int) $o->post_id ][] = array( '^' . preg_quote( $slug, '~' ) . '/comment-page-[0-9]+$', 'regex' );
 	}
 	foreach ( $by as $id => $sources ) {
 		$add( 'slug:' . $id, $sources, bismika_redirect_path( get_permalink( $id ) ) );

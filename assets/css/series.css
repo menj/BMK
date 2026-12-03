@@ -151,6 +151,7 @@
 }
 .bismika-series-preamble__title { margin: 0 0 .6em; color: var(--bm-navy); }
 .bismika-series-preamble__sub { margin: 1.4em 0 .5em; color: var(--bm-navy); }
+.bismika-series-preamble__claim { margin: 1.2em 0 .4em; color: var(--bm-navy); font-size: 1.05em; }
 .bismika-series-preamble__ref { font-size: .7em; line-height: 0; }
 .bismika-series-preamble__ref a { text-decoration: none; }
 .bismika-series-preamble__notes {
@@ -174,3 +175,4 @@
 	color: inherit;
 }
 @media print { .bismika-series-preamble mark { background: none; font-weight: 600; } }
+.bismika-series-preamble__figure { margin: 1em 0; } .bismika-series-preamble__figure img { max-width: 100%; height: auto; border: 1px solid var(--bm-border, #ddd); } .bismika-series-preamble__figure figcaption { font-size: .85em; margin-top: .3em; }

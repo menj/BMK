@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '91';
+const BISMIKA_SETUP_VERSION = '128';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -107,7 +107,44 @@ const BISMIKA_SETUP_ADDED = array(
 	'87' => array( 'revisions', 'salutations' ),
 	'88' => array( 'revisions', 'link_wording', 'salutations' ),
 	'89' => array( 'link_wording', 'salutations' ),
-	'90' => array( 'articles', 'photos', 'link_wording', 'salutations' ),
+	'90' => array( 'article_fixes', 'source_names', 'salutations' ),
+	'91' => array( 'article_fixes', 'source_names', 'salutations' ),
+	'92' => array( 'articles', 'photos', 'link_wording', 'article_fixes', 'source_names', 'salutations' ),
+	'93' => array( 'revisions', 'salutations' ),
+	'94' => array( 'revisions', 'salutations' ),
+	'95' => array( 'link_wording', 'article_fixes', 'salutations' ),
+	'96' => array( 'revisions', 'salutations' ),
+	'97' => array( 'revisions', 'salutations' ),
+	'98' => array( 'modern_years', 'salutations' ),
+	'99' => array( 'link_wording', 'revisions', 'salutations' ),
+	'100' => array( 'link_wording', 'salutations' ),
+	'101' => array( 'link_wording', 'salutations' ),
+	'102' => array( 'link_wording', 'salutations' ),
+	'103' => array( 'link_wording', 'salutations' ),
+	'104' => array( 'revisions', 'salutations' ),
+	'105' => array( 'revisions', 'salutations' ),
+	'106' => array( 'redirects' ),
+	'107' => array( 'revisions', 'salutations' ),
+	'108' => array( 'slugs', 'redirects' ),
+	'109' => array( 'slugs', 'redirects' ),
+	'110' => array( 'image_sizes', 'cache_rules' ),
+	'111' => array( 'stream_source' ),
+	'112' => array( 'article_fixes', 'salutations' ),
+	'113' => array( 'article_fixes', 'salutations' ),
+	'114' => array( 'link_wording', 'note_dupes', 'salutations' ),
+	'115' => array( 'link_wording', 'note_dupes', 'salutations' ),
+	'116' => array( 'link_wording', 'note_dupes', 'salutations' ),
+	'117' => array( 'slugs', 'redirects', 'salutations' ),
+	'118' => array( 'article_fixes', 'salutations' ),
+	'119' => array( 'article_fixes', 'salutations' ),
+	'120' => array( 'article_fixes', 'salutations' ),
+	'121' => array( 'writers', 'article_fixes', 'salutations' ),
+	'122' => array( 'article_fixes', 'salutations' ),
+	'123' => array( 'article_fixes', 'salutations' ),
+	'124' => array( 'link_wording', 'note_dupes', 'salutations' ),
+	'125' => array( 'link_wording', 'note_dupes', 'salutations' ),
+	'126' => array( 'long_paragraphs' ),
+	'127' => array( 'articles', 'photos', 'link_wording', 'long_paragraphs', 'salutations' ),
 );
 
 require __DIR__ . '/data.php';

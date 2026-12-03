@@ -19,12 +19,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.123' );
+define( 'BISMIKA_VERSION', '3.0.169' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
 define( 'BISMIKA_LOGO_URL', BISMIKA_URI . '/assets/images/logo-header.avif' );
-define( 'BISMIKA_LOGO_CIRCLE_URL', BISMIKA_URI . '/assets/images/logo-circle-white.webp' );
+define( 'BISMIKA_LOGO_CIRCLE_URL', BISMIKA_URI . '/assets/images/logo-circle-white-128.webp' );
 define( 'BISMIKA_LOGO_NAVY_URL', BISMIKA_URI . '/assets/images/logo-circle-navy.webp' );
 define( 'BISMIKA_HEADER_BG', BISMIKA_URI . '/assets/images/bg-site.avif' );
 define( 'BISMIKA_PLACEHOLDER', BISMIKA_URI . '/assets/images/placeholder.svg' );
@@ -83,6 +83,9 @@ require BISMIKA_DIR . '/inc/abstract/abstract.php';         // Abstract box (3.0
 require BISMIKA_DIR . '/inc/further-reading.php';         // One Further reading list, no announced lines (3.0.49).
 require BISMIKA_DIR . '/inc/footnotes/footnotes.php';       // Footnotes, from Theme Options, Footnotes (3.0.1).
 require BISMIKA_DIR . '/inc/footnotes/notes-unify.php';    // Every article's notes in one form (3.0.40).
+require BISMIKA_DIR . '/inc/footnotes/hand-notes.php';     // Notes numbered by hand become notes (3.0.162).
+require BISMIKA_DIR . '/inc/headings.php';                  // One heading order in every article (3.0.162).
+require BISMIKA_DIR . '/inc/credits.php';                   // Credit and byline lines in one block (3.0.162).
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
 require BISMIKA_DIR . '/inc/series/series.php';             // Response indexes: one page per argument or critic (3.0.1).
 require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
@@ -96,6 +99,7 @@ require BISMIKA_DIR . '/inc/languages/languages.php';     // Translations told t
 require BISMIKA_DIR . '/inc/unlisted/unlisted.php';       // Articles kept off every list, open by link (3.0.2).
 require BISMIKA_DIR . '/inc/consent/consent.php';         // Cookie consent: the shared consent interface and the reader's bar (3.0.2).
 require BISMIKA_DIR . '/inc/sign-in/sign-in.php';         // A private sign-in address (3.0.2).
+require BISMIKA_DIR . '/inc/ads-delay.php';            // Google's ad scripts load on the first interaction (3.0.146).
 require BISMIKA_DIR . '/inc/performance.php';           // The largest picture loads first (3.0.100).
 require BISMIKA_DIR . '/inc/faq-accordion.php';         // The FAQ accordion, replacing a compromised plugin's files (3.0.100).
 require BISMIKA_DIR . '/inc/hardening.php';               // WordPress core advisories: pingbacks, XML-RPC, stale sign-up keys (3.0.2).

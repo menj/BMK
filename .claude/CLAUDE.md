@@ -17,6 +17,12 @@
 - Facts are never invented to avoid a concession; the case is made from the evidence.
 - Before finalising content, search it for concessive wording; none may remain.
 
+## Dates (owner's fixed rule, amended 2026-11-30)
+
+- **BCE and CE are used only where the context requires them**: to tell a year before the Common Era from one after it ("the 4th century BCE", "in 30 BCE"), or where a year of the first centuries could be misread. A modern year is written plain ("November 2026", "2019"); never "2026 CE".
+- Write "CE" and "BCE" when they are needed, never "AD", "A.D.", "BC" or "B.C.", and never before the number.
+- Before finalising content, search it for AD and BC; none may remain.
+
 ## No commentary of our own (owner's fixed rule, set 2026-11-27)
 
 Applies to ALL content: articles, sections, preambles, notes, summaries, captions, notices, and anything written for the site in future.
@@ -45,10 +51,6 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 
 - **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the number or the volume and page linked to the exact page. Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
 - The `source_names` Site Setup step enforces this on the live site; search new content for these site names before finalising.
-
-## Dates (owner's rule, set 2026-12-03)
-
-- **Modern years take no era label**: write 1900, 1599, 2015, never "1900 AD" or "2015 CE". CE stays only on early dates where it helps (391 CE, 628 CE) and beside a Hijri date ("654 AH (1256 CE)").
 
 ## Images (owner's fixed rule, set 2026-11-27)
 

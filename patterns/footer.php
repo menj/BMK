@@ -30,7 +30,7 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <div class="wp-block-group bismika-footer__main">
 <!-- wp:group {"className":"bismika-footer__brand","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-footer__brand">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bismika-footer__logo"} --><figure class="wp-block-image size-full bismika-footer__logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( BISMIKA_LOGO_CIRCLE_URL ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"/></a></figure><!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bismika-footer__logo"} --><figure class="wp-block-image size-full bismika-footer__logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( BISMIKA_LOGO_CIRCLE_URL ); ?>" width="64" height="64" loading="lazy" decoding="async" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"/></a></figure><!-- /wp:image -->
 <!-- wp:paragraph {"className":"bismika-footer__name"} --><p class="bismika-footer__name"><?php echo esc_html( get_bloginfo( 'name' ) ); ?><span><?php echo bismika_keep_hyphenated( esc_html( get_bloginfo( 'description' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?></span></p><!-- /wp:paragraph -->
 <?php if ( $links ) : ?>
 <!-- wp:html --><ul class="bismika-footer__social bismika-social" aria-label="<?php esc_attr_e( 'Follow us', 'bismika' ); ?>"><?php echo $links; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts above. ?></ul><!-- /wp:html -->

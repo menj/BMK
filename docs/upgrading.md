@@ -8,9 +8,192 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.169
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 128 schedules "Does the Qur'an Intercede?" for December 2027.
+## Upgrading to 3.0.168
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 127 cuts paragraphs over 120 words in the site's own articles (Undo restores them). Clear any page cache.
+
+## Upgrading to 3.0.167
+
+Upload as before (folder named `BMK`). No Site Setup change: version 126. Clear any page cache.
+
+## Upgrading to 3.0.166
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 126 restores one sentence in "Wood Chopped Down". Clear any page cache.
+
+## Upgrading to 3.0.165
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 125 corrects "Wood Chopped Down". Clear any page cache.
+
+## Upgrading to 3.0.164
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 124 replaces the health section of "Cousin Marriage in Islam and the Bible". Clear any page cache.
+
+## Upgrading to 3.0.163
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 123 adds the health section to "Cousin Marriage in Islam and the Bible". Clear any page cache.
+
+## Upgrading to 3.0.162
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 122 puts the authors of 59 reprinted and signed articles in the Writer field and adds the sources to "Cousin Marriage in Islam and the Bible". Clear any page cache.
+
+## Upgrading to 3.0.161
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 121 adds the new section to the Dhul-Qarnayn article. Clear any page cache.
+
+## Upgrading to 3.0.160
+
+Upload as before (folder named `BMK`). No Site Setup change: version 120. Clear any page cache.
+
+## Upgrading to 3.0.159
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 120 adds the seven answers to "Wood Chopped Down". Clear any page cache.
+
+## Upgrading to 3.0.158
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 119 adds the two links and the biography details to "Wood Chopped Down". Clear any page cache.
+
+## Upgrading to 3.0.157
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup stays at version 118. Clear any page cache.
+
+## Upgrading to 3.0.156
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 118 renames the Wood Chopped Down article and writes the David Wood redirects. Clear any page cache.
+
+## Upgrading to 3.0.155
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 117. Clear any page cache.
+
+## Upgrading to 3.0.154
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 116. Clear any page cache.
+
+## Upgrading to 3.0.153
+
+Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 115 adds the new sections to five articles (Undo restores them). Clear any page cache.
+
+## Upgrading to 3.0.152
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 114 replaces the earlier section on David Wood's talk, where a site has it, with the corrected one. Clear any page cache.
+
+## Upgrading to 3.0.151
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step: a site that has already run version 113 has the earlier wording of the new section; delete that section's marker paragraph and re-run Site Setup, or ask for a link-wording patch.
+
+## Upgrading to 3.0.150
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 113 adds the new section to "Of the Sun Setting in Murky Water". Clear any page cache.
+
+## Upgrading to 3.0.149
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 112 links the stream in the notes that cite it. Clear any page cache.
+
+## Upgrading to 3.0.148
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
+## Upgrading to 3.0.147
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
+## Upgrading to 3.0.146
+
+Upload as before (folder named `BMK`) and clear any page cache (a cached page keeps the old script tags). No Site Setup step. Check an article and the home page with an ad slot: the ads appear after the first scroll.
+
+## Upgrading to 3.0.145
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 111 queues AVIF copies of every image size (a few each minute) and writes the browser-cache rules into `.htaccess`. Clear any page cache, and in Cloudflare set Browser Cache TTL to "Respect Existing Headers".
+
+## Upgrading to 3.0.144
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 110 renames four addresses and writes their 301s into Rank Math. Clear any page cache.
+
+## Upgrading to 3.0.143
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 109 shortens the article addresses and writes the 301s into Rank Math. Check Redirections in Rank Math afterwards; clear any page cache.
+
+## Upgrading to 3.0.142
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 108 adds one quotation to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.141
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 107 writes the new redirects into Rank Math. Clear any page cache.
+
+## Upgrading to 3.0.140
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 106 adds one quotation to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.139
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 105 adds three quotations to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.138
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 104 corrects one death year. Clear any page cache.
+
+## Upgrading to 3.0.137
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 103 corrects two death years. Clear any page cache.
+
+## Upgrading to 3.0.136
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 102 marks the death years AH or CE. Clear any page cache.
+
+## Upgrading to 3.0.135
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 101 adds CE or BCE to ancient years in older articles. Clear any page cache.
+
+## Upgrading to 3.0.134
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 100 adds CE to ancient years in the site's own articles. Clear any page cache.
+
+## Upgrading to 3.0.133
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 99 removes "CE" from modern years in the footnotes. Clear any page cache.
+
+## Upgrading to 3.0.132
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 98 adds CE to the ancient years in "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.131
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 97 adds one quotation to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.130
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 96 removes "CE" from modern years. Clear any page cache.
+
+## Upgrading to 3.0.129
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 95 adds six quotations to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.128
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 94 adds the Parker, Ehrman and Gallagher and Meade quotations to "How the New Testament Became Scripture". Clear any page cache.
+
+## Upgrading to 3.0.127
+
+Upload as before (folder named `BMK`) and clear any page cache. No Site Setup step.
+
+## Upgrading to 3.0.126
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 93 publishes "Did Muhammad Wear Women's Clothes?", "The Womb and al-Samad" and "Cousin Marriage in Islam and the Bible", each with its photograph, and adds CE to the years in the sections added by 3.0.123 and 3.0.124. Clear any page cache.
+
+## Upgrading to 3.0.125
+
+Upload as before (folder named `BMK`). No Site Setup step runs. Clear any page cache, then hover over a Wikipedia link in an article to see the new card.
+
+## Upgrading to 3.0.124
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 92 adds the section "The cave, the fish and the birds of clay" to "Shared Source, Corrected Testimony". Clear any page cache.
+
 ## Upgrading to 3.0.123
 
-Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 91 schedules "Does the Qur'an Intercede?" for December 2027.
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 91 adds five sections on Dhul-Qarnayn and the Syriac legend of Alexander to "Of the Sun Setting in Murky Water", and one paragraph to "Where Does the Sun Go?". Clear any page cache.
 
 ## Upgrading to 3.0.122
 

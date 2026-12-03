@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.123. This file records how the theme is built and the decisions
+Version 3.0.169. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -316,7 +316,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 ## 9. Site Setup
 
 Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "72"; `BISMIKA_SETUP_ADDED` lists the steps a
+`BISMIKA_SETUP_VERSION` (now "93"; `BISMIKA_SETUP_ADDED` lists the steps a
 site at an older version runs alone), behind a ten-minute lock. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
@@ -887,8 +887,18 @@ out. Theme Options, Articles, Wikipedia previews: `bismika_wiki_on`,
 Loads only on a singular page whose text has a `wikipedia.org/wiki/` link
 or a `data-wikipedia-preview` word, and only while the plugin is not
 running. Card colours come from the scheme through the library's
-`--wikipediapreview-*` properties. The cards carry Wikipedia's name and
-licence, which its content licence requires.
+`--wikipediapreview-*` properties, set on `.wikipediapreview` with its
+light or dark theme class: the library sets them there itself, so a
+`:root` value never reaches the card. The library injects its own
+stylesheet after the theme's, so every rule in `wiki-preview.css` carries
+one class more than the library's. The card (3.0.125): a 3px rule in the
+scheme's dark colour at the top, the pointer in the same colour, the
+picture and wordmark on a tinted band, the text in the site's serif, the
+first bold name in the dark colour, the link to the full article as an
+outlined button, one shadow (on `.wp-popup`). Linked words carry a dotted
+accent underline and a tint on hover; `bismika_wiki_mark` "plain" removes
+both. The cards carry Wikipedia's name and licence, which its content
+licence requires.
 
 ## 9m. Absorbed plugins taken over automatically (3.0.1)
 
@@ -1109,6 +1119,10 @@ writer's Person. Editor panel, classic meta box, list column.
 (markers configurable) and `<footnote>note</footnote>` become numbered
 links and a Notes list before Further reading; `{{ref:N}}`,
 `<!--startnum=N-->`, per-article `footnote_style`.
+
+**Notes numbered by hand** (`inc/footnotes/hand-notes.php`, 3.0.162). A run of five or more plain numbered paragraphs at the foot of an article ("382 as-Suyootee, vol. 1, p. 45.") whose numbers are typed into the text becomes `<footnote>` notes (the Ahruf and Qira'aat chapters, 33 and 51 notes). Nothing changes unless every number is found in order (up to three the source never printed are joined to the note before), and the line "Notes and References" that headed the list goes with it. A typed superscript number right before a `<footnote>` is dropped (three in "New Testament Versions"). Priority 11.
+
+**Headings** (`inc/headings.php`, 3.0.162). The title is the h1; in the article the first heading is an h2, then h3 and h4, none skipped, never deeper than h4. Archive articles that opened at h3 or jumped levels are re-levelled as the page is drawn; headings inside quotations, figures, boxes, lists and tables are left alone. **Credit lines** (`inc/credits.php`): the lines at the head of a reprinted article (author, "Compiled by", "Review taken from", "Chapter N of") become one `.bismika-credit` block; the drop cap passes over it.
 
 **One form of notes** (`inc/footnotes/notes-unify.php`, 3.0.40). The
 Footnotes block (`render_block_core/footnotes`) and the older articles'
@@ -1343,6 +1357,7 @@ Site Setup at 3.0.2 (version 11):
 | `domains` | `inc/data/domains.json` | links to moved sites rewritten in posts, fields, terms, comments, Theme Options |
 | `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
 | `source_names` | (code) | source sites linked from the cited words, never named, in text and footnotes |
+| `modern_years` | (code) | "CE" removed from modern years (2000 to 2099) in text and footnotes; ancient years keep it |
 | `schedule` | `inc/data/schedule.json` | articles redated once each; a past date stays published, a date ahead is Scheduled |
 | `slugs` | `inc/data/slugs.json` | addresses kept short and keyword-led (3.0.104 undid the long 3.0.76 ones); old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
