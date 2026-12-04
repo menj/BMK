@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.251
+Stable tag: 3.0.252
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.252 =
+The related card inside an article returns to its original design, made shorter: no wider than 36rem, a 112px picture, a smaller title held to two lines and a one-line summary.
 
 = 3.0.251 =
 The related link inside an article is redesigned as a journal-style 'see also': two hairlines, a small gold label with the subject, the title in italic serif and a gold arrow; a gold underline draws in on hover. No picture, box or summary.
@@ -925,6 +928,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.252 =
+* The related card inside an article returns to its original design, made shorter: no wider than 36rem, a 112px picture, a smaller title held to two lines and a one-line summary.
 
 = 3.0.251 =
 * The related link inside an article is redesigned as a journal-style 'see also': two hairlines, a small gold label with the subject, the title in italic serif and a gold arrow; a gold underline draws in on hover. No picture, box or summary.
