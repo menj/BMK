@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.218
+
+Update the theme and run Site Setup: the articles, photos, faq_blocks, schedule and article_fixes steps add the draft, its image, its date and the note in the original article. Nothing else changes.
+
 ## 3.0.217
 
 Update the theme and run Site Setup: the articles, photos, faq_blocks, schedule, series and series_faqs steps add the five drafts, their images, their dates and the Charlie Kirk index entry. Nothing else changes.

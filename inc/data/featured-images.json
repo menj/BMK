@@ -3106,5 +3106,17 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 39241861
+	},
+	"greifenhagen-ahad": {
+		"file": "images/quran/greifenhagen-ahad-photo.webp",
+		"title": "An illuminated Arabic manuscript",
+		"alt": "Close view of an illuminated manuscript page in Arabic script with gold ornament",
+		"credit": "Photo by mohamed abdelghaffar on Pexels",
+		"creator": "mohamed abdelghaffar",
+		"source": "https://www.pexels.com/photo/close-up-of-illuminated-manuscript-text-29342494/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 29342494
 	}
 }

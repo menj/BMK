@@ -493,7 +493,12 @@
      "48de152e-0c0c-5e42-8a98-e2655c2bd9dc"
     ]
    }
-  ]
+  ],
+  "ahad-in-surah-al-ikhlas": {
+   "before": ">Conclusions</h2>",
+   "marker": "bm:greifenhagen-note",
+   "html": "<!-- bm:greifenhagen-note -->\n<!-- wp:paragraph -->\n<p>An academic treatment of this article, F. V. Greifenhagen's “Scripture Wars” in <em>Comparative Islamic Studies</em>, is answered in “<a href=\"/greifenhagen-ahad/\">Greifenhagen on Aḥad: His Own Footnote Answers Him</a>”, from his own note 56, the classical lexicons, and a count of every <em>aḥad</em> in the Qur'an.</p>\n<!-- /wp:paragraph -->\n"
+  }
  },
  "replace": {
   "al-faruqi-christian-ethics": [
