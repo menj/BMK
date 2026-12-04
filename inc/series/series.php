@@ -286,6 +286,7 @@ function bismika_series_defs() {
 		'ibn-warraq'      => array( 'Ibn Warraq', array( 'Ibn Warraq' ) ),
 		'craig-winn'      => array( 'Craig Winn', array( 'Craig Winn' ) ),
 		'apostate-prophet' => array( 'Apostate Prophet (Ridvan Aydemir)', array( 'Apostate Prophet', 'Ridvan Aydemir' ), 0, 'Apostate Prophet (Ridvan Aydemir)' ),
+		'charlie-kirk'    => array( 'Charlie Kirk', array( 'Charlie Kirk' ), 3, 'Charlie Kirk' ),
 	);
 	foreach ( $critics as $key => $c ) {
 		$defs[ $key ] = array(

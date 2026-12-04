@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.216
+Stable tag: 3.0.217
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.217 =
+Five new drafts answering Charlie Kirk on Islam, each with notes, a 7-question FAQ block and its own featured image: 9/11 and the Muslim Mayor (kirk-911-muslims, 12 February 2027), Is Islam Compatible with the West? (kirk-islam-western-civilisation, 19 February), A Conquered Continent (kirk-europe-conquered, 26 February), Sharia by Birth Rate? (kirk-sharia-birth-rates, 5 March) and Doesn't Feel Right (kirk-muslim-mayors, 12 March). Each records how Kirk died and reads al-Ahzab 33:57-58 and 33:60-62 with Ibn Kathir, and closes with 33:41-42 and Muslim, no. 597. A Charlie Kirk index (/responses/charlie-kirk) with its preamble and FAQ builds once three of them are published.
 
 = 3.0.216 =
 The Armenian genocide draft quotes Sharif Husayn's decree of 18 Rajab 1336 (29 April 1918) protecting the Armenians as "the Protected People of the Muslims", with its source linked.
@@ -820,6 +823,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.217 =
+* Five new drafts answering Charlie Kirk on Islam, each with notes, a 7-question FAQ block and its own featured image: 9/11 and the Muslim Mayor (kirk-911-muslims, 12 February 2027), Is Islam Compatible with the West? (kirk-islam-western-civilisation, 19 February), A Conquered Continent (kirk-europe-conquered, 26 February), Sharia by Birth Rate? (kirk-sharia-birth-rates, 5 March) and Doesn't Feel Right (kirk-muslim-mayors, 12 March). Each records how Kirk died and reads al-Ahzab 33:57-58 and 33:60-62 with Ibn Kathir, and closes with 33:41-42 and Muslim, no. 597. A Charlie Kirk index (/responses/charlie-kirk) with its preamble and FAQ builds once three of them are published.
 
 = 3.0.216 =
 * The Armenian genocide draft quotes Sharif Husayn's decree of 18 Rajab 1336 (29 April 1918) protecting the Armenians as "the Protected People of the Muslims", with its source linked.

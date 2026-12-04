@@ -3046,5 +3046,65 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 34642759
+	},
+	"kirk-911-muslims": {
+		"file": "images/polemical-rebuttals/kirk-911-muslims-photo.webp",
+		"title": "One World Trade Center above the New York skyline",
+		"alt": "One World Trade Center rising above the buildings of Lower Manhattan",
+		"credit": "Photo by Denil Dominic on Pexels",
+		"creator": "Denil Dominic",
+		"source": "https://www.pexels.com/photo/one-wtc-in-nyc-18388935/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 18388935
+	},
+	"kirk-islam-western-civilisation": {
+		"file": "images/polemical-rebuttals/kirk-islam-western-civilisation-photo.webp",
+		"title": "Arches of the Great Mosque of Cordoba",
+		"alt": "Red and white double arches on columns inside the Great Mosque of Cordoba",
+		"credit": "Photo by JOSE GALLARDO on Pexels",
+		"creator": "JOSE GALLARDO",
+		"source": "https://www.pexels.com/photo/ornamented-interior-of-mosque-cathedral-of-cordoba-17261372/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 17261372
+	},
+	"kirk-europe-conquered": {
+		"file": "images/polemical-rebuttals/kirk-europe-conquered-photo.webp",
+		"title": "A street in Paris",
+		"alt": "A street between apartment buildings in Paris",
+		"credit": "Photo by Narin Chauhan on Pexels",
+		"creator": "Narin Chauhan",
+		"source": "https://www.pexels.com/photo/view-of-an-alley-between-tenement-houses-in-paris-france-16467359/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 16467359
+	},
+	"kirk-sharia-birth-rates": {
+		"file": "images/polemical-rebuttals/kirk-sharia-birth-rates-photo.webp",
+		"title": "The Dallas skyline",
+		"alt": "Aerial view of the Dallas skyline under a clear sky",
+		"credit": "Photo by Anat Morad on Pexels",
+		"creator": "Anat Morad",
+		"source": "https://www.pexels.com/photo/city-view-under-blue-sky-13250722/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 13250722
+	},
+	"kirk-muslim-mayors": {
+		"file": "images/polemical-rebuttals/kirk-muslim-mayors-photo.webp",
+		"title": "The United States Capitol",
+		"alt": "The front of the United States Capitol in Washington under a blue sky",
+		"credit": "Photo by Guohua Song on Pexels",
+		"creator": "Guohua Song",
+		"source": "https://www.pexels.com/photo/us-capitol-building-in-washington-d-c-on-a-clear-day-39241861/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 39241861
 	}
 }
