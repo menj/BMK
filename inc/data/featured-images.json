@@ -3022,5 +3022,17 @@
 		"width": 1280,
 		"height": 817,
 		"photo_id": 29383949
+	},
+	"charlie-kirk-islam": {
+		"file": "images/polemical-rebuttals/charlie-kirk-islam-photo.webp",
+		"title": "Empty hall with a podium and rows of chairs",
+		"alt": "An empty hall with a podium and rows of chairs",
+		"credit": "Photo by Nacho Gomez on Pexels",
+		"creator": "Nacho Gomez",
+		"source": "https://www.pexels.com/photo/empty-conference-room-with-podium-and-chairs-37012314/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 37012314
 	}
 }

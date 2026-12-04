@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.195
+Stable tag: 3.0.196
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.196 =
+New draft: "Charlie Kirk on Islam: A Reply". Site Setup version 145.
 
 = 3.0.195 =
 New draft: "The Crusades and Conquest: Apostate Prophet's History". Site Setup version 145.
@@ -757,6 +760,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.196 =
+* Added: draft "Charlie Kirk on Islam: A Reply" (`charlie-kirk-islam`), with how he died, its featured image and FAQ.
 
 = 3.0.195 =
 * Added: draft "The Crusades and Conquest: Apostate Prophet's History" (`crusades-conquest`), with its featured image and FAQ.

@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.196] - Charlie Kirk draft - 2026-12-04
+
+### Added
+- `inc/data/articles/2026-12-charlie-kirk-islam.json`: draft reply to Charlie Kirk on Islam, with the facts of his killing (2,677 words, 21 notes, 7 FAQ questions); featured image `media/images/polemical-rebuttals/charlie-kirk-islam-photo` (Pexels 37012314).
+
 ## [3.0.195] - Crusades and conquest draft - 2026-12-04
 
 ### Added
