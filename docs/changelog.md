@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.242]
+
+- The David Wood series preamble links to /wood-chopped-down/ without the retired #recent-claims-2026 anchor.
+
 ## [3.0.241]
 
 - Wood Chopped Down reorganised and rewritten as one article: thirteen claims (2005 and 2026) grouped under character, marriage and the household, and the revelation, with no repeated material; verdicts shown as styled badges; Site Setup 147.

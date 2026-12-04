@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.241
+Stable tag: 3.0.242
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.242 =
+The David Wood series preamble links to /wood-chopped-down/ without the retired #recent-claims-2026 anchor. Run Site Setup.
 
 = 3.0.241 =
 Wood Chopped Down reorganised and rewritten as one article: thirteen claims (2005 and 2026) grouped under character, marriage and the household, and the revelation, with no repeated material; verdicts shown as styled badges; Site Setup 147. Run Site Setup.
@@ -895,6 +898,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.242 =
+* The David Wood series preamble links to /wood-chopped-down/ without the retired #recent-claims-2026 anchor.
 
 = 3.0.241 =
 * Wood Chopped Down reorganised and rewritten as one article: thirteen claims (2005 and 2026) grouped under character, marriage and the household, and the revelation, with no repeated material; verdicts shown as styled badges; Site Setup 147.

@@ -163,7 +163,7 @@ const BISMIKA_SETUP_ADDED = array(
 	'143' => array( 'article_fixes', 'salutations' ),
 	'144' => array( 'series', 'series_faqs', 'articles', 'photos', 'faq_blocks', 'salutations', 'god_honorifics', 'schedule', 'retitles', 'seo_titles', 'article_fixes' ),
 	'145' => array( 'articles', 'photos', 'faq_blocks', 'schedule', 'article_fixes', 'salutations', 'god_honorifics' ),
-	'146' => array( 'articles', 'article_fixes', 'salutations', 'god_honorifics' ),
+	'146' => array( 'articles', 'article_fixes', 'series', 'salutations', 'god_honorifics' ),
 );
 
 require __DIR__ . '/data.php';
