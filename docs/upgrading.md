@@ -8,6 +8,9 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.169
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 128 schedules "Does the Qur'an Intercede?" for December 2027 and adds the hadith gradings to the articles (`hadith_grades`; guest articles are left as written). Clear any page cache.
 ## Upgrading to 3.0.168
 
 Upload as before (folder named `BMK`), back up the database, and open the Dashboard as an administrator: Site Setup version 127 cuts paragraphs over 120 words in the site's own articles (Undo restores them). Clear any page cache.

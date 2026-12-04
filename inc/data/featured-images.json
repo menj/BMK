@@ -2902,5 +2902,17 @@
 		"width": 1280,
 		"height": 854,
 		"photo_id": 30649703
+	},
+	"quran-intercession-hadith": {
+		"file": "images/quran/quran-intercession-hadith-photo.webp",
+		"title": "Dimly lit lantern and Quran on table, symbolizing Ramadan's spiritual ambiance.",
+		"alt": "Dimly lit lantern and Quran on table, symbolizing Ramadan's spiritual ambiance.",
+		"credit": "Photo by Ahmed Aqtai on Pexels",
+		"creator": "Ahmed Aqtai",
+		"source": "https://www.pexels.com/photo/close-up-of-lantern-and-koran-11263712/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 854,
+		"photo_id": 11263712
 	}
 }

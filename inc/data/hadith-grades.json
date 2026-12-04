@@ -1,0 +1,228 @@
+{
+ "label": "Hadith gradings, checked against the collections (3.0.170)",
+ "_note": "Each entry: the article slug, the collection as the article names it, the number, and the grading added after the citation. Applied once to article text and footnotes by the hadith_grades step; a citation already followed by a grading is left alone.",
+ "grades": [
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "Abu Dawud",
+   "num": "4510",
+   "grade": "al-Albani grades 4510 weak, 4511 and 4512 <em>hasan sahih</em>"
+  },
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "Abu Dawud",
+   "num": "2483",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "Abu Dawud",
+   "num": "36",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "Abu Dawud",
+   "num": "4596",
+   "grade": "al-Albani: <em>hasan sahih</em>"
+  },
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "Ahmad, Musnad",
+   "num": "2333",
+   "grade": "the <em>Musnad</em> editors: chain <em>sahih</em> on the condition of al-Bukhari and Muslim"
+  },
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "al-Nasa'i",
+   "num": "1891",
+   "grade": "al-Albani: <em>sahih</em>, also in al-Bukhari and Muslim"
+  },
+  {
+   "slug": "reply-to-shamoun-paul-of-tarsus",
+   "coll": "Abu Dawud",
+   "num": "4324",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "muhammad-in-the-bible",
+   "coll": "al-Tirmidhi",
+   "num": "3046",
+   "grade": "al-Tirmidhi: <em>gharib</em>; al-Albani: <em>hasan</em>"
+  },
+  {
+   "slug": "abrogation",
+   "coll": "Abu Dawud",
+   "num": "2870",
+   "grade": "al-Albani: <em>hasan sahih</em>"
+  },
+  {
+   "slug": "abrogation",
+   "coll": "al-Tirmidhi",
+   "num": "2120",
+   "grade": "al-Tirmidhi: <em>hasan</em>; al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "violent-verses-quran",
+   "coll": "Abu Dawud",
+   "num": "4344",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "violent-verses-quran",
+   "coll": "al-Tirmidhi",
+   "num": "2174",
+   "grade": "al-Tirmidhi: <em>hasan gharib</em>; al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "muhammad-and-slavery",
+   "coll": "Abu Dawud",
+   "num": "3931",
+   "grade": "al-Albani: <em>hasan</em>"
+  },
+  {
+   "slug": "muhammad-and-slavery",
+   "coll": "Abu Dawud",
+   "num": "5156",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "muhammad-and-slavery",
+   "coll": "Ibn Majah",
+   "num": "2698",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "muhammad-and-slavery",
+   "coll": "Ahmad ibn Hanbal, <em>al-Musnad</em>",
+   "num": "23489",
+   "grade": "the <em>Musnad</em> editors: chain <em>sahih</em>"
+  },
+  {
+   "slug": "did-muhammad-kill",
+   "coll": "Abu Dawud",
+   "num": "2683",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "allah-forgives-all-sins",
+   "coll": "al-Tirmidhi",
+   "num": "3540",
+   "grade": "al-Tirmidhi: <em>hasan gharib</em>; al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "deuteronomy-21-10-14",
+   "coll": "Abu Dawud, Sunan, Kitab al-ʿItq",
+   "num": "3931",
+   "grade": "al-Albani: <em>hasan</em>"
+  },
+  {
+   "slug": "deuteronomy-21-10-14",
+   "coll": "Abu Dawud, Sunan, Kitab al-Nikah",
+   "num": "2157",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "deuteronomy-21-10-14",
+   "coll": "al-Tirmidhi, Jamiʿ, Abwab al-Buyuʿ",
+   "num": "1283",
+   "grade": "al-Tirmidhi: <em>hasan gharib</em>; al-Albani: <em>hasan</em>"
+  },
+  {
+   "slug": "deuteronomy-21-10-14",
+   "coll": "Abu Dawud, Sunan, Kitab al-Adab",
+   "num": "5156",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "deuteronomy-21-10-14",
+   "coll": "Ibn Majah, Sunan, Kitab al-Wasaya",
+   "num": "2698",
+   "grade": "al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "mariyah-al-qibtiyyah",
+   "coll": "al-Nasa'i, Sunan, Kitab ʿIshrat al-Nisa'",
+   "num": "3959",
+   "grade": "al-Albani: <em>sahih al-isnad</em>"
+  },
+  {
+   "slug": "preserved-authenticity-of-the-quran",
+   "coll": "al-Tirmidhi",
+   "num": "3104",
+   "grade": "al-Tirmidhi: <em>hasan sahih</em>"
+  },
+  {
+   "slug": "marriage-of-aisha",
+   "coll": "Ibn Mājah, Kitāb al-Nikāḥ [Book of Marriage], ḥadīth",
+   "num": "1873",
+   "grade": "al-Albani: <em>ṣaḥīḥ</em>"
+  },
+  {
+   "slug": "marriage-of-aisha",
+   "coll": "Tirmidhī, Kitāb al-Manāqib [Book of Virtues], ḥadīth",
+   "num": "3883",
+   "grade": "al-Tirmidhi: <em>ḥasan ṣaḥīḥ gharīb</em>; al-Albani: <em>ṣaḥīḥ</em>"
+  },
+  {
+   "slug": "marriage-of-aisha",
+   "coll": "Ibn Mājah, Dār al-Salām, 2007, Kitāb al-Adab, ḥadīth",
+   "num": "3678",
+   "grade": "al-Albani: <em>ḥasan</em>"
+  },
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "al-Tirmidhi",
+   "num": "2640",
+   "grade": "al-Albani: <em>hasan sahih</em>"
+  },
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "al-Tirmidhi",
+   "num": "3681",
+   "grade": "al-Tirmidhi: <em>hasan sahih gharib</em>; al-Albani: <em>sahih</em>"
+  },
+  {
+   "slug": "preserved-authenticity-of-the-quran",
+   "coll": "al-Tirmidhi",
+   "num": "3086",
+   "from": ". Some hadith critics, among them al-Albani, grade the report weak for a narrator, Yazid al-Farisi;",
+   "to": ". al-Tirmidhi grades it <em>hasan</em>; al-Albani grades it <em>daʿif</em> in both collections, for its narrator Yazid al-Farisi;"
+  },
+  {
+   "slug": "mary-in-the-trinity",
+   "coll": "al-Tirmidhi",
+   "num": "3095",
+   "from": "al-Tirmidhi grades it <em>gharib</em>. Ibn Kathir",
+   "to": "al-Tirmidhi grades it <em>gharib</em>, al-Albani <em>hasan</em>. Ibn Kathir"
+  },
+  {
+   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "coll": "Ibn Majah",
+   "num": "117",
+   "from": "; Ahmad, <em>Musnad</em>.",
+   "to": " (al-Albani: <em>hasan</em>)."
+  },
+  {
+   "slug": "islam-require-witnesses-rape",
+   "coll": "Abu Dawud",
+   "num": "4379",
+   "from": "<footnote>Sunan Abu Dawud, Book 38, #4366</footnote>",
+   "to": "<footnote>Abu Dawud, no. <a href=\"https://shamela.ws/book/1726/6028\" rel=\"noopener\">4379</a>; al-Tirmidhi, no. <a href=\"https://shamela.ws/book/1435/2515\" rel=\"noopener\">1454</a>, who grades it <em>hasan gharib sahih</em> and states that ʿAlqamah ibn Waʾil heard it from his father; al-Albani grades it <em>hasan</em>, except the words “Stone him”.</footnote>"
+  },
+  {
+   "slug": "al-zutt-riding-allegation",
+   "coll": "al-Tirmidhi",
+   "num": "2861",
+   "from": "Jami' Al-Tirmidhī 2861</a> but",
+   "to": "al-Tirmidhi, no. 2861</a> (al-Tirmidhi: <em>hasan gharib</em>; al-Albani: <em>hasan sahih</em>), but"
+  },
+  {
+   "slug": "islam-christianity-and-societal-problems",
+   "coll": "Abu Dawud",
+   "num": "2178",
+   "from": "[19] Reported by Abu Dawud\n",
+   "to": "[19] Abu Dawud, no. <a href=\"https://shamela.ws/book/1726/2907\" rel=\"noopener\">2178</a>, from Ibn ʿUmar, and no. <a href=\"https://shamela.ws/book/1726/2906\" rel=\"noopener\">2177</a>, from Muharib ibn Dithar alone; al-Albani grades both <em>daʿif</em>.\n"
+  }
+ ]
+}

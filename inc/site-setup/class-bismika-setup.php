@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2116,6 +2116,84 @@ class Bismika_Setup {
 		}
 		self::$journal->created_post( (int) $saved );
 		self::row( 'Pages', __( 'Documents', 'bismika' ), sprintf( 'Published at %s: an index of the PDF files', get_permalink( (int) $saved ) ) );
+	}
+
+	/**
+	 * 3.0.169: every hadith outside al-Bukhari and Muslim carries its
+	 * grading (owner's rule). inc/data/hadith-grades.json lists, per
+	 * article, the citation and the grading checked against the
+	 * collection; this adds "(grading)" after the citation in the text
+	 * and the footnotes, once. An entry with `from` and `to` instead
+	 * rewrites a note whose grading is given in words. Articles and pages
+	 * only. Journaled.
+	 */
+	public static function hadith_grade_apply( $t, array $g ) {
+		if ( isset( $g['from'], $g['to'] ) ) {
+			return ( false === strpos( $t, (string) $g['to'] ) ) ? str_replace( (string) $g['from'], (string) $g['to'], $t ) : $t;
+		}
+		$tag   = '(?:<[^>]+>)*';
+		$parts = preg_split( '~(\s+|,)~u', (string) $g['coll'], -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+		$coll  = '';
+		foreach ( $parts as $w ) {
+			if ( ',' === $w ) {
+				$coll .= ',';
+			} elseif ( '' === trim( $w ) ) {
+				$coll .= '\s*';
+			} else {
+				$coll .= $tag . preg_quote( $w, '~' ) . $tag;
+			}
+		}
+		$re = '~((?>' . $coll . ',?\s' . $tag . '(?:<a [^>]*>)?(?:hadith |ḥadīth )?nos?\.\s(?:<a [^>]*>)?' . preg_quote( (string) $g['num'], '~' ) . '(?:</a>)?(?:[–-](?:<a [^>]*>)?\d+(?:</a>)?)?(?:</a>)?))(?!(?:</a>)?\s\((?:al-|the <em>Musnad))~u';
+		return (string) preg_replace( $re, '$1 (' . $g['grade'] . ')', (string) $t, 1 );
+	}
+
+	private static function hadith_grades() {
+		$file = BISMIKA_DIR . '/inc/data/hadith-grades.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['grades'] ) ) {
+			return;
+		}
+		global $wpdb;
+		$done = 0;
+		foreach ( (array) $data['grades'] as $g ) {
+			$post = bismika_post_by_slug( (string) $g['slug'], array( 'post', 'page' ) );
+			if ( ! $post ) {
+				continue;
+			}
+			// Guest articles are left as their writers gave them (owner's rule).
+			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $post->ID, BISMIKA_AUTHOR_META, true ) ) ) ) );
+			if ( $names && array_diff( $names, array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' ) ) ) {
+				continue;
+			}
+			$c = (string) $post->post_content;
+			$n = self::hadith_grade_apply( $c, $g );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $post->ID );
+				$done++;
+				continue;
+			}
+			$f     = (string) get_post_meta( $post->ID, 'footnotes', true );
+			$notes = '' !== $f ? json_decode( $f, true ) : null;
+			if ( ! is_array( $notes ) ) {
+				continue;
+			}
+			foreach ( $notes as $k => $note ) {
+				$x = self::hadith_grade_apply( (string) ( $note['content'] ?? '' ), $g );
+				if ( $x !== ( $note['content'] ?? '' ) ) {
+					$notes[ $k ]['content'] = $x;
+					self::$journal->record_meta( $post->ID, 'footnotes' );
+					update_post_meta( $post->ID, 'footnotes', wp_slash( wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+					clean_post_cache( $post->ID );
+					$done++;
+					break;
+				}
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Hadith', 'bismika' ), sprintf( '%d hadith citations given their grading', $done ) );
+		}
 	}
 
 	/**
