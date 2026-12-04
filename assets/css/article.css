@@ -367,67 +367,58 @@ a.bismika-fact:hover .bismika-fact__arrow { transform: translateY(2px); }
 .bismika-share-end .bismika-share__panel { top: auto; bottom: calc(100% + 10px); }
 
 /* ---------------------------------------------------------------
-   Related link inside the text (3.0.96; compact since 3.0.250): a
-   slim line set off by a gold rule, a small square picture, the
-   kicker, the title and an arrow. No box, no summary; it sits in the
-   measure of the prose and takes no more room than a short paragraph.
+   Related link inside the text (3.0.96; editorial since 3.0.251): a
+   reference set between two hairlines, like a "see also" in a printed
+   journal. A small label with the subject, then the title in the
+   serif, an arrow after it. No picture, no box, no summary.
    --------------------------------------------------------------- */
-.bismika-prose .bismika-relcard { margin: 1.6em 0; max-width: 34rem; }
+.bismika-prose .bismika-relcard { margin: 2em 0; }
 .bismika-prose .bismika-relcard__link {
-	display: grid;
-	grid-template-columns: 52px minmax(0, 1fr) auto;
-	align-items: center;
-	gap: 14px;
-	padding: 8px 14px 8px 8px;
-	border-left: 2px solid var(--bm-gold, #b8913a);
-	border-radius: 0 10px 10px 0;
-	background: linear-gradient(90deg, rgba(184, 145, 58, .08), rgba(184, 145, 58, 0) 85%);
+	display: block;
+	padding: 14px 0 15px;
+	border-top: 1px solid var(--bm-border, #e3ddd0);
+	border-bottom: 1px solid var(--bm-border, #e3ddd0);
 	color: inherit;
 	text-decoration: none;
-	transition: background-color .18s;
 }
-.bismika-prose .bismika-relcard__link:hover { background-color: rgba(184, 145, 58, .06); }
-.bismika-prose .bismika-relcard__link:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 3px; }
-.bismika-relcard__media { position: relative; display: block; width: 52px; height: 52px; overflow: hidden; border-radius: 8px; background: var(--bm-navy); }
-.bismika-prose .bismika-relcard__img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; }
-.bismika-prose .bismika-relcard__img.is-fallback { inset: 22%; width: 56%; height: 56%; object-fit: contain; opacity: .9; }
-.bismika-relcard__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bismika-prose .bismika-relcard__link:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 4px; }
+.bismika-relcard__media,
+.bismika-relcard__sum { display: none; }
+.bismika-relcard__body { display: block; }
 .bismika-relcard__kicker {
 	display: flex;
 	align-items: center;
-	gap: 7px;
-	font: 700 10px/1.2 var(--bm-sans);
-	letter-spacing: .12em;
+	gap: 8px;
+	margin-bottom: 5px;
+	font: 600 10.5px/1.2 var(--bm-sans);
+	letter-spacing: .16em;
 	text-transform: uppercase;
 	color: var(--bm-gold, #b8913a);
 }
-.bismika-relcard__cat { display: inline-flex; align-items: center; gap: 7px; color: var(--bm-meta); }
+.bismika-relcard__cat { display: inline-flex; align-items: center; gap: 8px; color: var(--bm-meta); }
 .bismika-relcard__cat::before { content: ""; width: 4px; height: 4px; background: var(--bm-gold, #b8913a); transform: rotate(45deg); }
 .bismika-relcard__title {
-	display: -webkit-box;
-	overflow: hidden;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
-	font: 600 15.5px/1.35 var(--bm-serif);
+	display: inline;
+	font: italic 400 19px/1.45 var(--bm-serif);
 	color: var(--bm-navy);
-	text-wrap: pretty;
+	background-image: linear-gradient(var(--bm-gold, #b8913a), var(--bm-gold, #b8913a));
+	background-size: 0 1px;
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	transition: background-size .25s;
 }
-.bismika-relcard__link:hover .bismika-relcard__title { color: var(--bm-accent); }
-.bismika-relcard__sum { display: none; }
-.bismika-relcard__cue { display: inline-flex; color: var(--bm-gold, #b8913a); font-size: 0; }
-.bismika-relcard__cue svg { width: 16px; height: 16px; transition: transform .18s; }
-.bismika-relcard__link:hover .bismika-relcard__cue svg { transform: translateX(3px); }
+.bismika-relcard__link:hover .bismika-relcard__title { background-size: 100% 1px; }
+.bismika-relcard__cue { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bismika-relcard__title::after { content: "\2192"; display: inline-block; margin-left: 10px; font: normal 400 16px/1 var(--bm-sans); color: var(--bm-gold, #b8913a); transition: transform .18s; }
+.bismika-relcard__link:hover .bismika-relcard__title::after { transform: translateX(3px); }
 @media (max-width: 699px) {
-	.bismika-prose .bismika-relcard { max-width: none; }
-	.bismika-prose .bismika-relcard__link { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; }
-	.bismika-relcard__media { width: 44px; height: 44px; }
-	.bismika-relcard__cat { display: none; }
+	.bismika-relcard__title { font-size: 17px; }
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bismika-relcard__title { color: #e8edf6; } }
 :root[data-theme="dark"] .bismika-relcard__title { color: #e8edf6; }
 @media (prefers-reduced-motion: reduce) {
 	.bismika-prose .bismika-relcard__link,
-	.bismika-relcard__cue svg { transition: none; transform: none !important; }
+	.bismika-relcard__title::after { transition: none; transform: none !important; }
 }
 @media print {
 	.bismika-share-end,
