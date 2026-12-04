@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.184
+Stable tag: 3.0.185
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.185 =
+The al-Zuṭṭ section answers the David Wood live stream with Raymond Ibrahim, and luke-61 gets its two note numbers. Site Setup version 143.
 
 = 3.0.184 =
 The al-Zuṭṭ section now cites Raymond Ibrahim's video by timestamp and answers its further claims. Site Setup version 142.
@@ -724,6 +727,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.185 =
+* Changed: "The polemic on its own terms" in the al-Zuṭṭ article answers David Wood's live stream with Raymond Ibrahim and his video on the report: the turn to jinn and possession (Muslim no. 450; Qur'an 72:1–2), the "no dictionary gives crowd" challenge (Lane; the <em>izdaḥamū</em> gloss), the hadith science invoked for Ibn Masʿūd and set aside for his own word, and the head in the lap (John 13:23–25). 2,231 words, 24 notes; it replaces either earlier version in place.
+* Added: the `note_marks` step (inc/data/note-marks.json) places note numbers an article lacks; luke-61 gets [1] and [2], by the owner's order.
+* Added: `supersedes` in an `article_fixes` insert may list several earlier versions.
 
 = 3.0.184 =
 * Changed: "The polemic on its own terms" in the al-Zuṭṭ article cites Raymond Ibrahim's video (29 April 2025, nofollow) by timestamp, and gains "What the report does not say": the later stereotype of al-Zuṭṭ laid over a narrator who saw no nakedness, the "wounded me" variant, the join to the Paradise hadith and to al-Qurṭubī by one phrase, and the chatbot cited as a source. 1,582 words, 14 notes; it replaces the 3.0.183 version in place.

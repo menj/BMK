@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2187,6 +2187,37 @@ class Bismika_Setup {
 	}
 
 	/**
+	 * 3.0.185: note numbers an article lacks in its text, placed after the
+	 * sentence each note supports (inc/data/note-marks.json). The theme links
+	 * a plain "[n]" to its note. Once per mark. Journaled.
+	 */
+	private static function note_marks() {
+		$file = BISMIKA_DIR . '/inc/data/note-marks.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		global $wpdb;
+		$done = 0;
+		foreach ( (array) ( $data['marks'] ?? array() ) as $m ) {
+			$post = bismika_post_by_slug( (string) $m['slug'], array( 'post', 'page' ) );
+			if ( ! $post ) {
+				continue;
+			}
+			$c     = (string) $post->post_content;
+			$after = (string) $m['after'];
+			$mark  = (string) $m['mark'];
+			$at    = strpos( $c, $after );
+			if ( false === $at || substr( $c, $at + strlen( $after ), strlen( $mark ) ) === $mark ) {
+				continue;
+			}
+			$n = substr( $c, 0, $at + strlen( $after ) ) . $mark . substr( $c, $at + strlen( $after ) );
+			self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $post->ID );
+			$done++;
+		}
+		self::row( 'Note numbers', 'Articles', $done ? sprintf( '%d placed', $done ) : 'Nothing to place' );
+	}
+
+	/**
 	 * 3.0.169: every hadith outside al-Bukhari and Muslim carries its
 	 * grading (owner's rule). inc/data/hadith-grades.json lists, per
 	 * article, the citation and the grading checked against the
@@ -2816,7 +2847,14 @@ class Bismika_Setup {
 			 * its own, is removed first, and the new one is added below.
 			 */
 			if ( is_array( $ins ) && ! empty( $ins['supersedes'] ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
-				$old = strpos( $content, '<!-- ' . $ins['supersedes'] . ' -->' );
+				/* 3.0.185: 'supersedes' may name several earlier versions; the first found is replaced. */
+				$old = false;
+				foreach ( (array) $ins['supersedes'] as $sup ) {
+					$old = strpos( $content, '<!-- ' . $sup . ' -->' );
+					if ( false !== $old ) {
+						break;
+					}
+				}
 				if ( false !== $old ) {
 					$own = strpos( $content, '<!-- wp:heading', $old );
 					$end = false !== $own ? strpos( $content, '<!-- wp:heading', $own + 10 ) : false;

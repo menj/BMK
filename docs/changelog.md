@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.185] - al-Zuṭṭ: the live streams answered; luke-61 notes - 2026-12-04
+
+### Changed
+- The al-Zuṭṭ section answers the Wood and Ibrahim live stream: jinn and possession, the dictionary challenge, the hadith science used selectively, the head in the lap. 2,231 words, 24 notes.
+
+### Added
+- `note_marks` step and inc/data/note-marks.json; luke-61 gets its two note numbers (owner's order).
+- `supersedes` may list several versions.
+- Site Setup 143: `article_fixes`, `note_marks`, `salutations`.
+
 ## [3.0.184] - al-Zuṭṭ: Ibrahim's video answered - 2026-12-04
 
 ### Changed
