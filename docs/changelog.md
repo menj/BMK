@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.216] - 2026-12-04
+
+### Changed
+- The Armenian genocide draft quotes Sharif Husayn's decree of 18 Rajab 1336 (29 April 1918) protecting the Armenians as "the Protected People of the Muslims", with its source linked.
+
 ## [3.0.215] - 2026-12-04
 
 ### Added

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.216
+
+No action beyond Site Setup.
+
 ## 3.0.215
 
 Run Site Setup: `articles`, `photos` and `schedule` add the article.
