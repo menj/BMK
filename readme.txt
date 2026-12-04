@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.244
+Stable tag: 3.0.245
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.245 =
+Writing-skill pass extended to 19 more of the owner's and the site's own articles that carry no guest-author field: 72 wording fixes, including one conceding sentence removed. Articles by other writers reproduced under the team byline (Iqbal, Maccoby, Donner, Qadhi, al-Umari, Said and others) are left as written. Run Site Setup.
 
 = 3.0.244 =
 Writing-skill pass over the owner's older articles: 298 wording fixes in 66 articles (contractions expanded, em dashes, 'in order to', 'moreover/furthermore', banned words, and the 'not X but Y' reframes rewritten). Quotations are left as written; guest articles are untouched. Run Site Setup.
@@ -904,6 +907,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.245 =
+* Writing-skill pass extended to 19 more of the owner's and the site's own articles that carry no guest-author field: 72 wording fixes, including one conceding sentence removed. Articles by other writers reproduced under the team byline (Iqbal, Maccoby, Donner, Qadhi, al-Umari, Said and others) are left as written.
 
 = 3.0.244 =
 * Writing-skill pass over the owner's older articles: 298 wording fixes in 66 articles (contractions expanded, em dashes, 'in order to', 'moreover/furthermore', banned words, and the 'not X but Y' reframes rewritten). Quotations are left as written; guest articles are untouched.
