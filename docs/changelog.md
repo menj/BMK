@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.243]
+
+- They Say: Your Bible Has Not Been Corrupted. Really? replaced by the authors' revised text (Halil Ibrahimi and Mohd Elfie Nieshaem Juferi): the four questions answered from the manuscripts, three tables, the Fathers, the doctrinal variants, the 2021 scroll fragments and the 2020 Museum of the Bible forgeries, with a FAQ.
+
 ## [3.0.242]
 
 - The David Wood series preamble links to /wood-chopped-down/ without the retired #recent-claims-2026 anchor.
