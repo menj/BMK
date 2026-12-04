@@ -62,6 +62,10 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 ## FAQ sections (owner's rule, set 2026-12-04)
 
 - **Every FAQ section is Rank Math's FAQ block** (`rank-math/faq-block`), which the theme shows as the accordion. Never write one as plain paragraphs; `bismika_faq_to_block()` in `inc/site-setup/faq-blocks.php` converts that form.
+- **FAQ blocks defer to the plugin Convert Rank Math FAQ to Accordion** (owner's rule, 2026-12-04). The theme must not handle the block alone; its accordion (`inc/faq-accordion.php`) stands in only while the plugin is off or its script is tainted.
+- **Each FAQ block has 6 to 8 questions** (owner's rule, set 2026-12-04). No fewer than six and no more than eight; every answer is sourced like the article.
+- **FAQ questions are Socratic**: each asks for clarification, probes an assumption, asks for the evidence, or draws out what follows if the critic were right ("If X, why Y?"). Never a bare yes/no prompt; the answer starts with its argument, not "Yes." or "No." alone.
+- **FAQ answers carry internal links** where most relevant: one link per answer at most, on natural words, to the site's own article on that subject; Bible references in answers are linked like any other (`links` in `inc/data/faq-edits.json`).
 
 ## Images (owner's fixed rule, set 2026-11-27)
 

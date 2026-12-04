@@ -6,6 +6,29 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.171] - Six to eight questions - 2026-12-04
+
+### Changed
+
+- Each FAQ block holds 6 to 8 questions (owner's rule):
+  `inc/data/faq-edits.json` and `bismika_faq_edit()` in
+  `inc/site-setup/faq-blocks.php`, applied by `faq_blocks`. Three blocks
+  raised to seven questions from their articles' own sourced text; the
+  death-of-muhammad block cut from nine to eight.
+- `inc/faq-accordion.php`: FAQ blocks defer to the plugin "Convert Rank
+  Math FAQ to Accordion" (owner's rule). `bismika_faq_plugin_state()` reads
+  the plugin's scripts: clean, the theme does nothing; tainted (over 4 KB,
+  or the loader's marks), the script is blocked with an admin notice and the
+  theme's accordion stands in; absent, the theme's accordion stands in.
+- `salutations` skips guest articles (owner's rule).
+- The Aisha insert is placed by its heading text (">Conclusions</h2>").
+- FAQ questions in Socratic form (`retitle` in `faq-edits.json`: a new
+  question, with the answer's opening changed to suit), applied before the
+  additions so a run never adds a question twice.
+- FAQ answers carry internal links where most relevant (`links` in
+  `faq-edits.json`: a phrase in a named answer, linked once), and their
+  Bible references are linked to the verse.
+
 ## [3.0.170] - The FAQ accordion everywhere - 2026-12-04
 
 ### Fixed

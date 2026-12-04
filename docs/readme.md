@@ -3,7 +3,7 @@
 Block child theme of Twenty Twenty-Five for
 [Bismika Allahuma: Muslim Responses to Anti-Islam Polemics](https://bismikaallahuma.org).
 
-Version 3.0.170. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
+Version 3.0.171. Requires WordPress 6.9 or later (tested on 7.1) and PHP 7.4
 or later; the built-in table of contents needs PHP 8.4. The folder name is
 `BMK`. Works with Rank Math (tested with 1.0.282), with or without a
 connected account.
@@ -38,6 +38,7 @@ connected account.
 | Justified article text | Theme Options, Articles, Text alignment |
 | Closing mark (the Bismika seal after the last word) | Theme Options, Articles, Closing mark; per article: "Hide the closing mark" |
 | Table of contents | Theme Options, Articles, Table of contents (FAQ sections are left out); `[toc]` in an article places it by hand |
+| FAQ accordion | the plugin Convert Rank Math FAQ to Accordion; the theme's own (`inc/faq-accordion.php`) stands in only while the plugin is off or its script fails the check |
 | Text width: the contents beside the text, text filling the page width | Theme Options, Articles, Reading |
 | Error and maintenance pages | Theme Options, Notice Pages |
 | Security scan: last result, Scan now | Theme Options, Advanced; alerts in the admin banner and Site Health |
