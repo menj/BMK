@@ -537,6 +537,8 @@ written and counted in the report.
 | U+FD48 ﵈ | alayhim-salam | peace be upon them | plurals |
 | U+FD41 ﵁ | radiyallahu-anhu | may God be pleased with him | Companions |
 | U+FD42 ﵂ | radiyallahu-anha | may God be pleased with her | women Companions |
+| U+FD43 ﵃ | radiyallahu-anhum | may God be pleased with them | the Companions together |
+| U+FD40 ﵀ | rahimahullah | may God have mercy on him | later scholars |
 | U+FDFE ﷾ | subhanahu-wa-taala | glorified and exalted is He | God |
 | U+FDFF ﷿ | azza-wa-jall | mighty and majestic is He | God |
 | U+FDFB ﷻ | jalla-jalaluhu | exalted is His majesty | God |

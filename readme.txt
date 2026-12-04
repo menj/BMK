@@ -691,7 +691,7 @@ See docs/changelog.md for the full version history.
 
 = 3.0.172 =
 * Changed: bracketed honorifics become ligatures in every article, guest articles included (owner's rule, 2026-12-04); `salutations` no longer skips guest writers. 33 "the Prophet (P)" in the seed written as ﷺ.
-* Added: a bare "(R)" after a Companion becomes ﵁, or ﵂ after a woman Companion (Umar, Hafsa). After a later scholar (al-Junayd, al-Thawri, al-Hujwiri) it means raḥimahu Allāh and is left for the editor, as is "Companions (R)". "(T)" after Allah and (RA)/(r.a.) were already converted.
+* Added: a bare "(R)" after a Companion becomes ﵁, or ﵂ after a woman Companion (Umar, Hafsa). After a later scholar (al-Junayd, al-Thawri, al-Hujwiri, al-Nawawi and others) "(R)" or "(rahimahullah)" becomes ﵀ raḥimahu Allāh, and after "Companions" (R)/(RA) becomes ﵃ raḍiya Allāhu ʿanhum, each shown as its new picture (`rahimahullah.webp`, `radiyallahu-anhum.webp`, Noto Naskh Arabic, matching the others). "(T)" after Allah and (RA)/(r.a.) were already converted.
 
 = 3.0.171 =
 * Changed: every FAQ block holds 6 to 8 questions (owner's rule). inc/data/faq-edits.json adds questions drawn from each article's own sourced text (cousin-marriage, muhammad-cross-dressing, rahim-and-samad: 7 each) and takes "Did Muhammad die suddenly?" from death-of-muhammad (9 to 8, already answered in its first question). Applied by `faq_blocks` through `bismika_faq_edit()`.
