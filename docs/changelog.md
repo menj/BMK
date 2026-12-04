@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.219] - 2026-12-04
+
+### Changed
+- Writing skills: anti-ai-writing-style, menj-voice-profile and academic-research are kept in .claude/skills and made binding on all English content (CLAUDE.md, SSOT), with a scanner, .claude/tools/style_check.py. The six newest drafts are revised to them (reframe constructions removed). The original Ahad article (ahad-in-surah-al-ikhlas) is corrected: iḥdā occurs eleven times in the Qur'an, always in construct, not three.
+
 ## [3.0.218] - 2026-12-04
 
 ### Added

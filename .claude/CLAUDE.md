@@ -93,6 +93,12 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - Never lengthen an existing address for SEO. Change one only when it is vague, misspelt or long-winded, through `inc/data/slugs.json` and the `slugs` step.
 - **Every 301 is held by Rank Math.** The old slug stays as `_wp_old_slug` and the `redirects` step writes the redirect into Rank Math; never add redirects in .htaccess, a plugin or theme code alone.
 
+## Writing skills (owner's rule, set 2026-12-04)
+
+- **Three skills in `.claude/skills/` are binding on all English content** (articles, sections, preambles, notes, FAQs, captions, excerpts, changelog and readme prose): `anti-ai-writing-style` (banned words, no "not X but Y" reframes, no contractions, no em dashes), `menj-voice-profile` (refuse the opponent's frame, evidence stack to verdict, citation integrity) and `academic-research` (source verification, claim faithfulness, citation format). Read each before drafting or revising, and apply every hard rule in it.
+- Verbatim quotations are left as the source wrote them.
+- Before finalising content, run `python3 .claude/tools/style_check.py <article json files>`; every hit outside a quotation must be rewritten.
+
 Keep the five base documents to the theme-docs standard whenever a change affects what they describe.
 
 ## Names (owner's rule, set 2026-12-04)
