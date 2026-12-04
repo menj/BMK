@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.243
+Stable tag: 3.0.244
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.244 =
+Writing-skill pass over the owner's older articles: 298 wording fixes in 66 articles (contractions expanded, em dashes, 'in order to', 'moreover/furthermore', banned words, and the 'not X but Y' reframes rewritten). Quotations are left as written; guest articles are untouched. Run Site Setup.
 
 = 3.0.243 =
 They Say: Your Bible Has Not Been Corrupted. Really? replaced by the authors' revised text (Halil Ibrahimi and Mohd Elfie Nieshaem Juferi): the four questions answered from the manuscripts, three tables, the Fathers, the doctrinal variants, the 2021 scroll fragments and the 2020 Museum of the Bible forgeries, with a FAQ. Run Site Setup.
@@ -901,6 +904,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.244 =
+* Writing-skill pass over the owner's older articles: 298 wording fixes in 66 articles (contractions expanded, em dashes, 'in order to', 'moreover/furthermore', banned words, and the 'not X but Y' reframes rewritten). Quotations are left as written; guest articles are untouched.
 
 = 3.0.243 =
 * They Say: Your Bible Has Not Been Corrupted. Really? replaced by the authors' revised text (Halil Ibrahimi and Mohd Elfie Nieshaem Juferi): the four questions answered from the manuscripts, three tables, the Fathers, the doctrinal variants, the 2021 scroll fragments and the 2020 Museum of the Bible forgeries, with a FAQ.

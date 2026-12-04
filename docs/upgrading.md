@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.244
+
+Run Site Setup (version 147); the article_fixes step applies the wording fixes.
+
 ## 3.0.243
 
 Run Site Setup (version 147); the articles step replaces the text of the article.
