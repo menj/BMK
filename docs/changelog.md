@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.188] - Apostate Prophet index: name and contradictions - 2026-12-04
+
+### Changed
+- Index title "Apostate Prophet (Ridvan Aydemir)"; preamble adds his account of his divorce and "His own contradictions". Still Site Setup 145 (not yet run on the live site).
+
 ## [3.0.187] - Apostate Prophet index; gharqad and apostasy - 2026-12-04
 
 ### Added
