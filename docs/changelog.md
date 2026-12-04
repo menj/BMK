@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.239] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad is scheduled for 5 December 2026, 09:00.
+
 ## [3.0.238] - 2026-12-04
 
 ### Changed
