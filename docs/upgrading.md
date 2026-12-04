@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.189
+
+As 3.0.187: upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache.
+
 ## Upgrading to 3.0.188
 
 As 3.0.187: upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache.

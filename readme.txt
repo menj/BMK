@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.188
+Stable tag: 3.0.189
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.189 =
+Two more contradictions on the Apostate Prophet index. Site Setup version 145.
 
 = 3.0.188 =
 The Apostate Prophet index names Ridvan Aydemir and lists his contradictions. Site Setup version 145.
@@ -736,6 +739,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.189 =
+* Changed: the Apostate Prophet preamble adds his contradictions on Turkish secularism and on his Turkish origin, cited nofollow with timestamps.
 
 = 3.0.188 =
 * Changed: the index is titled "Apostate Prophet (Ridvan Aydemir)"; its preamble adds his own account of his divorce and a list of his contradictions, each cited to the video and timestamp, nofollow.

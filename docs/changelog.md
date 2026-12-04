@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.189] - Apostate Prophet: two more contradictions - 2026-12-04
+
+### Changed
+- Preamble: Turkey "secular only on paper" against its forced secularisation; "of Turkish origin" against "only like 10% Turk". Still Site Setup 145.
+
 ## [3.0.188] - Apostate Prophet index: name and contradictions - 2026-12-04
 
 ### Changed
