@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.248]
+
+- Majid Fakhry, The Reviewer, Aragorn of Arathorn and the writer formerly shown as Israeli Watch are Muslim writers and take the honorifics for God; the Jimmy Carter article's writer is now Ibn Juferi al Amriki.
+
 ## [3.0.247]
 
 - Tiger Chan's "Jesus and the Dead Sea Scrolls" takes the honorifics for God; the writer is Muslim.
