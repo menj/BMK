@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.213] - 2026-12-04
+
+### Added
+- The cover of Christian Ethics (1967) is shown in the al Faruqi article, floated right beside the first section with its caption (media/images/books/, WebP and AVIF); quotations beside a floated picture narrow instead of running under it. An article_fixes insert may name the theme folder as {{theme_uri}}.
+
 ## [3.0.212] - 2026-12-04
 
 ### Changed

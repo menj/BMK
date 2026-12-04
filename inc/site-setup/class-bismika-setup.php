@@ -2957,7 +2957,8 @@ class Bismika_Setup {
 					$at = strrpos( $content, '<!-- wp:footnotes' );
 				}
 				if ( false !== $at ) {
-					$content = substr( $content, 0, $at ) . (string) $ins['html'] . substr( $content, $at );
+					/* 3.0.213: {{theme_uri}} in an insert names the theme's own folder (its media/ pictures). */
+					$content = substr( $content, 0, $at ) . str_replace( '{{theme_uri}}', BISMIKA_URI, (string) $ins['html'] ) . substr( $content, $at );
 					$changed[] = 'added section';
 					if ( empty( $ins['notes'] ) ) {
 						$ins = null; // Notes in the article's own inline form; the Footnotes block is left alone.
