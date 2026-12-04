@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.186] - al-Zuṭṭ: video links - 2026-12-04
+
+### Changed
+- The al-Zuṭṭ section links the three Wood and Ibrahim videos, nofollow.
+- Site Setup 144: `article_fixes`, `salutations`.
+
 ## [3.0.185] - al-Zuṭṭ: the live streams answered; luke-61 notes - 2026-12-04
 
 ### Changed

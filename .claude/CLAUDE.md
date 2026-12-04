@@ -53,6 +53,12 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the number or the volume and page linked to the exact page. Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
 - The `source_names` Site Setup step enforces this on the live site; search new content for these site names before finalising.
 
+## Polemical links (owner's rule, set 2026-12-04)
+
+- **Every link to polemical or anti-Islam material is `rel="nofollow noopener"`**: missionary and critics' sites, their videos and streams, look-alike source sites, and any page cited as the object of a reply. Muslim sources, scholarship and Bible references keep `rel="noopener"`.
+- Cite a video by its title, linked, with channel, date where known, and timestamps.
+- Before finalising content, check every external link to such material carries `nofollow`.
+
 ## No Wikipedia (owner's rule, set 2026-12-04)
 
 - **Wikipedia is never cited as a source**, in any article, note, preamble or FAQ. Cite the original reporting or scholarship it rests on, read and checked, and never quote Wikipedia's own wording as if it were the source's.

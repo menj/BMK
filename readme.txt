@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.185
+Stable tag: 3.0.186
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.186 =
+The al-Zuṭṭ section links the Wood and Ibrahim videos it answers, nofollow. Site Setup version 144.
 
 = 3.0.185 =
 The al-Zuṭṭ section answers the David Wood live stream with Raymond Ibrahim, and luke-61 gets its two note numbers. Site Setup version 143.
@@ -727,6 +730,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.186 =
+* Changed: the al-Zuṭṭ section's notes link "What Did They Do To Muhammad? (LIVE with Raymond Ibrahim)" (also published by Raymond Ibrahim as "Did Men Ride Muhammad, or Did Jinn Ride and POSSESS Him?") and "Can Muslims Explain the Weirdest Story About Muhammad Ever?", rel="nofollow noopener"; the section replaces any earlier version in place.
 
 = 3.0.185 =
 * Changed: "The polemic on its own terms" in the al-Zuṭṭ article answers David Wood's live stream with Raymond Ibrahim and his video on the report: the turn to jinn and possession (Muslim no. 450; Qur'an 72:1–2), the "no dictionary gives crowd" challenge (Lane; the <em>izdaḥamū</em> gloss), the hadith science invoked for Ibn Masʿūd and set aside for his own word, and the head in the lap (John 13:23–25). 2,231 words, 24 notes; it replaces either earlier version in place.
