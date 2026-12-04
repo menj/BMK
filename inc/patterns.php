@@ -327,3 +327,32 @@ add_filter( 'render_block_core/heading', static function ( $html ) {
 	}
 	return preg_replace( '#<span class="bismika-head__num">.*?</span>\s*#s', '', (string) $html );
 } );
+
+/**
+ * Polemics rows: the excerpt shown as whole sentences, never cut mid-word.
+ * The first sentence is kept; a second is added while the total stays
+ * within 160 characters. The Read on link is dropped.
+ */
+add_filter( 'render_block_core/post-excerpt', static function ( $html, $block ) {
+	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+	if ( false === strpos( $class, 'bismika-pf-row__dek' ) && false === strpos( $class, 'bismika-pf-dek' ) ) {
+		return $html;
+	}
+	$id   = get_the_ID();
+	$text = $id ? trim( wp_strip_all_tags( has_excerpt( $id ) ? get_the_excerpt( $id ) : wp_trim_words( get_post_field( 'post_content', $id ), 60, '' ) ) ) : '';
+	if ( '' === $text ) {
+		return $html;
+	}
+	$parts = preg_split( '/(?<=[.?!])\s+(?=[A-Z“"‘\'])/u', $text );
+	$out   = (string) array_shift( $parts );
+	foreach ( $parts as $p ) {
+		if ( mb_strlen( $out . ' ' . $p ) > 160 ) {
+			break;
+		}
+		$out .= ' ' . $p;
+	}
+	if ( ! preg_match( '/[.?!…”"’]$/u', $out ) ) {
+		$out .= '.';
+	}
+	return '<div class="wp-block-post-excerpt ' . esc_attr( $class ) . '"><p class="wp-block-post-excerpt__excerpt">' . esc_html( $out ) . '</p></div>';
+}, 20, 2 );

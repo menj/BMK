@@ -260,7 +260,10 @@
 .bismika-pf-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 44px; align-items: stretch; }
 .bismika-pf-body > *, .bismika-pf-side > * { margin: 0 !important; }
 .bismika-pf .wp-block-post-template { list-style: none; margin: 0; padding: 0; }
-.bismika-pf :is(.bismika-title__sub, .bismika-title__colon, .bismika-readon) { display: none !important; }
+.bismika-pf :is(.bismika-title__colon, .bismika-readon) { display: none !important; }
+.bismika-pf .bismika-title__sub { display: block !important; margin-top: 4px; font-size: .62em; font-weight: 400; font-style: italic; line-height: 1.3; color: var(--bm-text); }
+.bismika-pf-lead__title .bismika-title__sub { font-size: .6em; }
+.bismika-pf-row__title .bismika-title__sub { font-size: .8em; }
 .bismika-pf a { text-decoration: none; }
 
 .bismika-pf-lead { display: flex; flex-direction: column; gap: 14px; margin: 0; }
@@ -559,7 +562,7 @@
 /* Polemics rows fill their width: a wider picture and a one-line summary. */
 .bismika-pf-row { grid-template-columns: 148px minmax(0, 1fr); gap: 20px; }
 .bismika-pf-thumb, .bismika-pf-thumb img { width: 148px !important; height: 111px !important; }
-.bismika-pf-row__dek p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--bm-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bismika-pf-row__dek p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--bm-text); }
 @media (max-width: 900px) {
 	.bismika-pf-row { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
 	.bismika-pf-thumb, .bismika-pf-thumb img { width: 96px !important; height: 72px !important; }

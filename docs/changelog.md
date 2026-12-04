@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.208] - 2026-12-04
+
+### Changed
+- Polemics: subtitles shown under each headline; excerpts given as whole sentences (the first, and a second while within 160 characters), never cut off.
+
 ## [3.0.207] - 2026-12-04
 
 ### Changed
