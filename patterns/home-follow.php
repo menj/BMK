@@ -21,9 +21,13 @@ $has = array_filter( wp_list_pluck( $buttons, 1 ) );
 if ( ! $has ) {
 	return;
 }
+// 3.0.227: each promise leads somewhere: the newest rebuttals, the index of
+// critics answered, and the editor's channel.
+$bm_cat  = get_category_by_slug( 'polemical-rebuttals' );
+$bm_hub  = get_page_by_path( 'responses' );
 $promises = array(
-	array( __( 'New Responses As They Appear', 'bismika' ), __( 'Each new article reaches the channels on the day it is published.', 'bismika' ), 'bell' ),
-	array( __( 'Answers to the Claims in Circulation', 'bismika' ), __( 'When a polemic spreads, the response follows it to the same places.', 'bismika' ), 'megaphone' ),
+	array( __( 'New Responses As They Appear', 'bismika' ), __( 'Each new article reaches the channels on the day it is published.', 'bismika' ), 'bell', $bm_cat ? (string) get_category_link( $bm_cat ) : '' ),
+	array( __( 'Answers to the Claims in Circulation', 'bismika' ), __( 'When a polemic spreads, the response follows it to the same places.', 'bismika' ), 'megaphone', $bm_hub ? (string) get_permalink( $bm_hub ) : '' ),
 	array( __( 'Video Replies from The Muslim Apologist', 'bismika' ), __( 'The editor’s YouTube channel carries the arguments in spoken form.', 'bismika' ), 'video', (string) ( bismika_opt( 'bismika_social_youtube' ) ?: bismika_opt( 'bismika_editor_site' ) ) ),
 );
 ?>
