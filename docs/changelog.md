@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.247]
+
+- Tiger Chan's "Jesus and the Dead Sea Scrolls" takes the honorifics for God; the writer is Muslim.
+
 ## [3.0.246]
 
 - Honorifics for God now go into guest articles by Muslim writers as well (owner's rule, 2026-12-04). Articles by non-Muslim writers, listed in inc/data/honorific-writers.json, are skipped, and marks an earlier run put on them are removed.
