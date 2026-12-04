@@ -6,7 +6,8 @@
  * al-Faruqi", "Ismail R Al Faruqi", "Isma'il al-Faruqi", "Ismail Faruqi",
  * and the title-page form "Isma'il Ragi A. al Faruqi". All are shown as
  * "Isma’il Raji al Faruqi", and "al-Faruqi" on its own as "al Faruqi"
- * (no hyphen; "Al Faruqi" at the start of a sentence). The same holds for
+ * (no hyphen, and lower case even at the start of a sentence: owner's rule,
+ * 2026-12-04). The same holds for
  * the diacritic spelling, al Fārūqī.
  *
  * His first full-name mention in an article's text adds his years,
@@ -46,19 +47,8 @@ function bismika_faruqi_text( $text ) {
 	/* Given name and family name only. */
 	$text = preg_replace( '/\bIsm[aā]' . $apos . '[iī]l\s+' . $fam . '\b/u', BISMIKA_FARUQI, $text );
 
-	/* "al-Faruqi" on its own: no hyphen; capital only where a sentence starts. */
-	return preg_replace_callback(
-		'/(^|.{0,3})\b([Aa])l[\-\x{2010}\x{2011}](F[aā]r[uū]q[iī])\b/u',
-		static function ( $m ) {
-			/* At the very start of a text run the case is kept: it may follow a tag mid-sentence. */
-			if ( '' === $m[1] ) {
-				return $m[2] . 'l ' . $m[3];
-			}
-			$start = preg_match( '/([.!?:]\s+|["“(\[]\s*)$/u', $m[1] );
-			return $m[1] . ( $start ? 'Al' : 'al' ) . ' ' . $m[3];
-		},
-		$text
-	);
+	/* "al-Faruqi" or "Al Faruqi" on its own: "al Faruqi", always lower case (owner's rule, 2026-12-04). */
+	return preg_replace( '/\b[Aa]l[\-\x{2010}\x{2011} ](F[aā]r[uū]q[iī])\b/u', 'al $1', $text );
 }
 
 /**

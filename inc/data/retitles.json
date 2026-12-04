@@ -1111,8 +1111,8 @@
 		"to": "Deuteronomy 21:10-14: Was the Captive Bride Law Humane?"
 	},
 	"al-faruqi-christian-ethics": {
-		"from": "al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism",
-		"to": "Al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism"
+		"from": ["Al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism", "al-Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism"],
+		"to": "al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism"
 	},
 	"mariyah-al-qibtiyyah": {
 		"from": "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?",

@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.209] - 2026-12-04
+
+### Fixed
+- "al Faruqi" is always lower case, at the start of a sentence and in titles too (owner's rule); the al Faruqi article's title and SEO title are corrected.
+
 ## [3.0.208] - 2026-12-04
 
 ### Changed

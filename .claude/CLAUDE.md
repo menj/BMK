@@ -93,3 +93,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Every 301 is held by Rank Math.** The old slug stays as `_wp_old_slug` and the `redirects` step writes the redirect into Rank Math; never add redirects in .htaccess, a plugin or theme code alone.
 
 Keep the five base documents to the theme-docs standard whenever a change affects what they describe.
+
+## Names (owner's rule, set 2026-12-04)
+
+- **"al Faruqi", always lower case and without a hyphen**, even at the start of a sentence or a title: never "Al Faruqi" or "al-Faruqi". The full name is "Isma’il Raji al Faruqi". `inc/names.php` applies this as pages are shown.
