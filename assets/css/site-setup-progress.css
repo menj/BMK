@@ -34,6 +34,7 @@ body.bsp {
 	background: var(--bsp-card);
 	border: 1px solid var(--bsp-border);
 	border-top: 14px solid var(--bsp-accent);
+	border-radius: 16px;
 	box-shadow: 0 6px 24px rgba(21, 39, 76, .12);
 	text-align: center;
 }
@@ -85,7 +86,7 @@ body.bsp {
 .bsp-bar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .bsp-bar span { display: block; width: 0; height: 100%; background: var(--bsp-accent); border-radius: 3px; transition: width .6s ease; }
 .bsp-grid { display: flex; gap: 2px; height: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
-.bsp-grid li { flex: 1 1 0; min-width: 0; border-radius: 1px; background: var(--bsp-border); transition: background .3s; }
+.bsp-grid li { flex: 1 1 0; min-width: 0; border-radius: 3px; background: var(--bsp-border); transition: background .3s; }
 .bsp-grid li.is-done { background: var(--bsp-accent); opacity: .55; }
 .bsp-grid li.is-now { background: var(--bsp-accent); animation: bsp-pulse 1.2s ease-in-out infinite; }
 @keyframes bsp-pulse { 50% { opacity: .35; } }
@@ -109,7 +110,7 @@ body.bsp {
 	text-align: center;
 	text-decoration: none;
 	font-weight: 600;
-	border-radius: 3px;
+	border-radius: 10px;
 }
 .bsp-btn:hover, .bsp-btn:focus { background: var(--bsp-deep); }
 .bsp-link { color: var(--bsp-accent); font-size: 14px; }
