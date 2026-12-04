@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.190] - Apostate Prophet: his account of the divorce - 2026-12-04
+
+### Changed
+- Preamble: his allegations about the marriage, the divorce proceedings and Shamoun's attack, attributed to him; private persons unnamed; notes renumbered 1-26. Still Site Setup 145.
+
 ## [3.0.189] - Apostate Prophet: two more contradictions - 2026-12-04
 
 ### Changed
