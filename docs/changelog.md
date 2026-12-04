@@ -16,10 +16,22 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Site Setup step `hadith_grades` and `inc/data/hadith-grades.json`: 28
+- Site Setup step `hadith_grades` and `inc/data/hadith-grades.json`: 36
   reports from Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah and Ahmad carry
   their gradings, checked in the editions and linked; written once, in the
   text or the notes. Revision batch 19 carries them for the new articles.
+  An entry with `from` and `to` rewrites a note whose grading is given in
+  words. Guest articles are skipped (the writer test of `long_paragraphs`).
+- Sweep of every hadith cited in the site's own articles: Abu Dawud 4379
+  (formerly cited by an old translation's "Book 38, #4366") with al-Tirmidhi
+  1454; Abu Dawud 2177–2178; al-Tirmidhi 2640, 2861, 3086, 3095, 3681; Ibn
+  Majah 117. Stray "(P)" in the site's own articles written as the ligature.
+
+### Fixed
+
+- A doubled grading (Ahmad 23489) and a split range (Abu Dawud 4510–4512):
+  the number is now matched whole (atomic group), so a grading is never
+  written inside it or twice.
 - `.claude/CLAUDE.md`: the Hadith rule (every hadith checked, grading stated).
 - `.claude/CLAUDE.md`: modern years take no era label. Two in older
   articles fixed (`link-wording.json`, seed).

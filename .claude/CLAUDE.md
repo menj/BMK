@@ -57,6 +57,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Every hadith cited is checked against its collection and its grading is stated.** Al-Bukhari and Muslim are cited by number. Every other report (Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah, Ahmad, al-Hakim, al-Tabarani and the rest) carries the judgment of the critics as the editions record it: the compiler's own grading where he gives one (al-Tirmidhi's *hasan*, *gharib*), al-Albani's, and the *Musnad* editors' for Ahmad, each linked to its page.
 - Where the chain is disputed, name the narrator at issue and what the critics said of him (for example Bashir ibn al-Muhajir: Ibn Ma'in "reliable", Ahmad "*munkar al-hadith*"), and give the verdicts on both sides.
 - A weak report is said to be weak as a fact of the hadith science, never hidden and never presented as sound.
+- Gradings go in `inc/data/hadith-grades.json` (step `hadith_grades`). **Guest articles are never touched** (owner's rule): a post whose writer is anyone but Mohd Elfie Nieshaem Juferi or the Bismika Allahuma Team stays as written.
 
 ## Images (owner's fixed rule, set 2026-11-27)
 

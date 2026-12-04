@@ -2119,13 +2119,18 @@ class Bismika_Setup {
 	}
 
 	/**
-	 * 3.0.170: every hadith outside al-Bukhari and Muslim carries its
+	 * 3.0.169: every hadith outside al-Bukhari and Muslim carries its
 	 * grading (owner's rule). inc/data/hadith-grades.json lists, per
 	 * article, the citation and the grading checked against the
 	 * collection; this adds "(grading)" after the citation in the text
-	 * and the footnotes, once. Articles and pages only. Journaled.
+	 * and the footnotes, once. An entry with `from` and `to` instead
+	 * rewrites a note whose grading is given in words. Articles and pages
+	 * only. Journaled.
 	 */
 	public static function hadith_grade_apply( $t, array $g ) {
+		if ( isset( $g['from'], $g['to'] ) ) {
+			return ( false === strpos( $t, (string) $g['to'] ) ) ? str_replace( (string) $g['from'], (string) $g['to'], $t ) : $t;
+		}
 		$tag   = '(?:<[^>]+>)*';
 		$parts = preg_split( '~(\s+|,)~u', (string) $g['coll'], -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
 		$coll  = '';
@@ -2138,7 +2143,7 @@ class Bismika_Setup {
 				$coll .= $tag . preg_quote( $w, '~' ) . $tag;
 			}
 		}
-		$re = '~(' . $coll . ',?\s' . $tag . '(?:<a [^>]*>)?(?:hadith |ḥadīth )?nos?\.\s(?:<a [^>]*>)?' . preg_quote( (string) $g['num'], '~' ) . '(?:</a>)?(?:[–-](?:<a [^>]*>)?\d+(?:</a>)?)?(?:</a>)?)(?!(?:</a>)?\s\((?:al-|the <em>Musnad))~u';
+		$re = '~((?>' . $coll . ',?\s' . $tag . '(?:<a [^>]*>)?(?:hadith |ḥadīth )?nos?\.\s(?:<a [^>]*>)?' . preg_quote( (string) $g['num'], '~' ) . '(?:</a>)?(?:[–-](?:<a [^>]*>)?\d+(?:</a>)?)?(?:</a>)?))(?!(?:</a>)?\s\((?:al-|the <em>Musnad))~u';
 		return (string) preg_replace( $re, '$1 (' . $g['grade'] . ')', (string) $t, 1 );
 	}
 
@@ -2153,6 +2158,11 @@ class Bismika_Setup {
 		foreach ( (array) $data['grades'] as $g ) {
 			$post = bismika_post_by_slug( (string) $g['slug'], array( 'post', 'page' ) );
 			if ( ! $post ) {
+				continue;
+			}
+			// Guest articles are left as their writers gave them (owner's rule).
+			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $post->ID, BISMIKA_AUTHOR_META, true ) ) ) ) );
+			if ( $names && array_diff( $names, array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' ) ) ) {
 				continue;
 			}
 			$c = (string) $post->post_content;
