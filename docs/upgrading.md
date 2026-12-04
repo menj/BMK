@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.172
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 131 runs `salutations` over every article, guest articles included, converting (P), (RA), (R), (T) and the other bracketed forms (Undo restores them). Clear any page cache.
+
 ## Upgrading to 3.0.171
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 130 brings every FAQ block to 6 to 8 questions (`faq_blocks`; Undo restores them). Clear any page cache.

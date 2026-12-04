@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.171
+Stable tag: 3.0.172
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.172 =
+Bracketed honorifics become ligatures in every article, guest articles included; bare (R) handled. Site Setup version 131.
 
 = 3.0.171 =
 Every FAQ block holds 6 to 8 questions. Site Setup version 130.
@@ -685,6 +688,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.172 =
+* Changed: bracketed honorifics become ligatures in every article, guest articles included (owner's rule, 2026-12-04); `salutations` no longer skips guest writers. 33 "the Prophet (P)" in the seed written as ﷺ.
+* Added: a bare "(R)" after a Companion becomes ﵁, or ﵂ after a woman Companion (Umar, Hafsa). After a later scholar (al-Junayd, al-Thawri, al-Hujwiri) it means raḥimahu Allāh and is left for the editor, as is "Companions (R)". "(T)" after Allah and (RA)/(r.a.) were already converted.
 
 = 3.0.171 =
 * Changed: every FAQ block holds 6 to 8 questions (owner's rule). inc/data/faq-edits.json adds questions drawn from each article's own sourced text (cousin-marriage, muhammad-cross-dressing, rahim-and-samad: 7 each) and takes "Did Muhammad die suddenly?" from death-of-muhammad (9 to 8, already answered in its first question). Applied by `faq_blocks` through `bismika_faq_edit()`.

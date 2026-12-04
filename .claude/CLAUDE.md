@@ -6,6 +6,7 @@
 - **Use the Unicode ligature**, one space after the name, chosen by who is named (the scheme in `inc/honorifics.php`): the Prophet Muhammad ﷺ (U+FDFA); another prophet or an angel ؑ U+FD47 (﵇); Maryam, Hajar, Asiya U+FD4D (﵍); plurals, "the prophets", U+FD48 (﵈); a Companion U+FD41 (﵁); a woman Companion U+FD42 (﵂); God U+FDFE (﷾); "(T)", "(SWT)" and "Subhana wa Ta'ala" after Allah become ﷾, which the theme shows as its picture (`assets/images/honorifics/subhanahu-wa-taala.webp`, with azza-wa-jall, jalla-jalaluhu and tabaraka-wa-taala for the others). The theme shows each as its picture and handles repeats and possessives; do not add them by hand twice in one sentence.
 - **All honorifics for God are ligatures, retroactively** (owner's ruling, 2026-11-27). There are four: ﷾ subḥānahu wa-taʿālā (U+FDFE), ﷿ ʿazza wa-jall (U+FDFF), ﷻ jalla jalāluhu (U+FDFB), ﵎ tabāraka wa-taʿālā (U+FD4E). A spelled-out formula keeps its own ligature; a mark that names none, such as (T), "(glory be to Him)" or "(the Glorious and Exalted)", takes the four in turn within a text. When writing new content, alternate them the same way.
 - A ligature is never put in brackets: "(ﷺ)" is written ﷺ.
+- **The ligature replacement covers ALL articles, guest articles included** (owner's rule, 2026-12-04). It is the one exception to leaving guest articles as written.
 - Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
 - Before finalising content, search it for `(P)` and the other bracketed forms; none may remain.
 
@@ -57,7 +58,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Every hadith cited is checked against its collection and its grading is stated.** Al-Bukhari and Muslim are cited by number. Every other report (Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah, Ahmad, al-Hakim, al-Tabarani and the rest) carries the judgment of the critics as the editions record it: the compiler's own grading where he gives one (al-Tirmidhi's *hasan*, *gharib*), al-Albani's, and the *Musnad* editors' for Ahmad, each linked to its page.
 - Where the chain is disputed, name the narrator at issue and what the critics said of him (for example Bashir ibn al-Muhajir: Ibn Ma'in "reliable", Ahmad "*munkar al-hadith*"), and give the verdicts on both sides.
 - A weak report is said to be weak as a fact of the hadith science, never hidden and never presented as sound.
-- Gradings go in `inc/data/hadith-grades.json` (step `hadith_grades`). **Guest articles are never touched** (owner's rule): a post whose writer is anyone but Mohd Elfie Nieshaem Juferi or the Bismika Allahuma Team stays as written.
+- Gradings go in `inc/data/hadith-grades.json` (step `hadith_grades`). **Guest articles are never touched** (owner's rule): a post whose writer is anyone but Mohd Elfie Nieshaem Juferi or the Bismika Allahuma Team stays as written, except that bracketed honorifics are replaced by ligatures in every article.
 
 ## FAQ sections (owner's rule, set 2026-12-04)
 

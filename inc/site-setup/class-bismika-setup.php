@@ -1146,11 +1146,7 @@ class Bismika_Setup {
 		$stats = array( 'done' => 0, 'left' => 0 );
 		$posts = 0;
 		foreach ( $rows as $row ) {
-			/* 3.0.171: guest articles are left as their writers gave them (owner's rule). */
-			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( (int) $row->ID, BISMIKA_AUTHOR_META, true ) ) ) ) );
-			if ( $names && array_diff( $names, array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' ) ) ) {
-				continue;
-			}
+			/* 3.0.172: every article, guest articles included (owner's rule). */
 			$new = array();
 			foreach ( array( 'post_title', 'post_content', 'post_excerpt' ) as $field ) {
 				$value = bismika_honorifics_convert( $row->$field, $stats );

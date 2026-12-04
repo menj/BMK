@@ -108,6 +108,13 @@ function bismika_honorific_for( $form, $before, $main = '' ) {
 	$word = preg_match( '/([\p{L}\p{M}\'’?]+?)(?:[\'’?]s?)?[\s\x{00A0}]*$/u', $near, $w ) ? $w[1] : '';
 
 	/* The Companions: raḍiya Allāhu ʿanhu, or ʿanhā for a woman. */
+	/* 3.0.172: a bare (R) is the Companion's mark, but after a later scholar it means raḥimahu Allāh, and after "Companions" the plural: those are left for the editor. */
+	if ( 'r' === $f && preg_match( '/^(?:Junayd|Junaid|Thawri|Hujwiri|Companions|companions|Sufis|scholars)$/u', $word ) ) {
+		return '';
+	}
+	if ( 'r' === $f ) {
+		$f = 'ra';
+	}
 	if ( in_array( $f, array( 'ra', 'r.a', 'radiyallahu anhu', 'radiyallahu anha', 'radi allahu anhu', 'radi allahu anha' ), true ) ) {
 		if ( false !== strpos( $f, 'anha' ) || preg_match( '/^(?:she|her|She|Her)$/', $word ) ) {
 			return "\u{FD42}";
@@ -220,7 +227,7 @@ function bismika_honorifics_convert( $text, array &$stats ) {
 		return $text;
 	}
 	$main  = bismika_honorific_main( $text );
-	$forms = 'P|p|PBUH|pbuh|Pbuh|SAW|saw|SAWS|saws|S\.A\.W\.?|s\.a\.w\.?|S\.A\.W\.S\.?|AS|A\.S\.?|S|s|RA|ra|Ra|R\.A\.?|r\.a\.?|[Mm]ay (?:[Aa]llah|God) bless him and grant him peace|[Mm]ay (?:peace|pface) be (?:upon )?him|[Pp]eace be upon him|[Pp]eace be upon her|[Pp]eace be upon them|[Rr]adi(?:y?a)?[\s-]?[Aa]llahu? [Aa]nh[ua]';
+	$forms = 'P|p|PBUH|pbuh|Pbuh|SAW|saw|SAWS|saws|S\.A\.W\.?|s\.a\.w\.?|S\.A\.W\.S\.?|AS|A\.S\.?|S|s|RA|ra|Ra|R|R\.A\.?|r\.a\.?|[Mm]ay (?:[Aa]llah|God) bless him and grant him peace|[Mm]ay (?:peace|pface) be (?:upon )?him|[Pp]eace be upon him|[Pp]eace be upon her|[Pp]eace be upon them|[Rr]adi(?:y?a)?[\s-]?[Aa]llahu? [Aa]nh[ua]';
 	$re    = '~(?<=[\s\x{00A0}>;\p{L}\'’`?])(?:<sup\b[^>]*>\s*)?\((' . $forms . ')\)(?:\s*</sup>)?~u';
 	return (string) preg_replace_callback( $re, static function ( $m ) use ( $text, $main, &$stats ) {
 		$start = $m[0][1];
