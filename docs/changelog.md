@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.231] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad: the section on the writer's name becomes a footnote on Greifenhagen's first "Juferi", which tells him, with the patronymic examples, that Juferi is the writer's father.
+
 ## [3.0.230] - 2026-12-04
 
 ### Changed
