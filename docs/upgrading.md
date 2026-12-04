@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.204
+
+No action.
+
 ## 3.0.203
 
 No action. If the homepage template was saved in the Site Editor, reset it so the new Polemics pattern shows.

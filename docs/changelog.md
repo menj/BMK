@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.204] - 2026-12-04
+
+### Changed
+- Homepage Polemics in the site's own look: the newest rebuttal with its category in gold on the picture's corner, beside four more with square thumbnails and gold labels; rounded corners, picture zoom and underline on hover, hairline rules.
+
 ## [3.0.203] - 2026-12-04
 
 ### Changed

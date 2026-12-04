@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.203
+Stable tag: 3.0.204
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.204 =
+Homepage Polemics in the site's own look: the newest rebuttal with its category in gold on the picture's corner, beside four more with square thumbnails and gold labels; rounded corners, picture zoom and underline on hover, hairline rules.
 
 = 3.0.203 =
 Homepage Polemics redesigned as a news front: a heading with a rule, a full-width lead with its headline on the picture, and three cards with the category tag on the picture's corner. The Polemics count setting no longer applies.
@@ -781,6 +784,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.204 =
+* Homepage Polemics in the site's own look: the newest rebuttal with its category in gold on the picture's corner, beside four more with square thumbnails and gold labels; rounded corners, picture zoom and underline on hover, hairline rules.
 
 = 3.0.203 =
 * Homepage Polemics redesigned as a news front: a heading with a rule, a full-width lead with its headline on the picture, and three cards with the category tag on the picture's corner. The Polemics count setting no longer applies.
