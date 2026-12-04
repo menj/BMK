@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.206] - 2026-12-04
+
+### Changed
+- Polemics without empty space: the heading row carries a one-line description and the All rebuttals pill, the list holds five, and the lead's picture grows so both columns end level.
+
 ## [3.0.205] - 2026-12-04
 
 ### Added

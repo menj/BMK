@@ -257,7 +257,7 @@
    category set on the picture's corner in the gold accent. */
 .bismika-pf > * { margin: 0 !important; }
 .bismika-pf .bismika-head { margin-bottom: 22px !important; }
-.bismika-pf-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+.bismika-pf-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 44px; align-items: stretch; }
 .bismika-pf-body > *, .bismika-pf-side > * { margin: 0 !important; }
 .bismika-pf .wp-block-post-template { list-style: none; margin: 0; padding: 0; }
 .bismika-pf :is(.bismika-title__sub, .bismika-title__colon, .bismika-readon) { display: none !important; }
@@ -285,7 +285,6 @@
 .bismika-pf-time::before { content: "·"; margin-right: 10px; }
 
 .bismika-pf-list > li { padding: 16px 0; border-bottom: 1px solid var(--bm-border); }
-.bismika-pf-list > li:first-child { padding-top: 0; }
 .bismika-pf-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin: 0; }
 .bismika-pf-thumb { overflow: hidden; border-radius: var(--bm-r-card, 10px); }
 .bismika-pf-thumb, .bismika-pf-thumb img { display: block; width: 96px; height: 96px; margin: 0 !important; object-fit: cover; }
@@ -297,7 +296,10 @@
 .bismika-pf .bismika-pf-label a { padding: 0 !important; background: none !important; color: var(--bm-gold, #b08d3c) !important; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .bismika-pf .bismika-pf-label a + a, .bismika-pf .bismika-pf-label .wp-block-post-terms__separator { display: none; }
 .bismika-pf-row__title { font-size: 19px; line-height: 1.22; color: var(--bm-navy); }
-.bismika-pf-side .wp-block-buttons { margin-top: 20px !important; }
+.bismika-pf-side, .bismika-pf-side > .wp-block-query { display: flex; flex-direction: column; height: 100%; }
+.bismika-pf-side .bismika-pf-list { flex: 1 1 auto; display: flex !important; flex-direction: column; justify-content: space-between; border-top: 1px solid var(--bm-navy); }
+.bismika-pf-list > li:first-child { padding-top: 16px; }
+.bismika-pf-list > li:last-child { border-bottom: 0; padding-bottom: 0; }
 
 @media (max-width: 900px) {
 	.bismika-pf-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -543,3 +545,13 @@
 	.bismika-book { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding: 24px 20px; }
 	.bismika-book__cover img { width: 96px; }
 }
+
+/* Polemics: the lead's picture grows so both columns end level. */
+.bismika-pf-body > .wp-block-query, .bismika-pf-leadlist, .bismika-pf-leadlist > li, .bismika-pf-lead { height: 100%; }
+.bismika-pf-leadlist { display: flex !important; flex-direction: column; }
+.bismika-pf-leadlist > li { display: flex; flex-direction: column; }
+.bismika-pf-lead .bismika-pf-media { flex: 1 1 auto; min-height: 320px; }
+.bismika-pf-lead .bismika-pf-img { position: absolute !important; inset: 0; height: 100% !important; aspect-ratio: auto !important; }
+.bismika-pf-lead .bismika-pf-img img { height: 100% !important; }
+.bismika-pf-lead .bismika-pf-tag { z-index: 1; }
+@media (max-width: 900px) { .bismika-pf-lead .bismika-pf-media { flex: none; aspect-ratio: 16 / 9; min-height: 0; } }

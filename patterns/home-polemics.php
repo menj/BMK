@@ -26,7 +26,7 @@ $item .= '</article><!-- /wp:group -->';
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-polemics bismika-pf google-anno-skip","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-polemics bismika-pf google-anno-skip">
-<?php echo bismika_p_head( array( '02', __( 'The claim, answered', 'bismika' ) ), bismika_section_title( 'polemics' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo bismika_p_head( array( '02', __( 'The claim, answered', 'bismika' ) ), bismika_section_title( 'polemics' ), __( 'Each charge against Islam, taken up and answered from the sources.', 'bismika' ), __( 'All rebuttals', 'bismika' ), $url ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-pf-body","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-pf-body">
 <?php
@@ -35,8 +35,7 @@ echo bismika_p_query( array_merge( $tax, array( 'perPage' => 1, 'bismikaCollect'
 <!-- wp:group {"className":"bismika-pf-side","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-pf-side">
 <?php
-echo bismika_p_query( array_merge( $tax, array( 'perPage' => 4, 'offset' => 1, 'bismikaCollect' => true ) ), $item, 'bismika-pf-list' ); // phpcs:ignore WordPress.Security.EscapeOutput
-echo bismika_p_button( __( 'All polemical rebuttals', 'bismika' ), $url, 'is-style-pill-outline' ); // phpcs:ignore WordPress.Security.EscapeOutput
+echo bismika_p_query( array_merge( $tax, array( 'perPage' => 5, 'offset' => 1, 'bismikaCollect' => true ) ), $item, 'bismika-pf-list' ); // phpcs:ignore WordPress.Security.EscapeOutput
 ?>
 </div>
 <!-- /wp:group -->

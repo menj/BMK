@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.206
+
+No action.
+
 ## 3.0.205
 
 No action.
