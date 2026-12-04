@@ -19,7 +19,38 @@
 		tries = 0,
 		idle = 0,
 		MAX_TRIES = 3,
-		clock;
+		clock,
+		pct = document.getElementById( 'bsp-pct' ),
+		count = document.getElementById( 'bsp-count' ),
+		stepEl = document.getElementById( 'bsp-step' ),
+		bar = document.getElementById( 'bsp-bar' ),
+		fill = document.getElementById( 'bsp-fill' ),
+		left = document.getElementById( 'bsp-left' ),
+		cells = document.querySelectorAll( '#bsp-grid li' ),
+		steps = cfg.steps || [];
+
+	function fmt( s ) { return Math.floor( s / 60 ) + ':' + ( '0' + ( s % 60 ) ).slice( -2 ); }
+	/* Paint the run's position: percentage, bar, step name, grid, time left. */
+	function show( p ) {
+		if ( ! p || ! p.n ) { return; }
+		var i = Math.min( p.i, p.n ), v = Math.round( i / p.n * 100 ), k, ran, rate;
+		pct.firstChild.nodeValue = v;
+		fill.style.width = v + '%';
+		bar.setAttribute( 'aria-valuenow', v );
+		if ( i < p.n ) {
+			count.textContent = cfg.text.step.replace( '%1$d', i + 1 ).replace( '%2$d', p.n );
+			k = steps.length === p.n ? steps[ i ] : String( p.step || '' ).replace( /_/g, ' ' );
+			stepEl.textContent = k;
+		}
+		for ( k = 0; k < cells.length; k++ ) {
+			cells[ k ].className = k < i ? 'is-done' : ( k === i ? 'is-now' : '' );
+		}
+		ran = p.start ? Date.now() / 1000 - p.start : 0;
+		if ( i > 2 && ran > 5 && i < p.n ) {
+			rate = ran / i;
+			left.textContent = cfg.text.left.replace( '%s', fmt( Math.max( 1, Math.round( rate * ( p.n - i ) ) ) ) );
+		}
+	}
 
 	/* A request that gives up after `ms` milliseconds (0: never). */
 	function post( action, ms ) {
@@ -39,7 +70,7 @@
 	}
 	function tick() {
 		var s = Math.floor( ( Date.now() - started ) / 1000 );
-		time.textContent = Math.floor( s / 60 ) + ':' + ( '0' + ( s % 60 ) ).slice( -2 );
+		time.textContent = fmt( s );
 	}
 	function done( st ) {
 		if ( finished ) { return; }
@@ -48,6 +79,12 @@
 		body.classList.remove( 'is-failed' );
 		body.classList.add( 'is-done' );
 		say( cfg.text.done + ( st && st.changes ? ' ' + cfg.text.changes.replace( '%d', st.changes ) : '' ) );
+		show( { i: steps.length || 1, n: steps.length || 1 } );
+		count.textContent = '';
+		stepEl.textContent = cfg.text.complete;
+		document.getElementById( 'bsp-title' ).textContent = cfg.text.updated;
+		left.textContent = '';
+		document.title = '\u2713 ' + cfg.text.complete;
 		actions.hidden = false;
 		if ( later ) { later.hidden = true; }
 	}
@@ -65,7 +102,7 @@
 	function startPoll() {
 		if ( polling ) { return; }
 		polling = true;
-		setTimeout( poll, 4000 );
+		setTimeout( poll, 2000 );
 	}
 	function poll() {
 		if ( finished ) { return; }
@@ -75,6 +112,7 @@
 		}
 		post( 'bismika_setup_status', 20000 ).then( function ( r ) {
 			var st = r && r.data;
+			if ( st ) { show( st.progress ); }
 			if ( st && ! st.pending ) { done( st ); return; }
 			if ( st && st.running ) {
 				idle = 0;

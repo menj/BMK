@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.224] - 2026-12-04
+
+### Changed
+- Site Setup progress screen redrawn: it now shows where the run stands, with the percentage, "Step N of 73" and the step's name, a strip of one segment per step, the time taken and the time left. When the run ends the screen turns green, reads "The site is up to date", 100% and "Complete", gives the number of changes, and offers "See what changed"; the browser tab shows a check mark. Setup records its position in the option bismika_setup_progress.
+
 ## [3.0.223] - 2026-12-04
 
 ### Changed
