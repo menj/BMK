@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.244]
+
+- Writing-skill pass over the owner's older articles: 298 wording fixes in 66 articles (contractions expanded, em dashes, 'in order to', 'moreover/furthermore', banned words, and the 'not X but Y' reframes rewritten). Quotations are left as written; guest articles are untouched.
+
 ## [3.0.243]
 
 - They Say: Your Bible Has Not Been Corrupted. Really? replaced by the authors' revised text (Halil Ibrahimi and Mohd Elfie Nieshaem Juferi): the four questions answered from the manuscripts, three tables, the Fathers, the doctrinal variants, the 2021 scroll fragments and the 2020 Museum of the Bible forgeries, with a FAQ.
