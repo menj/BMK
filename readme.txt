@@ -768,7 +768,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.198 =
-* Changed: draft "Charlie Kirk on Islam": Qur'an 33:57 and al-Bukhari no. 6512 ("relieved, or relieved of") quoted in Arabic and English in "The dates".
+* Changed: draft "Charlie Kirk on Islam": Qur'an 33:57 and al-Bukhari no. 6512 ("relieved, or relieved of") quoted in Arabic and English in "The dates"; Allah ﷻ (jalla jalaluhu) in the new passage.
 
 = 3.0.197 =
 * Changed: draft "Charlie Kirk on Islam": new section "The dates" (the interview released 30 July 2025; the post of 8 September; his death on 10 September), with Qur'an 33:57, and an eighth FAQ question.
