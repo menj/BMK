@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.180
+Stable tag: 3.0.181
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.181 =
+The live stream with Apostate Prophet is cited in full and linked nofollow everywhere; the missionary belligerence draft gains the Dearborn arrest and Apostate Prophet's record. Site Setup version 139.
 
 = 3.0.180 =
 The missionary belligerence draft now gives six cases, Apostate Prophet among them, and refreshes itself on the site. Site Setup version 138.
@@ -712,6 +715,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.181 =
+* Fixed: every note citing "Farid Responds to the Quran's Alexander the Great Blunder!" now names David Wood, Apostate Prophet (Ridvan Aydemir) and Mary, links the stream rel="nofollow noopener", and gives Apologetics Roadshow and 29 November 2026; the live notes had no link and read "November 2026 CE". The `stream_source` step now matches every variant.
+* Changed: "Missionary Belligerence": the 2010 arrest at the Dearborn Arab festival is in the text, the acquittal and the 2013 settlement in its note; the Park51 rally and the counter-jihad classification are added; the Apostate Prophet case now sets out his work with David Wood (the 2024 Israel and Gaza border tour, the 2025 Turning Point USA speech, the November 2026 stream). 3,312 words, 23 notes.
 
 = 3.0.180 =
 * Changed: "Missionary Belligerence" now documents six cases under their own headings: David Wood (the 2009 ejection at Dearborn, the 2013 video), Sam Shamoun ("demon-possessed", "Muhammad is an antichrist"), Jay Smith (polemics at Speakers' Corner since 1983), Hatun Tash (the cartoons and the drilled Qur'an), Terry Jones (the 2010 plan and the 2011 burning) and Apostate Prophet (Ridvan Aydemir, on David Wood's platform). The Dearborn 2010 arrests are dropped: the court acquitted the men and the city paid and apologised. 3,082 words, 17 notes.

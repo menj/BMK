@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.181
+
+Upload the theme and open the Dashboard so Site Setup 139 runs; clear the cache.
+
 ## Upgrading to 3.0.180
 
 Upload the theme and open the Dashboard so Site Setup 138 runs. The draft at /missionary-belligerence/ takes the revised text; review it and publish when ready. Clear the cache.

@@ -2709,8 +2709,14 @@ class Bismika_Setup {
 		if ( '' === (string) $t || false === strpos( (string) $t, 'Alexander the Great Blunder' ) ) {
 			return $t;
 		}
-		$re  = '~live stream (?:“|&\#8220;)Farid Responds to the Quran(?:’|&\#8217;)s Alexander the Great Blunder(?:”|&\#8221;), November 2026,~u';
-		$new = 'live stream &#8220;<a href="https://www.youtube.com/watch?v=mEPirxUkypE" rel="nofollow noopener">Farid Responds to the Quran&#8217;s Alexander the Great Blunder</a>&#8221;, Apologetics Roadshow, 29 November 2026,';
+		/* 3.0.181: the full citation, linked or not, with or without channel, day and "CE", becomes one form naming Apostate Prophet. */
+		$q   = '(?:“|&\#8220;|")';
+		$qe  = '(?:”|&\#8221;|")';
+		$re  = '~David Wood, with the co-hosts he introduces as Mary and AP, live stream ' . $q . '(?:<a [^>]*>)?Farid Responds to the Quran(?:’|&\#8217;|\')s Alexander the Great Blunder!?(?:</a>)?' . $qe . ',(?: Apologetics Roadshow,)?(?: 29)? November 2026(?: CE)?,~u';
+		$new = 'David Wood, with Apostate Prophet (Ridvan Aydemir) and Mary, &#8220;<a href="https://www.youtube.com/watch?v=mEPirxUkypE" rel="nofollow noopener">Farid Responds to the Quran&#8217;s Alexander the Great Blunder!</a>&#8221;, live stream, <em>Apologetics Roadshow</em>, 29 November 2026,';
+		$t   = preg_replace( $re, $new, (string) $t );
+		$re  = '~live stream (?:“|&\#8220;)Farid Responds to the Quran(?:’|&\#8217;)s Alexander the Great Blunder(?:”|&\#8221;), November 2026(?: CE)?,~u';
+		$new = 'live stream &#8220;<a href="https://www.youtube.com/watch?v=mEPirxUkypE" rel="nofollow noopener">Farid Responds to the Quran&#8217;s Alexander the Great Blunder!</a>&#8221;, <em>Apologetics Roadshow</em>, 29 November 2026,';
 		return preg_replace( $re, $new, (string) $t );
 	}
 

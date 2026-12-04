@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.181] - Stream citation; Dearborn arrest; Apostate Prophet - 2026-12-04
+
+### Fixed
+- The live stream citation names Apostate Prophet (Ridvan Aydemir), links nofollow, and drops "CE"; `stream_source` matches all variants.
+
+### Changed
+- "Missionary Belligerence": the 2010 Dearborn arrest in the text, the acquittal in a note; Apostate Prophet's record expanded. 3,312 words, 23 notes.
+- Site Setup 139: `articles`, `stream_source`, `salutations`.
+
 ## [3.0.180] - Missionary belligerence: six cases - 2026-12-04
 
 ### Changed
