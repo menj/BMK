@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.219
+
+Update the theme and run Site Setup: the articles and article_fixes steps apply the revised drafts and the correction in the Ahad article. Nothing else changes.
+
 ## 3.0.218
 
 Update the theme and run Site Setup: the articles, photos, faq_blocks, schedule and article_fixes steps add the draft, its image, its date and the note in the original article. Nothing else changes.

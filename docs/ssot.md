@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.218. This file records how the theme is built and the decisions
+Version 3.0.219. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1765,3 +1765,7 @@ first published on bismikaallahuma.faithweb.com (earliest capture 7 March
 Second: "The Preserved Authenticity of the Qur'an"
 (`preserved-authenticity-of-the-quran`), first published 7 July 2000 on
 members.nbci.com/lordexarkun.
+
+## Writing skills (3.0.219)
+
+English content follows three skills kept in `.claude/skills/`: `anti-ai-writing-style`, `menj-voice-profile` and `academic-research`. Their hard rules (banned vocabulary and reframe constructions, no contractions or em dashes, the owner's polemical voice, verified and faithful citations) apply to every article, note, FAQ, preamble, caption and piece of release prose, and are listed among the standing rules in `.claude/CLAUDE.md`. `.claude/tools/style_check.py` scans article JSON for the banned forms before release; hits inside verbatim quotations stay.
