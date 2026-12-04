@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.238] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad: the name footnote says the name is patronymic.
+
 ## [3.0.237] - 2026-12-04
 
 ### Changed
