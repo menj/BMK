@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.225] - 2026-12-04
+
+### Changed
+- Site Setup progress screen: rounded corners on the card (16px), the step segments and the button.
+
 ## [3.0.224] - 2026-12-04
 
 ### Changed
