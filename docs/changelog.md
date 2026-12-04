@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.207] - 2026-12-04
+
+### Changed
+- Polemics rows fill their width: a wider 4:3 picture and a two-line summary under each headline (hidden on phones); four rows beside the lead.
+
 ## [3.0.206] - 2026-12-04
 
 ### Changed

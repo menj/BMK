@@ -19,8 +19,8 @@ $lead .= '<!-- wp:group {"className":"bismika-pf-by","layout":{"type":"flex","fl
 $lead .= '</article><!-- /wp:group -->';
 
 $item  = '<!-- wp:group {"tagName":"article","className":"bismika-pf-row","layout":{"type":"default"}} --><article class="wp-block-group bismika-pf-row">';
-$item .= bismika_p_image( '1/1', 'bismika-pf-thumb', 'bismika-card' );
-$item .= '<!-- wp:group {"className":"bismika-pf-row__text","layout":{"type":"default"}} --><div class="wp-block-group bismika-pf-row__text">' . bismika_p_pill( 'bismika-pf-label' ) . bismika_p_title( 3, 'bismika-pf-row__title' );
+$item .= bismika_p_image( '4/3', 'bismika-pf-thumb', 'bismika-card' );
+$item .= '<!-- wp:group {"className":"bismika-pf-row__text","layout":{"type":"default"}} --><div class="wp-block-group bismika-pf-row__text">' . bismika_p_pill( 'bismika-pf-label' ) . bismika_p_title( 3, 'bismika-pf-row__title' ) . bismika_p_excerpt( 16, 'bismika-pf-row__dek' );
 $item .= '<!-- wp:group {"className":"bismika-pf-by","layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group bismika-pf-by"><!-- wp:post-date {"format":"j F Y"} /--></div><!-- /wp:group --></div><!-- /wp:group -->';
 $item .= '</article><!-- /wp:group -->';
 ?>
@@ -35,7 +35,7 @@ echo bismika_p_query( array_merge( $tax, array( 'perPage' => 1, 'bismikaCollect'
 <!-- wp:group {"className":"bismika-pf-side","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-pf-side">
 <?php
-echo bismika_p_query( array_merge( $tax, array( 'perPage' => 5, 'offset' => 1, 'bismikaCollect' => true ) ), $item, 'bismika-pf-list' ); // phpcs:ignore WordPress.Security.EscapeOutput
+echo bismika_p_query( array_merge( $tax, array( 'perPage' => 4, 'offset' => 1, 'bismikaCollect' => true ) ), $item, 'bismika-pf-list' ); // phpcs:ignore WordPress.Security.EscapeOutput
 ?>
 </div>
 <!-- /wp:group -->

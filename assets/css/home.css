@@ -555,3 +555,13 @@
 .bismika-pf-lead .bismika-pf-img img { height: 100% !important; }
 .bismika-pf-lead .bismika-pf-tag { z-index: 1; }
 @media (max-width: 900px) { .bismika-pf-lead .bismika-pf-media { flex: none; aspect-ratio: 16 / 9; min-height: 0; } }
+
+/* Polemics rows fill their width: a wider picture and a one-line summary. */
+.bismika-pf-row { grid-template-columns: 148px minmax(0, 1fr); gap: 20px; }
+.bismika-pf-thumb, .bismika-pf-thumb img { width: 148px !important; height: 111px !important; }
+.bismika-pf-row__dek p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--bm-text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 900px) {
+	.bismika-pf-row { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+	.bismika-pf-thumb, .bismika-pf-thumb img { width: 96px !important; height: 72px !important; }
+	.bismika-pf-row__dek { display: none; }
+}
