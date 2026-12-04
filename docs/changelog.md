@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.198] - Charlie Kirk: 33:57 and al-Bukhari 6512 - 2026-12-04
+
+### Changed
+- `2026-12-charlie-kirk-islam.json`: Arabic and English quotations of Qur'an 33:57 and al-Bukhari no. 6512; 3,182 words, 24 notes.
+
 ## [3.0.197] - Charlie Kirk: the dates - 2026-12-04
 
 ### Changed

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.197
+Stable tag: 3.0.198
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.198 =
+"Charlie Kirk on Islam" quotes Qur'an 33:57 and al-Bukhari 6512 in Arabic. Site Setup version 145.
 
 = 3.0.197 =
 "Charlie Kirk on Islam" gains the dates of his statements and his death, with Qur'an 33:57. Site Setup version 145.
@@ -763,6 +766,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.198 =
+* Changed: draft "Charlie Kirk on Islam": Qur'an 33:57 and al-Bukhari no. 6512 ("relieved, or relieved of") quoted in Arabic and English in "The dates".
 
 = 3.0.197 =
 * Changed: draft "Charlie Kirk on Islam": new section "The dates" (the interview released 30 July 2025; the post of 8 September; his death on 10 September), with Qur'an 33:57, and an eighth FAQ question.
