@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.174
+Stable tag: 3.0.175
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.175 =
+A new article on Jewish plurality and the Trinity. Site Setup version 133.
 
 = 3.0.174 =
 Captions credit the source only (Pexels, Pixabay, Wikimedia Commons). No Site Setup step.
@@ -694,6 +697,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.175 =
+* Added: "Which Jew Believed in the Trinity? Plurality in God Before Jesus" (`jewish-plurality-trinity`, scheduled 10 February 2028), answering the name-one challenge and the reply of "no Unitarian consensus": the named Jews who confess one God (Deuteronomy 6:4, Isaiah, Malachi, Mark 12:32, Philo, On the Decalogue 65, Josephus, Against Apion 2.190–193), the Angel of the LORD and the law of agency (Exodus 23:21; Mishnah Berakhot 5:5; Sanhedrin 38b), Genesis 18 with Rashi, Bava Metzia 86b and Qur'an 11:69–70, 51:31–32, the Holy Spirit of Psalm 51 and Isaiah 63 and the Targum of Isaiah 42:1, created Wisdom (Sirach 24:8–9, Proverbs 8:22) outside the Hebrew canon, Philo's Logos "neither uncreate as God", the two powers (Mishnah Sanhedrin 4:5; Hagigah 15a; Segal, Schäfer, Sommer), the Shekhinah (Avot 3:6) and the disciples of John (Acts 19:2); seven-question FAQ block; featured photograph from Pexels.
 
 = 3.0.174 =
 * Changed: a picture's credit names only its source, not the photographer (owner's order): "Photo by … on Pexels" and "Photo: … / Pexels" read "Pexels", likewise Pixabay; a Wikimedia Commons credit keeps its licence. A linked credit still links to the photograph's own page, which names its author (`bismika_credit_source()`). Applied as the page is drawn; the stored captions are unchanged.

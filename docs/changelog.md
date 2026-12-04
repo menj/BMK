@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.175] - Which Jew believed in the Trinity? - 2026-12-04
+
+### Added
+
+- Added: "Which Jew Believed in the Trinity? Plurality in God Before Jesus" (`jewish-plurality-trinity`, scheduled 10 February 2028), answering the name-one challenge and the reply of "no Unitarian consensus": the named Jews who confess one God (Deuteronomy 6:4, Isaiah, Malachi, Mark 12:32, Philo, On the Decalogue 65, Josephus, Against Apion 2.190–193), the Angel of the LORD and the law of agency (Exodus 23:21; Mishnah Berakhot 5:5; Sanhedrin 38b), Genesis 18 with Rashi, Bava Metzia 86b and Qur'an 11:69–70, 51:31–32, the Holy Spirit of Psalm 51 and Isaiah 63 and the Targum of Isaiah 42:1, created Wisdom (Sirach 24:8–9, Proverbs 8:22) outside the Hebrew canon, Philo's Logos "neither uncreate as God", the two powers (Mishnah Sanhedrin 4:5; Hagigah 15a; Segal, Schäfer, Sommer), the Shekhinah (Avot 3:6) and the disciples of John (Acts 19:2); seven-question FAQ block; featured photograph from Pexels.
+
+---
+
 ## [3.0.174] - Source only - 2026-12-04
 
 ### Changed

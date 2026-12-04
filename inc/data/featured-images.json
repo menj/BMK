@@ -2926,5 +2926,17 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 9181823
+	},
+	"jewish-plurality-trinity": {
+		"file": "images/judaism/jewish-plurality-trinity-photo.webp",
+		"title": "An open Torah scroll with silver rollers on a synagogue table",
+		"alt": "An open Torah scroll with silver rollers on a synagogue table",
+		"credit": "Photo by cottonbro studio on Pexels",
+		"creator": "cottonbro studio",
+		"source": "https://www.pexels.com/photo/a-close-up-shot-of-a-sefer-torah-5986493/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 5986493
 	}
 }
