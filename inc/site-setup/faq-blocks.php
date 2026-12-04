@@ -66,3 +66,55 @@ function bismika_faq_to_block( $content, $slug ) {
 		. '<div class="wp-block-rank-math-faq-block">' . $html . "</div>\n<!-- /wp:rank-math/faq-block -->\n\n";
 	return substr( $content, 0, $start ) . $block . substr( $content, $pos );
 }
+
+/**
+ * Adds and removes questions in a post's Rank Math FAQ block (3.0.171), so
+ * each block holds 6 to 8 questions (owner's rule). Idempotent: a question
+ * already present is not added again, and a removed one is simply absent.
+ *
+ * @param string $content Post content.
+ * @param array  $edit    { add: [ {title, content} ], remove: [ title ] }.
+ * @param string $slug    Post slug, for new question ids.
+ * @return string
+ */
+function bismika_faq_edit( $content, array $edit, $slug ) {
+	$content = (string) $content;
+	if ( ! preg_match( '~<!-- wp:rank-math/faq-block (\{.*?\}) -->.*?<!-- /wp:rank-math/faq-block -->~s', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $content;
+	}
+	$attrs = json_decode( $m[1][0], true );
+	if ( ! is_array( $attrs ) || ! isset( $attrs['questions'] ) ) {
+		return $content;
+	}
+	$qs     = (array) $attrs['questions'];
+	$remove = array_map( 'strval', (array) ( $edit['remove'] ?? array() ) );
+	$qs     = array_values( array_filter( $qs, static function ( $q ) use ( $remove ) {
+		return ! in_array( (string) $q['title'], $remove, true );
+	} ) );
+	$titles = array_map( static function ( $q ) {
+		return (string) $q['title'];
+	}, $qs );
+	$base   = 'faq-question-' . sanitize_title( $slug ) . '-x';
+	foreach ( (array) ( $edit['add'] ?? array() ) as $i => $a ) {
+		if ( in_array( (string) $a['title'], $titles, true ) ) {
+			continue;
+		}
+		$qs[] = array(
+			'id'      => $base . ( $i + 1 ),
+			'title'   => (string) $a['title'],
+			'content' => (string) $a['content'],
+			'visible' => true,
+		);
+	}
+	if ( $qs === $attrs['questions'] ) {
+		return $content;
+	}
+	$attrs['questions'] = $qs;
+	$html               = '';
+	foreach ( $qs as $q ) {
+		$html .= '<div id="' . esc_attr( $q['id'] ) . '" class="rank-math-faq-item"><h3 class="rank-math-question">' . esc_html( $q['title'] ) . '</h3><div class="rank-math-answer">' . $q['content'] . '</div></div>';
+	}
+	$block = '<!-- wp:rank-math/faq-block ' . wp_json_encode( $attrs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . " -->\n"
+		. '<div class="wp-block-rank-math-faq-block">' . $html . "</div>\n<!-- /wp:rank-math/faq-block -->";
+	return substr( $content, 0, $m[0][1] ) . $block . substr( $content, $m[0][1] + strlen( $m[0][0] ) );
+}

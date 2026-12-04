@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.170. This file records how the theme is built and the decisions
+Version 3.0.171. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1358,7 +1358,7 @@ Site Setup at 3.0.2 (version 11):
 | `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
 | `source_names` | (code) | source sites linked from the cited words, never named, in text and footnotes |
 | `hadith_grades` | `hadith-grades.json` | the critics' grading written once after each hadith cited outside al-Bukhari and Muslim (al-Tirmidhi's own, al-Albani's, the *Musnad* editors'), in text and footnotes; `from`/`to` entries rewrite a note graded in words; guest articles skipped |
-| `faq_blocks` | `faq-blocks.php` | a plain FAQ section (heading, then a bold question and its answer per paragraph) becomes Rank Math's FAQ block, shown as the theme's accordion; guest articles skipped |
+| `faq_blocks` | `faq-blocks.php` | a plain FAQ section (heading, then a bold question and its answer per paragraph) becomes Rank Math's FAQ block, shown as the theme's accordion; `faq-edits.json` adds or removes questions so each block holds 6 to 8; guest articles skipped |
 | `modern_years` | (code) | "CE" removed from modern years (2000 to 2099) in text and footnotes; ancient years keep it |
 | `schedule` | `inc/data/schedule.json` | articles redated once each; a past date stays published, a date ahead is Scheduled |
 | `slugs` | `inc/data/slugs.json` | addresses kept short and keyword-led (3.0.104 undid the long 3.0.76 ones); old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |

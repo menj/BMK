@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.171] - Six to eight questions - 2026-12-04
+
+### Changed
+
+- Each FAQ block holds 6 to 8 questions (owner's rule):
+  `inc/data/faq-edits.json` and `bismika_faq_edit()` in
+  `inc/site-setup/faq-blocks.php`, applied by `faq_blocks`. Three blocks
+  raised to seven questions from their articles' own sourced text; the
+  death-of-muhammad block cut from nine to eight.
+
 ## [3.0.170] - The FAQ accordion everywhere - 2026-12-04
 
 ### Fixed

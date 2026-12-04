@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.170
+Stable tag: 3.0.171
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.171 =
+Every FAQ block holds 6 to 8 questions. Site Setup version 130.
 
 = 3.0.170 =
 Every "Frequently asked questions" section in the site's own articles shows as the FAQ accordion; "The Young Marriage of Aisha" answers two more objections. Site Setup version 129.
@@ -683,6 +686,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.171 =
+* Changed: every FAQ block holds 6 to 8 questions (owner's rule). inc/data/faq-edits.json adds questions drawn from each article's own sourced text (cousin-marriage, muhammad-cross-dressing, rahim-and-samad: 7 each) and takes "Did Muhammad die suddenly?" from death-of-muhammad (9 to 8, already answered in its first question). Applied by `faq_blocks` through `bismika_faq_edit()`.
 = 3.0.170 =
 * Added: "The Young Marriage of Aisha" gains two sections before its conclusions: "The best example and the custom of his time" (Qur'an 33:21, 68:4, 81:8–9, 4:3, 4:7) and "Fāṭimah and 'she is young'" (al-Nasa'i 3221, al-Albani sahih, read by al-Nasa'i's own chapter heading on matching ages). Site Setup step `article_fixes`.
 * Fixed: three articles (cousin-marriage, muhammad-cross-dressing, rahim-and-samad) had their FAQ as plain paragraphs, so they showed without the accordion and gave Rank Math no FAQ schema. Site Setup step `faq_blocks` (inc/site-setup/faq-blocks.php) turns a plain FAQ section (bold question, answer) into Rank Math's FAQ block, same words. Guest articles are left as written.

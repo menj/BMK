@@ -2327,14 +2327,27 @@ class Bismika_Setup {
 		require_once __DIR__ . '/faq-blocks.php';
 		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
 		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%questions</h%' AND post_content NOT LIKE '%wp:rank-math/faq-block%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		/* 3.0.171: inc/data/faq-edits.json brings each FAQ block to 6 to 8 questions (owner's rule). */
+		$file  = BISMIKA_DIR . '/inc/data/faq-edits.json';
+		$edits = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		foreach ( array_keys( $edits ) as $slug ) {
+			$post = bismika_post_by_slug( (string) $slug, array( 'post' ) );
+			if ( $post ) {
+				$ids[] = $post->ID;
+			}
+		}
 		$done = 0;
 		foreach ( array_unique( array_map( 'intval', $ids ) ) as $id ) {
 			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) ) ) );
 			if ( $names && array_diff( $names, $own ) ) {
 				continue;
 			}
-			$c = (string) get_post_field( 'post_content', $id, 'raw' );
-			$n = bismika_faq_to_block( $c, (string) get_post_field( 'post_name', $id, 'raw' ) );
+			$c    = (string) get_post_field( 'post_content', $id, 'raw' );
+			$slug = (string) get_post_field( 'post_name', $id, 'raw' );
+			$n    = bismika_faq_to_block( $c, $slug );
+			if ( isset( $edits[ $slug ] ) ) {
+				$n = bismika_faq_edit( $n, (array) $edits[ $slug ], $slug );
+			}
 			if ( $n !== $c ) {
 				self::$journal->record_post_raw( $id, array( 'post_content' ) );
 				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
