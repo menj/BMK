@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.252]
+
+- The related card inside an article returns to its original design, made shorter: no wider than 36rem, a 112px picture, a smaller title held to two lines and a one-line summary.
+
 ## [3.0.251]
 
 - The related link inside an article is redesigned as a journal-style 'see also': two hairlines, a small gold label with the subject, the title in italic serif and a gold arrow; a gold underline draws in on hover. No picture, box or summary.
