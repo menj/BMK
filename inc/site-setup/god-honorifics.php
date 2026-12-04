@@ -238,7 +238,7 @@ function bismika_reference_links( $html ) {
 	$html = preg_replace( '~(' . $coll . '),? (?:no\. )?(<a [^>]*>)\1, no\. ~u', '$2$1, no. ', $html );
 	$html = preg_replace( '~\(no\. (<a [^>]*>(?:al-Bukhari|Muslim), no\. )~u', '($1', $html );
 	// Any work named before a bare number: "Sunan Abi Dawud,&nbsp;<a>4512</a>", "Al-Bukh&#257;r&#299;, nos. <a>7361</a>".
-	$html = preg_replace( '~((?:^|[>{(;]|\{\{|; )\s*)((?:[Aa]l-|[A-Z])(?:[^<>{};,()&]|&#?[a-z0-9]+;){2,50}),(?: |&nbsp;)(?:nos?\. )?<a ([^>]*)>([0-9]+)</a>~u', '$1<a $3>$2, no. $4</a>', $html );
+	$html = preg_replace( '~((?:^|[>{(;]|\{\{|; )\s*)((?:[Aa]l-|[A-Z])(?:[^<>{};,()&]|&#?[a-z0-9]+;){2,50}),(?: |&nbsp;|\x{00A0})(?:nos?\. )?<a ([^>]*)>([0-9]+)</a>~u', '$1<a $3>$2, no. $4</a>', $html );
 	do {
 		$before = $html;
 		$html   = preg_replace( '~(<a [^>]*>([^<]{2,60}), no\. [0-9]+</a>(?:,| and| or) (?:no\. )?)<a ([^>]*)>([0-9]+)</a>~u', '$1<a $3>$2, no. $4</a>', $html );

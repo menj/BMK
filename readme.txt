@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.213
+Stable tag: 3.0.214
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.214 =
+A reference whose number follows a non-breaking space ("Sahih al-Bukhari, 4428") is linked whole too; the last such link in the revision data is fixed.
 
 = 3.0.213 =
 The cover of Christian Ethics (1967) is shown in the al Faruqi article, floated right beside the first section with its caption (media/images/books/, WebP and AVIF); quotations beside a floated picture narrow instead of running under it. An article_fixes insert may name the theme folder as {{theme_uri}}.
@@ -811,6 +814,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.214 =
+* A reference whose number follows a non-breaking space ("Sahih al-Bukhari, 4428") is linked whole too; the last such link in the revision data is fixed.
 
 = 3.0.213 =
 * The cover of Christian Ethics (1967) is shown in the al Faruqi article, floated right beside the first section with its caption (media/images/books/, WebP and AVIF); quotations beside a floated picture narrow instead of running under it. An article_fixes insert may name the theme folder as {{theme_uri}}.

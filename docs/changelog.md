@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.214] - 2026-12-04
+
+### Fixed
+- A reference whose number follows a non-breaking space ("Sahih al-Bukhari, 4428") is linked whole too; the last such link in the revision data is fixed.
+
 ## [3.0.213] - 2026-12-04
 
 ### Added
