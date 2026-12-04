@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.177] - FAQ blocks and notes repaired - 2026-12-04
+
+### Fixed
+
+- Fixed: FAQ sections left as plain text on the live site (cousin-marriage, muhammad-cross-dressing, rahim-and-samad). The converter now accepts paragraphs that carry attributes (`<p class="…">`) and FAQ headings such as "FAQs: …", and where an article's seed in `inc/data/articles/` holds a Rank Math FAQ block, `bismika_faq_from_seed()` puts that block in place of the old plain section, so every FAQ runs through Rank Math's FAQ block.
+- Fixed: notes cited in the text but missing from the Notes list. The `article_fixes` step kept only the last insert's notes when an article had several inserts (cousin-marriage cited 32 notes and listed 24); notes now accumulate. A new step, `notes_repair`, restores every note an article cites but does not list, from the inserts and the article seeds, and renumbers the notes in reading order.
+
+### Changed
+
+- Changed: the introduction of the David Wood index (`inc/data/series-preambles/david-wood.html`) rewritten on the model of the Sam Shamoun index: "Who is David Wood?", his method, what the replies test, his own words, the public record and why it matters, with numbered notes. The claims and answers below it are unchanged.
+
+---
+
 ## [3.0.176] - The best of planners - 2026-12-04
 
 ### Added

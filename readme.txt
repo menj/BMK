@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.176
+Stable tag: 3.0.177
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.177 =
+FAQ sections become Rank Math FAQ blocks everywhere, missing notes restored, and a new David Wood introduction. Site Setup version 135.
 
 = 3.0.176 =
 A new article on khayr al-makirin, "the best of planners". Site Setup version 134.
@@ -700,6 +703,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.177 =
+* Fixed: FAQ sections left as plain text on the live site (cousin-marriage, muhammad-cross-dressing, rahim-and-samad). The converter now accepts paragraphs that carry attributes (`<p class="…">`) and FAQ headings such as "FAQs: …", and where an article's seed in `inc/data/articles/` holds a Rank Math FAQ block, `bismika_faq_from_seed()` puts that block in place of the old plain section, so every FAQ runs through Rank Math's FAQ block.
+* Fixed: notes cited in the text but missing from the Notes list. The `article_fixes` step kept only the last insert's notes when an article had several inserts (cousin-marriage cited 32 notes and listed 24); notes now accumulate. A new step, `notes_repair`, restores every note an article cites but does not list, from the inserts and the article seeds, and renumbers the notes in reading order.
+* Changed: the introduction of the David Wood index (`inc/data/series-preambles/david-wood.html`) rewritten on the model of the Sam Shamoun index: "Who is David Wood?", his method, what the replies test, his own words, the public record and why it matters, with numbered notes. The claims and answers below it are unchanged.
 
 = 3.0.176 =
 * Added: "Is Allah the Best of Deceivers? Khayr al-Makirin in Qur'an 3:54 and 8:30" (`best-of-planners`, scheduled 10 March 2028): the two verses in context with Ibn Kathir (2:46, 4:43), the meaning of makr and the evil plot of 35:43, five readings (requital in kind after al-Tabari 1:313; the rescue of the prophet; Ibn Taymiyyah, Majmu' 3:14; the good plan; the mastery of 13:42, 14:46, 10:21), God and evil with Muslim no. 771 and al-Nawawi's five explanations (6:59) and the Qadariyyah (Majmu' 14:336), and the Old Testament (Isaiah 45:7, Amos 3:6, Exodus 4:21, Genesis 50:20, Job 5:13, Psalm 18:26, 1 Kings 22:22–23, Ezekiel 14:9, Jeremiah 20:7, 2 Thessalonians 2:11, 2 Samuel 24:1); seven-question FAQ block; featured photograph from Pexels.

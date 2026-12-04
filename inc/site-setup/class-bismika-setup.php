@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2356,7 +2356,7 @@ class Bismika_Setup {
 		global $wpdb;
 		require_once __DIR__ . '/faq-blocks.php';
 		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
-		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%questions</h%' AND post_content NOT LIKE '%wp:rank-math/faq-block%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private') AND ( post_content LIKE '%questions</h%' OR post_content LIKE '%FAQ%' ) AND post_content NOT LIKE '%wp:rank-math/faq-block%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		/* 3.0.171: inc/data/faq-edits.json brings each FAQ block to 6 to 8 questions (owner's rule). */
 		$file  = BISMIKA_DIR . '/inc/data/faq-edits.json';
 		$edits = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -2374,7 +2374,7 @@ class Bismika_Setup {
 			}
 			$c    = (string) get_post_field( 'post_content', $id, 'raw' );
 			$slug = (string) get_post_field( 'post_name', $id, 'raw' );
-			$n    = bismika_faq_to_block( $c, $slug );
+			$n    = bismika_faq_from_seed( bismika_faq_to_block( $c, $slug ), $slug );
 			if ( isset( $edits[ $slug ] ) ) {
 				$n = bismika_faq_edit( $n, (array) $edits[ $slug ], $slug );
 			}
@@ -2387,6 +2387,101 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'FAQ', 'bismika' ), sprintf( '%d articles: questions and answers set as the FAQ accordion', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.177: puts back the notes an article cites but no longer lists.
+	 *
+	 * Before 3.0.177 an article with several inserts in
+	 * inc/data/article-fixes.json kept only the last insert's notes, so
+	 * the text cited numbers the Notes list did not hold (cousin-marriage
+	 * cited 32 and listed 24). For every article whose text cites a note
+	 * missing from its footnotes, the note is restored from the inserts,
+	 * then notes and numbers are set in the order they appear. Journaled.
+	 */
+	private static function notes_repair() {
+		global $wpdb;
+		$file  = BISMIKA_DIR . '/inc/data/article-fixes.json';
+		$data  = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$known = array();
+		foreach ( (array) ( $data['inserts'] ?? array() ) as $ins ) {
+			$list = ( is_array( $ins ) && isset( $ins[0] ) ) ? $ins : array( $ins );
+			foreach ( $list as $one ) {
+				foreach ( (array) ( $one['notes'] ?? array() ) as $n ) {
+					if ( ! empty( $n['id'] ) ) {
+						$known[ (string) $n['id'] ] = (string) $n['content'];
+					}
+				}
+			}
+		}
+		foreach ( (array) glob( BISMIKA_DIR . '/inc/data/articles/*.json' ) as $seed ) {
+			$sd = json_decode( (string) file_get_contents( $seed ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			foreach ( (array) ( $sd['posts'] ?? array() ) as $r ) {
+				$fn = $r['meta']['footnotes'] ?? ( $r['footnotes'] ?? array() );
+				$fn = is_string( $fn ) ? json_decode( $fn, true ) : $fn;
+				foreach ( (array) $fn as $n ) {
+					if ( ! empty( $n['id'] ) && ! isset( $known[ (string) $n['id'] ] ) ) {
+						$known[ (string) $n['id'] ] = (string) $n['content'];
+					}
+				}
+			}
+		}
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%<sup data-fn=%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = array();
+		foreach ( array_map( 'intval', $ids ) as $id ) {
+			$c = (string) get_post_field( 'post_content', $id, 'raw' );
+			if ( ! preg_match_all( '~<sup data-fn="([^"]+)"~', $c, $m ) ) {
+				continue;
+			}
+			$order = array_values( array_unique( $m[1] ) );
+			$notes = json_decode( (string) get_post_meta( $id, 'footnotes', true ), true );
+			$notes = is_array( $notes ) ? $notes : array();
+			$by    = array();
+			foreach ( $notes as $n ) {
+				if ( isset( $n['id'] ) ) {
+					$by[ (string) $n['id'] ] = $n;
+				}
+			}
+			$added = 0;
+			foreach ( $order as $ref ) {
+				if ( ! isset( $by[ $ref ] ) && isset( $known[ $ref ] ) ) {
+					$by[ $ref ] = array( 'content' => $known[ $ref ], 'id' => $ref );
+					$added++;
+				}
+			}
+			if ( ! $added ) {
+				continue;
+			}
+			$seen = array();
+			$n2   = preg_replace_callback(
+				'~(<sup data-fn="([^"]+)"[^>]*><a href="#\2"[^>]*>)\d+(</a></sup>)~',
+				static function ( $x ) use ( &$seen ) {
+					if ( ! in_array( $x[2], $seen, true ) ) {
+						$seen[] = $x[2];
+					}
+					return $x[1] . ( array_search( $x[2], $seen, true ) + 1 ) . $x[3];
+				},
+				$c
+			);
+			$sorted = array();
+			foreach ( $order as $ref ) {
+				if ( isset( $by[ $ref ] ) ) {
+					$sorted[] = $by[ $ref ];
+					unset( $by[ $ref ] );
+				}
+			}
+			self::$journal->record_meta( $id, 'footnotes' );
+			update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( array_merge( $sorted, array_values( $by ) ), JSON_UNESCAPED_UNICODE ) ) );
+			if ( $n2 !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n2 ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			}
+			clean_post_cache( $id );
+			$done[] = get_the_title( $id ) . ' (' . $added . ')';
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Notes', 'bismika' ), 'Notes restored: ' . implode( '; ', $done ) );
 		}
 	}
 
@@ -2665,9 +2760,15 @@ class Bismika_Setup {
 					}
 				}
 				if ( is_array( $ins ) && false !== $at ) {
-					$notes   = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
-					$notes   = is_array( $notes ) ? $notes : array();
+					/* 3.0.177: notes accumulate across several inserts; each used to overwrite the last. */
+					if ( null === $notes ) {
+						$notes = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
+						$notes = is_array( $notes ) ? $notes : array();
+					}
 					foreach ( (array) ( $ins['notes'] ?? array() ) as $n ) {
+						if ( in_array( (string) $n['id'], array_column( $notes, 'id' ), true ) ) {
+							continue;
+						}
 						$notes[] = array( 'content' => (string) $n['content'], 'id' => (string) $n['id'] );
 					}
 					if ( false === strpos( $content, '<!-- wp:footnotes' ) ) {
