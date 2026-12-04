@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.212
+
+Run Site Setup (`article_fixes`).
+
 ## 3.0.211
 
 Run Site Setup: `article_fixes` rewords the al Faruqi article.

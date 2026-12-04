@@ -62,7 +62,8 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 ## No Wikipedia (owner's rule, set 2026-12-04)
 
 - **Wikipedia is never cited as a source**, in any article, note, preamble or FAQ. Cite the original reporting or scholarship it rests on, read and checked, and never quote Wikipedia's own wording as if it were the source's.
-- Before finalising content, search it for `wikipedia`; none may remain.
+- **One exception, by the owner's order (2026-12-04):** the title of al Faruqi's *Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas* in the abstract of `al-faruqi-christian-ethics` links to its Wikipedia page. No other.
+- Before finalising content, search it for `wikipedia`; none may remain beyond that exception.
 
 ## Hadith (owner's fixed rule, set 2026-12-03)
 

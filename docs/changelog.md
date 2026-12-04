@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.212] - 2026-12-04
+
+### Changed
+- The title of Christian Ethics in the al Faruqi article's abstract links to the book's Wikipedia page (the owner's one exception to the no-Wikipedia rule).
+
 ## [3.0.211] - 2026-12-04
 
 ### Changed
