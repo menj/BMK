@@ -2998,5 +2998,17 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 2355408
+	},
+	"captives-slavery": {
+		"file": "images/history/captives-slavery-photo.webp",
+		"title": "Interlinked metal chains against the sea",
+		"alt": "Interlinked metal chains against the sea",
+		"credit": "Photo by Jan van der Wolf on Pexels",
+		"creator": "Jan van der Wolf",
+		"source": "https://www.pexels.com/photo/crossing-chains-against-sea-16177228/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 16177228
 	}
 }

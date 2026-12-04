@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.194] - Captives and slavery draft - 2026-12-04
+
+### Added
+- `inc/data/articles/2026-12-captives-slavery.json`: draft reply to Apostate Prophet on captives and slavery (3,301 words, 16 notes, 7 FAQ questions); featured image `media/images/history/captives-slavery-photo` (Pexels 16177228).
+
 ## [3.0.193] - Update screen: masthead and fallbacks - 2026-12-04
 
 ### Changed

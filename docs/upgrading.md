@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.194
+
+Upload the theme and open the Dashboard; Site Setup 145 adds the draft "Captives and Slavery". Review and publish it from Posts.
+
 ## Upgrading to 3.0.193
 
 Upload the theme and open the Dashboard. The update screen shows while Site Setup 145 runs. If the connection is slow or drops, the update still finishes on the server; reopen the Dashboard to see the result. "Finish in the background" lets you work meanwhile.

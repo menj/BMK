@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.193
+Stable tag: 3.0.194
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.194 =
+New draft: "Captives and Slavery: Apostate Prophet's Three Texts". Site Setup version 145.
 
 = 3.0.193 =
 The update screen carries the site's logo and masthead, and finishes the update on the server if the connection drops. Site Setup version 145.
@@ -751,6 +754,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.194 =
+* Added: draft "Captives and Slavery: Apostate Prophet's Three Texts" (`captives-slavery`), a reply to Apostate Prophet on Qur'an 4:24, Muslim 1456 and al-Bukhari 2542, with its featured image and FAQ.
 
 = 3.0.193 =
 * Changed: the update screen is drawn like the sign-in screen: the seal, "Bismika Allahuma" and the tagline in Bell MT on the tiled band under the blue strip, in the active colour scheme.
