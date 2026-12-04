@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2313,6 +2313,37 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'Paragraphs', 'bismika' ), sprintf( '%d articles: paragraphs over 120 words cut at a sentence end', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.170: a plain "Frequently asked questions" section (bold question,
+	 * answer, one paragraph each) becomes Rank Math's FAQ block, so it shows
+	 * as the theme's accordion and gives the FAQPage schema. The site's own
+	 * articles only; guest articles are left as written. Journaled.
+	 */
+	private static function faq_blocks() {
+		global $wpdb;
+		require_once __DIR__ . '/faq-blocks.php';
+		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%questions</h%' AND post_content NOT LIKE '%wp:rank-math/faq-block%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( array_unique( array_map( 'intval', $ids ) ) as $id ) {
+			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) ) ) );
+			if ( $names && array_diff( $names, $own ) ) {
+				continue;
+			}
+			$c = (string) get_post_field( 'post_content', $id, 'raw' );
+			$n = bismika_faq_to_block( $c, (string) get_post_field( 'post_name', $id, 'raw' ) );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'FAQ', 'bismika' ), sprintf( '%d articles: questions and answers set as the FAQ accordion', $done ) );
 		}
 	}
 

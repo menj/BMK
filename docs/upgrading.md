@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.170
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 129 sets the plain FAQ sections as the accordion (`faq_blocks`; Undo restores them) and adds two sections to "The Young Marriage of Aisha" (`article_fixes`). Clear any page cache.
+
 ## Upgrading to 3.0.169
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 128 schedules "Does the Qur'an Intercede?" for December 2027 and adds the hadith gradings to the articles (`hadith_grades`; guest articles are left as written). Clear any page cache.

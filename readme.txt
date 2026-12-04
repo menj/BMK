@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.169
+Stable tag: 3.0.170
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.170 =
+Every "Frequently asked questions" section in the site's own articles shows as the FAQ accordion; "The Young Marriage of Aisha" answers two more objections. Site Setup version 129.
 
 = 3.0.169 =
 New article "Does the Qur'an Intercede?", scheduled for 10 December 2027; modern years lose their era label; every hadith outside al-Bukhari and Muslim carries its grading. Site Setup version 128.
@@ -680,6 +683,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.170 =
+* Added: "The Young Marriage of Aisha" gains two sections before its conclusions: "The best example and the custom of his time" (Qur'an 33:21, 68:4, 81:8–9, 4:3, 4:7) and "Fāṭimah and 'she is young'" (al-Nasa'i 3221, al-Albani sahih, read by al-Nasa'i's own chapter heading on matching ages). Site Setup step `article_fixes`.
+* Fixed: three articles (cousin-marriage, muhammad-cross-dressing, rahim-and-samad) had their FAQ as plain paragraphs, so they showed without the accordion and gave Rank Math no FAQ schema. Site Setup step `faq_blocks` (inc/site-setup/faq-blocks.php) turns a plain FAQ section (bold question, answer) into Rank Math's FAQ block, same words. Guest articles are left as written.
 = 3.0.169 =
 * Added: "Does the Qur'an Intercede? The Clouds, the Pale Man and the Ransom Hadith" (/quran-intercession-hadith/, 10 Dec 2027): Muslim 804 and 2767, Ibn Majah 3781 and 4341, Ahmad 6626 and 18534, al-Tirmidhi 961 and 2883 with al-Tirmidhi's explanation, al-Bukhari's Khalq Af'al al-'Ibad, al-Nawawi on 2767, Ibn Kathir on 5:29; every source checked and linked.
 * Changed: modern years written without CE or AD ("1599", "1900"), the owner's rule.
