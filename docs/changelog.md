@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.195] - Crusades and conquest draft - 2026-12-04
+
+### Added
+- `inc/data/articles/2026-12-crusades-conquest.json`: draft reply to Apostate Prophet on the Crusades and the early conquests (2,611 words, 16 notes, 7 FAQ questions); featured image `media/images/history/crusades-conquest-photo` (Pexels 29383949).
+
 ## [3.0.194] - Captives and slavery draft - 2026-12-04
 
 ### Added

@@ -3010,5 +3010,17 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 16177228
+	},
+	"crusades-conquest": {
+		"file": "images/history/crusades-conquest-photo.webp",
+		"title": "Ruined stone fortress in mist",
+		"alt": "Ruined stone fortress in a misty landscape",
+		"credit": "Photo by Damir K on Pexels",
+		"creator": "Damir K",
+		"source": "https://www.pexels.com/photo/misty-ruins-of-ancient-stone-fortress-29383949/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 817,
+		"photo_id": 29383949
 	}
 }
