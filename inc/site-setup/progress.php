@@ -94,6 +94,7 @@ function bismika_setup_status() {
 		'version' => BISMIKA_SETUP_VERSION,
 		'changes' => isset( $report['rows'] ) ? count( (array) $report['rows'] ) : 0,
 		'report'  => admin_url( 'themes.php?page=bismika-site-setup' ),
+		'progress' => (array) get_option( 'bismika_setup_progress', array() ),
 	);
 }
 
@@ -104,10 +105,16 @@ function bismika_setup_progress_screen() {
 		'ajax'  => admin_url( 'admin-ajax.php' ),
 		'nonce' => wp_create_nonce( 'bismika_setup_progress' ),
 		'next'  => esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? admin_url() ) ),
+		'steps' => array_map( 'bismika_setup_step_label', Bismika_Setup::STEPS ),
 		'text'  => array(
+			'step'    => __( 'Step %1$d of %2$d', 'bismika' ),
+			'left'    => __( 'About %s left', 'bismika' ),
+			'start'   => __( 'Starting', 'bismika' ),
+			'complete' => __( 'Complete', 'bismika' ),
+			'updated' => __( 'The site is up to date', 'bismika' ),
 			'running' => __( 'This can take a few minutes. It finishes on the server even if this page is closed.', 'bismika' ),
 			'waiting' => __( 'An update is already running in another window. Waiting for it to finish.', 'bismika' ),
-			'done'    => __( 'Update complete.', 'bismika' ),
+			'done'    => __( 'Site Setup has finished.', 'bismika' ),
 			'changes' => __( '%d changes recorded.', 'bismika' ),
 			'failed'  => __( 'The update did not report back. It is still finishing on the server; this page keeps checking.', 'bismika' ),
 			'offline' => __( 'Your connection dropped. The update carries on on the server; this page will check again when you are back online.', 'bismika' ),
@@ -136,16 +143,27 @@ function bismika_setup_progress_screen() {
 		<p class="bsp-tag"><?php esc_html_e( 'Muslim Responses to Anti‑Islam Polemics', 'bismika' ); ?></p>
 	</header>
 	<div class="bsp-body">
-		<h1 class="bsp-title"><?php esc_html_e( 'Updating the site', 'bismika' ); ?></h1>
 		<p class="bsp-meta"><?php echo esc_html( sprintf( /* translators: 1: theme version, 2: setup version */ __( 'Theme %1$s · Site Setup %2$s', 'bismika' ), BISMIKA_VERSION, BISMIKA_SETUP_VERSION ) ); ?></p>
-		<div class="bsp-bar" aria-hidden="true"><span></span></div>
+		<h1 class="bsp-title" id="bsp-title"><?php esc_html_e( 'Updating the site', 'bismika' ); ?></h1>
+		<div class="bsp-dial">
+			<p class="bsp-pct" id="bsp-pct" aria-hidden="true">0<span>%</span></p>
+			<div class="bsp-now">
+				<p class="bsp-count" id="bsp-count"><?php echo esc_html( $cfg['text']['start'] ); ?></p>
+				<p class="bsp-step" id="bsp-step">&nbsp;</p>
+			</div>
+		</div>
+		<div class="bsp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bsp-bar"><span id="bsp-fill"></span></div>
+		<ol class="bsp-grid" id="bsp-grid" aria-hidden="true"><?php foreach ( $cfg['steps'] as $label ) { echo '<li title="' . esc_attr( $label ) . '"></li>'; } ?></ol>
+		<div class="bsp-foot">
+			<span id="bsp-time">0:00</span>
+			<span id="bsp-left"></span>
+		</div>
 		<p class="bsp-msg" id="bsp-msg"><?php echo esc_html( $cfg['text']['running'] ); ?></p>
-		<p class="bsp-time" id="bsp-time"></p>
-		<p class="bsp-later" id="bsp-later"><a href="<?php echo esc_url( add_query_arg( 'bismika_setup_later', wp_create_nonce( 'bismika_setup_later' ) ) ); ?>"><?php esc_html_e( 'Finish in the background and go to the Dashboard', 'bismika' ); ?></a></p>
 		<p class="bsp-actions" id="bsp-actions" hidden>
 			<a class="bsp-btn" id="bsp-report" href="<?php echo esc_url( admin_url( 'themes.php?page=bismika-site-setup' ) ); ?>"><?php esc_html_e( 'See what changed', 'bismika' ); ?></a>
 			<a class="bsp-link" id="bsp-next" href="<?php echo esc_url( $cfg['next'] ); ?>"><?php esc_html_e( 'Continue to the Dashboard', 'bismika' ); ?></a>
 		</p>
+		<p class="bsp-later" id="bsp-later"><a href="<?php echo esc_url( add_query_arg( 'bismika_setup_later', wp_create_nonce( 'bismika_setup_later' ) ) ); ?>"><?php esc_html_e( 'Finish in the background', 'bismika' ); ?></a></p>
 		<noscript><p class="bsp-msg"><?php esc_html_e( 'Turn on JavaScript to run the update, or use Appearance, Site Setup, Run again.', 'bismika' ); ?></p></noscript>
 	</div>
 </main>
@@ -169,4 +187,10 @@ function bismika_setup_progress_vars() {
 		$c[ $k ] = sanitize_hex_color( $c[ $k ] ?? '' ) ?: '#4267b2';
 	}
 	return $css . ':root{--bsp-accent:' . $c['accent'] . ';--bsp-deep:' . $c['dark'] . ';--bsp-light:' . $c['light'] . ';--bsp-text:' . $c['text'] . ';--bsp-bg:url(' . esc_url( BISMIKA_URI . '/assets/images/bg-site.avif' ) . ')}';
+}
+
+/** A step's name as a reader sees it: "article_fixes" becomes "Article fixes". */
+function bismika_setup_step_label( $step ) {
+	$map = array( 'seo_titles' => 'SEO titles', 'faq_blocks' => 'FAQ blocks', 'series_faqs' => 'Series FAQs', 'bible_esv' => 'Bible (ESV)', 'html_sitemap' => 'HTML sitemap', 'yoast' => 'Yoast clean-up', 'god_honorifics' => 'Honorifics for God' );
+	return $map[ $step ] ?? ucfirst( str_replace( '_', ' ', $step ) );
 }

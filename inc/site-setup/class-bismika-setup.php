@@ -57,7 +57,11 @@ class Bismika_Setup {
 			self::$report = isset( $last['rows'] ) ? (array) $last['rows'] : array();
 		}
 
-		foreach ( $only ? array_intersect( self::STEPS, $only ) : self::STEPS as $step ) {
+		$steps = array_values( $only ? array_intersect( self::STEPS, $only ) : self::STEPS );
+		$begun = time();
+		foreach ( $steps as $i => $step ) {
+			// 3.0.224: where the run stands, for the progress screen.
+			update_option( 'bismika_setup_progress', array( 'i' => $i, 'n' => count( $steps ), 'step' => $step, 'start' => $begun, 'rows' => count( self::$report ) ), false );
 			try {
 				self::$step();
 			} catch ( Throwable $e ) {
@@ -65,6 +69,7 @@ class Bismika_Setup {
 			}
 		}
 
+		update_option( 'bismika_setup_progress', array( 'i' => count( $steps ), 'n' => count( $steps ), 'step' => '', 'start' => $begun, 'rows' => count( self::$report ) ), false );
 		update_option( self::JOURNAL, self::$journal->entries(), false );
 		update_option( self::REPORT, array( 'time' => time(), 'rows' => self::$report ), false );
 		delete_transient( 'bismika_stats' );
