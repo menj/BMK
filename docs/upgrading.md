@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.203
+
+No action. If the homepage template was saved in the Site Editor, reset it so the new Polemics pattern shows.
+
 ## 3.0.202
 
 Run Site Setup: the `schedule` step dates the eight December drafts. The Polemics count setting keeps any value already saved; set it to 5 for the new look.

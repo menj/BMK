@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.202
+Stable tag: 3.0.203
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.203 =
+Homepage Polemics redesigned as a news front: a heading with a rule, a full-width lead with its headline on the picture, and three cards with the category tag on the picture's corner. The Polemics count setting no longer applies.
 
 = 3.0.202 =
 Homepage Polemics made flat and quiet: no card or shadow, a small section label, the list shows headline and date only (five by default). The December drafts are scheduled weekly from 11 December. More references linked whole.
@@ -778,6 +781,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.203 =
+* Homepage Polemics redesigned as a news front: a heading with a rule, a full-width lead with its headline on the picture, and three cards with the category tag on the picture's corner. The Polemics count setting no longer applies.
 
 = 3.0.202 =
 * Homepage Polemics made flat and quiet: no card or shadow, a small section label, the list shows headline and date only (five by default). The December drafts are scheduled weekly from 11 December. More references linked whole.
