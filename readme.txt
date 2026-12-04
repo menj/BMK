@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.219
+Stable tag: 3.0.220
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.220 =
+Greifenhagen on Ahad cites "Scripture Wars" at its journal page on Equinox, with the DOI beside it, and marks the link as scholarship (noopener, no nofollow).
 
 = 3.0.219 =
 Writing skills: anti-ai-writing-style, menj-voice-profile and academic-research are kept in .claude/skills and made binding on all English content (CLAUDE.md, SSOT), with a scanner, .claude/tools/style_check.py. The six newest drafts are revised to them (reframe constructions removed). The original Ahad article (ahad-in-surah-al-ikhlas) is corrected: iḥdā occurs eleven times in the Qur'an, always in construct, not three.
@@ -830,6 +833,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.220 =
+* Greifenhagen on Ahad cites "Scripture Wars" at its journal page on Equinox, with the DOI beside it, and marks the link as scholarship (noopener, no nofollow).
 = 3.0.219 =
 * Writing skills: anti-ai-writing-style, menj-voice-profile and academic-research are kept in .claude/skills and made binding on all English content (CLAUDE.md, SSOT), with a scanner, .claude/tools/style_check.py. The six newest drafts are revised to them (reframe constructions removed). The original Ahad article (ahad-in-surah-al-ikhlas) is corrected: iḥdā occurs eleven times in the Qur'an, always in construct, not three.
 = 3.0.218 =
