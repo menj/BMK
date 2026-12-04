@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.250
+Stable tag: 3.0.251
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.251 =
+The related link inside an article is redesigned as a journal-style 'see also': two hairlines, a small gold label with the subject, the title in italic serif and a gold arrow; a gold underline draws in on hover. No picture, box or summary.
 
 = 3.0.250 =
 The related link inside an article is now a slim line: a gold rule, a small square picture, the subject, the title and an arrow, no wider than 34rem. The white box, the summary and the 'Read the response' label are gone.
@@ -922,6 +925,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.251 =
+* The related link inside an article is redesigned as a journal-style 'see also': two hairlines, a small gold label with the subject, the title in italic serif and a gold arrow; a gold underline draws in on hover. No picture, box or summary.
 
 = 3.0.250 =
 * The related link inside an article is now a slim line: a gold rule, a small square picture, the subject, the title and an arrow, no wider than 34rem. The white box, the summary and the 'Read the response' label are gone.

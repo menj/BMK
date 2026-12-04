@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.251
+
+No Site Setup needed; styles only.
+
 ## 3.0.250
 
 No Site Setup needed; styles only.
