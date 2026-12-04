@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.180] - Missionary belligerence: six cases - 2026-12-04
+
+### Changed
+- "Missionary Belligerence" documents six cases: David Wood, Sam Shamoun, Jay Smith, Hatun Tash, Terry Jones and Apostate Prophet (Ridvan Aydemir). The Dearborn 2010 arrests are dropped, since the men were acquitted. 3,082 words, 17 notes.
+
+### Added
+- The `articles` step refreshes a seed draft at an `own_slug` address when the seed's text has changed; published posts are never touched.
+- Site Setup 138: `articles`, `faq_blocks`, `salutations`.
+
 ## [3.0.179] - Missionary belligerence; images restored - 2026-12-04
 
 ### Added

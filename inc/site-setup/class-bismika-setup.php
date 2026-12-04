@@ -1931,7 +1931,17 @@ class Bismika_Setup {
 			foreach ( $data['posts'] as $r ) {
 				/* 3.0.179: 'own_slug' claims the address exactly, even one an older article once had (slugs.json, _wp_old_slug). */
 				$own_slug = ! empty( $r['own_slug'] );
-				if ( $own_slug ? get_page_by_path( (string) $r['slug'], OBJECT, array( 'post', 'page' ) ) : bismika_post_by_slug( (string) $r['slug'], array( 'post', 'page' ) ) ) {
+				$found = $own_slug ? get_page_by_path( (string) $r['slug'], OBJECT, array( 'post', 'page' ) ) : bismika_post_by_slug( (string) $r['slug'], array( 'post', 'page' ) );
+				/* 3.0.180: a seed draft never published is refreshed from the seed when the seed's text has changed. */
+				if ( $found && $own_slug && 'draft' === get_post_status( $found ) && ( $r['status'] ?? '' ) === 'draft' && $found->post_title === $r['title'] && $found->post_content !== $r['content'] ) {
+					wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_content' => $r['content'], 'post_excerpt' => (string) ( $r['excerpt'] ?? '' ) ) ) );
+					foreach ( (array) ( $r['meta'] ?? array() ) as $mk => $mv ) {
+						update_post_meta( $found->ID, $mk, $mv );
+					}
+					self::row( 'Articles', $r['title'], 'Draft refreshed from the seed' );
+					continue;
+				}
+				if ( $found ) {
 					self::row( 'Articles', $r['title'], 'Already on the site; left as it is' );
 					continue;
 				}

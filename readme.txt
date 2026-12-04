@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.179
+Stable tag: 3.0.180
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.180 =
+The missionary belligerence draft now gives six cases, Apostate Prophet among them, and refreshes itself on the site. Site Setup version 138.
 
 = 3.0.179 =
 The article images are back in the theme, and a draft article on missionary belligerence at /missionary-belligerence/. Site Setup version 137.
@@ -709,6 +712,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.180 =
+* Changed: "Missionary Belligerence" now documents six cases under their own headings: David Wood (the 2009 ejection at Dearborn, the 2013 video), Sam Shamoun ("demon-possessed", "Muhammad is an antichrist"), Jay Smith (polemics at Speakers' Corner since 1983), Hatun Tash (the cartoons and the drilled Qur'an), Terry Jones (the 2010 plan and the 2011 burning) and Apostate Prophet (Ridvan Aydemir, on David Wood's platform). The Dearborn 2010 arrests are dropped: the court acquitted the men and the city paid and apologised. 3,082 words, 17 notes.
+* Added: the `articles` step refreshes a seed draft at an `own_slug` address when the seed's text has changed, so a revised draft reaches the site; a published post is never touched.
 
 = 3.0.179 =
 * Added: "Missionary Belligerence: Provocation, the Gospel and the Qur'an" (`missionary-belligerence`, a draft for the owner to review), at the address Wood Chopped Down left: the New Testament's rule for witness (1 Peter 3:15–16, 2 Timothy 2:24–25, Titus 3:2, Colossians 4:6, Luke 9:54–55), the 2011 code *Christian Witness in a Multi-Religious World* (principles 3, 6, 9 and 10), the practice (Dearborn 2010, the 2013 video, the charge of demon possession, the 2010 Qur'an-burning plan), and the Qur'anic method (16:125, 29:46, 6:108, 20:44, 3:159, 41:34; al-Bukhari no. 6927; Muslim no. 2594); seven-question FAQ block; featured photograph from Pexels.

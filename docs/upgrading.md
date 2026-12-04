@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.180
+
+Upload the theme and open the Dashboard so Site Setup 138 runs. The draft at /missionary-belligerence/ takes the revised text; review it and publish when ready. Clear the cache.
+
 ## Upgrading to 3.0.179
 
 Upload as before (folder named `BMK`); the theme is larger again, since `media/` is back. Open the Dashboard as an administrator: Site Setup version 137 moves Wood Chopped Down to `/wood-chopped-down/` if it has not moved, adds the draft "Missionary Belligerence" at `/missionary-belligerence/` with its photograph, and installs the photographs missing since 3.0.173. The old address keeps its 301 to Wood Chopped Down until the draft is published. Clear any page cache.
