@@ -1820,7 +1820,23 @@ class Bismika_Setup {
 			}
 			$map[ $o ] = $n;
 		}
+		/* 3.0.179: an address an article seed claims (inc/data/articles/) belongs to that article and is never renamed away. */
+		$seeded = array();
+		foreach ( (array) glob( BISMIKA_DIR . '/inc/data/articles/*.json' ) as $seed ) {
+			$sd = json_decode( (string) file_get_contents( $seed ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			foreach ( (array) ( $sd['posts'] ?? array() ) as $r ) {
+				if ( ! empty( $r['slug'] ) && ! empty( $r['own_slug'] ) ) {
+					$seeded[ sanitize_title( (string) $r['slug'] ) ] = (string) ( $r['title'] ?? '' );
+				}
+			}
+		}
 		foreach ( $map as $old => $new ) {
+			if ( isset( $seeded[ $old ] ) ) {
+				$p = get_page_by_path( $old, OBJECT, $types );
+				if ( $p && get_the_title( $p ) === $seeded[ $old ] ) {
+					continue;
+				}
+			}
 			$post = get_page_by_path( $old, OBJECT, $types );
 			if ( ! $post || $old === $new || strlen( $new ) > 60 ) {
 				continue;
@@ -1913,7 +1929,9 @@ class Bismika_Setup {
 				continue;
 			}
 			foreach ( $data['posts'] as $r ) {
-				if ( bismika_post_by_slug( (string) $r['slug'], array( 'post', 'page' ) ) ) {
+				/* 3.0.179: 'own_slug' claims the address exactly, even one an older article once had (slugs.json, _wp_old_slug). */
+				$own_slug = ! empty( $r['own_slug'] );
+				if ( $own_slug ? get_page_by_path( (string) $r['slug'], OBJECT, array( 'post', 'page' ) ) : bismika_post_by_slug( (string) $r['slug'], array( 'post', 'page' ) ) ) {
 					self::row( 'Articles', $r['title'], 'Already on the site; left as it is' );
 					continue;
 				}
@@ -1921,7 +1939,7 @@ class Bismika_Setup {
 					'post_type'      => 'post',
 					'post_status'    => in_array( $r['status'] ?? 'publish', array( 'publish', 'draft', 'pending' ), true ) ? ( $r['status'] ?? 'publish' ) : 'draft',
 					'post_title'     => $r['title'],
-					'post_name'      => bismika_slug_now( (string) $r['slug'] ),
+					'post_name'      => $own_slug ? sanitize_title( (string) $r['slug'] ) : bismika_slug_now( (string) $r['slug'] ),
 					'post_excerpt'   => $r['excerpt'],
 					'post_content'   => $r['content'],
 					'post_author'    => (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID', 'orderby' => 'ID' ) )[0] ?? 1 ),

@@ -2950,5 +2950,17 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 957312
+	},
+	"missionary-belligerence": {
+		"file": "images/christianity/missionary-belligerence-photo.webp",
+		"title": "A cluster of weathered megaphones on a pole against a clear blue sky",
+		"alt": "A cluster of weathered megaphones on a pole against a clear blue sky",
+		"credit": "Photo by Thắng-Nhật Trần on Pexels",
+		"creator": "Thắng-Nhật Trần",
+		"source": "https://www.pexels.com/photo/close-up-of-megaphones-17619961/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 17619961
 	}
 }

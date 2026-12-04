@@ -230,7 +230,8 @@ function bismika_slug_now( $slug ) {
  * @return WP_Post|null
  */
 function bismika_post_by_slug( $slug, $types = 'post' ) {
-	foreach ( array_unique( array( bismika_slug_now( $slug ), (string) $slug ) ) as $s ) {
+	/* 3.0.179: the exact address first; a post that holds it is the one meant, even if an older article once had it. */
+	foreach ( array_unique( array( (string) $slug, bismika_slug_now( $slug ) ) ) as $s ) {
 		$post = get_page_by_path( $s, OBJECT, $types );
 		if ( $post ) {
 			return $post;

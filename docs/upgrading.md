@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.179
+
+Upload as before (folder named `BMK`); the theme is larger again, since `media/` is back. Open the Dashboard as an administrator: Site Setup version 137 moves Wood Chopped Down to `/wood-chopped-down/` if it has not moved, adds the draft "Missionary Belligerence" at `/missionary-belligerence/` with its photograph, and installs the photographs missing since 3.0.173. The old address keeps its 301 to Wood Chopped Down until the draft is published. Clear any page cache.
+
 ## Upgrading to 3.0.178
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 136 runs `slugs` and `redirects` (Wood Chopped Down moves to `/wood-chopped-down/`) and `series_faqs` (the FAQ blocks on the Sam Shamoun and David Wood indexes). Clear any page cache.
