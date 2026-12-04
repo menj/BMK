@@ -53,6 +53,11 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the number or the volume and page linked to the exact page. Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
 - The `source_names` Site Setup step enforces this on the live site; search new content for these site names before finalising.
 
+## No Wikipedia (owner's rule, set 2026-12-04)
+
+- **Wikipedia is never cited as a source**, in any article, note, preamble or FAQ. Cite the original reporting or scholarship it rests on, read and checked, and never quote Wikipedia's own wording as if it were the source's.
+- Before finalising content, search it for `wikipedia`; none may remain.
+
 ## Hadith (owner's fixed rule, set 2026-12-03)
 
 - **Every hadith cited is checked against its collection and its grading is stated.** Al-Bukhari and Muslim are cited by number. Every other report (Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah, Ahmad, al-Hakim, al-Tabarani and the rest) carries the judgment of the critics as the editions record it: the compiler's own grading where he gives one (al-Tirmidhi's *hasan*, *gharib*), al-Albani's, and the *Musnad* editors' for Ahmad, each linked to its page.
