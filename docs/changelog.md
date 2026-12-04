@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.223] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad (greifenhagen-ahad) is scheduled for 6 December 2026. The schedule step now applies a date changed after its first run, for slugs listed under redate in schedule.json.
+
 ## [3.0.222] - 2026-12-04
 
 ### Changed

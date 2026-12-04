@@ -2718,7 +2718,8 @@ class Bismika_Setup {
 		self::$journal->record_option( 'bismika_schedule_applied' );
 		$set  = array();
 		foreach ( $data['posts'] as $slug => $when ) {
-			if ( in_array( $slug, $done, true ) ) {
+			// 3.0.223: a date changed after the first run is applied once more.
+			if ( in_array( $slug . '|' . $when, $done, true ) || ( in_array( $slug, $done, true ) && ! in_array( $slug, (array) ( $data['redate'] ?? array() ), true ) ) ) {
 				continue;
 			}
 			$post = bismika_post_by_slug( (string) $slug );
@@ -2739,6 +2740,7 @@ class Bismika_Setup {
 				'edit_date'     => true,
 			) );
 			$done[] = $slug;
+			$done[] = $slug . '|' . $when;
 			$set[]  = html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) . ' (' . mysql2date( 'j M Y', $when ) . ')';
 		}
 		update_option( 'bismika_schedule_applied', array_values( array_unique( $done ) ), false );
