@@ -6,6 +6,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.174] - Source only - 2026-12-04
+
+### Changed
+
+- Changed: a picture's credit names only its source, not the photographer (owner's order): "Photo by … on Pexels" and "Photo: … / Pexels" read "Pexels", likewise Pixabay; a Wikimedia Commons credit keeps its licence. A linked credit still links to the photograph's own page, which names its author (`bismika_credit_source()`). Applied as the page is drawn; the stored captions are unchanged.
+
+---
+
+## [3.0.173] - Pictures described - 2026-12-04
+
+### Added and fixed
+
+- Added: "The Spirit and the Angels: Is the Holy Spirit Gabriel in the Qur'an?" (`spirit-and-angels`, scheduled 10 January 2028), answering the argument that "the angels and the Spirit" (Qur'an 97:4, 78:38) makes the Spirit other than an angel: the specific joined to the general (2:98, 2:238, 33:7, 55:68), al-Tabari and Ibn Kathir on 97:4, 78:38, 19:17 and 2:98, the one act of revelation ascribed to Gabriel, the Holy Spirit and the angels, and al-Bukhari 3, 50, 453, 3213, 3232, Muslim 177, 2490, 2996; seven-question FAQ block; featured photograph by Bakr Magrabi (Pexels).
+- Fixed: a caption that was only a credit ("Photo by … on Pixabay") now begins with what the picture shows: the written caption for its file, else its description (`bismika_caption_describe()`); the featured picture falls back to its description, then its title.
+- Added: every picture has a description (owner's order). inc/data/image-alts.json holds written descriptions for 208 files (scans of lexicons, commentaries and manuscripts, by their old and their new names); `alts` now writes them into the articles as well as the Media Library, replacing an empty, file-name, one-word or "Figure N" alt, guest articles included (alt text only). The page applies them as it is drawn too. The decorative end mark keeps its empty alt.
+- Fixed: the two honorific pictures added in 3.0.172 (﵀, ﵃) had no style rule and did not show; assets/css/honorifics.css now has them.
+
+---
+
 ## [3.0.172] - Honorifics in every article - 2026-12-04
 
 ### Changed

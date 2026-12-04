@@ -2074,7 +2074,7 @@ class Bismika_Setup {
 		$ids  = array();
 		foreach ( $rows as $r ) {
 			/* None, or only a file name ("sura-fatiha.png"). */
-			if ( null === $r->alt || '' === trim( (string) $r->alt ) || ( function_exists( 'bismika_alt_is_filename' ) && bismika_alt_is_filename( $r->alt ) ) ) {
+			if ( null === $r->alt || '' === trim( (string) $r->alt ) || ( function_exists( 'bismika_alt_is_poor' ) && bismika_alt_is_poor( $r->alt ) ) ) {
 				$ids[] = (int) $r->id;
 			}
 		}
@@ -2089,6 +2089,35 @@ class Bismika_Setup {
 			$n++;
 		}
 		self::row( 'Images', __( 'Descriptions', 'bismika' ), sprintf( '%1$d pictures given a description (alt text); %2$d left without one', $n, count( $ids ) - $n ) );
+		/* 3.0.173: pictures inside articles, every article (owner's order): inc/data/image-alts.json, by file name, replaces an empty, file-name or one-word alt. */
+		$posts = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%<img%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$imgs  = 0;
+		$arts  = 0;
+		foreach ( array_map( 'intval', $posts ) as $id ) {
+			$c = (string) get_post_field( 'post_content', $id, 'raw' );
+			$k = 0;
+			$x = preg_replace_callback( '~<img\b[^>]*>~i', static function ( $m ) use ( &$k ) {
+				$tag = $m[0];
+				$alt = preg_match( '~\bsrc=(["\'])([^"\']+)\1~i', $tag, $src ) ? bismika_alt_from_map( $src[2] ) : '';
+				$has = preg_match( '~\balt=(["\'])(.*?)\1~is', $tag, $h ) ? $h[2] : '';
+				if ( '' === $alt || ! bismika_alt_is_poor( $has ) ) {
+					return $tag;
+				}
+				$k++;
+				$tag = preg_replace( '~\s+alt=(["\']).*?\1~is', '', $tag );
+				return preg_replace( '~^<img\b~i', '<img alt="' . esc_attr( $alt ) . '"', $tag );
+			}, $c );
+			if ( $k && $x !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $x ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$imgs += $k;
+				$arts++;
+			}
+		}
+		if ( $imgs ) {
+			self::row( 'Images', __( 'Descriptions', 'bismika' ), sprintf( '%1$d pictures in %2$d articles given a written description', $imgs, $arts ) );
+		}
 	}
 
 	/**
