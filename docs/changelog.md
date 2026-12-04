@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.221] - 2026-12-04
+
+### Changed
+- Writing: the owner's three writing skills are given in full in docs/writing-standards.md. Every article by the site's own writers in inc/data/articles is revised to them: "not X; it is Y" reframes are rewritten as plain statements (69 replacements on 25 articles, applied to the live posts by the article_fixes step). Guest articles and quotations are unchanged. Greifenhagen on Ahad cites "Scripture Wars" with year and pages (2011): 23-65.
+
 ## [3.0.220] - 2026-12-04
 
 ### Changed
