@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.202] - 2026-12-04
+
+### Changed
+- Homepage Polemics made flat and quiet: no card or shadow, a small section label, the list shows headline and date only (five by default). The December drafts are scheduled weekly from 11 December. More references linked whole.
+
 ## [3.0.201] - 2026-12-04
 
 ### Changed

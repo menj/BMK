@@ -237,6 +237,15 @@ function bismika_reference_links( $html ) {
 	// "Muslim, no. <a>Muslim, no. 2922</a>"-style doubles left by the above.
 	$html = preg_replace( '~(' . $coll . '),? (?:no\. )?(<a [^>]*>)\1, no\. ~u', '$2$1, no. ', $html );
 	$html = preg_replace( '~\(no\. (<a [^>]*>(?:al-Bukhari|Muslim), no\. )~u', '($1', $html );
+	// Any work named before a bare number: "Sunan Abi Dawud,&nbsp;<a>4512</a>", "Al-Bukh&#257;r&#299;, nos. <a>7361</a>".
+	$html = preg_replace( '~((?:^|[>{(;]|\{\{|; )\s*)((?:[Aa]l-|[A-Z])(?:[^<>{};,()&]|&#?[a-z0-9]+;){2,50}),(?: |&nbsp;)(?:nos?\. )?<a ([^>]*)>([0-9]+)</a>~u', '$1<a $3>$2, no. $4</a>', $html );
+	do {
+		$before = $html;
+		$html   = preg_replace( '~(<a [^>]*>([^<]{2,60}), no\. [0-9]+</a>(?:,| and| or) (?:no\. )?)<a ([^>]*)>([0-9]+)</a>~u', '$1<a $3>$2, no. $4</a>', $html );
+	} while ( $html !== $before );
+	$html = preg_replace( '~(<a [^>]*>(?:Sahih|Sunan|Jami|Musnad)[^<,]{2,40}), ([0-9]+</a>)~u', '$1, no. $2', $html );
+	// A video time still linked after times given as text.
+	$html = preg_replace( '~([0-9]+:[0-9]{2}(?:–[0-9:]+)?,? (?:and )?)<a [^>]*href="https?://(?:www\.)?youtu[^"]*"[^>]*>([0-9:–]+)</a>~u', '$1$2', $html );
 	// A web page cited by a bare number, [<a>1</a>]: the address's site.
 	$html = preg_replace_callback(
 		'~\[<a ([^>]*href="https?://(?:www\.)?([^/"]+)[^"]*"[^>]*)>[0-9]{1,2}</a>\]~u',

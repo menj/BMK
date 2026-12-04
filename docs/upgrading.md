@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.202
+
+Run Site Setup: the `schedule` step dates the eight December drafts. The Polemics count setting keeps any value already saved; set it to 5 for the new look.
+
 ## 3.0.201
 
 Run Site Setup; the `god_honorifics` step relinks references whole. No other action.

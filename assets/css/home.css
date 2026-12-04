@@ -255,35 +255,38 @@
    --------------------------------------------------------------- */
 .bismika-polemics {
 	display: grid;
-	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-	gap: 40px;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	gap: 48px;
 	align-items: start;
 }
 .bismika-polemics > * { margin: 0 !important; }
-.bismika-polemics__panel {
-	padding: 26px;
-	border-radius: var(--bm-r-panel);
-	background: var(--bm-light);
-	box-shadow: var(--bm-shadow);
-}
+/* Flat: no card, no shadow; the picture and the headline carry it. */
+.bismika-polemics__panel { padding: 0; background: none; box-shadow: none; border-radius: 0; }
 .bismika-polemics__panel > * { margin: 0 !important; }
-.bismika-polemics__panel .bismika-head { margin-bottom: 20px !important; }
-.bismika-lead { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.bismika-polemics__panel .bismika-head { margin-bottom: 18px !important; }
+.bismika-polemics__panel .bismika-head__title { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--bm-accent, var(--bm-navy)); }
+.bismika-lead { display: flex; flex-direction: column; gap: 12px; margin: 0; }
 .bismika-lead > * { margin: 0 !important; }
-.bismika-lead__img { border: 1px solid var(--bm-border); }
+.bismika-lead__img { border: 0; }
+.bismika-lead__img img { border-radius: 2px; }
 .bismika-lead__title { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.12; color: var(--bm-navy); }
-.bismika-lead__excerpt p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--bm-text); }
+.bismika-lead__excerpt p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--bm-muted, var(--bm-text)); }
+.bismika-lead__excerpt .bismika-readon { display: none; }
+.bismika-lead__meta { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--bm-muted, var(--bm-text)); }
+.bismika-lead__meta .bismika-byline__term { display: none; }
 
 .bismika-polemics__list > * { margin: 0 !important; }
-.bismika-numbered { border-top: 2px solid var(--bm-navy); }
-.bismika-numbered > li {
-	padding: 14px 0;
-	border-bottom: 1px solid var(--bm-border);
-}
+.bismika-numbered { border-top: 1px solid var(--bm-navy); }
+.bismika-numbered > li { padding: 12px 0; border-bottom: 1px solid var(--bm-border); }
 .bismika-numbered__item { display: flex; flex-direction: column; gap: 4px; margin: 0; }
 .bismika-numbered__item > * { margin: 0 !important; }
-.bismika-numbered__title { font-size: 19px; line-height: 1.22; color: var(--bm-navy); }
-.bismika-polemics__list .wp-block-buttons { margin-top: 18px !important; }
+.bismika-numbered__title { font-size: 17px; line-height: 1.25; color: var(--bm-navy); }
+/* One line per article: the headline and its date. */
+.bismika-polemics .bismika-numbered__title .bismika-title__sub { display: none !important; }
+.bismika-numbered__title .bismika-title__sub,
+.bismika-numbered__item .bismika-byline__author { display: none !important; }
+.bismika-numbered__item .bismika-byline { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--bm-muted, var(--bm-text)); }
+.bismika-polemics__list .wp-block-buttons { margin-top: 16px !important; }
 
 /* ---------------------------------------------------------------
    04 Editor's Picks

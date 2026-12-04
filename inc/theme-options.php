@@ -122,7 +122,7 @@ function bismika_option_fields() {
 
 	/* Homepage */
 	$f['bismika_count_opinions']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Opinions: cards beside the hero', 'bismika' ), 3, '', array( 1, 6 ) );
-	$f['bismika_count_polemics']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Polemics: numbered list', 'bismika' ), 7, '', array( 3, 10 ) );
+	$f['bismika_count_polemics']   = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Polemics: numbered list', 'bismika' ), 5, '', array( 3, 10 ) );
 	$f['bismika_count_latest']     = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'The Latest: cards', 'bismika' ), 6, __( 'Use a multiple of three for full rows.', 'bismika' ), array( 3, 12 ) );
 	$f['bismika_count_picks']      = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Editor’s Picks: sticky posts shown', 'bismika' ), 6, __( 'Stick a post (Quick Edit, “Make this post sticky”) to add it to the picks.', 'bismika' ), array( 3, 9 ) );
 	$f['bismika_topic_row_count']  = array( 'homepage', __( 'How many articles', 'bismika' ), 'number', __( 'Topic Index: headlines per subject', 'bismika' ), 3, '', array( 2, 6 ) );
