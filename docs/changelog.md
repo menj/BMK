@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.182] - Missionary belligerence: sources and Dearborn record - 2026-12-04
+
+### Changed
+- "Missionary Belligerence" cites original reporting, not Wikipedia, and adds the police and mayoral account of the 2010 arrests. 3,452 words, 25 notes.
+- Site Setup 140: `articles`, `salutations`.
+
 ## [3.0.181] - Stream citation; Dearborn arrest; Apostate Prophet - 2026-12-04
 
 ### Fixed

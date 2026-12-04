@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.181
+Stable tag: 3.0.182
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.182 =
+The missionary belligerence draft cites no Wikipedia and records the police and mayoral account of the 2010 Dearborn arrests. Site Setup version 140.
 
 = 3.0.181 =
 The live stream with Apostate Prophet is cited in full and linked nofollow everywhere; the missionary belligerence draft gains the Dearborn arrest and Apostate Prophet's record. Site Setup version 139.
@@ -715,6 +718,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.182 =
+* Changed: "Missionary Belligerence" cites the original reporting in place of Wikipedia (Christianity Today, Baptist Press, Apologetics315, ABC, Hope not Hate, Atheist Alliance International, The Wall Street Journal, The Washington Post), and gives the 2010 arrests as the police and the mayor described them (The Arab American News, 16 July 2010): complaints including a Christian volunteer's, "aggressively engaging passers-by", "a history of confrontation"; the 2013 apology's own statement that the arrests rested on information from attendees, workers and volunteers is in the note. 3,452 words, 25 notes.
 
 = 3.0.181 =
 * Fixed: every note citing "Farid Responds to the Quran's Alexander the Great Blunder!" now names David Wood, Apostate Prophet (Ridvan Aydemir) and Mary, links the stream rel="nofollow noopener", and gives Apologetics Roadshow and 29 November 2026; the live notes had no link and read "November 2026 CE". The `stream_source` step now matches every variant.
