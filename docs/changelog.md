@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.250]
+
+- The related link inside an article is now a slim line: a gold rule, a small square picture, the subject, the title and an arrow, no wider than 34rem. The white box, the summary and the 'Read the response' label are gone.
+
 ## [3.0.249]
 
 - The editor's note on The Case of Jerusalem no longer names or links Israeli Watch.

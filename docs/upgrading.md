@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.250
+
+No Site Setup needed; styles only.
+
 ## 3.0.249
 
 Run Site Setup (version 147).
