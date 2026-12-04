@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.227] - 2026-12-04
+
+### Fixed
+- Home page: in the newest-rebuttals block, the hover marks only the title, with the gold rule (3px on the lead, 2px on the rows); the subtitle takes no line, and the double underline on the lead is gone. In "Never Miss a Response", the three items have no standing underline (the gold rule draws in on rollover) and all three now link: New Responses to the Polemics archive, Answers to the Claims to the responses index, Video Replies to the editor's channel.
+
 ## [3.0.226] - 2026-12-04
 
 ### Changed

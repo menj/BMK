@@ -273,8 +273,15 @@
 .bismika-pf-img, .bismika-pf-img img { display: block; width: 100%; margin: 0 !important; border-radius: 0 !important; object-fit: cover; }
 .bismika-pf-img img, .bismika-pf-thumb img { transition: transform .5s ease; }
 .bismika-pf-lead:hover .bismika-pf-img img, .bismika-pf-row:hover .bismika-pf-thumb img { transform: scale(1.05); }
-.bismika-pf :is(.bismika-pf-lead__title, .bismika-pf-row__title) a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease, color .2s ease; }
-.bismika-pf :is(.bismika-pf-lead, .bismika-pf-row):hover :is(.bismika-pf-lead__title, .bismika-pf-row__title) a { background-size: 100% 1px; color: var(--bm-accent); }
+/* 3.0.227: the hover marks the title alone with the gold rule; the subtitle
+   takes no line, and no underline is drawn on the link itself. */
+.bismika-pf :is(.bismika-pf-lead__title, .bismika-pf-row__title) a,
+.bismika-pf :is(.bismika-pf-lead, .bismika-pf-row):hover :is(.bismika-pf-lead__title, .bismika-pf-row__title) a { text-decoration: none !important; background: none !important; transition: color .2s ease; }
+.bismika-pf :is(.bismika-pf-lead__title, .bismika-pf-row__title) :is(a:not(:has(.bismika-title__main)), .bismika-title__main) { background: linear-gradient(var(--bm-gold, #b8913a), var(--bm-gold, #b8913a)) 0 100% / 0 2px no-repeat !important; padding-bottom: 2px; text-decoration: none !important; transition: background-size .35s ease, color .2s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.bismika-pf-lead__title :is(a:not(:has(.bismika-title__main)), .bismika-title__main) { background-size: 0 3px !important; }
+.bismika-pf :is(.bismika-pf-lead, .bismika-pf-row):hover :is(.bismika-pf-lead__title, .bismika-pf-row__title) :is(a:not(:has(.bismika-title__main)), .bismika-title__main) { background-size: 100% 2px !important; color: var(--bm-accent); }
+.bismika-pf .bismika-pf-lead:hover .bismika-pf-lead__title :is(a:not(:has(.bismika-title__main)), .bismika-title__main) { background-size: 100% 3px !important; }
+.bismika-pf .bismika-title__sub, .bismika-pf :hover .bismika-title__sub { text-decoration: none !important; background: none !important; }
 .bismika-pf .bismika-pf-tag { position: absolute; left: 0; bottom: 0; margin: 0 !important; line-height: 1; }
 .bismika-pf .bismika-pf-tag::before, .bismika-pf .bismika-pf-tag a::before { display: none !important; content: none !important; }
 .bismika-pf .bismika-pf-tag a { display: inline-block; border-radius: 0 var(--bm-r-card, 10px) 0 0; padding: 7px 12px !important; background: var(--bm-gold, #b08d3c) !important; color: #fff !important; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -424,8 +431,9 @@
 	line-height: 1.45;
 	color: var(--bm-text);
 }
-.bismika-follow__list strong a { color: inherit; text-decoration: underline; text-decoration-color: var(--bm-accent); text-underline-offset: .2em; }
-.bismika-follow__list strong a:hover { color: var(--bm-accent); }
+/* 3.0.227: no standing underline; the gold rule draws in on rollover. */
+.bismika-follow__list strong a { color: inherit; text-decoration: none; background: linear-gradient(var(--bm-gold, #b8913a), var(--bm-gold, #b8913a)) 0 100% / 0 2px no-repeat; padding-bottom: 2px; transition: background-size .35s ease, color .2s ease; }
+.bismika-follow__list strong a:is(:hover, :focus-visible) { color: var(--bm-accent); background-size: 100% 2px; }
 .bismika-follow__list strong {
 	display: block;
 	margin-bottom: 2px;
