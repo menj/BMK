@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.176
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 134 adds the article on khayr al-makirin, "the best of planners" (scheduled), with its photograph and FAQ. Clear any page cache.
+
 ## Upgrading to 3.0.175
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 133 adds the article on Jewish plurality and the Trinity (scheduled) with its photograph and FAQ. Clear any page cache.

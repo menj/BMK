@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.175
+Stable tag: 3.0.176
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.176 =
+A new article on khayr al-makirin, "the best of planners". Site Setup version 134.
 
 = 3.0.175 =
 A new article on Jewish plurality and the Trinity. Site Setup version 133.
@@ -697,6 +700,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.176 =
+* Added: "Is Allah the Best of Deceivers? Khayr al-Makirin in Qur'an 3:54 and 8:30" (`best-of-planners`, scheduled 10 March 2028): the two verses in context with Ibn Kathir (2:46, 4:43), the meaning of makr and the evil plot of 35:43, five readings (requital in kind after al-Tabari 1:313; the rescue of the prophet; Ibn Taymiyyah, Majmu' 3:14; the good plan; the mastery of 13:42, 14:46, 10:21), God and evil with Muslim no. 771 and al-Nawawi's five explanations (6:59) and the Qadariyyah (Majmu' 14:336), and the Old Testament (Isaiah 45:7, Amos 3:6, Exodus 4:21, Genesis 50:20, Job 5:13, Psalm 18:26, 1 Kings 22:22–23, Ezekiel 14:9, Jeremiah 20:7, 2 Thessalonians 2:11, 2 Samuel 24:1); seven-question FAQ block; featured photograph from Pexels.
 
 = 3.0.175 =
 * Added: "Which Jew Believed in the Trinity? Plurality in God Before Jesus" (`jewish-plurality-trinity`, scheduled 10 February 2028), answering the name-one challenge and the reply of "no Unitarian consensus": the named Jews who confess one God (Deuteronomy 6:4, Isaiah, Malachi, Mark 12:32, Philo, On the Decalogue 65, Josephus, Against Apion 2.190–193), the Angel of the LORD and the law of agency (Exodus 23:21; Mishnah Berakhot 5:5; Sanhedrin 38b), Genesis 18 with Rashi, Bava Metzia 86b and Qur'an 11:69–70, 51:31–32, the Holy Spirit of Psalm 51 and Isaiah 63 and the Targum of Isaiah 42:1, created Wisdom (Sirach 24:8–9, Proverbs 8:22) outside the Hebrew canon, Philo's Logos "neither uncreate as God", the two powers (Mishnah Sanhedrin 4:5; Hagigah 15a; Segal, Schäfer, Sommer), the Shekhinah (Avot 3:6) and the disciples of John (Acts 19:2); seven-question FAQ block; featured photograph from Pexels.
