@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.233] - 2026-12-04
+
+### Fixed
+- Greifenhagen on Ahad: the shortened name footnote, which 3.0.232 announced but did not carry.
+
 ## [3.0.232] - 2026-12-04
 
 ### Changed

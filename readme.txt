@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.232
+Stable tag: 3.0.233
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.233 =
+Greifenhagen on Ahad: the shortened name footnote, which 3.0.232 announced but did not carry.
 
 = 3.0.232 =
 Greifenhagen on Ahad: the footnote on the writer's name is cut to three sentences.
@@ -869,6 +872,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.233 =
+* Greifenhagen on Ahad: the shortened name footnote, which 3.0.232 announced but did not carry.
 = 3.0.232 =
 * Greifenhagen on Ahad: the footnote on the writer's name is cut to three sentences.
 = 3.0.231 =
