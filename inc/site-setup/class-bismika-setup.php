@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1859,7 +1859,6 @@ class Bismika_Setup {
 		}
 
 		/* Links to the old addresses in other articles and pages. */
-		$links = 0;
 		if ( $renamed ) {
 			$home = preg_quote( untrailingslashit( preg_replace( '~^https?:~', '', home_url() ) ), '~' );
 			$alt  = implode( '|', array_map( static function ( $s ) {
@@ -2191,6 +2190,67 @@ class Bismika_Setup {
 	 * sentence each note supports (inc/data/note-marks.json). The theme links
 	 * a plain "[n]" to its note. Once per mark. Journaled.
 	 */
+	/**
+	 * 3.0.200: the four honorifics for God in turn after "Allah" in the own
+	 * prose of the articles written by Mohd Elfie Nieshaem Juferi or the
+	 * Bismika Allahuma Team (inc/site-setup/god-honorifics.php), and hadith
+	 * references linked whole, like a Bible reference. Guest articles are
+	 * left as written (owner's rule). Content and notes; journaled; the
+	 * articles keep their "updated" dates.
+	 */
+	private static function god_honorifics() {
+		global $wpdb;
+		if ( ! function_exists( 'bismika_god_honorifics_content' ) ) {
+			return;
+		}
+		$own   = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status NOT IN ('trash','auto-draft','inherit')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$marks = 0;
+		$links = 0;
+		$posts = 0;
+		$lig   = '/[' . implode( '', bismika_god_ligatures() ) . ']/u';
+		foreach ( $ids as $id ) {
+			$id    = (int) $id;
+			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) ) ) );
+			if ( $names && array_diff( $names, $own ) ) {
+				continue;
+			}
+			$old = (string) get_post_field( 'post_content', $id, 'raw' );
+			$new = bismika_reference_links( bismika_god_honorifics_content( $old ) );
+			if ( $new !== $old ) {
+				$marks += max( 0, preg_match_all( $lig, $new ) - preg_match_all( $lig, $old ) );
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$posts++;
+			}
+			$notes = (string) get_post_meta( $id, 'footnotes', true );
+			if ( '' !== $notes && false !== strpos( $notes, 'shamela' ) ) {
+				$list = json_decode( $notes, true );
+				if ( is_array( $list ) ) {
+					$changed = false;
+					foreach ( $list as &$n ) {
+						if ( isset( $n['content'] ) && is_string( $n['content'] ) ) {
+							$w = bismika_reference_links( $n['content'] );
+							if ( $w !== $n['content'] ) {
+								$n['content'] = $w;
+								$changed      = true;
+							}
+						}
+					}
+					unset( $n );
+					if ( $changed ) {
+						self::$journal->record_meta( $id, 'footnotes' );
+						update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( $list, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+					}
+				}
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Articles', __( 'Honorifics for God', 'bismika' ), sprintf( '%1$d honorifics for God added in turn in %2$d articles by the site\'s own writers; references to hadith linked whole', $marks, $posts ) );
+		}
+	}
+
 	private static function note_marks() {
 		$file = BISMIKA_DIR . '/inc/data/note-marks.json';
 		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions

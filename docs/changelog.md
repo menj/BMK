@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.200] - Honorifics for God and whole reference links - 2026-12-04
+
+### Added
+- Step `god_honorifics` with `bismika_god_honorifics_content()` and `bismika_reference_links()` (`inc/site-setup/god-honorifics.php`); in `BISMIKA_SETUP_ADDED['144']`. Own writers only; journaled. Local test: 218 marks in 187 own articles, none in 217 guest articles, no "Messenger of Allah" followed by a God ligature, no number-only hadith link left.
+
+### Changed
+- December drafts: shamela links span the whole reference.
+
 ## [3.0.199] - Honorifics for God in the new drafts - 2026-12-04
 
 ### Changed

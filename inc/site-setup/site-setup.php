@@ -161,11 +161,12 @@ const BISMIKA_SETUP_ADDED = array(
 	'141' => array( 'article_fixes', 'salutations' ),
 	'142' => array( 'article_fixes', 'note_marks', 'salutations' ),
 	'143' => array( 'article_fixes', 'salutations' ),
-	'144' => array( 'series', 'series_faqs', 'articles', 'photos', 'faq_blocks', 'salutations' ),
+	'144' => array( 'series', 'series_faqs', 'articles', 'photos', 'faq_blocks', 'salutations', 'god_honorifics' ),
 );
 
 require __DIR__ . '/data.php';
 require __DIR__ . '/bible-esv.php';
+require __DIR__ . '/god-honorifics.php';
 require __DIR__ . '/class-bismika-journal.php';
 require __DIR__ . '/class-bismika-setup.php';
 require __DIR__ . '/class-bismika-seed.php';

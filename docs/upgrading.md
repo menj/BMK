@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.200
+
+Upload the theme and open the Dashboard. Site Setup 145 adds the honorifics for God to the site's own articles and links hadith references whole. "Undo" on the Site Setup page reverses it.
+
 ## Upgrading to 3.0.199
 
 Upload the theme and open the Dashboard; Site Setup 145 writes the drafts with their honorifics.

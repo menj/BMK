@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.199
+Stable tag: 3.0.200
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.200 =
+The site's own articles get the four honorifics for God in turn, and hadith references are linked whole. Site Setup version 145.
 
 = 3.0.199 =
 The four honorifics for God, in turn, in the new drafts. Site Setup version 145.
@@ -769,6 +772,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.200 =
+* Added: Site Setup step `god_honorifics` (inc/site-setup/god-honorifics.php). In articles by Mohd Elfie Nieshaem Juferi or the Bismika Allahuma Team, "Allah" in the article's own prose takes ﷾ ﷿ ﷻ ﵎ in turn, once a sentence; never in quotations, Arabic, headings, names and titles (ʿAbd Allah, Shah Wali Allah, Sirat Rasul Allah), the word itself ("the word Allah"), "Allah's", the shahada, or "Messenger of Allah ﷺ". Guest articles are left as written.
+* Changed: hadith references are linked whole, like a Bible reference ("al-Bukhari, no. 2542" as one link), in the drafts and, through the same step, in the published articles and their notes.
 
 = 3.0.199 =
 * Changed: the drafts not yet on the site carry the four honorifics for God in turn (﷾ ﷿ ﷻ ﵎) after "Allah" in the article's own prose, once a sentence; none inside quotations, in Arabic, in names such as ʿAbd Allah, or in "Messenger of Allah ﷺ". "Before you convert" loses its bracketed ligatures.
