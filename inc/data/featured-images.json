@@ -3034,5 +3034,17 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 37012314
+	},
+	"armenian-genocide-islam": {
+		"file": "images/history/aleppo-citadel-armenian-genocide.webp",
+		"title": "Ruins of the Aleppo Citadel",
+		"alt": "Stone walls of the Aleppo Citadel with yellow wildflowers",
+		"credit": "Photo by khaled damlakhi on Pexels",
+		"creator": "khaled damlakhi",
+		"source": "https://www.pexels.com/photo/ancient-aleppo-citadel-ruins-in-syria-34642759/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 34642759
 	}
 }

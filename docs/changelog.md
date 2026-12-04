@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.215] - 2026-12-04
+
+### Added
+- New draft, The Armenian Genocide and Islam: Apostate Prophet's Charge (armenian-genocide-islam, 2,712 words, 23 notes, 7 FAQ questions), scheduled for 5 February 2027, with its featured image (Aleppo Citadel, Pexels 34642759).
+
 ## [3.0.214] - 2026-12-04
 
 ### Fixed
