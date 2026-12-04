@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.191
+
+As 3.0.187: upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache. Review and publish the draft `islamic-dilemma`.
+
 ## Upgrading to 3.0.190
 
 As 3.0.187: upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache.

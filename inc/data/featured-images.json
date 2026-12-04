@@ -2986,5 +2986,17 @@
 		"width": 1280,
 		"height": 858,
 		"photo_id": 1578750
+	},
+	"islamic-dilemma": {
+		"file": "images/quran/islamic-dilemma-photo.webp",
+		"title": "Old handwritten documents and antique books",
+		"alt": "Old handwritten documents and antique books",
+		"credit": "Photo by Donatello Trisolino on Pexels",
+		"creator": "Donatello Trisolino",
+		"source": "https://www.pexels.com/photo/close-up-photo-of-calligraphy-print-on-paper-2355408/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 2355408
 	}
 }

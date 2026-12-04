@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.191] - Islamic dilemma; Apostate Prophet income - 2026-12-04
+
+### Added
+- Draft `islamic-dilemma` (Qur'an 5:48, 2:79, 3:78, 5:13-14; Bukhari 2685, 7363, 4485; Matthew 5:18, Mark 7:19, Hebrews 8:13).
+
+### Changed
+- Apostate Prophet preamble: his income, in his own words; notes 1-29. Still Site Setup 145.
+
 ## [3.0.190] - Apostate Prophet: his account of the divorce - 2026-12-04
 
 ### Changed
