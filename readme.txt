@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.221
+Stable tag: 3.0.222
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.222 =
+The Jewish plurality article (jewish-plurality-trinity) is revised to the writing standards: two remaining reframes rewritten as plain statements, in the draft and, through article_fixes, on the site.
 
 = 3.0.221 =
 Writing: the owner's three writing skills are given in full in docs/writing-standards.md. Every article by the site's own writers in inc/data/articles is revised to them: "not X; it is Y" reframes are rewritten as plain statements (69 replacements on 25 articles, applied to the live posts by the article_fixes step). Guest articles and quotations are unchanged. Greifenhagen on Ahad cites "Scripture Wars" with year and pages (2011): 23-65.
@@ -836,6 +839,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.222 =
+* The Jewish plurality article (jewish-plurality-trinity) is revised to the writing standards: two remaining reframes rewritten as plain statements, in the draft and, through article_fixes, on the site.
 = 3.0.221 =
 * Writing: the owner's three writing skills are given in full in docs/writing-standards.md. Every article by the site's own writers in inc/data/articles is revised to them: "not X; it is Y" reframes are rewritten as plain statements (69 replacements on 25 articles, applied to the live posts by the article_fixes step). Guest articles and quotations are unchanged. Greifenhagen on Ahad cites "Scripture Wars" with year and pages (2011): 23-65.
 = 3.0.220 =

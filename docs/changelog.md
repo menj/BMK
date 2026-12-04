@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.222] - 2026-12-04
+
+### Changed
+- The Jewish plurality article (jewish-plurality-trinity) is revised to the writing standards: two remaining reframes rewritten as plain statements, in the draft and, through article_fixes, on the site.
+
 ## [3.0.221] - 2026-12-04
 
 ### Changed

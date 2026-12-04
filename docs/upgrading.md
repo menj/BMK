@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.222
+
+No action beyond Site Setup.
+
 ## 3.0.221
 
 Update the theme and run Site Setup: the article_fixes step rewrites the reframed sentences in the live articles. Nothing else changes.
