@@ -2820,6 +2820,12 @@ class Bismika_Setup {
 				if ( false !== $old ) {
 					$own = strpos( $content, '<!-- wp:heading', $old );
 					$end = false !== $own ? strpos( $content, '<!-- wp:heading', $own + 10 ) : false;
+					/* 3.0.184: a section with sub-headings is cut up to the heading that holds 'supersedes_until'. */
+					if ( ! empty( $ins['supersedes_until'] ) ) {
+						$u   = strpos( $content, (string) $ins['supersedes_until'], $old );
+						$end = false !== $u ? strrpos( substr( $content, 0, $u ), '<!-- wp:heading' ) : false;
+						$end = ( false !== $end && $end > $old ) ? $end : false;
+					}
 					if ( false !== $end ) {
 						$content   = substr( $content, 0, $old ) . substr( $content, $end );
 						$changed[] = 'section replaced';
@@ -2849,6 +2855,11 @@ class Bismika_Setup {
 					if ( null === $notes ) {
 						$notes = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
 						$notes = is_array( $notes ) ? $notes : array();
+					}
+					/* 3.0.184: the notes of a superseded version go with it. */
+					if ( ! empty( $ins['drop_notes'] ) ) {
+						$drop  = array_map( 'strval', (array) $ins['drop_notes'] );
+						$notes = array_values( array_filter( $notes, static function ( $n ) use ( $drop ) { return ! in_array( (string) ( $n['id'] ?? '' ), $drop, true ); } ) );
 					}
 					foreach ( (array) ( $ins['notes'] ?? array() ) as $n ) {
 						if ( in_array( (string) $n['id'], array_column( $notes, 'id' ), true ) ) {

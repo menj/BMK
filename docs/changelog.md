@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.184] - al-Zuṭṭ: Ibrahim's video answered - 2026-12-04
+
+### Changed
+- The al-Zuṭṭ section cites Ibrahim's video by timestamp and answers its further claims (stereotype, "wounded" variant, Paradise hadith, al-Qurṭubī, chatbot). 1,582 words, 14 notes.
+
+### Added
+- `article_fixes` inserts: `supersedes_until` and `drop_notes`.
+- Site Setup 142: `article_fixes`, `salutations`.
+
 ## [3.0.183] - al-Zuṭṭ: the polemic on its own terms - 2026-12-04
 
 ### Added

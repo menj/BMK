@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.183
+Stable tag: 3.0.184
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.184 =
+The al-Zuṭṭ section now cites Raymond Ibrahim's video by timestamp and answers its further claims. Site Setup version 142.
 
 = 3.0.183 =
 The al-Zuṭṭ article gains a section examining the polemic on its own terms. Site Setup version 141.
@@ -721,6 +724,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.184 =
+* Changed: "The polemic on its own terms" in the al-Zuṭṭ article cites Raymond Ibrahim's video (29 April 2025, nofollow) by timestamp, and gains "What the report does not say": the later stereotype of al-Zuṭṭ laid over a narrator who saw no nakedness, the "wounded me" variant, the join to the Paradise hadith and to al-Qurṭubī by one phrase, and the chatbot cited as a source. 1,582 words, 14 notes; it replaces the 3.0.183 version in place.
+* Added: an `article_fixes` insert may set `supersedes_until` (cut a superseded section with sub-headings up to a given heading) and `drop_notes` (remove the superseded version's notes).
 
 = 3.0.183 =
 * Added: "Did al-Zuṭṭ Ride Muhammad?" gains "The polemic on its own terms" (before the Conclusion, 1,212 words, 9 notes): the simile <em>ka-annahum al-Zuṭṭ</em>; the supernatural frame taken in part, and the narrator's own words on his fear and on seeing no nakedness; the argument from embarrassment turned (sound, it ends with angels; weak, it proves nothing), with Muslim no. 450 on Ibn Masʿūd and the Night of the Jinn; the look-alike address Raymond Ibrahim gave as his source; and the standard applied to 2 Samuel 1:26 and Mark 5:12–13.
