@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.182
+Stable tag: 3.0.183
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.183 =
+The al-Zuṭṭ article gains a section examining the polemic on its own terms. Site Setup version 141.
 
 = 3.0.182 =
 The missionary belligerence draft cites no Wikipedia and records the police and mayoral account of the 2010 Dearborn arrests. Site Setup version 140.
@@ -718,6 +721,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.183 =
+* Added: "Did al-Zuṭṭ Ride Muhammad?" gains "The polemic on its own terms" (before the Conclusion, 1,212 words, 9 notes): the simile <em>ka-annahum al-Zuṭṭ</em>; the supernatural frame taken in part, and the narrator's own words on his fear and on seeing no nakedness; the argument from embarrassment turned (sound, it ends with angels; weak, it proves nothing), with Muslim no. 450 on Ibn Masʿūd and the Night of the Jinn; the look-alike address Raymond Ibrahim gave as his source; and the standard applied to 2 Samuel 1:26 and Mark 5:12–13.
+* Fixed: the al-Tirmidhi 2861 note in that article carries its grading (the earlier entry missed its curly apostrophe).
 
 = 3.0.182 =
 * Changed: "Missionary Belligerence" cites the original reporting in place of Wikipedia (Christianity Today, Baptist Press, Apologetics315, ABC, Hope not Hate, Atheist Alliance International, The Wall Street Journal, The Washington Post), and gives the 2010 arrests as the police and the mayor described them (The Arab American News, 16 July 2010): complaints including a Christian volunteer's, "aggressively engaging passers-by", "a history of confrontation"; the 2013 apology's own statement that the arrests rested on information from attendees, workers and volunteers is in the note. 3,452 words, 25 notes.

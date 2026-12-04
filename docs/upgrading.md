@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.183
+
+Upload the theme and open the Dashboard so Site Setup 141 runs; clear the cache.
+
 ## Upgrading to 3.0.182
 
 Upload the theme and open the Dashboard so Site Setup 140 runs; clear the cache.

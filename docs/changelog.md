@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.183] - al-Zuṭṭ: the polemic on its own terms - 2026-12-04
+
+### Added
+- A section in the al-Zuṭṭ article (`article_fixes` insert `bm:zutt-own-terms`): simile, selective supernatural frame, the argument from embarrassment with Muslim no. 450, the look-alike source, and the biblical standard. 1,212 words, 9 notes.
+
+### Fixed
+- Grading on the al-Tirmidhi 2861 note in that article.
+- Site Setup 141: `article_fixes`, `hadith_grades`, `source_names`, `salutations`.
+
 ## [3.0.182] - Missionary belligerence: sources and Dearborn record - 2026-12-04
 
 ### Changed
