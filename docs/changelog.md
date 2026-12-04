@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.218] - 2026-12-04
+
+### Added
+- New draft answering F. V. Greifenhagen's "Scripture Wars" on aḥad in Qur'an 112:1 (greifenhagen-ahad, 19 March 2027), with notes, a 7-question FAQ block and its own featured image: his own note 56, Rubin, the principle that the Qur'an explains itself, a count of all 74 uses of aḥad from the Quranic Arabic Corpus, and the classical lexicons and Ibn Kathir, each linked to its entry. The original Ahad article gains a short note linking to it.
+
 ## [3.0.217] - 2026-12-04
 
 ### Added
