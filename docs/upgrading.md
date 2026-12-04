@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.228
+
+No action. Clear the page cache.
+
 ## 3.0.227
 
 No action. Clear the page cache so the home page picks up the new styles.
