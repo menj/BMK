@@ -91,6 +91,26 @@ function bismika_faq_edit( $content, array $edit, $slug ) {
 	$qs     = array_values( array_filter( $qs, static function ( $q ) use ( $remove ) {
 		return ! in_array( (string) $q['title'], $remove, true );
 	} ) );
+	/* 3.0.171: questions rewritten (Socratic form), with an optional change to the answer: { q, title, from, to, content }. */
+	foreach ( (array) ( $edit['retitle'] ?? array() ) as $r ) {
+		if ( in_array( (string) $r['title'], array_map( static function ( $q ) {
+			return (string) $q['title'];
+		}, $qs ), true ) ) {
+			continue;
+		}
+		foreach ( $qs as $k => $q ) {
+			if ( false === strpos( (string) $q['title'], (string) $r['q'] ) ) {
+				continue;
+			}
+			$qs[ $k ]['title'] = (string) $r['title'];
+			if ( isset( $r['content'] ) ) {
+				$qs[ $k ]['content'] = (string) $r['content'];
+			} elseif ( isset( $r['from'], $r['to'] ) ) {
+				$qs[ $k ]['content'] = str_replace( (array) $r['from'], (array) $r['to'], (string) $q['content'] );
+			}
+			break;
+		}
+	}
 	$titles = array_map( static function ( $q ) {
 		return (string) $q['title'];
 	}, $qs );
