@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.237] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad: the name footnote reads "This author's given name is Mohd Elfie Nieshaem".
+
 ## [3.0.236] - 2026-12-04
 
 ### Changed
