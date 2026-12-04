@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.210] - 2026-12-04
+
+### Changed
+- The al Faruqi article is retitled "Ismail al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism" (SEO title "Ismail al Faruqi on Christian Ethics"); that exact form of the name is kept as written.
+
 ## [3.0.209] - 2026-12-04
 
 ### Fixed

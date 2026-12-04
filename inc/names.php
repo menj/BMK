@@ -45,7 +45,8 @@ function bismika_faruqi_text( $text ) {
 	/* Full name: Isma'il, Raji or Ragi or R., optional A., al-Faruqi. */
 	$text = preg_replace( '/\bIsm[aā]' . $apos . '[iī]l\s+(?:R[aā][jg][iī]|R\.?)\s+(?:A\.?\s+)?' . $fam . '\b/u', BISMIKA_FARUQI, $text );
 	/* Given name and family name only. */
-	$text = preg_replace( '/\bIsm[aā]' . $apos . '[iī]l\s+' . $fam . '\b/u', BISMIKA_FARUQI, $text );
+	/* "Ismail al Faruqi", as the owner writes it in a title, is kept (2026-12-04). */
+	$text = preg_replace( '/\b(?!Ismail al Faruqi\b)Ism[aā]' . $apos . '[iī]l\s+' . $fam . '\b/u', BISMIKA_FARUQI, $text );
 
 	/* "al-Faruqi" or "Al Faruqi" on its own: "al Faruqi", always lower case (owner's rule, 2026-12-04). */
 	return preg_replace( '/\b[Aa]l[\-\x{2010}\x{2011} ](F[aā]r[uū]q[iī])\b/u', 'al $1', $text );

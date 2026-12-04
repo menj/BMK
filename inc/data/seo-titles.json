@@ -810,9 +810,10 @@
 		"al-faruqi-christian-ethics": {
 			"from": [
 				"al Faruqi on Christian Ethics: Jesus vs Original Sin %sep% %sitename%",
-				"Al Faruqi on Christian Ethics %sep% %sitename%"
+				"Al Faruqi on Christian Ethics %sep% %sitename%",
+				"al Faruqi on Christian Ethics %sep% %sitename%"
 			],
-			"to": "al Faruqi on Christian Ethics %sep% %sitename%"
+			"to": "Ismail al Faruqi on Christian Ethics %sep% %sitename%"
 		},
 		"mariyah-al-qibtiyyah": {
 			"from": [

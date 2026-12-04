@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.209
+Stable tag: 3.0.210
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.210 =
+The al Faruqi article is retitled "Ismail al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism" (SEO title "Ismail al Faruqi on Christian Ethics"); that exact form of the name is kept as written.
 
 = 3.0.209 =
 "al Faruqi" is always lower case, at the start of a sentence and in titles too (owner's rule); the al Faruqi article's title and SEO title are corrected.
@@ -799,6 +802,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.210 =
+* The al Faruqi article is retitled "Ismail al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism" (SEO title "Ismail al Faruqi on Christian Ethics"); that exact form of the name is kept as written.
 
 = 3.0.209 =
 * "al Faruqi" is always lower case, at the start of a sentence and in titles too (owner's rule); the al Faruqi article's title and SEO title are corrected.

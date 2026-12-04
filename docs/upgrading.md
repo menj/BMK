@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.210
+
+Run Site Setup: `retitles` and `seo_titles` store the new title.
+
 ## 3.0.209
 
 Run Site Setup: the `retitles` and `seo_titles` steps store the lower-case title.
