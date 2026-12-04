@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.249
+
+Run Site Setup (version 147).
+
 ## 3.0.248
 
 Run Site Setup (version 147); the writers step renames the byline.
