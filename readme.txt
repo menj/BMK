@@ -688,6 +688,7 @@ See docs/changelog.md for the full version history.
 
 = 3.0.171 =
 * Changed: every FAQ block holds 6 to 8 questions (owner's rule). inc/data/faq-edits.json adds questions drawn from each article's own sourced text (cousin-marriage, muhammad-cross-dressing, rahim-and-samad: 7 each) and takes "Did Muhammad die suddenly?" from death-of-muhammad (9 to 8, already answered in its first question). Applied by `faq_blocks` through `bismika_faq_edit()`.
+* Added: internal links in FAQ answers where most relevant (22 across six FAQ blocks), and the five unlinked Bible references in FAQ answers linked to their verses.
 = 3.0.170 =
 * Added: "The Young Marriage of Aisha" gains two sections before its conclusions: "The best example and the custom of his time" (Qur'an 33:21, 68:4, 81:8–9, 4:3, 4:7) and "Fāṭimah and 'she is young'" (al-Nasa'i 3221, al-Albani sahih, read by al-Nasa'i's own chapter heading on matching ages). Site Setup step `article_fixes`.
 * Fixed: three articles (cousin-marriage, muhammad-cross-dressing, rahim-and-samad) had their FAQ as plain paragraphs, so they showed without the accordion and gave Rank Math no FAQ schema. Site Setup step `faq_blocks` (inc/site-setup/faq-blocks.php) turns a plain FAQ section (bold question, answer) into Rank Math's FAQ block, same words. Guest articles are left as written.

@@ -63,6 +63,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 
 - **Every FAQ section is Rank Math's FAQ block** (`rank-math/faq-block`), which the theme shows as the accordion. Never write one as plain paragraphs; `bismika_faq_to_block()` in `inc/site-setup/faq-blocks.php` converts that form.
 - **Each FAQ block has 6 to 8 questions** (owner's rule, set 2026-12-04). No fewer than six and no more than eight; every answer is sourced like the article.
+- **FAQ answers carry internal links** where most relevant: one link per answer at most, on natural words, to the site's own article on that subject; Bible references in answers are linked like any other (`links` in `inc/data/faq-edits.json`).
 
 ## Images (owner's fixed rule, set 2026-11-27)
 

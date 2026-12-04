@@ -106,6 +106,22 @@ function bismika_faq_edit( $content, array $edit, $slug ) {
 			'visible' => true,
 		);
 	}
+	/* 3.0.171: internal links (and verse links) inside answers, once each: { q: part of the question, find, href }. */
+	foreach ( (array) ( $edit['links'] ?? array() ) as $l ) {
+		foreach ( $qs as $k => $q ) {
+			if ( false === strpos( (string) $q['title'], (string) $l['q'] ) ) {
+				continue;
+			}
+			$c = (string) $q['content'];
+			if ( false !== strpos( $c, 'href="' . $l['href'] . '"' ) ) {
+				continue;
+			}
+			$at = strpos( $c, (string) $l['find'] );
+			if ( false !== $at && strrpos( substr( $c, 0, $at ), '<a ' ) <= (int) strrpos( substr( $c, 0, $at ), '</a>' ) ) {
+				$qs[ $k ]['content'] = substr( $c, 0, $at ) . '<a href="' . esc_attr( $l['href'] ) . '">' . $l['find'] . '</a>' . substr( $c, $at + strlen( $l['find'] ) );
+			}
+		}
+	}
 	if ( $qs === $attrs['questions'] ) {
 		return $content;
 	}

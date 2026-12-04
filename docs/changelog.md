@@ -15,6 +15,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   `inc/site-setup/faq-blocks.php`, applied by `faq_blocks`. Three blocks
   raised to seven questions from their articles' own sourced text; the
   death-of-muhammad block cut from nine to eight.
+- FAQ answers carry internal links where most relevant (`links` in
+  `faq-edits.json`: a phrase in a named answer, linked once), and their
+  Bible references are linked to the verse.
 
 ## [3.0.170] - The FAQ accordion everywhere - 2026-12-04
 
