@@ -315,9 +315,15 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "93"; `BISMIKA_SETUP_ADDED` lists the steps a
-site at an older version runs alone), behind a ten-minute lock. Options:
+Runs once per `BISMIKA_SETUP_VERSION` (now "145"; `BISMIKA_SETUP_ADDED`
+lists the steps a site at an older version runs alone), for a user with
+`manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
+inside the admin request: while a version is pending, `inc/site-setup/progress.php`
+replaces the administrator's admin page (never a POST) with a progress screen
+(`assets/css/site-setup-progress.css`, `assets/js/site-setup-progress.js`)
+that starts the run over admin-ajax (`bismika_setup_run`), polls
+`bismika_setup_status` and then links to the report. "Run again" clears the
+state and hands over to the same screen. Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
 `bismika_setup_image_failed`, `bismika_setup_seen`, and the once-only lists
