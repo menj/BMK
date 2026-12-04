@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.186
+Stable tag: 3.0.187
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.187 =
+An "Apostate Prophet" index, and two draft replies to him: the gharqad hadith and apostasy. Site Setup version 145.
 
 = 3.0.186 =
 The al-Zuṭṭ section links the Wood and Ibrahim videos it answers, nofollow. Site Setup version 144.
@@ -730,6 +733,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.187 =
+* Added: the index "Apostate Prophet" (responses/apostate-prophet) with its preamble and a seven-question FAQ; replies to Ridvan Aydemir are gathered there.
+* Added: two drafts, "The Gharqad Hadith: Apostate Prophet and the Stones and Trees" (gharqad-hadith; 3,201 words, 20 notes) and "Apostasy in Islam: Apostate Prophet and the Law of Ridda" (apostasy-in-islam; 3,401 words, 15 notes), each with a Rank Math FAQ block and a featured image.
 
 = 3.0.186 =
 * Changed: the al-Zuṭṭ section's notes link "What Did They Do To Muhammad? (LIVE with Raymond Ibrahim)" (also published by Raymond Ibrahim as "Did Men Ride Muhammad, or Did Jinn Ride and POSSESS Him?") and "Can Muslims Explain the Weirdest Story About Muhammad Ever?", rel="nofollow noopener"; the section replaces any earlier version in place.

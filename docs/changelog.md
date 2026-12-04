@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.187] - Apostate Prophet index; gharqad and apostasy - 2026-12-04
+
+### Added
+- Index "Apostate Prophet" (`apostate-prophet` in `$critics`; a fourth element sets a title other than "Replies to …"), preamble `inc/data/series-preambles/apostate-prophet.html`, seven-question FAQ in `series-faqs.json`.
+- Drafts `gharqad-hadith` (Bukhari 2926; Muslim 2922, 2937, 2944; Qur'an 60:8, 5:5) and `apostasy-in-islam` (Bukhari 6922, 6878, 7211, 2731, 1399; Muslim 1676, 1784; Deuteronomy 13, 17), with FAQ blocks and featured images (Pexels 7527845, 1578750).
+- Site Setup 145: `series`, `series_faqs`, `articles`, `photos`, `faq_blocks`, `salutations`.
+
 ## [3.0.186] - al-Zuṭṭ: video links - 2026-12-04
 
 ### Changed

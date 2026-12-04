@@ -2962,5 +2962,29 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 17619961
+	},
+	"gharqad-hadith": {
+		"file": "images/hadith/gharqad-hadith-photo.webp",
+		"title": "A leafless desert shrub with tangled branches",
+		"alt": "A leafless desert shrub with tangled branches",
+		"credit": "Photo by Kindel Media on Pexels",
+		"creator": "Kindel Media",
+		"source": "https://www.pexels.com/photo/close-up-photo-of-a-leafless-plant-7527845/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 721,
+		"photo_id": 7527845
+	},
+	"apostasy-in-islam": {
+		"file": "images/islam/apostasy-in-islam-photo.webp",
+		"title": "A forked trail between fir trees",
+		"alt": "A forked trail between fir trees",
+		"credit": "Photo by James Wheeler on Pexels",
+		"creator": "James Wheeler",
+		"source": "https://www.pexels.com/photo/photo-of-pathway-surrounded-by-fir-trees-1578750/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 858,
+		"photo_id": 1578750
 	}
 }

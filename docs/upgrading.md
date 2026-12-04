@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.187
+
+Upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache. Review and publish the drafts `gharqad-hadith` and `apostasy-in-islam`; the index links to them once they are live.
+
 ## Upgrading to 3.0.186
 
 Upload the theme and open the Dashboard so Site Setup 144 runs; clear the cache.
