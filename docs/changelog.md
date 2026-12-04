@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.234] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad: the name footnote rewritten in the writer's own voice.
+
 ## [3.0.233] - 2026-12-04
 
 ### Fixed
