@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.249]
+
+- The editor's note on The Case of Jerusalem no longer names or links Israeli Watch.
+
 ## [3.0.248]
 
 - Majid Fakhry, The Reviewer, Aragorn of Arathorn and the writer formerly shown as Israeli Watch are Muslim writers and take the honorifics for God; the Jimmy Carter article's writer is now Ibn Juferi al Amriki.
