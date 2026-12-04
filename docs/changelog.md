@@ -16,6 +16,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   `faq_blocks` and `inc/site-setup/faq-blocks.php`. Three articles on the
   live site had them (all 386 posts checked). Guest articles are skipped.
 
+### Added
+
+- `inc/data/article-fixes.json`: two sections in "The Young Marriage of
+  Aisha", before its conclusions, answering "he only followed the norms of
+  his time" and "he refused Fatimah as too young" (al-Nasa'i 3221, al-Albani
+  *sahih*; al-Nasa'i's chapter "a woman marrying a man like her in age").
+
 ## [3.0.169] - The Qur'an that intercedes - 2026-12-03
 
 ### Added

@@ -145,7 +145,7 @@ const BISMIKA_SETUP_ADDED = array(
 	'125' => array( 'link_wording', 'note_dupes', 'salutations' ),
 	'126' => array( 'long_paragraphs' ),
 	'127' => array( 'articles', 'photos', 'link_wording', 'long_paragraphs', 'revisions', 'hadith_grades', 'salutations' ),
-	'128' => array( 'faq_blocks' ),
+	'128' => array( 'faq_blocks', 'article_fixes', 'salutations' ),
 );
 
 require __DIR__ . '/data.php';
