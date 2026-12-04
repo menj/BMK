@@ -42,7 +42,7 @@ $row .= '</div><!-- /wp:group --></article><!-- /wp:group -->';
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-oped","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-oped">
-<?php echo bismika_p_head( '', bismika_section_title( 'opinions' ), bismika_opt( 'bismika_desc_opinions' ), __( 'All opinions', 'bismika' ), $url ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo bismika_p_head( array( '01', __( 'The debate today', 'bismika' ) ), bismika_section_title( 'opinions' ), bismika_opt( 'bismika_desc_opinions' ), __( 'All opinions', 'bismika' ), $url ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-oped__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-oped__grid">
 <?php

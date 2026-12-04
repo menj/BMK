@@ -8,6 +8,154 @@ version changes.
 
 ---
 
+## 3.0.212
+
+Run Site Setup (`article_fixes`).
+
+## 3.0.211
+
+Run Site Setup: `article_fixes` rewords the al Faruqi article.
+
+## 3.0.210
+
+Run Site Setup: `retitles` and `seo_titles` store the new title.
+
+## 3.0.209
+
+Run Site Setup: the `retitles` and `seo_titles` steps store the lower-case title.
+
+## 3.0.208
+
+No action.
+
+## 3.0.207
+
+No action.
+
+## 3.0.206
+
+No action.
+
+## 3.0.205
+
+No action.
+
+## 3.0.204
+
+No action.
+
+## 3.0.203
+
+No action. If the homepage template was saved in the Site Editor, reset it so the new Polemics pattern shows.
+
+## 3.0.202
+
+Run Site Setup: the `schedule` step dates the eight December drafts. The Polemics count setting keeps any value already saved; set it to 5 for the new look.
+
+## 3.0.201
+
+Run Site Setup; the `god_honorifics` step relinks references whole. No other action.
+
+## Upgrading to 3.0.200
+
+Upload the theme and open the Dashboard. Site Setup 145 adds the honorifics for God to the site's own articles and links hadith references whole. "Undo" on the Site Setup page reverses it.
+
+## Upgrading to 3.0.199
+
+Upload the theme and open the Dashboard; Site Setup 145 writes the drafts with their honorifics.
+
+## Upgrading to 3.0.198
+
+Upload the theme and open the Dashboard; Site Setup 145 writes the revised Charlie Kirk draft.
+
+## Upgrading to 3.0.197
+
+Upload the theme and open the Dashboard; Site Setup 145 writes the revised Charlie Kirk draft.
+
+## Upgrading to 3.0.196
+
+Upload the theme and open the Dashboard; Site Setup 145 adds the draft "Charlie Kirk on Islam". Review and publish it from Posts.
+
+## Upgrading to 3.0.195
+
+Upload the theme and open the Dashboard; Site Setup 145 adds the draft "The Crusades and Conquest". Review and publish it from Posts.
+
+## Upgrading to 3.0.194
+
+Upload the theme and open the Dashboard; Site Setup 145 adds the draft "Captives and Slavery". Review and publish it from Posts.
+
+## Upgrading to 3.0.193
+
+Upload the theme and open the Dashboard. The update screen shows while Site Setup 145 runs. If the connection is slow or drops, the update still finishes on the server; reopen the Dashboard to see the result. "Finish in the background" lets you work meanwhile.
+
+## Upgrading to 3.0.192
+
+Upload the theme and open the Dashboard. A screen titled "Updating Bismika Allahuma" shows while Site Setup 145 runs; keep it open until it says "Update complete", then clear the cache.
+
+## Upgrading to 3.0.191
+
+As 3.0.187: upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache. Review and publish the draft `islamic-dilemma`.
+
+## Upgrading to 3.0.190
+
+As 3.0.187: upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache.
+
+## Upgrading to 3.0.189
+
+As 3.0.187: upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache.
+
+## Upgrading to 3.0.188
+
+As 3.0.187: upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache.
+
+## Upgrading to 3.0.187
+
+Upload the theme and open the Dashboard so Site Setup 145 runs; clear the cache. Review and publish the drafts `gharqad-hadith` and `apostasy-in-islam`; the index links to them once they are live.
+
+## Upgrading to 3.0.186
+
+Upload the theme and open the Dashboard so Site Setup 144 runs; clear the cache.
+
+## Upgrading to 3.0.185
+
+Upload the theme and open the Dashboard so Site Setup 143 runs; clear the cache.
+
+## Upgrading to 3.0.184
+
+Upload the theme and open the Dashboard so Site Setup 142 runs; clear the cache.
+
+## Upgrading to 3.0.183
+
+Upload the theme and open the Dashboard so Site Setup 141 runs; clear the cache.
+
+## Upgrading to 3.0.182
+
+Upload the theme and open the Dashboard so Site Setup 140 runs; clear the cache.
+
+## Upgrading to 3.0.181
+
+Upload the theme and open the Dashboard so Site Setup 139 runs; clear the cache.
+
+## Upgrading to 3.0.180
+
+Upload the theme and open the Dashboard so Site Setup 138 runs. The draft at /missionary-belligerence/ takes the revised text; review it and publish when ready. Clear the cache.
+
+## Upgrading to 3.0.179
+
+Upload as before (folder named `BMK`); the theme is larger again, since `media/` is back. Open the Dashboard as an administrator: Site Setup version 137 moves Wood Chopped Down to `/wood-chopped-down/` if it has not moved, adds the draft "Missionary Belligerence" at `/missionary-belligerence/` with its photograph, and installs the photographs missing since 3.0.173. The old address keeps its 301 to Wood Chopped Down until the draft is published. Clear any page cache.
+
+## Upgrading to 3.0.178
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 136 runs `slugs` and `redirects` (Wood Chopped Down moves to `/wood-chopped-down/`) and `series_faqs` (the FAQ blocks on the Sam Shamoun and David Wood indexes). Clear any page cache.
+
+## Upgrading to 3.0.177
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 135 runs the steps of 134 (the best-of-planners article) and then `faq_blocks` and `notes_repair`, which turn the remaining plain FAQ sections into Rank Math FAQ blocks and restore the missing notes. Clear any page cache.
+
+## Upgrading to 3.0.176
+
+Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 134 adds the article on khayr al-makirin, "the best of planners" (scheduled), with its photograph and FAQ. Clear any page cache.
+
 ## Upgrading to 3.0.175
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 133 adds the article on Jewish plurality and the Trinity (scheduled) with its photograph and FAQ. Clear any page cache.

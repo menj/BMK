@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '133';
+const BISMIKA_SETUP_VERSION = '145';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -150,10 +150,23 @@ const BISMIKA_SETUP_ADDED = array(
 	'130' => array( 'salutations' ),
 	'131' => array( 'articles', 'photos', 'faq_blocks', 'alts', 'salutations' ),
 	'132' => array( 'articles', 'photos', 'faq_blocks', 'salutations' ),
+	'133' => array( 'articles', 'photos', 'faq_blocks', 'salutations' ),
+	'134' => array( 'faq_blocks', 'notes_repair', 'salutations' ),
+	'135' => array( 'slugs', 'redirects', 'series_faqs', 'salutations' ),
+	'136' => array( 'slugs', 'articles', 'photos', 'faq_blocks', 'redirects', 'salutations' ),
+	'137' => array( 'articles', 'faq_blocks', 'salutations' ),
+	'138' => array( 'articles', 'stream_source', 'salutations' ),
+	'139' => array( 'articles', 'salutations' ),
+	'140' => array( 'article_fixes', 'hadith_grades', 'source_names', 'salutations' ),
+	'141' => array( 'article_fixes', 'salutations' ),
+	'142' => array( 'article_fixes', 'note_marks', 'salutations' ),
+	'143' => array( 'article_fixes', 'salutations' ),
+	'144' => array( 'series', 'series_faqs', 'articles', 'photos', 'faq_blocks', 'salutations', 'god_honorifics', 'schedule', 'retitles', 'seo_titles', 'article_fixes' ),
 );
 
 require __DIR__ . '/data.php';
 require __DIR__ . '/bible-esv.php';
+require __DIR__ . '/god-honorifics.php';
 require __DIR__ . '/class-bismika-journal.php';
 require __DIR__ . '/class-bismika-setup.php';
 require __DIR__ . '/class-bismika-seed.php';
@@ -164,30 +177,47 @@ add_filter( 'cron_schedules', function ( $schedules ) {
 } );
 add_action( 'bismika_setup_images', array( 'Bismika_Setup', 'import_images' ) );
 
-/** Run the setup if it has not run for this version. */
-add_action( 'admin_init', 'bismika_setup_maybe_run', 20 );
+/**
+ * Run the setup if it has not run for this version.
+ *
+ * 3.0.192: the steps no longer run inside the Dashboard request, which left
+ * the screen blank until they finished. A pending setup shows a progress
+ * screen instead (inc/site-setup/progress.php), which starts the run over
+ * admin-ajax and reports when it is done.
+ */
+function bismika_setup_pending() {
+	$state = get_option( 'bismika_setup_state', '' );
+	return BISMIKA_SETUP_VERSION !== $state && 'undone' !== $state;
+}
+
+function bismika_setup_running() {
+	$lock = (int) get_option( 'bismika_setup_lock', 0 );
+	return $lock && time() - $lock < 10 * MINUTE_IN_SECONDS;
+}
+
+/** The run itself: called by the progress screen's request, by "Run again" and by WP-CLI. */
 function bismika_setup_maybe_run() {
-	if ( wp_doing_ajax() || wp_doing_cron() || ! current_user_can( 'manage_options' ) ) {
-		return;
+	if ( ! current_user_can( 'manage_options' ) && ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return false;
+	}
+	if ( ! bismika_setup_pending() || bismika_setup_running() ) {
+		return false;
 	}
 	$state = get_option( 'bismika_setup_state', '' );
-	if ( BISMIKA_SETUP_VERSION === $state || 'undone' === $state ) {
-		return;
-	}
-	$lock = (int) get_option( 'bismika_setup_lock', 0 );
-	if ( $lock && time() - $lock < 10 * MINUTE_IN_SECONDS ) {
-		return;
-	}
 	update_option( 'bismika_setup_lock', time(), false );
 	if ( function_exists( 'set_time_limit' ) ) {
 		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	}
+	ignore_user_abort( true );
 	$added = BISMIKA_SETUP_ADDED;
 	Bismika_Setup::run( isset( $added[ $state ] ) ? $added[ $state ] : null );
 	update_option( 'bismika_setup_state', BISMIKA_SETUP_VERSION, false );
 	update_option( 'bismika_setup_seen', 0, false );
 	delete_option( 'bismika_setup_lock' );
+	return true;
 }
+
+require __DIR__ . '/progress.php';
 
 /* Screen */
 add_action( 'admin_menu', function () {
@@ -208,7 +238,7 @@ add_action( 'admin_init', function () {
 	} elseif ( 'run' === $action ) {
 		delete_option( 'bismika_setup_state' );
 		delete_option( 'bismika_setup_lock' );
-		bismika_setup_maybe_run();
+		// 3.0.192: the progress screen runs it on the next page load.
 	}
 	wp_safe_redirect( admin_url( 'themes.php?page=bismika-site-setup&done=' . $action ) );
 	exit;

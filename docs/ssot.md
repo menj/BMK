@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.175. This file records how the theme is built and the decisions
+Version 3.0.212. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -315,9 +315,21 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs on `admin_init` for a user with `manage_options`, once per
-`BISMIKA_SETUP_VERSION` (now "93"; `BISMIKA_SETUP_ADDED` lists the steps a
-site at an older version runs alone), behind a ten-minute lock. Options:
+Runs once per `BISMIKA_SETUP_VERSION` (now "145"; `BISMIKA_SETUP_ADDED`
+lists the steps a site at an older version runs alone), for a user with
+`manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
+inside the admin request: while a version is pending, `inc/site-setup/progress.php`
+replaces the administrator's admin page (never a POST) with a progress screen
+(`assets/css/site-setup-progress.css`, `assets/js/site-setup-progress.js`)
+that starts the run over admin-ajax (`bismika_setup_run`), polls
+`bismika_setup_status` and then links to the report. "Run again" clears the
+state and hands over to the same screen.
+Fallbacks (3.0.193): `ignore_user_abort`; the cron event `bismika_setup_cron_run`
+(queued 90 s after the screen first shows, re-queued every 120 s while pending);
+the screen restarts a run that died (pending, unlocked, three checks running;
+three tries); status requests time out at 20 s; `online`/`offline` events;
+"Finish in the background" sets the transient `bismika_setup_later_<user>` for
+30 minutes and shows a notice with a link back (`?bismika_setup_now=1`). Options:
 `bismika_setup_state` (the version or "undone"), `bismika_setup_journal`,
 `bismika_setup_report`, `bismika_nav_refs`, `bismika_setup_image_queue`,
 `bismika_setup_image_failed`, `bismika_setup_seen`, and the once-only lists

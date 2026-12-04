@@ -138,8 +138,9 @@ function bismika_redirect_rules() {
 	$by  = array();
 	foreach ( $old as $o ) {
 		$slug = sanitize_title( (string) $o->meta_value );
-		if ( '' === $slug || get_page_by_path( $slug, OBJECT, array( 'post', 'page', 'bismika_video' ) ) ) {
-			continue; // A live address of its own: never redirected.
+		$own = '' === $slug ? null : get_page_by_path( $slug, OBJECT, array( 'post', 'page', 'bismika_video' ) );
+		if ( '' === $slug || ( $own && 'publish' === $own->post_status ) ) {
+			continue; // A live address of its own: never redirected. 3.0.179: a draft or scheduled post there keeps the redirect until it is published.
 		}
 		$by[ (int) $o->post_id ][] = array( $slug, 'exact' );
 		/* 3.0.141: an earlier address with a comment page ("/old-slug/comment-page-1") goes straight to the article. */

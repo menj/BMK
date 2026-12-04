@@ -6,6 +6,259 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.212] - 2026-12-04
+
+### Changed
+- The title of Christian Ethics in the al Faruqi article's abstract links to the book's Wikipedia page (the owner's one exception to the no-Wikipedia rule).
+
+## [3.0.211] - 2026-12-04
+
+### Changed
+- Ismail al Faruqi on Christian Ethics reads as an exposition of his thought: the prose no longer narrates "the book" (citations to it stay), the abstract is shorter, and the paragraph on his critics states his answer. article_fixes gains 'replace': exact phrases swapped where the live text still holds them.
+
+## [3.0.210] - 2026-12-04
+
+### Changed
+- The al Faruqi article is retitled "Ismail al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism" (SEO title "Ismail al Faruqi on Christian Ethics"); that exact form of the name is kept as written.
+
+## [3.0.209] - 2026-12-04
+
+### Fixed
+- "al Faruqi" is always lower case, at the start of a sentence and in titles too (owner's rule); the al Faruqi article's title and SEO title are corrected.
+
+## [3.0.208] - 2026-12-04
+
+### Changed
+- Polemics: subtitles shown under each headline; excerpts given as whole sentences (the first, and a second while within 160 characters), never cut off.
+
+## [3.0.207] - 2026-12-04
+
+### Changed
+- Polemics rows fill their width: a wider 4:3 picture and a two-line summary under each headline (hidden on phones); four rows beside the lead.
+
+## [3.0.206] - 2026-12-04
+
+### Changed
+- Polemics without empty space: the heading row carries a one-line description and the All rebuttals pill, the list holds five, and the lead's picture grows so both columns end level.
+
+## [3.0.205] - 2026-12-04
+
+### Added
+- The homepage reads as one story: each section is a numbered chapter (01 The debate today, 02 The claim, answered, 03 Where every reader begins, 04 Fresh from the desk, 05 The whole map, 06 Heard, not only read, 07 Your way in) with a gold line over its heading and its numeral faint behind. bismika_p_head() takes the chapter as its first argument.
+
+## [3.0.204] - 2026-12-04
+
+### Changed
+- Homepage Polemics in the site's own look: the newest rebuttal with its category in gold on the picture's corner, beside four more with square thumbnails and gold labels; rounded corners, picture zoom and underline on hover, hairline rules.
+
+## [3.0.203] - 2026-12-04
+
+### Changed
+- Homepage Polemics redesigned as a news front: a heading with a rule, a full-width lead with its headline on the picture, and three cards with the category tag on the picture's corner. The Polemics count setting no longer applies.
+
+## [3.0.202] - 2026-12-04
+
+### Changed
+- Homepage Polemics made flat and quiet: no card or shadow, a small section label, the list shows headline and date only (five by default). The December drafts are scheduled weekly from 11 December. More references linked whole.
+
+## [3.0.201] - 2026-12-04
+
+### Changed
+- Every external reference is linked whole: hadith, Bible and Qur'an numbers, continuation numbers and bare web citations now carry their work or site in the link.
+
+## [3.0.200] - Honorifics for God and whole reference links - 2026-12-04
+
+### Added
+- Step `god_honorifics` with `bismika_god_honorifics_content()` and `bismika_reference_links()` (`inc/site-setup/god-honorifics.php`); in `BISMIKA_SETUP_ADDED['144']`. Own writers only; journaled. Local test: 218 marks in 187 own articles, none in 217 guest articles, no "Messenger of Allah" followed by a God ligature, no number-only hadith link left.
+
+### Changed
+- December drafts: shamela links span the whole reference.
+
+## [3.0.199] - Honorifics for God in the new drafts - 2026-12-04
+
+### Changed
+- The four ligatures for God in turn in the December drafts and "Before you convert"; never inside a quotation, Arabic, a name, or between "Messenger of Allah" and ﷺ. Bracketed ligatures removed from `2026-11-before-you-convert.json`.
+
+## [3.0.198] - Charlie Kirk: 33:57 and al-Bukhari 6512 - 2026-12-04
+
+### Changed
+- `2026-12-charlie-kirk-islam.json`: Arabic and English quotations of Qur'an 33:57 and al-Bukhari no. 6512, with ﷻ after the name of Allah in the new passage; 3,182 words, 24 notes.
+
+## [3.0.197] - Charlie Kirk: the dates - 2026-12-04
+
+### Changed
+- `2026-12-charlie-kirk-islam.json`: section "The dates" with Qur'an 33:57; 3,018 words, 23 notes, 8 FAQ questions.
+
+## [3.0.196] - Charlie Kirk draft - 2026-12-04
+
+### Added
+- `inc/data/articles/2026-12-charlie-kirk-islam.json`: draft reply to Charlie Kirk on Islam, with the facts of his killing (2,677 words, 21 notes, 7 FAQ questions); featured image `media/images/polemical-rebuttals/charlie-kirk-islam-photo` (Pexels 37012314).
+
+## [3.0.195] - Crusades and conquest draft - 2026-12-04
+
+### Added
+- `inc/data/articles/2026-12-crusades-conquest.json`: draft reply to Apostate Prophet on the Crusades and the early conquests (2,611 words, 16 notes, 7 FAQ questions); featured image `media/images/history/crusades-conquest-photo` (Pexels 29383949).
+
+## [3.0.194] - Captives and slavery draft - 2026-12-04
+
+### Added
+- `inc/data/articles/2026-12-captives-slavery.json`: draft reply to Apostate Prophet on captives and slavery (3,301 words, 16 notes, 7 FAQ questions); featured image `media/images/history/captives-slavery-photo` (Pexels 16177228).
+
+## [3.0.193] - Update screen: masthead and fallbacks - 2026-12-04
+
+### Changed
+- Update screen redrawn after the sign-in screen (logo, name, tagline, tiled band, scheme colours via `bismika_setup_progress_vars()`).
+
+### Added
+- Fallbacks: cron event `bismika_setup_cron_run`, automatic retry of a dead run, request timeouts, offline detection, "Finish in the background" (transient `bismika_setup_later_<user>`, notice, `?bismika_setup_now=1`). `bismika_setup_maybe_run()` also runs under WP-Cron.
+
+### Fixed
+- `.bsp-actions[hidden]` was shown by its flex display.
+
+## [3.0.192] - Site Setup progress screen - 2026-12-04
+
+### Changed
+- `inc/site-setup/progress.php` (new), `assets/css/site-setup-progress.css`, `assets/js/site-setup-progress.js`: while a setup version is pending, an administrator's admin page is replaced by a progress screen; AJAX actions `bismika_setup_run` and `bismika_setup_status` (nonce `bismika_setup_progress`). POST requests are never interrupted. Light and dark colours; reduced motion respected.
+- `bismika_setup_maybe_run()` is no longer hooked to `admin_init`; new helpers `bismika_setup_pending()`, `bismika_setup_running()`.
+
+## [3.0.191] - Islamic dilemma; Apostate Prophet income - 2026-12-04
+
+### Added
+- Draft `islamic-dilemma` (Qur'an 5:48, 2:79, 3:78, 5:13-14; Bukhari 2685, 7363, 4485; Matthew 5:18, Mark 7:19, Hebrews 8:13).
+
+### Changed
+- Apostate Prophet preamble: his income, in his own words; notes 1-29. Still Site Setup 145.
+
+## [3.0.190] - Apostate Prophet: his account of the divorce - 2026-12-04
+
+### Changed
+- Preamble: his allegations about the marriage, the divorce proceedings and Shamoun's attack, attributed to him; private persons unnamed; notes renumbered 1-26. Still Site Setup 145.
+
+## [3.0.189] - Apostate Prophet: two more contradictions - 2026-12-04
+
+### Changed
+- Preamble: Turkey "secular only on paper" against its forced secularisation; "of Turkish origin" against "only like 10% Turk". Still Site Setup 145.
+
+## [3.0.188] - Apostate Prophet index: name and contradictions - 2026-12-04
+
+### Changed
+- Index title "Apostate Prophet (Ridvan Aydemir)"; preamble adds his account of his divorce and "His own contradictions". Still Site Setup 145 (not yet run on the live site).
+
+## [3.0.187] - Apostate Prophet index; gharqad and apostasy - 2026-12-04
+
+### Added
+- Index "Apostate Prophet" (`apostate-prophet` in `$critics`; a fourth element sets a title other than "Replies to …"), preamble `inc/data/series-preambles/apostate-prophet.html`, seven-question FAQ in `series-faqs.json`.
+- Drafts `gharqad-hadith` (Bukhari 2926; Muslim 2922, 2937, 2944; Qur'an 60:8, 5:5) and `apostasy-in-islam` (Bukhari 6922, 6878, 7211, 2731, 1399; Muslim 1676, 1784; Deuteronomy 13, 17), with FAQ blocks and featured images (Pexels 7527845, 1578750).
+- Site Setup 145: `series`, `series_faqs`, `articles`, `photos`, `faq_blocks`, `salutations`.
+
+## [3.0.186] - al-Zuṭṭ: video links - 2026-12-04
+
+### Changed
+- The al-Zuṭṭ section links the three Wood and Ibrahim videos, nofollow.
+- Site Setup 144: `article_fixes`, `salutations`.
+
+## [3.0.185] - al-Zuṭṭ: the live streams answered; luke-61 notes - 2026-12-04
+
+### Changed
+- The al-Zuṭṭ section answers the Wood and Ibrahim live stream: jinn and possession, the dictionary challenge, the hadith science used selectively, the head in the lap. 2,231 words, 24 notes.
+
+### Added
+- `note_marks` step and inc/data/note-marks.json; luke-61 gets its two note numbers (owner's order).
+- `supersedes` may list several versions.
+- Site Setup 143: `article_fixes`, `note_marks`, `salutations`.
+
+## [3.0.184] - al-Zuṭṭ: Ibrahim's video answered - 2026-12-04
+
+### Changed
+- The al-Zuṭṭ section cites Ibrahim's video by timestamp and answers its further claims (stereotype, "wounded" variant, Paradise hadith, al-Qurṭubī, chatbot). 1,582 words, 14 notes.
+
+### Added
+- `article_fixes` inserts: `supersedes_until` and `drop_notes`.
+- Site Setup 142: `article_fixes`, `salutations`.
+
+## [3.0.183] - al-Zuṭṭ: the polemic on its own terms - 2026-12-04
+
+### Added
+- A section in the al-Zuṭṭ article (`article_fixes` insert `bm:zutt-own-terms`): simile, selective supernatural frame, the argument from embarrassment with Muslim no. 450, the look-alike source, and the biblical standard. 1,212 words, 9 notes.
+
+### Fixed
+- Grading on the al-Tirmidhi 2861 note in that article.
+- Site Setup 141: `article_fixes`, `hadith_grades`, `source_names`, `salutations`.
+
+## [3.0.182] - Missionary belligerence: sources and Dearborn record - 2026-12-04
+
+### Changed
+- "Missionary Belligerence" cites original reporting, not Wikipedia, and adds the police and mayoral account of the 2010 arrests. 3,452 words, 25 notes.
+- Site Setup 140: `articles`, `salutations`.
+
+## [3.0.181] - Stream citation; Dearborn arrest; Apostate Prophet - 2026-12-04
+
+### Fixed
+- The live stream citation names Apostate Prophet (Ridvan Aydemir), links nofollow, and drops "CE"; `stream_source` matches all variants.
+
+### Changed
+- "Missionary Belligerence": the 2010 Dearborn arrest in the text, the acquittal in a note; Apostate Prophet's record expanded. 3,312 words, 23 notes.
+- Site Setup 139: `articles`, `stream_source`, `salutations`.
+
+## [3.0.180] - Missionary belligerence: six cases - 2026-12-04
+
+### Changed
+- "Missionary Belligerence" documents six cases: David Wood, Sam Shamoun, Jay Smith, Hatun Tash, Terry Jones and Apostate Prophet (Ridvan Aydemir). The Dearborn 2010 arrests are dropped, since the men were acquitted. 3,082 words, 17 notes.
+
+### Added
+- The `articles` step refreshes a seed draft at an `own_slug` address when the seed's text has changed; published posts are never touched.
+- Site Setup 138: `articles`, `faq_blocks`, `salutations`.
+
+## [3.0.179] - Missionary belligerence; images restored - 2026-12-04
+
+### Added
+
+- Added: "Missionary Belligerence: Provocation, the Gospel and the Qur'an" (`missionary-belligerence`, a draft for the owner to review), at the address Wood Chopped Down left: the New Testament's rule for witness (1 Peter 3:15–16, 2 Timothy 2:24–25, Titus 3:2, Colossians 4:6, Luke 9:54–55), the 2011 code *Christian Witness in a Multi-Religious World* (principles 3, 6, 9 and 10), the practice (Dearborn 2010, the 2013 video, the charge of demon possession, the 2010 Qur'an-burning plan), and the Qur'anic method (16:125, 29:46, 6:108, 20:44, 3:159, 41:34; al-Bukhari no. 6927; Muslim no. 2594); seven-question FAQ block; featured photograph from Pexels.
+- Added: an article seed may set `own_slug` to claim its address exactly, even one an older article once had; the `slugs` step never renames such an article away.
+
+### Fixed
+
+- Fixed: `bismika_post_by_slug()` now tries the exact address before the renamed one, so a post that holds an address is the one found.
+- Fixed: an old address keeps its 301 while a draft or scheduled post waits there; the redirect is dropped when that post is published.
+- Fixed: `Bismika_Images::remove_source()`, which deletes the theme's `media/` once the images are in uploads, no longer runs inside a git checkout; a development copy linked as the theme had lost `media/` that way, and 3.0.173 committed the loss.
+- Fixed: the `media/` folder (1,117 article images) was removed from the theme in 3.0.173 by mistake; it is restored, with the photographs of the four articles added since (spirit-and-angels, jewish-plurality-trinity, best-of-planners, missionary-belligerence).
+
+---
+
+## [3.0.178] - Index FAQs and the Wood Chopped Down address - 2026-12-04
+
+### Added
+
+- Added: a Rank Math FAQ block of seven questions on the Sam Shamoun and David Wood index pages, from `inc/data/series-faqs.json`, written by the new `series_faqs` step after the index (marked `bm:series-faq`, replaced on a later run).
+
+### Fixed
+
+- Fixed: "Wood Chopped Down" stayed at `/missionary-belligerence/` because the `slugs` step did not follow the chain in `slugs.json` (`wood-chopped-down-christian-missionary-belligerence` → `missionary-belligerence` → `wood-chopped-down`). Chains now go straight to their last address, so the article moves to `/wood-chopped-down/` and Rank Math holds a 301 from both old addresses.
+- Fixed: thirteen links in the index introductions that returned 404 or passed through a redirect now point at the articles' current addresses.
+
+---
+
+## [3.0.177] - FAQ blocks and notes repaired - 2026-12-04
+
+### Fixed
+
+- Fixed: FAQ sections left as plain text on the live site (cousin-marriage, muhammad-cross-dressing, rahim-and-samad). The converter now accepts paragraphs that carry attributes (`<p class="…">`) and FAQ headings such as "FAQs: …", and where an article's seed in `inc/data/articles/` holds a Rank Math FAQ block, `bismika_faq_from_seed()` puts that block in place of the old plain section, so every FAQ runs through Rank Math's FAQ block.
+- Fixed: notes cited in the text but missing from the Notes list. The `article_fixes` step kept only the last insert's notes when an article had several inserts (cousin-marriage cited 32 notes and listed 24); notes now accumulate. A new step, `notes_repair`, restores every note an article cites but does not list, from the inserts and the article seeds, and renumbers the notes in reading order.
+
+### Changed
+
+- Changed: the introduction of the David Wood index (`inc/data/series-preambles/david-wood.html`) rewritten on the model of the Sam Shamoun index: "Who is David Wood?", his method, what the replies test, his own words, the public record and why it matters, with numbered notes. The claims and answers below it are unchanged.
+
+---
+
+## [3.0.176] - The best of planners - 2026-12-04
+
+### Added
+
+- Added: "Is Allah the Best of Deceivers? Khayr al-Makirin in Qur'an 3:54 and 8:30" (`best-of-planners`, scheduled 10 March 2028): the two verses in context with Ibn Kathir (2:46, 4:43), the meaning of makr and the evil plot of 35:43, five readings (requital in kind after al-Tabari 1:313; the rescue of the prophet; Ibn Taymiyyah, Majmu' 3:14; the good plan; the mastery of 13:42, 14:46, 10:21), God and evil with Muslim no. 771 and al-Nawawi's five explanations (6:59) and the Qadariyyah (Majmu' 14:336), and the Old Testament (Isaiah 45:7, Amos 3:6, Exodus 4:21, Genesis 50:20, Job 5:13, Psalm 18:26, 1 Kings 22:22–23, Ezekiel 14:9, Jeremiah 20:7, 2 Thessalonians 2:11, 2 Samuel 24:1); seven-question FAQ block; featured photograph from Pexels.
+
+---
+
 ## [3.0.175] - Which Jew believed in the Trinity? - 2026-12-04
 
 ### Added

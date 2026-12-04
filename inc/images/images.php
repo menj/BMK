@@ -87,7 +87,8 @@ class Bismika_Images {
 	/** Delete the theme's media/ folder once every file is in uploads. */
 	public static function remove_source() {
 		$src = self::source_dir();
-		if ( ! is_dir( $src ) ) {
+		/* 3.0.179: never inside a git checkout (a development copy linked as the theme); deleting there removed media/ from the repository in 3.0.173. */
+		if ( ! is_dir( $src ) || file_exists( BISMIKA_DIR . '/.git' ) ) {
 			return;
 		}
 		$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $src, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST );

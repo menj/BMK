@@ -29,12 +29,13 @@ function bismika_faq_to_block( $content, $slug ) {
 	if ( false !== strpos( $content, 'wp:rank-math/faq-block' ) ) {
 		return $content;
 	}
-	$head = '~(<!-- wp:heading[^>]*-->\s*<h([23])[^>]*>\s*(?:Frequently[- ]asked questions|Questions and answers|Common questions)\s*</h\2>\s*<!-- /wp:heading -->\s*)~iu';
+	$head = '~(<!-- wp:heading[^>]*-->\s*<h([23])[^>]*>\s*(?:Frequently[- ]asked questions|FAQs?(?::[^<]*)?|Questions and answers|Common questions)\s*</h\2>\s*<!-- /wp:heading -->\s*)~iu';
 	if ( ! preg_match( $head, $content, $m, PREG_OFFSET_CAPTURE ) ) {
 		return $content;
 	}
 	$start = $m[0][1] + strlen( $m[0][0] );
-	$para  = '~\G<!-- wp:paragraph(?: \{[^>]*\})? -->\s*<p>\s*<strong>(.+?)</strong>\s*(.+?)</p>\s*<!-- /wp:paragraph -->\s*~su';
+	/* 3.0.177: a paragraph may carry a class or other attributes (<p class="…">), as the live posts do. */
+	$para  = '~\G<!-- wp:paragraph(?: \{[^>]*\})? -->\s*<p(?:\s[^>]*)?>\s*<strong>(.+?)</strong>\s*(.+?)</p>\s*<!-- /wp:paragraph -->\s*~su';
 	$pos   = $start;
 	$items = array();
 	while ( preg_match( $para, $content, $p, 0, $pos ) ) {
@@ -153,4 +154,66 @@ function bismika_faq_edit( $content, array $edit, $slug ) {
 	$block = '<!-- wp:rank-math/faq-block ' . wp_json_encode( $attrs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . " -->\n"
 		. '<div class="wp-block-rank-math-faq-block">' . $html . "</div>\n<!-- /wp:rank-math/faq-block -->";
 	return substr( $content, 0, $m[0][1] ) . $block . substr( $content, $m[0][1] + strlen( $m[0][0] ) );
+}
+
+/**
+ * 3.0.177: the article's own FAQ block from inc/data/articles/*.json.
+ *
+ * A post written before its seed gained a Rank Math FAQ block keeps its old
+ * plain section, because the articles step never overwrites an existing
+ * post. This returns the block the seed holds for the slug, or ''.
+ *
+ * @param string $slug Post slug.
+ * @return string
+ */
+function bismika_faq_seed_block( $slug ) {
+	static $map = null;
+	if ( null === $map ) {
+		$map = array();
+		foreach ( (array) glob( BISMIKA_DIR . '/inc/data/articles/*.json' ) as $file ) {
+			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$recs = isset( $data['posts'] ) ? (array) $data['posts'] : ( isset( $data[0] ) ? (array) $data : array() );
+			foreach ( $recs as $r ) {
+				if ( is_array( $r ) && ! empty( $r['slug'] ) && preg_match( '~<!-- wp:rank-math/faq-block .*?<!-- /wp:rank-math/faq-block -->~s', (string) ( $r['content'] ?? '' ), $m ) ) {
+					$map[ (string) $r['slug'] ] = $m[0];
+				}
+			}
+		}
+	}
+	return (string) ( $map[ $slug ] ?? '' );
+}
+
+/**
+ * 3.0.177: replaces a plain FAQ section with the seed's Rank Math block.
+ *
+ * The section is the run of paragraphs after the FAQ heading, up to the next
+ * heading, the footnotes or the end of the text.
+ *
+ * @param string $content Post content.
+ * @param string $slug    Post slug.
+ * @return string
+ */
+function bismika_faq_from_seed( $content, $slug ) {
+	$content = (string) $content;
+	if ( false !== strpos( $content, 'wp:rank-math/faq-block' ) ) {
+		return $content;
+	}
+	$block = bismika_faq_seed_block( $slug );
+	$head  = '~<!-- wp:heading[^>]*-->\s*<h([23])[^>]*>\s*(?:Frequently[- ]asked questions|FAQs?(?::[^<]*)?|Questions and answers|Common questions)\s*</h\1>\s*<!-- /wp:heading -->\s*~iu';
+	if ( '' === $block || ! preg_match( $head, $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $content;
+	}
+	$start = $m[0][1] + strlen( $m[0][0] );
+	$ends  = array( strlen( $content ) );
+	foreach ( array( '<!-- wp:heading', '<!-- wp:footnotes', '<!-- wp:separator', '<!-- wp:group' ) as $mark ) {
+		$at = strpos( $content, $mark, $start );
+		if ( false !== $at ) {
+			$ends[] = $at;
+		}
+	}
+	$end = min( $ends );
+	if ( ! preg_match( '~<strong>[^<]*\?\s*</strong>~u', substr( $content, $start, $end - $start ) ) ) {
+		return $content;
+	}
+	return substr( $content, 0, $start ) . $block . "\n\n" . substr( $content, $end );
 }

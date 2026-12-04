@@ -1,0 +1,8 @@
+{
+ "label": "Note numbers missing from the text, placed after the sentence each note supports (3.0.185)",
+ "_note": "Owner's order of 2026-12-04 for luke-61, a guest article: its two notes had no numbers in the text. Each entry adds 'mark' straight after the first occurrence of 'after', once.",
+ "marks": [
+  {"slug": "luke-61-its-corrupted-actual-understanding", "after": "on the first day of the second Passover week.", "mark": " [1]"},
+  {"slug": "luke-61-its-corrupted-actual-understanding", "after": "before some had been offered on the altar.", "mark": " [2]"}
+ ]
+}

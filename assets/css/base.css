@@ -855,3 +855,14 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 .bismika-documents__about, .bismika-documents__meta { margin: 6px 0 0; }
 .bismika-documents__meta { font-size: .9em; opacity: .8; }
 .bismika-documents__read { margin-left: .5em; }
+
+/* Homepage chapters: a numbered gold line over each heading and its numeral
+   faint behind it, so the sections read in order as one argument. */
+.bismika-head { position: relative; }
+.bismika-head__kicker { order: -1; flex-basis: 100%; display: flex; align-items: center; gap: 12px; margin: 0 0 10px !important; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--bm-gold, #b8913a); }
+.bismika-head__no { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 6px; border: 1.5px solid currentColor; border-radius: 999px; font-size: 12px; letter-spacing: .04em; }
+.bismika-head__kicker::after { content: ""; width: 56px; height: 1.5px; background: currentColor; opacity: .6; }
+.bismika-head__kicker::before { content: attr(data-num); position: absolute; z-index: 0; right: 0; top: -38px; font-family: var(--bm-serif, Georgia, serif); font-size: clamp(90px, 11vw, 168px); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--bm-navy); opacity: .055; pointer-events: none; }
+.bismika-head > * { position: relative; z-index: 1; }
+.bismika-picks .bismika-head__kicker::before { color: #fff; opacity: .08; }
+@media (max-width: 700px) { .bismika-head__kicker::before { top: -20px; font-size: 84px; } }

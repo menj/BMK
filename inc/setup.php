@@ -143,7 +143,7 @@ add_action( 'admin_init', function () {
 	}
 	$moves = array(
 		'bismika_count_opinions'       => array( 4, 3 ),
-		'bismika_count_polemics'       => array( 4, 7 ),
+		'bismika_count_polemics'       => array( 4, 5 ),
 		'bismika_count_latest'         => array( 4, 6 ),
 		'bismika_topic_row_count'      => array( 5, 3 ),
 		'bismika_ads_incontent_repeat' => array( 0, 8 ),

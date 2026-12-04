@@ -285,10 +285,11 @@ function bismika_series_defs() {
 		'luxenberg'       => array( 'Christoph Luxenberg', array( 'Luxenberg' ) ),
 		'ibn-warraq'      => array( 'Ibn Warraq', array( 'Ibn Warraq' ) ),
 		'craig-winn'      => array( 'Craig Winn', array( 'Craig Winn' ) ),
+		'apostate-prophet' => array( 'Apostate Prophet (Ridvan Aydemir)', array( 'Apostate Prophet', 'Ridvan Aydemir' ), 0, 'Apostate Prophet (Ridvan Aydemir)' ),
 	);
 	foreach ( $critics as $key => $c ) {
 		$defs[ $key ] = array(
-			'title' => 'Replies to ' . $c[0],
+			'title' => isset( $c[3] ) ? $c[3] : 'Replies to ' . $c[0],
 			'name'  => $c[0],
 			'kind'  => 'critic',
 			'intro' => sprintf( 'Every response on this site to the writing and claims of %s, gathered in one place.', $c[0] ),

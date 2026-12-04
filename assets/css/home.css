@@ -253,37 +253,62 @@
 /* ---------------------------------------------------------------
    02 Polemics
    --------------------------------------------------------------- */
-.bismika-polemics {
-	display: grid;
-	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-	gap: 40px;
-	align-items: start;
-}
-.bismika-polemics > * { margin: 0 !important; }
-.bismika-polemics__panel {
-	padding: 26px;
-	border-radius: var(--bm-r-panel);
-	background: var(--bm-light);
-	box-shadow: var(--bm-shadow);
-}
-.bismika-polemics__panel > * { margin: 0 !important; }
-.bismika-polemics__panel .bismika-head { margin-bottom: 20px !important; }
-.bismika-lead { display: flex; flex-direction: column; gap: 14px; margin: 0; }
-.bismika-lead > * { margin: 0 !important; }
-.bismika-lead__img { border: 1px solid var(--bm-border); }
-.bismika-lead__title { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.12; color: var(--bm-navy); }
-.bismika-lead__excerpt p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--bm-text); }
+/* The newest rebuttal beside four more: flat, hairline-ruled, the
+   category set on the picture's corner in the gold accent. */
+.bismika-pf > * { margin: 0 !important; }
+.bismika-pf .bismika-head { margin-bottom: 22px !important; }
+.bismika-pf-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 44px; align-items: stretch; }
+.bismika-pf-body > *, .bismika-pf-side > * { margin: 0 !important; }
+.bismika-pf .wp-block-post-template { list-style: none; margin: 0; padding: 0; }
+.bismika-pf :is(.bismika-title__colon, .bismika-readon) { display: none !important; }
+.bismika-pf .bismika-title__sub { display: block !important; margin-top: 4px; font-size: .62em; font-weight: 400; font-style: italic; line-height: 1.3; color: var(--bm-text); }
+.bismika-pf-lead__title .bismika-title__sub { font-size: .6em; }
+.bismika-pf-row__title .bismika-title__sub { font-size: .8em; }
+.bismika-pf a { text-decoration: none; }
 
-.bismika-polemics__list > * { margin: 0 !important; }
-.bismika-numbered { border-top: 2px solid var(--bm-navy); }
-.bismika-numbered > li {
-	padding: 14px 0;
-	border-bottom: 1px solid var(--bm-border);
+.bismika-pf-lead { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.bismika-pf-lead > * { margin: 0 !important; }
+.bismika-pf-media { position: relative; margin: 0 !important; }
+.bismika-pf-media { overflow: hidden; border-radius: var(--bm-r-card, 10px); }
+.bismika-pf-img, .bismika-pf-img img { display: block; width: 100%; margin: 0 !important; border-radius: 0 !important; object-fit: cover; }
+.bismika-pf-img img, .bismika-pf-thumb img { transition: transform .5s ease; }
+.bismika-pf-lead:hover .bismika-pf-img img, .bismika-pf-row:hover .bismika-pf-thumb img { transform: scale(1.05); }
+.bismika-pf :is(.bismika-pf-lead__title, .bismika-pf-row__title) a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease, color .2s ease; }
+.bismika-pf :is(.bismika-pf-lead, .bismika-pf-row):hover :is(.bismika-pf-lead__title, .bismika-pf-row__title) a { background-size: 100% 1px; color: var(--bm-accent); }
+.bismika-pf .bismika-pf-tag { position: absolute; left: 0; bottom: 0; margin: 0 !important; line-height: 1; }
+.bismika-pf .bismika-pf-tag::before, .bismika-pf .bismika-pf-tag a::before { display: none !important; content: none !important; }
+.bismika-pf .bismika-pf-tag a { display: inline-block; border-radius: 0 var(--bm-r-card, 10px) 0 0; padding: 7px 12px !important; background: var(--bm-gold, #b08d3c) !important; color: #fff !important; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bismika-pf .bismika-pf-tag .wp-block-post-terms__separator, .bismika-pf .bismika-pf-tag a + a { display: none; }
+.bismika-pf-lead__title { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.1; color: var(--bm-navy); }
+.bismika-pf-dek p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--bm-text); }
+.bismika-pf-by { margin: 0 !important; display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--bm-navy); opacity: .75; }
+.bismika-pf-by > * { margin: 0 !important; }
+.bismika-pf-by::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--bm-border); }
+.bismika-pf-by .bismika-pf-time, .bismika-pf-by .bismika-pf-time * { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; }
+.bismika-pf-time::before { content: "·"; margin-right: 10px; }
+
+.bismika-pf-list > li { padding: 16px 0; border-bottom: 1px solid var(--bm-border); }
+.bismika-pf-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin: 0; }
+.bismika-pf-thumb { overflow: hidden; border-radius: var(--bm-r-card, 10px); }
+.bismika-pf-thumb, .bismika-pf-thumb img { display: block; width: 96px; height: 96px; margin: 0 !important; object-fit: cover; }
+.bismika-pf-thumb img { border-radius: 0 !important; }
+.bismika-pf-row__text { display: flex; flex-direction: column; gap: 6px; }
+.bismika-pf-row__text > * { margin: 0 !important; }
+.bismika-pf .bismika-pf-label { margin: 0 !important; line-height: 1; }
+.bismika-pf .bismika-pf-label::before, .bismika-pf .bismika-pf-label a::before { display: none !important; content: none !important; }
+.bismika-pf .bismika-pf-label a { padding: 0 !important; background: none !important; color: var(--bm-gold, #b08d3c) !important; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bismika-pf .bismika-pf-label a + a, .bismika-pf .bismika-pf-label .wp-block-post-terms__separator { display: none; }
+.bismika-pf-row__title { font-size: 19px; line-height: 1.22; color: var(--bm-navy); }
+.bismika-pf-side, .bismika-pf-side > .wp-block-query { display: flex; flex-direction: column; height: 100%; }
+.bismika-pf-side .bismika-pf-list { flex: 1 1 auto; display: flex !important; flex-direction: column; justify-content: space-between; border-top: 1px solid var(--bm-navy); }
+.bismika-pf-list > li:first-child { padding-top: 16px; }
+.bismika-pf-list > li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+@media (max-width: 900px) {
+	.bismika-pf-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+	.bismika-pf-row { grid-template-columns: 80px minmax(0, 1fr); }
+	.bismika-pf-thumb, .bismika-pf-thumb img { width: 80px; height: 80px; }
 }
-.bismika-numbered__item { display: flex; flex-direction: column; gap: 4px; margin: 0; }
-.bismika-numbered__item > * { margin: 0 !important; }
-.bismika-numbered__title { font-size: 19px; line-height: 1.22; color: var(--bm-navy); }
-.bismika-polemics__list .wp-block-buttons { margin-top: 18px !important; }
 
 /* ---------------------------------------------------------------
    04 Editor's Picks
@@ -486,7 +511,6 @@
 	.bismika-oped__side .bismika-row__img { width: 100% !important; margin: 0 !important; align-self: start; } /* Stacked: the picture keeps its 16:10, panel or photograph. */
 
 	.bismika-start__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.bismika-polemics { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 	.bismika-picks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.bismika-topics__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.bismika-follow { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px !important; }
@@ -515,7 +539,6 @@
 	.bismika-latest .bismika-grid > li:nth-child(n+5) { display: none; }
 	.bismika-topic__list > li:nth-child(n+3) { display: none; }
 	.bismika-topic__list > li:nth-child(2) { border-bottom: 0; padding-bottom: 0; }
-	.bismika-polemics__panel { padding: 18px; }
 	.bismika-numbered > li:nth-child(n+6) { display: none; }
 	.bismika-picks__band { padding: 26px 18px; }
 	.bismika-picks__grid { grid-template-columns: minmax(0, 1fr); }
@@ -524,4 +547,24 @@
 	.bismika-searchpanel { padding: 28px 20px; }
 	.bismika-book { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding: 24px 20px; }
 	.bismika-book__cover img { width: 96px; }
+}
+
+/* Polemics: the lead's picture grows so both columns end level. */
+.bismika-pf-body > .wp-block-query, .bismika-pf-leadlist, .bismika-pf-leadlist > li, .bismika-pf-lead { height: 100%; }
+.bismika-pf-leadlist { display: flex !important; flex-direction: column; }
+.bismika-pf-leadlist > li { display: flex; flex-direction: column; }
+.bismika-pf-lead .bismika-pf-media { flex: 1 1 auto; min-height: 320px; }
+.bismika-pf-lead .bismika-pf-img { position: absolute !important; inset: 0; height: 100% !important; aspect-ratio: auto !important; }
+.bismika-pf-lead .bismika-pf-img img { height: 100% !important; }
+.bismika-pf-lead .bismika-pf-tag { z-index: 1; }
+@media (max-width: 900px) { .bismika-pf-lead .bismika-pf-media { flex: none; aspect-ratio: 16 / 9; min-height: 0; } }
+
+/* Polemics rows fill their width: a wider picture and a one-line summary. */
+.bismika-pf-row { grid-template-columns: 148px minmax(0, 1fr); gap: 20px; }
+.bismika-pf-thumb, .bismika-pf-thumb img { width: 148px !important; height: 111px !important; }
+.bismika-pf-row__dek p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--bm-text); }
+@media (max-width: 900px) {
+	.bismika-pf-row { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+	.bismika-pf-thumb, .bismika-pf-thumb img { width: 96px !important; height: 72px !important; }
+	.bismika-pf-row__dek { display: none; }
 }

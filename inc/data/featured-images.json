@@ -2938,5 +2938,101 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 5986493
+	},
+	"best-of-planners": {
+		"file": "images/quran/best-of-planners-photo.webp",
+		"title": "A fallen king among chess pieces on a board, in black and white",
+		"alt": "A fallen king among chess pieces on a board, in black and white",
+		"credit": "Photo by Felix Mittermeier on Pexels",
+		"creator": "Felix Mittermeier",
+		"source": "https://www.pexels.com/photo/grayscale-photography-of-chessboard-game-957312/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 957312
+	},
+	"missionary-belligerence": {
+		"file": "images/christianity/missionary-belligerence-photo.webp",
+		"title": "A cluster of weathered megaphones on a pole against a clear blue sky",
+		"alt": "A cluster of weathered megaphones on a pole against a clear blue sky",
+		"credit": "Photo by Thắng-Nhật Trần on Pexels",
+		"creator": "Thắng-Nhật Trần",
+		"source": "https://www.pexels.com/photo/close-up-of-megaphones-17619961/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 17619961
+	},
+	"gharqad-hadith": {
+		"file": "images/hadith/gharqad-hadith-photo.webp",
+		"title": "A leafless desert shrub with tangled branches",
+		"alt": "A leafless desert shrub with tangled branches",
+		"credit": "Photo by Kindel Media on Pexels",
+		"creator": "Kindel Media",
+		"source": "https://www.pexels.com/photo/close-up-photo-of-a-leafless-plant-7527845/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 721,
+		"photo_id": 7527845
+	},
+	"apostasy-in-islam": {
+		"file": "images/islam/apostasy-in-islam-photo.webp",
+		"title": "A forked trail between fir trees",
+		"alt": "A forked trail between fir trees",
+		"credit": "Photo by James Wheeler on Pexels",
+		"creator": "James Wheeler",
+		"source": "https://www.pexels.com/photo/photo-of-pathway-surrounded-by-fir-trees-1578750/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 858,
+		"photo_id": 1578750
+	},
+	"islamic-dilemma": {
+		"file": "images/quran/islamic-dilemma-photo.webp",
+		"title": "Old handwritten documents and antique books",
+		"alt": "Old handwritten documents and antique books",
+		"credit": "Photo by Donatello Trisolino on Pexels",
+		"creator": "Donatello Trisolino",
+		"source": "https://www.pexels.com/photo/close-up-photo-of-calligraphy-print-on-paper-2355408/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 2355408
+	},
+	"captives-slavery": {
+		"file": "images/history/captives-slavery-photo.webp",
+		"title": "Interlinked metal chains against the sea",
+		"alt": "Interlinked metal chains against the sea",
+		"credit": "Photo by Jan van der Wolf on Pexels",
+		"creator": "Jan van der Wolf",
+		"source": "https://www.pexels.com/photo/crossing-chains-against-sea-16177228/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 16177228
+	},
+	"crusades-conquest": {
+		"file": "images/history/crusades-conquest-photo.webp",
+		"title": "Ruined stone fortress in mist",
+		"alt": "Ruined stone fortress in a misty landscape",
+		"credit": "Photo by Damir K on Pexels",
+		"creator": "Damir K",
+		"source": "https://www.pexels.com/photo/misty-ruins-of-ancient-stone-fortress-29383949/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 817,
+		"photo_id": 29383949
+	},
+	"charlie-kirk-islam": {
+		"file": "images/polemical-rebuttals/charlie-kirk-islam-photo.webp",
+		"title": "Empty hall with a podium and rows of chairs",
+		"alt": "An empty hall with a podium and rows of chairs",
+		"credit": "Photo by Nacho Gomez on Pexels",
+		"creator": "Nacho Gomez",
+		"source": "https://www.pexels.com/photo/empty-conference-room-with-podium-and-chairs-37012314/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 37012314
 	}
 }

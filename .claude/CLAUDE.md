@@ -4,7 +4,7 @@
 
 - **Honorifics in brackets are retired.** Never write (P), (PBUH), (SAW), (SAWS), (AS), (RA), "(peace be upon him)" or similar in any new or revised content, data file or preamble.
 - **Use the Unicode ligature**, one space after the name, chosen by who is named (the scheme in `inc/honorifics.php`): the Prophet Muhammad ﷺ (U+FDFA); another prophet or an angel ؑ U+FD47 (﵇); Maryam, Hajar, Asiya U+FD4D (﵍); plurals, "the prophets", U+FD48 (﵈); a Companion U+FD41 (﵁); a woman Companion U+FD42 (﵂); the Companions together U+FD43 (﵃); a later scholar, raḥimahu Allāh, U+FD40 (﵀); God U+FDFE (﷾); "(T)", "(SWT)" and "Subhana wa Ta'ala" after Allah become ﷾, which the theme shows as its picture (`assets/images/honorifics/subhanahu-wa-taala.webp`, with azza-wa-jall, jalla-jalaluhu and tabaraka-wa-taala for the others). The theme shows each as its picture and handles repeats and possessives; do not add them by hand twice in one sentence.
-- **All honorifics for God are ligatures, retroactively** (owner's ruling, 2026-11-27). There are four: ﷾ subḥānahu wa-taʿālā (U+FDFE), ﷿ ʿazza wa-jall (U+FDFF), ﷻ jalla jalāluhu (U+FDFB), ﵎ tabāraka wa-taʿālā (U+FD4E). A spelled-out formula keeps its own ligature; a mark that names none, such as (T), "(glory be to Him)" or "(the Glorious and Exalted)", takes the four in turn within a text. When writing new content, alternate them the same way.
+- **All honorifics for God are ligatures, retroactively** (owner's ruling, 2026-11-27). There are four: ﷾ subḥānahu wa-taʿālā (U+FDFE), ﷿ ʿazza wa-jall (U+FDFF), ﷻ jalla jalāluhu (U+FDFB), ﵎ tabāraka wa-taʿālā (U+FD4E). A spelled-out formula keeps its own ligature; a mark that names none, such as (T), "(glory be to Him)" or "(the Glorious and Exalted)", takes the four in turn within a text. When writing new content, alternate them the same way, by context: after "Allah" in our own prose, once a sentence; never in "Messenger of Allah ﷺ" (only ﷺ follows), quotations, Arabic, headings, names such as ʿAbd Allah or Shah Wali Allah, or the word discussed as a word. The `god_honorifics` step applies this to published articles by our own writers.
 - A ligature is never put in brackets: "(ﷺ)" is written ﷺ.
 - **The ligature replacement covers ALL articles, guest articles included** (owner's rule, 2026-12-04). It is the one exception to leaving guest articles as written.
 - Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
@@ -50,8 +50,20 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 
 ## Sources online (owner's fixed rule, set 2026-11-29)
 
-- **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the number or the volume and page linked to the exact page. Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
+- **Link the source, never name the site it was read on.** A hadith, tafsir or classical work read on shamela.ws, sunnah.com, dorar.net, quran.com or any such library is cited as the work itself ("al-Bukhari, no. 2739"; "Ibn Kathir, *Tafsir*, 2:30"), with the whole reference linked to the exact page, the way a Bible reference is: "<a>al-Bukhari, no. 2739</a>", never "al-Bukhari, no. <a>2739</a>" (owner's rule, 2026-12-04). Never write "via shamela.ws", "at Sunnah.com", "Hadith numbers follow sunnah.com", or a site's address as link text.
 - The `source_names` Site Setup step enforces this on the live site; search new content for these site names before finalising.
+
+## Polemical links (owner's rule, set 2026-12-04)
+
+- **Every link to polemical or anti-Islam material is `rel="nofollow noopener"`**: missionary and critics' sites, their videos and streams, look-alike source sites, and any page cited as the object of a reply. Muslim sources, scholarship and Bible references keep `rel="noopener"`.
+- Cite a video by its title, linked, with channel, date where known, and timestamps.
+- Before finalising content, check every external link to such material carries `nofollow`.
+
+## No Wikipedia (owner's rule, set 2026-12-04)
+
+- **Wikipedia is never cited as a source**, in any article, note, preamble or FAQ. Cite the original reporting or scholarship it rests on, read and checked, and never quote Wikipedia's own wording as if it were the source's.
+- **Linking to Wikipedia is allowed** (owner's clarification, 2026-12-04): a name, book title or term may link to its Wikipedia page for the reader's reference, as *Christian Ethics* does in the abstract of `al-faruqi-christian-ethics`. What is barred is resting a claim on it: no note, quotation or fact sourced to Wikipedia.
+- Before finalising content, search it for `wikipedia`; every hit must be a reference link, never a source.
 
 ## Hadith (owner's fixed rule, set 2026-12-03)
 
@@ -82,3 +94,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Every 301 is held by Rank Math.** The old slug stays as `_wp_old_slug` and the `redirects` step writes the redirect into Rank Math; never add redirects in .htaccess, a plugin or theme code alone.
 
 Keep the five base documents to the theme-docs standard whenever a change affects what they describe.
+
+## Names (owner's rule, set 2026-12-04)
+
+- **"al Faruqi", always lower case and without a hyphen**, even at the start of a sentence or a title: never "Al Faruqi" or "al-Faruqi". The full name is "Isma’il Raji al Faruqi". `inc/names.php` applies this as pages are shown.

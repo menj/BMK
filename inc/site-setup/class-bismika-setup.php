@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1808,9 +1808,35 @@ class Bismika_Setup {
 		$types   = defined( 'BISMIKA_VIDEO' ) ? array( 'post', 'page', BISMIKA_VIDEO ) : array( 'post', 'page' );
 		$renamed = array();
 		$taken   = array();
-		foreach ( $data['slugs'] as $old => $new ) {
-			$old  = sanitize_title( $old );
-			$new  = sanitize_title( $new );
+		/* 3.0.177: a chain (a → b, b → c) goes straight to its last address, so a post left at b still reaches c. */
+		$map = array();
+		foreach ( $data['slugs'] as $o => $n ) {
+			$map[ sanitize_title( $o ) ] = sanitize_title( $n );
+		}
+		foreach ( $map as $o => $n ) {
+			$hops = 0;
+			while ( isset( $map[ $n ] ) && $map[ $n ] !== $n && $hops++ < 10 ) {
+				$n = $map[ $n ];
+			}
+			$map[ $o ] = $n;
+		}
+		/* 3.0.179: an address an article seed claims (inc/data/articles/) belongs to that article and is never renamed away. */
+		$seeded = array();
+		foreach ( (array) glob( BISMIKA_DIR . '/inc/data/articles/*.json' ) as $seed ) {
+			$sd = json_decode( (string) file_get_contents( $seed ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			foreach ( (array) ( $sd['posts'] ?? array() ) as $r ) {
+				if ( ! empty( $r['slug'] ) && ! empty( $r['own_slug'] ) ) {
+					$seeded[ sanitize_title( (string) $r['slug'] ) ] = (string) ( $r['title'] ?? '' );
+				}
+			}
+		}
+		foreach ( $map as $old => $new ) {
+			if ( isset( $seeded[ $old ] ) ) {
+				$p = get_page_by_path( $old, OBJECT, $types );
+				if ( $p && get_the_title( $p ) === $seeded[ $old ] ) {
+					continue;
+				}
+			}
 			$post = get_page_by_path( $old, OBJECT, $types );
 			if ( ! $post || $old === $new || strlen( $new ) > 60 ) {
 				continue;
@@ -1833,7 +1859,6 @@ class Bismika_Setup {
 		}
 
 		/* Links to the old addresses in other articles and pages. */
-		$links = 0;
 		if ( $renamed ) {
 			$home = preg_quote( untrailingslashit( preg_replace( '~^https?:~', '', home_url() ) ), '~' );
 			$alt  = implode( '|', array_map( static function ( $s ) {
@@ -1903,7 +1928,19 @@ class Bismika_Setup {
 				continue;
 			}
 			foreach ( $data['posts'] as $r ) {
-				if ( bismika_post_by_slug( (string) $r['slug'], array( 'post', 'page' ) ) ) {
+				/* 3.0.179: 'own_slug' claims the address exactly, even one an older article once had (slugs.json, _wp_old_slug). */
+				$own_slug = ! empty( $r['own_slug'] );
+				$found = $own_slug ? get_page_by_path( (string) $r['slug'], OBJECT, array( 'post', 'page' ) ) : bismika_post_by_slug( (string) $r['slug'], array( 'post', 'page' ) );
+				/* 3.0.180: a seed draft never published is refreshed from the seed when the seed's text has changed. */
+				if ( $found && $own_slug && 'draft' === get_post_status( $found ) && ( $r['status'] ?? '' ) === 'draft' && $found->post_title === $r['title'] && $found->post_content !== $r['content'] ) {
+					wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_content' => $r['content'], 'post_excerpt' => (string) ( $r['excerpt'] ?? '' ) ) ) );
+					foreach ( (array) ( $r['meta'] ?? array() ) as $mk => $mv ) {
+						update_post_meta( $found->ID, $mk, $mv );
+					}
+					self::row( 'Articles', $r['title'], 'Draft refreshed from the seed' );
+					continue;
+				}
+				if ( $found ) {
 					self::row( 'Articles', $r['title'], 'Already on the site; left as it is' );
 					continue;
 				}
@@ -1911,7 +1948,7 @@ class Bismika_Setup {
 					'post_type'      => 'post',
 					'post_status'    => in_array( $r['status'] ?? 'publish', array( 'publish', 'draft', 'pending' ), true ) ? ( $r['status'] ?? 'publish' ) : 'draft',
 					'post_title'     => $r['title'],
-					'post_name'      => bismika_slug_now( (string) $r['slug'] ),
+					'post_name'      => $own_slug ? sanitize_title( (string) $r['slug'] ) : bismika_slug_now( (string) $r['slug'] ),
 					'post_excerpt'   => $r['excerpt'],
 					'post_content'   => $r['content'],
 					'post_author'    => (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID', 'orderby' => 'ID' ) )[0] ?? 1 ),
@@ -2149,6 +2186,98 @@ class Bismika_Setup {
 	}
 
 	/**
+	 * 3.0.185: note numbers an article lacks in its text, placed after the
+	 * sentence each note supports (inc/data/note-marks.json). The theme links
+	 * a plain "[n]" to its note. Once per mark. Journaled.
+	 */
+	/**
+	 * 3.0.200: the four honorifics for God in turn after "Allah" in the own
+	 * prose of the articles written by Mohd Elfie Nieshaem Juferi or the
+	 * Bismika Allahuma Team (inc/site-setup/god-honorifics.php), and hadith
+	 * references linked whole, like a Bible reference. Guest articles are
+	 * left as written (owner's rule). Content and notes; journaled; the
+	 * articles keep their "updated" dates.
+	 */
+	private static function god_honorifics() {
+		global $wpdb;
+		if ( ! function_exists( 'bismika_god_honorifics_content' ) ) {
+			return;
+		}
+		$own   = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status NOT IN ('trash','auto-draft','inherit')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$marks = 0;
+		$links = 0;
+		$posts = 0;
+		$lig   = '/[' . implode( '', bismika_god_ligatures() ) . ']/u';
+		foreach ( $ids as $id ) {
+			$id    = (int) $id;
+			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) ) ) );
+			if ( $names && array_diff( $names, $own ) ) {
+				continue;
+			}
+			$old = (string) get_post_field( 'post_content', $id, 'raw' );
+			$new = bismika_reference_links_content( bismika_god_honorifics_content( $old ) );
+			if ( $new !== $old ) {
+				$marks += max( 0, preg_match_all( $lig, $new ) - preg_match_all( $lig, $old ) );
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$posts++;
+			}
+			$notes = (string) get_post_meta( $id, 'footnotes', true );
+			if ( '' !== $notes && false !== strpos( $notes, 'shamela' ) ) {
+				$list = json_decode( $notes, true );
+				if ( is_array( $list ) ) {
+					$changed = false;
+					foreach ( $list as &$n ) {
+						if ( isset( $n['content'] ) && is_string( $n['content'] ) ) {
+							$w = bismika_reference_links( $n['content'] );
+							if ( $w !== $n['content'] ) {
+								$n['content'] = $w;
+								$changed      = true;
+							}
+						}
+					}
+					unset( $n );
+					if ( $changed ) {
+						self::$journal->record_meta( $id, 'footnotes' );
+						update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( $list, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+					}
+				}
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Articles', __( 'Honorifics for God', 'bismika' ), sprintf( '%1$d honorifics for God added in turn in %2$d articles by the site\'s own writers; references to hadith linked whole', $marks, $posts ) );
+		}
+	}
+
+	private static function note_marks() {
+		$file = BISMIKA_DIR . '/inc/data/note-marks.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		global $wpdb;
+		$done = 0;
+		foreach ( (array) ( $data['marks'] ?? array() ) as $m ) {
+			$post = bismika_post_by_slug( (string) $m['slug'], array( 'post', 'page' ) );
+			if ( ! $post ) {
+				continue;
+			}
+			$c     = (string) $post->post_content;
+			$after = (string) $m['after'];
+			$mark  = (string) $m['mark'];
+			$at    = strpos( $c, $after );
+			if ( false === $at || substr( $c, $at + strlen( $after ), strlen( $mark ) ) === $mark ) {
+				continue;
+			}
+			$n = substr( $c, 0, $at + strlen( $after ) ) . $mark . substr( $c, $at + strlen( $after ) );
+			self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $post->ID );
+			$done++;
+		}
+		self::row( 'Note numbers', 'Articles', $done ? sprintf( '%d placed', $done ) : 'Nothing to place' );
+	}
+
+	/**
 	 * 3.0.169: every hadith outside al-Bukhari and Muslim carries its
 	 * grading (owner's rule). inc/data/hadith-grades.json lists, per
 	 * article, the citation and the grading checked against the
@@ -2356,7 +2485,7 @@ class Bismika_Setup {
 		global $wpdb;
 		require_once __DIR__ . '/faq-blocks.php';
 		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
-		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%questions</h%' AND post_content NOT LIKE '%wp:rank-math/faq-block%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private') AND ( post_content LIKE '%questions</h%' OR post_content LIKE '%FAQ%' ) AND post_content NOT LIKE '%wp:rank-math/faq-block%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		/* 3.0.171: inc/data/faq-edits.json brings each FAQ block to 6 to 8 questions (owner's rule). */
 		$file  = BISMIKA_DIR . '/inc/data/faq-edits.json';
 		$edits = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -2374,7 +2503,7 @@ class Bismika_Setup {
 			}
 			$c    = (string) get_post_field( 'post_content', $id, 'raw' );
 			$slug = (string) get_post_field( 'post_name', $id, 'raw' );
-			$n    = bismika_faq_to_block( $c, $slug );
+			$n    = bismika_faq_from_seed( bismika_faq_to_block( $c, $slug ), $slug );
 			if ( isset( $edits[ $slug ] ) ) {
 				$n = bismika_faq_edit( $n, (array) $edits[ $slug ], $slug );
 			}
@@ -2387,6 +2516,142 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'FAQ', 'bismika' ), sprintf( '%d articles: questions and answers set as the FAQ accordion', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.177: a Rank Math FAQ block on each response index page, from
+	 * inc/data/series-faqs.json ({ key: [ [question, answer], … ] }). The
+	 * block follows the index after a heading; a later run replaces it.
+	 * Journaled.
+	 */
+	private static function series_faqs() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/series-faqs.json';
+		$data = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$done = array();
+		foreach ( $data as $key => $faq ) {
+			$page = get_page_by_path( 'responses/' . sanitize_title( (string) $key ) );
+			if ( ! $page || count( (array) $faq ) < 6 ) {
+				continue;
+			}
+			$attrs = array();
+			$html  = '';
+			foreach ( array_values( (array) $faq ) as $i => $qa ) {
+				$id      = 'faq-question-series-' . sanitize_title( (string) $key ) . '-' . ( $i + 1 );
+				$attrs[] = array( 'id' => $id, 'title' => (string) $qa[0], 'content' => (string) $qa[1], 'visible' => true );
+				$html   .= '<div id="' . esc_attr( $id ) . '" class="rank-math-faq-item"><h3 class="rank-math-question">' . esc_html( (string) $qa[0] ) . '</h3><div class="rank-math-answer">' . wp_kses_post( (string) $qa[1] ) . '</div></div>';
+			}
+			$block = "<!-- bm:series-faq -->\n<!-- wp:heading {\"anchor\":\"frequently-asked-questions\"} -->\n<h2 class=\"wp-block-heading\" id=\"frequently-asked-questions\">Frequently asked questions</h2>\n<!-- /wp:heading -->\n\n"
+				. '<!-- wp:rank-math/faq-block ' . wp_json_encode( array( 'questions' => $attrs ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . " -->\n"
+				. '<div class="wp-block-rank-math-faq-block">' . $html . "</div>\n<!-- /wp:rank-math/faq-block -->\n<!-- /bm:series-faq -->";
+			$c   = (string) get_post_field( 'post_content', $page->ID, 'raw' );
+			$old = preg_replace( '~\s*<!-- bm:series-faq -->.*?<!-- /bm:series-faq -->~s', '', $c );
+			$n   = rtrim( $old ) . "\n\n" . $block;
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $page->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $page->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $page->ID );
+				$done[] = get_the_title( $page );
+			}
+		}
+		if ( $done ) {
+			self::row( 'Pages', __( 'Index FAQs', 'bismika' ), 'FAQ block set on: ' . implode( '; ', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.177: puts back the notes an article cites but no longer lists.
+	 *
+	 * Before 3.0.177 an article with several inserts in
+	 * inc/data/article-fixes.json kept only the last insert's notes, so
+	 * the text cited numbers the Notes list did not hold (cousin-marriage
+	 * cited 32 and listed 24). For every article whose text cites a note
+	 * missing from its footnotes, the note is restored from the inserts,
+	 * then notes and numbers are set in the order they appear. Journaled.
+	 */
+	private static function notes_repair() {
+		global $wpdb;
+		$file  = BISMIKA_DIR . '/inc/data/article-fixes.json';
+		$data  = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$known = array();
+		foreach ( (array) ( $data['inserts'] ?? array() ) as $ins ) {
+			$list = ( is_array( $ins ) && isset( $ins[0] ) ) ? $ins : array( $ins );
+			foreach ( $list as $one ) {
+				foreach ( (array) ( $one['notes'] ?? array() ) as $n ) {
+					if ( ! empty( $n['id'] ) ) {
+						$known[ (string) $n['id'] ] = (string) $n['content'];
+					}
+				}
+			}
+		}
+		foreach ( (array) glob( BISMIKA_DIR . '/inc/data/articles/*.json' ) as $seed ) {
+			$sd = json_decode( (string) file_get_contents( $seed ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			foreach ( (array) ( $sd['posts'] ?? array() ) as $r ) {
+				$fn = $r['meta']['footnotes'] ?? ( $r['footnotes'] ?? array() );
+				$fn = is_string( $fn ) ? json_decode( $fn, true ) : $fn;
+				foreach ( (array) $fn as $n ) {
+					if ( ! empty( $n['id'] ) && ! isset( $known[ (string) $n['id'] ] ) ) {
+						$known[ (string) $n['id'] ] = (string) $n['content'];
+					}
+				}
+			}
+		}
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%<sup data-fn=%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = array();
+		foreach ( array_map( 'intval', $ids ) as $id ) {
+			$c = (string) get_post_field( 'post_content', $id, 'raw' );
+			if ( ! preg_match_all( '~<sup data-fn="([^"]+)"~', $c, $m ) ) {
+				continue;
+			}
+			$order = array_values( array_unique( $m[1] ) );
+			$notes = json_decode( (string) get_post_meta( $id, 'footnotes', true ), true );
+			$notes = is_array( $notes ) ? $notes : array();
+			$by    = array();
+			foreach ( $notes as $n ) {
+				if ( isset( $n['id'] ) ) {
+					$by[ (string) $n['id'] ] = $n;
+				}
+			}
+			$added = 0;
+			foreach ( $order as $ref ) {
+				if ( ! isset( $by[ $ref ] ) && isset( $known[ $ref ] ) ) {
+					$by[ $ref ] = array( 'content' => $known[ $ref ], 'id' => $ref );
+					$added++;
+				}
+			}
+			if ( ! $added ) {
+				continue;
+			}
+			$seen = array();
+			$n2   = preg_replace_callback(
+				'~(<sup data-fn="([^"]+)"[^>]*><a href="#\2"[^>]*>)\d+(</a></sup>)~',
+				static function ( $x ) use ( &$seen ) {
+					if ( ! in_array( $x[2], $seen, true ) ) {
+						$seen[] = $x[2];
+					}
+					return $x[1] . ( array_search( $x[2], $seen, true ) + 1 ) . $x[3];
+				},
+				$c
+			);
+			$sorted = array();
+			foreach ( $order as $ref ) {
+				if ( isset( $by[ $ref ] ) ) {
+					$sorted[] = $by[ $ref ];
+					unset( $by[ $ref ] );
+				}
+			}
+			self::$journal->record_meta( $id, 'footnotes' );
+			update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( array_merge( $sorted, array_values( $by ) ), JSON_UNESCAPED_UNICODE ) ) );
+			if ( $n2 !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n2 ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			}
+			clean_post_cache( $id );
+			$done[] = get_the_title( $id ) . ' (' . $added . ')';
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Notes', 'bismika' ), 'Notes restored: ' . implode( '; ', $done ) );
 		}
 	}
 
@@ -2535,8 +2800,14 @@ class Bismika_Setup {
 		if ( '' === (string) $t || false === strpos( (string) $t, 'Alexander the Great Blunder' ) ) {
 			return $t;
 		}
-		$re  = '~live stream (?:“|&\#8220;)Farid Responds to the Quran(?:’|&\#8217;)s Alexander the Great Blunder(?:”|&\#8221;), November 2026,~u';
-		$new = 'live stream &#8220;<a href="https://www.youtube.com/watch?v=mEPirxUkypE" rel="nofollow noopener">Farid Responds to the Quran&#8217;s Alexander the Great Blunder</a>&#8221;, Apologetics Roadshow, 29 November 2026,';
+		/* 3.0.181: the full citation, linked or not, with or without channel, day and "CE", becomes one form naming Apostate Prophet. */
+		$q   = '(?:“|&\#8220;|")';
+		$qe  = '(?:”|&\#8221;|")';
+		$re  = '~David Wood, with the co-hosts he introduces as Mary and AP, live stream ' . $q . '(?:<a [^>]*>)?Farid Responds to the Quran(?:’|&\#8217;|\')s Alexander the Great Blunder!?(?:</a>)?' . $qe . ',(?: Apologetics Roadshow,)?(?: 29)? November 2026(?: CE)?,~u';
+		$new = 'David Wood, with Apostate Prophet (Ridvan Aydemir) and Mary, &#8220;<a href="https://www.youtube.com/watch?v=mEPirxUkypE" rel="nofollow noopener">Farid Responds to the Quran&#8217;s Alexander the Great Blunder!</a>&#8221;, live stream, <em>Apologetics Roadshow</em>, 29 November 2026,';
+		$t   = preg_replace( $re, $new, (string) $t );
+		$re  = '~live stream (?:“|&\#8220;)Farid Responds to the Quran(?:’|&\#8217;)s Alexander the Great Blunder(?:”|&\#8221;), November 2026(?: CE)?,~u';
+		$new = 'live stream &#8220;<a href="https://www.youtube.com/watch?v=mEPirxUkypE" rel="nofollow noopener">Farid Responds to the Quran&#8217;s Alexander the Great Blunder!</a>&#8221;, <em>Apologetics Roadshow</em>, 29 November 2026,';
 		return preg_replace( $re, $new, (string) $t );
 	}
 
@@ -2608,7 +2879,7 @@ class Bismika_Setup {
 		if ( ! is_array( $data ) ) {
 			return;
 		}
-		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ) ) );
+		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ), array_keys( (array) ( $data['replace'] ?? array() ) ) ) );
 		$done  = array();
 		foreach ( $slugs as $slug ) {
 			$post = bismika_post_by_slug( $slug );
@@ -2626,6 +2897,21 @@ class Bismika_Setup {
 				$changed[] = 'Abstract';
 			}
 
+			/* 3.0.211: exact phrases replaced, each once, wherever the live text still holds them (straight or curly apostrophe). */
+			foreach ( (array) ( $data['replace'][ $slug ] ?? array() ) as $pair ) {
+				if ( ! is_array( $pair ) || 2 !== count( $pair ) ) {
+					continue;
+				}
+				foreach ( array( "'", '’', '&#8217;' ) as $ap ) {
+					$from = str_replace( "'", $ap, (string) $pair[0] );
+					if ( false !== strpos( $content, $from ) ) {
+						$content   = str_replace( $from, str_replace( "'", $ap, (string) $pair[1] ), $content );
+						$changed[] = 'wording';
+						break;
+					}
+				}
+			}
+
 			/* 3.0.150: one insert, or a list of them, for an article. */
 			$inserts = $data['inserts'][ $slug ] ?? array();
 			$inserts = ( is_array( $inserts ) && isset( $inserts[0] ) ) ? $inserts : array( $inserts );
@@ -2636,10 +2922,23 @@ class Bismika_Setup {
 			 * its own, is removed first, and the new one is added below.
 			 */
 			if ( is_array( $ins ) && ! empty( $ins['supersedes'] ) && ! empty( $ins['marker'] ) && false === strpos( $content, (string) $ins['marker'] ) ) {
-				$old = strpos( $content, '<!-- ' . $ins['supersedes'] . ' -->' );
+				/* 3.0.185: 'supersedes' may name several earlier versions; the first found is replaced. */
+				$old = false;
+				foreach ( (array) $ins['supersedes'] as $sup ) {
+					$old = strpos( $content, '<!-- ' . $sup . ' -->' );
+					if ( false !== $old ) {
+						break;
+					}
+				}
 				if ( false !== $old ) {
 					$own = strpos( $content, '<!-- wp:heading', $old );
 					$end = false !== $own ? strpos( $content, '<!-- wp:heading', $own + 10 ) : false;
+					/* 3.0.184: a section with sub-headings is cut up to the heading that holds 'supersedes_until'. */
+					if ( ! empty( $ins['supersedes_until'] ) ) {
+						$u   = strpos( $content, (string) $ins['supersedes_until'], $old );
+						$end = false !== $u ? strrpos( substr( $content, 0, $u ), '<!-- wp:heading' ) : false;
+						$end = ( false !== $end && $end > $old ) ? $end : false;
+					}
 					if ( false !== $end ) {
 						$content   = substr( $content, 0, $old ) . substr( $content, $end );
 						$changed[] = 'section replaced';
@@ -2665,9 +2964,20 @@ class Bismika_Setup {
 					}
 				}
 				if ( is_array( $ins ) && false !== $at ) {
-					$notes   = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
-					$notes   = is_array( $notes ) ? $notes : array();
+					/* 3.0.177: notes accumulate across several inserts; each used to overwrite the last. */
+					if ( null === $notes ) {
+						$notes = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
+						$notes = is_array( $notes ) ? $notes : array();
+					}
+					/* 3.0.184: the notes of a superseded version go with it. */
+					if ( ! empty( $ins['drop_notes'] ) ) {
+						$drop  = array_map( 'strval', (array) $ins['drop_notes'] );
+						$notes = array_values( array_filter( $notes, static function ( $n ) use ( $drop ) { return ! in_array( (string) ( $n['id'] ?? '' ), $drop, true ); } ) );
+					}
 					foreach ( (array) ( $ins['notes'] ?? array() ) as $n ) {
+						if ( in_array( (string) $n['id'], array_column( $notes, 'id' ), true ) ) {
+							continue;
+						}
 						$notes[] = array( 'content' => (string) $n['content'], 'id' => (string) $n['id'] );
 					}
 					if ( false === strpos( $content, '<!-- wp:footnotes' ) ) {
