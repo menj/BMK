@@ -665,12 +665,34 @@ function bismika_caption_credits( $html ) {
 			$text = rtrim( $before, " \t\n\x0B\xC2\xA0|-—–(;,:" );
 			$text = preg_replace( '~\(\s*$~', '', $text );
 			$cred = rtrim( substr( $inner, $at ), ' )' );
+			$cred = bismika_credit_source( $cred );
 			$out  = ( '' !== trim( wp_strip_all_tags( $text ) ) ? '<span class="bismika-fig__text">' . $text . '</span>' : '' ) . '<span class="bismika-fig__credit">' . $cred . '</span>';
 			return $m[1] . $out . $m[4];
 		},
 		(string) $html
 	);
 }
+/**
+ * 3.0.174: a credit names the source, not the photographer (owner's order):
+ * "Photo by Maor Attias on Pexels" and "Photo: Maor Attias / Pexels" read
+ * "Pexels"; a Commons credit keeps its licence ("Wikimedia Commons, CC BY-SA
+ * 4.0"). The link to the photograph's own page, which names its author, stays.
+ *
+ * @param string $cred The credit (may hold a link).
+ * @return string
+ */
+function bismika_credit_source( $cred ) {
+	$src = 'Pexels|Pixabay|Unsplash|Flickr|Wikimedia Commons|Wikipedia Commons|Wikimedia|Wikipedia';
+	return (string) preg_replace_callback(
+		'~(?:Photo(?:graph)?|Image|Picture|Illustration|Painting|Map|Drawing|Engraving)(?:\s+by\s+[^<]*?\s+(?:on|from|via|at)\s+|\s*:\s*[^<]*?\s*(?:/|,|\x{2013}|-|\bon\b|\bvia\b|\bfrom\b)\s*)(' . $src . ')\b~iu',
+		static function ( $m ) {
+			$name = strtolower( $m[1] );
+			return 0 === strpos( $name, 'wiki' ) ? 'Wikimedia Commons' : $m[1];
+		},
+		(string) $cred
+	);
+}
+
 add_filter( 'the_content', 'bismika_caption_credits', 30 ); // After do_shortcode (11) builds the classic captions.
 
 /**

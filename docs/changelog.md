@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.174] - Source only - 2026-12-04
+
+### Changed
+
+- Changed: a picture's credit names only its source, not the photographer (owner's order): "Photo by … on Pexels" and "Photo: … / Pexels" read "Pexels", likewise Pixabay; a Wikimedia Commons credit keeps its licence. A linked credit still links to the photograph's own page, which names its author (`bismika_credit_source()`). Applied as the page is drawn; the stored captions are unchanged.
+
+---
+
 ## [3.0.173] - Pictures described - 2026-12-04
 
 ### Added and fixed

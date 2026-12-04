@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.173
+Stable tag: 3.0.174
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.174 =
+Captions credit the source only (Pexels, Pixabay, Wikimedia Commons). No Site Setup step.
 
 = 3.0.173 =
 The Holy Spirit article, captions that describe the picture, and a description for every picture. Site Setup version 132.
@@ -691,6 +694,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.174 =
+* Changed: a picture's credit names only its source, not the photographer (owner's order): "Photo by … on Pexels" and "Photo: … / Pexels" read "Pexels", likewise Pixabay; a Wikimedia Commons credit keeps its licence. A linked credit still links to the photograph's own page, which names its author (`bismika_credit_source()`). Applied as the page is drawn; the stored captions are unchanged.
 
 = 3.0.173 =
 * Added: "The Spirit and the Angels: Is the Holy Spirit Gabriel in the Qur'an?" (`spirit-and-angels`, scheduled 10 January 2028), answering the argument that "the angels and the Spirit" (Qur'an 97:4, 78:38) makes the Spirit other than an angel: the specific joined to the general (2:98, 2:238, 33:7, 55:68), al-Tabari and Ibn Kathir on 97:4, 78:38, 19:17 and 2:98, the one act of revelation ascribed to Gabriel, the Holy Spirit and the angels, and al-Bukhari 3, 50, 453, 3213, 3232, Muslim 177, 2490, 2996; seven-question FAQ block; featured photograph by Bakr Magrabi (Pexels).

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.174
+
+Upload as before (folder named `BMK`) and clear any page cache; captions show the source alone at once. Site Setup stays at version 132.
+
 ## Upgrading to 3.0.173
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 132 adds the Holy Spirit article (scheduled) with its photograph and FAQ, and writes a description into every picture in the articles and the Media Library (`alts`; Undo restores them). Clear any page cache.
