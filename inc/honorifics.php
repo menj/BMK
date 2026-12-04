@@ -47,6 +47,8 @@ function bismika_honorifics() {
 		"\u{FD48}" => array( 'alayhim-salam', 'peace be upon them' ),
 		"\u{FD41}" => array( 'radiyallahu-anhu', 'may God be pleased with him' ),
 		"\u{FD42}" => array( 'radiyallahu-anha', 'may God be pleased with her' ),
+		"\u{FD43}" => array( 'radiyallahu-anhum', 'may God be pleased with them' ),
+		"\u{FD40}" => array( 'rahimahullah', 'may God have mercy on him' ),
 		"\u{FDFE}" => array( 'subhanahu-wa-taala', 'glorified and exalted is He' ),
 		"\u{FDFF}" => array( 'azza-wa-jall', 'mighty and majestic is He' ),
 		"\u{FDFB}" => array( 'jalla-jalaluhu', 'exalted is His majesty' ),
@@ -108,6 +110,16 @@ function bismika_honorific_for( $form, $before, $main = '' ) {
 	$word = preg_match( '/([\p{L}\p{M}\'’?]+?)(?:[\'’?]s?)?[\s\x{00A0}]*$/u', $near, $w ) ? $w[1] : '';
 
 	/* The Companions: raḍiya Allāhu ʿanhu, or ʿanhā for a woman. */
+	/* 3.0.172: after "Companions" (R) or (RA) is the plural, raḍiya Allāhu ʿanhum; after a later scholar a bare (R) is raḥimahu Allāh. */
+	if ( ( 'r' === $f || 'ra' === $f || 'r.a' === $f ) && preg_match( '/^(?:Companions|companions|Sahabah|Sahaba)$/u', $word ) ) {
+		return "\u{FD43}";
+	}
+	if ( ( 'r' === $f || 'rahimahullah' === $f ) && ( 'rahimahullah' === $f || preg_match( '/^(?:Junayd|Junaid|Thawri|Hujwiri|Bukhari|Muslim|Nawawi|Shafi\'i|Shafii|Taymiyyah|Qayyim|Ghazali|Hanbal|Malik|Hanifa|Kathir|Tabari|Qurtubi|Dhahabi|Hajar|Albani)$/u', $word ) ) ) {
+		return "\u{FD40}";
+	}
+	if ( 'r' === $f ) {
+		$f = 'ra';
+	}
 	if ( in_array( $f, array( 'ra', 'r.a', 'radiyallahu anhu', 'radiyallahu anha', 'radi allahu anhu', 'radi allahu anha' ), true ) ) {
 		if ( false !== strpos( $f, 'anha' ) || preg_match( '/^(?:she|her|She|Her)$/', $word ) ) {
 			return "\u{FD42}";
@@ -220,7 +232,7 @@ function bismika_honorifics_convert( $text, array &$stats ) {
 		return $text;
 	}
 	$main  = bismika_honorific_main( $text );
-	$forms = 'P|p|PBUH|pbuh|Pbuh|SAW|saw|SAWS|saws|S\.A\.W\.?|s\.a\.w\.?|S\.A\.W\.S\.?|AS|A\.S\.?|S|s|RA|ra|Ra|R\.A\.?|r\.a\.?|[Mm]ay (?:[Aa]llah|God) bless him and grant him peace|[Mm]ay (?:peace|pface) be (?:upon )?him|[Pp]eace be upon him|[Pp]eace be upon her|[Pp]eace be upon them|[Rr]adi(?:y?a)?[\s-]?[Aa]llahu? [Aa]nh[ua]';
+	$forms = 'P|p|PBUH|pbuh|Pbuh|SAW|saw|SAWS|saws|S\.A\.W\.?|s\.a\.w\.?|S\.A\.W\.S\.?|AS|A\.S\.?|S|s|RA|ra|Ra|R|[Rr]ahimahullah|[Rr]ahimahu [Aa]llah|R\.A\.?|r\.a\.?|[Mm]ay (?:[Aa]llah|God) bless him and grant him peace|[Mm]ay (?:peace|pface) be (?:upon )?him|[Pp]eace be upon him|[Pp]eace be upon her|[Pp]eace be upon them|[Rr]adi(?:y?a)?[\s-]?[Aa]llahu? [Aa]nh[ua]';
 	$re    = '~(?<=[\s\x{00A0}>;\p{L}\'’`?])(?:<sup\b[^>]*>\s*)?\((' . $forms . ')\)(?:\s*</sup>)?~u';
 	return (string) preg_replace_callback( $re, static function ( $m ) use ( $text, $main, &$stats ) {
 		$start = $m[0][1];
@@ -278,7 +290,7 @@ function bismika_honorifics_render( $html ) {
 	 */
 	$repeat = 'the_content' === current_filter() && is_singular() ? (string) bismika_opt( 'bismika_honorific_repeat' ) : 'every';
 	$seen   = array();
-	$person = array( "\u{FD47}", "\u{FD4D}", "\u{FD48}", "\u{FD41}", "\u{FD42}" );
+	$person = array( "\u{FD47}", "\u{FD4D}", "\u{FD48}", "\u{FD41}", "\u{FD42}", "\u{FD43}", "\u{FD40}" );
 	$head   = false;
 	$quote  = 0; // a quotation (a hadith, a report) keeps its wording: every salutation shows, and none counts for the article's own text
 	foreach ( $parts as $i => $part ) {

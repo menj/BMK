@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.172] - Honorifics in every article - 2026-12-04
+
+### Changed
+
+- Changed: bracketed honorifics become ligatures in every article, guest articles included (owner's rule, 2026-12-04); `salutations` no longer skips guest writers. 33 "the Prophet (P)" in the seed written as ﷺ.
+- Added: a bare "(R)" after a Companion becomes ﵁, or ﵂ after a woman Companion (Umar, Hafsa). After a later scholar (al-Junayd, al-Thawri, al-Hujwiri, al-Nawawi and others) "(R)" or "(rahimahullah)" becomes ﵀ raḥimahu Allāh, and after "Companions" (R)/(RA) becomes ﵃ raḍiya Allāhu ʿanhum, each shown as its new picture (`rahimahullah.webp`, `radiyallahu-anhum.webp`, Noto Naskh Arabic, matching the others). "(T)" after Allah and (RA)/(r.a.) were already converted.
+
+---
+
 ## [3.0.171] - Six to eight questions - 2026-12-04
 
 ### Changed
