@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.240] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad is published, dated 4 December 2026, instead of scheduled.
+
 ## [3.0.239] - 2026-12-04
 
 ### Changed
