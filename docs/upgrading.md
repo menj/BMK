@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.211
+
+Run Site Setup: `article_fixes` rewords the al Faruqi article.
+
 ## 3.0.210
 
 Run Site Setup: `retitles` and `seo_titles` store the new title.

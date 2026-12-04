@@ -2879,7 +2879,7 @@ class Bismika_Setup {
 		if ( ! is_array( $data ) ) {
 			return;
 		}
-		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ) ) );
+		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ), array_keys( (array) ( $data['replace'] ?? array() ) ) ) );
 		$done  = array();
 		foreach ( $slugs as $slug ) {
 			$post = bismika_post_by_slug( $slug );
@@ -2895,6 +2895,21 @@ class Bismika_Setup {
 			if ( '' !== $abstract && ! preg_match( '~<!-- wp:(?:abstract-box/abstract|bismika/abstract)\b~', $content ) ) {
 				$content   = "<!-- wp:abstract-box/abstract {\"title\":\"Abstract\",\"titleTag\":\"h2\"} -->\n<!-- wp:paragraph -->\n<p>" . wp_kses_post( $abstract ) . "</p>\n<!-- /wp:paragraph -->\n<!-- /wp:abstract-box/abstract -->\n\n" . ltrim( $content );
 				$changed[] = 'Abstract';
+			}
+
+			/* 3.0.211: exact phrases replaced, each once, wherever the live text still holds them (straight or curly apostrophe). */
+			foreach ( (array) ( $data['replace'][ $slug ] ?? array() ) as $pair ) {
+				if ( ! is_array( $pair ) || 2 !== count( $pair ) ) {
+					continue;
+				}
+				foreach ( array( "'", '’', '&#8217;' ) as $ap ) {
+					$from = str_replace( "'", $ap, (string) $pair[0] );
+					if ( false !== strpos( $content, $from ) ) {
+						$content   = str_replace( $from, str_replace( "'", $ap, (string) $pair[1] ), $content );
+						$changed[] = 'wording';
+						break;
+					}
+				}
 			}
 
 			/* 3.0.150: one insert, or a list of them, for an article. */

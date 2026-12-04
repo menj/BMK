@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.211] - 2026-12-04
+
+### Changed
+- Ismail al Faruqi on Christian Ethics reads as an exposition of his thought: the prose no longer narrates "the book" (citations to it stay), the abstract is shorter, and the paragraph on his critics states his answer. article_fixes gains 'replace': exact phrases swapped where the live text still holds them.
+
 ## [3.0.210] - 2026-12-04
 
 ### Changed
