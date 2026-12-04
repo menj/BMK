@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.222
+Stable tag: 3.0.223
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.223 =
+Greifenhagen on Ahad (greifenhagen-ahad) is scheduled for 6 December 2026. The schedule step now applies a date changed after its first run, for slugs listed under redate in schedule.json.
 
 = 3.0.222 =
 The Jewish plurality article (jewish-plurality-trinity) is revised to the writing standards: two remaining reframes rewritten as plain statements, in the draft and, through article_fixes, on the site.
@@ -839,6 +842,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.223 =
+* Greifenhagen on Ahad (greifenhagen-ahad) is scheduled for 6 December 2026. The schedule step now applies a date changed after its first run, for slugs listed under redate in schedule.json.
 = 3.0.222 =
 * The Jewish plurality article (jewish-plurality-trinity) is revised to the writing standards: two remaining reframes rewritten as plain statements, in the draft and, through article_fixes, on the site.
 = 3.0.221 =

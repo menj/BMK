@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.223
+
+Update the theme and run Site Setup: the schedule step moves Greifenhagen on Ahad to 6 December 2026, 09:00. Nothing else changes.
+
 ## 3.0.222
 
 No action beyond Site Setup.
