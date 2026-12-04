@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.197] - Charlie Kirk: the dates - 2026-12-04
+
+### Changed
+- `2026-12-charlie-kirk-islam.json`: section "The dates" with Qur'an 33:57; 3,018 words, 23 notes, 8 FAQ questions.
+
 ## [3.0.196] - Charlie Kirk draft - 2026-12-04
 
 ### Added

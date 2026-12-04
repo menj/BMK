@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.196
+Stable tag: 3.0.197
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.197 =
+"Charlie Kirk on Islam" gains the dates of his statements and his death, with Qur'an 33:57. Site Setup version 145.
 
 = 3.0.196 =
 New draft: "Charlie Kirk on Islam: A Reply". Site Setup version 145.
@@ -760,6 +763,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.197 =
+* Changed: draft "Charlie Kirk on Islam": new section "The dates" (the interview released 30 July 2025; the post of 8 September; his death on 10 September), with Qur'an 33:57, and an eighth FAQ question.
 
 = 3.0.196 =
 * Added: draft "Charlie Kirk on Islam: A Reply" (`charlie-kirk-islam`), with how he died, its featured image and FAQ.

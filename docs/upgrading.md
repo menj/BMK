@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.197
+
+Upload the theme and open the Dashboard; Site Setup 145 writes the revised Charlie Kirk draft.
+
 ## Upgrading to 3.0.196
 
 Upload the theme and open the Dashboard; Site Setup 145 adds the draft "Charlie Kirk on Islam". Review and publish it from Posts.
