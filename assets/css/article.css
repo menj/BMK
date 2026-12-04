@@ -448,3 +448,16 @@ a.bismika-fact:hover .bismika-fact__arrow { transform: translateY(2px); }
 .bismika-book-cover img { display: block; width: 100% !important; height: auto; border-radius: var(--bm-r-card, 12px); box-shadow: 0 10px 28px rgba(16, 32, 64, .18); }
 .wp-block-post-content :is(blockquote, .wp-block-quote, .wp-block-pullquote, .wp-block-group.has-background) { display: flow-root; }
 @media (max-width: 700px) { .bismika-book-cover.alignright { float: none; width: 220px; max-width: 70%; margin: 8px auto 24px !important; } }
+
+/* 3.0.241: verdict badges. A claim's verdict reads as a labelled pill: navy label, then the verdict in gold (manipulation) or red (falsehood). */
+.bm-verdict { display: inline-flex; align-items: stretch; margin: 4px 0 20px; padding: 0; border: 1px solid var(--bm-border, #d9dde5); border-radius: 999px; overflow: hidden; font-family: var(--bm-sans, system-ui, sans-serif); font-size: .82rem; letter-spacing: .04em; line-height: 1; }
+.bm-verdict__label { padding: 8px 14px; background: var(--bm-navy, #102040); color: #fff; text-transform: uppercase; font-weight: 700; }
+.bm-verdict__value { padding: 8px 16px; font-weight: 600; color: var(--bm-ink, #102040); background: linear-gradient(90deg, rgba(196, 154, 60, .16), rgba(196, 154, 60, .04)); }
+.bm-verdict--falsehood { border-color: rgba(176, 42, 42, .35); }
+.bm-verdict--falsehood .bm-verdict__label { background: #8f2323; }
+.bm-verdict--falsehood .bm-verdict__value { color: #8f2323; background: linear-gradient(90deg, rgba(176, 42, 42, .12), rgba(176, 42, 42, .03)); }
+.bm-verdict--manipulation .bm-verdict__label { background: var(--bm-navy, #102040); border-right: 3px solid var(--bm-gold, #c49a3c); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bm-verdict__value { color: #f1e6cc; } :root:not([data-theme="light"]) .bm-verdict--falsehood .bm-verdict__value { color: #f2b3b3; } }
+:root[data-theme="dark"] .bm-verdict__value { color: #f1e6cc; }
+:root[data-theme="dark"] .bm-verdict--falsehood .bm-verdict__value { color: #f2b3b3; }
+@media print { .bm-verdict__label { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
