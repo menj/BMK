@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.243
+
+Run Site Setup (version 147); the articles step replaces the text of the article.
+
 ## 3.0.242
 
 Run Site Setup (version 147); the series step rewrites the preamble.
