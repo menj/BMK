@@ -2224,7 +2224,10 @@ class Bismika_Setup {
 		if ( ! function_exists( 'bismika_god_honorifics_content' ) ) {
 			return;
 		}
-		$own   = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		/* 3.0.246: every writer but the non-Muslims listed in honorific-writers.json (owner's rule, 2026-12-04). */
+		$hw    = json_decode( (string) @file_get_contents( BISMIKA_DIR . '/inc/data/honorific-writers.json' ), true ); // phpcs:ignore
+		$skipw = array_map( 'strtolower', (array) ( $hw['non_muslim_writers'] ?? array() ) );
+		$skips = (array) ( $hw['non_muslim_slugs'] ?? array() );
 		$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status NOT IN ('trash','auto-draft','inherit')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$marks = 0;
 		$links = 0;
@@ -2233,10 +2236,17 @@ class Bismika_Setup {
 		foreach ( $ids as $id ) {
 			$id    = (int) $id;
 			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) ) ) );
-			if ( $names && array_diff( $names, $own ) ) {
+			$old = (string) get_post_field( 'post_content', $id, 'raw' );
+			if ( array_intersect( $names, $skipw ) || in_array( get_post_field( 'post_name', $id ), $skips, true ) ) {
+				/* Marks put on a non-Muslim writer's text by an earlier run come off. */
+				$clean = preg_replace( '/ ?[' . implode( '', bismika_god_ligatures() ) . ']/u', '', $old );
+				if ( $clean !== $old ) {
+					self::$journal->record_post_raw( $id, array( 'post_content' ) );
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $clean ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( $id );
+				}
 				continue;
 			}
-			$old = (string) get_post_field( 'post_content', $id, 'raw' );
 			$new = bismika_reference_links_content( bismika_god_honorifics_content( $old ) );
 			if ( $new !== $old ) {
 				$marks += max( 0, preg_match_all( $lig, $new ) - preg_match_all( $lig, $old ) );

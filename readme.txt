@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.245
+Stable tag: 3.0.246
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.246 =
+Honorifics for God now go into guest articles by Muslim writers as well (owner's rule, 2026-12-04). Articles by non-Muslim writers, listed in inc/data/honorific-writers.json, are skipped, and marks an earlier run put on them are removed. Run Site Setup.
 
 = 3.0.245 =
 Writing-skill pass extended to 19 more of the owner's and the site's own articles that carry no guest-author field: 72 wording fixes, including one conceding sentence removed. Articles by other writers reproduced under the team byline (Iqbal, Maccoby, Donner, Qadhi, al-Umari, Said and others) are left as written. Run Site Setup.
@@ -907,6 +910,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.246 =
+* Honorifics for God now go into guest articles by Muslim writers as well (owner's rule, 2026-12-04). Articles by non-Muslim writers, listed in inc/data/honorific-writers.json, are skipped, and marks an earlier run put on them are removed.
 
 = 3.0.245 =
 * Writing-skill pass extended to 19 more of the owner's and the site's own articles that carry no guest-author field: 72 wording fixes, including one conceding sentence removed. Articles by other writers reproduced under the team byline (Iqbal, Maccoby, Donner, Qadhi, al-Umari, Said and others) are left as written.

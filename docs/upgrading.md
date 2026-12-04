@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.246
+
+Run Site Setup (version 147); the god_honorifics step covers Muslim guest writers.
+
 ## 3.0.245
 
 Run Site Setup (version 147).
