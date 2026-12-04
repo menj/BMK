@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.191
+Stable tag: 3.0.192
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.192 =
+Site Setup now shows a progress screen while it runs, instead of a blank Dashboard. Site Setup version 145.
 
 = 3.0.191 =
 A draft reply on the "Islamic dilemma"; the Apostate Prophet preamble adds his income. Site Setup version 145.
@@ -745,6 +748,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.192 =
+* Changed: a pending Site Setup no longer runs inside the Dashboard request. The first admin page shows "Updating Bismika Allahuma" with the theme and setup versions, a progress bar and a timer; it starts the run over admin-ajax, polls it, and on completion shows the number of changes with links to the report and the Dashboard. "Run again" hands over to the same screen.
 
 = 3.0.191 =
 * Added: draft "The Islamic Dilemma: Apostate Prophet and the Earlier Books" (islamic-dilemma; 2,812 words, 11 notes), with FAQ block and featured image (Pexels 2355408).

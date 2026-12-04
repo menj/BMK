@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.192] - Site Setup progress screen - 2026-12-04
+
+### Changed
+- `inc/site-setup/progress.php` (new), `assets/css/site-setup-progress.css`, `assets/js/site-setup-progress.js`: while a setup version is pending, an administrator's admin page is replaced by a progress screen; AJAX actions `bismika_setup_run` and `bismika_setup_status` (nonce `bismika_setup_progress`). POST requests are never interrupted. Light and dark colours; reduced motion respected.
+- `bismika_setup_maybe_run()` is no longer hooked to `admin_init`; new helpers `bismika_setup_pending()`, `bismika_setup_running()`.
+
 ## [3.0.191] - Islamic dilemma; Apostate Prophet income - 2026-12-04
 
 ### Added

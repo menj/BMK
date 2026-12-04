@@ -1,0 +1,72 @@
+/* Site Setup progress screen (3.0.192). Colours follow the admin palette in admin-options.css. */
+:root {
+	--bsp-deep: #15274c;
+	--bsp-accent: #4267b2;
+	--bsp-light: #f0f3f9;
+	--bsp-text: #4a5570;
+	--bsp-border: #dce3f1;
+	--bsp-card: #ffffff;
+	--bsp-ok: #1f7a4d;
+	--bsp-warn: #9a5b00;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bsp-deep: #e8edf7;
+		--bsp-accent: #8fb0f0;
+		--bsp-light: #10172a;
+		--bsp-text: #b9c3d9;
+		--bsp-border: #26324d;
+		--bsp-card: #172038;
+		--bsp-ok: #6fd3a0;
+		--bsp-warn: #f0b860;
+	}
+}
+* { box-sizing: border-box; }
+body.bsp {
+	margin: 0;
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 16px;
+	background: var(--bsp-light);
+	color: var(--bsp-text);
+	font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.bsp-card {
+	width: 100%;
+	max-width: 440px;
+	padding: 40px 32px;
+	background: var(--bsp-card);
+	border: 1px solid var(--bsp-border);
+	border-radius: 12px;
+	text-align: center;
+}
+.bsp-logo { display: block; margin: 0 auto 16px; border-radius: 50%; }
+.bsp-title { margin: 0; color: var(--bsp-deep); font-size: 20px; font-weight: 600; }
+.bsp-meta { margin: 4px 0 24px; font-size: 13px; letter-spacing: .02em; }
+.bsp-bar { height: 4px; overflow: hidden; border-radius: 2px; background: var(--bsp-border); }
+.bsp-bar span {
+	display: block;
+	width: 35%;
+	height: 100%;
+	border-radius: 2px;
+	background: var(--bsp-accent);
+	animation: bsp-slide 1.4s ease-in-out infinite;
+}
+.bsp.is-done .bsp-bar span { width: 100%; background: var(--bsp-ok); animation: none; }
+.bsp.is-failed .bsp-bar span { width: 100%; background: var(--bsp-warn); animation: none; }
+@keyframes bsp-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }
+@media (prefers-reduced-motion: reduce) { .bsp-bar span { animation: none; width: 100%; opacity: .5; } }
+.bsp-msg { margin: 20px 0 0; color: var(--bsp-deep); }
+.bsp-time { margin: 4px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.bsp-actions { margin: 24px 0 0; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.bsp-btn {
+	display: inline-block;
+	padding: 10px 20px;
+	border-radius: 6px;
+	background: var(--bsp-accent);
+	color: #fff;
+	text-decoration: none;
+	font-weight: 600;
+}
+.bsp-link { color: var(--bsp-accent); font-size: 14px; }
