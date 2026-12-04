@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.215
+
+Run Site Setup: `articles`, `photos` and `schedule` add the article.
+
+## 3.0.214
+
+No action beyond Site Setup.
+
 ## 3.0.213
 
 Run Site Setup (`article_fixes`) to add the cover.
