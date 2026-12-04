@@ -59,6 +59,10 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - A weak report is said to be weak as a fact of the hadith science, never hidden and never presented as sound.
 - Gradings go in `inc/data/hadith-grades.json` (step `hadith_grades`). **Guest articles are never touched** (owner's rule): a post whose writer is anyone but Mohd Elfie Nieshaem Juferi or the Bismika Allahuma Team stays as written.
 
+## FAQ sections (owner's rule, set 2026-12-04)
+
+- **Every FAQ section is Rank Math's FAQ block** (`rank-math/faq-block`), which the theme shows as the accordion. Never write one as plain paragraphs; `bismika_faq_to_block()` in `inc/site-setup/faq-blocks.php` converts that form.
+
 ## Images (owner's fixed rule, set 2026-11-27)
 
 - **Every article has a featured image**, published, scheduled or draft, new or revised. None is released without one; see SSOT §9e-ii.

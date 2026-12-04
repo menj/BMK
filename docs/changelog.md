@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.170] - The FAQ accordion everywhere - 2026-12-04
+
+### Fixed
+
+- Plain "Frequently asked questions" sections (a bold question and its
+  answer per paragraph) are now Rank Math FAQ blocks, so they show as the
+  theme's accordion and carry the FAQPage schema: new Site Setup step
+  `faq_blocks` and `inc/site-setup/faq-blocks.php`. Three articles on the
+  live site had them (all 386 posts checked). Guest articles are skipped.
+
 ## [3.0.169] - The Qur'an that intercedes - 2026-12-03
 
 ### Added
