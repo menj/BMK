@@ -1,0 +1,38 @@
+{
+	"_note": "God honorifics (god_honorifics step) are applied to every article except those by the non-Muslim writers below (owner's rule, 2026-12-04: a guest article by a Muslim takes them). Names match the guest-author field, lower case; slugs cover texts by non-Muslims reproduced under the team byline. Marks already added to these are removed.",
+	"non_muslim_writers": [
+		"charley reese",
+		"edward w. said",
+		"eric laupot",
+		"f. f. bruce",
+		"glenn c. altschuler",
+		"hans küng",
+		"israeli watch",
+		"jeremiah mcauliffe",
+		"karen armstrong",
+		"kersey graves",
+		"majid fakhry",
+		"paul f. knitter",
+		"tom harpur",
+		"the reviewer",
+		"aragorn of arathorn"
+	],
+	"non_muslim_slugs": [
+		"book-review-of-ibn-warraqs-the-quest-for-the-historical-muhammad-ny-2000",
+		"ibn-warraq-quest-for-historical-muhammad-review",
+		"the-problem-of-paul",
+		"problem-of-paul",
+		"the-invalidity-of-the-crucifixion-of-jesus-as-an-atonement-of-sin",
+		"crucifixion-of-jesus-as-atonement-invalid",
+		"review-of-christoph-luxenberg-die-syro-aramaische-lesart-des-koran-ein-beitrag-zur-entschlusselung-der-koransprache",
+		"luxenberg-syro-aramaic-reading-of-the-koran-review",
+		"ibn-warraq-the-origins-of-the-koran",
+		"the-art-of-the-gospels-theology-as-fictional-narrative",
+		"art-of-gospels",
+		"the-spuriousness-of-so-called-pauline-epistles-exemplified-by-the-epistle-to-the-galatians",
+		"spurious-pauline-epistles-galatians",
+		"on-the-integrity-of-the-bible",
+		"islam-through-western-eyes",
+		"jesus-and-the-dead-sea-scrolls"
+	]
+}
