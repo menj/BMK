@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.172
+Stable tag: 3.0.173
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.173 =
+The Holy Spirit article, captions that describe the picture, and a description for every picture. Site Setup version 132.
 
 = 3.0.172 =
 Bracketed honorifics become ligatures in every article, guest articles included; bare (R) handled. Site Setup version 131.
@@ -688,6 +691,12 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.173 =
+* Added: "The Spirit and the Angels: Is the Holy Spirit Gabriel in the Qur'an?" (`spirit-and-angels`, scheduled 10 January 2028), answering the argument that "the angels and the Spirit" (Qur'an 97:4, 78:38) makes the Spirit other than an angel: the specific joined to the general (2:98, 2:238, 33:7, 55:68), al-Tabari and Ibn Kathir on 97:4, 78:38, 19:17 and 2:98, the one act of revelation ascribed to Gabriel, the Holy Spirit and the angels, and al-Bukhari 3, 50, 453, 3213, 3232, Muslim 177, 2490, 2996; seven-question FAQ block; featured photograph by Bakr Magrabi (Pexels).
+* Fixed: a caption that was only a credit ("Photo by … on Pixabay") now begins with what the picture shows: the written caption for its file, else its description (`bismika_caption_describe()`); the featured picture falls back to its description, then its title.
+* Added: every picture has a description (owner's order). inc/data/image-alts.json holds written descriptions for 208 files (scans of lexicons, commentaries and manuscripts, by their old and their new names); `alts` now writes them into the articles as well as the Media Library, replacing an empty, file-name, one-word or "Figure N" alt, guest articles included (alt text only). The page applies them as it is drawn too. The decorative end mark keeps its empty alt.
+* Fixed: the two honorific pictures added in 3.0.172 (﵀, ﵃) had no style rule and did not show; assets/css/honorifics.css now has them.
 
 = 3.0.172 =
 * Changed: bracketed honorifics become ligatures in every article, guest articles included (owner's rule, 2026-12-04); `salutations` no longer skips guest writers. 33 "the Prophet (P)" in the seed written as ﷺ.

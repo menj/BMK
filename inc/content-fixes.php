@@ -373,9 +373,37 @@ function bismika_alt_title_usable( $title ) {
 	return '' !== $title && false !== strpos( $title, ' ' ) && false === strpos( $title, '_' ) && ! preg_match( '/\.(?:jpe?g|png|gif|webp|avif)$/i', $title ) && ! preg_match( '/^(?:rp_|img|dsc|image|screenshot|cropped)/i', $title );
 }
 
-/** The description for a library image: its alt, a readable title, or its file's name. */
+/**
+ * 3.0.173: the written description of a picture, by its file's name
+ * (inc/data/image-alts.json), for pictures whose alt was empty, a file name
+ * or a single word.
+ */
+function bismika_alt_from_map( $path ) {
+	static $map = null;
+	if ( null === $map ) {
+		$file = BISMIKA_DIR . '/inc/data/image-alts.json';
+		$map  = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+	$base = basename( (string) wp_parse_url( (string) $path, PHP_URL_PATH ) );
+	return isset( $map[ $base ] ) ? (string) $map[ $base ] : '';
+}
+
+/** Whether an alt describes the picture: three words or more, not a file name. */
+function bismika_alt_is_poor( $alt ) {
+	$alt = trim( html_entity_decode( (string) $alt, ENT_QUOTES, 'UTF-8' ) );
+	return '' === $alt || bismika_alt_is_filename( $alt ) || str_word_count( $alt ) < 3 || (bool) preg_match( '/^(?:figure|image|photo|picture)\s*\d*$/i', $alt );
+}
+
+/** The description for a library image: its alt, the written description, a readable title, or its file's name. */
 function bismika_alt_for_attachment( $id ) {
 	$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+	if ( '' !== $alt && ! bismika_alt_is_poor( $alt ) ) {
+		return $alt;
+	}
+	$mapped = bismika_alt_from_map( (string) get_post_meta( $id, '_wp_attached_file', true ) );
+	if ( '' !== $mapped ) {
+		return $mapped;
+	}
 	if ( '' !== $alt && ! bismika_alt_is_filename( $alt ) ) {
 		return $alt;
 	}
@@ -402,11 +430,18 @@ add_filter( 'the_content', static function ( $html ) {
 	}
 	return preg_replace_callback( '~<img\b[^>]*>~i', static function ( $m ) {
 		$tag = $m[0];
-		if ( preg_match( '~\balt=(["\'])\s*([^"\']*\S[^"\']*)\1~i', $tag, $has ) && ! bismika_alt_is_filename( html_entity_decode( $has[2] ) ) ) {
+		if ( false !== strpos( $tag, 'tombstone' ) ) {
+			return $tag; // The end mark is decorative: its empty alt is correct.
+		}
+		$has = preg_match( '~\balt=(["\'])\s*([^"\']*\S[^"\']*)\1~i', $tag, $h ) ? $h[2] : '';
+		if ( '' !== $has && ! bismika_alt_is_poor( $has ) ) {
 			return $tag;
 		}
-		$alt = '';
-		if ( preg_match( '~wp-image-(\d+)~', $tag, $id ) ) {
+		$alt = preg_match( '~\bsrc=(["\'])([^"\']+)\1~i', $tag, $s0 ) ? bismika_alt_from_map( $s0[2] ) : '';
+		if ( '' === $alt && '' !== $has && ! bismika_alt_is_filename( html_entity_decode( $has ) ) ) {
+			return $tag;
+		}
+		if ( '' === $alt && preg_match( '~wp-image-(\d+)~', $tag, $id ) ) {
 			$alt = bismika_alt_for_attachment( (int) $id[1] );
 		}
 		if ( '' === $alt && preg_match( '~\bsrc=(["\'])([^"\']+)\1~i', $tag, $src ) ) {
@@ -639,6 +674,44 @@ function bismika_caption_credits( $html ) {
 add_filter( 'the_content', 'bismika_caption_credits', 30 ); // After do_shortcode (11) builds the classic captions.
 
 /**
+ * 3.0.173: a figure whose caption is only a credit ("Photo by … on Pixabay")
+ * gains the picture's own description before it: the written caption for
+ * its file, else its alt text, so a caption always says what is shown.
+ *
+ * @param string $html Article HTML.
+ * @return string
+ */
+function bismika_caption_describe( $html ) {
+	if ( false === stripos( (string) $html, '<figcaption' ) ) {
+		return $html;
+	}
+	$credit = '~^\s*(?:<a\b[^>]*>\s*)?(?:Photo(?:graph)?|Image|Picture|Illustration)\s+by\b.*?(?:</a>)?\s*\.?\s*$~is';
+	return preg_replace_callback(
+		'~(<figure\b[^>]*>)((?:(?!</figure>).)*?<img\b[^>]*>(?:(?!</figure>).)*?)(<figcaption\b[^>]*>)(.*?)(</figcaption>)~is',
+		static function ( $m ) use ( $credit ) {
+			if ( ! preg_match( $credit, $m[4] ) || false !== strpos( $m[4], 'bismika-fig__text' ) ) {
+				return $m[0];
+			}
+			$text = '';
+			if ( preg_match( '/<img\b[^>]*\bsrc=(["\'])(.*?)\1/is', $m[2], $src ) && function_exists( 'bismika_written_captions' ) ) {
+				$map  = bismika_written_captions();
+				$key  = bismika_caption_key( $src[2] );
+				$text = isset( $map[ $key ] ) ? (string) $map[ $key ] : '';
+			}
+			if ( '' === $text && preg_match( '/<img\b[^>]*\balt=(["\'])(.*?)\1/is', $m[2], $alt ) ) {
+				$text = trim( html_entity_decode( wp_strip_all_tags( $alt[2] ), ENT_QUOTES, 'UTF-8' ) );
+			}
+			if ( '' === $text ) {
+				return $m[0];
+			}
+			return $m[1] . $m[2] . $m[3] . esc_html( rtrim( $text, ' .' ) ) . '. ' . $m[4] . $m[5];
+		},
+		(string) $html
+	);
+}
+add_filter( 'the_content', 'bismika_caption_describe', 29 ); // Before the credit is split off (30).
+
+/**
  * Notes about the writer and the source, set like a journal's (3.0.15).
  *
  * Older articles carry them in <div class="author"> (31 articles) or, once,
@@ -767,6 +840,13 @@ add_filter( 'render_block_core/post-featured-image', static function ( $html, $b
 			$written = bismika_written_caption_for( $att );
 			if ( '' === $written && function_exists( 'bismika_caption_from_alt' ) ) {
 				$written = bismika_caption_from_alt( (string) get_post_meta( $att, '_wp_attachment_image_alt', true ) );
+				/* 3.0.173: never a credit alone: the description as written, then the picture's title. */
+				if ( '' === $written ) {
+					$written = trim( wp_strip_all_tags( (string) get_post_meta( $att, '_wp_attachment_image_alt', true ) ) );
+				}
+				if ( '' === $written && ! preg_match( '~^(?:img|image|dsc|photo|pexels|pixabay)[\s_-]*\d|\.(?:jpe?g|png|webp|avif)$~i', (string) get_the_title( $att ) ) ) {
+					$written = trim( wp_strip_all_tags( (string) get_the_title( $att ) ) );
+				}
 			}
 			$caption = bismika_caption_compose( $caption, $written );
 		}

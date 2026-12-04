@@ -349,8 +349,8 @@
 	},
 	"confusion-masjid-al-aqsa-qubbat-as-sakhra": {
 		"file": "images/history/confusion-masjid-al-aqsa-qubbat-as-sakhra-photo.webp",
-		"title": "Jerusalem",
-		"alt": "Jerusalem",
+		"title": "The Old City of Jerusalem with the Dome of the Rock among its buildings",
+		"alt": "The Old City of Jerusalem with the Dome of the Rock among its buildings",
 		"credit": "Photo by Yasir Gürbüz on Pexels",
 		"creator": "Yasir Gürbüz",
 		"source": "https://www.pexels.com/photo/buildings-in-jerusalem-11696778/",
@@ -2914,5 +2914,17 @@
 		"width": 1280,
 		"height": 854,
 		"photo_id": 11263712
+	},
+	"spirit-and-angels": {
+		"file": "images/angels/spirit-and-angels-photo.webp",
+		"title": "The starry night sky above the desert hills of Esna, Egypt",
+		"alt": "The starry night sky above the desert hills of Esna, Egypt",
+		"credit": "Photo by Bakr Magrabi on Pexels",
+		"creator": "Bakr Magrabi",
+		"source": "https://www.pexels.com/photo/starry-sky-above-the-desert-land-9181823/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 9181823
 	}
 }
