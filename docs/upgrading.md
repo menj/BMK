@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.237
+
+Update the theme and run Site Setup (146).
+
 ## 3.0.236
 
 Update the theme and run Site Setup (146).
