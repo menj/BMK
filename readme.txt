@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.230
+Stable tag: 3.0.231
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.231 =
+Greifenhagen on Ahad: the section on the writer's name becomes a footnote on Greifenhagen's first "Juferi", which tells him, with the patronymic examples, that Juferi is the writer's father.
 
 = 3.0.230 =
 David Wood's claims of 2026 (Claims A to F: Dhul-Qarnayn and the Alexander romance, the sun's prostration, the cave, the fish and the birds, the "wife's garments", the womb and al-Samad, cousin marriage) move from the David Wood index preamble into the article Wood Chopped Down (/wood-chopped-down/), under Recent claims (2026), before its Conclusions; the index links to them.
@@ -863,6 +866,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.231 =
+* Greifenhagen on Ahad: the section on the writer's name becomes a footnote on Greifenhagen's first "Juferi", which tells him, with the patronymic examples, that Juferi is the writer's father.
 = 3.0.230 =
 * David Wood's claims of 2026 (Claims A to F: Dhul-Qarnayn and the Alexander romance, the sun's prostration, the cave, the fish and the birds, the "wife's garments", the womb and al-Samad, cousin marriage) move from the David Wood index preamble into the article Wood Chopped Down (/wood-chopped-down/), under Recent claims (2026), before its Conclusions; the index links to them.
 = 3.0.229 =
