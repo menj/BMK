@@ -38,6 +38,7 @@ connected account.
 | Justified article text | Theme Options, Articles, Text alignment |
 | Closing mark (the Bismika seal after the last word) | Theme Options, Articles, Closing mark; per article: "Hide the closing mark" |
 | Table of contents | Theme Options, Articles, Table of contents (FAQ sections are left out); `[toc]` in an article places it by hand |
+| FAQ accordion | the plugin Convert Rank Math FAQ to Accordion; the theme's own (`inc/faq-accordion.php`) stands in only while the plugin is off or its script fails the check |
 | Text width: the contents beside the text, text filling the page width | Theme Options, Articles, Reading |
 | Error and maintenance pages | Theme Options, Notice Pages |
 | Security scan: last result, Scan now | Theme Options, Advanced; alerts in the admin banner and Site Health |

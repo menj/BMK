@@ -689,6 +689,8 @@ See docs/changelog.md for the full version history.
 = 3.0.171 =
 * Changed: every FAQ block holds 6 to 8 questions (owner's rule). inc/data/faq-edits.json adds questions drawn from each article's own sourced text (cousin-marriage, muhammad-cross-dressing, rahim-and-samad: 7 each) and takes "Did Muhammad die suddenly?" from death-of-muhammad (9 to 8, already answered in its first question). Applied by `faq_blocks` through `bismika_faq_edit()`.
 * Changed: FAQ questions rewritten in Socratic form (clarification, assumptions, evidence, implications) across all six FAQ blocks, answers adjusted to suit; bracketed honorifics in the death-of-muhammad FAQ written as ligatures; the Aisha FAQ answers rewritten with their sources (al-Bukhari 4788, 5077, 5081, 5133, 5228; Muslim 1422; Qur'an 51:52, 52:29–30).
+* Changed: FAQ blocks defer to the plugin "Convert Rank Math FAQ to Accordion" (owner's rule). The theme leaves the plugin's files alone while its script is clean; a script over 4 KB or holding the 27 November loader's marks is blocked, administrators are told to reinstall the plugin from WordPress.org, and only then, or with the plugin off, does the theme's own accordion stand in.
+* Changed: `salutations` leaves guest articles as written (owner's rule).
 * Added: internal links in FAQ answers where most relevant (22 across six FAQ blocks), and the five unlinked Bible references in FAQ answers linked to their verses.
 = 3.0.170 =
 * Added: "The Young Marriage of Aisha" gains two sections before its conclusions: "The best example and the custom of his time" (Qur'an 33:21, 68:4, 81:8–9, 4:3, 4:7) and "Fāṭimah and 'she is young'" (al-Nasa'i 3221, al-Albani sahih, read by al-Nasa'i's own chapter heading on matching ages). Site Setup step `article_fixes`.

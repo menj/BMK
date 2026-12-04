@@ -12,6 +12,8 @@ version changes.
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 130 brings every FAQ block to 6 to 8 questions (`faq_blocks`; Undo restores them). Clear any page cache.
 
+FAQ blocks now defer to the plugin Convert Rank Math FAQ to Accordion. Delete the plugin and install it fresh from WordPress.org (its live copy carried the 27 November loader), then activate it. Until then the theme blocks its script, shows a notice, and draws the accordion itself.
+
 ## Upgrading to 3.0.170
 
 Upload as before (folder named `BMK`) and open the Dashboard as an administrator: Site Setup version 129 sets the plain FAQ sections as the accordion (`faq_blocks`; Undo restores them) and adds two sections to "The Young Marriage of Aisha" (`article_fixes`). Clear any page cache.

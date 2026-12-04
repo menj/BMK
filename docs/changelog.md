@@ -15,6 +15,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
   `inc/site-setup/faq-blocks.php`, applied by `faq_blocks`. Three blocks
   raised to seven questions from their articles' own sourced text; the
   death-of-muhammad block cut from nine to eight.
+- `inc/faq-accordion.php`: FAQ blocks defer to the plugin "Convert Rank
+  Math FAQ to Accordion" (owner's rule). `bismika_faq_plugin_state()` reads
+  the plugin's scripts: clean, the theme does nothing; tainted (over 4 KB,
+  or the loader's marks), the script is blocked with an admin notice and the
+  theme's accordion stands in; absent, the theme's accordion stands in.
+- `salutations` skips guest articles (owner's rule).
+- The Aisha insert is placed by its heading text (">Conclusions</h2>").
 - FAQ questions in Socratic form (`retitle` in `faq-edits.json`: a new
   question, with the answer's opening changed to suit), applied before the
   additions so a run never adds a question twice.
