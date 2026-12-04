@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.226] - 2026-12-04
+
+### Changed
+- Site Setup progress screen: gradients, from the colour scheme's accent to its deep shade, on the top strip, the percentage, the step segments and the page; green ones when the run is complete.
+
 ## [3.0.225] - 2026-12-04
 
 ### Changed

@@ -33,8 +33,8 @@ body.bsp {
 	overflow: hidden;
 	background: var(--bsp-card);
 	border: 1px solid var(--bsp-border);
-	border-top: 14px solid var(--bsp-accent);
 	border-radius: 16px;
+	position: relative;
 	box-shadow: 0 6px 24px rgba(21, 39, 76, .12);
 	text-align: center;
 }
@@ -133,3 +133,15 @@ body.bsp {
 .bsp-later { margin: 14px 0 0; font-size: 13px; text-align: center; }
 .bsp-later a { color: inherit; opacity: .6; }
 .bsp-later a:hover, .bsp-later a:focus { color: var(--bsp-accent); opacity: 1; }
+
+/* 3.0.226: gradients, from the scheme's accent to its deep colour. */
+.bsp-card::before { content: ""; display: block; height: 14px; background: linear-gradient(90deg, var(--bsp-accent), var(--bsp-deep)); }
+.bsp.is-done .bsp-card::before { background: linear-gradient(90deg, #2fa36b, var(--bsp-ok)); }
+body.bsp { background: linear-gradient(160deg, var(--bsp-light), var(--bsp-ivory) 60%) fixed; }
+.bsp-pct { background: linear-gradient(135deg, var(--bsp-accent), var(--bsp-deep)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.bsp.is-done .bsp-pct { background-image: linear-gradient(135deg, #2fa36b, var(--bsp-ok)); }
+.bsp-grid li.is-done, .bsp-grid li.is-now { background: linear-gradient(180deg, var(--bsp-accent), var(--bsp-deep)); }
+.bsp.is-done .bsp-grid li { background: linear-gradient(180deg, #2fa36b, var(--bsp-ok)); }
+.bsp-btn { background: linear-gradient(135deg, #2fa36b, var(--bsp-ok)); }
+.bsp-btn:hover, .bsp-btn:focus { background: linear-gradient(135deg, var(--bsp-ok), var(--bsp-deep)); }
+@media (prefers-color-scheme: dark) { body.bsp { background: linear-gradient(160deg, #1d2a47, #0f1626 60%) fixed; } }
