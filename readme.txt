@@ -715,6 +715,7 @@ See docs/changelog.md for the full version history.
 * Added: an article seed may set `own_slug` to claim its address exactly, even one an older article once had; the `slugs` step never renames such an article away.
 * Fixed: `bismika_post_by_slug()` now tries the exact address before the renamed one, so a post that holds an address is the one found.
 * Fixed: an old address keeps its 301 while a draft or scheduled post waits there; the redirect is dropped when that post is published.
+* Fixed: `Bismika_Images::remove_source()`, which deletes the theme's `media/` once the images are in uploads, no longer runs inside a git checkout; a development copy linked as the theme had lost `media/` that way, and 3.0.173 committed the loss.
 * Fixed: the `media/` folder (1,117 article images) was removed from the theme in 3.0.173 by mistake; it is restored, with the photographs of the four articles added since (spirit-and-angels, jewish-plurality-trinity, best-of-planners, missionary-belligerence).
 
 = 3.0.178 =
