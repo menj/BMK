@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.241
+
+Run Site Setup (version 147). The articles step replaces the text of /wood-chopped-down/; its old inserts are retired.
+
 ## 3.0.240
 
 Update the theme and run Site Setup (146).
