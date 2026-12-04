@@ -2216,7 +2216,7 @@ class Bismika_Setup {
 				continue;
 			}
 			$old = (string) get_post_field( 'post_content', $id, 'raw' );
-			$new = bismika_reference_links( bismika_god_honorifics_content( $old ) );
+			$new = bismika_reference_links_content( bismika_god_honorifics_content( $old ) );
 			if ( $new !== $old ) {
 				$marks += max( 0, preg_match_all( $lig, $new ) - preg_match_all( $lig, $old ) );
 				self::$journal->record_post_raw( $id, array( 'post_content' ) );

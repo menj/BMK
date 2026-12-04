@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.201] - 2026-12-04
+
+### Changed
+- Every external reference is linked whole: hadith, Bible and Qur'an numbers, continuation numbers and bare web citations now carry their work or site in the link.
+
 ## [3.0.200] - Honorifics for God and whole reference links - 2026-12-04
 
 ### Added

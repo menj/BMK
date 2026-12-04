@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.201
+
+Run Site Setup; the `god_honorifics` step relinks references whole. No other action.
+
 ## Upgrading to 3.0.200
 
 Upload the theme and open the Dashboard. Site Setup 145 adds the honorifics for God to the site's own articles and links hadith references whole. "Undo" on the Site Setup page reverses it.

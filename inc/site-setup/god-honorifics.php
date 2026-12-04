@@ -172,17 +172,102 @@ function bismika_god_honorifics_content( $content ) {
 }
 
 /**
- * 3.0.200: hadith and classical references linked whole, the way a Bible
- * reference is ("<a>al-Bukhari, no. 2542</a>"), never the number alone
- * ("al-Bukhari, no. <a>2542</a>"). Only shamela.ws and other source links
- * whose text is a bare number are widened.
+ * 3.0.200: every external reference linked whole, the way a Bible reference
+ * is (owner's rule, 2026-12-04): "<a>al-Bukhari, no. 2542</a>", never
+ * "al-Bukhari, no. <a>2542</a>"; "<a>Revelation 3:9</a>", never "<a>3:9</a>"
+ * alone; a video by its title, linked, with the time after it as text.
  */
 function bismika_reference_links( $html ) {
-	$coll = "(?:[Aa]l-Bukhari|Muslim|Abu Dawud|[Aa]l-Tirmidhi|[Aa]l-Nasa['’]i|Ibn Majah|Ahmad|Malik|[Aa]l-Hakim|[Aa]l-Tabarani|[Aa]l-Bayhaqi|[Aa]l-Darimi|Ibn Hibban)";
-	$link = '<a ([^>]*href="https?://(?:www\.)?(?:shamela\.ws|sunnah\.com|dorar\.net)[^"]*"[^>]*)>';
-	// Al-Bukhari, <em>al-Jamiʿ al-Sahih</em>, <a>no. 30</a>
-	$html = preg_replace( '#(' . $coll . '(?:, <em>[^<]{1,80}</em>)?(?:, [A-Z][^,<]{2,40})?), ' . $link . '((?:no\.|p\.|vol\.) ?[0-9:–\-]+)</a>#u', '<a $2>$1, $3</a>', $html );
-	// al-Bukhari, no. <a>2685</a>
-	$html = preg_replace( '#(' . $coll . '(?:, <em>[^<]{1,80}</em>)?), no\. ' . $link . '([0-9]+)</a>#u', '<a $2>$1, no. $3</a>', $html );
+	$ap   = "(?:['’]|&#8217;|&#039;|&rsquo;)";
+	$coll = "(?:(?:Sahih|Sunan|Musnad|Jamiʿ|Jami['’]?) )?(?:[Aa]l-Bukh[aā]r[iī]|Muslim|Ab[uū] D[aā]w[uū]d|[Aa]l-Tirmidh[iī]|[Aa]t-Tirmidhi|[Aa]l-Nas[aā]" . $ap . "?[iī]|[Aa]n-Nasa" . $ap . "?i|Ibn M[aā]jah|Ahmad|M[aā]lik|[Aa]l-H[aā]kim|[Aa]l-Tabar[aā]n[iī]|[Aa]l-Bayhaq[iī]|[Aa]l-D[aā]rim[iī]|Ibn Hibb[aā]n|[Aa]l-Tabar[iī]|Ibn Kath[iī]r|Ibn Hish[aā]m|Ibn Sa['’]?d)";
+	$a    = '<a ([^>]*href="https?://[^"]+"[^>]*)>';
+	$num  = '((?:nos?\.|pp?\.|vol\.) ?[0-9][0-9:–\-, ]*|[0-9][0-9:–\-, ]*)';
+	// Collection[, <em>Title</em>][, Book of x], <a>no. 30</a>  /  Collection, no. <a>30</a>
+	$html = preg_replace( '~(' . $coll . '(?:, <em>[^<]{1,80}</em>)?(?:, [A-Z][^,<]{2,40})?), ' . $a . $num . '</a>~u', '<a $2>$1, $3</a>', $html );
+	$html = preg_replace( '~(' . $coll . '(?:, <em>[^<]{1,80}</em>)?), (nos?\.|pp?\.|vol\.) ' . $a . '([0-9][0-9:–\-, ]*)</a>~u', '<a $3>$1, $2 $4</a>', $html );
+	// Book (<a>44:6</a>  ->  (<a>Book 44:6</a>
+	$book = '((?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)?)';
+	$html = preg_replace( '~\b' . $book . ' \(<a ([^>]*href="https?://thebible\.exposed/[^"]+"[^>]*)>([0-9]+:[0-9][0-9:–\-, ]*)</a>~u', '(<a $2>$1 $3</a>', $html );
+	// <a>Revelation 2:9</a>; <a>3:9</a>  ->  ...; <a>Revelation 3:9</a>
+	do {
+		$before = $html;
+		$html   = preg_replace( '~(<a [^>]*href="https?://thebible\.exposed/[^"]+"[^>]*>' . $book . ' [0-9]+:[^<]*</a>)((?:;|,) ?)<a ([^>]*href="https?://thebible\.exposed/[^"]+"[^>]*)>([0-9]+:[0-9][^<]*)</a>~u', '$1$3<a $4>$2 $5</a>', $html );
+	} while ( $html !== $before );
+	// “Title”, at <a>12:34</a>[–<a>12:50</a>]  ->  “<a>Title</a>”, at 12:34–12:50
+	$html = preg_replace_callback(
+		'~“([^“”<]{4,200})”((?:, [^<“”]{1,80})?, at )<a ([^>]*href="(https?://(?:www\.)?(?:youtube\.com|youtu\.be)/[^"]+)"[^>]*)>([0-9:]+)</a>((?:–|-|, )<a [^>]*>[0-9:]+</a>)*~u',
+		function ( $m ) {
+			$times = $m[5] . ( isset( $m[6] ) ? preg_replace( '~<a [^>]*>([0-9:]+)</a>~', '$1', substr( $m[0], strpos( $m[0], $m[5] . '</a>' ) + strlen( $m[5] . '</a>' ) ) ) : '' );
+			return '“<a ' . $m[3] . '>' . $m[1] . '</a>”' . $m[2] . $times;
+		},
+		$html
+	);
+	// <em>Sahih Sunan al-Nasa'i</em>, no. <a>3020</a>
+	$html = preg_replace( '~(<em>[^<]{3,80}</em>), (nos?\.) ' . $a . '([0-9][0-9:–\-, ]*)</a>~u', '<a $3>$1, $2 $4</a>', $html );
+	// <a>al-Bukhari, nos. 4788</a> and <a>5228</a>  /  <a>Abu Dawud, no. 2178</a>, from X, and no. <a>2177</a>
+	do {
+		$before = $html;
+		$html   = preg_replace( '~(<a [^>]*>(' . $coll . '(?:, <em>[^<]{1,80}</em>)?), nos?\. [0-9]+</a>([^<]{0,60}?)(?:and|,) (?:no\. )?)' . $a . '([0-9]+)</a>~u', '$1<a $4>$2, no. $5</a>', $html );
+		$html   = preg_replace( '~(<a [^>]*>' . $coll . '(?:, <em>[^<]{1,80}</em>)?, )nos\. ~u', '$1no. ', $html );
+		$html   = preg_replace( '~(</a>[^<]{0,60}?and )(no\. )(<a [^>]*>' . $coll . ')~u', '$1$3', $html );
+	} while ( $html !== $before );
+	// A Bible verse linked by its numbers alone takes its book from its address.
+	$html = preg_replace_callback(
+		'~<a ([^>]*href="https?://thebible\.exposed/bible/([a-z0-9-]+)/[^"]*"[^>]*)>([0-9]+:[0-9][0-9:–\-, ]*)</a>~u',
+		function ( $m ) {
+			$name = ucwords( str_replace( '-', ' ', $m[2] ) );
+			$name = str_replace( array( ' Of ', ' The ' ), array( ' of ', ' the ' ), $name );
+			if ( 'Psalms' === $name ) {
+				$name = 'Psalm';
+			}
+			return '<a ' . $m[1] . '>' . $name . ' ' . $m[3] . '</a>';
+		},
+		$html
+	);
+	// A Qur'an verse linked by its numbers alone.
+	$html = preg_replace( '~<a ([^>]*href="https?://(?:[a-z]+\.)?quran\.com/[^"]*"[^>]*)>([0-9]+:[0-9][0-9:–\-, ]*)</a>~u', "<a $1>Qur'an $2</a>", $html );
+	// A hadith linked by its number alone, at a collection known by its address.
+	$html = preg_replace_callback(
+		'~<a ([^>]*href="https?://shamela\.ws/book/(1681|1727)/[^"]*"[^>]*)>((?:no\. )?)([0-9]+)</a>~u',
+		function ( $m ) {
+			return '<a ' . $m[1] . '>' . ( '1681' === $m[2] ? 'al-Bukhari' : 'Muslim' ) . ', no. ' . $m[4] . '</a>';
+		},
+		$html
+	);
+	// "Muslim, no. <a>Muslim, no. 2922</a>"-style doubles left by the above.
+	$html = preg_replace( '~(' . $coll . '),? (?:no\. )?(<a [^>]*>)\1, no\. ~u', '$2$1, no. ', $html );
+	$html = preg_replace( '~\(no\. (<a [^>]*>(?:al-Bukhari|Muslim), no\. )~u', '($1', $html );
+	// A web page cited by a bare number, [<a>1</a>]: the address's site.
+	$html = preg_replace_callback(
+		'~\[<a ([^>]*href="https?://(?:www\.)?([^/"]+)[^"]*"[^>]*)>[0-9]{1,2}</a>\]~u',
+		function ( $m ) {
+			return '[<a ' . $m[1] . '>' . $m[2] . '</a>]';
+		},
+		$html
+	);
+	// A video time still linked on its own, after a linked title: the time as text.
+	$html = preg_replace( '~(</a>”[^<]{0,120}?(?:at|,|–|-) ?)<a [^>]*href="https?://(?:www\.)?(?:youtube\.com|youtu\.be)/[^"]+"[^>]*>([0-9:]+)</a>~u', '$1$2', $html );
 	return $html;
+}
+
+/** The same, for a whole post: its HTML and the FAQ block's stored answers. */
+function bismika_reference_links_content( $content ) {
+	$content = bismika_reference_links( $content );
+	return preg_replace_callback(
+		'#(<!-- wp:rank-math/faq-block )(\{.*?\})( -->)#s',
+		function ( $m ) {
+			$attrs = json_decode( $m[2], true );
+			if ( ! is_array( $attrs ) || empty( $attrs['questions'] ) || ! function_exists( 'serialize_block_attributes' ) ) {
+				return $m[0];
+			}
+			foreach ( $attrs['questions'] as &$q ) {
+				if ( isset( $q['content'] ) && is_string( $q['content'] ) ) {
+					$q['content'] = bismika_reference_links( $q['content'] );
+				}
+			}
+			unset( $q );
+			return $m[1] . serialize_block_attributes( $attrs ) . $m[3];
+		},
+		$content
+	);
 }
