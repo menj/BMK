@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.229
+Stable tag: 3.0.230
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.230 =
+David Wood's claims of 2026 (Claims A to F: Dhul-Qarnayn and the Alexander romance, the sun's prostration, the cave, the fish and the birds, the "wife's garments", the womb and al-Samad, cousin marriage) move from the David Wood index preamble into the article Wood Chopped Down (/wood-chopped-down/), under Recent claims (2026), before its Conclusions; the index links to them.
 
 = 3.0.229 =
 Greifenhagen on Ahad: the count of every ahad in the Qur'an is now a table, and a new section, His father's name, records that Greifenhagen named the writer by his father, Juferi, and catalogued him under it, not knowing the patronymic naming of the Muslim world; the writer is named Mohd Elfie Nieshaem throughout. Site Setup 146: articles marked 'refresh' take their revised text even when already on the site; an article left as a draft is always given its scheduled date; the article goes out on 6 December 2026.
@@ -860,6 +863,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.230 =
+* David Wood's claims of 2026 (Claims A to F: Dhul-Qarnayn and the Alexander romance, the sun's prostration, the cave, the fish and the birds, the "wife's garments", the womb and al-Samad, cousin marriage) move from the David Wood index preamble into the article Wood Chopped Down (/wood-chopped-down/), under Recent claims (2026), before its Conclusions; the index links to them.
 = 3.0.229 =
 * Greifenhagen on Ahad: the count of every ahad in the Qur'an is now a table, and a new section, His father's name, records that Greifenhagen named the writer by his father, Juferi, and catalogued him under it, not knowing the patronymic naming of the Muslim world; the writer is named Mohd Elfie Nieshaem throughout. Site Setup 146: articles marked 'refresh' take their revised text even when already on the site; an article left as a draft is always given its scheduled date; the article goes out on 6 December 2026.
 = 3.0.228 =

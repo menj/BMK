@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.230
+
+Update the theme and run Site Setup (146; the article_fixes step adds the section to the article).
+
 ## 3.0.229
 
 Update the theme and run Site Setup (146): the articles, schedule and article_fixes steps apply the revised Greifenhagen article and put every remaining draft on its date.

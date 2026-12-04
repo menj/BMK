@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.230] - 2026-12-04
+
+### Changed
+- David Wood's claims of 2026 (Claims A to F: Dhul-Qarnayn and the Alexander romance, the sun's prostration, the cave, the fish and the birds, the "wife's garments", the womb and al-Samad, cousin marriage) move from the David Wood index preamble into the article Wood Chopped Down (/wood-chopped-down/), under Recent claims (2026), before its Conclusions; the index links to them.
+
 ## [3.0.229] - 2026-12-04
 
 ### Changed
