@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.229] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad: the count of every ahad in the Qur'an is now a table, and a new section, His father's name, records that Greifenhagen named the writer by his father, Juferi, and catalogued him under it, not knowing the patronymic naming of the Muslim world; the writer is named Mohd Elfie Nieshaem throughout. Site Setup 146: articles marked 'refresh' take their revised text even when already on the site; an article left as a draft is always given its scheduled date; the article goes out on 6 December 2026.
+
 ## [3.0.228] - 2026-12-04
 
 ### Changed

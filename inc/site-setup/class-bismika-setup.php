@@ -1925,12 +1925,16 @@ class Bismika_Setup {
 		};
 		foreach ( $files as $file ) {
 			$batch = basename( $file, '.json' );
-			if ( in_array( $batch, $applied, true ) ) {
-				continue;
-			}
 			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			if ( empty( $data['posts'] ) ) {
 				continue;
+			}
+			/* 3.0.229: a batch already applied is read again only for posts marked 'refresh'. */
+			if ( in_array( $batch, $applied, true ) ) {
+				$data['posts'] = array_values( array_filter( $data['posts'], function ( $r ) { return ! empty( $r['refresh'] ); } ) );
+				if ( ! $data['posts'] ) {
+					continue;
+				}
 			}
 			foreach ( $data['posts'] as $r ) {
 				/* 3.0.179: 'own_slug' claims the address exactly, even one an older article once had (slugs.json, _wp_old_slug). */
@@ -1943,6 +1947,18 @@ class Bismika_Setup {
 						update_post_meta( $found->ID, $mk, $mv );
 					}
 					self::row( 'Articles', $r['title'], 'Draft refreshed from the seed' );
+					continue;
+				}
+				/* 3.0.229: a post marked 'refresh' takes the file's revised text, title and meta, whatever its status. */
+				if ( $found && $own_slug && ! empty( $r['refresh'] ) && 'trash' !== get_post_status( $found ) ) {
+					if ( $found->post_content !== $r['content'] || $found->post_title !== $r['title'] ) {
+						self::$journal->record_post( $found->ID );
+						wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_title' => $r['title'], 'post_content' => $r['content'], 'post_excerpt' => (string) ( $r['excerpt'] ?? '' ) ) ) );
+						foreach ( (array) ( $r['meta'] ?? array() ) as $mk => $mv ) {
+							update_post_meta( $found->ID, $mk, $mv );
+						}
+						self::row( 'Articles', $r['title'], 'Revised text applied' );
+					}
 					continue;
 				}
 				if ( $found ) {
@@ -2724,15 +2740,17 @@ class Bismika_Setup {
 		$set  = array();
 		foreach ( $data['posts'] as $slug => $when ) {
 			// 3.0.223: a date changed after the first run is applied once more.
-			if ( in_array( $slug . '|' . $when, $done, true ) || ( in_array( $slug, $done, true ) && ! in_array( $slug, (array) ( $data['redate'] ?? array() ), true ) ) ) {
-				continue;
-			}
 			$post = bismika_post_by_slug( (string) $slug );
 			if ( ! $post ) {
 				$post = get_posts( array( 'name' => bismika_slug_now( (string) $slug ), 'post_type' => 'post', 'post_status' => array( 'draft', 'future', 'pending', 'private' ), 'numberposts' => 1 ) );
 				$post = $post ? $post[0] : null;
 			}
 			if ( ! $post || 'trash' === $post->post_status ) {
+				continue;
+			}
+			// 3.0.229: an article left as a draft is always given its date, on every run.
+			$is_draft = in_array( $post->post_status, array( 'draft', 'pending', 'auto-draft' ), true );
+			if ( ! $is_draft && ( in_array( $slug . '|' . $when, $done, true ) || ( in_array( $slug, $done, true ) && ! in_array( $slug, (array) ( $data['redate'] ?? array() ), true ) ) ) ) {
 				continue;
 			}
 			$gmt = get_gmt_from_date( (string) $when );

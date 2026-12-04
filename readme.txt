@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.228
+Stable tag: 3.0.229
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.229 =
+Greifenhagen on Ahad: the count of every ahad in the Qur'an is now a table, and a new section, His father's name, records that Greifenhagen named the writer by his father, Juferi, and catalogued him under it, not knowing the patronymic naming of the Muslim world; the writer is named Mohd Elfie Nieshaem throughout. Site Setup 146: articles marked 'refresh' take their revised text even when already on the site; an article left as a draft is always given its scheduled date; the article goes out on 6 December 2026.
 
 = 3.0.228 =
 Footer About text: the critics it names (David Wood, Sam Shamoun, Nabeel Qureshi, Answering Islam, Ali Sina; Robert Spencer and Jihad Watch once their page exists) link to their response pages, each once, on the saved text as well as the default. Links there carry a thin gold line that thickens on rollover.
@@ -857,6 +860,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.229 =
+* Greifenhagen on Ahad: the count of every ahad in the Qur'an is now a table, and a new section, His father's name, records that Greifenhagen named the writer by his father, Juferi, and catalogued him under it, not knowing the patronymic naming of the Muslim world; the writer is named Mohd Elfie Nieshaem throughout. Site Setup 146: articles marked 'refresh' take their revised text even when already on the site; an article left as a draft is always given its scheduled date; the article goes out on 6 December 2026.
 = 3.0.228 =
 * Footer About text: the critics it names (David Wood, Sam Shamoun, Nabeel Qureshi, Answering Islam, Ali Sina; Robert Spencer and Jihad Watch once their page exists) link to their response pages, each once, on the saved text as well as the default. Links there carry a thin gold line that thickens on rollover.
 = 3.0.227 =
