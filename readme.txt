@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.192
+Stable tag: 3.0.193
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.193 =
+The update screen carries the site's logo and masthead, and finishes the update on the server if the connection drops. Site Setup version 145.
 
 = 3.0.192 =
 Site Setup now shows a progress screen while it runs, instead of a blank Dashboard. Site Setup version 145.
@@ -748,6 +751,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.193 =
+* Changed: the update screen is drawn like the sign-in screen: the seal, "Bismika Allahuma" and the tagline in Bell MT on the tiled band under the blue strip, in the active colour scheme.
+* Added: fallbacks for a slow or broken connection. The run finishes on the server if the page is closed; a WP-Cron event runs it if no browser request reached the server; a run that dies is restarted (three tries) once its lock expires; requests time out and the screen says when the connection is lost and resumes when it returns; "Finish in the background" opens the Dashboard for 30 minutes with a notice linking back.
+* Fixed: the finish buttons showed before the update was done.
 
 = 3.0.192 =
 * Changed: a pending Site Setup no longer runs inside the Dashboard request. The first admin page shows "Updating Bismika Allahuma" with the theme and setup versions, a progress bar and a timer; it starts the run over admin-ajax, polls it, and on completion shows the number of changes with links to the report and the Dashboard. "Run again" hands over to the same screen.

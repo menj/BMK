@@ -6,6 +6,15 @@
  * replaced by a small screen that says the theme is updating, starts the run
  * over admin-ajax, polls its state and then opens the Site Setup report.
  *
+ * Fallbacks (3.0.193), for a slow, broken or hung connection:
+ * - the run request ignores a dropped connection and finishes on the server;
+ * - a WP-Cron event, queued when the screen first shows, runs the setup on the
+ *   next page view if no browser request ever reached the server;
+ * - the ten-minute lock expires if a run dies, and the screen starts it again
+ *   (three tries) when it sees the setup pending and nothing running;
+ * - "Finish in the background" lets the administrator into the Dashboard for
+ *   30 minutes while cron completes it; a notice links back to the screen.
+ *
  * @package Bismika
  */
 
@@ -18,9 +27,45 @@ add_action( 'admin_init', function () {
 	if ( isset( $_POST['bismika_setup_action'] ) || 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) {
 		return; // never interrupt a form that is being saved
 	}
+	$uid = get_current_user_id();
+	if ( isset( $_GET['bismika_setup_later'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['bismika_setup_later'] ) ), 'bismika_setup_later' ) ) {
+		set_transient( 'bismika_setup_later_' . $uid, 1, 30 * MINUTE_IN_SECONDS );
+		bismika_setup_queue_cron( 5 );
+		wp_safe_redirect( remove_query_arg( 'bismika_setup_later' ) );
+		exit;
+	}
+	if ( isset( $_GET['bismika_setup_now'] ) ) {
+		delete_transient( 'bismika_setup_later_' . $uid );
+	} elseif ( get_transient( 'bismika_setup_later_' . $uid ) ) {
+		return; // the administrator chose to carry on; cron finishes the run
+	}
+	bismika_setup_queue_cron( 90 );
 	bismika_setup_progress_screen();
 	exit;
 }, 20 );
+
+/** Queue the background run once; it does nothing if the screen's run got there first. */
+function bismika_setup_queue_cron( $delay ) {
+	if ( ! wp_next_scheduled( 'bismika_setup_cron_run' ) ) {
+		wp_schedule_single_event( time() + (int) $delay, 'bismika_setup_cron_run' );
+	}
+}
+add_action( 'bismika_setup_cron_run', function () {
+	if ( bismika_setup_pending() && ! bismika_setup_running() ) {
+		bismika_setup_maybe_run();
+	}
+	if ( bismika_setup_pending() ) {
+		bismika_setup_queue_cron( 120 ); // still pending (another run held the lock): look again
+	}
+} );
+
+/** While the administrator works in the background, say so, with a way back. */
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'manage_options' ) || ! bismika_setup_pending() || ! get_transient( 'bismika_setup_later_' . get_current_user_id() ) ) {
+		return;
+	}
+	echo '<div class="notice notice-info"><p>' . esc_html( sprintf( /* translators: %s: setup version */ __( 'Site Setup %s is finishing in the background.', 'bismika' ), BISMIKA_SETUP_VERSION ) ) . ' <a href="' . esc_url( add_query_arg( 'bismika_setup_now', 1, admin_url() ) ) . '">' . esc_html__( 'Watch its progress', 'bismika' ) . '</a></p></div>';
+} );
 
 /** Start the run (the request may take minutes; the screen polls meanwhile). */
 add_action( 'wp_ajax_bismika_setup_run', function () {
@@ -60,11 +105,13 @@ function bismika_setup_progress_screen() {
 		'nonce' => wp_create_nonce( 'bismika_setup_progress' ),
 		'next'  => esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? admin_url() ) ),
 		'text'  => array(
-			'running' => __( 'Updating the site. This can take a few minutes; keep this page open.', 'bismika' ),
+			'running' => __( 'This can take a few minutes. It finishes on the server even if this page is closed.', 'bismika' ),
 			'waiting' => __( 'An update is already running in another window. Waiting for it to finish.', 'bismika' ),
 			'done'    => __( 'Update complete.', 'bismika' ),
 			'changes' => __( '%d changes recorded.', 'bismika' ),
-			'failed'  => __( 'The update did not report back. It may still be running: wait a minute, then reload this page.', 'bismika' ),
+			'failed'  => __( 'The update did not report back. It is still finishing on the server; this page keeps checking.', 'bismika' ),
+			'offline' => __( 'Your connection dropped. The update carries on on the server; this page will check again when you are back online.', 'bismika' ),
+			'retry'   => __( 'The last run stopped before it finished. Starting it again.', 'bismika' ),
 		),
 	);
 	nocache_headers();
@@ -77,25 +124,49 @@ function bismika_setup_progress_screen() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title><?php esc_html_e( 'Updating Bismika Allahuma', 'bismika' ); ?></title>
+<link rel="icon" href="<?php echo esc_url( BISMIKA_URI . '/assets/images/logo-512.png' ); ?>">
 <link rel="stylesheet" href="<?php echo esc_url( $css . '?ver=' . BISMIKA_VERSION ); ?>">
+<style><?php echo bismika_setup_progress_vars(); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped URLs and hex colours ?></style>
 </head>
 <body class="bsp">
 <main class="bsp-card" role="status" aria-live="polite">
-	<img class="bsp-logo" src="<?php echo esc_url( BISMIKA_LOGO_URL ); ?>" alt="" width="48" height="48">
-	<h1 class="bsp-title"><?php esc_html_e( 'Updating Bismika Allahuma', 'bismika' ); ?></h1>
-	<p class="bsp-meta"><?php echo esc_html( sprintf( /* translators: 1: theme version, 2: setup version */ __( 'Theme %1$s · Site Setup %2$s', 'bismika' ), BISMIKA_VERSION, BISMIKA_SETUP_VERSION ) ); ?></p>
-	<div class="bsp-bar" aria-hidden="true"><span></span></div>
-	<p class="bsp-msg" id="bsp-msg"><?php echo esc_html( $cfg['text']['running'] ); ?></p>
-	<p class="bsp-time" id="bsp-time"></p>
-	<p class="bsp-actions" id="bsp-actions" hidden>
-		<a class="bsp-btn" id="bsp-report" href="<?php echo esc_url( admin_url( 'themes.php?page=bismika-site-setup' ) ); ?>"><?php esc_html_e( 'See what changed', 'bismika' ); ?></a>
-		<a class="bsp-link" id="bsp-next" href="<?php echo esc_url( $cfg['next'] ); ?>"><?php esc_html_e( 'Continue to the Dashboard', 'bismika' ); ?></a>
-	</p>
-	<noscript><p class="bsp-msg"><?php esc_html_e( 'Turn on JavaScript to run the update, or use Appearance, Site Setup, Run again.', 'bismika' ); ?></p></noscript>
+	<header class="bsp-mast">
+		<img class="bsp-logo" src="<?php echo esc_url( BISMIKA_LOGO_URL ); ?>" alt="" width="132" height="132">
+		<p class="bsp-name">Bismika Allahuma</p>
+		<p class="bsp-tag"><?php esc_html_e( 'Muslim Responses to Anti‑Islam Polemics', 'bismika' ); ?></p>
+	</header>
+	<div class="bsp-body">
+		<h1 class="bsp-title"><?php esc_html_e( 'Updating the site', 'bismika' ); ?></h1>
+		<p class="bsp-meta"><?php echo esc_html( sprintf( /* translators: 1: theme version, 2: setup version */ __( 'Theme %1$s · Site Setup %2$s', 'bismika' ), BISMIKA_VERSION, BISMIKA_SETUP_VERSION ) ); ?></p>
+		<div class="bsp-bar" aria-hidden="true"><span></span></div>
+		<p class="bsp-msg" id="bsp-msg"><?php echo esc_html( $cfg['text']['running'] ); ?></p>
+		<p class="bsp-time" id="bsp-time"></p>
+		<p class="bsp-later" id="bsp-later"><a href="<?php echo esc_url( add_query_arg( 'bismika_setup_later', wp_create_nonce( 'bismika_setup_later' ) ) ); ?>"><?php esc_html_e( 'Finish in the background and go to the Dashboard', 'bismika' ); ?></a></p>
+		<p class="bsp-actions" id="bsp-actions" hidden>
+			<a class="bsp-btn" id="bsp-report" href="<?php echo esc_url( admin_url( 'themes.php?page=bismika-site-setup' ) ); ?>"><?php esc_html_e( 'See what changed', 'bismika' ); ?></a>
+			<a class="bsp-link" id="bsp-next" href="<?php echo esc_url( $cfg['next'] ); ?>"><?php esc_html_e( 'Continue to the Dashboard', 'bismika' ); ?></a>
+		</p>
+		<noscript><p class="bsp-msg"><?php esc_html_e( 'Turn on JavaScript to run the update, or use Appearance, Site Setup, Run again.', 'bismika' ); ?></p></noscript>
+	</div>
 </main>
 <script>window.bismikaSetupProgress = <?php echo wp_json_encode( $cfg ); ?>;</script>
 <script src="<?php echo esc_url( $js . '?ver=' . BISMIKA_VERSION ); ?>"></script>
 </body>
 </html>
 	<?php
+}
+
+/** The active colour scheme, the logo, the band and the fonts, as on the sign-in screen (inc/login.php). */
+function bismika_setup_progress_vars() {
+	$c = function_exists( 'bismika_colours' ) ? bismika_colours() : array( 'accent' => '#4267b2', 'dark' => '#15274c', 'light' => '#f0f3f9', 'text' => '#333333' );
+	$f = BISMIKA_URI . '/assets/fonts';
+	$css = '@font-face{font-family:"Bell MT";src:url(' . esc_url( $f . '/bell-mt-grassetto.woff' ) . ') format("woff");font-weight:700;font-display:swap}'
+		. '@font-face{font-family:"Bell MT";src:url(' . esc_url( $f . '/bell-mt.woff' ) . ') format("woff");font-weight:400;font-display:swap}';
+	foreach ( array( 400 => 'regular', 600 => 'semibold' ) as $w => $file ) {
+		$css .= '@font-face{font-family:Montserrat;src:url(' . esc_url( $f . '/montserrat-' . $file . '.woff2' ) . ') format("woff2");font-weight:' . $w . ';font-display:swap}';
+	}
+	foreach ( array( 'accent', 'dark', 'light', 'text' ) as $k ) {
+		$c[ $k ] = sanitize_hex_color( $c[ $k ] ?? '' ) ?: '#4267b2';
+	}
+	return $css . ':root{--bsp-accent:' . $c['accent'] . ';--bsp-deep:' . $c['dark'] . ';--bsp-light:' . $c['light'] . ';--bsp-text:' . $c['text'] . ';--bsp-bg:url(' . esc_url( BISMIKA_URI . '/assets/images/bg-site.avif' ) . ')}';
 }

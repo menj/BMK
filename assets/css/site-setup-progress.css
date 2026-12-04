@@ -1,25 +1,20 @@
-/* Site Setup progress screen (3.0.192). Colours follow the admin palette in admin-options.css. */
+/*
+ * Site Setup progress screen (3.0.192; redrawn 3.0.193 after the sign-in screen).
+ * The masthead: the blue strip, the tiled band, the seal, the name and the
+ * tagline in Bell MT. Colours come from the active scheme
+ * (bismika_setup_progress_vars() in inc/site-setup/progress.php).
+ */
 :root {
-	--bsp-deep: #15274c;
 	--bsp-accent: #4267b2;
+	--bsp-deep: #15274c;
 	--bsp-light: #f0f3f9;
-	--bsp-text: #4a5570;
-	--bsp-border: #dce3f1;
+	--bsp-text: #333333;
+	--bsp-ivory: #fbf9f3;
 	--bsp-card: #ffffff;
+	--bsp-border: #d9dfeb;
+	--bsp-gold: #b8913a;
 	--bsp-ok: #1f7a4d;
 	--bsp-warn: #9a5b00;
-}
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bsp-deep: #e8edf7;
-		--bsp-accent: #8fb0f0;
-		--bsp-light: #10172a;
-		--bsp-text: #b9c3d9;
-		--bsp-border: #26324d;
-		--bsp-card: #172038;
-		--bsp-ok: #6fd3a0;
-		--bsp-warn: #f0b860;
-	}
 }
 * { box-sizing: border-box; }
 body.bsp {
@@ -27,29 +22,64 @@ body.bsp {
 	min-height: 100vh;
 	display: grid;
 	place-items: center;
-	padding: 16px;
-	background: var(--bsp-light);
+	padding: 24px 16px;
+	background: var(--bsp-ivory);
 	color: var(--bsp-text);
-	font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font: 15px/1.6 Montserrat, Arial, sans-serif;
 }
 .bsp-card {
 	width: 100%;
-	max-width: 440px;
-	padding: 40px 32px;
+	max-width: 480px;
+	overflow: hidden;
 	background: var(--bsp-card);
 	border: 1px solid var(--bsp-border);
-	border-radius: 12px;
+	border-top: 14px solid var(--bsp-accent);
+	box-shadow: 0 6px 24px rgba(21, 39, 76, .12);
 	text-align: center;
 }
-.bsp-logo { display: block; margin: 0 auto 16px; border-radius: 50%; }
-.bsp-title { margin: 0; color: var(--bsp-deep); font-size: 20px; font-weight: 600; }
-.bsp-meta { margin: 4px 0 24px; font-size: 13px; letter-spacing: .02em; }
-.bsp-bar { height: 4px; overflow: hidden; border-radius: 2px; background: var(--bsp-border); }
+.bsp-mast {
+	padding: 32px 24px 26px;
+	background: #fff var(--bsp-bg) 0 0 / 140px auto repeat;
+	border-bottom: 1px solid var(--bsp-border);
+}
+.bsp-logo { display: block; width: 132px; height: 132px; margin: 0 auto 12px; object-fit: contain; }
+.bsp-name {
+	margin: 0;
+	font-family: "Bell MT", Georgia, serif;
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--bsp-deep);
+}
+.bsp-tag {
+	margin: 8px 0 0;
+	font-family: "Bell MT", Georgia, serif;
+	font-size: 18px;
+	line-height: 1.2;
+	color: var(--bsp-deep);
+}
+.bsp-body { padding: 26px 32px 32px; }
+.bsp-title {
+	margin: 0;
+	font-family: "Bell MT", Georgia, serif;
+	font-size: 26px;
+	font-weight: 700;
+	color: var(--bsp-deep);
+}
+.bsp-title::after {
+	content: "";
+	display: block;
+	width: 28px;
+	height: 2px;
+	margin: 10px auto 0;
+	background: var(--bsp-gold);
+}
+.bsp-meta { margin: 10px 0 22px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
+.bsp-bar { height: 4px; overflow: hidden; background: var(--bsp-border); }
 .bsp-bar span {
 	display: block;
 	width: 35%;
 	height: 100%;
-	border-radius: 2px;
 	background: var(--bsp-accent);
 	animation: bsp-slide 1.4s ease-in-out infinite;
 }
@@ -57,16 +87,33 @@ body.bsp {
 .bsp.is-failed .bsp-bar span { width: 100%; background: var(--bsp-warn); animation: none; }
 @keyframes bsp-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }
 @media (prefers-reduced-motion: reduce) { .bsp-bar span { animation: none; width: 100%; opacity: .5; } }
-.bsp-msg { margin: 20px 0 0; color: var(--bsp-deep); }
-.bsp-time { margin: 4px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.bsp-msg { margin: 18px 0 0; color: var(--bsp-deep); }
+.bsp-time { margin: 4px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; opacity: .75; }
 .bsp-actions { margin: 24px 0 0; display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .bsp-btn {
-	display: inline-block;
-	padding: 10px 20px;
-	border-radius: 6px;
+	display: block;
+	width: 100%;
+	padding: 12px 20px;
 	background: var(--bsp-accent);
 	color: #fff;
 	text-decoration: none;
 	font-weight: 600;
 }
+.bsp-btn:hover, .bsp-btn:focus { background: var(--bsp-deep); }
 .bsp-link { color: var(--bsp-accent); font-size: 14px; }
+@media (prefers-color-scheme: dark) {
+	body.bsp { background: #0f1626; }
+	.bsp-card { background: #172038; border-color: #26324d; }
+	.bsp-body, .bsp-msg, .bsp-title { color: #e8edf7; }
+	.bsp-time, .bsp-meta { color: #b9c3d9; }
+	.bsp-link { color: #8fb0f0; }
+}
+@media (max-width: 420px) {
+	.bsp-name { font-size: 32px; }
+	.bsp-tag { font-size: 16px; }
+	.bsp-body { padding: 22px 20px 26px; }
+}
+.bsp-actions[hidden], .bsp-later[hidden] { display: none; }
+.bsp-later { margin: 18px 0 0; font-size: 13px; }
+.bsp-later a { color: inherit; opacity: .75; }
+.bsp-later a:hover, .bsp-later a:focus { color: var(--bsp-accent); opacity: 1; }

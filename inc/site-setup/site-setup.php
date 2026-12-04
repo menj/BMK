@@ -196,7 +196,7 @@ function bismika_setup_running() {
 
 /** The run itself: called by the progress screen's request, by "Run again" and by WP-CLI. */
 function bismika_setup_maybe_run() {
-	if ( ! current_user_can( 'manage_options' ) && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+	if ( ! current_user_can( 'manage_options' ) && ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 		return false;
 	}
 	if ( ! bismika_setup_pending() || bismika_setup_running() ) {

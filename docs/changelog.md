@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.193] - Update screen: masthead and fallbacks - 2026-12-04
+
+### Changed
+- Update screen redrawn after the sign-in screen (logo, name, tagline, tiled band, scheme colours via `bismika_setup_progress_vars()`).
+
+### Added
+- Fallbacks: cron event `bismika_setup_cron_run`, automatic retry of a dead run, request timeouts, offline detection, "Finish in the background" (transient `bismika_setup_later_<user>`, notice, `?bismika_setup_now=1`). `bismika_setup_maybe_run()` also runs under WP-Cron.
+
+### Fixed
+- `.bsp-actions[hidden]` was shown by its flex display.
+
 ## [3.0.192] - Site Setup progress screen - 2026-12-04
 
 ### Changed
