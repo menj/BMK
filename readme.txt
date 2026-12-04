@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.238
+Stable tag: 3.0.239
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.239 =
+Greifenhagen on Ahad is scheduled for 5 December 2026, 09:00.
 
 = 3.0.238 =
 Greifenhagen on Ahad: the name footnote says the name is patronymic.
@@ -887,6 +890,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.239 =
+* Greifenhagen on Ahad is scheduled for 5 December 2026, 09:00.
 = 3.0.238 =
 * Greifenhagen on Ahad: the name footnote says the name is patronymic.
 = 3.0.237 =
