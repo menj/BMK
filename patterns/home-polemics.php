@@ -26,7 +26,7 @@ $item .= '</article><!-- /wp:group -->';
 ?>
 <!-- wp:group {"tagName":"section","className":"bismika-section bismika-polemics bismika-pf google-anno-skip","layout":{"type":"default"}} -->
 <section class="wp-block-group bismika-section bismika-polemics bismika-pf google-anno-skip">
-<?php echo bismika_p_head( '', bismika_section_title( 'polemics' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo bismika_p_head( array( '02', __( 'The claim, answered', 'bismika' ) ), bismika_section_title( 'polemics' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-pf-body","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-pf-body">
 <?php

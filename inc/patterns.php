@@ -22,6 +22,7 @@ function bismika_t( $text ) {
  *
  * @param string $num   Unused since 3.0.1 (section numbers were removed); kept so older calls still work.
  * @param string $title Section title.
+ * @param string|array $num Chapter: array( '01', 'The debate today' ), or '' for none.
  * @param string $desc  One-line descriptor, or ''.
  * @param string $label Pill label, or '' for no pill.
  * @param string $url   Pill URL.
@@ -32,6 +33,9 @@ function bismika_p_head( $num, $title, $desc = '', $label = '', $url = '', $leve
 	$h   = 'h' . (int) $level;
 	$icon_html = ( '' !== $icon && function_exists( 'bismika_duo' ) ) ? '<span class="bismika-head__icon">' . bismika_duo( $icon, 32 ) . '</span>' : '';
 	$out = '<!-- wp:group {"className":"bismika-head","layout":{"type":"default"}} --><div class="wp-block-group bismika-head">';
+	if ( is_array( $num ) && 2 === count( $num ) ) {
+		$out .= '<!-- wp:paragraph {"className":"bismika-head__kicker"} --><p class="bismika-head__kicker" data-num="' . esc_attr( $num[0] ) . '"><span class="bismika-head__no">' . esc_html( $num[0] ) . '</span><span class="bismika-head__line">' . bismika_t( $num[1] ) . '</span></p><!-- /wp:paragraph -->';
+	}
 	$out .= '<!-- wp:heading {"level":' . (int) $level . ',"className":"bismika-head__title"} --><' . $h . ' class="wp-block-heading bismika-head__title">' . $icon_html . '<span class="bismika-head__text">' . bismika_t( $title ) . '</span></' . $h . '><!-- /wp:heading -->';
 	if ( '' !== $desc || '' !== $label ) {
 		$out .= '<!-- wp:group {"className":"bismika-head__aside","layout":{"type":"default"}} --><div class="wp-block-group bismika-head__aside">';

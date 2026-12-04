@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.205] - 2026-12-04
+
+### Added
+- The homepage reads as one story: each section is a numbered chapter (01 The debate today, 02 The claim, answered, 03 Where every reader begins, 04 Fresh from the desk, 05 The whole map, 06 Heard, not only read, 07 Your way in) with a gold line over its heading and its numeral faint behind. bismika_p_head() takes the chapter as its first argument.
+
 ## [3.0.204] - 2026-12-04
 
 ### Changed
