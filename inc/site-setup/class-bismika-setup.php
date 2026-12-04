@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1808,9 +1808,19 @@ class Bismika_Setup {
 		$types   = defined( 'BISMIKA_VIDEO' ) ? array( 'post', 'page', BISMIKA_VIDEO ) : array( 'post', 'page' );
 		$renamed = array();
 		$taken   = array();
-		foreach ( $data['slugs'] as $old => $new ) {
-			$old  = sanitize_title( $old );
-			$new  = sanitize_title( $new );
+		/* 3.0.177: a chain (a → b, b → c) goes straight to its last address, so a post left at b still reaches c. */
+		$map = array();
+		foreach ( $data['slugs'] as $o => $n ) {
+			$map[ sanitize_title( $o ) ] = sanitize_title( $n );
+		}
+		foreach ( $map as $o => $n ) {
+			$hops = 0;
+			while ( isset( $map[ $n ] ) && $map[ $n ] !== $n && $hops++ < 10 ) {
+				$n = $map[ $n ];
+			}
+			$map[ $o ] = $n;
+		}
+		foreach ( $map as $old => $new ) {
 			$post = get_page_by_path( $old, OBJECT, $types );
 			if ( ! $post || $old === $new || strlen( $new ) > 60 ) {
 				continue;
@@ -2387,6 +2397,47 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'FAQ', 'bismika' ), sprintf( '%d articles: questions and answers set as the FAQ accordion', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.177: a Rank Math FAQ block on each response index page, from
+	 * inc/data/series-faqs.json ({ key: [ [question, answer], … ] }). The
+	 * block follows the index after a heading; a later run replaces it.
+	 * Journaled.
+	 */
+	private static function series_faqs() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/series-faqs.json';
+		$data = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$done = array();
+		foreach ( $data as $key => $faq ) {
+			$page = get_page_by_path( 'responses/' . sanitize_title( (string) $key ) );
+			if ( ! $page || count( (array) $faq ) < 6 ) {
+				continue;
+			}
+			$attrs = array();
+			$html  = '';
+			foreach ( array_values( (array) $faq ) as $i => $qa ) {
+				$id      = 'faq-question-series-' . sanitize_title( (string) $key ) . '-' . ( $i + 1 );
+				$attrs[] = array( 'id' => $id, 'title' => (string) $qa[0], 'content' => (string) $qa[1], 'visible' => true );
+				$html   .= '<div id="' . esc_attr( $id ) . '" class="rank-math-faq-item"><h3 class="rank-math-question">' . esc_html( (string) $qa[0] ) . '</h3><div class="rank-math-answer">' . wp_kses_post( (string) $qa[1] ) . '</div></div>';
+			}
+			$block = "<!-- bm:series-faq -->\n<!-- wp:heading {\"anchor\":\"frequently-asked-questions\"} -->\n<h2 class=\"wp-block-heading\" id=\"frequently-asked-questions\">Frequently asked questions</h2>\n<!-- /wp:heading -->\n\n"
+				. '<!-- wp:rank-math/faq-block ' . wp_json_encode( array( 'questions' => $attrs ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . " -->\n"
+				. '<div class="wp-block-rank-math-faq-block">' . $html . "</div>\n<!-- /wp:rank-math/faq-block -->\n<!-- /bm:series-faq -->";
+			$c   = (string) get_post_field( 'post_content', $page->ID, 'raw' );
+			$old = preg_replace( '~\s*<!-- bm:series-faq -->.*?<!-- /bm:series-faq -->~s', '', $c );
+			$n   = rtrim( $old ) . "\n\n" . $block;
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $page->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $page->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $page->ID );
+				$done[] = get_the_title( $page );
+			}
+		}
+		if ( $done ) {
+			self::row( 'Pages', __( 'Index FAQs', 'bismika' ), 'FAQ block set on: ' . implode( '; ', $done ) );
 		}
 	}
 

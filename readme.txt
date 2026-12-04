@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.177
+Stable tag: 3.0.178
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.178 =
+FAQ blocks on the Sam Shamoun and David Wood indexes, and Wood Chopped Down at /wood-chopped-down/. Site Setup version 136.
 
 = 3.0.177 =
 FAQ sections become Rank Math FAQ blocks everywhere, missing notes restored, and a new David Wood introduction. Site Setup version 135.
@@ -703,6 +706,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.178 =
+* Added: a Rank Math FAQ block of seven questions on the Sam Shamoun and David Wood index pages, from `inc/data/series-faqs.json`, written by the new `series_faqs` step after the index (marked `bm:series-faq`, replaced on a later run).
+* Fixed: "Wood Chopped Down" stayed at `/missionary-belligerence/` because the `slugs` step did not follow the chain in `slugs.json` (`wood-chopped-down-christian-missionary-belligerence` → `missionary-belligerence` → `wood-chopped-down`). Chains now go straight to their last address, so the article moves to `/wood-chopped-down/` and Rank Math holds a 301 from both old addresses.
+* Fixed: thirteen links in the index introductions that returned 404 or passed through a redirect now point at the articles' current addresses.
 
 = 3.0.177 =
 * Fixed: FAQ sections left as plain text on the live site (cousin-marriage, muhammad-cross-dressing, rahim-and-samad). The converter now accepts paragraphs that carry attributes (`<p class="…">`) and FAQ headings such as "FAQs: …", and where an article's seed in `inc/data/articles/` holds a Rank Math FAQ block, `bismika_faq_from_seed()` puts that block in place of the old plain section, so every FAQ runs through Rank Math's FAQ block.

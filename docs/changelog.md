@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.178] - Index FAQs and the Wood Chopped Down address - 2026-12-04
+
+### Added
+
+- Added: a Rank Math FAQ block of seven questions on the Sam Shamoun and David Wood index pages, from `inc/data/series-faqs.json`, written by the new `series_faqs` step after the index (marked `bm:series-faq`, replaced on a later run).
+
+### Fixed
+
+- Fixed: "Wood Chopped Down" stayed at `/missionary-belligerence/` because the `slugs` step did not follow the chain in `slugs.json` (`wood-chopped-down-christian-missionary-belligerence` → `missionary-belligerence` → `wood-chopped-down`). Chains now go straight to their last address, so the article moves to `/wood-chopped-down/` and Rank Math holds a 301 from both old addresses.
+- Fixed: thirteen links in the index introductions that returned 404 or passed through a redirect now point at the articles' current addresses.
+
+---
+
 ## [3.0.177] - FAQ blocks and notes repaired - 2026-12-04
 
 ### Fixed
