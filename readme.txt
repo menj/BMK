@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.198
+Stable tag: 3.0.199
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.199 =
+The four honorifics for God, in turn, in the new drafts. Site Setup version 145.
 
 = 3.0.198 =
 "Charlie Kirk on Islam" quotes Qur'an 33:57 and al-Bukhari 6512 in Arabic. Site Setup version 145.
@@ -766,6 +769,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.199 =
+* Changed: the drafts not yet on the site carry the four honorifics for God in turn (﷾ ﷿ ﷻ ﵎) after "Allah" in the article's own prose, once a sentence; none inside quotations, in Arabic, in names such as ʿAbd Allah, or in "Messenger of Allah ﷺ". "Before you convert" loses its bracketed ligatures.
 
 = 3.0.198 =
 * Changed: draft "Charlie Kirk on Islam": Qur'an 33:57 and al-Bukhari no. 6512 ("relieved, or relieved of") quoted in Arabic and English in "The dates"; Allah ﷻ (jalla jalaluhu) in the new passage.

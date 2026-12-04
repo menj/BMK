@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.199] - Honorifics for God in the new drafts - 2026-12-04
+
+### Changed
+- The four ligatures for God in turn in the December drafts and "Before you convert"; never inside a quotation, Arabic, a name, or between "Messenger of Allah" and ﷺ. Bracketed ligatures removed from `2026-11-before-you-convert.json`.
+
 ## [3.0.198] - Charlie Kirk: 33:57 and al-Bukhari 6512 - 2026-12-04
 
 ### Changed

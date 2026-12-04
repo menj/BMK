@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## Upgrading to 3.0.199
+
+Upload the theme and open the Dashboard; Site Setup 145 writes the drafts with their honorifics.
+
 ## Upgrading to 3.0.198
 
 Upload the theme and open the Dashboard; Site Setup 145 writes the revised Charlie Kirk draft.
