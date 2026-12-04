@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.225
+Stable tag: 3.0.226
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.226 =
+Site Setup progress screen: gradients, from the colour scheme's accent to its deep shade, on the top strip, the percentage, the step segments and the page; green ones when the run is complete.
 
 = 3.0.225 =
 Site Setup progress screen: rounded corners on the card (16px), the step segments and the button.
@@ -848,6 +851,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.226 =
+* Site Setup progress screen: gradients, from the colour scheme's accent to its deep shade, on the top strip, the percentage, the step segments and the page; green ones when the run is complete.
 = 3.0.225 =
 * Site Setup progress screen: rounded corners on the card (16px), the step segments and the button.
 = 3.0.224 =
