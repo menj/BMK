@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.228] - 2026-12-04
+
+### Changed
+- Footer About text: the critics it names (David Wood, Sam Shamoun, Nabeel Qureshi, Answering Islam, Ali Sina; Robert Spencer and Jihad Watch once their page exists) link to their response pages, each once, on the saved text as well as the default. Links there carry a thin gold line that thickens on rollover.
+
 ## [3.0.227] - 2026-12-04
 
 ### Fixed

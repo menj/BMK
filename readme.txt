@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.227
+Stable tag: 3.0.228
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.228 =
+Footer About text: the critics it names (David Wood, Sam Shamoun, Nabeel Qureshi, Answering Islam, Ali Sina; Robert Spencer and Jihad Watch once their page exists) link to their response pages, each once, on the saved text as well as the default. Links there carry a thin gold line that thickens on rollover.
 
 = 3.0.227 =
 Home page: in the newest-rebuttals block, the hover marks only the title, with the gold rule (3px on the lead, 2px on the rows); the subtitle takes no line, and the double underline on the lead is gone. In "Never Miss a Response", the three items have no standing underline (the gold rule draws in on rollover) and all three now link: New Responses to the Polemics archive, Answers to the Claims to the responses index, Video Replies to the editor's channel.
@@ -854,6 +857,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
+= 3.0.228 =
+* Footer About text: the critics it names (David Wood, Sam Shamoun, Nabeel Qureshi, Answering Islam, Ali Sina; Robert Spencer and Jihad Watch once their page exists) link to their response pages, each once, on the saved text as well as the default. Links there carry a thin gold line that thickens on rollover.
 = 3.0.227 =
 * Home page: in the newest-rebuttals block, the hover marks only the title, with the gold rule (3px on the lead, 2px on the rows); the subtitle takes no line, and the double underline on the lead is gone. In "Never Miss a Response", the three items have no standing underline (the gold rule draws in on rollover) and all three now link: New Responses to the Polemics archive, Answers to the Claims to the responses index, Video Replies to the editor's channel.
 = 3.0.226 =

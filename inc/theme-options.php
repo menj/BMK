@@ -862,3 +862,40 @@ foreach ( array(
 		return isset( $fields[ $bismika_mod ] ) ? $fields[ $bismika_mod ][4] : $value;
 	} );
 }
+
+/**
+ * 3.0.228: the critics named in the footer's About text link to their
+ * response pages (/responses/<key>/), each once, where the page exists and
+ * the name is not already a link. Works on a saved text as well as the default.
+ */
+add_filter( 'theme_mod_bismika_footer_description', function ( $html ) {
+	if ( ! is_string( $html ) || '' === $html || is_admin() ) {
+		return $html;
+	}
+	$names = array(
+		'David Wood'      => 'david-wood',
+		'Sam Shamoun'     => 'sam-shamoun',
+		'Nabeel Qureshi'  => 'nabeel-qureshi',
+		'Robert Spencer'  => 'robert-spencer',
+		'Answering Islam' => 'answering-islam',
+		'Ali Sina'        => 'ali-sina',
+		'Jihad Watch'     => 'robert-spencer',
+	);
+	$used = array();
+	foreach ( $names as $name => $key ) {
+		if ( isset( $used[ $key ] ) ) {
+			continue;
+		}
+		$page = get_page_by_path( 'responses/' . $key );
+		if ( ! $page || 'publish' !== $page->post_status ) {
+			continue;
+		}
+		$url  = get_permalink( $page );
+		$new  = preg_replace( '~(?<![>\w])' . preg_quote( $name, '~' ) . '(?![^<]*</a>)~u', '<a href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a>', $html, 1, $n );
+		if ( $n ) {
+			$html          = $new;
+			$used[ $key ] = true;
+		}
+	}
+	return $html;
+}, 20 );

@@ -70,7 +70,8 @@
 
 /* About */
 .bismika-footer__text { max-width: 58ch; margin: 0; font-size: 15px; line-height: 1.6; text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; color: rgba(255, 255, 255, .92); } /* justified with hyphenation (3.0.30), so the lines close up without wide gaps */
-.bismika-footer__text a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }
+.bismika-footer__text a { color: inherit; text-decoration: none; background: linear-gradient(var(--bm-gold, #b8913a), var(--bm-gold, #b8913a)) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; transition: background-size .3s ease, color .2s ease; }
+.bismika-footer__text a:is(:hover, :focus-visible) { color: #fff; background-size: 100% 2px; }
 
 /* Subjects (two short columns) and The site (one). The list spans its
    column (3.0.30), so two-column lists split at the same point. */
