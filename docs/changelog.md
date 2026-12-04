@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.220] - 2026-12-04
+
+### Changed
+- Greifenhagen on Ahad cites "Scripture Wars" at its journal page on Equinox, with the DOI beside it, and marks the link as scholarship (noopener, no nofollow).
+
 ## [3.0.219] - 2026-12-04
 
 ### Changed
