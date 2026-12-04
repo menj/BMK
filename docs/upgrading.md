@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.242
+
+Run Site Setup (version 147); the series step rewrites the preamble.
+
 ## 3.0.241
 
 Run Site Setup (version 147). The articles step replaces the text of /wood-chopped-down/; its old inserts are retired.
