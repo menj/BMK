@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.213
+
+Run Site Setup (`article_fixes`) to add the cover.
+
 ## 3.0.212
 
 Run Site Setup (`article_fixes`).

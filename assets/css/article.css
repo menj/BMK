@@ -441,3 +441,10 @@ a.bismika-fact:hover .bismika-fact__arrow { transform: translateY(2px); }
 	.bismika-share-end,
 	.bismika-relcard { display: none !important; }
 }
+
+/* A book cover floated right (3.0.213): quotations and boxes beside it narrow
+   to the space left instead of running under it. */
+.wp-block-post-content .wp-block-image.bismika-book-cover.alignright, .bismika-book-cover.alignright { float: right; width: 260px !important; max-width: 40% !important; margin: 6px 0 24px 32px !important; }
+.bismika-book-cover img { display: block; width: 100% !important; height: auto; border-radius: var(--bm-r-card, 12px); box-shadow: 0 10px 28px rgba(16, 32, 64, .18); }
+.wp-block-post-content :is(blockquote, .wp-block-quote, .wp-block-pullquote, .wp-block-group.has-background) { display: flow-root; }
+@media (max-width: 700px) { .bismika-book-cover.alignright { float: none; width: 220px; max-width: 70%; margin: 8px auto 24px !important; } }
