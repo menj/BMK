@@ -19,7 +19,7 @@
 ".claude/skills/menj-voice-profile/SKILL.md": "ceec40dda5800824f0bafb3710c7dcd028d577a6d0b9135d61ab6bc07995f3f6",
 ".claude/skills/menj-voice-profile/aesthetic-crimes.md": "ef0acd61ff2e5f76ebb4405c1b0ae4c6e31213674a3563fb7adaba51cc72aad0",
 ".claude/skills/menj-voice-profile/citation-integrity.md": "8e7e8754813080a5b5723c73df462d3e56c8f7a074f130677075ddf6794f8ad0",
-".claude/tools/article_standard.py": "ce0205e816bc9ad6aad866ad6cc18394c30094e1aa4e57fe2385cf235bbe35bd",
+".claude/tools/article_standard.py": "97d099735f3a611a602e13513157cd2541ef230bbbcd8746352d88864d872bb2",
 ".claude/tools/bible_compliance.py": "7acda09f3b468a502137e54d8b75094b25f8f99344285ddf69dfdc61a49fadf2",
 ".claude/tools/style_check.py": "e675cc7a8283f20607569f2311a09e0d6f3d241e4ba08559da516a3779d2d94c",
 ".distignore": "b214b9cfe1c3ccfedae72072a9945654e966903bcdc2666635631666729f4e0b",
