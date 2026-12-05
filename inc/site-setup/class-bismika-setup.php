@@ -1881,6 +1881,14 @@ class Bismika_Setup {
 			}
 			$map[ $o ] = $n;
 		}
+		/* 3.0.258: an address that begins with a, an or the loses that word (owner's rule), whether or not slugs.json names it. */
+		$lead = $wpdb->get_col( "SELECT post_name FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','pending','private') AND post_name REGEXP '^(a|an|the)-[a-z0-9]'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( (array) $lead as $o ) {
+			$n = isset( $map[ $o ] ) ? $map[ $o ] : $o;
+			if ( preg_match( '/^(?:a|an|the)-(.+)$/', $n, $m ) ) {
+				$map[ $o ] = $m[1];
+			}
+		}
 		/* 3.0.179: an address an article seed claims (inc/data/articles/) belongs to that article and is never renamed away. */
 		$seeded = array();
 		foreach ( (array) glob( BISMIKA_DIR . '/inc/data/articles/*.json' ) as $seed ) {

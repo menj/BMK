@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.258
+
+Site Setup 149 now also runs `slugs` and `redirects`.
+
 ## 3.0.257
 
 No action needed; Site Setup 149 covers it.
