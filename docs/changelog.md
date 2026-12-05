@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.260]
+
+### Changed
+- The Site Setup report shows only what the latest run did. Earlier runs are folded away under it (Earlier runs, the newest first, 300 rows at most), instead of every run since the import piling up in one long table. Option `bismika_setup_history`; a resumed run keeps its own rows.
+
 ## [3.0.259]
 
 ### Fixed

@@ -293,6 +293,23 @@ function bismika_setup_screen() {
 					</tbody>
 				</table>
 			<?php endif; ?>
+			<?php
+			/* 3.0.260: earlier runs, folded away. */
+			$hist = (array) get_option( 'bismika_setup_history', array() );
+			if ( $hist ) :
+				?>
+				<details class="ba-setup__history">
+					<summary><?php echo esc_html( sprintf( /* translators: %d: runs */ _n( 'Earlier run (%d)', 'Earlier runs (%d)', count( $hist ), 'bismika' ), count( $hist ) ) ); ?></summary>
+					<?php foreach ( $hist as $h ) : ?>
+						<h3><?php echo esc_html( $h['time'] ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $h['time'] ) : '' ); ?></h3>
+						<table class="ba-report"><tbody>
+						<?php foreach ( (array) $h['rows'] as $row ) : ?>
+							<tr><td><?php echo esc_html( $row[0] ); ?></td><td><?php echo esc_html( $row[1] ); ?></td><td><?php echo esc_html( $row[2] ); ?></td></tr>
+						<?php endforeach; ?>
+						</tbody></table>
+					<?php endforeach; ?>
+				</details>
+			<?php endif; ?>
 			<form method="post" class="ba-setup__actions">
 				<?php wp_nonce_field( 'bismika_setup' ); ?>
 				<?php if ( 'undone' === $state || '' === $state ) : ?>

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.260
+
+No action needed. The run in progress keeps its rows; the next run starts a clean report.
+
 ## 3.0.259
 
 No action needed. Upload over the current theme; Site Setup 149 carries on.

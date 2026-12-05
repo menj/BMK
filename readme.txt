@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.259
+Stable tag: 3.0.260
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.260 =
+The Site Setup report shows only what the latest run did. Earlier runs are folded away under it (Earlier runs, the newest first, 300 rows at most), instead of every run since the import piling up in one long table.
 
 = 3.0.259 =
 The Site Setup progress screen no longer opens at 100%: it ignores the record left by an earlier run, and a new run writes its own record the moment it starts.
@@ -949,6 +952,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.260 =
+* The Site Setup report shows only what the latest run did. Earlier runs are folded away under it (Earlier runs, the newest first, 300 rows at most), instead of every run since the import piling up in one long table.
 
 = 3.0.259 =
 * The Site Setup progress screen no longer opens at 100%: it ignores the record left by an earlier run, and a new run writes its own record the moment it starts.

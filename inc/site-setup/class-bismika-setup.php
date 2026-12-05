@@ -52,10 +52,11 @@ class Bismika_Setup {
 	public static function run( $only = null ) {
 		self::$journal = new Bismika_Journal( (array) get_option( self::JOURNAL, array() ) );
 		self::$report  = array();
-		if ( $only ) {
-			$last         = (array) get_option( self::REPORT, array() );
-			self::$report = isset( $last['rows'] ) ? (array) $last['rows'] : array();
-		}
+		/*
+		 * 3.0.260: each run reports only what it did. The last report moves to
+		 * the history (newest first, 300 rows at most), shown folded away
+		 * under it, instead of every run since the import piling up in one table.
+		 */
 
 		$steps = array_values( $only ? array_intersect( self::STEPS, $only ) : self::STEPS );
 		$begun = time();
@@ -69,6 +70,20 @@ class Bismika_Setup {
 		 */
 		$key    = md5( BISMIKA_SETUP_VERSION . '|' . implode( ',', $steps ) );
 		$resume = (array) get_option( 'bismika_setup_resume', array() );
+		$last = (array) get_option( self::REPORT, array() );
+		if ( ! empty( $last['rows'] ) && ( ( $resume['key'] ?? '' ) !== $key || empty( $resume['report'] ) ) ) {
+			$hist = (array) get_option( 'bismika_setup_history', array() );
+			array_unshift( $hist, array( 'time' => (int) ( $last['time'] ?? 0 ), 'rows' => array_slice( (array) $last['rows'], 0, 300 ) ) );
+			$rows = 0;
+			foreach ( $hist as $k => $h ) {
+				$rows += count( (array) $h['rows'] );
+				if ( $rows > 300 && $k > 0 ) {
+					$hist = array_slice( $hist, 0, $k );
+					break;
+				}
+			}
+			update_option( 'bismika_setup_history', $hist, false );
+		}
 		if ( ( $resume['key'] ?? '' ) !== $key ) {
 			$resume = array( 'key' => $key, 'done' => array(), 'tries' => array() );
 		} elseif ( ! empty( $resume['report'] ) ) {
