@@ -12,4 +12,4 @@ Source: `docs/ssot.md` section 11b (article standards), section 11 (writing rule
 
 ## How it is measured
 
-`python3 .claude/tools/article_standard.py` reads the stored articles (seed, `inc/data/articles`, optimise and revision files), leaves out guest articles, and prints how many of the own articles meet each measurable point. `--list "<point>"` names the ones that do not. It reads the stored text only: what Site Setup adds when it runs (a featured photograph for every article, honorific ligatures) is not counted.
+`python3 .claude/tools/article_standard.py` reads the stored articles (seed, `inc/data/articles`, optimise and revision files), leaves out guest articles, and prints how many of the own articles meet each measurable point. `--list "<point>"` names the ones that do not. It reads the stored text, the stored SEO titles, the editor's featured picks and the Further reading lists: what Site Setup adds when it runs (a featured photograph for every article, honorific ligatures) is not counted.

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.270
+
+Site Setup 155 runs `optimise` (batch 04), `reference_links`, `heading_cues` and `salutations`.
+
 ## 3.0.269
 
 Site Setup 154 runs `article_images`.

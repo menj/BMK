@@ -24,6 +24,19 @@ writers = json.load(open('inc/data/writers.json'))['writers']
 feat = json.load(open('inc/data/featured-images.json'))
 extra = json.load(open('inc/data/article-images.json'))  # a second picture set in the text by Site Setup (article_images)
 slugs = json.load(open('inc/data/slugs.json'))['slugs']
+featured_set = set(json.load(open('inc/data/featured.json'))['posts'])  # chosen by the editor (step featured)
+for s, r in json.load(open('inc/data/seo-titles.json'))['titles'].items():  # step seo_titles
+    if s in posts:
+        cur = posts[s]['meta'].get('rank_math_title') or ''
+        if not cur or cur in r.get('from', []):
+            posts[s]['meta']['rank_math_title'] = r['to']
+linked_refs = set(json.load(open('inc/data/reference-links.json'))['slugs'])  # step reference_links
+heading_cued = set(json.load(open('inc/data/heading-cues.json'))['cues'])  # step heading_cues
+further = set()  # Further reading lists added by optimise (internal links)
+for f in sorted(glob.glob('inc/data/optimise/*.json')):
+    for p in json.load(open(f)).get('posts', []):
+        if p.get('links'):
+            further.add(p['slug'])
 def chain(s):
     seen = set()
     while s in slugs and s not in seen:
@@ -50,14 +63,16 @@ for slug, p in posts.items():
     kw = (m.get('rank_math_focus_keyword') or '')
     title = (m.get('rank_math_title') or '')
     first = kw.split(',')[0].strip().lower() if kw else ''
-    heads = len(re.findall(r'<h[2-4]\b', c))
+    heads = len(re.findall(r'<h[2-4]\b', c)) + (1 if slug in heading_cued else 0)
     intl = len(re.findall(r'href="(?:https?://(?:www\.)?bismikaallahuma\.org)?/[a-z0-9]', c, re.I))
+    intl += 1 if slug in further else 0
+    ext_extra = 1 if slug in linked_refs else 0
     ext = len(re.findall(r'href="https?://(?!(?:www\.)?bismikaallahuma\.org)', c, re.I))
     notes = c.count('<footnote') + c.count('{{') + len(re.findall(r'data-fn=', c)) + (1 if 'wp:footnotes' in c else 0)
     low = txt.lower()
     first_tenth = low[: max(1, len(low) // 10)]
     r = {
-        'featured image': chain(slug) in feat or slug in feat or bool(m.get('_thumbnail_id')),
+        'featured image': chain(slug) in feat or slug in feat or slug in featured_set or bool(m.get('_thumbnail_id')),
         'a second image in the text': imgs >= 1,
         'two or more images (over 1,500 words)': words <= 1500 or imgs >= 2,
         'focus keyword': bool(kw),
@@ -66,7 +81,7 @@ for slug, p in posts.items():
         'keyword in the first tenth': bool(first) and first in first_tenth,
         'a subheading (articles over 600 words)': words <= 600 or heads >= 1,
         'an internal link': intl >= 1,
-        'an external link': ext >= 1,
+        'an external link': ext + ext_extra >= 1,
         'no paragraph over 120 words': long_paras == 0,
         'notes or citations (articles over 1,200 words)': words <= 1200 or notes >= 1,
         'no "(P)" or other bracketed honorific': not re.search(r'\((?:P|PBUH|SAW|SAWS|AS|RA)\)', c),
