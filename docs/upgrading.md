@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.263
+
+Site Setup 150 runs `articles`, `salutations`, `god_honorifics` and `faq_last`.
+
 ## 3.0.262
 
 No action needed. The log starts with the next run that finishes.
