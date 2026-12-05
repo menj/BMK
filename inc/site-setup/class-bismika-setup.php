@@ -2079,7 +2079,7 @@ class Bismika_Setup {
 				if ( $found && $own_slug && 'draft' === get_post_status( $found ) && ( $r['status'] ?? '' ) === 'draft' && $found->post_title === $r['title'] && $found->post_content !== $r['content'] ) {
 					wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_content' => $r['content'], 'post_excerpt' => (string) ( $r['excerpt'] ?? '' ) ) ) );
 					foreach ( (array) ( $r['meta'] ?? array() ) as $mk => $mv ) {
-						update_post_meta( $found->ID, $mk, $mv );
+						update_post_meta( $found->ID, $mk, wp_slash( $mv ) );
 					}
 					self::row( 'Articles', $r['title'], 'Draft refreshed from the seed' );
 					continue;
@@ -2089,10 +2089,22 @@ class Bismika_Setup {
 					if ( $found->post_content !== $r['content'] || $found->post_title !== $r['title'] ) {
 						self::$journal->record_post( $found->ID );
 						wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_title' => $r['title'], 'post_content' => $r['content'], 'post_excerpt' => (string) ( $r['excerpt'] ?? '' ) ) ) );
-						foreach ( (array) ( $r['meta'] ?? array() ) as $mk => $mv ) {
-							update_post_meta( $found->ID, $mk, $mv );
-						}
 						self::row( 'Articles', $r['title'], 'Revised text applied' );
+					}
+					/*
+					 * 3.0.266: the meta is written slashed, as WordPress unslashes it;
+					 * unslashed, the backslashes in the notes' JSON were stripped and the
+					 * notes vanished from the page. A stored value that differs from the
+					 * file's (a broken one included) is put right on every run.
+					 */
+					foreach ( (array) ( $r['meta'] ?? array() ) as $mk => $mv ) {
+						if ( get_post_meta( $found->ID, $mk, true ) !== $mv ) {
+							self::$journal->record_meta( $found->ID, $mk );
+							update_post_meta( $found->ID, $mk, wp_slash( $mv ) );
+							if ( 'footnotes' === $mk ) {
+								self::row( 'Articles', $r['title'], 'Notes restored' );
+							}
+						}
 					}
 					continue;
 				}

@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.266]
+
+### Fixed
+- Notes restored on revised articles (Greifenhagen on Ahad and the others refreshed from their files): the notes were saved unslashed, WordPress stripped the backslashes from their data, and the list of notes vanished from the page. They are now saved correctly, and Site Setup 151 puts back any that were broken. The `articles` step writes refreshed meta with `wp_slash()` and rewrites any stored value that differs from the file's.
+
 ## [3.0.265]
 
 ### Fixed
