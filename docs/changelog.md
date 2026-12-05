@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.253]
+
+- Closing mark: a 'Frequently asked questions' section followed by another section of the article (a Conclusion) is no longer taken for back matter, so the mark goes after the article's last words instead of before the questions.
+
 ## [3.0.252]
 
 - The related card inside an article returns to its original design, made shorter: no wider than 36rem, a 112px picture, a smaller title held to two lines and a one-line summary.
