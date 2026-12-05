@@ -189,6 +189,20 @@ function bismika_mark_back_matter_at( $content ) {
 		if ( ! preg_match( '~<p\b[^>]*>\s*(?:<[^>]+>\s*)*[\p{L}\p{N}]~u', substr( $content, 0, $h[1] ) ) || bismika_mark_inside_container( $content, $h[1] ) ) {
 			continue;
 		}
+		/* 3.0.253: questions and answers set mid-article, with a section of the article (a Conclusion) after them, are not back matter. */
+		if ( preg_match_all( '~<h2\b[^>]*>(.*?)</h2>~is', substr( $content, $h[1] + 4 ), $later ) ) {
+			$more = false;
+			foreach ( $later[1] as $t ) {
+				$t = trim( wp_strip_all_tags( $t ) );
+				if ( '' !== $t && ! preg_match( '~^(?:' . $open . ')|^(?:' . $whole . ')\s*:?$~i', $t ) ) {
+					$more = true;
+					break;
+				}
+			}
+			if ( $more ) {
+				continue;
+			}
+		}
 		return $h[1];
 	}
 	return false;
