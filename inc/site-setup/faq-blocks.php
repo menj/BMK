@@ -217,3 +217,38 @@ function bismika_faq_from_seed( $content, $slug ) {
 	}
 	return substr( $content, 0, $start ) . $block . "\n\n" . substr( $content, $end );
 }
+
+/**
+ * 3.0.254: the FAQ comes after the Conclusion (owner's decision,
+ * 2026-12-05). The FAQ block, with the heading set just before it, is
+ * moved to the end of the article, before the footnotes block. An
+ * article whose FAQ already ends it is returned unchanged.
+ */
+function bismika_faq_last( $content ) {
+	$open = strpos( $content, '<!-- wp:rank-math/faq-block' );
+	if ( false === $open ) {
+		return $content;
+	}
+	$close = strpos( $content, '<!-- /wp:rank-math/faq-block -->', $open );
+	if ( false === $close ) {
+		return $content;
+	}
+	$end   = $close + strlen( '<!-- /wp:rank-math/faq-block -->' );
+	$start = $open;
+	$head  = substr( $content, 0, $open );
+	if ( preg_match( '~<!-- wp:heading\b[^>]*-->\s*<h[2-4]\b[^>]*>(?:(?!</h).)*(?:Frequently|FAQ|Questions)(?:(?!</h).)*</h[2-4]>\s*<!-- /wp:heading -->\s*$~is', $head, $m, PREG_OFFSET_CAPTURE ) ) {
+		$start = $m[0][1];
+	}
+	$tail = substr( $content, $end );
+	$rest = trim( wp_strip_all_tags( preg_replace( '~<!--.*?-->~s', '', $tail ) ) );
+	if ( '' === $rest ) {
+		return $content;
+	}
+	$section = trim( substr( $content, $start, $end - $start ) );
+	$body    = rtrim( substr( $content, 0, $start ) ) . "\n\n" . ltrim( $tail );
+	$notes   = strpos( $body, '<!-- wp:footnotes' );
+	if ( false !== $notes ) {
+		return rtrim( substr( $body, 0, $notes ) ) . "\n\n" . $section . "\n\n" . substr( $body, $notes );
+	}
+	return rtrim( $body ) . "\n\n" . $section;
+}

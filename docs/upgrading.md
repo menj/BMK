@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.254
+
+Upload over a stalled Site Setup 147: version 148 takes over, resumes step by step and moves each FAQ after its Conclusion.
+
 ## 3.0.253
 
 No Site Setup needed.

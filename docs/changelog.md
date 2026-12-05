@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.254]
+
+- Site Setup can no longer stall. The undo journal keeps one copy of each article (the earliest) instead of a new full copy on every run, which had grown past what the server could load; a run the host cuts short resumes at the step where it stopped, and a step cut short twice is passed over with an error row. Every article's FAQ now comes after its Conclusion (new step faq_last; Site Setup 148), and new articles are built that way.
+
 ## [3.0.253]
 
 - Closing mark: a 'Frequently asked questions' section followed by another section of the article (a Conclusion) is no longer taken for back matter, so the mark goes after the article's last words instead of before the questions.

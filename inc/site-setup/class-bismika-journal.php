@@ -28,9 +28,16 @@ class Bismika_Journal {
 	private $seen = array();
 
 	public function __construct( array $entries = array() ) {
-		$this->entries = $entries;
 		foreach ( $entries as $e ) {
-			$this->seen[ $this->id_of( $e ) ] = true;
+			if ( ! is_array( $e ) || ! isset( $e['op'] ) ) {
+				continue;
+			}
+			$id = $this->id_of( $e );
+			if ( isset( $this->seen[ $id ] ) ) {
+				continue; // 3.0.254: duplicates from earlier runs are dropped, the earliest kept.
+			}
+			$this->seen[ $id ] = true;
+			$this->entries[]   = $e;
 		}
 	}
 
@@ -52,6 +59,9 @@ class Bismika_Journal {
 				return 'post:' . $e['id'];
 			case 'term':
 				return 'term:' . $e['id'];
+			case 'post_raw':
+				/* 3.0.254: one copy per post and column set, the earliest, which is what Undo restores; later copies swelled the journal past what the server could load. */
+				return 'post_raw:' . $e['id'] . ':' . implode( ',', array_keys( (array) ( $e['fields'] ?? array() ) ) );
 			default:
 				return $e['op'] . ':' . wp_json_encode( $e );
 		}
