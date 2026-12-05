@@ -68,6 +68,30 @@
   "beware-the-happy-clappies": "Yvonne Ridley",
   "how-tafsir-is-performed": "Imam Ibn Taymiyyah",
   "the-soul-of-hajj": "Dr. Habib Siddiqui",
-  "lessons-in-the-story-of-jesus-the-son-of-mary-and-his-most-blessed-mother": "Shaykh Al-Sayyid Al-Habib `Ali Jafri"
- }
+  "lessons-in-the-story-of-jesus-the-son-of-mary-and-his-most-blessed-mother": "Shaykh Al-Sayyid Al-Habib `Ali Jafri",
+  "buddhist-indictment-of-muhammad-re-examined": "Mohd Elfie Nieshaem Juferi",
+  "muslim-chroniclers-jerusalem-whitewash-myth": "Mohd Elfie Nieshaem Juferi",
+  "quranic-oath-atheist-category-error": "Mohd Elfie Nieshaem Juferi",
+  "glutton-and-drunkard-matthew-11-19-humanity-of-jesus": "Mohd Elfie Nieshaem Juferi",
+  "trinity-water-analogy-problem-of-rank": "Mohd Elfie Nieshaem Juferi",
+  "prostrating-sun-shooting-star-language-of-appearance": "Mohd Elfie Nieshaem Juferi",
+  "bible-borrowing-theory-quran-revisited": "Mohd Elfie Nieshaem Juferi",
+  "hadith-of-the-fly-two-wings-critics-limits": "Mohd Elfie Nieshaem Juferi",
+  "eunuchs-for-the-kingdom-matthew-19-12": "Mohd Elfie Nieshaem Juferi",
+  "josephus-testimonium-flavianum-quran-4-157": "Mohd Elfie Nieshaem Juferi",
+  "jeffery-prophet-from-infancy": "Muhammad Mohar Ali",
+  "luxenberg-review": "François de Blois",
+  "nine-parts-of-desire-review": "CyberMuslima",
+  "quran-4125-heger": "Asif Iqbal",
+  "thematic-structure-of-surah-al-baqarah": "Asif Iqbal",
+  "conquest-of-khaybar": "Akram Diya al Umari",
+  "islam-christianity-society": "Islamic Education Trust, Australia"
+ },
+ "strip": {
+  "luxenberg-review": "#<strong>Fran.{1,8}ois de Blois</strong>\\s*#u",
+  "nine-parts-of-desire-review": "#^\\s*<strong>\"CyberMuslima\" </strong>\\(Pseudonym\\)\\s*#u",
+  "quran-4125-heger": "#^\\s*<div class\"author\">Asif Iqbal</div>\\s*#u",
+  "islam-christianity-society": "#^\\s*<strong>Islamic Education Trust, Australia</strong>\\s*#u"
+ },
+ "strip_note": "3.0.256: a name line removed from the text once the Writer field carries it; lines with a note marker or credentials stay."
 }

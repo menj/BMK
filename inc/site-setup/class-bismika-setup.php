@@ -3328,6 +3328,21 @@ class Bismika_Setup {
 			update_post_meta( $post->ID, BISMIKA_AUTHOR_META, $name );
 			self::row( 'Articles', __( 'Writer', 'bismika' ), sprintf( '%1$s: %2$s', get_the_title( $post ), $name ) );
 		}
+		/* 3.0.256: a bare name line at the head of the text goes once the Writer field shows it. */
+		foreach ( (array) ( $data['strip'] ?? array() ) as $slug => $re ) {
+			$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
+			if ( ! $post || ! get_post_meta( $post->ID, BISMIKA_AUTHOR_META, true ) ) {
+				continue;
+			}
+			$new = preg_replace( (string) $re, '', $post->post_content, 1 );
+			if ( null === $new || $new === $post->post_content ) {
+				continue;
+			}
+			self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $post->ID );
+			self::row( 'Articles', __( 'Writer', 'bismika' ), sprintf( '%s: name line removed from the text', get_the_title( $post ) ) );
+		}
 	}
 
 	/**
