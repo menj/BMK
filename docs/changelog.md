@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.263]
+
+### Changed
+- "Is Allah the Best of Deceivers?" revised to the site's source standard: 19 notes in place of 10. It adds the Quranic Arabic Corpus count for the root m-k-r, al-Raghib, Lane and al-Fayyumi on makr, seventeen English translations (none renders the phrase "deceiver"), al-Qurtubi and al-Baghawi on 3:54, Ibn 'Uthaymin on the creed, and a journal study of kayd. Every Bible verse is linked. Site Setup 150.
+
 ## [3.0.262]
 
 ### Added
