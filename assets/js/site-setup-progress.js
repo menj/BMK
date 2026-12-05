@@ -33,22 +33,32 @@
 	/* Paint the run's position: percentage, bar, step name, grid, time left. */
 	function show( p ) {
 		if ( ! p || ! p.n ) { return; }
-		var i = Math.min( p.i, p.n ), v = Math.round( i / p.n * 100 ), k, ran, rate;
+		var i = Math.min( p.i, p.n ), sub = i < p.n ? Math.min( 1, Math.max( 0, +p.sub || 0 ) ) : 0,
+			v = Math.min( 100, Math.floor( ( i + sub ) / p.n * 100 ) ), k, ran, rate, grid;
+		/* 3.0.255: the run's own step list, which is usually a few steps, not all of them. */
+		if ( p.steps && p.steps.length === p.n ) {
+			steps = p.steps;
+			if ( cells.length !== p.n ) {
+				grid = document.getElementById( 'bsp-grid' );
+				grid.textContent = '';
+				for ( k = 0; k < p.n; k++ ) { grid.appendChild( document.createElement( 'li' ) ).title = steps[ k ]; }
+				cells = grid.querySelectorAll( 'li' );
+			}
+		}
 		pct.firstChild.nodeValue = v;
 		fill.style.width = v + '%';
 		bar.setAttribute( 'aria-valuenow', v );
 		if ( i < p.n ) {
 			count.textContent = cfg.text.step.replace( '%1$d', i + 1 ).replace( '%2$d', p.n );
-			k = steps.length === p.n ? steps[ i ] : String( p.step || '' ).replace( /_/g, ' ' );
-			stepEl.textContent = k;
+			stepEl.textContent = steps.length === p.n ? steps[ i ] : String( p.step || '' ).replace( /_/g, ' ' );
 		}
 		for ( k = 0; k < cells.length; k++ ) {
 			cells[ k ].className = k < i ? 'is-done' : ( k === i ? 'is-now' : '' );
 		}
 		ran = p.start ? Date.now() / 1000 - p.start : 0;
-		if ( i > 2 && ran > 5 && i < p.n ) {
-			rate = ran / i;
-			left.textContent = cfg.text.left.replace( '%s', fmt( Math.max( 1, Math.round( rate * ( p.n - i ) ) ) ) );
+		if ( i + sub > 0.5 && ran > 5 && i < p.n ) {
+			rate = ran / ( i + sub );
+			left.textContent = cfg.text.left.replace( '%s', fmt( Math.max( 1, Math.round( rate * ( p.n - i - sub ) ) ) ) );
 		}
 	}
 
@@ -79,7 +89,7 @@
 		body.classList.remove( 'is-failed' );
 		body.classList.add( 'is-done' );
 		say( cfg.text.done + ( st && st.changes ? ' ' + cfg.text.changes.replace( '%d', st.changes ) : '' ) );
-		show( { i: steps.length || 1, n: steps.length || 1 } );
+		show( { i: cells.length || 1, n: cells.length || 1 } );
 		count.textContent = '';
 		stepEl.textContent = cfg.text.complete;
 		document.getElementById( 'bsp-title' ).textContent = cfg.text.updated;

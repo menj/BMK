@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.254
+Stable tag: 3.0.255
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.255 =
+The Site Setup progress screen tracks properly: it counts only the steps the run actually does, and the percentage moves within the long steps (articles, fixes, honorifics) instead of standing still.
 
 = 3.0.254 =
 Site Setup can no longer stall. The undo journal keeps one copy of each article (the earliest) instead of a new full copy on every run, which had grown past what the server could load; a run the host cuts short resumes at the step where it stopped, and a step cut short twice is passed over with an error row. Every article's FAQ now comes after its Conclusion (new step faq_last; Site Setup 148), and new articles are built that way. Run Site Setup.
@@ -934,6 +937,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.255 =
+* The Site Setup progress screen tracks properly: it counts only the steps the run actually does, and the percentage moves within the long steps (articles, fixes, honorifics) instead of standing still.
 
 = 3.0.254 =
 * Site Setup can no longer stall. The undo journal keeps one copy of each article (the earliest) instead of a new full copy on every run, which had grown past what the server could load; a run the host cuts short resumes at the step where it stopped, and a step cut short twice is passed over with an error row. Every article's FAQ now comes after its Conclusion (new step faq_last; Site Setup 148), and new articles are built that way.

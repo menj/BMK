@@ -89,8 +89,9 @@ class Bismika_Setup {
 			$resume['tries'][ $step ] = $tries + 1;
 			$resume['report']         = self::$report;
 			update_option( 'bismika_setup_resume', $resume, false );
-			// 3.0.224: where the run stands, for the progress screen.
-			update_option( 'bismika_setup_progress', array( 'i' => $i, 'n' => count( $steps ), 'step' => $step, 'start' => $begun, 'rows' => count( self::$report ) ), false );
+			// 3.0.224: where the run stands, for the progress screen; 3.0.255: with the run's own step list.
+			self::$sub = array();
+			update_option( 'bismika_setup_progress', array( 'i' => $i, 'n' => count( $steps ), 'step' => $step, 'steps' => array_map( 'bismika_setup_step_label', $steps ), 'sub' => 0, 'start' => $begun, 'rows' => count( self::$report ) ), false );
 			try {
 				self::$step();
 			} catch ( Throwable $e ) {
@@ -109,6 +110,26 @@ class Bismika_Setup {
 		delete_transient( 'bismika_stats' );
 		flush_rewrite_rules( false );
 		return self::$report;
+	}
+
+	/** @var array Progress within the current step: items done, last write. */
+	private static $sub = array();
+
+	/**
+	 * 3.0.255: one item of a long step done, out of $total. Writes the share
+	 * done to the progress record at most every two seconds, so the screen
+	 * moves during the long steps instead of standing still at one number.
+	 */
+	private static function sub( $total ) {
+		$k = ( self::$sub['k'] ?? 0 ) + 1;
+		self::$sub['k'] = $k;
+		if ( $k < $total && time() - ( self::$sub['t'] ?? 0 ) < 2 ) {
+			return;
+		}
+		self::$sub['t'] = time();
+		$p = (array) get_option( 'bismika_setup_progress', array() );
+		$p['sub'] = min( 1, $k / max( 1, (int) $total ) );
+		update_option( 'bismika_setup_progress', $p, false );
 	}
 
 	private static function row( $step, $item, $result ) {
@@ -1185,6 +1206,7 @@ class Bismika_Setup {
 		$stats = array( 'done' => 0, 'left' => 0 );
 		$posts = 0;
 		foreach ( $rows as $row ) {
+			self::sub( count( $rows ) );
 			/* 3.0.172: every article, guest articles included (owner's rule). */
 			$new = array();
 			foreach ( array( 'post_title', 'post_content', 'post_excerpt' ) as $field ) {
@@ -1958,6 +1980,7 @@ class Bismika_Setup {
 			return ( $post && 'publish' === $post->post_status ) ? $post : null;
 		};
 		foreach ( $files as $file ) {
+			self::sub( count( $files ) );
 			$batch = basename( $file, '.json' );
 			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			if ( empty( $data['posts'] ) ) {
@@ -2268,6 +2291,7 @@ class Bismika_Setup {
 		$posts = 0;
 		$lig   = '/[' . implode( '', bismika_god_ligatures() ) . ']/u';
 		foreach ( $ids as $id ) {
+			self::sub( count( $ids ) );
 			$id    = (int) $id;
 			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) ) ) );
 			$old = (string) get_post_field( 'post_content', $id, 'raw' );
@@ -2594,6 +2618,7 @@ class Bismika_Setup {
 		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private','pending') AND post_content LIKE '%wp:rank-math/faq-block%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$done = 0;
 		foreach ( array_map( 'intval', $ids ) as $id ) {
+			self::sub( count( $ids ) );
 			$c = (string) get_post_field( 'post_content', $id, 'raw' );
 			$n = bismika_faq_last( $c );
 			if ( $n !== $c ) {
@@ -2975,6 +3000,7 @@ class Bismika_Setup {
 		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ), array_keys( (array) ( $data['replace'] ?? array() ) ) ) );
 		$done  = array();
 		foreach ( $slugs as $slug ) {
+			self::sub( count( $slugs ) );
 			$post = bismika_post_by_slug( $slug );
 			if ( ! $post ) {
 				continue;
@@ -3288,6 +3314,7 @@ class Bismika_Setup {
 		}
 		global $wpdb;
 		foreach ( $data['writers'] as $slug => $name ) {
+			self::sub( count( $data['writers'] ) );
 			$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
 			if ( ! $post ) {
 				$id   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
