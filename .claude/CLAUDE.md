@@ -108,4 +108,4 @@ Keep the five base documents to the theme-docs standard whenever a change affect
 ## Site Setup log (owner's rule, set 2026-12-05)
 
 - **Keep the installation log brief.** A report row says what changed in a few words, with a count; never a list of every title (`row()` cuts a long list to three items and "and N more"). No row repeats another.
-- When the owner sends a run's report, add a short entry to `docs/site-log.md`: the date, the Site Setup version, and a handful of bullets of what changed. Errors are named; routine counts are summed up, not copied.
+- **The site keeps its own log** (3.0.262): after every run, `log_run()` writes a short entry (date, version, one line per kind of change with its count, errors by name) to `bismika_site_log`, shown and downloadable on Appearance, Site Setup. `docs/site-log.md` holds only the summary up to Setup 148.

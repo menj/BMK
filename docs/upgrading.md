@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.262
+
+No action needed. The log starts with the next run that finishes.
+
 ## 3.0.261
 
 No action needed.
