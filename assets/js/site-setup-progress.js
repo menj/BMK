@@ -32,7 +32,8 @@
 	function fmt( s ) { return Math.floor( s / 60 ) + ':' + ( '0' + ( s % 60 ) ).slice( -2 ); }
 	/* Paint the run's position: percentage, bar, step name, grid, time left. */
 	function show( p ) {
-		if ( ! p || ! p.n ) { return; }
+		/* 3.0.259: a record from an earlier version is the last run's, not this one's. */
+		if ( ! p || ! p.n || String( p.v || '' ) !== String( cfg.version ) ) { return; }
 		var i = Math.min( p.i, p.n ), sub = i < p.n ? Math.min( 1, Math.max( 0, +p.sub || 0 ) ) : 0,
 			v = Math.min( 100, Math.floor( ( i + sub ) / p.n * 100 ) ), k, ran, rate, grid;
 		/* 3.0.255: the run's own step list, which is usually a few steps, not all of them. */
@@ -89,7 +90,7 @@
 		body.classList.remove( 'is-failed' );
 		body.classList.add( 'is-done' );
 		say( cfg.text.done + ( st && st.changes ? ' ' + cfg.text.changes.replace( '%d', st.changes ) : '' ) );
-		show( { i: cells.length || 1, n: cells.length || 1 } );
+		show( { v: cfg.version, i: cells.length || 1, n: cells.length || 1 } );
 		count.textContent = '';
 		stepEl.textContent = cfg.text.complete;
 		document.getElementById( 'bsp-title' ).textContent = cfg.text.updated;

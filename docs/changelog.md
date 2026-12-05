@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.259]
+
+### Fixed
+- The Site Setup progress screen no longer opens at 100%: it ignores the record left by an earlier run, and a new run writes its own record the moment it starts. The progress record carries the setup version (`v`).
+
 ## [3.0.258]
 
 ### Changed

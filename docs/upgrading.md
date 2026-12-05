@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.259
+
+No action needed. Upload over the current theme; Site Setup 149 carries on.
+
 ## 3.0.258
 
 Site Setup 149 now also runs `slugs` and `redirects`.
