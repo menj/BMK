@@ -236,3 +236,9 @@
 .ba-issues li { padding-left: 14px; position: relative; }
 .ba-issues li::before { content: ""; position: absolute; left: 0; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: #c99a1a; }
 .ba-issues li.is-error::before { background: #c62828; }
+
+/* 3.0.260: earlier Site Setup runs, folded under the latest report. */
+.ba-setup__history { margin: 20px 0 0; }
+.ba-setup__history > summary { cursor: pointer; font-weight: 600; color: var(--ba-muted, #646970); }
+.ba-setup__history h3 { margin: 18px 0 6px; font-size: 13px; font-weight: 600; color: var(--ba-muted, #646970); }
+.ba-setup__history .ba-report { opacity: .85; }
