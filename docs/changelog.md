@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.265]
+
+### Fixed
+- Article cards show the writer's name in full on its own line, with the date and reading time under it; long names such as Mohd Elfie Nieshaem Juferi are no longer cut short.
+
 ## [3.0.264]
 
 ### Changed
