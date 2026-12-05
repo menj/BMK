@@ -76,6 +76,8 @@ class Bismika_Setup {
 			$begun        = (int) ( $resume['start'] ?? $begun );
 		}
 		$resume['start'] = $begun;
+		/* 3.0.259: a fresh record at once, so the screen never shows the last run's 100%. */
+		update_option( 'bismika_setup_progress', array( 'v' => BISMIKA_SETUP_VERSION, 'i' => count( (array) $resume['done'] ), 'n' => count( $steps ), 'step' => '', 'steps' => array_map( 'bismika_setup_step_label', $steps ), 'sub' => 0, 'start' => $begun, 'rows' => count( self::$report ) ), false );
 		foreach ( $steps as $i => $step ) {
 			if ( in_array( $step, (array) $resume['done'], true ) ) {
 				continue;
@@ -91,7 +93,7 @@ class Bismika_Setup {
 			update_option( 'bismika_setup_resume', $resume, false );
 			// 3.0.224: where the run stands, for the progress screen; 3.0.255: with the run's own step list.
 			self::$sub = array();
-			update_option( 'bismika_setup_progress', array( 'i' => $i, 'n' => count( $steps ), 'step' => $step, 'steps' => array_map( 'bismika_setup_step_label', $steps ), 'sub' => 0, 'start' => $begun, 'rows' => count( self::$report ) ), false );
+			update_option( 'bismika_setup_progress', array( 'v' => BISMIKA_SETUP_VERSION, 'i' => $i, 'n' => count( $steps ), 'step' => $step, 'steps' => array_map( 'bismika_setup_step_label', $steps ), 'sub' => 0, 'start' => $begun, 'rows' => count( self::$report ) ), false );
 			try {
 				self::$step();
 			} catch ( Throwable $e ) {
@@ -104,7 +106,7 @@ class Bismika_Setup {
 		}
 		delete_option( 'bismika_setup_resume' );
 
-		update_option( 'bismika_setup_progress', array( 'i' => count( $steps ), 'n' => count( $steps ), 'step' => '', 'start' => $begun, 'rows' => count( self::$report ) ), false );
+		update_option( 'bismika_setup_progress', array( 'v' => BISMIKA_SETUP_VERSION, 'i' => count( $steps ), 'n' => count( $steps ), 'step' => '', 'start' => $begun, 'rows' => count( self::$report ) ), false );
 		update_option( self::JOURNAL, self::$journal->entries(), false );
 		update_option( self::REPORT, array( 'time' => time(), 'rows' => self::$report ), false );
 		delete_transient( 'bismika_stats' );

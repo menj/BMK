@@ -104,6 +104,7 @@ function bismika_setup_progress_screen() {
 	$cfg = array(
 		'ajax'  => admin_url( 'admin-ajax.php' ),
 		'nonce' => wp_create_nonce( 'bismika_setup_progress' ),
+		'version' => BISMIKA_SETUP_VERSION,
 		'next'  => esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? admin_url() ) ),
 		'steps' => array_map( 'bismika_setup_step_label', Bismika_Setup::STEPS ),
 		'text'  => array(
