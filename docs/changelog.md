@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.270]
+
+### Fixed
+- Article standard gaps (section 11b). `inc/data/optimise/2026-12-optimise-04.json` sets the focus keyword and SEO title of 167 own articles so that the keyword stands in the first tenth of the text and the title starts with it, and adds Further reading lists to 28 articles that had no internal link. Site Setup step `reference_links` (`inc/site-setup/reference-links.php`, `inc/data/reference-links.json`) links the Qur'an and Bible references in the text and notes of 67 articles to their verses; every Bible destination and anchor was fetched before use, and a Qur'an verse beyond its chapter is left as text. Step `heading_cues` (`inc/site-setup/heading-cues.php`, `inc/data/heading-cues.json`) makes the section lines that 12 articles already set apart ("Response", "A. THE TRIALS", the Eid questions) into subheadings. `.claude/tools/article_standard.py` now counts the stored SEO titles, the editor's featured picks, the Further reading lists, the verse links and the subheading cues.
+
 ## [3.0.269]
 
 ### Added

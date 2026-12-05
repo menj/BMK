@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2920,6 +2920,88 @@ class Bismika_Setup {
 	 * 3.0.133: strips CE from modern years in the text and the footnotes of
 	 * every article and page. Journaled.
 	 */
+	/**
+	 * 3.0.270: Qur'an and Bible references in the text and the notes of the articles
+	 * listed in inc/data/reference-links.json linked to their verses (reference-links.php).
+	 */
+	private static function reference_links() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/reference-links.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['slugs'] ) ) {
+			return;
+		}
+		require_once __DIR__ . '/reference-links.php';
+		$changed = 0;
+		foreach ( (array) $data['slugs'] as $slug ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post ) {
+				continue;
+			}
+			$content = bismika_reference_links( (string) $post->post_content );
+			$raw     = (string) get_post_meta( $post->ID, 'footnotes', true );
+			$notes   = '' !== $raw ? json_decode( $raw, true ) : array();
+			$notes   = is_array( $notes ) ? $notes : array();
+			$before  = $notes;
+			foreach ( $notes as $k => $n ) {
+				if ( isset( $n['content'] ) ) {
+					$notes[ $k ]['content'] = bismika_reference_links( (string) $n['content'] );
+				}
+			}
+			if ( $content === (string) $post->post_content && $notes === $before ) {
+				continue;
+			}
+			if ( $content !== (string) $post->post_content ) {
+				self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			}
+			if ( $notes !== $before ) {
+				self::$journal->record_meta( (int) $post->ID, 'footnotes' );
+				update_post_meta( (int) $post->ID, 'footnotes', wp_slash( wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+			}
+			clean_post_cache( (int) $post->ID );
+			$changed++;
+		}
+		if ( $changed ) {
+			self::row( 'Articles', __( 'Verse references', 'bismika' ), sprintf( '%d articles: Qur’an and Bible references linked to their verses', $changed ) );
+		}
+	}
+
+	/**
+	 * 3.0.270: lines an article already sets apart as section titles become subheadings
+	 * (inc/data/heading-cues.json).
+	 */
+	private static function heading_cues() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/heading-cues.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['cues'] ) ) {
+			return;
+		}
+		require_once __DIR__ . '/heading-cues.php';
+		$made  = 0;
+		$posts = 0;
+		foreach ( (array) $data['cues'] as $slug => $texts ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post ) {
+				continue;
+			}
+			$n       = 0;
+			$content = bismika_heading_cues( (string) $post->post_content, (array) $texts, $n );
+			if ( ! $n ) {
+				continue;
+			}
+			self::$journal->record_post_raw( (int) $post->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $post->ID );
+			$made += $n;
+			$posts++;
+		}
+		if ( $posts ) {
+			self::row( 'Articles', __( 'Subheadings', 'bismika' ), sprintf( '%1$d articles: %2$d section titles made subheadings', $posts, $made ) );
+		}
+	}
+
 	private static function modern_years() {
 		global $wpdb;
 		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content REGEXP '20[0-9][0-9] CE'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
