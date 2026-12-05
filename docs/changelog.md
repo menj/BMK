@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.269]
+
+### Added
+- A second picture in the text of the 110 own articles that had none (article standard, section 11b). `inc/data/article-images.json` holds the 110 entries (file, title, alt with the focus keyword, credit, creator, source, licence, size, photo id); the files are in `media/images/{books,bible,islam,christianity,history,hadith,allah-god}/{slug}-photo-2.webp` with AVIF twins, each under 500 KB. Site Setup step `article_images` (version 154, `inc/site-setup/figure.php`) creates the library record with the credit and sets the picture at the top level of the article: before the second heading, else after the third paragraph, never inside a quotation, list or box. Photographs were chosen by subject on Pexels (open Qur'an, old Bible pages, bookshelves, stone ruins, dunes, skies) and each was viewed: those showing a person, a hand, a crucifix figure or a rider were replaced. Four test replacements were made for that reason.
+
 ## [3.0.268]
 
 ### Fixed

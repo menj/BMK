@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.268
+Stable tag: 3.0.269
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.269 =
+A second picture in the text of 110 of the site's own articles. Site Setup version 154.
 
 = 3.0.268 =
 Standard gaps in the site's own articles: 92 meta descriptions of 130 characters or fewer, 47 focus keywords, internal links for 38 articles. Site Setup version 153.
@@ -976,6 +979,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.269 =
+* Added: a second picture in the text of the 110 own articles that had none (`inc/data/article-images.json`, Site Setup step `article_images`): a Pexels photograph for each, 1280 pixels wide in WebP with an AVIF twin, set before the second heading (or after the third paragraph) with its credit as the caption. Every photograph was looked at; none shows a person, a prophet or a devotional figure, and each photo id is new to the site.
 
 = 3.0.268 =
 * Fixed: article standard (docs/article-standard.md). `inc/data/optimise/2026-12-optimise-03.json` sets 92 Rank Math descriptions of 130 characters or fewer (each ends "Read the evidence."), 47 missing focus keywords with an SEO title that starts with them, and a Further reading list on 32 articles that had no internal link; six more gain an internal link on words already in the text (`link-wording.json`).

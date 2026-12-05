@@ -22,6 +22,7 @@ for f in sorted(glob.glob('inc/data/optimise/*.json')):  # Site Setup runs optim
             posts[p['slug']]['meta'].update(p.get('meta') or {})
 writers = json.load(open('inc/data/writers.json'))['writers']
 feat = json.load(open('inc/data/featured-images.json'))
+extra = json.load(open('inc/data/article-images.json'))  # a second picture set in the text by Site Setup (article_images)
 slugs = json.load(open('inc/data/slugs.json'))['slugs']
 def chain(s):
     seen = set()
@@ -44,7 +45,7 @@ for slug, p in posts.items():
         continue
     paras = [plain(x) for x in re.findall(r'<p\b[^>]*>(.*?)</p>', c, re.S)] or [plain(x) for x in re.split(r'\n\s*\n', c)]
     long_paras = sum(1 for x in paras if len(x.split()) > 120)
-    imgs = len(re.findall(r'<img\b|wp:image', c))
+    imgs = len(re.findall(r'<img\b|wp:image', c)) + (1 if slug in extra else 0)
     desc = (m.get('rank_math_description') or '')
     kw = (m.get('rank_math_focus_keyword') or '')
     title = (m.get('rank_math_title') or '')
