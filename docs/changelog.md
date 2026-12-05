@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.267]
+
+### Added
+- "On the Nature of Islamic Da'wah" (`/nature-of-islamic-dawah/`) and "Appendix: Dialogue on the Nature of Islamic Da'wah" (`/dawah-dialogue/`), by Isma'il Raji al-Faruqi, from the International Review of Mission, Vol. 65, No. 260 (October 1976), pp. 391-406 (`inc/data/articles/2026-12-faruqi-dawah.json`). The editor supplied the texts. Honorifics are written as ligatures, "A.C." as CE, the section headings as h2 and h3, the participants' names in bold in the dialogue, and the dialogue links back to the paper. A Pexels photograph for each (`featured-images.json`, `media/images/islam/`): a pine-lined path (sysedit2) and opened books (Madison Inouye). Site Setup 152 runs `articles`, `photos`, `salutations`, `god_honorifics` and `note_marks`.
+
 ## [3.0.266]
 
 ### Fixed
