@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.266
+
+Site Setup 151 runs `articles`, `source_names` and `note_marks`.
+
 ## 3.0.265
 
 No action needed. Clear the page cache to see it.
