@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -59,7 +59,36 @@ class Bismika_Setup {
 
 		$steps = array_values( $only ? array_intersect( self::STEPS, $only ) : self::STEPS );
 		$begun = time();
+		if ( function_exists( 'wp_raise_memory_limit' ) ) {
+			wp_raise_memory_limit( 'admin' );
+		}
+		/*
+		 * 3.0.254: a run the host cut short (time limit, memory) resumes where
+		 * it stopped instead of starting again, and a step that has been cut
+		 * short twice is passed over with an error row, so the run always ends.
+		 */
+		$key    = md5( BISMIKA_SETUP_VERSION . '|' . implode( ',', $steps ) );
+		$resume = (array) get_option( 'bismika_setup_resume', array() );
+		if ( ( $resume['key'] ?? '' ) !== $key ) {
+			$resume = array( 'key' => $key, 'done' => array(), 'tries' => array() );
+		} elseif ( ! empty( $resume['report'] ) ) {
+			self::$report = (array) $resume['report'];
+			$begun        = (int) ( $resume['start'] ?? $begun );
+		}
+		$resume['start'] = $begun;
 		foreach ( $steps as $i => $step ) {
+			if ( in_array( $step, (array) $resume['done'], true ) ) {
+				continue;
+			}
+			$tries = (int) ( $resume['tries'][ $step ] ?? 0 );
+			if ( $tries >= 2 ) {
+				self::row( 'Error', $step, __( 'Stopped twice by the server before it finished; passed over. Run Site Setup again later to retry it.', 'bismika' ) );
+				$resume['done'][] = $step;
+				continue;
+			}
+			$resume['tries'][ $step ] = $tries + 1;
+			$resume['report']         = self::$report;
+			update_option( 'bismika_setup_resume', $resume, false );
 			// 3.0.224: where the run stands, for the progress screen.
 			update_option( 'bismika_setup_progress', array( 'i' => $i, 'n' => count( $steps ), 'step' => $step, 'start' => $begun, 'rows' => count( self::$report ) ), false );
 			try {
@@ -67,7 +96,12 @@ class Bismika_Setup {
 			} catch ( Throwable $e ) {
 				self::row( 'Error', $step, $e->getMessage() );
 			}
+			$resume['done'][] = $step;
+			$resume['report'] = self::$report;
+			update_option( 'bismika_setup_resume', $resume, false );
+			update_option( self::JOURNAL, self::$journal->entries(), false );
 		}
+		delete_option( 'bismika_setup_resume' );
 
 		update_option( 'bismika_setup_progress', array( 'i' => count( $steps ), 'n' => count( $steps ), 'step' => '', 'start' => $begun, 'rows' => count( self::$report ) ), false );
 		update_option( self::JOURNAL, self::$journal->entries(), false );
@@ -2547,6 +2581,30 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'FAQ', 'bismika' ), sprintf( '%d articles: questions and answers set as the FAQ accordion', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.254: every article's FAQ moves after its Conclusion, to the end of
+	 * the text (owner's decision, 2026-12-05). Journaled.
+	 */
+	private static function faq_last() {
+		global $wpdb;
+		require_once __DIR__ . '/faq-blocks.php';
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private','pending') AND post_content LIKE '%wp:rank-math/faq-block%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( array_map( 'intval', $ids ) as $id ) {
+			$c = (string) get_post_field( 'post_content', $id, 'raw' );
+			$n = bismika_faq_last( $c );
+			if ( $n !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'FAQ', 'bismika' ), sprintf( '%d articles: the FAQ moved after the Conclusion', $done ) );
 		}
 	}
 
