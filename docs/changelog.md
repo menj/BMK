@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.257]
+
+### Changed
+- Proof of the Christians' Covert Crusade in Malaysia is credited to its writer, Zainol Abideen. Runs in Site Setup 149.
+
 ## [3.0.256]
 
 ### Changed

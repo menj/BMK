@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.256
+Stable tag: 3.0.257
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.257 =
+Proof of the Christians' Covert Crusade in Malaysia is credited to its writer, Zainol Abideen. Runs in Site Setup 149.
 
 = 3.0.256 =
 Writers named: the ten 2026 articles are credited to Mohd Elfie Nieshaem Juferi, and seven older reprints to the authors their text names (Muhammad Mohar Ali, François de Blois, CyberMuslima, Asif Iqbal twice, Akram Diya al Umari, Islamic Education Trust). A bare name line at the head of four of them is removed so the name is not shown twice. Site Setup 149.
@@ -940,6 +943,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.257 =
+* Proof of the Christians' Covert Crusade in Malaysia is credited to its writer, Zainol Abideen. Runs in Site Setup 149.
 
 = 3.0.256 =
 * Writers named: the ten 2026 articles are credited to Mohd Elfie Nieshaem Juferi, and seven older reprints to the authors their text names (Muhammad Mohar Ali, François de Blois, CyberMuslima, Asif Iqbal twice, Akram Diya al Umari, Islamic Education Trust). A bare name line at the head of four of them is removed so the name is not shown twice. Site Setup 149.

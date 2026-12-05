@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.257
+
+No action needed; Site Setup 149 covers it.
+
 ## 3.0.256
 
 Site Setup 149 runs `writers` and `god_honorifics`.
