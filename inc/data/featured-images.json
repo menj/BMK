@@ -3118,5 +3118,29 @@
 		"width": 1280,
 		"height": 854,
 		"photo_id": 29342494
+	},
+	"nature-of-islamic-dawah": {
+		"file": "images/islam/nature-of-dawah-photo.webp",
+		"title": "A pathway through pines in low golden sunlight",
+		"alt": "A path through pine trees lit by low golden sunlight",
+		"credit": "Photo by sysedit2 on Pexels",
+		"creator": "sysedit2",
+		"source": "https://www.pexels.com/photo/a-pathway-in-the-forest-in-autumn-16021939/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 16021939
+	},
+	"dawah-dialogue": {
+		"file": "images/islam/dawah-dialogue-photo.webp",
+		"title": "Stack of opened books on a wooden table",
+		"alt": "Opened hardcover books stacked on a wooden table in sunlight",
+		"credit": "Photo by Madison Inouye on Pexels",
+		"creator": "Madison Inouye",
+		"source": "https://www.pexels.com/photo/stack-of-opened-books-on-wooden-table-192928/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 857,
+		"photo_id": 192928
 	}
 }

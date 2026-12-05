@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.268
+
+Site Setup 153 runs `optimise` (the new batch), `link_wording`, `note_dupes` and `salutations`.
+
+## 3.0.267
+
+Site Setup 152 runs `articles`, `photos`, `salutations`, `god_honorifics` and `note_marks`.
+
 ## 3.0.266
 
 Site Setup 151 runs `articles`, `source_names` and `note_marks`.

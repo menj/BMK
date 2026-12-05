@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.266
+Stable tag: 3.0.268
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,12 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.268 =
+Standard gaps in the site's own articles: 92 meta descriptions of 130 characters or fewer, 47 focus keywords, internal links for 38 articles. Site Setup version 153.
+
+= 3.0.267 =
+Isma'il al-Faruqi's "On the Nature of Islamic Da'wah" and its appendix dialogue (International Review of Mission, 1976) are added. Site Setup version 152.
 
 = 3.0.266 =
 Notes restored on revised articles (Greifenhagen on Ahad and the others refreshed from their files): the notes were saved unslashed, WordPress stripped the backslashes from their data, and the list of notes vanished from the page. They are now saved correctly, and Site Setup 151 puts back any that were broken.
@@ -970,6 +976,12 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.268 =
+* Fixed: article standard (docs/article-standard.md). `inc/data/optimise/2026-12-optimise-03.json` sets 92 Rank Math descriptions of 130 characters or fewer (each ends "Read the evidence."), 47 missing focus keywords with an SEO title that starts with them, and a Further reading list on 32 articles that had no internal link; six more gain an internal link on words already in the text (`link-wording.json`).
+
+= 3.0.267 =
+* Added: "On the Nature of Islamic Da'wah" and "Appendix: Dialogue on the Nature of Islamic Da'wah" by Isma'il Raji al-Faruqi, reprinted from the International Review of Mission, Vol. 65, No. 260 (October 1976), pp. 391-406, with a Pexels photograph for each (Writer field set; categories Islam and Introducing Islam).
 
 = 3.0.266 =
 * Notes restored on revised articles (Greifenhagen on Ahad and the others refreshed from their files): the notes were saved unslashed, WordPress stripped the backslashes from their data, and the list of notes vanished from the page. They are now saved correctly, and Site Setup 151 puts back any that were broken.

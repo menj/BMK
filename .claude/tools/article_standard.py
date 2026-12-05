@@ -10,15 +10,15 @@ for p in json.load(open('seed/posts.json')):
 for f in sorted(glob.glob('inc/data/articles/*.json')):
     for p in json.load(open(f)).get('posts', []):
         posts[p['slug']] = {'title': p['title'], 'content': p['content'], 'meta': dict(p.get('meta') or {}), 'src': f}
-for f in sorted(glob.glob('inc/data/optimise/*.json')):
-    for p in json.load(open(f)).get('posts', []):
-        if p['slug'] in posts:
-            posts[p['slug']]['meta'].update(p.get('meta') or {})
 for f in sorted(glob.glob('inc/data/revisions/*.json')):
     for p in json.load(open(f)).get('posts', []):
         if p['slug'] in posts:
             if p.get('content'):
                 posts[p['slug']]['content'] = p['content']
+            posts[p['slug']]['meta'].update(p.get('meta') or {})
+for f in sorted(glob.glob('inc/data/optimise/*.json')):  # Site Setup runs optimise after revisions
+    for p in json.load(open(f)).get('posts', []):
+        if p['slug'] in posts:
             posts[p['slug']]['meta'].update(p.get('meta') or {})
 writers = json.load(open('inc/data/writers.json'))['writers']
 feat = json.load(open('inc/data/featured-images.json'))
