@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.258]
+
+### Changed
+- Addresses never begin with a, an or the: the slugs step drops the word from any post or page address, including ones not listed in slugs.json, with a 301 from the old address held by Rank Math. Runs in Site Setup 149.
+
 ## [3.0.257]
 
 ### Changed
