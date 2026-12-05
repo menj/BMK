@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.264]
+
+### Changed
+- Home page: the rebuttals section's label reads "The claims, answered".
+
 ## [3.0.263]
 
 ### Changed
