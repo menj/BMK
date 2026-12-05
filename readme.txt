@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.264
+Stable tag: 3.0.265
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.265 =
+Article cards show the writer's name in full on its own line, with the date and reading time under it; long names such as Mohd Elfie Nieshaem Juferi are no longer cut short.
 
 = 3.0.264 =
 Home page: the rebuttals section's label reads "The claims, answered".
@@ -964,6 +967,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.265 =
+* Article cards show the writer's name in full on its own line, with the date and reading time under it; long names such as Mohd Elfie Nieshaem Juferi are no longer cut short.
 
 = 3.0.264 =
 * Home page: the rebuttals section's label reads "The claims, answered".

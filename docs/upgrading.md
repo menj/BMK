@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.265
+
+No action needed. Clear the page cache to see it.
+
 ## 3.0.264
 
 No action needed.
