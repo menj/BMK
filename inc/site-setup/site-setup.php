@@ -294,6 +294,23 @@ function bismika_setup_screen() {
 				</table>
 			<?php endif; ?>
 			<?php
+			/* 3.0.262: the site log, kept by the site after every run. */
+			$site_log = (array) get_option( 'bismika_site_log', array() );
+			if ( $site_log ) :
+				?>
+				<details class="ba-setup__history" open>
+					<summary><?php esc_html_e( 'Site log', 'bismika' ); ?> · <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=bismika_site_log' ), 'bismika_site_log' ) ); ?>"><?php esc_html_e( 'Download', 'bismika' ); ?></a></summary>
+					<?php foreach ( array_slice( $site_log, 0, 10 ) as $e ) : ?>
+						<h3><?php echo esc_html( sprintf( '%1$s · Site Setup %2$s · %3$d changes', wp_date( get_option( 'date_format' ), (int) $e['time'] ), $e['v'], (int) $e['changes'] ) ); ?></h3>
+						<ul>
+						<?php foreach ( (array) $e['lines'] as $l ) : ?><li><?php echo esc_html( $l ); ?></li><?php endforeach; ?>
+						<?php if ( ! empty( $e['more'] ) ) : ?><li><?php echo esc_html( sprintf( 'and %d more kinds of change', (int) $e['more'] ) ); ?></li><?php endif; ?>
+						<?php foreach ( (array) $e['errors'] as $l ) : ?><li class="is-attention"><strong><?php esc_html_e( 'Error:', 'bismika' ); ?></strong> <?php echo esc_html( $l ); ?></li><?php endforeach; ?>
+						</ul>
+					<?php endforeach; ?>
+				</details>
+			<?php endif; ?>
+			<?php
 			/* 3.0.260: earlier runs, folded away. */
 			$hist = (array) get_option( 'bismika_setup_history', array() );
 			if ( $hist ) :
@@ -367,4 +384,17 @@ add_action( 'admin_notices', function () {
 		return;
 	}
 	echo '<div class="notice notice-success"><p>' . esc_html__( 'Bismika Allahuma 3.0 has reorganised the site: reader guides, menus, categories and articles.', 'bismika' ) . ' <a href="' . esc_url( admin_url( 'themes.php?page=bismika-site-setup' ) ) . '">' . esc_html__( 'See what changed, or undo it', 'bismika' ) . '</a></p></div>';
+} );
+
+/* 3.0.262: the site log as a Markdown file. */
+add_action( 'admin_post_bismika_site_log', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( '', 403 );
+	}
+	check_admin_referer( 'bismika_site_log' );
+	nocache_headers();
+	header( 'Content-Type: text/markdown; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename="site-log.md"' );
+	echo Bismika_Setup::site_log_md(); // phpcs:ignore WordPress.Security.EscapeOutput -- a Markdown download
+	exit;
 } );

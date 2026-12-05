@@ -1,6 +1,6 @@
 # Site log
 
-What Site Setup did on bismikaallahuma.org, run by run, in brief. Theme changes are in `changelog.md`; this file records the live site only.
+What Site Setup did on bismikaallahuma.org up to Setup 148, in brief. From 3.0.262 the site keeps its own log after every run: Appearance, Site Setup, "Site log" (with a Download link).
 
 ## Up to Site Setup 148 (reported 5 December 2026)
 

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.261
+Stable tag: 3.0.262
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.262 =
+The site keeps its own Site Setup log: after every run it records the date, the version, one short line per kind of change with its count, and any errors. Appearance, Site Setup shows the last ten runs under "Site log", with a Download link for the whole log as Markdown.
 
 = 3.0.261 =
 Site Setup report rows are brief: a long list keeps its first three items and a count. A new docs/site-log.md records what each run did on the live site, in a few lines.
@@ -955,6 +958,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.262 =
+* The site keeps its own Site Setup log: after every run it records the date, the version, one short line per kind of change with its count, and any errors. Appearance, Site Setup shows the last ten runs under "Site log", with a Download link for the whole log as Markdown.
 
 = 3.0.261 =
 * Site Setup report rows are brief: a long list keeps its first three items and a count. A new docs/site-log.md records what each run did on the live site, in a few lines.

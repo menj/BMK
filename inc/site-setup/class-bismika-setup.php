@@ -124,6 +124,7 @@ class Bismika_Setup {
 		update_option( 'bismika_setup_progress', array( 'v' => BISMIKA_SETUP_VERSION, 'i' => count( $steps ), 'n' => count( $steps ), 'step' => '', 'start' => $begun, 'rows' => count( self::$report ) ), false );
 		update_option( self::JOURNAL, self::$journal->entries(), false );
 		update_option( self::REPORT, array( 'time' => time(), 'rows' => self::$report ), false );
+		self::log_run();
 		delete_transient( 'bismika_stats' );
 		flush_rewrite_rules( false );
 		return self::$report;
@@ -147,6 +148,50 @@ class Bismika_Setup {
 		$p = (array) get_option( 'bismika_setup_progress', array() );
 		$p['sub'] = min( 1, $k / max( 1, (int) $total ) );
 		update_option( 'bismika_setup_progress', $p, false );
+	}
+
+	/**
+	 * 3.0.262: the site log, written by the site itself after every run
+	 * (owner's rule): the date, the setup version, one short line per kind
+	 * of change with its count, and any errors by name. Newest first, the
+	 * last 100 runs. Shown and downloadable on Appearance, Site Setup.
+	 */
+	private static function log_run() {
+		$groups = array();
+		$errors = array();
+		foreach ( self::$report as $r ) {
+			if ( 'Error' === $r[0] ) {
+				$errors[] = $r[1] . ': ' . $r[2];
+				continue;
+			}
+			$k = $r[0] . ' / ' . $r[1];
+			$groups[ $k ] = ( $groups[ $k ] ?? 0 ) + 1;
+		}
+		$lines = array();
+		foreach ( $groups as $k => $n ) {
+			$lines[] = $n > 1 ? sprintf( '%s (%d)', $k, $n ) : $k;
+		}
+		$log = (array) get_option( 'bismika_site_log', array() );
+		array_unshift( $log, array( 'time' => time(), 'v' => BISMIKA_SETUP_VERSION, 'theme' => BISMIKA_VERSION, 'changes' => count( self::$report ) - count( $errors ), 'lines' => array_slice( $lines, 0, 12 ), 'more' => max( 0, count( $lines ) - 12 ), 'errors' => array_slice( $errors, 0, 10 ) ) );
+		update_option( 'bismika_site_log', array_slice( $log, 0, 100 ), false );
+	}
+
+	/** The site log as Markdown, for the download. */
+	public static function site_log_md() {
+		$out = "# Site log\n\nWhat Site Setup did on " . home_url() . ", newest first.\n";
+		foreach ( (array) get_option( 'bismika_site_log', array() ) as $e ) {
+			$out .= sprintf( "\n## %s, Site Setup %s (theme %s)\n\n- %d changes\n", wp_date( 'j F Y H:i', (int) $e['time'] ), $e['v'], $e['theme'], (int) $e['changes'] );
+			foreach ( (array) $e['lines'] as $l ) {
+				$out .= '- ' . $l . "\n";
+			}
+			if ( ! empty( $e['more'] ) ) {
+				$out .= sprintf( "- and %d more kinds of change\n", (int) $e['more'] );
+			}
+			foreach ( (array) $e['errors'] as $l ) {
+				$out .= '- **Error:** ' . $l . "\n";
+			}
+		}
+		return $out;
 	}
 
 	private static function row( $step, $item, $result ) {

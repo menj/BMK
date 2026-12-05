@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.262]
+
+### Added
+- The site keeps its own Site Setup log: after every run it records the date, the version, one short line per kind of change with its count, and any errors. Appearance, Site Setup shows the last ten runs under "Site log", with a Download link for the whole log as Markdown. Option `bismika_site_log` (last 100 runs); `admin_post_bismika_site_log` (manage_options, nonce).
+
 ## [3.0.261]
 
 ### Changed
