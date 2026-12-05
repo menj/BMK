@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.263
+Stable tag: 3.0.264
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.264 =
+Home page: the rebuttals section's label reads "The claims, answered".
 
 = 3.0.263 =
 "Is Allah the Best of Deceivers?" revised to the site's source standard: 19 notes in place of 10. It adds the Quranic Arabic Corpus count for the root m-k-r, al-Raghib, Lane and al-Fayyumi on makr, seventeen English translations (none renders the phrase "deceiver"), al-Qurtubi and al-Baghawi on 3:54, Ibn 'Uthaymin on the creed, and a journal study of kayd. Every Bible verse is linked. Site Setup 150.
@@ -961,6 +964,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.264 =
+* Home page: the rebuttals section's label reads "The claims, answered".
 
 = 3.0.263 =
 * "Is Allah the Best of Deceivers?" revised to the site's source standard: 19 notes in place of 10. It adds the Quranic Arabic Corpus count for the root m-k-r, al-Raghib, Lane and al-Fayyumi on makr, seventeen English translations (none renders the phrase "deceiver"), al-Qurtubi and al-Baghawi on 3:54, Ibn 'Uthaymin on the creed, and a journal study of kayd. Every Bible verse is linked. Site Setup 150.
