@@ -104,3 +104,8 @@ Keep the five base documents to the theme-docs standard whenever a change affect
 ## Names (owner's rule, set 2026-12-04)
 
 - **"al Faruqi", always lower case and without a hyphen**, even at the start of a sentence or a title: never "Al Faruqi" or "al-Faruqi". The full name is "Isma’il Raji al Faruqi". `inc/names.php` applies this as pages are shown.
+
+## Site Setup log (owner's rule, set 2026-12-05)
+
+- **Keep the installation log brief.** A report row says what changed in a few words, with a count; never a list of every title (`row()` cuts a long list to three items and "and N more"). No row repeats another.
+- When the owner sends a run's report, add a short entry to `docs/site-log.md`: the date, the Site Setup version, and a handful of bullets of what changed. Errors are named; routine counts are summed up, not copied.
