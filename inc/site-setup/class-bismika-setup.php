@@ -150,6 +150,14 @@ class Bismika_Setup {
 	}
 
 	private static function row( $step, $item, $result ) {
+		/* 3.0.261: brief rows (owner's rule): a long list keeps its first three items and a count. */
+		$result = (string) $result;
+		if ( strlen( $result ) > 160 && preg_match( '/^(.*?:\s*)?(.+)$/s', $result, $m ) ) {
+			$items = preg_split( '/;\s+/', $m[2] );
+			if ( count( $items ) > 3 ) {
+				$result = $m[1] . implode( '; ', array_slice( $items, 0, 3 ) ) . sprintf( '; and %d more', count( $items ) - 3 );
+			}
+		}
 		self::$report[] = array( $step, html_entity_decode( (string) $item, ENT_QUOTES, 'UTF-8' ), $result );
 	}
 

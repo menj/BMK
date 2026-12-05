@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.261
+
+No action needed.
+
 ## 3.0.260
 
 No action needed. The run in progress keeps its rows; the next run starts a clean report.

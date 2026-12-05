@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.261]
+
+### Changed
+- Site Setup report rows are brief: a long list keeps its first three items and a count. A new docs/site-log.md records what each run did on the live site, in a few lines.
+
 ## [3.0.260]
 
 ### Changed
