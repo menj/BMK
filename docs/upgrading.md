@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.256
+
+Site Setup 149 runs `writers` and `god_honorifics`.
+
 ## 3.0.255
 
 No action needed. Upload over the current theme.

@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.256]
+
+### Changed
+- Writers named: the ten 2026 articles are credited to Mohd Elfie Nieshaem Juferi, and seven older reprints to the authors their text names (Muhammad Mohar Ali, François de Blois, CyberMuslima, Asif Iqbal twice, Akram Diya al Umari, Islamic Education Trust). A bare name line at the head of four of them is removed so the name is not shown twice. Site Setup 149. `writers.json` gains `strip` (slug => pattern), applied by the `writers` step once the Writer field is set; journaled. François de Blois is added to the non-Muslim writers in `honorific-writers.json`.
+
 ## [3.0.255]
 
 ### Fixed
