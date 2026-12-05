@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.255]
+
+### Fixed
+- The Site Setup progress screen tracks properly: it counts only the steps the run actually does, and the percentage moves within the long steps (articles, fixes, honorifics) instead of standing still. The run stores its own step list and each long step's share done (`sub`, written at most every two seconds).
+
 ## [3.0.254]
 
 - Site Setup can no longer stall. The undo journal keeps one copy of each article (the earliest) instead of a new full copy on every run, which had grown past what the server could load; a run the host cuts short resumes at the step where it stopped, and a step cut short twice is passed over with an error row. Every article's FAQ now comes after its Conclusion (new step faq_last; Site Setup 148), and new articles are built that way.
