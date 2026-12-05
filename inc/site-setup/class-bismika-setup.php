@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2856,6 +2856,63 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'Notes', 'bismika' ), 'Notes restored: ' . implode( '; ', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.269: a second picture in the text of the site's own articles
+	 * (inc/data/article-images.json, files in media/images/): set between
+	 * sections by bismika_insert_figure(), with its credit as the caption.
+	 * An article that already carries the file is left alone. Journaled.
+	 */
+	private static function article_images() {
+		global $wpdb;
+		$path = BISMIKA_DIR . '/inc/data/article-images.json';
+		$data = file_exists( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $data ) || ! $data ) {
+			return;
+		}
+		require_once __DIR__ . '/figure.php';
+		$done = 0;
+		foreach ( $data as $slug => $img ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post || empty( $img['file'] ) ) {
+				continue;
+			}
+			$name = basename( (string) $img['file'], '.webp' );
+			if ( false !== strpos( (string) $post->post_content, $name ) ) {
+				continue;
+			}
+			$att = self::picture( array(
+				'file'    => (string) $img['file'],
+				'title'   => (string) $img['title'],
+				'alt'     => (string) $img['alt'],
+				'caption' => (string) $img['credit'],
+				'credit'  => (string) $img['credit'],
+				'creator' => (string) $img['creator'],
+				'source'  => (string) $img['source'],
+				'license' => (string) $img['license'],
+			), $post->ID );
+			if ( ! $att ) {
+				continue;
+			}
+			$src     = '/wp-content/uploads/' . $img['file'];
+			$alt     = esc_attr( (string) $img['alt'] );
+			$credit  = '<a href="' . esc_url( (string) $img['source'] ) . '" rel="nofollow noopener" target="_blank">' . esc_html( (string) $img['credit'] ) . '</a>';
+			$imgtag  = '<img src="' . esc_url( $src ) . '" alt="' . $alt . '" class="wp-image-' . (int) $att . '" width="' . (int) $img['width'] . '" height="' . (int) $img['height'] . '"/>';
+			$block   = '<!-- wp:image {"id":' . (int) $att . ',"sizeSlug":"large","linkDestination":"none","align":"center"} -->' . "\n" . '<figure class="wp-block-image aligncenter size-large">' . $imgtag . '<figcaption class="wp-element-caption">' . $credit . '</figcaption></figure>' . "\n" . '<!-- /wp:image -->';
+			$plain   = '<figure class="wp-block-image aligncenter size-large">' . $imgtag . '<figcaption class="wp-element-caption">' . $credit . '</figcaption></figure>';
+			$content = (string) $post->post_content;
+			$new     = bismika_insert_figure( $content, $block, $plain );
+			if ( $new !== $content ) {
+				self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( $post->ID );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Pictures', 'bismika' ), sprintf( '%d articles: a second picture set in the text', $done ) );
 		}
 	}
 
