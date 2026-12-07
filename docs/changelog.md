@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.271]
+
+### Added
+- Before Prophethood (`before-prophethood`). A section D, "The Prophet Muhammad before prophethood in the sound reports and the Qur'an", through `inc/data/article-fixes.json`: Qur'an 22:26 on the House and Ibrahim; al-Bukhari, no. 3826, whose own text dates the meeting with Zayd ibn ʿAmr "before the revelation came down"; no. 3 (the retreat to Hira); no. 1664 (the Prophet standing at ʿArafa while the Hums did not) with Qur'an 2:199; no. 1643 (Safa and Marwa, Qur'an 2:158); and no. 1597 (ʿUmar at the Black Stone). Each report was read in the Arabic on its page and is linked to it. Section A gains the verdicts on Hisham ibn Muhammad al-Kalbi (Ahmad, al-Daraqutni, Ibn ʿAsakir, al-Dhahabi), and note 12 links al-Bukhari, no. 3826. A new description in `inc/data/optimise/2026-12-optimise-05.json`.
+
 ## [3.0.270]
 
 ### Fixed
