@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.270
+Stable tag: 3.0.271
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.271 =
+Before Prophethood: new section D from al-Bukhari and the Qur'an, and the verdicts on Hisham al-Kalbi. Site Setup version 156.
 
 = 3.0.270 =
 The remaining article standard gaps closed where the text allows: keywords, SEO titles, verse links, subheadings and Further reading. Site Setup version 155.
@@ -982,6 +985,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.271 =
+* Added: section D in "The State of Prophet Muhammad’s Religious Beliefs Before the Advent of Prophethood" (al-Bukhari, nos. 3, 1597, 1643, 1664 and 3826, each read in the Arabic and linked, with Qur’an 2:158, 2:199 and 22:26), the verdicts of Ahmad, al-Daraqutni, Ibn ʿAsakir and al-Dhahabi on Hisham al-Kalbi, a linked note for al-Bukhari, no. 3826, and a new description. Site Setup 156.
 
 = 3.0.270 =
 * Fixed: the focus keyword and SEO title of 167 own articles (a keyword that stands in the first tenth of the text, a title that starts with it), 67 articles with their Qur'an and Bible references in the text and notes linked to the verse, 12 articles with their own section lines made subheadings, and Further reading lists for 28 articles that had no internal link. Site Setup 155.
