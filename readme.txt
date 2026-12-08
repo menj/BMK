@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.283
+Stable tag: 3.0.284
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.284 =
+FAQ sections for ten more articles. Site Setup version 169.
 
 = 3.0.283 =
 Every address is held to 60 characters or fewer, with its 301 in Rank Math; Missionary Belligerence is published. Site Setup version 168.
@@ -1021,6 +1024,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.284 =
+* Added: FAQ blocks (7 to 8 Socratic questions) for ten more articles: multiple hands of the Qur’an, the state of flux of early Christianity, Abraham and the idols, the Christian multi-problem, Nabeel Qureshi, Luke as a historian, the Fatrah, the eloquence of the Qur’an, the Comforter and Can God Die.
 
 = 3.0.283 =
 * Changed: the slugs step cuts any address over 60 characters to its keywords (35 or fewer), keeps the old one for Rank Math’s 301, and runs again on sites at Setup 167.

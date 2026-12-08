@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.284]
+
+### Added
+- Ten FAQ blocks in  (longest own articles without one): , , , , , , , ,  and . Each has 7 or 8 questions, one internal link at most per answer, every Bible link checked. Site Setup 169.
+
 ## [3.0.283]
 
 ### Changed
