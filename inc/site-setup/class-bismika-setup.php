@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2964,6 +2964,67 @@ class Bismika_Setup {
 		}
 		if ( $changed ) {
 			self::row( 'Articles', __( 'Verse references', 'bismika' ), sprintf( '%d articles: Qur’an and Bible references linked to their verses', $changed ) );
+		}
+	}
+
+	/**
+	 * 3.0.273: links to polemical material carry rel="nofollow" (owner's rule, 2026-12-04),
+	 * links to dead hosts point to their archived copy, and the edits in
+	 * inc/data/source-links.json are applied. The site's own articles only: an article whose
+	 * Writer field names someone other than the editor or the team is left as written.
+	 * Content and notes; journaled.
+	 */
+	private static function source_links() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/source-links.json';
+		$cfg  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $cfg ) ) {
+			return;
+		}
+		require_once __DIR__ . '/source-links.php';
+		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		$ids  = $wpdb->get_results( "SELECT ID, post_name, post_content FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','private')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done = 0;
+		foreach ( (array) $ids as $row ) {
+			$id     = (int) $row->ID;
+			$writer = strtolower( trim( (string) get_post_meta( $id, BISMIKA_AUTHOR_META, true ) ) );
+			$names  = array_filter( array_map( 'trim', preg_split( '/,|&/', $writer ) ) );
+			if ( $names && array_diff( $names, $own ) ) {
+				continue;
+			}
+			$changed = false;
+			$n       = bismika_source_links( (string) $row->post_content, $cfg, (string) $row->post_name );
+			if ( $n !== (string) $row->post_content ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$changed = true;
+			}
+			$f     = (string) get_post_meta( $id, 'footnotes', true );
+			$notes = '' !== $f ? json_decode( $f, true ) : null;
+			if ( is_array( $notes ) ) {
+				$touched = false;
+				foreach ( $notes as $k => $note ) {
+					if ( isset( $note['content'] ) ) {
+						$x = bismika_source_links( (string) $note['content'], $cfg, (string) $row->post_name );
+						if ( $x !== $note['content'] ) {
+							$notes[ $k ]['content'] = $x;
+							$touched                = true;
+						}
+					}
+				}
+				if ( $touched ) {
+					self::$journal->record_meta( $id, 'footnotes' );
+					update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+					$changed = true;
+				}
+			}
+			if ( $changed ) {
+				clean_post_cache( $id );
+				$done++;
+			}
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'Source links', 'bismika' ), sprintf( '%d articles: polemical links set to nofollow, dead links pointed to archive copies', $done ) );
 		}
 	}
 

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.272
+Stable tag: 3.0.273
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.273 =
+Nofollow on links to polemical sources, archive copies for dead links, and three wording fixes. Site Setup version 158.
 
 = 3.0.272 =
 The Black Stone article: a section from al-Bukhari with the graded report on the Stone's origin. Site Setup version 157.
@@ -988,6 +991,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.273 =
+* Changed: links to polemical sources in our own articles carry nofollow; dead links to trinicenter and Geocities point to their archive copies; the Wikipedia citation in the Katz reply is replaced by a sourced note; two phrases that narrated the writer are removed and the 11 "A.D." dates in the Life of Muhammad read CE. Site Setup 158.
 
 = 3.0.272 =
 * Added: a section "What the sound reports say of the Stone" in "Do Muslims Worship the Black Stone of the Kaaba?" (al-Bukhari, nos. 1605, 1606, 1607 and 4287, read in the Arabic and linked, with Qur’an 17:81 and 34:49), the gradings of the report that the Stone came down from Paradise (al-Tirmidhi, al-Nasa’i, al-Albani, the editors of the Musnad, with the narrator at issue), linked notes for the Muhsin Khan references, and a new description. Site Setup 157.

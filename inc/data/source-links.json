@@ -1,0 +1,45 @@
+{
+	"nofollow": {
+		"patterns": [
+			"answering-islam.org",
+			"faithfreedom.org",
+			"pulpitandpen.org",
+			"freethoughtmecca",
+			"mukto-mona",
+			"queball23",
+			"cbn.com",
+			"christianitytoday.com",
+			"wnd.com"
+		],
+		"slug_patterns": {
+			"nabeel-qureshi": [
+				"cbn.com",
+				"christiannews.net",
+				"nabeelqureshi.com",
+				"christianexaminer.com",
+				"pjmedia.com",
+				"twitter.com/naqureshi",
+				"crossexamined.org",
+				"facebook.com/nabeelqureshi",
+				"christianpost.com",
+				"christiantoday.com",
+				"christiantimes.com",
+				"youtube.com"
+			]
+		}
+	},
+	"archive": {
+		"http://www.trinicenter.com/more/Jewsarabs.htm": "https://web.archive.org/web/20260218182627/http://www.trinicenter.com/more/Jewsarabs.htm",
+		"http://www.geocities.com/queball23/satanicverses.html": "https://web.archive.org/web/20030501095112/http://www.geocities.com:80/queball23/satanicverses.html",
+		"http://www.geocities.com/freethoughtmecca": "https://web.archive.org/web/20080304175549/http://www.geocities.com:80/freethoughtmecca/",
+		"http://www.geocities.com/freethoughtmecca/quranlogic.html": "https://web.archive.org/web/20071219204916/http://www.geocities.com:80/freethoughtmecca/quranlogic.html"
+	},
+	"regex": {
+		"splitting-hairs-jochen-katz": [
+			[
+				"~According to his <a href=\"https?://en\\.wikipedia\\.org/wiki/Hans_K[^\"]*\">Wikipedia entry</a>:\\s*(?:\"|&quot;|“)He\\s*<strong>\\[Kung\\]</strong>\\s*was not excommunicated and remains a Roman Catholic priest\\.(?:\"|&quot;|”)~u",
+				"Kung was ordained a Catholic priest in 1954, and the declaration of 15 December 1979 revoked his canonical mission to teach, after which he continued to teach at Tübingen (<a href=\"https://www.americamagazine.org/faith/2021/04/06/hans-kung-death-obituary-vatican-ii-240394/\" rel=\"noopener\" target=\"_blank\">America, obituary of Hans Küng, 6 April 2021</a>)."
+			]
+		]
+	}
+}
