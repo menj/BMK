@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.272
+
+Site Setup 157 runs `optimise` (batch 06), `article_fixes` and `salutations`.
+
 ## 3.0.271
 
 Site Setup 156 runs `optimise` (batch 05), `article_fixes` and `salutations`.
