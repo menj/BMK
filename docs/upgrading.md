@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.284
+
+Site Setup 169 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## 3.0.283
 
 Site Setup 168 runs `slugs`, `redirects` and `schedule`. Open the Dashboard as admin, then clear the page cache.
