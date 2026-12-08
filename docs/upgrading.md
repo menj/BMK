@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.278
+
+Site Setup 163 runs `articles`, `photos`, `article_images`, `article_fixes`, `reference_links`, `schedule`, `series` and `long_paragraphs`.
+
 ## 3.0.277
 
 Site Setup 162 runs `schedule` and `series`.

@@ -1318,5 +1318,41 @@
 		"width": 1280,
 		"height": 893,
 		"photo_id": 55586
+	},
+	"simon-of-cyrene": {
+		"file": "images/history/simon-of-cyrene-photo-2.webp",
+		"title": "Ancient Roman road lined with stone columns",
+		"alt": "An ancient Roman road lined with stone columns",
+		"credit": "Photo by Nuh Erkan on Pexels",
+		"creator": "Nuh Erkan",
+		"source": "https://www.pexels.com/photo/ancient-roman-road-with-stone-columns-in-ruins-32876367/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 32876367
+	},
+	"pilate-jesus-death": {
+		"file": "images/history/pilate-jesus-death-photo-2.webp",
+		"title": "Rolled scrolls tied with twine",
+		"alt": "Rolled scrolls tied with twine",
+		"credit": "Photo by GÜL on Pexels",
+		"creator": "GÜL",
+		"source": "https://www.pexels.com/photo/tied-scrolls-9801351/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 880,
+		"photo_id": 9801351
+	},
+	"crucifixion-passover-date": {
+		"file": "images/history/crucifixion-passover-date-photo-2.webp",
+		"title": "The full moon in a clear night sky",
+		"alt": "The full moon in a clear night sky",
+		"credit": "Photo by Josh Withers on Pexels",
+		"creator": "Josh Withers",
+		"source": "https://www.pexels.com/photo/moon-in-space-16214620/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 1024,
+		"photo_id": 16214620
 	}
 }

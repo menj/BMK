@@ -3142,5 +3142,41 @@
 		"width": 1280,
 		"height": 857,
 		"photo_id": 192928
+	},
+	"simon-of-cyrene": {
+		"file": "images/history/simon-of-cyrene-photo.webp",
+		"title": "Ruins of the Roman amphitheatre at Cyrene under a blue sky",
+		"alt": "Cyrene, the city of Simon of Cyrene",
+		"credit": "Photo by Sami TÜRK on Pexels",
+		"creator": "Sami TÜRK",
+		"source": "https://www.pexels.com/photo/ancient-roman-amphitheater-in-cyrene-libya-34063796/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 34063796
+	},
+	"pilate-jesus-death": {
+		"file": "images/history/pilate-jesus-death-photo.webp",
+		"title": "The Roman aqueduct at Caesarea by the sea, the seat of Roman governors of Judaea",
+		"alt": "The Roman aqueduct at Caesarea, seat of the governors of Judaea",
+		"credit": "Photo by Lio Voo on Pexels",
+		"creator": "Lio Voo",
+		"source": "https://www.pexels.com/photo/scenic-view-of-the-beach-and-cloudy-sky-13662837/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 960,
+		"photo_id": 13662837
+	},
+	"crucifixion-passover-date": {
+		"file": "images/history/crucifixion-passover-date-photo.webp",
+		"title": "Matzah, the unleavened bread of Passover",
+		"alt": "Matzah, the unleavened bread of Passover",
+		"credit": "Photo by cottonbro studio on Pexels",
+		"creator": "cottonbro studio",
+		"source": "https://www.pexels.com/photo/traditional-jewish-matzo-4034017/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 855,
+		"photo_id": 4034017
 	}
 }

@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.278]
+
+### Added
+- Three articles by the editor, `simon-of-cyrene`, `pilate-jesus-death` and `crucifixion-passover-date` (`inc/data/articles/2026-12-jesus-passion-studies.json`), dated 14, 16 and 18 December 2026 at 09:00 in `inc/data/schedule.json`, each with a featured and a second photograph (`media/images/history/`) and a seven-question FAQ block.
+- A section on the "I am" sayings of John in `is-jesus-god`, before its conclusion (`inc/data/article-fixes.json`). Site Setup 163.
+
 ## [3.0.277]
 
 ### Changed
