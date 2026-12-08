@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.272]
+
+### Added
+- The Black Stone (`black-stone-kaaba`). A section "What the sound reports say of the Stone" through `inc/data/article-fixes.json`: ʿUmar's words at the Stone (al-Bukhari, no. 1605), ʿAbd Allah ibn ʿUmar (no. 1606), the Prophet touching the corner with a staff (no. 1607) and the idols at the conquest with Qur'an 17:81 and 34:49 (no. 4287), each read in the Arabic on its page and linked. The report that the Stone came down from Paradise is graded in layers (al-Tirmidhi, al-Nasa'i, al-Albani, the editors of the Musnad), with ʿAta' ibn al-Sa'ib named as the narrator at issue. The Muhsin Khan references in the notes become links to al-Bukhari, nos. 1597, 1605 and 4287. A new description is in `inc/data/optimise/2026-12-optimise-06.json`.
+
 ## [3.0.271]
 
 ### Added

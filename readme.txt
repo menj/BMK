@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.271
+Stable tag: 3.0.272
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.272 =
+The Black Stone article: a section from al-Bukhari with the graded report on the Stone's origin. Site Setup version 157.
 
 = 3.0.271 =
 Before Prophethood: new section D from al-Bukhari and the Qur'an, and the verdicts on Hisham al-Kalbi. Site Setup version 156.
@@ -985,6 +988,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.272 =
+* Added: a section "What the sound reports say of the Stone" in "Do Muslims Worship the Black Stone of the Kaaba?" (al-Bukhari, nos. 1605, 1606, 1607 and 4287, read in the Arabic and linked, with Qur’an 17:81 and 34:49), the gradings of the report that the Stone came down from Paradise (al-Tirmidhi, al-Nasa’i, al-Albani, the editors of the Musnad, with the narrator at issue), linked notes for the Muhsin Khan references, and a new description. Site Setup 157.
 
 = 3.0.271 =
 * Added: section D in "The State of Prophet Muhammad’s Religious Beliefs Before the Advent of Prophethood" (al-Bukhari, nos. 3, 1597, 1643, 1664 and 3826, each read in the Arabic and linked, with Qur’an 2:158, 2:199 and 22:26), the verdicts of Ahmad, al-Daraqutni, Ibn ʿAsakir and al-Dhahabi on Hisham al-Kalbi, a linked note for al-Bukhari, no. 3826, and a new description. Site Setup 156.
