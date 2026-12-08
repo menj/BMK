@@ -7,7 +7,7 @@
  * halves are at least 25 words, again until none is over the limit. The
  * words are not changed, only the paragraph break added. A cut is never made
  * inside a tag or a note ("<footnote>" or "{{ }}") or after an abbreviation
- * or an initial. Lists, tables and headings are not paragraphs and are not
+ * or an initial; a note marker (the sup after a sentence end) is carried with its sentence (3.0.274). Lists, tables and headings are not paragraphs and are not
  * touched; a long paragraph inside a quotation becomes two paragraphs of it.
  *
  * @package Bismika
@@ -36,14 +36,14 @@ function bismika_para_split( $inner, $limit = 120 ) {
 	}
 	/* Mask tags and notes so a full stop inside one is never taken for a sentence end. */
 	$mask = array();
-	$m    = preg_replace_callback( '#<footnote>.*?</footnote>|\{\{.*?\}\}|<[^>]*>#s', static function ( $x ) use ( &$mask ) {
+	$m    = preg_replace_callback( '#<footnote>.*?</footnote>|\{\{.*?\}\}|<sup\b[^>]*>.*?</sup>|<[^>]*>#s', static function ( $x ) use ( &$mask ) {
 		$mask[] = $x[0];
 		return "\x02" . ( count( $mask ) - 1 ) . "\x03";
 	}, $inner );
 	$abbr  = '(?:Dr|Mr|Mrs|Ms|St|Sr|Jr|Prof|Fr|Rev|Gen|Col|vs|No|Nos|Vol|vol|pp|p|ch|v|vv|cf|ibid|ca|c|Ed|ed|eds|trans|tr|fol|ff|etc|viz|Lk|Mt|Mk|Jn|Ps|Gen|Ex|Dt|Is|Jer|Ezek|Dan|Hos|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Heb|Pet|Rev)';
 	$best = null;
 	$mid  = $total / 2;
-	if ( preg_match_all( '#(?<![A-Z])([.?!])((?:["\x{201D}\x{2019}\')\]]|\x02\d+\x03)*)(\s+)(?=["\x{201C}\x{2018}\(\[]?(?:\x02\d+\x03)*[A-Z0-9])#u', $m, $hits, PREG_OFFSET_CAPTURE | PREG_SET_ORDER ) ) {
+	if ( preg_match_all( '#(?:(?<![A-Z])|(?<=CE)|(?<=AH))([.?!])((?:["\x{201D}\x{2019}\')\]]|\x02\d+\x03)*)(\s+)(?=["\x{201C}\x{2018}\(\[]?(?:\x02\d+\x03)*[A-Z0-9])#u', $m, $hits, PREG_OFFSET_CAPTURE | PREG_SET_ORDER ) ) {
 		foreach ( $hits as $h ) {
 			$cut    = $h[3][1];
 			$before = substr( $m, 0, $h[1][1] );
@@ -88,14 +88,15 @@ function bismika_para_split( $inner, $limit = 120 ) {
  * @return string
  */
 function bismika_split_long_paragraphs( $html ) {
-	$html = preg_replace_callback( '~<!-- wp:paragraph -->\n<p>(.*?)</p>\n<!-- /wp:paragraph -->~s', static function ( $m ) {
-		$pieces = bismika_para_split( $m[1] );
+	/* 3.0.274: a paragraph block with attributes (a lead set large) is cut too, each piece keeping them. */
+	$html = preg_replace_callback( '~<!-- wp:paragraph( \{[^}]*\})? -->\n<p( [^>]*)?>(.*?)</p>\n<!-- /wp:paragraph -->~s', static function ( $m ) {
+		$pieces = bismika_para_split( $m[3] );
 		if ( count( $pieces ) < 2 ) {
 			return $m[0];
 		}
 		$out = array();
 		foreach ( $pieces as $p ) {
-			$out[] = "<!-- wp:paragraph -->\n<p>" . $p . "</p>\n<!-- /wp:paragraph -->";
+			$out[] = '<!-- wp:paragraph' . $m[1] . " -->\n<p" . $m[2] . '>' . $p . "</p>\n<!-- /wp:paragraph -->";
 		}
 		return implode( "\n\n", $out );
 	}, $html );

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.274
+
+Site Setup 159 runs `article_fixes`, `long_paragraphs` and `salutations`.
+
 ## 3.0.273
 
 Site Setup 158 runs `source_links`, `article_fixes` and `salutations`.

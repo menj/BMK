@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.274]
+
+### Fixed
+- Long paragraphs (`inc/site-setup/paragraphs.php`): a sentence end followed by a note marker, and a sentence ending "CE." or "AH.", are now cut points, and a paragraph block with attributes (a lead set large) is cut too, each piece keeping them. Run over the site's own articles, paragraphs over 120 words fall from 667 to 88, and every one left is a verbatim quotation (block quotes, lists, Arabic, a Qur'an verse, Origen and Eusebius).
+- `muhammad-in-the-bible`: the 122-word summary sentence is split in two. Site Setup 159.
+
 ## [3.0.273]
 
 ### Changed

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.273
+Stable tag: 3.0.274
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.274 =
+Long paragraphs cut after note markers and attribute paragraphs. Site Setup version 159.
 
 = 3.0.273 =
 Nofollow on links to polemical sources, archive copies for dead links, and three wording fixes. Site Setup version 158.
@@ -991,6 +994,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.274 =
+* Fixed: paragraphs over 120 words are now cut where a note marker follows the sentence end, after "CE." and in lead paragraphs; 667 become 88, all verbatim quotations. One summary sentence in the Muhammad-in-the-Bible article is split. Site Setup 159.
 
 = 3.0.273 =
 * Changed: links to polemical sources in our own articles carry nofollow; dead links to trinicenter and Geocities point to their archive copies; the Wikipedia citation in the Katz reply is replaced by a sourced note; two phrases that narrated the writer are removed and the 11 "A.D." dates in the Life of Muhammad read CE. Site Setup 158.
