@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.280]
+
+### Added
+- Ten FAQ blocks in `inc/data/faq-new.json` (longest articles without one): `how-the-new-testament-became-scripture`, `disparaging-depictions-of-the-prophets-in-the-bible`, `the-life-of-muhammad`, `historical-development-trinity-analysis`, `mustafa-kemal-ataturk`, `whaling-a-taqiyyah`, `before-you-convert-to-islam-list-answered`, `refutation-of-arthur-jefferys-was-muhammad-a-prophet-from-his-infancy`, `zionism` and `the-conquest-of-khaybar-and-of-the-remaining-jewish-strongholds-in-al-hijaz`. Site Setup 165.
+
 ## [3.0.279]
 
 ### Added

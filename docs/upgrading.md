@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.280
+
+Site Setup 165 runs `faq_new` and `faq_last`.
+
 ## 3.0.279
 
 Site Setup 164 runs `faq_new` and `faq_last`.
