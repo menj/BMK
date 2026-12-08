@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.285
+
+Site Setup 170 runs `retitles` and `photos`.
+
 ## 3.0.284
 
 Site Setup 169 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.

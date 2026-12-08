@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.285]
+
+### Fixed
+- `bismika_data_image()` in `inc/blocks.php`: a post with no featured image shows the photograph listed for it (by slug, old slug or `slugs.json` name) in `inc/data/featured-images.json`, taken from uploads or from the theme's `media/` folder, before the logo panel is used. Cards no longer show the logo while Site Setup `photos` is still to run.
+
+### Changed
+- `nature-of-islamic-dawah` is retitled "On the Nature of Islamic Da’wah: Free of Coercion, Rational, Ecumenical" and `dawah-dialogue` "Da’wah in Dialogue: al-Faruqi, Cragg and Khurshid Ahmad" (was "Appendix: Dialogue on the Nature of Islamic Da’wah"), so both cards carry a subtitle (`retitles.json`).
+- The `nabeel-qureshi` FAQ has eight questions and covers his death and the money raised after it. Site Setup 170 runs `retitles` and `photos`.
+
 ## [3.0.284]
 
 ### Added

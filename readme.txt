@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.284
+Stable tag: 3.0.285
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.285 =
+Cards and article headers show the listed photograph when Site Setup has not yet attached it; the two al-Faruqi da’wah articles are retitled with subtitles; the Nabeel Qureshi FAQ covers his death and the money raised. Site Setup version 170.
 
 = 3.0.284 =
 FAQ sections for ten more articles. Site Setup version 169.
@@ -1024,6 +1027,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.285 =
+* Fixed: an article with no featured image shows the photograph listed for it in featured-images.json (from uploads, or the theme’s media folder) instead of the logo panel.
+* Changed: “On the Nature of Islamic Da’wah: Free of Coercion, Rational, Ecumenical” and “Da’wah in Dialogue: al-Faruqi, Cragg and Khurshid Ahmad” (was “Appendix: …”).
+* Changed: the Nabeel Qureshi FAQ has eight questions, including his death and the funds raised.
 
 = 3.0.284 =
 * Added: FAQ blocks (7 to 8 Socratic questions) for ten more articles: multiple hands of the Qur’an, the state of flux of early Christianity, Abraham and the idols, the Christian multi-problem, Nabeel Qureshi, Luke as a historian, the Fatrah, the eloquence of the Qur’an, the Comforter and Can God Die.

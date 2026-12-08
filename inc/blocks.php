@@ -472,15 +472,68 @@ add_filter( 'render_block_core/post-navigation-link', function ( $html, $block )
 /* -------------------------------------------------------------
  * 5b. Featured image fallback: the circle logo on a pale panel
  * ----------------------------------------------------------- */
+/**
+ * 3.0.285: the photograph listed for an article in inc/data/featured-images.json,
+ * shown when the article has no featured image of its own yet (Site Setup, Photos,
+ * has not run, or has not reached it). The file is taken from uploads, or from the
+ * theme's media/ folder while that is still shipped.
+ *
+ * @param int $post_id Post ID.
+ * @return array|null { url, alt, width, height }
+ */
+function bismika_data_image( $post_id ) {
+	static $data = null, $rev = null;
+	if ( null === $data ) {
+		$f    = BISMIKA_DIR . '/inc/data/featured-images.json';
+		$data = file_exists( $f ) ? (array) json_decode( (string) file_get_contents( $f ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$rev  = array();
+		$sf   = BISMIKA_DIR . '/inc/data/slugs.json';
+		$sj   = file_exists( $sf ) ? (array) json_decode( (string) file_get_contents( $sf ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		foreach ( (array) ( $sj['slugs'] ?? array() ) as $old => $new ) {
+			$rev[ $new ][] = $old;
+		}
+	}
+	$post = get_post( $post_id );
+	if ( ! $post || ! $data ) {
+		return null;
+	}
+	$keys = array_merge( array( $post->post_name ), (array) get_post_meta( $post->ID, '_wp_old_slug' ), (array) ( $rev[ $post->post_name ] ?? array() ) );
+	foreach ( $keys as $k ) {
+		if ( empty( $data[ $k ]['file'] ) ) {
+			continue;
+		}
+		$img = $data[ $k ];
+		$up  = wp_get_upload_dir();
+		if ( file_exists( trailingslashit( $up['basedir'] ) . $img['file'] ) ) {
+			$url = trailingslashit( $up['baseurl'] ) . $img['file'];
+		} elseif ( file_exists( BISMIKA_DIR . '/media/' . $img['file'] ) ) {
+			$url = BISMIKA_URI . '/media/' . $img['file'];
+		} else {
+			continue;
+		}
+		return array( 'url' => $url, 'alt' => (string) ( $img['alt'] ?? '' ), 'width' => (int) ( $img['width'] ?? 0 ), 'height' => (int) ( $img['height'] ?? 0 ) );
+	}
+	return null;
+}
+
 add_filter( 'render_block_core/post-featured-image', function ( $html, $block, $instance ) {
 	if ( '' !== trim( $html ) ) {
 		return $html;
 	}
 	$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+	$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : 0;
+	$photo = $post_id ? bismika_data_image( $post_id ) : null;
+	if ( $photo ) {
+		$ratio = isset( $block['attrs']['aspectRatio'] ) ? (string) $block['attrs']['aspectRatio'] : '16/10';
+		$img   = '<img src="' . esc_url( $photo['url'] ) . '" alt="' . esc_attr( $photo['alt'] ) . '"' . ( $photo['width'] ? ' width="' . (int) $photo['width'] . '" height="' . (int) $photo['height'] . '"' : '' ) . ' style="width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async"/>';
+		if ( ! empty( $block['attrs']['isLink'] ) ) {
+			$img = '<a href="' . esc_url( get_permalink( $post_id ) ) . '">' . $img . '</a>';
+		}
+		return '<figure class="wp-block-post-featured-image ' . esc_attr( $class ) . '" style="aspect-ratio:' . esc_attr( $ratio ) . '">' . $img . '</figure>';
+	}
 	if ( false === strpos( $class, 'has-fallback' ) ) {
 		return $html;
 	}
-	$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : 0;
 	$ratio   = isset( $block['attrs']['aspectRatio'] ) ? (string) $block['attrs']['aspectRatio'] : '16/10';
 	$img     = '<img src="' . esc_url( BISMIKA_LOGO_NAVY_URL ) . '" alt="" loading="lazy" decoding="async"/>';
 	if ( ! empty( $block['attrs']['isLink'] ) && $post_id ) {
