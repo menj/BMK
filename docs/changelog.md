@@ -6,6 +6,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.278]
+
+### Added
+- Three articles by the editor, `simon-of-cyrene`, `pilate-jesus-death` and `crucifixion-passover-date` (`inc/data/articles/2026-12-jesus-passion-studies.json`), dated 14, 16 and 18 December 2026 at 09:00 in `inc/data/schedule.json`, each with a featured and a second photograph (`media/images/history/`) and a seven-question FAQ block.
+- A section on the "I am" sayings of John in `is-jesus-god`, before its conclusion (`inc/data/article-fixes.json`). Site Setup 163.
+
+## [3.0.277]
+
+### Changed
+- "The Islamic Dilemma: Apostate Prophet and the Earlier Books" (`islamic-dilemma`) is published on 8 December 2026 (`inc/data/schedule.json`), moved up from 8 January 2027. Site Setup 162.
+
+## [3.0.276]
+
+### Changed
+- `greifenhagen-ahad` is retitled "Aḥad in Qur'an 112:1: A Response to Greifenhagen's “Ill-Qualified”" (`inc/data/retitles.json`); its SEO title becomes "Greifenhagen on Aḥad: A Response to “Ill-Qualified”" (optimise batch 07). The address is unchanged. Site Setup 161.
+
+## [3.0.275]
+
+### Changed
+- Published on 8 December 2026 so the Charlie Kirk and Apostate Prophet index pages reach their minimum of three: `charlie-kirk-islam`, `kirk-911-muslims` and `kirk-islam-western-civilisation` (Kirk), and `crusades-conquest`, `captives-slavery` and `armenian-genocide-islam` (Apostate Prophet), through `inc/data/schedule.json`. The other articles keep their dates. Site Setup 160.
+
 ## [3.0.274]
 
 ### Fixed

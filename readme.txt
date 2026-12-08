@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.274
+Stable tag: 3.0.278
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,18 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.278 =
+Three studies of the crucifixion narratives, scheduled for 14, 16 and 18 December 2026, and a section on the “I am” sayings in the Is Jesus God article. Site Setup version 163.
+
+= 3.0.277 =
+The Islamic Dilemma reply published today. Site Setup version 162.
+
+= 3.0.276 =
+New title for the Greifenhagen reply. Site Setup version 161.
+
+= 3.0.275 =
+Six Kirk and Apostate Prophet replies published today. Site Setup version 160.
 
 = 3.0.274 =
 Long paragraphs cut after note markers and attribute paragraphs. Site Setup version 159.
@@ -994,6 +1006,19 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.278 =
+* Added: "Simon of Cyrene and the Cross: Who Carried It?" (14 December 2026), "Pilate Was Surprised: Mark 15:44 and the Death of Jesus" (16 December) and "Crucifixion Date: Passover or the Eve of Passover?" (18 December), each with a featured and a second photograph and seven FAQ questions.
+* Added: a section on John's "I am" sayings in "Is Jesus God?". Site Setup 163.
+
+= 3.0.277 =
+* Changed: "The Islamic Dilemma: Apostate Prophet and the Earlier Books" is published on 8 December 2026. Site Setup 162.
+
+= 3.0.276 =
+* Changed: the Greifenhagen reply is retitled "Aḥad in Qur'an 112:1: A Response to Greifenhagen's “Ill-Qualified”"; the address is unchanged. Site Setup 161.
+
+= 3.0.275 =
+* Changed: six replies published on 8 December 2026 (three on Charlie Kirk, three on Apostate Prophet) so both index pages show. Site Setup 160.
 
 = 3.0.274 =
 * Fixed: paragraphs over 120 words are now cut where a note marker follows the sentence end, after "CE." and in lead paragraphs; 667 become 88, all verbatim quotations. One summary sentence in the Muhammad-in-the-Bible article is split. Site Setup 159.
