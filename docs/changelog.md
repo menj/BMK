@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.275]
+
+### Changed
+- Published on 8 December 2026 so the Charlie Kirk and Apostate Prophet index pages reach their minimum of three: `charlie-kirk-islam`, `kirk-911-muslims` and `kirk-islam-western-civilisation` (Kirk), and `crusades-conquest`, `captives-slavery` and `armenian-genocide-islam` (Apostate Prophet), through `inc/data/schedule.json`. The other articles keep their dates. Site Setup 160.
+
 ## [3.0.274]
 
 ### Fixed

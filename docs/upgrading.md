@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.275
+
+Site Setup 160 runs `schedule` and `series`.
+
 ## 3.0.274
 
 Site Setup 159 runs `article_fixes`, `long_paragraphs` and `salutations`.
