@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.289]
+
+### Added
+- FAQ blocks for ten more articles in `inc/data/faq-new.json`: the versions of the Qur’an, forgiveness of all sins, original sin, Muhammad and slavery, Muhammad in the Bible, lies about Muhammad, Jerusalem and the Haram al-Sharif, the word missionary, al Faruqi’s *Christian Ethics*, and the Pew projections. Site Setup 173 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## [3.0.288]
 
 ### Added

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.289
+
+Site Setup 173 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## 3.0.288
 
 Site Setup 172 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
