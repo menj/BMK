@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.281]
+
+### Added
+- Twenty-one citations of Raymond E. Brown, *An Introduction to the New Testament* (Anchor Bible Reference Library, 1997), each with its page, in sixteen own articles, through `replace` in `inc/data/article-fixes.json`.
+- A `replace` entry may carry a third element, a note added once after the replacement: a footnote in the Footnotes block when the article uses it, else an inline note (`class-bismika-setup.php`, `article_fixes`). Site Setup 166.
+
 ## [3.0.280]
 
 ### Added

@@ -2746,6 +2746,14 @@ class Bismika_Setup {
 	}
 
 	/**
+	 * 3.0.281: a stable UUID-shaped id from a string, for notes added by article_fixes.
+	 */
+	private static function wp_generate_uuid4_from_( $seed ) {
+		$h = md5( (string) $seed );
+		return substr( $h, 0, 8 ) . '-' . substr( $h, 8, 4 ) . '-5' . substr( $h, 13, 3 ) . '-a' . substr( $h, 17, 3 ) . '-' . substr( $h, 20, 12 );
+	}
+
+	/**
 	 * 3.0.254: every article's FAQ moves after its Conclusion, to the end of
 	 * the text (owner's decision, 2026-12-05). Journaled.
 	 */
@@ -3355,13 +3363,36 @@ class Bismika_Setup {
 
 			/* 3.0.211: exact phrases replaced, each once, wherever the live text still holds them (straight or curly apostrophe). */
 			foreach ( (array) ( $data['replace'][ $slug ] ?? array() ) as $pair ) {
-				if ( ! is_array( $pair ) || 2 !== count( $pair ) ) {
+				if ( ! is_array( $pair ) || count( $pair ) < 2 || count( $pair ) > 3 ) {
+					continue;
+				}
+				/* 3.0.281: a third element is a note added after the replacement, in the article's own note form; it is added once. */
+				$note   = isset( $pair[2] ) ? (string) $pair[2] : '';
+				$nid    = '' !== $note ? self::wp_generate_uuid4_from_( $slug . '|' . $note ) : '';
+				$blocks = false !== strpos( $content, 'data-fn=' ) || false !== strpos( $content, '<!-- wp:footnotes' );
+				if ( '' !== $note && ( $blocks ? false !== strpos( $content, $nid ) : false !== strpos( $content, $note ) ) ) {
 					continue;
 				}
 				foreach ( array( "'", '’', '&#8217;' ) as $ap ) {
 					$from = str_replace( "'", $ap, (string) $pair[0] );
 					if ( false !== strpos( $content, $from ) ) {
-						$content   = str_replace( $from, str_replace( "'", $ap, (string) $pair[1] ), $content );
+						$to = str_replace( "'", $ap, (string) $pair[1] );
+						if ( '' !== $note ) {
+							if ( $blocks ) {
+								$to .= '<sup data-fn="' . $nid . '" class="fn"><a href="#' . $nid . '" id="' . $nid . '-link">0</a></sup>';
+								if ( null === $notes ) {
+									$notes = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
+									$notes = is_array( $notes ) ? $notes : array();
+								}
+								$notes[] = array( 'content' => $note, 'id' => $nid );
+								if ( false === strpos( $content, '<!-- wp:footnotes' ) ) {
+									$content = rtrim( $content ) . "\n\n<!-- wp:footnotes /-->";
+								}
+							} else {
+								$to .= '<footnote>' . $note . '</footnote>';
+							}
+						}
+						$content   = str_replace( $from, $to, $content );
 						$changed[] = 'wording';
 						break;
 					}
