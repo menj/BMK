@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.283
+
+Site Setup 168 runs `slugs`, `redirects` and `schedule`. Open the Dashboard as admin, then clear the page cache.
+
 ## 3.0.282
 
 Site Setup 167 runs `pages` (adds the Contributors and What’s New pages). Flush permalinks once (Settings, Permalinks, Save) so `/search/term/` resolves.

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.282
+Stable tag: 3.0.283
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.283 =
+Every address is held to 60 characters or fewer, with its 301 in Rank Math; Missionary Belligerence is published. Site Setup version 168.
 
 = 3.0.282 =
 Reader tools, search addresses, Contributors and What’s New pages, a panel for the writer’s note on guest articles, and application passwords off by default. Site Setup version 167.
@@ -1018,6 +1021,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.283 =
+* Changed: the slugs step cuts any address over 60 characters to its keywords (35 or fewer), keeps the old one for Rank Math’s 301, and runs again on sites at Setup 167.
+* Added: Missionary Belligerence is published.
 
 = 3.0.282 =
 * Added: reading progress bar and text-size buttons on articles (Theme Options, Articles, Reading); search addresses of the form /search/term/ (the old ?s= address redirects); Contributors and What’s New pages; a panel for the writer’s own note at the end of guest articles.

@@ -1929,6 +1929,22 @@ class Bismika_Setup {
 	 * articles are pointed at the new ones, so readers and search engines
 	 * never pass through a redirect from the site's own pages. Journaled.
 	 */
+	/** An address cut to its keywords: leading a, an, the and small words dropped, whole words, 35 characters or fewer. */
+	private static function short_slug( $slug ) {
+		$stop = array( 'a', 'an', 'the', 'of', 'and', 'to', 'in', 'for', 'is', 'are', 'was', 'were', 'be', 'that', 'this', 'with', 'by', 'on', 'at', 'as', 'its', 'their', 'his', 'her' );
+		$out  = '';
+		foreach ( explode( '-', $slug ) as $i => $w ) {
+			if ( '' === $w || in_array( $w, $stop, true ) ) {
+				continue;
+			}
+			if ( strlen( $out ) + strlen( $w ) + ( '' === $out ? 0 : 1 ) > 35 ) {
+				break;
+			}
+			$out .= ( '' === $out ? '' : '-' ) . $w;
+		}
+		return '' === $out ? substr( $slug, 0, 35 ) : $out;
+	}
+
 	private static function slugs() {
 		$file = BISMIKA_DIR . '/inc/data/slugs.json';
 		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -1957,6 +1973,13 @@ class Bismika_Setup {
 			$n = isset( $map[ $o ] ) ? $map[ $o ] : $o;
 			if ( preg_match( '/^(?:a|an|the)-(.+)$/', $n, $m ) ) {
 				$map[ $o ] = $m[1];
+			}
+		}
+		/* 3.0.283: no address stays over 60 characters; one slugs.json does not name is cut to its keywords (35 characters or fewer). */
+		$over = $wpdb->get_col( "SELECT post_name FROM {$wpdb->posts} WHERE post_type IN ('post','page','bismika_video') AND post_status IN ('publish','future','draft','pending','private') AND CHAR_LENGTH(post_name) > 60" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( (array) $over as $o ) {
+			if ( ! isset( $map[ $o ] ) || strlen( $map[ $o ] ) > 60 ) {
+				$map[ $o ] = self::short_slug( $o );
 			}
 		}
 		/* 3.0.179: an address an article seed claims (inc/data/articles/) belongs to that article and is never renamed away. */

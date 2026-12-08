@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.283]
+
+### Changed
+- Site Setup `slugs` shortens any post, page or video address over 60 characters that `slugs.json` does not name (`short_slug()`: leading a, an, the and small words dropped, whole words, 35 characters or fewer). The old address stays as `_wp_old_slug` and the `redirects` step writes the 301 into Rank Math. Site Setup 168 runs `slugs`, `redirects` and `schedule`.
+- `missionary-belligerence` is dated 8 December 2026 and publishes at once; two phrasings in it rewritten to the style rules.
+
 ## [3.0.282]
 
 ### Added
