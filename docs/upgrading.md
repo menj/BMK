@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.273
+
+Site Setup 158 runs `source_links`, `article_fixes` and `salutations`.
+
 ## 3.0.272
 
 Site Setup 157 runs `optimise` (batch 06), `article_fixes` and `salutations`.

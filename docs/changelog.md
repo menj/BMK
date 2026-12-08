@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.273]
+
+### Changed
+- Site Setup step `source_links` (`inc/site-setup/source-links.php`, `inc/data/source-links.json`): links to polemical material in the site's own articles carry `rel="nofollow"` (owner's rule, 2026-12-04), and the dead links to trinicenter and Geocities pages point to their archive copies. Guest articles are untouched.
+- The Wikipedia citation in `splitting-hairs-jochen-katz` is replaced by the 1979 declaration and Küng's ordination, sourced to the *America* obituary (6 April 2021).
+- Wording: `deuteronomy-22-28-29` and `muslims-not-leaving-islam-pew-2026` lose a phrase that narrated the writer; `the-life-of-muhammad` writes its eleven "A.D." dates "CE". Site Setup 158.
+
 ## [3.0.272]
 
 ### Added
