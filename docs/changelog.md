@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.277]
+
+### Changed
+- "The Islamic Dilemma: Apostate Prophet and the Earlier Books" (`islamic-dilemma`) is published on 8 December 2026 (`inc/data/schedule.json`), moved up from 8 January 2027. Site Setup 162.
+
 ## [3.0.276]
 
 ### Changed

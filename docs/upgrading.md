@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.277
+
+Site Setup 162 runs `schedule` and `series`.
+
 ## 3.0.276
 
 Site Setup 161 runs `retitles` and `optimise` (batch 07).
