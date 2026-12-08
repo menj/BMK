@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.282]
+
+### Added
+- `inc/reader.php`: a reading progress bar and text-size buttons (`assets/js/reader.js`, `assets/css/reader.css`; Theme Options, Articles, Reading), the redirect of `?s=term` to `/search/term/`, the shortcodes `[bismika_contributors]` (from the Writer field) and `[bismika_whats_new]` (from the `bismika_updated` field, set when an editor changes an article, never by Site Setup), and the pages Contributors and What’s New (Site Setup `pages`).
+- `inc/author-panel.php`: the writer’s own closing note on a guest article is drawn as a panel; articles without such a note show none.
+
+### Changed
+- Application passwords are off by default (Theme Options, Advanced, Features).
+
 ## [3.0.281]
 
 ### Added

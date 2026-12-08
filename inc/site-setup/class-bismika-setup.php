@@ -4266,6 +4266,18 @@ class Bismika_Setup {
 			}
 		}
 
+		foreach ( array( 'contributors' => array( 'Contributors', '[bismika_contributors]' ), 'whats-new' => array( 'What’s New', '[bismika_whats_new]' ) ) as $slug => $def ) {
+			$have = bismika_page_by_slug( $slug );
+			if ( $have ) {
+				continue;
+			}
+			$id = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $def[0], 'post_name' => $slug, 'post_content' => '<!-- wp:shortcode -->' . $def[1] . '<!-- /wp:shortcode -->', 'post_author' => get_current_user_id() ) ), true );
+			if ( ! is_wp_error( $id ) ) {
+				self::$journal->created_post( $id );
+				self::row( 'Pages', $def[0], 'created at ' . wp_make_link_relative( get_permalink( $id ) ) );
+			}
+		}
+
 		$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
 		if ( ! $privacy_id ) {
 			$found = bismika_page_by_slug( 'privacy-policy' );

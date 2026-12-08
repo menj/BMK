@@ -449,6 +449,9 @@ function bismika_option_fields() {
 	$f['bismika_signin_away'] = array( 'signin', $si, 'text', __( 'Visitors who open /wp-admin/ go to', 'bismika' ), '', __( 'A page’s address (for example “contact”). Leave empty for the “not found” page.', 'bismika' ) );
 
 	/* Advanced */
+	$f['bismika_app_passwords']     = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Allow application passwords', 'bismika' ), 0, __( 'Off: the REST API and apps cannot sign in with an application password. Turn on only for an app that needs one.', 'bismika' ) );
+	$f['bismika_reader_progress']   = array( 'single', __( 'Reading', 'bismika' ), 'checkbox', __( 'Reading progress bar', 'bismika' ), 1, __( 'A thin bar at the top of the screen shows how far down the article the reader is.', 'bismika' ) );
+	$f['bismika_reader_size']       = array( 'single', __( 'Reading', 'bismika' ), 'checkbox', __( 'Text-size buttons in the article header', 'bismika' ), 1, __( 'The reader’s choice stays in their browser; the size above is the starting point.', 'bismika' ) );
 	$f['bismika_show_mywot']        = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Show the MyWOT trust badge', 'bismika' ), 1, '' );
 	$f['bismika_copy_protect']      = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Discourage copying (visitors only)', 'bismika' ), 0, __( 'Disables right-click and selection for visitors. A deterrent only.', 'bismika' ) );
 	$f['bismika_glossary_autolink'] = array( 'advanced', __( 'Features', 'bismika' ), 'checkbox', __( 'Link glossary terms in articles', 'bismika' ), 0, __( 'Links the first use of each glossary term to its entry.', 'bismika' ) );
