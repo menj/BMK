@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.276]
+
+### Changed
+- `greifenhagen-ahad` is retitled "Aḥad in Qur'an 112:1: A Response to Greifenhagen's “Ill-Qualified”" (`inc/data/retitles.json`); its SEO title becomes "Greifenhagen on Aḥad: A Response to “Ill-Qualified”" (optimise batch 07). The address is unchanged. Site Setup 161.
+
 ## [3.0.275]
 
 ### Changed
