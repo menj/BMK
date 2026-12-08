@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.281
+
+Site Setup 166 runs `article_fixes` and `salutations`.
+
 ## 3.0.280
 
 Site Setup 165 runs `faq_new` and `faq_last`.

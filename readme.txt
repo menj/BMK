@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.280
+Stable tag: 3.0.281
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.281 =
+Citations from Raymond Brown's Introduction to the New Testament in sixteen articles. Site Setup version 166.
 
 = 3.0.280 =
 FAQ sections for ten more articles. Site Setup version 165.
@@ -1012,6 +1015,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.281 =
+* Added: 21 citations of Raymond E. Brown, <em>An Introduction to the New Testament</em> (1997), each with its page, in sixteen own articles (canon, autographs, anonymity of the Gospels, 2 Timothy 3:16, the census of Luke, Paraclete, Titus 1:12, Josephus and others). An entry in `replace` in `inc/data/article-fixes.json` may now carry a third element, a note added once after the replacement in the article's own note form. Site Setup 166.
 
 = 3.0.280 =
 * Added: FAQ blocks (6 to 8 Socratic questions) for ten longer articles: the New Testament canon, the prophets in the Bible, the life of Muhammad, the Trinity, Atatürk, taqiyya (Whaling), Before You Convert, the Jeffery refutation, Zionism and Khaybar. Site Setup 165.
