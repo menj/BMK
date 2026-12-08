@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.286
+
+No Site Setup change. Clear the page cache so reading times show again after any change to the speed.
+
 ## 3.0.285
 
 Site Setup 170 runs `retitles` and `photos`.

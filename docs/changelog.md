@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.286]
+
+### Added
+- Reading time (`bismika_reading_time` in `inc/helpers.php`): `bismika_rt_wpm` (100 to 500, default 230, so existing figures stand) and `bismika_rt_images` (12 seconds for the first image, 11 for the second, down to 3 from the tenth), Theme Options, Articles, Reading; shortcode `[bismika_reading_time post_id="" before="" after=""]`.
+- Search base: `bismika_search_base` (Theme Options, Advanced, Features, default `search`) sets `$wp_rewrite->search_base`; the permalinks are flushed once when it changes (`inc/reader.php`). The `?s=` redirect uses it.
+
 ## [3.0.285]
 
 ### Fixed
