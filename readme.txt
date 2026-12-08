@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.287
+Stable tag: 3.0.288
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.288 =
+FAQ sections for ten more articles on the captive woman of Deuteronomy 21, the Prophet before revelation, the cross, intercession in the hadith, Talut, Mariyah, the war verses, alleged contradictions, killing, and Allah and Yahweh. Site Setup version 172.
 
 = 3.0.287 =
 FAQ sections for ten more articles on the Qur’an, Paul, Mary, Haman, Abraham and Deuteronomy. Site Setup version 171.
@@ -1033,6 +1036,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.288 =
+* Added: FAQ sections (six to eight questions each) for ten more articles; the Haman FAQ cites the Encyclopaedia of the Qur’an.
 
 = 3.0.287 =
 * Added: FAQ sections (eight or seven questions each) for Paul and idol meat, the Furqān debate, Mary in the Trinity, “Eli, Eli, lama sabachthani”, Haman in the Qur’an, Abraham and the fatherhood of God, Deuteronomy 22:28–29, the creed of Islam, the preserved text of the Qur’an, and the Freethought Mecca reply to Qur’an 4:82.

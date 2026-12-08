@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.288]
+
+### Added
+- FAQ blocks for ten more articles in `inc/data/faq-new.json`: the captive woman of Deuteronomy 21:10–14, the Prophet before revelation, the cross and ancient paganism, intercession in the hadith, Talut and Saul, Mariyah al-Qibtiyyah, the war verses, alleged contradictions, did Muhammad kill, and Allah and Yahweh. Site Setup 172 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## [3.0.287]
 
 ### Added
