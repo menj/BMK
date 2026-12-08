@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.282
+
+Site Setup 167 runs `pages` (adds the Contributors and What’s New pages). Flush permalinks once (Settings, Permalinks, Save) so `/search/term/` resolves.
+
 ## 3.0.281
 
 Site Setup 166 runs `article_fixes` and `salutations`.

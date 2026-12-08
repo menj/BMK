@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.281' );
+define( 'BISMIKA_VERSION', '3.0.282' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -103,6 +103,8 @@ require BISMIKA_DIR . '/inc/ads-delay.php';            // Google's ad scripts lo
 require BISMIKA_DIR . '/inc/performance.php';           // The largest picture loads first (3.0.100).
 require BISMIKA_DIR . '/inc/faq-accordion.php';         // The FAQ accordion, replacing a compromised plugin's files (3.0.100).
 require BISMIKA_DIR . '/inc/hardening.php';               // WordPress core advisories: pingbacks, XML-RPC, stale sign-up keys (3.0.2).
+require BISMIKA_DIR . '/inc/reader.php';                  // Reader tools: progress bar, text size, search addresses, contributors, What's New (3.0.282).
+require BISMIKA_DIR . '/inc/author-panel.php';            // The writer's own note drawn as a panel on guest articles (3.0.282).
 require BISMIKA_DIR . '/inc/site-setup/site-setup.php';
 require BISMIKA_DIR . '/inc/integrity.php';               // Read-only check for the 2026 infection (3.0.1).
 require BISMIKA_DIR . '/inc/notices/notices.php';         // Branded 404, 500, 503 and server error pages (3.0.1).

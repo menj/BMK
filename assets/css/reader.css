@@ -1,0 +1,10 @@
+/* Reader tools (3.0.282) */
+.bismika-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;background:var(--wp--preset--color--accent-1,#8a6d1d);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.bismika-textsize{display:flex;gap:.4rem;margin:.6rem 0 0}
+.bismika-textsize button{font:inherit;font-size:.85rem;line-height:1;padding:.35rem .6rem;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.bismika-textsize button:hover,.bismika-textsize button:focus-visible{background:rgba(128,128,128,.15)}
+.bismika-new__date{font-size:.85em;opacity:.7;margin-left:.4em}
+.bismika-new ul,.bismika-contributors ul{padding-left:1.2rem}
+.bismika-contributors details{margin:.6rem 0;padding:.4rem 0;border-bottom:1px solid rgba(128,128,128,.25)}
+.bismika-contributors summary{cursor:pointer}
+@media print{.bismika-progress,.bismika-textsize{display:none}}
