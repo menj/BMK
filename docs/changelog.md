@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.279]
+
+### Added
+- Site Setup step `faq_new` (`inc/site-setup/class-bismika-setup.php`) adds a Rank Math FAQ block to each own article that has none, from `inc/data/faq-new.json` (6 to 8 questions; articles that already have a block and guest articles are skipped). First entries: `is-jesus-god`, `taqiyya`, `abrogation`. Site Setup 164.
+
 ## [3.0.278]
 
 ### Added

@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.279
+
+Site Setup 164 runs `faq_new` and `faq_last`.
+
 ## 3.0.278
 
 Site Setup 163 runs `articles`, `photos`, `article_images`, `article_fixes`, `reference_links`, `schedule`, `series` and `long_paragraphs`.

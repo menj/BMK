@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2695,6 +2695,53 @@ class Bismika_Setup {
 		}
 		if ( $done ) {
 			self::row( 'Articles', __( 'FAQ', 'bismika' ), sprintf( '%d articles: questions and answers set as the FAQ accordion', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.279: a Rank Math FAQ block added to each own article that has none,
+	 * from inc/data/faq-new.json ({ slug: [ [question, answer], … ] }, 6 to 8
+	 * questions). The block goes after the text under a "Frequently asked
+	 * questions" heading; an article that already has a block is left as it
+	 * is. Guest articles are never touched. Journaled.
+	 */
+	private static function faq_new() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/faq-new.json';
+		$data = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		$done = 0;
+		foreach ( $data as $slug => $faq ) {
+			$post = bismika_post_by_slug( (string) $slug, array( 'post' ) );
+			$n    = count( (array) $faq );
+			if ( ! $post || $n < 6 || $n > 8 ) {
+				continue;
+			}
+			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $post->ID, BISMIKA_AUTHOR_META, true ) ) ) ) );
+			if ( $names && array_diff( $names, $own ) ) {
+				continue;
+			}
+			$c = (string) get_post_field( 'post_content', $post->ID, 'raw' );
+			if ( false !== strpos( $c, 'wp:rank-math/faq-block' ) ) {
+				continue;
+			}
+			$attrs = array();
+			$html  = '';
+			foreach ( array_values( (array) $faq ) as $i => $qa ) {
+				$id      = 'faq-question-' . sanitize_title( (string) $slug ) . '-' . ( $i + 1 );
+				$attrs[] = array( 'id' => $id, 'title' => (string) $qa[0], 'content' => (string) $qa[1], 'visible' => true );
+				$html   .= '<div id="' . esc_attr( $id ) . '" class="rank-math-faq-item"><h3 class="rank-math-question">' . esc_html( (string) $qa[0] ) . '</h3><div class="rank-math-answer">' . wp_kses_post( (string) $qa[1] ) . '</div></div>';
+			}
+			$block = "<!-- wp:heading {\"anchor\":\"frequently-asked-questions\"} -->\n<h2 class=\"wp-block-heading\" id=\"frequently-asked-questions\">Frequently asked questions</h2>\n<!-- /wp:heading -->\n\n"
+				. '<!-- wp:rank-math/faq-block ' . wp_json_encode( array( 'questions' => $attrs ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . " -->\n"
+				. '<div class="wp-block-rank-math-faq-block">' . $html . "</div>\n<!-- /wp:rank-math/faq-block -->";
+			self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => rtrim( $c ) . "\n\n" . $block ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $post->ID );
+			$done++;
+		}
+		if ( $done ) {
+			self::row( 'Articles', __( 'FAQ', 'bismika' ), sprintf( '%d articles: a FAQ accordion added', $done ) );
 		}
 	}
 

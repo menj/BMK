@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.278
+Stable tag: 3.0.279
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.279 =
+FAQ sections for Is Jesus God?, Taqiyya and Abrogation. Site Setup version 164.
 
 = 3.0.278 =
 Three studies of the crucifixion narratives, scheduled for 14, 16 and 18 December 2026, and a section on the “I am” sayings in the Is Jesus God article. Site Setup version 163.
@@ -1006,6 +1009,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.279 =
+* Added: a new Site Setup step, `faq_new`, adds a Rank Math FAQ block (6 to 8 Socratic questions, `inc/data/faq-new.json`) to own articles that have none; first three: Is Jesus God?, Taqiyya, Abrogation. Site Setup 164.
 
 = 3.0.278 =
 * Added: "Simon of Cyrene and the Cross: Who Carried It?" (14 December 2026), "Pilate Was Surprised: Mark 15:44 and the Death of Jesus" (16 December) and "Crucifixion Date: Passover or the Eve of Passover?" (18 December), each with a featured and a second photograph and seven FAQ questions.
