@@ -9,7 +9,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ## [3.0.284]
 
 ### Added
-- Ten FAQ blocks in  (longest own articles without one): , , , , , , , ,  and . Each has 7 or 8 questions, one internal link at most per answer, every Bible link checked. Site Setup 169.
+- Ten FAQ blocks in `inc/data/faq-new.json` (longest own articles without one): `work-of-multiple-hands`, `state-of-flux`, `quran-abraham-and-the-idols`, `christian-multi-problem`, `nabeel-qureshi`, `luke-as-a-historian`, `psychological-impact-of-the-fatrah`, `response-claims-eloquence-quran`, `is-the-comforter-the-holy-spirit` and `can-god-die`. Each has 7 or 8 questions, one internal link at most per answer, every Bible link checked. Site Setup 169.
 
 ## [3.0.283]
 
