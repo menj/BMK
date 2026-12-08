@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.279
+Stable tag: 3.0.280
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.280 =
+FAQ sections for ten more articles. Site Setup version 165.
 
 = 3.0.279 =
 FAQ sections for Is Jesus God?, Taqiyya and Abrogation. Site Setup version 164.
@@ -1009,6 +1012,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.280 =
+* Added: FAQ blocks (6 to 8 Socratic questions) for ten longer articles: the New Testament canon, the prophets in the Bible, the life of Muhammad, the Trinity, Atatürk, taqiyya (Whaling), Before You Convert, the Jeffery refutation, Zionism and Khaybar. Site Setup 165.
 
 = 3.0.279 =
 * Added: a new Site Setup step, `faq_new`, adds a Rank Math FAQ block (6 to 8 Socratic questions, `inc/data/faq-new.json`) to own articles that have none; first three: Is Jesus God?, Taqiyya, Abrogation. Site Setup 164.
