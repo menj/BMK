@@ -1030,7 +1030,7 @@ See docs/changelog.md for the full version history.
 
 = 3.0.285 =
 * Fixed: an article with no featured image shows the photograph listed for it in featured-images.json (from uploads, or the theme’s media folder) instead of the logo panel.
-* Changed: “On the Nature of Islamic Da’wah: Free of Coercion, Rational, Ecumenical” and “Da’wah in Dialogue: al-Faruqi, Cragg and Khurshid Ahmad” (was “Appendix: …”).
+* Changed: “On the Nature of Islamic Da’wah: Invitation Without Compulsion” and “The 1976 Da’wah Consultation: Questions Put to al-Faruqi” (was “Appendix: …”).
 * Changed: the Nabeel Qureshi FAQ has eight questions, including his death and the funds raised.
 
 = 3.0.284 =

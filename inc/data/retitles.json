@@ -1724,15 +1724,17 @@
  "dawah-dialogue": {
   "from": [
    "Appendix: Dialogue on the Nature of Islamic Da’wah",
-   "Appendix: Dialogue on the Nature of Islamic Da'wah"
+   "Appendix: Dialogue on the Nature of Islamic Da'wah",
+   "Da’wah in Dialogue: al-Faruqi, Cragg and Khurshid Ahmad"
   ],
-  "to": "Da’wah in Dialogue: al-Faruqi, Cragg and Khurshid Ahmad"
+  "to": "The 1976 Da’wah Consultation: Questions Put to al-Faruqi"
  },
  "nature-of-islamic-dawah": {
   "from": [
    "On the Nature of Islamic Da’wah",
-   "On the Nature of Islamic Da'wah"
+   "On the Nature of Islamic Da'wah",
+   "On the Nature of Islamic Da’wah: Free of Coercion, Rational, Ecumenical"
   ],
-  "to": "On the Nature of Islamic Da’wah: Free of Coercion, Rational, Ecumenical"
+  "to": "On the Nature of Islamic Da’wah: Invitation Without Compulsion"
  }
 }
