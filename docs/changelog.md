@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.287]
+
+### Added
+- FAQ blocks (Rank Math FAQ, six to eight Socratic questions each) for ten articles in `inc/data/faq-new.json`: Paul and idol meat, the Furqān debate, Mary in the Trinity, “Eli, Eli, lama sabachthani”, Haman in the Qur’an, Abraham and the fatherhood of God, Deuteronomy 22:28–29, the creed of Islam, the preserved text of the Qur’an and the reply to Freethought Mecca on Qur’an 4:82. Site Setup 171 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## [3.0.286]
 
 ### Added

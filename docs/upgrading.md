@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.287
+
+Site Setup 171 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## 3.0.286
 
 No Site Setup change. Clear the page cache so reading times show again after any change to the speed.
