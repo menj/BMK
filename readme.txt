@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.291
+Stable tag: 3.0.292
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.292 =
+Ibn Kathir’s commentary on Qur’an 9:4–6 added to the article on Surat al-Tawba. Site Setup version 176.
 
 = 3.0.291 =
 Corrections, sources and a FAQ section for the guest article on Surat al-Tawba, approved by the owner. Site Setup version 175.
@@ -1045,6 +1048,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.292 =
+* Changed: the article on Surat al-Tawba cites Ibn Kathir on 9:4–6, each reference linked to its page.
 
 = 3.0.291 =
 * Changed: the article on Surat al-Tawba is corrected (spelling, grammar, the verse numbers 9:128 and 9:129, the source for the Mu’ta numbers, two internal links) and gains a FAQ section.
