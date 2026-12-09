@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.289
+Stable tag: 3.0.290
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.290 =
+FAQ sections for ten more articles on the Fatrah, the epilepsy charge, Egypt or Nazareth, the two creation accounts, divorce and reconciliation, Pope Benedict XVI, Rimmon, the booklet Al Siratul Mustaqiim, the divinity of Jesus and the New Testament canon. Site Setup version 174.
 
 = 3.0.289 =
 FAQ sections for ten more articles on the versions of the Qur’an, forgiveness of all sins, original sin, Muhammad and slavery, Muhammad in the Bible, lies about Muhammad, Jerusalem, the word missionary, al Faruqi’s Christian Ethics and the Pew projections. Site Setup version 173.
@@ -1039,6 +1042,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.290 =
+* Added: FAQ sections (six to eight questions each) for ten more articles.
 
 = 3.0.289 =
 * Added: FAQ sections (six to eight questions each) for ten more articles.

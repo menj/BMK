@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.290]
+
+### Added
+- FAQ blocks for ten more articles in `inc/data/faq-new.json`: the Fatrah, the epilepsy charge, Egypt or Nazareth, the two creation accounts, divorce and reconciliation, Pope Benedict XVI, Rimmon, *Al Siratul Mustaqiim*, the divinity of Jesus and the New Testament canon. Site Setup 174 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## [3.0.289]
 
 ### Added
