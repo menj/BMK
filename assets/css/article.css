@@ -463,3 +463,23 @@ a.bismika-fact:hover .bismika-fact__arrow { transform: translateY(2px); }
 :root[data-theme="dark"] .bm-verdict__value { color: #f1e6cc; }
 :root[data-theme="dark"] .bm-verdict--falsehood .bm-verdict__value { color: #f2b3b3; }
 @media print { .bm-verdict__label { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* 3.0.296: tables and timeline diagrams in articles. Colours come from the text colour, so both themes read. */
+.wp-block-post-content .wp-block-table { margin: 28px 0; overflow-x: auto; }
+.wp-block-post-content .wp-block-table table { width: 100%; border-collapse: collapse; font-size: .92em; line-height: 1.45; text-align: left; }
+.wp-block-post-content .wp-block-table th,
+.wp-block-post-content .wp-block-table td { padding: 10px 12px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); vertical-align: top; }
+.wp-block-post-content .wp-block-table thead th { background: color-mix(in srgb, currentColor 8%, transparent); font-family: var(--bm-sans, sans-serif); font-size: .82em; letter-spacing: .02em; text-transform: uppercase; }
+.wp-block-post-content .wp-block-table tbody tr:nth-child(even) td { background: color-mix(in srgb, currentColor 4%, transparent); }
+.wp-block-post-content .wp-block-table figcaption,
+.bm-diagram figcaption { margin-top: 8px; font-size: .85em; opacity: .8; text-align: center; }
+.bm-diagram { margin: 28px 0; }
+.bm-diagram__scroll { overflow-x: auto; }
+.bm-diagram svg { display: block; margin: 0 auto; max-width: none; height: auto; font-family: var(--bm-sans, sans-serif); fill: currentColor; }
+.bm-diagram .bm-d-axis { stroke: currentColor; stroke-opacity: .35; stroke-width: 2; }
+.bm-diagram .bm-d-dot { fill: var(--bm-accent, #4267b2); stroke: none; }
+.bm-diagram .bm-d-top { font-size: 13px; font-weight: 700; fill: var(--bm-accent, #4267b2); }
+.bm-diagram .bm-d-title { font-size: 13px; font-weight: 700; }
+.bm-diagram .bm-d-line { font-size: 12px; opacity: .85; }
+.bm-diagram .bm-d-tag { font-size: 11px; opacity: .6; font-style: italic; }
+@media (max-width: 700px) { .wp-block-post-content .wp-block-table table { font-size: .85em; } .wp-block-post-content .wp-block-table th, .wp-block-post-content .wp-block-table td { padding: 8px; } }

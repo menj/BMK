@@ -21,6 +21,34 @@ function bismika_god_ligatures() {
 	return array( "\u{FDFE}", "\u{FDFF}", "\u{FDFB}", "\u{FD4E}" );
 }
 
+
+/**
+ * 3.0.296: the ligature that fits the sentence (owner's ruling, 2026-12-09).
+ * ﷾ answers a denial of any lack or likeness (a son, a partner, hunger,
+ * regret); ﷿ fits might, judgement and decree; ﷻ fits majesty, oneness and
+ * transcendence; ﵎ fits creation, blessing, mercy, revelation and provision.
+ * Returns '' when the sentence names none of these.
+ */
+function bismika_god_ligature_for( $sentence ) {
+	$lig   = bismika_god_ligatures();
+	$cues  = array(
+		0 => '/\b(son|sons|begot|begotten|offspring|partners?|trinity|incarnat\w*|associat\w*|likeness|equals?|hunger\w*|eat|eats|ate|tired|weary|weariness|repent\w*|regret\w*|ignoran\w*|dies|died|death|sleeps?|needs?)\b/i',
+		1 => '/\b(might|mighty|power|powerful|punish\w*|wrath|judg\w+|decree\w*|ordain\w*|vengeance|justice|dominion|sovereign\w*|overcame|overcome|command\w*)\b/i',
+		2 => '/\b(one|oneness|unique|unlike|greatness|majesty|majestic|transcend\w*|exalted|throne|self-sufficient|eternal|absolute|glory|singular|worship\w*)\b/i',
+		3 => '/\b(creat\w+|bless\w*|mercy|merciful|forgiv\w+|provid\w+|sent down|reveal\w*|guid\w+|favou?r\w*|bount\w+|sustain\w*|signs?)\b/i',
+	);
+	$best  = -1;
+	$score = 0;
+	foreach ( $cues as $k => $re ) {
+		$n = (int) preg_match_all( $re, $sentence );
+		if ( $n > $score ) {
+			$score = $n;
+			$best  = $k;
+		}
+	}
+	return $best >= 0 ? $lig[ $best ] : '';
+}
+
 /**
  * Marks one run of text. $st carries the quote depth, whether the sentence has
  * its mark, whether the text is in a skipped element, and the turn.
@@ -78,8 +106,27 @@ function bismika_god_honorifics_text( $text, &$st ) {
 		if ( preg_match( "/(ʿ|'|‘)?Abd\\s?$|[Ii]n ?sha['’]?\\s?$|[Mm]a ?sha['’]?\\s?$/u", $before ) ) {
 			continue;
 		}
-		$out       .= ' ' . $lig[ $st['turn'] % 4 ];
-		$st['turn']++;
+		/* The sentence round this "Allah", to choose the ligature by its sense. */
+		$s = $i;
+		while ( $s > 0 && ! preg_match( '/^[.!?]$/', $parts[ $s - 1 ] ) ) {
+			$s--;
+		}
+		$e = $i;
+		while ( $e < $n - 1 && ! preg_match( '/^[.!?]$/', $parts[ $e + 1 ] ) ) {
+			$e++;
+		}
+		$fit = bismika_god_ligature_for( wp_strip_all_tags( implode( '', array_slice( $parts, $s, $e - $s + 1 ) ) ) );
+		if ( ! empty( $st['faq'] ) ) {
+			/* FAQ: sparing. One mark to an answer, and only where the sense calls for it. */
+			if ( '' === $fit || ! empty( $st['used'] ) ) {
+				continue;
+			}
+			$st['used'] = true;
+		} elseif ( '' === $fit ) {
+			$fit = $lig[ $st['turn'] % 4 ];
+			$st['turn']++;
+		}
+		$out       .= ' ' . $fit;
 		$st['done'] = true;
 	}
 	$st['prev'] = mb_substr( ( isset( $st['prev'] ) ? $st['prev'] : '' ) . $out, -60 );
@@ -126,6 +173,7 @@ function bismika_god_honorifics_html( $html, &$st ) {
 				$st['sq']   = false;
 				$st['prev'] = '';
 				$st['done'] = false;
+				$st['used'] = false;
 			}
 			$out .= $part;
 			continue;
@@ -149,17 +197,18 @@ function bismika_god_honorifics_content( $content ) {
 	$attrs = json_decode( $m[2][0], true );
 	$block = $m[0][0];
 	if ( is_array( $attrs ) && ! empty( $attrs['questions'] ) && function_exists( 'serialize_block_attributes' ) ) {
-		$a = array_merge( $st, array( 'turn' => $turn, 'q' => 0, 'done' => false, 'skip' => 0 ) );
+		$a = array_merge( $st, array( 'turn' => $turn, 'q' => 0, 'done' => false, 'skip' => 0, 'faq' => true, 'used' => false ) );
 		foreach ( $attrs['questions'] as &$q ) {
 			/* The question is a heading, left as it is; the answer is marked. */
 			if ( isset( $q['content'] ) && is_string( $q['content'] ) ) {
 				$a['q']       = 0;
 				$a['done']    = false;
+				$a['used']    = false;
 				$q['content'] = bismika_reference_links( bismika_god_honorifics_html( $q['content'], $a ) );
 			}
 		}
 		unset( $q );
-		$h    = array_merge( $st, array( 'turn' => $turn, 'q' => 0, 'done' => false, 'skip' => 0 ) );
+		$h    = array_merge( $st, array( 'turn' => $turn, 'q' => 0, 'done' => false, 'skip' => 0, 'faq' => true, 'used' => false ) );
 		$html = bismika_god_honorifics_html( $m[4][0], $h );
 		$block = $m[1][0] . serialize_block_attributes( $attrs ) . $m[3][0] . $html . $m[5][0];
 		$st['turn'] = $h['turn'];

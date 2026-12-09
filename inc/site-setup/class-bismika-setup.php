@@ -3366,7 +3366,7 @@ class Bismika_Setup {
 		if ( ! is_array( $data ) ) {
 			return;
 		}
-		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ), array_keys( (array) ( $data['replace'] ?? array() ) ) ) );
+		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ), array_keys( (array) ( $data['replace'] ?? array() ) ), array_keys( (array) ( $data['tables'] ?? array() ) ) ) );
 		$done  = array();
 		foreach ( $slugs as $slug ) {
 			self::sub( count( $slugs ) );
@@ -3497,6 +3497,70 @@ class Bismika_Setup {
 					}
 				}
 			}
+			}
+
+			/*
+			 * 3.0.296: tables and diagrams where a list or a run of figures reads
+			 * better as one (owner's request, 2026-12-09). Each entry has a marker
+			 * (placed once), a heading, and a mode: "replace_list" swaps the first
+			 * list after the heading (or after the paragraph in "after") for the
+			 * new HTML, "section_end" places it at the end of the section. In
+			 * "replace_list", [[n0]], [[n1]]... stand for the note marks of the
+			 * list's items, kept in place.
+			 */
+			foreach ( (array) ( $data['tables'][ $slug ] ?? array() ) as $tb ) {
+				if ( ! is_array( $tb ) || empty( $tb['marker'] ) || empty( $tb['heading'] ) || empty( $tb['html'] ) || false !== strpos( $content, (string) $tb['marker'] ) ) {
+					continue;
+				}
+				$norm = static function ( $s ) {
+					return str_replace( array( '’', '‘', '&#8217;', '&#039;' ), "'", html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' ) );
+				};
+				if ( ! preg_match_all( '~<!-- wp:heading[^>]*-->\s*<h[1-6][^>]*>(.*?)</h[1-6]>\s*<!-- /wp:heading -->~s', $content, $hm, PREG_OFFSET_CAPTURE | PREG_SET_ORDER ) ) {
+					continue;
+				}
+				$from = -1;
+				$hend = 0;
+				$next = strlen( $content );
+				foreach ( $hm as $k => $h ) {
+					if ( false !== strpos( $norm( $h[1][0] ), $norm( $tb['heading'] ) ) ) {
+						$from = $h[0][1];
+						$hend = $h[0][1] + strlen( $h[0][0] );
+						$next = isset( $hm[ $k + 1 ] ) ? $hm[ $k + 1 ][0][1] : strlen( $content );
+						break;
+					}
+				}
+				if ( $from < 0 ) {
+					continue;
+				}
+				if ( 'section_end' === ( $tb['mode'] ?? '' ) ) {
+					$content   = rtrim( substr( $content, 0, $next ) ) . "\n\n" . $tb['html'] . "\n\n" . substr( $content, $next );
+					$changed[] = 'table';
+					continue;
+				}
+				$scan = $hend;
+				if ( ! empty( $tb['after'] ) ) {
+					$ap = strpos( $content, (string) $tb['after'], $hend );
+					if ( false === $ap || $ap > $next ) {
+						continue;
+					}
+					$scan = $ap;
+				}
+				if ( ! preg_match( '~<!-- wp:list(?: \{[^}]*\})? -->.*?<!-- /wp:list -->~s', $content, $lm, PREG_OFFSET_CAPTURE, $scan ) || $lm[0][1] > $next ) {
+					continue;
+				}
+				$marks = array();
+				if ( preg_match_all( '~<!-- wp:list-item -->(.*?)<!-- /wp:list-item -->~s', $lm[0][0], $items ) ) {
+					foreach ( $items[1] as $ix => $item ) {
+						$marks[ $ix ] = preg_match_all( '~<sup data-fn="[^"]+" class="fn">.*?</sup>~s', $item, $sm ) ? implode( '', $sm[0] ) : '';
+					}
+				}
+				$html = (string) $tb['html'];
+				foreach ( $marks as $ix => $m ) {
+					$html = str_replace( '[[n' . $ix . ']]', $m, $html );
+				}
+				$html      = preg_replace( '~\[\[n\d+\]\]~', '', $html );
+				$content   = substr( $content, 0, $lm[0][1] ) . $html . substr( $content, $lm[0][1] + strlen( $lm[0][0] ) );
+				$changed[] = 'table';
 			}
 
 			if ( null !== $notes ) {

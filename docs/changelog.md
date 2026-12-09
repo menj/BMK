@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.296]
+
+### Added
+- Tables and timeline diagrams in the article on the young marriage of ʿĀʾishah: the global precedents (table and timeline), the documented Christian marriages, the minimum marriage ages in Christian law from Rome to 1929, the safeguards of Islamic law, her life (timeline), the Prophet's ﷺ marriages and the three categories of child-protection practice. The `article_fixes` step has a new `tables` key (`inc/data/article-fixes.json`): an entry has a marker, a heading and a mode (`replace_list` or `section_end`), and keeps the note marks of the list it replaces. Styles are in `assets/css/article.css`. Site Setup 180 runs `article_fixes`, `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
+### Changed
+- The honorifics for God are chosen by the sense of the sentence (﷾ where a lack or likeness is denied, ﷿ for might and judgement, ﷻ for majesty and oneness, ﵎ for creation, mercy and revelation), and an FAQ answer takes one at most, only where the sense calls for it (owner's ruling, 2026-12-09). Where no sense is found in an article's prose, the four follow in turn as before.
+
 ## [3.0.295]
 
 ### Added
