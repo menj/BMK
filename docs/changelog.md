@@ -6,6 +6,41 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.290]
+
+### Added
+- FAQ blocks for ten more articles in `inc/data/faq-new.json`: the Fatrah, the epilepsy charge, Egypt or Nazareth, the two creation accounts, divorce and reconciliation, Pope Benedict XVI, Rimmon, *Al Siratul Mustaqiim*, the divinity of Jesus and the New Testament canon. Site Setup 174 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
+## [3.0.289]
+
+### Added
+- FAQ blocks for ten more articles in `inc/data/faq-new.json`: the versions of the Qur’an, forgiveness of all sins, original sin, Muhammad and slavery, Muhammad in the Bible, lies about Muhammad, Jerusalem and the Haram al-Sharif, the word missionary, al Faruqi’s *Christian Ethics*, and the Pew projections. Site Setup 173 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
+## [3.0.288]
+
+### Added
+- FAQ blocks for ten more articles in `inc/data/faq-new.json`: the captive woman of Deuteronomy 21:10–14, the Prophet before revelation, the cross and ancient paganism, intercession in the hadith, Talut and Saul, Mariyah al-Qibtiyyah, the war verses, alleged contradictions, did Muhammad kill, and Allah and Yahweh. Site Setup 172 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
+## [3.0.287]
+
+### Added
+- FAQ blocks (Rank Math FAQ, six to eight Socratic questions each) for ten articles in `inc/data/faq-new.json`: Paul and idol meat, the Furqān debate, Mary in the Trinity, “Eli, Eli, lama sabachthani”, Haman in the Qur’an, Abraham and the fatherhood of God, Deuteronomy 22:28–29, the creed of Islam, the preserved text of the Qur’an and the reply to Freethought Mecca on Qur’an 4:82. Site Setup 171 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
+## [3.0.286]
+
+### Added
+- Reading time (`bismika_reading_time` in `inc/helpers.php`): `bismika_rt_wpm` (100 to 500, default 230, so existing figures stand) and `bismika_rt_images` (12 seconds for the first image, 11 for the second, down to 3 from the tenth), Theme Options, Articles, Reading; shortcode `[bismika_reading_time post_id="" before="" after=""]`.
+- Search base: `bismika_search_base` (Theme Options, Advanced, Features, default `search`) sets `$wp_rewrite->search_base`; the permalinks are flushed once when it changes (`inc/reader.php`). The `?s=` redirect uses it.
+
+## [3.0.285]
+
+### Fixed
+- `bismika_data_image()` in `inc/blocks.php`: a post with no featured image shows the photograph listed for it (by slug, old slug or `slugs.json` name) in `inc/data/featured-images.json`, taken from uploads or from the theme's `media/` folder, before the logo panel is used. Cards no longer show the logo while Site Setup `photos` is still to run.
+
+### Changed
+- `nature-of-islamic-dawah` is retitled "On the Nature of Islamic Da’wah: Invitation Without Compulsion" and `dawah-dialogue` "The 1976 Da’wah Consultation: Questions Put to al-Faruqi" (was "Appendix: Dialogue on the Nature of Islamic Da’wah"), so both cards carry a subtitle (`retitles.json`).
+- The `nabeel-qureshi` FAQ has eight questions and covers his death and the money raised after it. Site Setup 170 runs `retitles` and `photos`.
+
 ## [3.0.284]
 
 ### Added

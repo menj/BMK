@@ -125,10 +125,22 @@ function bismika_primary_category( $post_id ) {
 	return $terms[0];
 }
 
-/** Whole minutes to read a post at 230 words a minute, at least 1. */
+/**
+ * Whole minutes to read a post, at least 1. The speed is Theme Options, Articles,
+ * Reading (230 words a minute by default); with "Add time for images" each image
+ * adds 12 seconds for the first, 11 for the second, down to 3 from the tenth (3.0.285).
+ */
 function bismika_reading_minutes( $post_id ) {
-	$words = str_word_count( wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $post_id ) ) ) );
-	return max( 1, (int) round( $words / 230 ) );
+	$raw   = (string) get_post_field( 'post_content', $post_id );
+	$wpm   = max( 100, min( 500, (int) bismika_opt( 'bismika_rt_wpm' ) ) );
+	$words = str_word_count( wp_strip_all_tags( strip_shortcodes( $raw ) ) );
+	if ( bismika_opt( 'bismika_rt_images' ) ) {
+		$images = (int) max( substr_count( strtolower( $raw ), '<img ' ), 0 );
+		for ( $i = 1; $i <= $images; $i++ ) {
+			$words += ( $i >= 10 ? 3 : 13 - $i ) * $wpm / 60;
+		}
+	}
+	return max( 1, (int) round( $words / $wpm ) );
 }
 
 /**

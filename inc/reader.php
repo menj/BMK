@@ -45,7 +45,8 @@ add_action( 'template_redirect', static function () {
 	if ( '' === $term || false !== strpos( $term, '/' ) || ! get_option( 'permalink_structure' ) ) {
 		return;
 	}
-	wp_safe_redirect( home_url( user_trailingslashit( 'search/' . rawurlencode( $term ) ) ), 301 );
+	global $wp_rewrite;
+	wp_safe_redirect( home_url( user_trailingslashit( $wp_rewrite->search_base . '/' . rawurlencode( $term ) ) ), 301 );
 	exit;
 }, 1 );
 
@@ -116,4 +117,30 @@ add_shortcode( 'bismika_contributors', static function () {
 		$out .= '</ul></details>';
 	}
 	return $out . '</div>';
+} );
+
+/* 6. The search address word (Theme Options, Advanced); the permalinks refresh once when it changes */
+function bismika_search_base() {
+	$base = sanitize_key( (string) bismika_opt( 'bismika_search_base' ) );
+	return '' === $base ? 'search' : $base;
+}
+add_action( 'init', static function () {
+	global $wp_rewrite;
+	$wp_rewrite->search_base = bismika_search_base();
+}, 1 );
+add_action( 'init', static function () {
+	if ( get_option( 'bismika_search_base_applied', 'search' ) !== bismika_search_base() ) {
+		update_option( 'bismika_search_base_applied', bismika_search_base(), false );
+		flush_rewrite_rules( false );
+	}
+}, 99 );
+
+/* 7. [bismika_reading_time]: the reading time of the current article (or post_id), for any page or block */
+add_shortcode( 'bismika_reading_time', static function ( $atts ) {
+	$a  = shortcode_atts( array( 'post_id' => 0, 'before' => '', 'after' => __( 'min read', 'bismika' ) ), $atts, 'bismika_reading_time' );
+	$id = (int) $a['post_id'] ? (int) $a['post_id'] : (int) get_the_ID();
+	if ( ! $id ) {
+		return '';
+	}
+	return '<span class="bismika-reading-time">' . esc_html( trim( $a['before'] . ' ' . bismika_reading_minutes( $id ) . ' ' . $a['after'] ) ) . '</span>';
 } );

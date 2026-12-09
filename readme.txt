@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.284
+Stable tag: 3.0.290
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,24 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.290 =
+FAQ sections for ten more articles on the Fatrah, the epilepsy charge, Egypt or Nazareth, the two creation accounts, divorce and reconciliation, Pope Benedict XVI, Rimmon, the booklet Al Siratul Mustaqiim, the divinity of Jesus and the New Testament canon. Site Setup version 174.
+
+= 3.0.289 =
+FAQ sections for ten more articles on the versions of the Qur’an, forgiveness of all sins, original sin, Muhammad and slavery, Muhammad in the Bible, lies about Muhammad, Jerusalem, the word missionary, al Faruqi’s Christian Ethics and the Pew projections. Site Setup version 173.
+
+= 3.0.288 =
+FAQ sections for ten more articles on the captive woman of Deuteronomy 21, the Prophet before revelation, the cross, intercession in the hadith, Talut, Mariyah, the war verses, alleged contradictions, killing, and Allah and Yahweh. Site Setup version 172.
+
+= 3.0.287 =
+FAQ sections for ten more articles on the Qur’an, Paul, Mary, Haman, Abraham and Deuteronomy. Site Setup version 171.
+
+= 3.0.286 =
+Reading speed and image time for the reading time, a [bismika_reading_time] shortcode, and a setting for the search address word. No Site Setup change (version 170).
+
+= 3.0.285 =
+Cards and article headers show the listed photograph when Site Setup has not yet attached it; the two al-Faruqi da’wah articles are retitled with subtitles; the Nabeel Qureshi FAQ covers his death and the money raised. Site Setup version 170.
 
 = 3.0.284 =
 FAQ sections for ten more articles. Site Setup version 169.
@@ -1024,6 +1042,26 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.290 =
+* Added: FAQ sections (six to eight questions each) for ten more articles.
+
+= 3.0.289 =
+* Added: FAQ sections (six to eight questions each) for ten more articles.
+
+= 3.0.288 =
+* Added: FAQ sections (six to eight questions each) for ten more articles; the Haman FAQ cites the Encyclopaedia of the Qur’an.
+
+= 3.0.287 =
+* Added: FAQ sections (eight or seven questions each) for Paul and idol meat, the Furqān debate, Mary in the Trinity, “Eli, Eli, lama sabachthani”, Haman in the Qur’an, Abraham and the fatherhood of God, Deuteronomy 22:28–29, the creed of Islam, the preserved text of the Qur’an, and the Freethought Mecca reply to Qur’an 4:82.
+
+= 3.0.286 =
+* Added: Theme Options, Articles, Reading: reading speed (words a minute) and optional time for images; shortcode [bismika_reading_time]; Theme Options, Advanced: the word in search addresses (default search), with the permalinks refreshed on change.
+
+= 3.0.285 =
+* Fixed: an article with no featured image shows the photograph listed for it in featured-images.json (from uploads, or the theme’s media folder) instead of the logo panel.
+* Changed: “On the Nature of Islamic Da’wah: Invitation Without Compulsion” and “The 1976 Da’wah Consultation: Questions Put to al-Faruqi” (was “Appendix: …”).
+* Changed: the Nabeel Qureshi FAQ has eight questions, including his death and the funds raised.
 
 = 3.0.284 =
 * Added: FAQ blocks (7 to 8 Socratic questions) for ten more articles: multiple hands of the Qur’an, the state of flux of early Christianity, Abraham and the idols, the Christian multi-problem, Nabeel Qureshi, Luke as a historian, the Fatrah, the eloquence of the Qur’an, the Comforter and Can God Die.
