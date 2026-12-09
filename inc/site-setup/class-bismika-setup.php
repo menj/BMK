@@ -2726,13 +2726,14 @@ class Bismika_Setup {
 	 * from inc/data/faq-new.json ({ slug: [ [question, answer], … ] }, 6 to 8
 	 * questions). The block goes after the text under a "Frequently asked
 	 * questions" heading; an article that already has a block is left as it
-	 * is. Guest articles are never touched. Journaled.
+	 * is. Guest articles are never touched, except those the owner has approved by name (3.0.291). Journaled.
 	 */
 	private static function faq_new() {
 		global $wpdb;
 		$file = BISMIKA_DIR . '/inc/data/faq-new.json';
 		$data = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$own  = array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' );
+		$approved = array( 'insights-into-sura-at-tauba' ); // Guest article the owner approved for a FAQ, 2026-12-09.
 		$done = 0;
 		foreach ( $data as $slug => $faq ) {
 			$post = bismika_post_by_slug( (string) $slug, array( 'post' ) );
@@ -2741,7 +2742,7 @@ class Bismika_Setup {
 				continue;
 			}
 			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $post->ID, BISMIKA_AUTHOR_META, true ) ) ) ) );
-			if ( $names && array_diff( $names, $own ) ) {
+			if ( $names && array_diff( $names, $own ) && ! in_array( (string) $slug, $approved, true ) ) {
 				continue;
 			}
 			$c = (string) get_post_field( 'post_content', $post->ID, 'raw' );

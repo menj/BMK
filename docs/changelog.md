@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.291]
+
+### Changed
+- *Insights Into Surat al-Tawba*, a guest article, is corrected as the owner approved: spelling and grammar, the verse numbers 9:128 and 9:129, the source for the Mu’ta numbers, two internal links and the title. `faq_new` takes an approved list of guest articles, and the article gains a FAQ block. Site Setup 175 runs `article_fixes`, `retitles`, `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## [3.0.290]
 
 ### Added
