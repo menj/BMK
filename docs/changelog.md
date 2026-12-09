@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.294]
+
+### Added
+- FAQ blocks for ten more articles in `inc/data/faq-new.json`: the Pauline influence on the Gospels, Elohim in the Hebrew Qur’an, the Testimonium Flavianum, women and dogs, Ishmael as the father of Muhammad ﷺ, the Buddhist indictment, witnesses and rape, the eunuchs of Matthew 19:12, the Qur’anic oath and Bible difficulties. Site Setup 178 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## [3.0.293]
 
 ### Added
