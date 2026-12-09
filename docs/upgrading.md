@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.297
+
+Site Setup 181 runs `article_fixes` and `salutations`.
+
 ## 3.0.296
 
 Site Setup 180 runs `article_fixes`, `faq_new`, `faq_last`, `salutations` and `god_honorifics`.

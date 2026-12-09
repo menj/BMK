@@ -3515,7 +3515,7 @@ class Bismika_Setup {
 				$norm = static function ( $s ) {
 					return str_replace( array( '’', '‘', '&#8217;', '&#039;' ), "'", html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' ) );
 				};
-				if ( ! preg_match_all( '~<!-- wp:heading[^>]*-->\s*<h[1-6][^>]*>(.*?)</h[1-6]>\s*<!-- /wp:heading -->~s', $content, $hm, PREG_OFFSET_CAPTURE | PREG_SET_ORDER ) ) {
+				if ( ! preg_match_all( '~(?:<!-- wp:heading[^>]*-->\s*)?<h[1-6][^>]*>(.*?)</h[1-6]>(?:\s*<!-- /wp:heading -->)?~s', $content, $hm, PREG_OFFSET_CAPTURE | PREG_SET_ORDER ) ) {
 					continue;
 				}
 				$from = -1;
@@ -3578,7 +3578,7 @@ class Bismika_Setup {
 				$norm = static function ( $s ) {
 					return str_replace( array( '’', '‘', '&#8217;', '&#039;' ), "'", html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' ) );
 				};
-				$hre = '~<!-- wp:heading(?: (\{.*?\}))? -->\s*<h([1-6])[^>]*>(.*?)</h[1-6]>\s*<!-- /wp:heading -->~s';
+				$hre = '~(?:<!-- wp:heading(?: (\{.*?\}))? -->\s*)?<h([1-6])[^>]*>(.*?)</h[1-6]>(?:\s*<!-- /wp:heading -->)?~s';
 				if ( ! preg_match_all( $hre, $content, $hm, PREG_OFFSET_CAPTURE | PREG_SET_ORDER ) ) {
 					continue;
 				}
@@ -3614,7 +3614,7 @@ class Bismika_Setup {
 							$lv       = $sc['lv'] + $delta;
 							$sc['lv'] = $lv;
 							$sc['text'] = preg_replace_callback(
-								'~^<!-- wp:heading(?: (\{.*?\}))? -->(\s*)<h[1-6]([^>]*)>(.*?)</h[1-6]>~s',
+								'~^(?:<!-- wp:heading(?: (\{.*?\}))? -->)?(\s*)<h[1-6]([^>]*)>(.*?)</h[1-6]>~s',
 								static function ( $m ) use ( $lv ) {
 									$at = '' !== $m[1] ? json_decode( $m[1], true ) : array();
 									$at = is_array( $at ) ? $at : array();
@@ -3622,7 +3622,7 @@ class Bismika_Setup {
 									if ( 2 !== $lv ) {
 										$at = array_merge( array( 'level' => $lv ), $at );
 									}
-									return '<!-- wp:heading' . ( $at ? ' ' . wp_json_encode( $at, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : '' ) . ' -->' . $m[2] . '<h' . $lv . $m[3] . '>' . $m[4] . '</h' . $lv . '>';
+									return ( false !== strpos( $m[0], '<!-- wp:heading' ) ? '<!-- wp:heading' . ( $at ? ' ' . wp_json_encode( $at, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : '' ) . ' -->' : '' ) . $m[2] . '<h' . $lv . $m[3] . '>' . $m[4] . '</h' . $lv . '>';
 								},
 								$sc['text'],
 								1
@@ -3643,9 +3643,13 @@ class Bismika_Setup {
 					}
 					$cut = strpos( $chunks[ $a ]['text'], '<!-- /wp:heading -->' );
 					if ( false === $cut ) {
-						continue;
+						$cut = preg_match( '~</h[1-6]>~', $chunks[ $a ]['text'], $em, PREG_OFFSET_CAPTURE ) ? $em[0][1] + strlen( $em[0][0] ) : false;
+						if ( false === $cut ) {
+							continue;
+						}
+					} else {
+						$cut += strlen( '<!-- /wp:heading -->' );
 					}
-					$cut += strlen( '<!-- /wp:heading -->' );
 					$chunks[ $a ]['text'] = substr( $chunks[ $a ]['text'], 0, $cut ) . "\n\n" . $br['html'] . "\n" . ltrim( substr( $chunks[ $a ]['text'], $cut ), "\n" ) ;
 				}
 				$new = '';

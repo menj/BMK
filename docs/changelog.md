@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.297]
+
+### Changed
+- Review of the own articles of 1,200 words or more with four or more headings, for one argument from premise through evidence to verdict. Almost all already follow it. Changed: the historical development of the Trinity now sets the pagan parallels before the Islamic view, so the view of Islam leads into the conclusion; the heading "What it gets right" in the list answered for converts becomes "What the list reports", and "The Qur'an confirms them all" in the article on the prophets in the Bible becomes "The Qur'an honours them all", since neither heading may grant the critic's frame. `article_fixes` `order` and `tables` now also find headings written without block comments. Site Setup 181 runs `article_fixes` and `salutations`.
+
 ## [3.0.296]
 
 ### Added
