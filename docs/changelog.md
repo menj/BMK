@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.292]
+
+### Changed
+- *Insights Into Surat al-Tawba* cites Ibn Kathir’s *Tafsir* on 9:4–5 (the sacred months are the four months of respite; the exception for treaties kept) and 9:6 (security for the one who asks for protection), each linked to its page. Site Setup 176 runs `article_fixes`, `salutations` and `god_honorifics`.
+
 ## [3.0.291]
 
 ### Changed
