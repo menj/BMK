@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.292
+Stable tag: 3.0.293
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.293 =
+FAQ sections for ten more articles on the hadith of the fly, the phrase salla, Kaʿb ibn al-Ashraf, the Hazor statue, Hubal, musiʿun, Maalik and Molech, the persecution of Muslims, The Muslim Jesus and the inspiration of the Gospels. Site Setup version 177.
 
 = 3.0.292 =
 Ibn Kathir’s commentary on Qur’an 9:4–6 added to the article on Surat al-Tawba. Site Setup version 176.
@@ -1048,6 +1051,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.293 =
+* Added: FAQ sections (six to eight questions each) for ten more articles.
 
 = 3.0.292 =
 * Changed: the article on Surat al-Tawba cites Ibn Kathir on 9:4–6, each reference linked to its page.

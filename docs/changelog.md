@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.293]
+
+### Added
+- FAQ blocks for ten more articles in `inc/data/faq-new.json`: the hadith of the fly, the phrase salla, Kaʿb ibn al-Ashraf, the Hazor statue, Hubal, musiʿun, Maalik and Molech, the persecution of Muslims, *The Muslim Jesus* and the inspiration of the Gospels. Site Setup 177 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## [3.0.292]
 
 ### Changed
