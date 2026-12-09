@@ -3366,7 +3366,7 @@ class Bismika_Setup {
 		if ( ! is_array( $data ) ) {
 			return;
 		}
-		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ), array_keys( (array) ( $data['replace'] ?? array() ) ), array_keys( (array) ( $data['tables'] ?? array() ) ) ) );
+		$slugs = array_unique( array_merge( array_keys( (array) ( $data['abstracts'] ?? array() ) ), array_keys( (array) ( $data['excerpts'] ?? array() ) ), array_keys( (array) ( $data['inserts'] ?? array() ) ), array_keys( (array) ( $data['replace'] ?? array() ) ), array_keys( (array) ( $data['tables'] ?? array() ) ), array_keys( (array) ( $data['order'] ?? array() ) ) ) );
 		$done  = array();
 		foreach ( $slugs as $slug ) {
 			self::sub( count( $slugs ) );
@@ -3561,6 +3561,103 @@ class Bismika_Setup {
 				$html      = preg_replace( '~\[\[n\d+\]\]~', '', $html );
 				$content   = substr( $content, 0, $lm[0][1] ) . $html . substr( $content, $lm[0][1] + strlen( $lm[0][0] ) );
 				$changed[] = 'table';
+			}
+
+			/*
+			 * 3.0.296: sections arranged as one argument (owner's request,
+			 * 2026-12-09). "moves" take a section (a heading and the deeper
+			 * headings under it) to stand before another, at a new level if
+			 * "level" is given; "bridges" place a short paragraph after a
+			 * heading. Placed once, by the marker. The notes are renumbered
+			 * in the order they now appear.
+			 */
+			foreach ( (array) ( $data['order'][ $slug ] ?? array() ) as $od ) {
+				if ( ! is_array( $od ) || empty( $od['marker'] ) || false !== strpos( $content, (string) $od['marker'] ) ) {
+					continue;
+				}
+				$norm = static function ( $s ) {
+					return str_replace( array( '’', '‘', '&#8217;', '&#039;' ), "'", html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' ) );
+				};
+				$hre = '~<!-- wp:heading(?: (\{.*?\}))? -->\s*<h([1-6])[^>]*>(.*?)</h[1-6]>\s*<!-- /wp:heading -->~s';
+				if ( ! preg_match_all( $hre, $content, $hm, PREG_OFFSET_CAPTURE | PREG_SET_ORDER ) ) {
+					continue;
+				}
+				$chunks = array( array( 'lv' => 0, 'name' => '', 'text' => substr( $content, 0, $hm[0][0][1] ) ) );
+				foreach ( $hm as $k => $h ) {
+					$end      = isset( $hm[ $k + 1 ] ) ? $hm[ $k + 1 ][0][1] : strlen( $content );
+					$chunks[] = array( 'lv' => (int) $h[2][0], 'name' => $norm( $h[3][0] ), 'text' => substr( $content, $h[0][1], $end - $h[0][1] ) );
+				}
+				$find = static function ( $name ) use ( &$chunks, $norm ) {
+					foreach ( $chunks as $i => $c ) {
+						if ( $i && $c['name'] === $norm( $name ) ) {
+							return $i;
+						}
+					}
+					return -1;
+				};
+				$ok = true;
+				foreach ( (array) ( $od['moves'] ?? array() ) as $mv ) {
+					$a = $find( $mv['heading'] ?? '' );
+					$b = $find( $mv['before'] ?? '' );
+					if ( $a < 0 || $b < 0 ) {
+						$ok = false;
+						break;
+					}
+					$z = $a + 1;
+					while ( $z < count( $chunks ) && $chunks[ $z ]['lv'] > $chunks[ $a ]['lv'] ) {
+						$z++;
+					}
+					$sub   = array_splice( $chunks, $a, $z - $a );
+					$delta = isset( $mv['level'] ) ? (int) $mv['level'] - $sub[0]['lv'] : 0;
+					if ( $delta ) {
+						foreach ( $sub as &$sc ) {
+							$lv       = $sc['lv'] + $delta;
+							$sc['lv'] = $lv;
+							$sc['text'] = preg_replace_callback(
+								'~^<!-- wp:heading(?: (\{.*?\}))? -->(\s*)<h[1-6]([^>]*)>(.*?)</h[1-6]>~s',
+								static function ( $m ) use ( $lv ) {
+									$at = '' !== $m[1] ? json_decode( $m[1], true ) : array();
+									$at = is_array( $at ) ? $at : array();
+									unset( $at['level'] );
+									if ( 2 !== $lv ) {
+										$at = array_merge( array( 'level' => $lv ), $at );
+									}
+									return '<!-- wp:heading' . ( $at ? ' ' . wp_json_encode( $at, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : '' ) . ' -->' . $m[2] . '<h' . $lv . $m[3] . '>' . $m[4] . '</h' . $lv . '>';
+								},
+								$sc['text'],
+								1
+							);
+						}
+						unset( $sc );
+					}
+					$b = $find( $mv['before'] );
+					array_splice( $chunks, $b, 0, $sub );
+				}
+				if ( ! $ok ) {
+					continue;
+				}
+				foreach ( (array) ( $od['bridges'] ?? array() ) as $br ) {
+					$a = $find( $br['after_heading'] ?? '' );
+					if ( $a < 0 ) {
+						continue;
+					}
+					$cut = strpos( $chunks[ $a ]['text'], '<!-- /wp:heading -->' );
+					if ( false === $cut ) {
+						continue;
+					}
+					$cut += strlen( '<!-- /wp:heading -->' );
+					$chunks[ $a ]['text'] = substr( $chunks[ $a ]['text'], 0, $cut ) . "\n\n" . $br['html'] . "\n" . ltrim( substr( $chunks[ $a ]['text'], $cut ), "\n" ) ;
+				}
+				$new = '';
+				foreach ( $chunks as $c ) {
+					$new .= $c['text'];
+				}
+				$content   = ( false === strpos( $new, (string) $od['marker'] ) ) ? "<!-- " . $od['marker'] . " -->\n" . $new : $new;
+				$changed[] = 'order';
+				if ( null === $notes ) {
+					$notes = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
+					$notes = is_array( $notes ) ? $notes : array();
+				}
 			}
 
 			if ( null !== $notes ) {

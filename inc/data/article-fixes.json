@@ -2795,5 +2795,46 @@
     "html": "<!-- bm:aisha-tbl-categories -->\n<!-- wp:table -->\n<figure class=\"wp-block-table\"><table><thead><tr><th>Category</th><th>Description</th><th>The marriage of ʿĀʾishah</th></tr></thead><tbody><tr><td>Prepubescent children, with immediate sexual contact</td><td>Universally recognised as harmful across cultures and time periods: severe physical injury, psychological trauma, violation of bodily integrity.</td><td>Does not apply</td></tr><tr><td>Prepubescent children, with delayed consummation</td><td>Common in premodern Europe, Asia and the Middle East: legal marriage established kinship alliances, and cohabitation awaited physical maturity.</td><td>Applies: contract at 6, consummation at 9</td></tr><tr><td>Early postpubescent adolescents</td><td>Historically normative across civilisations, governed by community oversight, kinship obligations and cultural expectations of readiness.</td><td>Applies: consummation followed menarche</td></tr></tbody></table><figcaption class=\"wp-element-caption\">The three categories of child-protection practice, and where the marriage of ʿĀʾishah stands.</figcaption></figure>\n<!-- /wp:table -->"
    }
   ]
+ },
+ "order": {
+  "marriage-of-aisha": [
+   {
+    "marker": "bm:aisha-narrative",
+    "moves": [
+     {
+      "heading": "The Fallacy of Presentism",
+      "before": "Historical and Biological Context of Early Marriage",
+      "level": 2
+     },
+     {
+      "heading": "Absence of Contemporary Objections",
+      "before": "Evidence from ʿĀʾishah's Life and Agency",
+      "level": 2
+     }
+    ],
+    "bridges": [
+     {
+      "after_heading": "The Fallacy of Presentism",
+      "html": "<!-- wp:paragraph -->\n<p>The report in the hadith collections fixes two facts: a marriage contract when ʿĀʾishah was six, and consummation when she was nine. The critics judge both by the legal and moral categories of the modern West, a standard that did not exist in seventh-century Arabia. The standard that did exist is found in biology, in law and in the life of the woman concerned.</p>\n<!-- /wp:paragraph -->"
+     },
+     {
+      "after_heading": "Historical and Biological Context of Early Marriage",
+      "html": "<!-- wp:paragraph -->\n<p>A verdict on the marriage depends on the standard of adulthood in force when it was made. In the Semitic world that standard was puberty, and the evidence for it runs from biology to the law and scripture of the neighbouring civilisations.</p>\n<!-- /wp:paragraph -->"
+     },
+     {
+      "after_heading": "Marriage in An Islamic Framework",
+      "html": "<!-- wp:paragraph -->\n<p>The practice of the surrounding civilisations explains why the marriage drew no complaint from those who knew it. The teaching of Islam on puberty and the safeguards of its law set out the standard that governed the marriage itself.</p>\n<!-- /wp:paragraph -->"
+     },
+     {
+      "after_heading": "Absence of Contemporary Objections",
+      "html": "<!-- wp:paragraph -->\n<p>A marriage that conformed to the standard of its time and to the safeguards of its law gave no cause for protest, and the record shows none.</p>\n<!-- /wp:paragraph -->"
+     },
+     {
+      "after_heading": "Responding to Modern Critiques",
+      "html": "<!-- wp:paragraph -->\n<p>The sources, the law and the life of ʿĀʾishah answer the charge of abuse. The charge depends on a clinical vocabulary, and the definitions of that vocabulary decide whether it applies to this marriage.</p>\n<!-- /wp:paragraph -->"
+     }
+    ]
+   }
+  ]
  }
 }
