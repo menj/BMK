@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.295
+Stable tag: 3.0.296
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.296 =
+Tables and timeline diagrams in the article on the young marriage of ʿĀʾishah, and honorifics for God chosen by the sense of the sentence, sparingly in FAQ answers. Site Setup version 180.
 
 = 3.0.295 =
 FAQ sections for the last six long articles on God and changing His mind, the glutton and drunkard saying, the prostrating sun, the borrowing theory, the water analogy of the Trinity and the Muslim chroniclers of Jerusalem. Site Setup version 179.
@@ -1057,6 +1060,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.296 =
+* Added: tables and timeline diagrams in the article on the marriage of ʿĀʾishah.
+* Changed: the honorifics for God follow the sense of the sentence; one at most in an FAQ answer.
 
 = 3.0.295 =
 * Added: FAQ sections (six questions each) for six more articles.
