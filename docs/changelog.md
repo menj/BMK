@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.295]
+
+### Added
+- FAQ blocks for the last six articles over 1,500 words that lacked them, in `inc/data/faq-new.json`: God and changing His mind, the glutton and drunkard saying, the prostrating sun, the borrowing theory, the water analogy of the Trinity and the Muslim chroniclers of Jerusalem. Site Setup 179 runs `faq_new`, `faq_last`, `salutations` and `god_honorifics`.
+
 ## [3.0.294]
 
 ### Added

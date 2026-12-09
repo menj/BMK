@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.294
+Stable tag: 3.0.295
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.295 =
+FAQ sections for the last six long articles on God and changing His mind, the glutton and drunkard saying, the prostrating sun, the borrowing theory, the water analogy of the Trinity and the Muslim chroniclers of Jerusalem. Site Setup version 179.
 
 = 3.0.294 =
 FAQ sections for ten more articles on the Pauline influence on the Gospels, Elohim in the Hebrew Qur’an, the Testimonium Flavianum, women and dogs, Ishmael as the father of Muhammad ﷺ, the Buddhist indictment, witnesses and rape, the eunuchs of Matthew 19:12, the Qur’anic oath and Bible difficulties. Site Setup version 178.
@@ -1054,6 +1057,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.295 =
+* Added: FAQ sections (six questions each) for six more articles.
 
 = 3.0.294 =
 * Added: FAQ sections (six to eight questions each) for ten more articles.
