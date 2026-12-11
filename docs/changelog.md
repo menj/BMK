@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.298]
+
+### Fixed
+- /missionary-belligerence/ is the standalone article "Missionary Belligerence: Provocation, the Gospel and the Qur'an" and no longer redirects to Wood Chopped Down. `inc/data/slugs.json` sends `wood-chopped-down-christian-missionary-belligerence` straight to `wood-chopped-down`, without the step through `missionary-belligerence`, so `bismika_slug_now()` no longer resolves the new article's address to the older one.
+- `bismika_redirect_rules()` never redirects an address that an article seed claims with `own_slug` (`bismika_claimed_slugs()` in `inc/helpers.php`), whether that article is published or still a draft. Site Setup 182 runs `redirects`, which removes the Rank Math rule.
+
 ## [3.0.297]
 
 ### Changed

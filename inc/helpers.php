@@ -234,6 +234,30 @@ function bismika_slug_now( $slug ) {
 }
 
 /**
+ * 3.0.298: the addresses article seeds claim with 'own_slug'
+ * (inc/data/articles/*.json). Each belongs to its own article, so no
+ * other post's old slug is ever redirected from it.
+ *
+ * @return array Slugs.
+ */
+function bismika_claimed_slugs() {
+	static $claimed = null;
+	if ( null === $claimed ) {
+		$claimed = array();
+		foreach ( (array) glob( BISMIKA_DIR . '/inc/data/articles/*.json' ) as $file ) {
+			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			foreach ( (array) ( $data['posts'] ?? array() ) as $r ) {
+				if ( ! empty( $r['slug'] ) && ! empty( $r['own_slug'] ) ) {
+					$claimed[] = sanitize_title( (string) $r['slug'] );
+				}
+			}
+		}
+		$claimed = array_values( array_unique( $claimed ) );
+	}
+	return $claimed;
+}
+
+/**
  * The post an archive slug names: under its slug now, under the slug it
  * had in the archive, or under any old slug WordPress keeps for it.
  *

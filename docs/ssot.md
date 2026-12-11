@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.297. This file records how the theme is built and the decisions
+Version 3.0.298. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1045,7 +1045,7 @@ every permanent redirect. `bismika_redirect_rules()` lists them by key:
 `^(.+?)/(?:comments/)?feed(?:/(?:rss|rss2|atom|rdf))?$` to `/$1/`),
 `videos:multimedia`, `videos:gone:*`, `videos:moved:{slug}`, `slug:{id}`
 (each article's `_wp_old_slug` values, unless another item lives at that
-address), `yoast:{from}` (option `bismika_yoast_redirects`) and
+address or an article seed claims it with `own_slug`, published or not), `yoast:{from}` (option `bismika_yoast_redirects`) and
 `category-paths` (regex of all category slugs, `/$1/`, made only under
 `/%postname%/`; addresses another rule names exactly are excluded with a
 negative lookahead, as Rank Math tries matching rules in no fixed order), and
