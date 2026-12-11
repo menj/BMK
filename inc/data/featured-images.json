@@ -3202,5 +3202,17 @@
 		"width": 1280,
 		"height": 848,
 		"photo_id": 3374059
+	},
+	"john-14-28": {
+		"file": "images/christianity/john-14-28-photo.webp",
+		"title": "Greek uncial script on papyrus",
+		"alt": "Lines of Greek uncial lettering, as in the early manuscripts of the Gospels, written on a papyrus-style page",
+		"credit": "Photo by Robert_C on Pixabay",
+		"creator": "Robert_C",
+		"source": "https://pixabay.com/photos/bible-manuscript-papyrus-book-1679746/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 797,
+		"photo_id": 1679746
 	}
 }
