@@ -3178,5 +3178,101 @@
 		"width": 1280,
 		"height": 855,
 		"photo_id": 4034017
+	},
+	"matthew-10-34": {
+		"file": "images/christianity/matthew-10-34-photo.webp",
+		"title": "Three European swords with ornate hilts",
+		"alt": "Three European swords with ornate hilts",
+		"credit": "Photo by AlLes on Pixabay",
+		"creator": "AlLes",
+		"source": "https://pixabay.com/photos/sword-weapons-hilt-blade-1750449/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 758,
+		"photo_id": 1750449
+	},
+	"council-of-nicaea": {
+		"file": "images/christianity/council-of-nicaea-photo.webp",
+		"title": "Lake İznik at dusk, the lake on which ancient Nicaea stood",
+		"alt": "Lake İznik at dusk, beside the site of ancient Nicaea",
+		"credit": "Photo by kareni on Pixabay",
+		"creator": "kareni",
+		"source": "https://pixabay.com/photos/lake-iznik-sunset-twilight-dusk-3374059/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 848,
+		"photo_id": 3374059
+	},
+	"john-14-28": {
+		"file": "images/christianity/john-14-28-photo.webp",
+		"title": "Greek uncial script on papyrus",
+		"alt": "Lines of Greek uncial lettering, as in the early manuscripts of the Gospels, written on a papyrus-style page",
+		"credit": "Photo by Robert_C on Pixabay",
+		"creator": "Robert_C",
+		"source": "https://pixabay.com/photos/bible-manuscript-papyrus-book-1679746/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 797,
+		"photo_id": 1679746
+	},
+	"who-wrote-hebrews": {
+		"file": "images/christianity/who-wrote-hebrews-photo.webp",
+		"title": "Unaddressed letter with a wax seal",
+		"alt": "A blank envelope closed with a red wax seal, the brass seal stamp and a stick of wax beside it, with no name written on it",
+		"credit": "Photo by sik-life on Pixabay",
+		"creator": "sik-life",
+		"source": "https://pixabay.com/photos/letter-envelope-wax-seal-2742643/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 2742643
+	},
+	"ahmed-deedat": {
+		"file": "images/islam/ahmed-deedat-photo.webp",
+		"title": "Speaker's microphone",
+		"alt": "A silver gooseneck microphone on a lectern, the hall behind it out of focus",
+		"credit": "Photo by Broesis on Pixabay",
+		"creator": "Broesis",
+		"source": "https://pixabay.com/photos/microphone-speech-lecture-speakers-2316268/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 936,
+		"photo_id": 2316268
+	},
+	"proverbs-30-4": {
+		"file": "images/christianity/proverbs-30-4-photo.webp",
+		"title": "Rain clouds over the sea",
+		"alt": "Dark storm clouds and a fork of lightning over the open sea, with a rocky island on the horizon",
+		"credit": "Photo by ELG21 on Pixabay",
+		"creator": "ELG21",
+		"source": "https://pixabay.com/photos/storm-sea-island-rain-clouds-8244663/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 8244663
+	},
+	"luke-14-26": {
+		"file": "images/christianity/luke-14-26-photo.webp",
+		"title": "An old hand held by a young one",
+		"alt": "A young hand holding the wrinkled hand of an elderly person",
+		"credit": "Photo by PublicDomainPictures on Pixabay",
+		"creator": "PublicDomainPictures",
+		"source": "https://pixabay.com/photos/hands-old-young-holding-caring-216982/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 989,
+		"photo_id": 216982
+	},
+	"documentary-hypothesis": {
+		"file": "images/christianity/documentary-hypothesis-photo.webp",
+		"title": "Hebrew script written with a quill",
+		"alt": "A quill and ink beside a scroll written in Hebrew script",
+		"credit": "Photo by zofiaEliyahu on Pixabay",
+		"creator": "zofiaEliyahu",
+		"source": "https://pixabay.com/photos/scroll-feather-ink-caligraphy-1410168/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 859,
+		"photo_id": 1410168
 	}
 }

@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.303
+
+Site Setup 187 runs `article_fixes` and `reference_links`. Eight Bible references that cited the wrong verse are corrected in seven articles, and Bible references in every post and page are linked to their verses, short forms such as "Matt. 15:26" and "Lk 22:38" included, and each verse is checked against the published chapters first. Only links are added; Undo removes them. Clear the cache afterwards.
+
+## 3.0.302
+
+Site Setup 186 runs `optimise`, `articles`, `photos`, `article_images`, `retitles`, `article_fixes`, `salutations`, `schedule`, `god_honorifics` and `keyword_density`. Eight new articles are added as drafts with their featured images, and the `schedule` step dates them two a day from 14 to 20 December, so each is Scheduled until its date. The article at /jesus-and-muhammad-compared/ is retitled and retargeted to "jesus vs muhammad", with three new notes citing FRONTLINE's *From Jesus to Christ*; Undo restores it. Clear the cache afterwards.
+
 ## 3.0.301
 
 Site Setup 185 runs `salutations` and `keyword_density`: focus keywords on 14 articles and a keyword share of 1–3% in nine. Undo restores the text. Clear the cache afterwards.

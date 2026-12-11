@@ -6,6 +6,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.303]
+
+### Fixed
+- Bible references across the site link to their verses (owner's instruction). The `reference_links` step ran on 67 articles and knew only full book names; 545 references in 76 own articles and about 900 in 74 guest articles had no link. With `"all": true` in `inc/data/reference-links.json` it now runs over every post and page. It adds links only: no word of any article, guest articles included, is changed.
+- `bismika_bible_link_text()` (`inc/site-setup/bible-esv.php`) reads short forms and Roman numerals ("Matt. 15:26", "Lk 22:38", "Isa.7:14", "1 Cor. 2:9", "I Corinthians 15:3"). "Is" and "Am" need a full stop, and a form with no stop needs a space, so "Is 7:14" and "Mt5:3" stay as text.
+- Every verse is checked before it is linked against `inc/data/bible-verses.json`, which records the verse anchors of all 1,189 chapters as published (31,102 verses), fetched 11 December 2026. A verse that does not exist (Genesis 4:47, Leviticus 29:30) stays as text. A verse the ESV omits (Matthew 17:21 and 16 others) links to its chapter.
+- A bare "5:2" takes its book only from the reference it continues in an unbroken list ("Matt. 15:26; 21:12"). It no longer links after "in" or "at", where the number may belong to another book or be a video time, or where it starts a new clause ("4:19 is explained by"). On the test site this gave 1,426 links in 192 posts, with no visible text changed and nothing more on a second run.
+- Eight Bible references that cited the wrong verse, seven of them to verses that do not exist, corrected (`article-fixes.json`, `replace`; owner's instruction, guest articles included): Matthew 27:93 to 27:63 (`synoptic-gospels-texts-on-jesus-compared`), I Cor. 30:3-4 to 10:3-4 (`art-of-gospels`), Matthew 16:36-44 to 26:36-44 (`vain-repetitions-matthew-67`), Luke 2:2239 to 2:22, 39 (`jesus-birth-narratives`), Genesis 49:5 to 29:5, Genesis 4:47 to 24:47 and Leviticus 29:30, 31:30 to Exodus 29:30, 31:10 (`mary-the-sister-of-aaron`), Exod. 15:32 to 15:22 (`kaaba-and-abrahamic-tradition`). Each correction was checked against the text quoted or argued in the article.
+- Site Setup 187 runs `article_fixes` and `reference_links`.
+
+## [3.0.302]
+
+### Added
+- Eight new articles, each with a featured image, Rank Math focus keywords at 1–3% of its words and an FAQ block of seven or eight questions (`inc/data/articles/2026-12-*.json`): Matthew 10:34 (`matthew-10-34`), the Council of Nicaea (`council-of-nicaea`), John 14:28 (`john-14-28`), who wrote Hebrews (`who-wrote-hebrews`), Ahmed Deedat (`ahmed-deedat`), Proverbs 30:4 (`proverbs-30-4`), Luke 14:26 (`luke-14-26`) and the documentary hypothesis (`documentary-hypothesis`). Each is 2,000 to 3,000 words and seeded as a draft.
+- `schedule.json`: the new articles are dated two a day from 14 to 20 December 2026, on days that leave room for the articles already dated (14, 16 and 18 December); dates already in the file are unchanged.
+
+### Changed
+- The existing article at /jesus-and-muhammad-compared/ now targets "jesus vs muhammad" instead of a new article on the same subject (owner's decision): retitled "Jesus vs Muhammad: Contrasting the Prophet Jesus and the Prophet Muhammad" (`retitles.json`), SEO title and meta description in `inc/data/optimise/2026-12-optimise-08.json`, and focus keywords "jesus vs muhammad" and "jesus and muhammad" with the keyword in the opening paragraph, a new heading and the image's alt text (`keyword-density.json`), 0.3% to 1.0%. The same article now cites FRONTLINE's *From Jesus to Christ: The First Christians* (Part One, PBS, 1998) in three notes with timestamps: John Dominic Crossan on the Kingdom of God as political and religious at once, and L. Michael White on the temple incident and the charge "The King of the Jews" (`article-fixes.json`, `replace`). Speakers are named from PBS's own interview pages for the film.
+- The review of Mark Durie's *The Third Choice* is paused (owner's decision); its groundwork is in `.claude/drafts/third-choice-durie.md` and nothing is seeded or scheduled.
+- Site Setup 186 runs `optimise`, `articles`, `photos`, `article_images`, `retitles`, `article_fixes`, `salutations`, `schedule`, `god_honorifics` and `keyword_density`.
+
 ## [3.0.301]
 
 ### Added

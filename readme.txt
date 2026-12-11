@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.301
+Stable tag: 3.0.303
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,12 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.303 =
+Bible references across the site linked to their verses, short forms such as "Matt. 15:26" included. Site Setup version 187.
+
+= 3.0.302 =
+Eight new articles, saved as drafts and scheduled two a day from 14 December; the Jesus and Muhammad article retargeted to "jesus vs muhammad" and cited to FRONTLINE's From Jesus to Christ. Site Setup version 186.
 
 = 3.0.301 =
 Focus keywords at 1–3% of each article's words, applied to 14 articles. Site Setup version 185.
@@ -1075,6 +1081,13 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.303 =
+* Fixed: Bible references in every article and page linked to their verses, short forms included; eight wrong verse references corrected.
+
+= 3.0.302 =
+* Added: eight new articles, scheduled two a day from 14 December.
+* Changed: the Jesus and Muhammad article retitled and retargeted to "jesus vs muhammad", with three notes citing FRONTLINE's From Jesus to Christ.
 
 = 3.0.301 =
 * Added: focus keywords and a 1–3% keyword share on 14 articles.

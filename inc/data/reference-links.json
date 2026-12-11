@@ -1,5 +1,5 @@
 {
-	"label": "3.0.270: Qur’an and Bible references in the text and notes linked to their verses",
+	"label": "3.0.270: Qur’an and Bible references in the text and notes linked to their verses; 3.0.303: every post and page, short forms (Matt. 15:26, Lk 22:38) included, each verse checked against inc/data/bible-verses.json",
 	"slugs": [
 		"abrogation",
 		"ahadun",
@@ -71,5 +71,6 @@
 		"simon-of-cyrene",
 		"pilate-jesus-death",
 		"crucifixion-passover-date"
-	]
+	],
+	"all": true
 }
