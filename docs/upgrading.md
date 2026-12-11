@@ -10,7 +10,7 @@ version changes.
 
 ## 3.0.302
 
-Site Setup 186 runs `optimise`, `articles`, `photos`, `article_images`, `retitles`, `salutations`, `schedule`, `god_honorifics` and `keyword_density`. Eight new articles are added as drafts with their featured images, and the `schedule` step dates them two a day from 14 to 20 December, so each is Scheduled until its date. The article at /jesus-and-muhammad-compared/ is retitled and retargeted to "jesus vs muhammad"; Undo restores it. Clear the cache afterwards.
+Site Setup 186 runs `optimise`, `articles`, `photos`, `article_images`, `retitles`, `article_fixes`, `salutations`, `schedule`, `god_honorifics` and `keyword_density`. Eight new articles are added as drafts with their featured images, and the `schedule` step dates them two a day from 14 to 20 December, so each is Scheduled until its date. The article at /jesus-and-muhammad-compared/ is retitled and retargeted to "jesus vs muhammad", with three new notes citing FRONTLINE's *From Jesus to Christ*; Undo restores it. Clear the cache afterwards.
 
 ## 3.0.301
 

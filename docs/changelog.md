@@ -13,9 +13,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `schedule.json`: the new articles are dated two a day from 14 to 20 December 2026, on days that leave room for the articles already dated (14, 16 and 18 December); dates already in the file are unchanged.
 
 ### Changed
-- The existing article at /jesus-and-muhammad-compared/ now targets "jesus vs muhammad" instead of a new article on the same subject (owner's decision): retitled "Jesus vs Muhammad: Contrasting the Prophet Jesus and the Prophet Muhammad" (`retitles.json`), SEO title and meta description in `inc/data/optimise/2026-12-optimise-08.json`, and focus keywords "jesus vs muhammad" and "jesus and muhammad" with the keyword in the opening paragraph, a new heading and the image's alt text (`keyword-density.json`), 0.3% to 1.2%.
+- The existing article at /jesus-and-muhammad-compared/ now targets "jesus vs muhammad" instead of a new article on the same subject (owner's decision): retitled "Jesus vs Muhammad: Contrasting the Prophet Jesus and the Prophet Muhammad" (`retitles.json`), SEO title and meta description in `inc/data/optimise/2026-12-optimise-08.json`, and focus keywords "jesus vs muhammad" and "jesus and muhammad" with the keyword in the opening paragraph, a new heading and the image's alt text (`keyword-density.json`), 0.3% to 1.0%. The same article now cites FRONTLINE's *From Jesus to Christ: The First Christians* (Part One, PBS, 1998) in three notes with timestamps: John Dominic Crossan on the Kingdom of God as political and religious at once, and L. Michael White on the temple incident and the charge "The King of the Jews" (`article-fixes.json`, `replace`). Speakers are named from PBS's own interview pages for the film.
 - The review of Mark Durie's *The Third Choice* is paused (owner's decision); its groundwork is in `.claude/drafts/third-choice-durie.md` and nothing is seeded or scheduled.
-- Site Setup 186 runs `optimise`, `articles`, `photos`, `article_images`, `retitles`, `salutations`, `schedule`, `god_honorifics` and `keyword_density`.
+- Site Setup 186 runs `optimise`, `articles`, `photos`, `article_images`, `retitles`, `article_fixes`, `salutations`, `schedule`, `god_honorifics` and `keyword_density`.
 
 ## [3.0.301]
 
