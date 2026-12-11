@@ -204,7 +204,7 @@ function bismika_god_honorifics_content( $content ) {
 				$a['q']       = 0;
 				$a['done']    = false;
 				$a['used']    = false;
-				$q['content'] = bismika_reference_links( bismika_god_honorifics_html( $q['content'], $a ) );
+				$q['content'] = bismika_reference_links_whole( bismika_god_honorifics_html( $q['content'], $a ) );
 			}
 		}
 		unset( $q );
@@ -226,7 +226,7 @@ function bismika_god_honorifics_content( $content ) {
  * "al-Bukhari, no. <a>2542</a>"; "<a>Revelation 3:9</a>", never "<a>3:9</a>"
  * alone; a video by its title, linked, with the time after it as text.
  */
-function bismika_reference_links( $html ) {
+function bismika_reference_links_whole( $html ) {
 	$ap   = "(?:['’]|&#8217;|&#039;|&rsquo;)";
 	$coll = "(?:(?:Sahih|Sunan|Musnad|Jamiʿ|Jami['’]?) )?(?:[Aa]l-Bukh[aā]r[iī]|Muslim|Ab[uū] D[aā]w[uū]d|[Aa]l-Tirmidh[iī]|[Aa]t-Tirmidhi|[Aa]l-Nas[aā]" . $ap . "?[iī]|[Aa]n-Nasa" . $ap . "?i|Ibn M[aā]jah|Ahmad|M[aā]lik|[Aa]l-H[aā]kim|[Aa]l-Tabar[aā]n[iī]|[Aa]l-Bayhaq[iī]|[Aa]l-D[aā]rim[iī]|Ibn Hibb[aā]n|[Aa]l-Tabar[iī]|Ibn Kath[iī]r|Ibn Hish[aā]m|Ibn Sa['’]?d)";
 	$a    = '<a ([^>]*href="https?://[^"]+"[^>]*)>';
@@ -310,7 +310,7 @@ function bismika_reference_links( $html ) {
 
 /** The same, for a whole post: its HTML and the FAQ block's stored answers. */
 function bismika_reference_links_content( $content ) {
-	$content = bismika_reference_links( $content );
+	$content = bismika_reference_links_whole( $content );
 	return preg_replace_callback(
 		'#(<!-- wp:rank-math/faq-block )(\{.*?\})( -->)#s',
 		function ( $m ) {
@@ -320,7 +320,7 @@ function bismika_reference_links_content( $content ) {
 			}
 			foreach ( $attrs['questions'] as &$q ) {
 				if ( isset( $q['content'] ) && is_string( $q['content'] ) ) {
-					$q['content'] = bismika_reference_links( $q['content'] );
+					$q['content'] = bismika_reference_links_whole( $q['content'] );
 				}
 			}
 			unset( $q );

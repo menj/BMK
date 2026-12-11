@@ -11,6 +11,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Fixed
 - Wood Chopped Down and Missionary Belligerence each stand at their own address, published (owner's order). The new Site Setup step `own_addresses` finds each post by its seed's title, whatever its status or address: a post in the Trash is restored, Wood Chopped Down leaves /missionary-belligerence/ if it still holds it and moves to /wood-chopped-down/, and neither keeps the other's address as an old slug. A post the step cannot find is made again from its seed by the `articles` step. Journaled. Site Setup 183.
 
+- Site Setup runs the steps of every release after the site's own, not only the next one (`bismika_setup_steps_since()` in `inc/site-setup/site-setup.php`). A site that skipped releases between uploads never ran their steps: on the live site about 140 address renames in `inc/data/slugs.json` (from 3.0.143 on, among them /islamic-prayer/) were never made, though `slugs` was listed in Setups 108, 109, 117, 135, 136, 148 and 167. Setup 183 also lists `slugs` itself, so every pending rename is made, each with a 301 held by Rank Math. Tested on a copy of the site at Setup 150: 24 steps ran and the article moved to /islamic-prayer/.
+- A full Site Setup run stopped at the `reference_links` step with a fatal error: `inc/site-setup/god-honorifics.php` and `inc/site-setup/reference-links.php` both declared `bismika_reference_links()`. The first is renamed `bismika_reference_links_whole()` (it links each citation whole), with its four callers.
+
 ### Changed
 - `inc/data/articles/2026-12-missionary-belligerence.json`: published, dated 8 December 2026 as in `schedule.json`, and marked `refresh`, so the post on the site takes the seed's text.
 

@@ -2506,7 +2506,7 @@ class Bismika_Setup {
 					$changed = false;
 					foreach ( $list as &$n ) {
 						if ( isset( $n['content'] ) && is_string( $n['content'] ) ) {
-							$w = bismika_reference_links( $n['content'] );
+							$w = bismika_reference_links_whole( $n['content'] );
 							if ( $w !== $n['content'] ) {
 								$n['content'] = $w;
 								$changed      = true;

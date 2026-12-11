@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.299 =
-Missionary Belligerence is published at /missionary-belligerence/ and Wood Chopped Down is restored at /wood-chopped-down/. Site Setup version 183.
+Missionary Belligerence is published at /missionary-belligerence/ and Wood Chopped Down is restored at /wood-chopped-down/. Site Setup now runs the steps of releases a site skipped, so about 140 pending address renames are made. Site Setup version 183.
 
 = 3.0.298 =
 The address /missionary-belligerence/ is its own article again; the redirect from it to Wood Chopped Down is removed. Site Setup version 182.
@@ -1072,6 +1072,8 @@ See docs/changelog.md for the full version history.
 
 = 3.0.299 =
 * Fixed: Wood Chopped Down restored at its own address; Missionary Belligerence published.
+* Fixed: Site Setup runs the steps of skipped releases; pending address renames are made.
+* Fixed: a fatal error in the reference_links step.
 
 = 3.0.298 =
 * Fixed: /missionary-belligerence/ no longer redirects to Wood Chopped Down.

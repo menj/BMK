@@ -315,7 +315,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs once per `BISMIKA_SETUP_VERSION` (now "145"; `BISMIKA_SETUP_ADDED`
+Runs once per `BISMIKA_SETUP_VERSION` (now "183"; `BISMIKA_SETUP_ADDED`
 lists the steps a site at an older version runs alone), for a user with
 `manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
 inside the admin request: while a version is pending, `inc/site-setup/progress.php`
@@ -357,8 +357,11 @@ is in `docs/upgrading.md`; the 3.0.2 steps are in section 9z.
 Step `spam` also deletes WordPress's samples: `hello-world` (post) and
 `sample-page` (page) when `post_modified_gmt` equals `post_date_gmt`, and
 comments from `wapuu@wordpress.example` or "A WordPress Commenter". Not undone.
-A site at version N runs only `BISMIKA_SETUP_ADDED[N]`; a site at 10 runs
-domains, glossary and html_sitemap. Content decisions live in
+Since 3.0.299 a site at version N runs the steps of `BISMIKA_SETUP_ADDED[N]`
+and of every later list up to the current version (`bismika_setup_steps_since()`),
+so a site that skips releases still runs their steps; a version with no list
+(or a site never set up) has the full run. Before, a site ran
+`BISMIKA_SETUP_ADDED[N]` alone, and the steps of skipped releases never ran. Content decisions live in
 `inc/site-setup/data.php`, `inc/start-here/content.php` and `inc/data/`.
 
 Journal entries: option, meta, term_meta (3.0.2), post, term, term_deleted,
