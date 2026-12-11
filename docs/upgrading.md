@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.302
+
+Site Setup 186 runs `articles`, `photos`, `article_images`, `salutations`, `schedule` and `god_honorifics`. Eight new articles are added as drafts with their featured images, and the `schedule` step dates them two a day from 14 to 20 December, so each is Scheduled until its date. Clear the cache afterwards.
+
 ## 3.0.301
 
 Site Setup 185 runs `salutations` and `keyword_density`: focus keywords on 14 articles and a keyword share of 1–3% in nine. Undo restores the text. Clear the cache afterwards.
