@@ -16,6 +16,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - `inc/data/articles/2026-12-missionary-belligerence.json`: published, dated 8 December 2026 as in `schedule.json`, and marked `refresh`, so the post on the site takes the seed's text.
+- Missionary Belligerence: a seventh case under “Belligerence in practice”, a Christian viewer's reply to a Muslim on YouTube (December 2026: “We are used to lies from Islam”, “you deserve death and suffering”, “you will bow your knee”), set against 1 Peter 3:15–16, Titus 3:2 and Philippians 2:10–11; the abstract and the count of cases follow. The commenter is not named; the comment is linked with `nofollow`.
 
 ## [3.0.298]
 
