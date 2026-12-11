@@ -93,6 +93,14 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - Never lengthen an existing address for SEO. Change one only when it is vague, misspelt or long-winded, through `inc/data/slugs.json` and the `slugs` step.
 - **Every 301 is held by Rank Math.** The old slug stays as `_wp_old_slug` and the `redirects` step writes the redirect into Rank Math; never add redirects in .htaccess, a plugin or theme code alone.
 
+## Keyword share (owner's rule, set 2026-12-11)
+
+- **An article's focus keywords take 1 to 3% of its words.** The share is each focus keyword's uses times its length in words, over the article's word count, counting the primary and secondary keywords together, a use counted once (`keyword_share()` in `class-bismika-setup.php`). Below 1% the keyword is used too little; above 3% it is stuffed.
+- **The primary keyword is the search term** and appears in the title, the opening paragraph, at least one heading and the meta description.
+- Raise the share by naming the subject where the text says "the doctrine", "the marriage" or "his death": in headings, FAQ questions, alt text and captions first. Never inside a quotation, and never by adding sentences that say nothing.
+- Guest articles get focus keywords only; their text stays as written.
+- New and revised articles meet the rule before they are finalised; existing ones are brought to it through `inc/data/keyword-density.json` and the `keyword_density` step.
+
 ## Writing skills (owner's rule, set 2026-12-04)
 
 - **Three skills in `.claude/skills/` are binding on all English content** (articles, sections, preambles, notes, FAQs, captions, excerpts, changelog and readme prose): `anti-ai-writing-style` (banned words, no "not X but Y" reframes, no contractions, no em dashes), `menj-voice-profile` (refuse the opponent's frame, evidence stack to verdict, citation integrity) and `academic-research` (source verification, claim faithfulness, citation format). Read each before drafting or revising, and apply every hard rule in it.

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.300
+Stable tag: 3.0.301
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.301 =
+Focus keywords at 1–3% of each article's words, applied to 14 articles. Site Setup version 185.
 
 = 3.0.300 =
 Six articles dated 8 December are published, and the Charlie Kirk response index appears once his three articles are out. Site Setup version 184.
@@ -1072,6 +1075,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.301 =
+* Added: focus keywords and a 1–3% keyword share on 14 articles.
 
 = 3.0.300 =
 * Fixed: six articles dated 8 December published; the Charlie Kirk index created.

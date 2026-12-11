@@ -192,6 +192,6 @@ function bismika_setup_progress_vars() {
 
 /** A step's name as a reader sees it: "article_fixes" becomes "Article fixes". */
 function bismika_setup_step_label( $step ) {
-	$map = array( 'seo_titles' => 'SEO titles', 'faq_blocks' => 'FAQ blocks', 'series_faqs' => 'Series FAQs', 'bible_esv' => 'Bible (ESV)', 'html_sitemap' => 'HTML sitemap', 'yoast' => 'Yoast clean-up', 'god_honorifics' => 'Honorifics for God', 'faq_new' => 'FAQ added', 'faq_last' => 'FAQ after the Conclusion' );
+	$map = array( 'seo_titles' => 'SEO titles', 'faq_blocks' => 'FAQ blocks', 'series_faqs' => 'Series FAQs', 'bible_esv' => 'Bible (ESV)', 'html_sitemap' => 'HTML sitemap', 'yoast' => 'Yoast clean-up', 'god_honorifics' => 'Honorifics for God', 'faq_new' => 'FAQ added', 'faq_last' => 'FAQ after the Conclusion', 'keyword_density' => 'Keyword share' );
 	return $map[ $step ] ?? ucfirst( str_replace( '_', ' ', $step ) );
 }

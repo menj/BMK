@@ -1,0 +1,295 @@
+{
+ "label": "Focus keywords at 1–3% (3.0.301)",
+ "min": 1.0,
+ "max": 3.0,
+ "posts": {
+  "taqiyya": {
+   "keywords": [
+    "taqiyya",
+    "taqiyyah",
+    "what is taqiyya",
+    "taqiyya in islam"
+   ],
+   "replace": [
+    [
+     "on which the doctrine rests",
+     "on which the doctrine of taqiyya rests"
+    ],
+    [
+     "who restricts the concession to a believer",
+     "who restricts taqiyya to a believer"
+    ],
+    [
+     "and the concession exists for them",
+     "and taqiyya exists for them"
+    ],
+    [
+     "It needs the concession to apply in safety",
+     "It needs taqiyya to apply in safety"
+    ],
+    [
+     "It needs it to cover action and planning",
+     "It needs taqiyya to cover action and planning"
+    ],
+    [
+     "It needs it to be the preferred course",
+     "It needs taqiyya to be the preferred course"
+    ],
+    [
+     "And it needs it to apply to explaining Islam",
+     "And it needs taqiyya to apply to explaining Islam"
+    ],
+    [
+     "and the concession was made for the tortured",
+     "and taqiyya was allowed for the tortured"
+    ],
+    [
+     "It is a concession made to the weak under coercion",
+     "Taqiyya is a concession made to the weak under coercion"
+    ],
+    [
+     "when they define the doctrine",
+     "when they define taqiyya"
+    ],
+    [
+     "the wider doctrine of precautionary dissimulation",
+     "the wider taqiyya of precautionary dissimulation"
+    ],
+    [
+     "The second text in the polemic is a hadith",
+     "The second text in the polemic on taqiyya is a hadith"
+    ]
+   ]
+  },
+  "allah-and-yahweh": {
+   "keywords": [
+    "allah and yahweh",
+    "is allah the same as god",
+    "is allah the same as yahweh",
+    "same god"
+   ],
+   "replace": [
+    [
+     "And Yahweh?",
+     "Allah and Yahweh"
+    ],
+    [
+     "is the same God as the God of the Bible",
+     "and Yahweh, the God of the Bible, are the same God"
+    ],
+    [
+     "The question whether Allah is Yahweh is therefore",
+     "The question of Allah and Yahweh is therefore"
+    ],
+    [
+     "The God of the Shema and the God of the Shahadah is the same God",
+     "Allah and Yahweh, the God of the Shahadah and the God of the Shema, are the same God"
+    ]
+   ]
+  },
+  "muhammad-in-the-bible": {
+   "keywords": [
+    "muhammad in the bible",
+    "is muhammad in the bible",
+    "prophet like moses",
+    "deuteronomy 18:18"
+   ],
+   "replace": [
+    [
+     "This study examines the passages of the Hebrew Bible",
+     "This study of Muhammad in the Bible examines the passages of the Hebrew Bible"
+    ]
+   ]
+  },
+  "is-the-comforter-the-holy-spirit": {
+   "keywords": [
+    "paraclete",
+    "comforter",
+    "paraklētos"
+   ],
+   "replace": []
+  },
+  "marriage-of-aisha": {
+   "keywords": [
+    "marriage of aisha",
+    "ʿĀʾishah",
+    "aisha"
+   ],
+   "replace": [
+    [
+     "it concludes that the marriage was consistent with",
+     "it concludes that the marriage of Aisha was consistent with"
+    ],
+    [
+     "The marriage occurred roughly fourteen centuries ago",
+     "The marriage of Aisha occurred roughly fourteen centuries ago"
+    ],
+    [
+     "The marriage was arranged by",
+     "The marriage of Aisha was arranged by"
+    ],
+    [
+     "strongly suggests that the marriage was not perceived",
+     "strongly suggests that the marriage of Aisha was not perceived"
+    ],
+    [
+     "persist in framing the marriage as immoral",
+     "persist in framing the marriage of Aisha as immoral"
+    ],
+    [
+     "Was the marriage unusual for its era",
+     "Was the marriage of Aisha unusual for its era"
+    ],
+    [
+     "If the marriage was wrong by the standards of its day",
+     "If the marriage of Aisha was wrong by the standards of its day"
+    ],
+    [
+     "evaluating the marriage requires",
+     "evaluating the marriage of Aisha requires"
+    ],
+    [
+     "the conclusion that this marriage occurred within",
+     "the conclusion that the marriage of Aisha occurred within"
+    ],
+    [
+     "indicates objection to this marriage from",
+     "indicates objection to the marriage of Aisha from"
+    ],
+    [
+     "the marriage reflects a coherent ethical framework",
+     "the marriage of Aisha reflects a coherent ethical framework"
+    ],
+    [
+     "by situating the marriage within",
+     "by situating the marriage of Aisha within"
+    ]
+   ]
+  },
+  "death-of-muhammad": {
+   "keywords": [
+    "death of muhammad",
+    "how did muhammad die",
+    "khaybar",
+    "poison"
+   ],
+   "replace": [
+    [
+     "the one built on his death",
+     "the one built on the death of Muhammad ﷺ"
+    ],
+    [
+     "Did the poison play a part in his death?",
+     "Did the poison play a part in the death of Muhammad ﷺ?"
+    ],
+    [
+     "the poison played its part, his death was a martyrdom",
+     "the poison played its part, the death of Muhammad ﷺ was a martyrdom"
+    ],
+    [
+     "nothing in that history touches the cause of his death",
+     "nothing in that history touches the cause of the death of Muhammad ﷺ"
+    ],
+    [
+     "Those who connect the poison to his death",
+     "Those who connect the poison to the death of Muhammad ﷺ"
+    ],
+    [
+     "it has nothing to do with the cause of his death",
+     "it has nothing to do with the cause of the death of Muhammad ﷺ"
+    ]
+   ]
+  },
+  "johannine-comma": {
+   "keywords": [
+    "johannine comma",
+    "comma johanneum",
+    "1 john 5:7"
+   ],
+   "replace": [
+    [
+     "otherwise known as the 'Johannine Comma'",
+     "otherwise known as the Johannine Comma or Comma Johanneum"
+    ],
+    [
+     "the 'Johannite Comma'",
+     "the Johannine Comma"
+    ]
+   ]
+  },
+  "divinity-of-jesus": {
+   "keywords": [
+    "divinity of jesus",
+    "is jesus god"
+   ],
+   "replace": [
+    [
+     "the Jesus' divinity is inconsistent",
+     "the divinity of Jesus is inconsistent"
+    ]
+   ]
+  },
+  "muhammad-and-slavery": {
+   "keywords": [
+    "slavery in islam",
+    "did muhammad have slaves",
+    "slavery",
+    "muhammad slaves"
+   ],
+   "replace": [
+    [
+     "Slavery in Muslim lands was never",
+     "Slavery in Islam and in Muslim lands was never"
+    ],
+    [
+     "Closing the sources",
+     "Closing the sources of slavery in Islam"
+    ],
+    [
+     "the wider charge that Islam endorsed slavery",
+     "the wider charge about slavery in Islam, that the faith endorsed it"
+    ]
+   ]
+  },
+  "islam-spread-sword": {
+   "keywords": [
+    "spread of islam",
+    "was islam spread by the sword",
+    "how did islam spread"
+   ],
+   "guest": true
+  },
+  "dar-al-islam-dar-al-harb": {
+   "keywords": [
+    "dar al-islam",
+    "dar al-harb",
+    "what is dar al islam"
+   ],
+   "guest": true
+  },
+  "story-of-cranes-or-satanic-verses": {
+   "keywords": [
+    "satanic verses",
+    "satanic verses quran",
+    "gharaniq"
+   ],
+   "guest": true
+  },
+  "luxenberg-on-houris": {
+   "keywords": [
+    "houris",
+    "luxenberg",
+    "72 virgins"
+   ],
+   "guest": true
+  },
+  "why-was-the-prophet-polygamous": {
+   "keywords": [
+    "polygamy",
+    "polygamy in islam",
+    "why was the prophet polygamous"
+   ],
+   "guest": true
+  }
+ }
+}

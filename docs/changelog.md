@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.301]
+
+### Added
+- Owner's rule (2026-12-11): an article's focus keywords take 1 to 3% of its words. Recorded in `.claude/CLAUDE.md`.
+- `keyword_density` step and `inc/data/keyword-density.json`: Rank Math focus keywords for 14 articles, and the text of nine of them raised to the rule by naming the subject where the text said "the doctrine", "the marriage" or "his death", outside quotations. Taqiyya 0.6% to 1.1%, the marriage of Aisha 0.7% to 1.0%, the death of Muhammad ﷺ 0.8% to 1.1%, Muhammad ﷺ and slavery 0.8% to 1.0%; Allah and Yahweh, Muhammad ﷺ in the Bible and the Johannine Comma take their primary keyword in a heading or the abstract. The five guest articles (the spread of Islam, Dar al-Islam, the Satanic verses, Luxenberg on the houris, the Prophet's ﷺ marriages) get focus keywords only; the step reports any article still outside 1–3%.
+
 ## [3.0.300]
 
 ### Fixed
