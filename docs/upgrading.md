@@ -10,7 +10,7 @@ version changes.
 
 ## 3.0.299
 
-Site Setup 183 runs `own_addresses`, `articles`, `photos`, `article_images`, `salutations`, `schedule`, `redirects` and `god_honorifics`. Wood Chopped Down is restored and published at /wood-chopped-down/, and Missionary Belligerence is published at /missionary-belligerence/, dated 8 December 2026. Clear the cache afterwards.
+Site Setup 183 runs `own_addresses`, `articles`, `photos`, `article_images`, `salutations`, `schedule`, `redirects` and `god_honorifics`. Wood Chopped Down is restored and published at /wood-chopped-down/, and Missionary Belligerence is published at /missionary-belligerence/, dated 8 December 2026. A site still on Setup 181 runs the same steps. Clear the cache afterwards.
 
 ## 3.0.298
 
