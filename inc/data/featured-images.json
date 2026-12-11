@@ -3238,5 +3238,17 @@
 		"width": 1280,
 		"height": 936,
 		"photo_id": 2316268
+	},
+	"proverbs-30-4": {
+		"file": "images/christianity/proverbs-30-4-photo.webp",
+		"title": "Rain clouds over the sea",
+		"alt": "Dark storm clouds and a fork of lightning over the open sea, with a rocky island on the horizon",
+		"credit": "Photo by ELG21 on Pixabay",
+		"creator": "ELG21",
+		"source": "https://pixabay.com/photos/storm-sea-island-rain-clouds-8244663/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 8244663
 	}
 }
