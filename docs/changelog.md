@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.299]
+
+### Fixed
+- Wood Chopped Down and Missionary Belligerence each stand at their own address, published (owner's order). The new Site Setup step `own_addresses` finds each post by its seed's title, whatever its status or address: a post in the Trash is restored, Wood Chopped Down leaves /missionary-belligerence/ if it still holds it and moves to /wood-chopped-down/, and neither keeps the other's address as an old slug. A post the step cannot find is made again from its seed by the `articles` step. Journaled. Site Setup 183.
+
+### Changed
+- `inc/data/articles/2026-12-missionary-belligerence.json`: published, dated 8 December 2026 as in `schedule.json`, and marked `refresh`, so the post on the site takes the seed's text.
+
 ## [3.0.298]
 
 ### Fixed

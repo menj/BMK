@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2061,6 +2061,79 @@ class Bismika_Setup {
 	 * reading" line pointing to it is added to the related articles named
 	 * in "crosslinks". Journaled.
 	 */
+	/**
+	 * 3.0.299: Wood Chopped Down and Missionary Belligerence, each at its own
+	 * address and published (owner's order, 11 December 2026). Each post is
+	 * found by its seed's title, whatever its status or address: one in the
+	 * Trash is restored, Wood Chopped Down leaves /missionary-belligerence/
+	 * if it still holds it, and Missionary Belligerence, if missing, is made
+	 * again by the articles step that runs next. Journaled.
+	 */
+	private static function own_addresses() {
+		global $wpdb;
+		$want = array(
+			'wood-chopped-down'       => array( 'file' => '2026-12-wood-chopped-down.json', 'date' => '' ),
+			'missionary-belligerence' => array( 'file' => '2026-12-missionary-belligerence.json', 'date' => '2026-12-08 00:00:00' ),
+		);
+		$done = array();
+		foreach ( $want as $slug => $w ) {
+			$seed  = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/articles/' . $w['file'] ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$title = (string) ( $seed['posts'][0]['title'] ?? '' );
+			if ( '' === $title ) {
+				continue;
+			}
+			/* The post of that title, a published one first, one in the Trash last; failing that, the one at the address or under it as an old slug. */
+			$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_title = %s ORDER BY ( post_status = 'publish' ) DESC, ( post_status = 'trash' ) ASC, ID ASC LIMIT 1", $title ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( ! $id ) {
+				$head = strtok( $title, ':' );
+				$id   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_wp_old_slug' WHERE p.post_type = 'post' AND p.post_title LIKE %s AND ( p.post_name IN ( %s, %s ) OR m.meta_value = %s ) ORDER BY ( p.post_status = 'publish' ) DESC, p.ID ASC LIMIT 1", $wpdb->esc_like( $head ) . '%', $slug, $slug . '__trashed', $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			}
+			if ( ! $id ) {
+				/* Not on the site: the articles step makes it from its seed. */
+				$applied = (array) get_option( 'bismika_articles_applied', array() );
+				$batch   = basename( $w['file'], '.json' );
+				if ( in_array( $batch, $applied, true ) ) {
+					self::$journal->record_option( 'bismika_articles_applied' );
+					update_option( 'bismika_articles_applied', array_values( array_diff( $applied, array( $batch ) ) ), false );
+				}
+				continue;
+			}
+			$post = get_post( $id );
+			self::$journal->record_post( $id );
+			self::$journal->record_post_raw( $id, array( 'post_name', 'post_status', 'post_date', 'post_date_gmt' ) );
+			self::$journal->record_meta( $id, '_wp_old_slug' );
+			if ( 'trash' === $post->post_status ) {
+				wp_untrash_post( $id );
+				$post = get_post( $id );
+			}
+			/* Wood Chopped Down goes first, so it has left /missionary-belligerence/ before that article is placed. */
+			$holder = (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_type IN ('post','page') AND post_status <> 'trash' AND ID <> %d LIMIT 1", $slug, $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( $holder ) {
+				self::row( 'Error', $title, sprintf( 'Left as it is: /%1$s/ is held by post %2$d', $slug, $holder ) );
+				continue;
+			}
+			$set = array( 'post_name' => $slug, 'post_status' => 'publish' );
+			if ( '' !== $w['date'] && 'publish' !== $post->post_status ) {
+				$set['post_date']     = $w['date'];
+				$set['post_date_gmt'] = get_gmt_from_date( $w['date'] );
+			}
+			if ( $post->post_name !== $slug && '' !== $post->post_name && false === strpos( $post->post_name, '__trashed' ) && ! in_array( $post->post_name, (array) get_post_meta( $id, '_wp_old_slug' ), true ) ) {
+				add_post_meta( $id, '_wp_old_slug', $post->post_name );
+			}
+			/* Straight in the table, so the article keeps its "updated" date. */
+			$wpdb->update( $wpdb->posts, $set, array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			delete_post_meta( $id, '_wp_old_slug', $slug );
+			/* Wood Chopped Down no longer claims the other article's address. */
+			delete_post_meta( $id, '_wp_old_slug', 'wood-chopped-down' === $slug ? 'missionary-belligerence' : 'wood-chopped-down' );
+			clean_post_cache( $id );
+			$done[] = '/' . $slug . '/';
+		}
+		delete_transient( 'bismika_redirect_rules' );
+		if ( $done ) {
+			self::row( 'Articles', __( 'Own addresses', 'bismika' ), sprintf( '%1$d published at their own addresses: %2$s', count( $done ), implode( ', ', $done ) ) );
+		}
+	}
+
 	private static function articles() {
 		global $wpdb;
 		$dir   = BISMIKA_DIR . '/inc/data/articles';

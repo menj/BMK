@@ -4,9 +4,11 @@
   {
    "slug": "missionary-belligerence",
    "own_slug": true,
+   "refresh": true,
    "title": "Missionary Belligerence: Provocation, the Gospel and the Qur'an",
    "excerpt": "Megaphones, mockery and Qur'an burning, judged by the New Testament, the churches' 2011 code of conduct and the Qur'an's own method.",
-   "status": "draft",
+   "status": "publish",
+   "date": "2026-12-08 00:00:00",
    "terms": {
     "category": [
      "polemical-rebuttals"
