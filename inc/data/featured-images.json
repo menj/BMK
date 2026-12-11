@@ -3190,5 +3190,17 @@
 		"width": 1280,
 		"height": 758,
 		"photo_id": 1750449
+	},
+	"council-of-nicaea": {
+		"file": "images/christianity/council-of-nicaea-photo.webp",
+		"title": "Lake İznik at dusk, the lake on which ancient Nicaea stood",
+		"alt": "Lake İznik at dusk, beside the site of ancient Nicaea",
+		"credit": "Photo by kareni on Pixabay",
+		"creator": "kareni",
+		"source": "https://pixabay.com/photos/lake-iznik-sunset-twilight-dusk-3374059/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 848,
+		"photo_id": 3374059
 	}
 }
