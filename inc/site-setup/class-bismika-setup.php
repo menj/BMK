@@ -3305,6 +3305,8 @@ class Bismika_Setup {
 		if ( $set ) {
 			delete_transient( 'bismika_redirect_rules' );
 			self::row( 'Articles', __( 'Schedule', 'bismika' ), sprintf( '%1$d redated: %2$s', count( $set ), implode( '; ', $set ) ) );
+			/* 3.0.299: articles just published may complete a response index (three on Charlie Kirk); `series` runs before this step. */
+			self::series();
 		}
 	}
 

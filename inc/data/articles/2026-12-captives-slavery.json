@@ -6,7 +6,9 @@
    "own_slug": true,
    "title": "Captives and Slavery: Apostate Prophet's Three Texts",
    "excerpt": "Apostate Prophet cites Qur'an 4:24, Muslim 1456 and al-Bukhari 2542 for sex slavery. Read in full, each says something else.",
-   "status": "draft",
+   "refresh": true,
+   "status": "publish",
+   "date": "2026-12-08 00:00:00",
    "terms": {
     "category": [
      "islam",

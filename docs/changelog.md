@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.300]
+
+### Fixed
+- Six articles dated 8 December 2026 in `schedule.json` never reached the live site, because the `schedule` step had not run there: Armenian genocide (`armenian-genocide-islam`), captives and slavery (`captives-slavery`), the Crusades (`crusades-conquest`), the "Islamic dilemma" (`islamic-dilemma`), and Charlie Kirk on 9/11 (`kirk-911-muslims`) and on Western civilisation (`kirk-islam-western-civilisation`). Their seeds are set to `publish`, dated 8 December, with `refresh`, so a draft already on the site takes the seed's text; Site Setup 184 runs `articles` and `schedule`, which publishes them.
+- The Charlie Kirk response index (/responses/charlie-kirk/) was never made: it needs three published articles, and only one was live. The `schedule` step now runs `series` after it publishes anything, since `series` comes earlier in the run.
+
+### Changed
+- `islamic-dilemma`: "Its author is not ignorant of the books… He is not malicious…" rewritten to the style rules ("It knows the books, for it describes what was done to them, and it tells its reader plainly what it confirms and what it does not.").
+
 ## [3.0.299]
 
 ### Fixed
