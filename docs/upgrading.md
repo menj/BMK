@@ -10,7 +10,7 @@ version changes.
 
 ## 3.0.303
 
-Site Setup 187 runs `reference_links`. Bible references in every post and page are linked to their verses, short forms such as "Matt. 15:26" and "Lk 22:38" included, and each verse is checked against the published chapters first. Only links are added; Undo removes them. Clear the cache afterwards.
+Site Setup 187 runs `article_fixes` and `reference_links`. Eight Bible references that cited the wrong verse are corrected in seven articles, and Bible references in every post and page are linked to their verses, short forms such as "Matt. 15:26" and "Lk 22:38" included, and each verse is checked against the published chapters first. Only links are added; Undo removes them. Clear the cache afterwards.
 
 ## 3.0.302
 

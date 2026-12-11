@@ -1083,7 +1083,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.303 =
-* Fixed: Bible references in every article and page linked to their verses, short forms included.
+* Fixed: Bible references in every article and page linked to their verses, short forms included; eight wrong verse references corrected.
 
 = 3.0.302 =
 * Added: eight new articles, scheduled two a day from 14 December.

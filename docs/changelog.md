@@ -13,7 +13,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `bismika_bible_link_text()` (`inc/site-setup/bible-esv.php`) reads short forms and Roman numerals ("Matt. 15:26", "Lk 22:38", "Isa.7:14", "1 Cor. 2:9", "I Corinthians 15:3"). "Is" and "Am" need a full stop, and a form with no stop needs a space, so "Is 7:14" and "Mt5:3" stay as text.
 - Every verse is checked before it is linked against `inc/data/bible-verses.json`, which records the verse anchors of all 1,189 chapters as published (31,102 verses), fetched 11 December 2026. A verse that does not exist (Genesis 4:47, Leviticus 29:30) stays as text. A verse the ESV omits (Matthew 17:21 and 16 others) links to its chapter.
 - A bare "5:2" takes its book only from the reference it continues in an unbroken list ("Matt. 15:26; 21:12"). It no longer links after "in" or "at", where the number may belong to another book or be a video time, or where it starts a new clause ("4:19 is explained by"). On the test site this gave 1,426 links in 192 posts, with no visible text changed and nothing more on a second run.
-- Site Setup 187 runs `reference_links`.
+- Eight Bible references that cited the wrong verse, seven of them to verses that do not exist, corrected (`article-fixes.json`, `replace`; owner's instruction, guest articles included): Matthew 27:93 to 27:63 (`synoptic-gospels-texts-on-jesus-compared`), I Cor. 30:3-4 to 10:3-4 (`art-of-gospels`), Matthew 16:36-44 to 26:36-44 (`vain-repetitions-matthew-67`), Luke 2:2239 to 2:22, 39 (`jesus-birth-narratives`), Genesis 49:5 to 29:5, Genesis 4:47 to 24:47 and Leviticus 29:30, 31:30 to Exodus 29:30, 31:10 (`mary-the-sister-of-aaron`), Exod. 15:32 to 15:22 (`kaaba-and-abrahamic-tradition`). Each correction was checked against the text quoted or argued in the article.
+- Site Setup 187 runs `article_fixes` and `reference_links`.
 
 ## [3.0.302]
 
