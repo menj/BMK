@@ -3226,5 +3226,17 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 2742643
+	},
+	"ahmed-deedat": {
+		"file": "images/islam/ahmed-deedat-photo.webp",
+		"title": "Speaker's microphone",
+		"alt": "A silver gooseneck microphone on a lectern, the hall behind it out of focus",
+		"credit": "Photo by Broesis on Pixabay",
+		"creator": "Broesis",
+		"source": "https://pixabay.com/photos/microphone-speech-lecture-speakers-2316268/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 936,
+		"photo_id": 2316268
 	}
 }
