@@ -3214,5 +3214,17 @@
 		"width": 1280,
 		"height": 797,
 		"photo_id": 1679746
+	},
+	"who-wrote-hebrews": {
+		"file": "images/christianity/who-wrote-hebrews-photo.webp",
+		"title": "Unaddressed letter with a wax seal",
+		"alt": "A blank envelope closed with a red wax seal, the brass seal stamp and a stick of wax beside it, with no name written on it",
+		"credit": "Photo by sik-life on Pixabay",
+		"creator": "sik-life",
+		"source": "https://pixabay.com/photos/letter-envelope-wax-seal-2742643/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 2742643
 	}
 }
