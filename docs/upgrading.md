@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.301
+
+Site Setup 185 runs `salutations` and `keyword_density`: focus keywords on 14 articles and a keyword share of 1–3% in nine. Undo restores the text. Clear the cache afterwards.
+
+## 3.0.300
+
+Site Setup 184 runs `articles`, `photos`, `article_images`, `salutations`, `schedule`, `redirects` and `god_honorifics`. A site still on Setup 181 or 182 also runs the steps of 183. Six articles dated 8 December are published, and the Charlie Kirk index appears at /responses/charlie-kirk/. Clear the cache afterwards.
+
 ## 3.0.299
 
 Site Setup 183 runs `slugs`, `own_addresses`, `articles`, `photos`, `article_images`, `salutations`, `schedule`, `redirects` and `god_honorifics`. Wood Chopped Down is restored and published at /wood-chopped-down/, and Missionary Belligerence is published at /missionary-belligerence/, dated 8 December 2026. From this version a site runs the steps of every release after its own, so the address renames held back since 3.0.143 are made now, /islamic-prayer/ among them. Clear the cache afterwards.

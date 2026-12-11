@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2851,6 +2851,132 @@ class Bismika_Setup {
 	}
 
 	/**
+	 * 3.0.301: focus keywords at 1–3% of an article's words (owner's rule,
+	 * 2026-12-11). Sets each listed article's Rank Math focus keywords, then
+	 * makes the listed replacements, in order, outside quotations, until the
+	 * keywords reach the floor; a replacement that would pass the ceiling is
+	 * left out. Guest articles get their focus keywords only: their text stays
+	 * as written (owner's rule).
+	 */
+	private static function keyword_density() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/keyword-density.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $data ) || empty( $data['posts'] ) ) {
+			return;
+		}
+		$min    = (float) ( $data['min'] ?? 1 );
+		$max    = (float) ( $data['max'] ?? 3 );
+		$keys   = 0;
+		$raised = 0;
+		$low    = array();
+		foreach ( (array) $data['posts'] as $slug => $e ) {
+			self::sub( count( $data['posts'] ) );
+			$post = bismika_post_by_slug( (string) $slug );
+			$kw   = array_values( array_filter( array_map( 'strval', (array) ( $e['keywords'] ?? array() ) ) ) );
+			if ( ! $post || ! $kw ) {
+				continue;
+			}
+			$fk = implode( ',', $kw );
+			if ( (string) get_post_meta( $post->ID, 'rank_math_focus_keyword', true ) !== $fk ) {
+				self::$journal->record_meta( $post->ID, 'rank_math_focus_keyword' );
+				update_post_meta( $post->ID, 'rank_math_focus_keyword', $fk );
+				$keys++;
+			}
+			$names = array_filter( array_map( 'trim', preg_split( '/,|&/', strtolower( (string) get_post_meta( $post->ID, BISMIKA_AUTHOR_META, true ) ) ) ) );
+			$guest = ! empty( $e['guest'] ) || ( $names && array_diff( $names, array( 'mohd elfie nieshaem juferi', 'bismika allahuma team' ) ) );
+			$content = (string) $post->post_content;
+			$d       = self::keyword_share( $content, $kw );
+			if ( ! $guest ) {
+				foreach ( (array) ( $e['replace'] ?? array() ) as $pair ) {
+					if ( $d >= $min ) {
+						break;
+					}
+					if ( ! is_array( $pair ) || 2 !== count( $pair ) ) {
+						continue;
+					}
+					foreach ( array( "'", '’', '&#8217;' ) as $ap ) {
+						$from = str_replace( "'", $ap, (string) $pair[0] );
+						if ( false === strpos( $content, $from ) ) {
+							continue;
+						}
+						$to    = str_replace( "'", $ap, (string) $pair[1] );
+						$parts = preg_split( '~(<blockquote\b.*?</blockquote>)~s', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+						foreach ( $parts as $i => $part ) {
+							if ( 0 === $i % 2 ) {
+								$parts[ $i ] = str_replace( $from, $to, $part );
+							}
+						}
+						$next = implode( '', $parts );
+						$nd   = self::keyword_share( $next, $kw );
+						if ( $nd <= $max ) {
+							$content = $next;
+							$d       = $nd;
+						}
+						break;
+					}
+				}
+				if ( $content !== (string) $post->post_content ) {
+					self::$journal->record_post_raw( $post->ID, array( 'post_content' ) );
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( $post->ID );
+					$raised++;
+				}
+			}
+			if ( $d < $min || $d > $max ) {
+				$low[] = $post->post_title . ' (' . number_format( $d, 1 ) . '%' . ( $guest ? ', guest' : '' ) . ')';
+			}
+		}
+		if ( $keys ) {
+			self::row( 'Keywords', __( 'Focus keywords', 'bismika' ), sprintf( _n( 'Set on %d article', 'Set on %d articles', $keys, 'bismika' ), $keys ) );
+		}
+		if ( $raised ) {
+			self::row( 'Keywords', __( 'Keyword share', 'bismika' ), sprintf( _n( 'Raised to 1–3%% in %d article', 'Raised to 1–3%% in %d articles', $raised, 'bismika' ), $raised ) );
+		}
+		if ( $low ) {
+			self::row( 'Keywords', __( 'Outside 1–3%', 'bismika' ), implode( '; ', $low ) );
+		}
+	}
+
+	/**
+	 * 3.0.301: the share of an article's words taken by its focus keywords, in
+	 * per cent: each keyword's uses times its length in words, over the words of
+	 * the text. Longer keywords are counted first, so a use is counted once.
+	 *
+	 * @param string   $html     Post content.
+	 * @param string[] $keywords Focus keywords.
+	 * @return float
+	 */
+	private static function keyword_share( $html, array $keywords ) {
+		$text = preg_replace( '~<!--.*?-->~s', ' ', (string) $html );
+		$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, 'UTF-8' );
+		$text = str_replace( array( "\u{00AD}", '’', '‘' ), array( '', "'", "'" ), $text );
+		/* The honorific ligatures (U+FD40 to U+FDFF) are not words and do not break a keyword: "Allah ﷻ and Yahweh" counts as "Allah and Yahweh". */
+		$text = preg_replace( '/\s*[\x{FD40}-\x{FDFF}]/u', '', $text );
+		$text = mb_strtolower( $text, 'UTF-8' );
+		$words = preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY );
+		$n     = count( $words );
+		if ( ! $n ) {
+			return 0.0;
+		}
+		usort( $keywords, static function ( $a, $b ) { return mb_strlen( $b ) - mb_strlen( $a ); } );
+		$used = 0;
+		foreach ( $keywords as $k ) {
+			$k = mb_strtolower( str_replace( '’', "'", trim( $k ) ), 'UTF-8' );
+			if ( '' === $k ) {
+				continue;
+			}
+			$re   = '/(?<![\p{L}\p{N}])' . preg_quote( $k, '/' ) . '(?![\p{L}\p{N}])/u';
+			$hits = preg_match_all( $re, $text );
+			if ( $hits ) {
+				$text  = preg_replace( $re, ' ', $text );
+				$used += $hits * count( preg_split( '/\s+/u', $k ) );
+			}
+		}
+		return 100 * $used / $n;
+	}
+
+	/**
 	 * 3.0.254: every article's FAQ moves after its Conclusion, to the end of
 	 * the text (owner's decision, 2026-12-05). Journaled.
 	 */
@@ -3305,6 +3431,8 @@ class Bismika_Setup {
 		if ( $set ) {
 			delete_transient( 'bismika_redirect_rules' );
 			self::row( 'Articles', __( 'Schedule', 'bismika' ), sprintf( '%1$d redated: %2$s', count( $set ), implode( '; ', $set ) ) );
+			/* 3.0.299: articles just published may complete a response index (three on Charlie Kirk); `series` runs before this step. */
+			self::series();
 		}
 	}
 

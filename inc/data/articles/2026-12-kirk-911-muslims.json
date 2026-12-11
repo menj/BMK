@@ -6,7 +6,9 @@
    "own_slug": true,
    "title": "9/11 and the Muslim Mayor: Charlie Kirk's Collective Guilt",
    "excerpt": "Charlie Kirk blamed a Muslim candidate for 9/11 by his faith. The Qur'an on guilt, the Muslims who died, and al-Ahzab on spreaders of alarm.",
-   "status": "draft",
+   "refresh": true,
+   "status": "publish",
+   "date": "2026-12-08 00:00:00",
    "terms": {
     "category": [
      "islam",

@@ -6,7 +6,9 @@
    "own_slug": true,
    "title": "Is Islam Compatible with the West? Charlie Kirk's Charge Answered",
    "excerpt": "Charlie Kirk said Islam was not compatible with Western civilisation. The West's debt to Muslim learning, its founders, and his own record.",
-   "status": "draft",
+   "refresh": true,
+   "status": "publish",
+   "date": "2026-12-08 00:00:00",
    "terms": {
     "category": [
      "islam",

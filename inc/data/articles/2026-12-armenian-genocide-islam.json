@@ -6,7 +6,9 @@
    "own_slug": true,
    "title": "The Armenian Genocide and Islam: Apostate Prophet's Charge",
    "excerpt": "Apostate Prophet blames Islam for the Armenian genocide. The Young Turks' nationalism and the Muslims who refused the orders say otherwise.",
-   "status": "draft",
+   "refresh": true,
+   "status": "publish",
+   "date": "2026-12-08 00:00:00",
    "terms": {
     "category": [
      "history",

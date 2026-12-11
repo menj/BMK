@@ -6,7 +6,9 @@
    "own_slug": true,
    "title": "The Crusades and Conquest: Apostate Prophet's History",
    "excerpt": "Apostate Prophet says Islam triggered the Crusades. The Qur'an, the rules of war and the chronicles of Jerusalem and 1204 say otherwise.",
-   "status": "draft",
+   "refresh": true,
+   "status": "publish",
+   "date": "2026-12-08 00:00:00",
    "terms": {
     "category": [
      "islam",

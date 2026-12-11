@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.301]
+
+### Added
+- Owner's rule (2026-12-11): an article's focus keywords take 1 to 3% of its words. Recorded in `.claude/CLAUDE.md`.
+- `keyword_density` step and `inc/data/keyword-density.json`: Rank Math focus keywords for 14 articles, and the text of nine of them raised to the rule by naming the subject where the text said "the doctrine", "the marriage" or "his death", outside quotations. Taqiyya 0.6% to 1.1%, the marriage of Aisha 0.7% to 1.0%, the death of Muhammad ﷺ 0.8% to 1.1%, Muhammad ﷺ and slavery 0.8% to 1.0%; Allah and Yahweh, Muhammad ﷺ in the Bible and the Johannine Comma take their primary keyword in a heading or the abstract. The five guest articles (the spread of Islam, Dar al-Islam, the Satanic verses, Luxenberg on the houris, the Prophet's ﷺ marriages) get focus keywords only; the step reports any article still outside 1–3%.
+
+## [3.0.300]
+
+### Fixed
+- Six articles dated 8 December 2026 in `schedule.json` never reached the live site, because the `schedule` step had not run there: Armenian genocide (`armenian-genocide-islam`), captives and slavery (`captives-slavery`), the Crusades (`crusades-conquest`), the "Islamic dilemma" (`islamic-dilemma`), and Charlie Kirk on 9/11 (`kirk-911-muslims`) and on Western civilisation (`kirk-islam-western-civilisation`). Their seeds are set to `publish`, dated 8 December, with `refresh`, so a draft already on the site takes the seed's text; Site Setup 184 runs `articles` and `schedule`, which publishes them.
+- The Charlie Kirk response index (/responses/charlie-kirk/) was never made: it needs three published articles, and only one was live. The `schedule` step now runs `series` after it publishes anything, since `series` comes earlier in the run.
+
+### Changed
+- `islamic-dilemma`: "Its author is not ignorant of the books… He is not malicious…" rewritten to the style rules ("It knows the books, for it describes what was done to them, and it tells its reader plainly what it confirms and what it does not.").
+
 ## [3.0.299]
 
 ### Fixed
