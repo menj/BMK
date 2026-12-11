@@ -3178,5 +3178,17 @@
 		"width": 1280,
 		"height": 855,
 		"photo_id": 4034017
+	},
+	"matthew-10-34": {
+		"file": "images/christianity/matthew-10-34-photo.webp",
+		"title": "Three European swords with ornate hilts",
+		"alt": "Three European swords with ornate hilts",
+		"credit": "Photo by AlLes on Pixabay",
+		"creator": "AlLes",
+		"source": "https://pixabay.com/photos/sword-weapons-hilt-blade-1750449/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 758,
+		"photo_id": 1750449
 	}
 }
