@@ -135,12 +135,16 @@ function bismika_redirect_rules() {
 	/* Earlier slugs of each article. */
 	global $wpdb;
 	$old = $wpdb->get_results( "SELECT m.post_id, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_wp_old_slug' AND p.post_status = 'publish' AND p.post_type IN ('post','page','bismika_video')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-	$by  = array();
+	$by      = array();
+	$claimed = function_exists( 'bismika_claimed_slugs' ) ? bismika_claimed_slugs() : array();
 	foreach ( $old as $o ) {
 		$slug = sanitize_title( (string) $o->meta_value );
 		$own = '' === $slug ? null : get_page_by_path( $slug, OBJECT, array( 'post', 'page', 'bismika_video' ) );
 		if ( '' === $slug || ( $own && 'publish' === $own->post_status ) ) {
 			continue; // A live address of its own: never redirected. 3.0.179: a draft or scheduled post there keeps the redirect until it is published.
+		}
+		if ( in_array( $slug, $claimed, true ) ) {
+			continue; // 3.0.298: an address an article seed claims (own_slug) is that article's, published or not; never sent to another post.
 		}
 		$by[ (int) $o->post_id ][] = array( $slug, 'exact' );
 		/* 3.0.141: an earlier address with a comment page ("/old-slug/comment-page-1") goes straight to the article. */

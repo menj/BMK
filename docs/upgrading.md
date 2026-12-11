@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.299
+
+Site Setup 183 runs `slugs`, `own_addresses`, `articles`, `photos`, `article_images`, `salutations`, `schedule`, `redirects` and `god_honorifics`. Wood Chopped Down is restored and published at /wood-chopped-down/, and Missionary Belligerence is published at /missionary-belligerence/, dated 8 December 2026. From this version a site runs the steps of every release after its own, so the address renames held back since 3.0.143 are made now, /islamic-prayer/ among them. Clear the cache afterwards.
+
+## 3.0.298
+
+Site Setup 182 runs `redirects`, which removes the Rank Math redirect from /missionary-belligerence/ to /wood-chopped-down/.
+
 ## 3.0.297
 
 Site Setup 181 runs `article_fixes` and `salutations`.

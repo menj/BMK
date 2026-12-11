@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '181';
+const BISMIKA_SETUP_VERSION = '183';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -193,6 +193,8 @@ const BISMIKA_SETUP_ADDED = array(
 	'178' => array( 'faq_new', 'faq_last', 'salutations', 'god_honorifics' ),
 	'179' => array( 'article_fixes', 'faq_new', 'faq_last', 'salutations', 'god_honorifics' ),
 	'180' => array( 'article_fixes', 'salutations' ),
+	'181' => array( 'slugs', 'own_addresses', 'articles', 'photos', 'article_images', 'salutations', 'schedule', 'redirects', 'god_honorifics' ),
+	'182' => array( 'slugs', 'own_addresses', 'articles', 'photos', 'article_images', 'salutations', 'schedule', 'redirects', 'god_honorifics' ),
 	'170' => array( 'faq_new', 'faq_last', 'salutations', 'god_honorifics' ),
 	'169' => array( 'retitles', 'photos', 'faq_new', 'faq_last', 'salutations', 'god_honorifics' ),
 	'164' => array( 'faq_new', 'faq_last', 'salutations', 'god_honorifics' ),
@@ -231,6 +233,31 @@ function bismika_setup_running() {
 	return $lock && time() - $lock < 6 * MINUTE_IN_SECONDS; // 3.0.254: a run the host killed is retried sooner
 }
 
+/**
+ * 3.0.299: the steps a site on Setup $state runs: those listed for its own
+ * version and for every later one, so a site that skips releases still runs
+ * the steps of the ones it skipped. Before, only the list for its own version
+ * ran, and the renames of `slugs` (among others) never reached a site that
+ * was not on exactly the version before them. Null means the full run: a
+ * site never set up, or one on a version with no list.
+ *
+ * @param string $state The Setup version the site last finished.
+ * @return array|null
+ */
+function bismika_setup_steps_since( $state ) {
+	$added = BISMIKA_SETUP_ADDED;
+	if ( ! isset( $added[ $state ] ) ) {
+		return null;
+	}
+	$steps = array();
+	foreach ( $added as $v => $list ) {
+		if ( (int) $v >= (int) $state && (int) $v < (int) BISMIKA_SETUP_VERSION ) {
+			$steps = array_merge( $steps, (array) $list );
+		}
+	}
+	return array_values( array_unique( $steps ) );
+}
+
 /** The run itself: called by the progress screen's request, by "Run again" and by WP-CLI. */
 function bismika_setup_maybe_run() {
 	if ( ! current_user_can( 'manage_options' ) && ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
@@ -245,8 +272,7 @@ function bismika_setup_maybe_run() {
 		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	}
 	ignore_user_abort( true );
-	$added = BISMIKA_SETUP_ADDED;
-	Bismika_Setup::run( isset( $added[ $state ] ) ? $added[ $state ] : null );
+	Bismika_Setup::run( bismika_setup_steps_since( $state ) );
 	update_option( 'bismika_setup_state', BISMIKA_SETUP_VERSION, false );
 	update_option( 'bismika_setup_seen', 0, false );
 	delete_option( 'bismika_setup_lock' );

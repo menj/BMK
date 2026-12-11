@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.297. This file records how the theme is built and the decisions
+Version 3.0.299. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -315,7 +315,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs once per `BISMIKA_SETUP_VERSION` (now "145"; `BISMIKA_SETUP_ADDED`
+Runs once per `BISMIKA_SETUP_VERSION` (now "183"; `BISMIKA_SETUP_ADDED`
 lists the steps a site at an older version runs alone), for a user with
 `manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
 inside the admin request: while a version is pending, `inc/site-setup/progress.php`
@@ -357,8 +357,11 @@ is in `docs/upgrading.md`; the 3.0.2 steps are in section 9z.
 Step `spam` also deletes WordPress's samples: `hello-world` (post) and
 `sample-page` (page) when `post_modified_gmt` equals `post_date_gmt`, and
 comments from `wapuu@wordpress.example` or "A WordPress Commenter". Not undone.
-A site at version N runs only `BISMIKA_SETUP_ADDED[N]`; a site at 10 runs
-domains, glossary and html_sitemap. Content decisions live in
+Since 3.0.299 a site at version N runs the steps of `BISMIKA_SETUP_ADDED[N]`
+and of every later list up to the current version (`bismika_setup_steps_since()`),
+so a site that skips releases still runs their steps; a version with no list
+(or a site never set up) has the full run. Before, a site ran
+`BISMIKA_SETUP_ADDED[N]` alone, and the steps of skipped releases never ran. Content decisions live in
 `inc/site-setup/data.php`, `inc/start-here/content.php` and `inc/data/`.
 
 Journal entries: option, meta, term_meta (3.0.2), post, term, term_deleted,
@@ -1045,7 +1048,7 @@ every permanent redirect. `bismika_redirect_rules()` lists them by key:
 `^(.+?)/(?:comments/)?feed(?:/(?:rss|rss2|atom|rdf))?$` to `/$1/`),
 `videos:multimedia`, `videos:gone:*`, `videos:moved:{slug}`, `slug:{id}`
 (each article's `_wp_old_slug` values, unless another item lives at that
-address), `yoast:{from}` (option `bismika_yoast_redirects`) and
+address or an article seed claims it with `own_slug`, published or not), `yoast:{from}` (option `bismika_yoast_redirects`) and
 `category-paths` (regex of all category slugs, `/$1/`, made only under
 `/%postname%/`; addresses another rule names exactly are excluded with a
 negative lookahead, as Rank Math tries matching rules in no fixed order), and
@@ -1378,6 +1381,7 @@ Site Setup at 3.0.2 (version 11):
 | `modern_years` | (code) | "CE" removed from modern years (2000 to 2099) in text and footnotes; ancient years keep it |
 | `schedule` | `inc/data/schedule.json` | articles redated once each; a past date stays published, a date ahead is Scheduled |
 | `slugs` | `inc/data/slugs.json` | addresses kept short and keyword-led (3.0.104 undid the long 3.0.76 ones); old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |
+| `own_addresses` | `inc/data/articles/` (two seeds) | Wood Chopped Down at /wood-chopped-down/ and Missionary Belligerence at /missionary-belligerence/, both published; found by title, restored from the Trash, neither keeping the other's address as an old slug (3.0.299) |
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |

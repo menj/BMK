@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.297
+Stable tag: 3.0.299
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,12 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.299 =
+Missionary Belligerence is published at /missionary-belligerence/ and Wood Chopped Down is restored at /wood-chopped-down/. Site Setup now runs the steps of releases a site skipped, so about 140 pending address renames are made. Site Setup version 183.
+
+= 3.0.298 =
+The address /missionary-belligerence/ is its own article again; the redirect from it to Wood Chopped Down is removed. Site Setup version 182.
 
 = 3.0.297 =
 Sections of the historical development of the Trinity reordered, and two headings that granted the critic's frame reworded. Site Setup version 181.
@@ -1063,6 +1069,14 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.299 =
+* Fixed: Wood Chopped Down restored at its own address; Missionary Belligerence published.
+* Fixed: Site Setup runs the steps of skipped releases; pending address renames are made.
+* Fixed: a fatal error in the reference_links step.
+
+= 3.0.298 =
+* Fixed: /missionary-belligerence/ no longer redirects to Wood Chopped Down.
 
 = 3.0.297 =
 * Changed: article section order and headings reviewed.

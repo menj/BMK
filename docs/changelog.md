@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.299]
+
+### Fixed
+- Wood Chopped Down and Missionary Belligerence each stand at their own address, published (owner's order). The new Site Setup step `own_addresses` finds each post by its seed's title, whatever its status or address: a post in the Trash is restored, Wood Chopped Down leaves /missionary-belligerence/ if it still holds it and moves to /wood-chopped-down/, and neither keeps the other's address as an old slug. A post the step cannot find is made again from its seed by the `articles` step. Journaled. Site Setup 183.
+
+- Site Setup runs the steps of every release after the site's own, not only the next one (`bismika_setup_steps_since()` in `inc/site-setup/site-setup.php`). A site that skipped releases between uploads never ran their steps: on the live site about 140 address renames in `inc/data/slugs.json` (from 3.0.143 on, among them /islamic-prayer/) were never made, though `slugs` was listed in Setups 108, 109, 117, 135, 136, 148 and 167. Setup 183 also lists `slugs` itself, so every pending rename is made, each with a 301 held by Rank Math. Tested on a copy of the site at Setup 150: 24 steps ran and the article moved to /islamic-prayer/.
+- A full Site Setup run stopped at the `reference_links` step with a fatal error: `inc/site-setup/god-honorifics.php` and `inc/site-setup/reference-links.php` both declared `bismika_reference_links()`. The first is renamed `bismika_reference_links_whole()` (it links each citation whole), with its four callers.
+
+### Changed
+- `inc/data/articles/2026-12-missionary-belligerence.json`: published, dated 8 December 2026 as in `schedule.json`, and marked `refresh`, so the post on the site takes the seed's text.
+- Missionary Belligerence: a seventh case under “Belligerence in practice”, a Christian viewer's reply to a Muslim on YouTube (December 2026: “We are used to lies from Islam”, “you deserve death and suffering”, “you will bow your knee”), set against 1 Peter 3:15–16, Titus 3:2 and Philippians 2:10–11; the abstract and the count of cases follow. The commenter is not named; the comment is linked with `nofollow`.
+
+## [3.0.298]
+
+### Fixed
+- /missionary-belligerence/ is the standalone article "Missionary Belligerence: Provocation, the Gospel and the Qur'an" and no longer redirects to Wood Chopped Down. `inc/data/slugs.json` sends `wood-chopped-down-christian-missionary-belligerence` straight to `wood-chopped-down`, without the step through `missionary-belligerence`, so `bismika_slug_now()` no longer resolves the new article's address to the older one.
+- `bismika_redirect_rules()` never redirects an address that an article seed claims with `own_slug` (`bismika_claimed_slugs()` in `inc/helpers.php`), whether that article is published or still a draft. Site Setup 182 runs `redirects`, which removes the Rank Math rule.
+
 ## [3.0.297]
 
 ### Changed
