@@ -3206,13 +3206,27 @@ class Bismika_Setup {
 		global $wpdb;
 		$file = BISMIKA_DIR . '/inc/data/reference-links.json';
 		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		if ( empty( $data['slugs'] ) ) {
+		if ( empty( $data['slugs'] ) && empty( $data['all'] ) ) {
 			return;
 		}
 		require_once __DIR__ . '/reference-links.php';
 		$changed = 0;
-		foreach ( (array) $data['slugs'] as $slug ) {
-			$post = bismika_post_by_slug( (string) $slug );
+		/*
+		 * 3.0.303: 'all' runs over every post and page (owner's rule: every Bible verse on the
+		 * site links to its page). Only links are added; no word of any article is changed.
+		 */
+		$posts = array();
+		if ( ! empty( $data['all'] ) ) {
+			$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','pending','private')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			foreach ( $ids as $id ) {
+				$posts[] = get_post( (int) $id );
+			}
+		} else {
+			foreach ( (array) $data['slugs'] as $slug ) {
+				$posts[] = bismika_post_by_slug( (string) $slug );
+			}
+		}
+		foreach ( $posts as $post ) {
 			if ( ! $post ) {
 				continue;
 			}

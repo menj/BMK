@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.302. This file records how the theme is built and the decisions
+Version 3.0.303. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -315,7 +315,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs once per `BISMIKA_SETUP_VERSION` (now "186"; `BISMIKA_SETUP_ADDED`
+Runs once per `BISMIKA_SETUP_VERSION` (now "187"; `BISMIKA_SETUP_ADDED`
 lists the steps a site at an older version runs alone), for a user with
 `manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
 inside the admin request: while a version is pending, `inc/site-setup/progress.php`
@@ -1466,6 +1466,17 @@ skips existing links, and stops at "Qur'an" or "Surah". Site Setup step
 KJV passages and their ESV replacements, including the "Further reading"
 line one article placed in another) to posts already on the site, then
 links their references; done slugs are kept in `bismika_bible_esv_applied`.
+
+From 3.0.303 every post and page is linked, guest articles included (links
+only, no word changed): step `reference_links` runs with `"all": true` in
+`inc/data/reference-links.json`. The linker also reads short forms and Roman
+numerals (`bismika_bible_abbrevs()`: "Matt. 15:26", "Lk 22:38", "I Corinthians
+15:3"; "Is" and "Am" only with a full stop). Each verse is checked against
+`inc/data/bible-verses.json` (`bismika_bible_verse_state()`: the last verse of
+every chapter as published, and the 17 verses the ESV omits, which link to
+their chapter); a verse that does not exist stays as text. A bare reference
+takes its book only from the one it continues in an unbroken list, never
+after "in" or "at" and never where it starts a clause.
 
 **Subject pages without /category/** (3.0.23): the site's subject pages are
 /christianity/ and /bible/bible-commentary/ (Rank Math, "Strip Category

@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.303]
+
+### Fixed
+- Bible references across the site link to their verses (owner's instruction). The `reference_links` step ran on 67 articles and knew only full book names; 545 references in 76 own articles and about 900 in 74 guest articles had no link. With `"all": true` in `inc/data/reference-links.json` it now runs over every post and page. It adds links only: no word of any article, guest articles included, is changed.
+- `bismika_bible_link_text()` (`inc/site-setup/bible-esv.php`) reads short forms and Roman numerals ("Matt. 15:26", "Lk 22:38", "Isa.7:14", "1 Cor. 2:9", "I Corinthians 15:3"). "Is" and "Am" need a full stop, and a form with no stop needs a space, so "Is 7:14" and "Mt5:3" stay as text.
+- Every verse is checked before it is linked against `inc/data/bible-verses.json`, which records the verse anchors of all 1,189 chapters as published (31,102 verses), fetched 11 December 2026. A verse that does not exist (Genesis 4:47, Leviticus 29:30) stays as text. A verse the ESV omits (Matthew 17:21 and 16 others) links to its chapter.
+- A bare "5:2" takes its book only from the reference it continues in an unbroken list ("Matt. 15:26; 21:12"). It no longer links after "in" or "at", where the number may belong to another book or be a video time, or where it starts a new clause ("4:19 is explained by"). On the test site this gave 1,426 links in 192 posts, with no visible text changed and nothing more on a second run.
+- Site Setup 187 runs `reference_links`.
+
 ## [3.0.302]
 
 ### Added
