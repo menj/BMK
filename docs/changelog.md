@@ -10,8 +10,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 - Eight new articles, each with a featured image, Rank Math focus keywords at 1–3% of its words and an FAQ block of seven or eight questions (`inc/data/articles/2026-12-*.json`): Matthew 10:34 (`matthew-10-34`), the Council of Nicaea (`council-of-nicaea`), John 14:28 (`john-14-28`), who wrote Hebrews (`who-wrote-hebrews`), Ahmed Deedat (`ahmed-deedat`), Proverbs 30:4 (`proverbs-30-4`), Luke 14:26 (`luke-14-26`) and the documentary hypothesis (`documentary-hypothesis`). Each is 2,000 to 3,000 words and seeded as a draft.
-- `schedule.json`: the new articles are dated two a day from 14 to 20 December 2026, on days that leave room for the articles already dated (14, 16 and 18 December); dates already in the file are unchanged. Two further slugs, `third-choice-mark-durie` and `jesus-vs-muhammad`, are dated for 17 and 20 December and are skipped until their seeds exist.
-- Site Setup 186 runs `articles`, `photos`, `article_images`, `salutations`, `schedule` and `god_honorifics`.
+- `schedule.json`: the new articles are dated two a day from 14 to 20 December 2026, on days that leave room for the articles already dated (14, 16 and 18 December); dates already in the file are unchanged.
+
+### Changed
+- The existing article at /jesus-and-muhammad-compared/ now targets "jesus vs muhammad" instead of a new article on the same subject (owner's decision): retitled "Jesus vs Muhammad: Contrasting the Prophet Jesus and the Prophet Muhammad" (`retitles.json`), SEO title and meta description in `inc/data/optimise/2026-12-optimise-08.json`, and focus keywords "jesus vs muhammad" and "jesus and muhammad" with the keyword in the opening paragraph, a new heading and the image's alt text (`keyword-density.json`), 0.3% to 1.2%.
+- The review of Mark Durie's *The Third Choice* is paused (owner's decision); its groundwork is in `.claude/drafts/third-choice-durie.md` and nothing is seeded or scheduled.
+- Site Setup 186 runs `optimise`, `articles`, `photos`, `article_images`, `retitles`, `salutations`, `schedule`, `god_honorifics` and `keyword_density`.
 
 ## [3.0.301]
 

@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.302 =
-Eight new articles, saved as drafts and scheduled two a day from 14 December. Site Setup version 186.
+Eight new articles, saved as drafts and scheduled two a day from 14 December; the Jesus and Muhammad article retargeted to "jesus vs muhammad". Site Setup version 186.
 
 = 3.0.301 =
 Focus keywords at 1–3% of each article's words, applied to 14 articles. Site Setup version 185.
@@ -1081,6 +1081,7 @@ See docs/changelog.md for the full version history.
 
 = 3.0.302 =
 * Added: eight new articles, scheduled two a day from 14 December.
+* Changed: the Jesus and Muhammad article retitled and retargeted to "jesus vs muhammad".
 
 = 3.0.301 =
 * Added: focus keywords and a 1–3% keyword share on 14 articles.

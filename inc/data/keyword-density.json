@@ -290,6 +290,30 @@
     "why was the prophet polygamous"
    ],
    "guest": true
+  },
+  "jesus-and-muhammad-compared": {
+   "keywords": [
+    "jesus vs muhammad",
+    "jesus and muhammad"
+   ],
+   "replace": [
+    [
+     "(contrasting the prophet)",
+     "(Jesus vs Muhammad)"
+    ],
+    [
+     "Christians often like to contrast",
+     "Christians who stage the comparison as “Jesus vs Muhammad” often like to contrast"
+    ],
+    [
+     "Proper use of force can usually take place",
+     "<h2>Jesus vs Muhammad on the use of force</h2>\n\nProper use of force can usually take place"
+    ],
+    [
+     "The prophets and messengers of God are all essentially of the same spirit.",
+     "Jesus ﵇ and Muhammad ﷺ, like all the prophets and messengers of God, are essentially of the same spirit."
+    ]
+   ]
   }
  }
 }
