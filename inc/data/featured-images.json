@@ -3250,5 +3250,17 @@
 		"width": 1280,
 		"height": 853,
 		"photo_id": 8244663
+	},
+	"luke-14-26": {
+		"file": "images/christianity/luke-14-26-photo.webp",
+		"title": "An old hand held by a young one",
+		"alt": "A young hand holding the wrinkled hand of an elderly person",
+		"credit": "Photo by PublicDomainPictures on Pixabay",
+		"creator": "PublicDomainPictures",
+		"source": "https://pixabay.com/photos/hands-old-young-holding-caring-216982/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 989,
+		"photo_id": 216982
 	}
 }
