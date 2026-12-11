@@ -3262,5 +3262,17 @@
 		"width": 1280,
 		"height": 989,
 		"photo_id": 216982
+	},
+	"documentary-hypothesis": {
+		"file": "images/christianity/documentary-hypothesis-photo.webp",
+		"title": "Hebrew script written with a quill",
+		"alt": "A quill and ink beside a scroll written in Hebrew script",
+		"credit": "Photo by zofiaEliyahu on Pixabay",
+		"creator": "zofiaEliyahu",
+		"source": "https://pixabay.com/photos/scroll-feather-ink-caligraphy-1410168/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 859,
+		"photo_id": 1410168
 	}
 }
