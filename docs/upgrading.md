@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.314
+
+Site Setup 198 runs `articles`, `schedule` and `salutations`. The op-ed on the Milwaukee mosque shooting is published.
+
 ## 3.0.313
 
 Site Setup 197 runs `articles`, `article_fixes`, `footnote_order` and `salutations`. The Wheaton Quran burning is added to the Missionary Belligerence article.
