@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.307
+Stable tag: 3.0.308
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.308 =
+The article on the Hebrew Qur'an no longer calls God "Yahweh". Site Setup version 192.
 
 = 3.0.307 =
 The study "Origins of Yahweh" is scheduled for 12 December 2026, 21:00. Site Setup version 191.
@@ -1093,6 +1096,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.308 =
+* Changed: the sentence in "The Word Elohim in the Hebrew Qur'an" that names God "Yahweh or Elohim" now reads "Elohim".
 
 = 3.0.307 =
 * Changed: the study "Origins of Yahweh" is scheduled for 12 December 2026 at 21:00.

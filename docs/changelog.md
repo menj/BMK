@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.308]
+
+### Changed
+- `elohim-in-the-hebrew-quran`: "commonly referred to as Yahweh or Elohim" reads "commonly referred to as Elohim" (`article-fixes.json`, owner's instruction). Guest articles that use the name Yahweh as written by their authors are left as written (owner's rule).
+- Site Setup 192 runs `article_fixes`.
+
 ## [3.0.307]
 
 ### Changed
