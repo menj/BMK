@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.315]
+
+### Added
+- `muhammad-cross-dressing`: the Arabic of the sentence in al-Bukhari, no. 3775, "Do not hurt me regarding ʿĀʾisha…", set in the text before the transliteration of the decisive phrase (`inc/data/article-fixes.json`, owner's request). The wording was checked against the Sultaniyya edition and the critics' own page.
+- Site Setup 199 runs `article_fixes` and `salutations`.
+
 ## [3.0.314]
 
 ### Changed
