@@ -1092,8 +1092,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.306 =
-* Added: the study "Origins of Yahweh", built on four Haaretz reports on Kuntillet Ajrud, Tel Dan, Timna and Qeiyafa, saved as a draft with its featured image.
-* Changed: the article on Allah and Yahweh states the author's thesis that Yahweh is Satan, Satanic and not Allah, with the Hebrew evidence.
+* Added: the study "Origins of Yahweh", built on four Haaretz reports and the Yahwist passages of the Hebrew text, with a short account of the Four Source Theory, saved as a draft with its featured image.
+* Changed: the article on Allah and Yahweh states that Allah and Elohim are one God and that Yahweh, the figure of the Yahwist source, is Satan, Satanic and not Allah.
 
 = 3.0.305 =
 * Added: the article on the charge of cross-dressing answers each report in the critics’ article (al-Bukhārī 2581 and 3775, Muslim 2442 and 2401, al-Bukhārī 371) with sources, wording and gradings.
