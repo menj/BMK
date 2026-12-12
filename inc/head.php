@@ -202,9 +202,10 @@ add_action( 'wp_head', function() {
         $url  = home_url( add_query_arg( [] ) );
     }
 
-    // Truncate description to ~160 chars for SERP
-    if ( mb_strlen( $desc ) > 160 ) {
-        $desc = wp_trim_words( $desc, 25, '…' );
+    // 3.0.317: a description fits a results line (155 characters), cut at a word.
+    $desc = bismika_seo_cut( $desc, BISMIKA_SEO_DESC_MAX );
+    if ( '' === $desc ) {
+        $desc = bismika_seo_cut( get_bloginfo( 'description' ), BISMIKA_SEO_DESC_MAX );
     }
 
     // Standard meta description tag

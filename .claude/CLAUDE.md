@@ -107,6 +107,12 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Footnotes run 1, 2, 3, 4 ... in the order they appear in the text**, and the notes list follows the same order; never 1, 3, 4, 2.
 - Applies to ALL articles and pages, guest articles included. The `footnote_order` step enforces it on the live site; list it in `BISMIKA_SETUP_ADDED` for any Setup version that writes text. Before finalising content, run `python3 .claude/tools/footnote_fix.py`; it must report 0 posts needing a fix.
 
+## Search defaults (owner's rule, set 2026-12-12)
+
+- **Every page follows Google's Search Engine Optimization Starter Guide**: a unique title of 60 characters or fewer, a unique description of 70 to 155 characters, a short keyword-led address, one h1 and headings in order, descriptive anchor text (never "here", "article" or "click here"), alt text on every content picture, search-result pages out of the crawl.
+- **Rank Math decides wherever it holds a value.** The theme's defaults (`inc/seo-defaults.php`) apply only where Rank Math offers nothing or has nothing filled in for that page.
+- Before finalising an article, run `python3 .claude/tools/seo_check.py <seed json>`; no finding may remain except a slug already live.
+
 ## Writing skills (owner's rule, set 2026-12-04)
 
 - **Three skills in `.claude/skills/` are binding on all English content** (articles, sections, preambles, notes, FAQs, captions, excerpts, changelog and readme prose): `anti-ai-writing-style` (banned words, no "not X but Y" reframes, no contractions, no em dashes), `menj-voice-profile` (refuse the opponent's frame, evidence stack to verdict, citation integrity) and `academic-research` (source verification, claim faithfulness, citation format). Read each before drafting or revising, and apply every hard rule in it.

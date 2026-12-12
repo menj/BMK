@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.316' );
+define( 'BISMIKA_VERSION', '3.0.317' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -49,6 +49,7 @@ require BISMIKA_DIR . '/inc/glossary-linker.php';   // Opt-in glossary linking.
 require BISMIKA_DIR . '/inc/ads.php';               // Fixed AdSense slots.
 require BISMIKA_DIR . '/inc/schema.php';            // schema.org graph, with or without Rank Math (3.0.1).
 require BISMIKA_DIR . '/inc/head.php';              // Analytics, canonical, meta description, Open Graph.
+require BISMIKA_DIR . '/inc/seo-defaults.php';      // Search defaults after Google's starter guide; Rank Math decides where it has a value (3.0.317).
 
 /* Block theme integration (3.0.0) */
 require BISMIKA_DIR . '/inc/links.php';             // Internal links always on the site's permalinks (3.0.1).

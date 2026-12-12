@@ -737,15 +737,17 @@
 		},
 		"quran-abraham-and-the-idols": {
 			"from": [
-				"Abraham and the Idols: Did the Qur'an Borrow It? %sep% %sitename%"
+				"Abraham and the Idols: Did the Qur'an Borrow It? %sep% %sitename%",
+				"Did the Qur'an Copy the Story of Abraham and the Idols? %sep% %sitename%"
 			],
-			"to": "Did the Qur'an Copy the Story of Abraham and the Idols? %sep% %sitename%"
+			"to": "Abraham and the Idols in the Qur'an %sep% %sitename%"
 		},
 		"before-you-convert-to-islam-list-answered": {
 			"from": [
-				"Before You Convert to Islam: A Viral List Answered %sep% %sitename%"
+				"Before You Convert to Islam: A Viral List Answered %sep% %sitename%",
+				"“Before You Convert to Islam” %sep% %sitename%"
 			],
-			"to": "“Before You Convert to Islam” %sep% %sitename%"
+			"to": "Before You Convert to Islam, Answered %sep% %sitename%"
 		},
 		"is-the-comforter-the-holy-spirit": {
 			"from": [
@@ -767,39 +769,45 @@
 		},
 		"can-god-die": {
 			"from": [
-				"Can God Die? The Bible, the Cross and the Qur'an %sep% %sitename%"
+				"Can God Die? The Bible, the Cross and the Qur'an %sep% %sitename%",
+				"Can God Die? %sep% %sitename%"
 			],
-			"to": "Can God Die? %sep% %sitename%"
+			"to": "Can God Die? The Bible and the Cross %sep% %sitename%"
 		},
 		"paul-meat-sacrificed-to-idols": {
 			"from": [
-				"Meat Sacrificed to Idols: Paul Against Jesus and Acts 15 %sep% %sitename%"
+				"Meat Sacrificed to Idols: Paul Against Jesus and Acts 15 %sep% %sitename%",
+				"Paul, Jesus and Meat Sacrificed to Idols %sep% %sitename%"
 			],
-			"to": "Paul, Jesus and Meat Sacrificed to Idols %sep% %sitename%"
+			"to": "Paul on Meat Sacrificed to Idols %sep% %sitename%"
 		},
 		"haman-in-the-quran": {
 			"from": [
-				"Haman in the Qur'an: Answering the Anachronism Charge %sep% %sitename%"
+				"Haman in the Qur'an: Answering the Anachronism Charge %sep% %sitename%",
+				"Haman in the Qur'an: A Persian Courtier in Pharaoh's Egypt? %sep% %sitename%"
 			],
-			"to": "Haman in the Qur'an: A Persian Courtier in Pharaoh's Egypt? %sep% %sitename%"
+			"to": "Haman in the Qur'an: The Charge Answered %sep% %sitename%"
 		},
 		"abraham-and-the-fatherhood-of-god": {
 			"from": [
-				"The Fatherhood of God: Did Abraham Call God Father? %sep% %sitename%"
+				"The Fatherhood of God: Did Abraham Call God Father? %sep% %sitename%",
+				"Did Abraham Call God \"Father\"? %sep% %sitename%"
 			],
-			"to": "Did Abraham Call God \"Father\"? %sep% %sitename%"
+			"to": "Abraham and the Fatherhood of God %sep% %sitename%"
 		},
 		"deuteronomy-22-28-29": {
 			"from": [
-				"Deuteronomy 22:28-29: Rape, Marriage and the Bible %sep% %sitename%"
+				"Deuteronomy 22:28-29: Rape, Marriage and the Bible %sep% %sitename%",
+				"Deuteronomy 22:28-29: Must a Raped Virgin Marry Her Rapist? %sep% %sitename%"
 			],
-			"to": "Deuteronomy 22:28-29: Must a Raped Virgin Marry Her Rapist? %sep% %sitename%"
+			"to": "Deuteronomy 22:28-29 on Rape and Marriage %sep% %sitename%"
 		},
 		"deuteronomy-21-10-14": {
 			"from": [
-				"Deuteronomy 21:10-14: The Captive Woman Law Explained %sep% %sitename%"
+				"Deuteronomy 21:10-14: The Captive Woman Law Explained %sep% %sitename%",
+				"Deuteronomy 21:10-14: Was the Captive Bride Law Humane? %sep% %sitename%"
 			],
-			"to": "Deuteronomy 21:10-14: Was the Captive Bride Law Humane? %sep% %sitename%"
+			"to": "Deuteronomy 21:10-14: Captive Woman Law %sep% %sitename%"
 		},
 		"disparaging-depictions-of-the-prophets-in-the-bible": {
 			"from": [
@@ -817,15 +825,17 @@
 		},
 		"mariyah-al-qibtiyyah": {
 			"from": [
-				"Mariyah al-Qibtiyyah: Wife or Concubine of the Prophet? %sep% %sitename%"
+				"Mariyah al-Qibtiyyah: Wife or Concubine of the Prophet? %sep% %sitename%",
+				"Mariyah al-Qibtiyyah %sep% %sitename%"
 			],
-			"to": "Mariyah al-Qibtiyyah %sep% %sitename%"
+			"to": "Mariyah al-Qibtiyyah: Wife or Concubine? %sep% %sitename%"
 		},
 		"muslims-not-leaving-islam-pew-2026": {
 			"from": [
-				"Are Muslims Leaving Islam? What Pew's 2026 Data Show %sep% %sitename%"
+				"Are Muslims Leaving Islam? What Pew's 2026 Data Show %sep% %sitename%",
+				"Muslims Are Not Leaving Islam %sep% %sitename%"
 			],
-			"to": "Muslims Are Not Leaving Islam %sep% %sitename%"
+			"to": "Are Muslims Leaving Islam? Pew 2026 %sep% %sitename%"
 		},
 		"miracles-of-the-prophet-muhammad-al-nawawi": {
 			"from": [
@@ -841,9 +851,126 @@
 		},
 		"preserved-authenticity-of-the-quran": {
 			"from": [
-				"Preservation of the Qur'an: How the Text Was Kept %sep% %sitename%"
+				"Preservation of the Qur'an: How the Text Was Kept %sep% %sitename%",
+				"The Preserved Authenticity of the Qur'an %sep% %sitename%"
 			],
-			"to": "The Preserved Authenticity of the Qur'an %sep% %sitename%"
+			"to": "Preservation of the Qur'an: The Evidence %sep% %sitename%"
+		},
+		"rahim-and-samad": {
+			"from": [
+				"The Womb and al-Samad: Two Texts the Missionaries Mock %sep% %sitename%"
+			],
+			"to": "The Womb and al-Samad Answered %sep% %sitename%"
+		},
+		"ahmed-deedat": {
+			"from": [
+				"Ahmed Deedat: His Life, Method and Debates %sep% %sitename%"
+			],
+			"to": "Ahmed Deedat: Life, Method and Debates %sep% %sitename%"
+		},
+		"council-of-nicaea": {
+			"from": [
+				"Council of Nicaea: When It Met and What It Decided %sep% %sitename%"
+			],
+			"to": "Council of Nicaea: What It Decided %sep% %sitename%"
+		},
+		"documentary-hypothesis": {
+			"from": [
+				"Documentary Hypothesis: Who Wrote the Torah? %sep% %sitename%"
+			],
+			"to": "Documentary Hypothesis and the Torah %sep% %sitename%"
+		},
+		"nature-of-islamic-dawah": {
+			"from": [
+				"Da’wah in Islam: Isma’il al-Faruqi on Its Nature %sep% %sitename%"
+			],
+			"to": "Islamic Da’wah: al Faruqi on Its Nature %sep% %sitename%"
+		},
+		"dawah-dialogue": {
+			"from": [
+				"Da’wah Dialogue: al-Faruqi, Ahmad and Cragg on Transcendence %sep% %sitename%"
+			],
+			"to": "Da’wah Dialogue: al Faruqi Questioned %sep% %sitename%"
+		},
+		"john-14-28": {
+			"from": [
+				"John 14:28: The Father Is Greater Than I, Explained %sep% %sitename%"
+			],
+			"to": "John 14:28: The Father Is Greater %sep% %sitename%"
+		},
+		"luke-14-26": {
+			"from": [
+				"Luke 14:26: Hate Your Father and Mother, Explained %sep% %sitename%"
+			],
+			"to": "Luke 14:26: Hate Father and Mother? %sep% %sitename%"
+		},
+		"milwaukee-mosque-shooting": {
+			"from": [
+				"Milwaukee Mosque Shooting: A 21-Year-Old Guard Met a Gunman at the Door %sep% %sitename%"
+			],
+			"to": "Milwaukee Mosque Shooting: Dawud Alston %sep% %sitename%"
+		},
+		"origins-of-yahweh": {
+			"from": [
+				"Origins of Yahweh: Archaeology and the Hebrew Text %sep% %sitename%"
+			],
+			"to": "Origins of Yahweh: Archaeology and Text %sep% %sitename%"
+		},
+		"proverbs-30-4": {
+			"from": [
+				"Proverbs 30:4: His Son's Name and the Trinity Claim %sep% %sitename%"
+			],
+			"to": "Proverbs 30:4: His Son's Name %sep% %sitename%"
+		},
+		"who-wrote-hebrews": {
+			"from": [
+				"Who Wrote Hebrews? What the Early Church Said %sep% %sitename%"
+			],
+			"to": "Who Wrote Hebrews? The Early Church %sep% %sitename%"
+		}
+	},
+	"descriptions": {
+		"paul-meat-sacrificed-to-idols": {
+			"from": [
+				"Acts 15 and Revelation forbid meat sacrificed to idols; Paul told Christians to eat it. Whose ruling stands, and why does the Qur'an keep the apostles' rule?"
+			],
+			"to": "Acts 15 and Revelation forbid meat sacrificed to idols; Paul allowed it. Whose ruling stands, and why does the Qur'an keep the apostles' rule?"
+		},
+		"abraham-and-the-fatherhood-of-god": {
+			"from": [
+				"Abraham never called God \"Father\". What the fatherhood of God means in the Bible, why it proves nothing about Jesus, and how the Qur'an speaks of God's love."
+			],
+			"to": "Abraham never called God \"Father\". The fatherhood of God in the Bible, why it proves nothing about Jesus, and how the Qur'an speaks of God's love."
+		},
+		"deuteronomy-21-10-14": {
+			"from": [
+				"Deuteronomy 21:10-14 lets a soldier take a captive woman as his wife. Missionaries call it humane. We read the text, the rabbis and Islam's rules on captives."
+			],
+			"to": "Deuteronomy 21:10-14 lets a soldier take a captive woman as his wife. Missionaries call it humane. The text, the rabbis and Islam's rules on captives."
+		},
+		"al-faruqi-christian-ethics": {
+			"from": [
+				"Isma'il Raji al Faruqi argued that Christian doctrine departed from the ethic Jesus taught. His case against original sin and saviourism, and what Islam adds."
+			],
+			"to": "Isma'il Raji al Faruqi argued that Christian doctrine left the ethic Jesus taught: his case against original sin and saviourism, and what Islam adds."
+		},
+		"documentary-hypothesis": {
+			"from": [
+				"The documentary hypothesis says the Torah was compiled from later sources. Why the Muslim case is older than Wellhausen: the Torah itself, the Talmud and Ibn Ezra."
+			],
+			"to": "The documentary hypothesis says the Torah came from later sources. Why the Muslim case is older than Wellhausen: the Torah itself, the Talmud and Ibn Ezra."
+		},
+		"milwaukee-mosque-shooting": {
+			"from": [
+				"Dawud Alston died guarding the Milwaukee Islamic Dawah Center at Friday prayer. The Milwaukee mosque shooting, anti-Muslim hate and missionary belligerence."
+			],
+			"to": "Dawud Alston died guarding the Milwaukee Islamic Dawah Center. The Milwaukee mosque shooting, anti-Muslim hate and missionary belligerence."
+		},
+		"origins-of-yahweh": {
+			"from": [
+				"Origins of Yahweh: the finds at Kuntillet Ajrud, Tel Dan and Timna and the Hebrew text show a regional god, distinct from Elohim. Yahweh is Satan, not Allah."
+			],
+			"to": "The finds at Kuntillet Ajrud, Tel Dan and Timna and the Hebrew text show a regional god, distinct from Elohim. Yahweh is Satan, not Allah."
 		}
 	}
 }
