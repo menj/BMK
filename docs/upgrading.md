@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.312
+
+Site Setup 196 runs `articles`, `photos`, `schedule`, `series`, `footnote_order` and `salutations`. The Kirk articles publish and the Kirk index appears. Footnotes are renumbered in the order they appear on every article and page.
+
+## 3.0.311
+
+Site Setup 195 runs `articles`, `photos`, `faq_new`, `salutations` and `god_honorifics`. The op-ed on the Milwaukee mosque shooting is added as a draft with its featured picture.
+
 ## 3.0.310
 
 Site Setup 194 runs `revisions`, `faq_new`, `salutations` and `god_honorifics`. The article at /yahweh-divine-name/ is replaced by the rewritten version (the earlier text stays in the article's revisions) and gains six FAQ questions. Clear the cache afterwards.
