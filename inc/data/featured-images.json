@@ -3286,17 +3286,5 @@
 		"width": 1280,
 		"height": 860,
 		"photo_id": 900000001
-	},
-	"milwaukee-mosque-shooting": {
-		"file": "images/op-ed/milwaukee-mosque-shooting-photo.webp",
-		"title": "A modern mosque with a dome and minaret under a clear blue sky",
-		"alt": "A mosque with a dome and a minaret under a clear blue sky, illustrating the Milwaukee mosque shooting",
-		"credit": "Photo by Astrel Fisher on Pexels",
-		"creator": "Astrel Fisher",
-		"source": "https://www.pexels.com/photo/modern-mosque-architecture-in-genk-belgium-40053967/",
-		"license": "https://www.pexels.com/license/",
-		"width": 1280,
-		"height": 853,
-		"photo_id": 40053967
 	}
 }

@@ -9,7 +9,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ## [3.0.311]
 
 ### Added
-- Op-ed `milwaukee-mosque-shooting` (`inc/data/articles/2026-12-milwaukee-mosque-shooting.json`, owner's instruction), a draft: the shooting at the Milwaukee Islamic Dawah Center on 11 December 2026 and the San Diego attack of 18 May 2026, from CNN, the San Diego Police Department and the Associated Press; the anti-Muslim hate figures reported by CNN from CAIR; the link to the polemic against Islam, with the study on missionary belligerence, the Karen Armstrong essay and the reply to Charlie Kirk; Qur'an 22:40; al-Tirmidhi no. 1421 with its gradings; four demands. Six FAQ questions. Featured picture: a mosque photograph by Astrel Fisher (Pexels).
+- Op-ed `milwaukee-mosque-shooting` (`inc/data/articles/2026-12-milwaukee-mosque-shooting.json`, owner's instruction), a draft: the shooting at the Milwaukee Islamic Dawah Center on 11 December 2026 and the San Diego attack of 18 May 2026, from CNN, the San Diego Police Department and the Associated Press; the anti-Muslim hate figures reported by CNN from CAIR; the link to the polemic against Islam, with the study on missionary belligerence, the Karen Armstrong essay and the reply to Charlie Kirk; Qur'an 22:40; al-Tirmidhi no. 1421 with its gradings; four demands. Six FAQ questions. Featured picture: an aerial view of the Milwaukee Islamic Dawah Center on 11 December 2026, and a portrait of Dawud (David) Alston in the text (both supplied by the owner, shipped in `media/images/op-ed/`).
 - Site Setup 195 runs `articles`, `photos`, `faq_new`, `salutations` and `god_honorifics`.
 
 ## [3.0.310]

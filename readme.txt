@@ -1107,7 +1107,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.311 =
-* Added: the op-ed "Milwaukee Mosque Shooting: The Guard Who Stood at the Door", saved as a draft with a featured image and six FAQ questions.
+* Added: the op-ed "Milwaukee Mosque Shooting: The Guard Who Stood at the Door", saved as a draft with an aerial picture of the centre, a portrait of Dawud Alston and six FAQ questions.
 
 = 3.0.310 =
 * Changed: the article on the Divine Name is rewritten: Elohim is the God of the Bible and Yahweh is the figure of the Yahwist, with a short account of the Four Source Theory.
