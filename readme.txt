@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.312
+Stable tag: 3.0.313
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.313 =
+The Wheaton Quran burning, reported by NBC Chicago, is added to the Milwaukee op-ed and to the Missionary Belligerence article. Site Setup version 197.
 
 = 3.0.312 =
 Footnote numbers now run 1, 2, 3 in order, and numbers that stand together become one. Site Setup version 196.
@@ -1108,6 +1111,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.313 =
+* Added: the Wheaton Quran burning of December 2026, from NBC Chicago, in the Milwaukee op-ed and in the Missionary Belligerence article.
 
 = 3.0.312 =
 * Fixed: footnote numbers run 1, 2, 3 in the order they appear, in every article; numbers that stand together are one number with the notes joined.

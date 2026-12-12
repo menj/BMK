@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.313
+
+Site Setup 197 runs `articles`, `article_fixes`, `footnote_order` and `salutations`. The Wheaton Quran burning is added to the Missionary Belligerence article.
+
 ## 3.0.312
 
 Site Setup 196 runs `articles`, `photos`, `schedule`, `series`, `footnote_order` and `salutations`. The Kirk articles publish and the Kirk index appears. Footnotes are renumbered in the order they appear on every article and page.
