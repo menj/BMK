@@ -547,6 +547,11 @@
    },
    {
     "before": "How revelation came to him",
+    "marker": "bm:cd-wood-costume",
+    "html": "<!-- bm:cd-wood-costume -->\n<!-- wp:image {\"width\":\"533px\",\"align\":\"center\",\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image aligncenter size-full is-resized\"><picture><source srcset=\"{{theme_uri}}/media/images/muhammad/david-wood-nightgown.avif\" type=\"image/avif\"><img src=\"{{theme_uri}}/media/images/muhammad/david-wood-nightgown.webp\" alt=\"David Wood on camera in a pink lace-trimmed nightgown and glasses, in front of a bookshelf\" width=\"533\" height=\"391\" style=\"width:533px\" loading=\"lazy\"/></picture><figcaption class=\"wp-element-caption\">David Wood on camera in a woman’s nightgown.</figcaption></figure>\n<!-- /wp:image -->\n\n"
+   },
+   {
+    "before": "How revelation came to him",
     "marker": "bm:cd-wood-photo",
     "html": "<!-- bm:cd-wood-photo -->\n<!-- wp:image {\"width\":\"640px\",\"align\":\"center\",\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image aligncenter size-full is-resized\"><picture><source srcset=\"{{theme_uri}}/media/images/muhammad/david-wood-debatecon-2025.avif\" type=\"image/avif\"><img src=\"{{theme_uri}}/media/images/muhammad/david-wood-debatecon-2025.webp\" alt=\"David Wood in glasses and a grey jacket, seated at a microphone in front of a Modern-Day Debate backdrop\" width=\"640\" height=\"646\" style=\"width:640px\" loading=\"lazy\"/></picture><figcaption class=\"wp-element-caption\">David Wood at Debatecon 5, February 2025. Image: Modern-Day Debate, <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"noopener\">CC BY 3.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:David_Wood_Debatecon_2025.png\" rel=\"noopener\">via Wikimedia Commons</a>.</figcaption></figure>\n<!-- /wp:image -->\n\n"
    }

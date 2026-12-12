@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.316
+
+Site Setup 200 runs `article_fixes` and `salutations`. A video still is added to the article on the charge of cross-dressing. Clear the cache afterwards.
+
 ## 3.0.315
 
 Site Setup 199 runs `article_fixes` and `salutations`. One sentence in the article on the charge of cross-dressing gains the Arabic text. Clear the cache afterwards.
