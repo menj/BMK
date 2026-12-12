@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.309
+
+Site Setup 193 runs `article_fixes`. Ten phrases change in three guest articles. Clear the cache afterwards.
+
 ## 3.0.308
 
 Site Setup 192 runs `article_fixes`. One sentence in the article on Elohim in the Hebrew Qur'an changes. Clear the cache afterwards.
