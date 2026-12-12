@@ -10,7 +10,7 @@ version changes.
 
 ## 3.0.312
 
-Site Setup 196 runs `footnote_order` and `salutations`. Footnotes are renumbered in the order they appear on every article and page.
+Site Setup 196 runs `articles`, `photos`, `schedule`, `series`, `footnote_order` and `salutations`. The Kirk articles publish and the Kirk index appears. Footnotes are renumbered in the order they appear on every article and page.
 
 ## 3.0.311
 

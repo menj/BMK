@@ -11,7 +11,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Fixed
 - Footnotes (owner's rule, 2026-12-12): numbers run 1, 2, 3 in the order they appear in the text, and the notes list follows the same order. Numbers that stand together, with only punctuation or space between them, cite one statement and become one number with the notes joined. New Site Setup step `footnote_order` (`inc/site-setup/footnote-order.php`) applies this to every article and page, guest articles included; the seed data of 13 articles is corrected, and `.claude/tools/footnote_fix.py` checks and corrects the seeds.
 - Op-ed `milwaukee-mosque-shooting`: the grading of al-Tirmidhi, no. 1421, moves from the text into its footnote; the FAQ question on the grading is a Socratic question; the CAIR-Minnesota statement of 11 December is cited; the San Diego victims picture is added; the title and subtitle are rewritten.
-- Site Setup 196 runs `footnote_order` and `salutations`.
+- Charlie Kirk articles (owner's instruction): `kirk-europe-conquered`, `kirk-sharia-birth-rates` and `kirk-muslim-mayors` are dated 12 December 2026, so they publish at once and the Kirk index (three articles or more) appears. The two 8 December articles are imported by the same run.
+- Site Setup 196 runs `articles`, `photos`, `schedule`, `series`, `footnote_order` and `salutations`.
 
 ## [3.0.311]
 
