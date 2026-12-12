@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.314]
+
+### Changed
+- The op-ed `milwaukee-mosque-shooting` is published (owner's instruction): its status is `publish` and `inc/data/schedule.json` dates it 12 December 2026, so a site that already holds the draft publishes it too.
+- Site Setup 198 runs `articles`, `schedule` and `salutations`.
+
 ## [3.0.313]
 
 ### Added
