@@ -2,6 +2,7 @@
 	"label": "Recent articles live, dates staggered weekly (3.0.107); December drafts weekly from 11 Dec (3.0.202); eight new articles two a day from 14 Dec (3.0.302)",
 	"_note": "Article slug => publication date (site time). Each is redated once and stays published (a date still ahead would make it Scheduled). What Is Taqiyya? is dated in its own file, the first article of 2027.",
 	"posts": {
+		"origins-of-yahweh": "2026-12-12 21:00:00",
 		"can-god-die": "2026-09-18 09:00:00",
 		"paul-meat-sacrificed-to-idols": "2026-09-25 09:00:00",
 		"haman-in-the-quran": "2026-10-02 09:00:00",
