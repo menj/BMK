@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.318]
+
+### Fixed
+- 41 old article addresses returned 404 on the live site, though each article is published under its new address (found by a crawl of the sitemap on 12 December 2026). `bismika_redirects_sync()` (`inc/redirects.php`) passed over any Rank Math record once left to an editor's redirect, or deleted in Rank Math, and never made it again. Such a record is now made again for every exact address that no Rank Math redirect matches any more, with its comment-page form; the report counts these as "restored".
+- Rank Math's sitemap listed 114 addresses that no longer exist (73 that redirect, 41 not found) and none of the articles' new addresses, because Site Setup writes addresses and statuses straight into the posts table. `bismika_rm_sitemap_flush()` empties Rank Math's sitemap cache after the steps `slugs`, `own_addresses`, `articles`, `schedule` and `redirects`.
+- A seed marked `publish` now publishes the draft or pending post it finds, unless the seed is dated ahead or `schedule.json` dates it; Wood Chopped Down is published at /wood-chopped-down/.
+- Site Setup 202 runs `slugs`, `own_addresses`, `articles`, `schedule`, `redirects`, `footnote_order` and `salutations`.
+
 ## [3.0.317]
 
 ### Added

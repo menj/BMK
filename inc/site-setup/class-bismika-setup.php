@@ -1110,7 +1110,8 @@ class Bismika_Setup {
 			self::row( 'Rank Math', 'Redirects', sprintf( 'Rank Math or its Redirections module is off: the theme serves the %d redirects until it is on', count( bismika_redirect_rules() ) ) );
 			return;
 		}
-		self::row( 'Rank Math', 'Redirects', sprintf( '%1$d added, %2$d updated, %3$d left to redirects an editor made, %4$d removed', $n['added'], $n['updated'], $n['kept'], $n['removed'] ) );
+		self::row( 'Rank Math', 'Redirects', sprintf( '%1$d added, %2$d updated, %3$d left to redirects an editor made, %4$d removed, %5$d restored', $n['added'], $n['updated'], $n['kept'], $n['removed'], $n['restored'] ) );
+		bismika_rm_sitemap_flush();
 	}
 
 	/**
@@ -2071,6 +2072,9 @@ class Bismika_Setup {
 		if ( $taken ) {
 			self::row( 'Articles', __( 'Addresses', 'bismika' ), sprintf( 'Left as they were, the shorter name being in use: %s', implode( ', ', $taken ) ) );
 		}
+		if ( $renamed ) {
+			bismika_rm_sitemap_flush(); // 3.0.310: the sitemap lists the new addresses.
+		}
 	}
 
 	/**
@@ -2151,6 +2155,7 @@ class Bismika_Setup {
 		delete_transient( 'bismika_redirect_rules' );
 		if ( $done ) {
 			self::row( 'Articles', __( 'Own addresses', 'bismika' ), sprintf( '%1$d published at their own addresses: %2$s', count( $done ), implode( ', ', $done ) ) );
+			bismika_rm_sitemap_flush(); // 3.0.310.
 		}
 	}
 
@@ -2173,6 +2178,10 @@ class Bismika_Setup {
 			}
 			return ( $post && 'publish' === $post->post_status ) ? $post : null;
 		};
+		/* 3.0.310: articles that schedule.json dates are published by the `schedule` step, not here. */
+		$sched     = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/schedule.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$scheduled = array_keys( (array) ( $sched['posts'] ?? array() ) );
+		$published = array();
 		foreach ( $files as $file ) {
 			self::sub( count( $files ) );
 			$batch = basename( $file, '.json' );
@@ -2221,6 +2230,27 @@ class Bismika_Setup {
 								self::row( 'Articles', $r['title'], 'Notes restored' );
 							}
 						}
+					}
+					/*
+					 * 3.0.310: a seed marked 'publish' publishes the draft or pending
+					 * post it finds at its address. The text alone was refreshed, so
+					 * Wood Chopped Down stayed a draft and /wood-chopped-down/ was not
+					 * found. A seed dated ahead, or dated by schedule.json, is left to
+					 * WordPress and the `schedule` step.
+					 */
+					$when = (string) ( $r['date'] ?? '' );
+					if ( 'publish' === ( $r['status'] ?? 'publish' ) && in_array( get_post_status( $found ), array( 'draft', 'pending' ), true )
+						&& ! in_array( (string) $r['slug'], $scheduled, true )
+						&& ( '' === $when || strtotime( get_gmt_from_date( $when ) . ' UTC' ) <= time() ) ) {
+						self::$journal->record_post_raw( $found->ID, array( 'post_status', 'post_date', 'post_date_gmt' ) );
+						$set = array( 'ID' => $found->ID, 'post_status' => 'publish' );
+						if ( '' !== $when ) {
+							$set['post_date']     = $when;
+							$set['post_date_gmt'] = get_gmt_from_date( $when );
+							$set['edit_date']     = true;
+						}
+						wp_update_post( $set );
+						$published[] = '/' . $found->post_name . '/';
 					}
 					continue;
 				}
@@ -2381,6 +2411,11 @@ class Bismika_Setup {
 			$applied[] = $batch;
 		}
 		update_option( 'bismika_articles_applied', array_values( array_unique( $applied ) ), false );
+		if ( $published ) {
+			delete_transient( 'bismika_redirect_rules' );
+			self::row( 'Articles', __( 'Drafts published', 'bismika' ), sprintf( '%1$d published from their seeds: %2$s', count( $published ), implode( ', ', $published ) ) );
+			bismika_rm_sitemap_flush();
+		}
 	}
 
 	/**
@@ -3502,6 +3537,7 @@ class Bismika_Setup {
 			self::row( 'Articles', __( 'Schedule', 'bismika' ), sprintf( '%1$d redated: %2$s', count( $set ), implode( '; ', $set ) ) );
 			/* 3.0.299: articles just published may complete a response index (three on Charlie Kirk); `series` runs before this step. */
 			self::series();
+			bismika_rm_sitemap_flush(); // 3.0.310.
 		}
 	}
 
