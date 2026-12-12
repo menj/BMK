@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.313]
+
+### Added
+- The Wheaton, Illinois, Quran burning of December 2026, as NBC Chicago reported it (Rose Schmidt, 9 December 2026), in the op-ed `milwaukee-mosque-shooting` and, through `inc/data/article-fixes.json` (marker `bm:wheaton-quran-burning`), in `missionary-belligerence`, after the Terry Jones section. Both state only what the report states.
+- Site Setup 197 runs `articles`, `article_fixes`, `footnote_order` and `salutations`.
+
 ## [3.0.312]
 
 ### Fixed
