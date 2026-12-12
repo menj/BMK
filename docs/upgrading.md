@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.315
+
+Site Setup 199 runs `article_fixes` and `salutations`. One sentence in the article on the charge of cross-dressing gains the Arabic text. Clear the cache afterwards.
+
 ## 3.0.314
 
 Site Setup 198 runs `articles`, `schedule` and `salutations`. The op-ed on the Milwaukee mosque shooting is published.
