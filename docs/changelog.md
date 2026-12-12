@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.304]
+
+### Changed
+- The global precedents table in the article on the marriage of ʿĀʾishah (`marriage-of-aisha`) cites its sources for Isabella of Jerusalem (Epistolae, Columbia University Libraries) and Mrinalini Devi (Scottish Centre of Tagore Studies), as notes in the article's footnotes. The ages with no source found are stated as ranges ("about 8 to 10", "about 50 to 60", "about 16 or 17"), in the table and the timeline diagram.
+- `article_fixes` `tables` entries may carry `notes` with `[[note:N]]` marks and may supersede an earlier entry (`supersedes`, `supersedes_end`), so a published table is replaced in place.
+- Site Setup 188 runs `article_fixes` and `salutations`.
+
 ## [3.0.303]
 
 ### Fixed

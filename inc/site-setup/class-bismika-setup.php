@@ -3727,6 +3727,32 @@ class Bismika_Setup {
 				if ( ! is_array( $tb ) || empty( $tb['marker'] ) || empty( $tb['heading'] ) || empty( $tb['html'] ) || false !== strpos( $content, (string) $tb['marker'] ) ) {
 					continue;
 				}
+				/* 3.0.304: notes in the new HTML ([[note:0]], [[note:1]]...) are added to the article's notes; "supersedes" takes an earlier version out, from its marker to the text in "supersedes_end", and puts this one in its place. */
+				$tb_html = (string) $tb['html'];
+				foreach ( (array) ( $tb['notes'] ?? array() ) as $ni => $nc ) {
+					$nid = self::wp_generate_uuid4_from_( $slug . '|' . $nc );
+					if ( null === $notes ) {
+						$notes = json_decode( (string) get_post_meta( $post->ID, 'footnotes', true ), true );
+						$notes = is_array( $notes ) ? $notes : array();
+					}
+					if ( ! in_array( $nid, array_column( $notes, 'id' ), true ) ) {
+						$notes[] = array( 'content' => (string) $nc, 'id' => $nid );
+					}
+					$tb_html = str_replace( '[[note:' . $ni . ']]', '<sup data-fn="' . $nid . '" class="fn"><a href="#' . $nid . '" id="' . $nid . '-link">0</a></sup>', $tb_html );
+				}
+				if ( ! empty( $tb['notes'] ) && false === strpos( $content, '<!-- wp:footnotes' ) ) {
+					$content = rtrim( $content ) . "\n\n<!-- wp:footnotes /-->";
+				}
+				$tb['html'] = $tb_html;
+				if ( ! empty( $tb['supersedes'] ) && ! empty( $tb['supersedes_end'] ) ) {
+					$sp = strpos( $content, '<!-- ' . $tb['supersedes'] . ' -->' );
+					$sq = false === $sp ? false : strpos( $content, (string) $tb['supersedes_end'], $sp );
+					if ( false !== $sp && false !== $sq ) {
+						$content   = substr( $content, 0, $sp ) . $tb_html . substr( $content, $sq + strlen( (string) $tb['supersedes_end'] ) );
+						$changed[] = 'table';
+						continue;
+					}
+				}
 				$norm = static function ( $s ) {
 					return str_replace( array( '’', '‘', '&#8217;', '&#039;' ), "'", html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' ) );
 				};
