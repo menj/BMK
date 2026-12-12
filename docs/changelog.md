@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.306]
+
+### Added
+- New study `origins-of-yahweh` ("Origins of Yahweh: What Archaeology and the Hebrew Text Say of the God of Israel"), a draft (`inc/data/articles/2026-12-origins-of-yahweh.json`, owner's instruction). It reads four Haaretz reports (Ariel David on Amzallag's metallurgical theory, 11 April 2018, and on the Qeiyafa "face of Yahweh", 4 September 2020; Nir Hasson on Kuntillet Ajrud, 4 April 2018; Philippe Bohstrom on Tel Dan, 31 October 2018) with the Hebrew text, and sets out the author's thesis that Yahweh is Satan, Yahweh is Satanic and Yahweh is not Allah: the evidence in each section, the conclusion after it. A table gives eight passages with the Hebrew terms (2 Samuel 24:1 with 1 Chronicles 21:1, Job 2:3, 1 Kings 22, Ezekiel 14:9 and 20:25, Isaiah 45:7, Numbers 22:22, 1 Samuel 16:14, Exodus 4:24). Eight FAQ questions. Featured picture: a storage jar from Kuntillet Ajrud, used with the owner's permission (`featured-images.json` records the source and that the rights remain with the copyright holder).
+
+### Changed
+- `allah-and-yahweh` is rewritten to the same thesis (`inc/data/revisions/2026-12-batch-21.json`, applied once by the `revisions` step): Allah is the Arabic for Elohim; Yahweh is another being; Exodus 6:3, Deuteronomy 32:8-9, the speaker at the bush in Qur'an 20:11-14, the acts of Yahweh against Qur'an 7:28 and 24:21. The sections on Qur'an 29:46, the God of Abraham as Yahweh, "same God, different descriptions" and the Catholic and Protestant statements are removed with their notes; the language, moon-god, Hubal, Arabic Bible and Malaysian sections stand. Title, excerpt, SEO title, description and focus keywords are changed; the eight FAQ questions replace the earlier set (`faq-new.json`).
+- Site Setup 190 runs `revisions`, `articles`, `photos`, `salutations` and `god_honorifics`.
+
 ## [3.0.305]
 
 ### Added

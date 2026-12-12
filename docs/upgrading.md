@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.306
+
+Site Setup 190 runs `revisions`, `articles`, `photos`, `salutations` and `god_honorifics`. The article at /allah-and-yahweh/ is replaced by the rewritten version (the earlier text stays in the article's revisions), and the draft "Origins of Yahweh" is added with its featured picture. Clear the cache afterwards.
+
 ## 3.0.305
 
 Site Setup 189 runs `article_fixes` and `salutations`. Two sections are added to the article on the charge of cross-dressing, with eight notes. Clear the cache afterwards.
