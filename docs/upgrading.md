@@ -8,6 +8,18 @@ version changes.
 
 ---
 
+## 3.0.306
+
+Site Setup 190 runs `revisions`, `articles`, `photos`, `salutations` and `god_honorifics`. The article at /allah-and-yahweh/ is replaced by the rewritten version (the earlier text stays in the article's revisions), and the draft "Origins of Yahweh" is added with its featured picture. Clear the cache afterwards.
+
+## 3.0.305
+
+Site Setup 189 runs `article_fixes` and `salutations`. Two sections are added to the article on the charge of cross-dressing, with eight notes. Clear the cache afterwards.
+
+## 3.0.304
+
+Site Setup 188 runs `article_fixes` and `salutations`. The precedents table in the article on the marriage of ʿĀʾishah is replaced in place with a sourced version. Clear the cache afterwards.
+
 ## 3.0.303
 
 Site Setup 187 runs `article_fixes` and `reference_links`. Eight Bible references that cited the wrong verse are corrected in seven articles, and Bible references in every post and page are linked to their verses, short forms such as "Matt. 15:26" and "Lk 22:38" included, and each verse is checked against the published chapters first. Only links are added; Undo removes them. Clear the cache afterwards.

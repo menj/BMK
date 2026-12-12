@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.303
+Stable tag: 3.0.306
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,15 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.306 =
+New study "Origins of Yahweh" (draft) and a rewritten article on Allah and Yahweh. Site Setup version 190.
+
+= 3.0.305 =
+The cross-dressing article now answers every hadith in the critics’ article, with sources and gradings. Site Setup version 189.
+
+= 3.0.304 =
+The Aisha precedents table cites its sources and gives softer ages where none was found. Site Setup version 188.
 
 = 3.0.303 =
 Bible references across the site linked to their verses, short forms such as "Matt. 15:26" included. Site Setup version 187.
@@ -1081,6 +1090,16 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.306 =
+* Added: the study "Origins of Yahweh", built on four Haaretz reports and the Yahwist passages of the Hebrew text, with a short account of the Four Source Theory, saved as a draft with its featured image.
+* Changed: the article on Allah and Yahweh states that Allah and Elohim are one God and that Yahweh, the figure of the Yahwist source, is Satan, Satanic and not Allah.
+
+= 3.0.305 =
+* Added: the article on the charge of cross-dressing answers each report in the critics’ article (al-Bukhārī 2581 and 3775, Muslim 2442 and 2401, al-Bukhārī 371) with sources, wording and gradings.
+
+= 3.0.304 =
+* Changed: the global precedents table in the marriage of ʿĀʾishah article cites two scholarly sources and states the other ages as ranges.
 
 = 3.0.303 =
 * Fixed: Bible references in every article and page linked to their verses, short forms included; eight wrong verse references corrected.

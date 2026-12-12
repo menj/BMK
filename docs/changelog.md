@@ -6,6 +6,28 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.306]
+
+### Added
+- New study `origins-of-yahweh` ("Origins of Yahweh: What Archaeology and the Hebrew Text Say of the God of Israel"), a draft (`inc/data/articles/2026-12-origins-of-yahweh.json`, owner's instruction). It reads four Haaretz reports (Ariel David on Amzallag's metallurgical theory, 11 April 2018, and on the Qeiyafa "face of Yahweh", 4 September 2020; Nir Hasson on Kuntillet Ajrud, 4 April 2018; Philippe Bohstrom on Tel Dan, 31 October 2018) with the Hebrew text, and sets out the author's thesis that Yahweh is Satan, Yahweh is Satanic and Yahweh is not Allah: the evidence in each section, the conclusion after it. A short account of the Four Source Theory explains J, E, P and D. Elohim of the Elohist is the God of the Bible and of the Qur'an, Allah; Yahweh is the figure of the Yahwist (J). A table gives eleven passages of J with the Hebrew terms (Genesis 3:8, 3:22, 6:6-7, 11:5-7, 12:17, 18:1 and 8, 19:24, 38:7 and 10; Exodus 4:24, 12:29, 34:14 and 19-20). Eight FAQ questions. Featured picture: a storage jar from Kuntillet Ajrud, used with the owner's permission (`featured-images.json` records the source and that the rights remain with the copyright holder).
+
+### Changed
+- `allah-and-yahweh` is rewritten to the same thesis (`inc/data/revisions/2026-12-batch-21.json`, applied once by the `revisions` step): Allah and Elohim are one God, the God of the Bible and the Qur'an; Yahweh is another being, the figure of the Yahwist source, explained through the Four Source Theory; Exodus 6:3, Deuteronomy 32:8-9, the speaker at the bush in Qur'an 20:11-14, six acts of Yahweh in J against Qur'an 7:28 and 24:21. The sections on Qur'an 29:46, the God of Abraham as Yahweh, "same God, different descriptions" and the Catholic and Protestant statements are removed with their notes; the language, moon-god, Hubal, Arabic Bible and Malaysian sections stand. Title ("Allah and Yahweh: Allah Is Elohim, the God of the Bible, and Yahweh Is Not"), excerpt, SEO title, description and focus keywords are changed; the eight FAQ questions replace the earlier set (`faq-new.json`).
+- Site Setup 190 runs `revisions`, `articles`, `photos`, `salutations` and `god_honorifics`.
+
+## [3.0.305]
+
+### Added
+- The article on the charge that the Prophet ﷺ wore women's clothes (`muhammad-cross-dressing`) answers every report in the critics' article (owner's instruction). Two new sections, placed by the `tables` key of `article_fixes`: "The five citations are three reports" (the critics' numbers 2442, 2393, 3941, 5984 and 4472 mapped to al-Bukhari 2581 and 3775 and Muslim 2442, with the wording thawb, liḥāf and mirṭ and Ibn Hajar's gloss) and "The thigh reports" (Muslim 2401, al-Bukhari 371, the reports that the thigh is ʿawra with al-Tirmidhi's and al-Albani's gradings and Ibn Hajar's verdicts on the narrators, al-Bukhari's chapter heading, al-Nawawi's and al-Qurtubi's account). Each reference is linked to its page; eight notes. The abstract is brought into line.
+- Site Setup 189 runs `article_fixes` and `salutations`.
+
+## [3.0.304]
+
+### Changed
+- The global precedents table in the article on the marriage of ʿĀʾishah (`marriage-of-aisha`) cites its sources for Isabella of Jerusalem (Epistolae, Columbia University Libraries) and Mrinalini Devi (Scottish Centre of Tagore Studies), as notes in the article's footnotes. The ages with no source found are stated as ranges ("about 8 to 10", "about 50 to 60", "about 16 or 17"), in the table and the timeline diagram.
+- `article_fixes` `tables` entries may carry `notes` with `[[note:N]]` marks and may supersede an earlier entry (`supersedes`, `supersedes_end`), so a published table is replaced in place.
+- Site Setup 188 runs `article_fixes` and `salutations`.
+
 ## [3.0.303]
 
 ### Fixed

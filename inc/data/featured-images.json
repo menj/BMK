@@ -3274,5 +3274,17 @@
 		"width": 1280,
 		"height": 859,
 		"photo_id": 1410168
+	},
+	"origins-of-yahweh": {
+		"file": "images/yahweh/origins-of-yahweh-photo.webp",
+		"title": "Storage jar from Kuntillet Ajrud with ancient Hebrew inscriptions",
+		"alt": "A large storage jar from Kuntillet Ajrud covered in ancient Hebrew inscriptions and drawings",
+		"credit": "Photograph of a pithos from Kuntillet Ajrud, as published by Haaretz, 4 April 2018; used with the owner’s permission",
+		"creator": "not named by the publisher",
+		"source": "https://www.haaretz.com/israel-news/2018-04-04/ty-article-magazine/.premium/a-strange-drawing-could-undermine-our-entire-idea-of-judaism/0000017f-db0d-d4e1-a57f-fbcd4a8a0000",
+		"license": "used with the owner’s permission; rights remain with the copyright holder",
+		"width": 1280,
+		"height": 860,
+		"photo_id": 900000001
 	}
 }
