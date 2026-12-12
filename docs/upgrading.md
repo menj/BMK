@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.310
+
+Site Setup 194 runs `revisions`, `faq_new`, `salutations` and `god_honorifics`. The article at /yahweh-divine-name/ is replaced by the rewritten version (the earlier text stays in the article's revisions) and gains six FAQ questions. Clear the cache afterwards.
+
 ## 3.0.309
 
 Site Setup 193 runs `article_fixes`. Ten phrases change in three guest articles. Clear the cache afterwards.

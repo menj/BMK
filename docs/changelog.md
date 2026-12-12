@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.310]
+
+### Changed
+- `yahweh-divine-name` is rewritten (`inc/data/revisions/2026-12-batch-22.json`, applied once by the `revisions` step, owner's instruction): the missionary claim that YHWH is the Divine Name is answered from Genesis 1:1, Exodus 6:3, the Yahwist passages and the New Testament; a short section explains the Four Source Theory. The title stays.
+- Six FAQ questions are added (`faq-new.json`).
+- Site Setup 194 runs `revisions`, `faq_new`, `salutations` and `god_honorifics`.
+
 ## [3.0.309]
 
 ### Changed

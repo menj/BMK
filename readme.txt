@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.309
+Stable tag: 3.0.310
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.310 =
+The article "Is Yahweh Divine Name for God?" is rewritten and gains six FAQ questions. Site Setup version 194.
 
 = 3.0.309 =
 Three guest articles no longer write "Yahweh" for God. Site Setup version 193.
@@ -1099,6 +1102,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.310 =
+* Changed: the article on the Divine Name is rewritten: Elohim is the God of the Bible and Yahweh is the figure of the Yahwist, with a short account of the Four Source Theory.
+* Added: six FAQ questions on that article.
 
 = 3.0.309 =
 * Changed: "Yahweh" reads "God" in the guest articles on "We hear and we disobey" and on Mary the sister of Aaron, and "Allah (YHWH)" reads "Allah" in the article on Jerusalem.
