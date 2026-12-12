@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.316]
+
+### Added
+- `muhammad-cross-dressing`: a still of David Wood on camera in a woman's nightgown (supplied by the owner) ends the Deuteronomy section, above the Debatecon portrait (`media/images/muhammad/david-wood-nightgown.{webp,avif}`).
+- Site Setup 200 runs `article_fixes` and `salutations`.
+
 ## [3.0.315]
 
 ### Added
