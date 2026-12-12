@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.305
+
+Site Setup 189 runs `article_fixes` and `salutations`. Two sections are added to the article on the charge of cross-dressing, with eight notes. Clear the cache afterwards.
+
 ## 3.0.304
 
 Site Setup 188 runs `article_fixes` and `salutations`. The precedents table in the article on the marriage of ʿĀʾishah is replaced in place with a sourced version. Clear the cache afterwards.

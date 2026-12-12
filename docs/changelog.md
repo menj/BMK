@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.305]
+
+### Added
+- The article on the charge that the Prophet ﷺ wore women's clothes (`muhammad-cross-dressing`) answers every report in the critics' article (owner's instruction). Two new sections, placed by the `tables` key of `article_fixes`: "The five citations are three reports" (the critics' numbers 2442, 2393, 3941, 5984 and 4472 mapped to al-Bukhari 2581 and 3775 and Muslim 2442, with the wording thawb, liḥāf and mirṭ and Ibn Hajar's gloss) and "The thigh reports" (Muslim 2401, al-Bukhari 371, the reports that the thigh is ʿawra with al-Tirmidhi's and al-Albani's gradings and Ibn Hajar's verdicts on the narrators, al-Bukhari's chapter heading, al-Nawawi's and al-Qurtubi's account). Each reference is linked to its page; eight notes. The abstract is brought into line.
+- Site Setup 189 runs `article_fixes` and `salutations`.
+
 ## [3.0.304]
 
 ### Changed
