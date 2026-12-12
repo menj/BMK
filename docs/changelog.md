@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.308]
+
+### Changed
+- `elohim-in-the-hebrew-quran`: "commonly referred to as Yahweh or Elohim" reads "commonly referred to as Elohim" (`article-fixes.json`, owner's instruction). Guest articles that use the name Yahweh as written by their authors are left as written (owner's rule).
+- Site Setup 192 runs `article_fixes`.
+
+## [3.0.307]
+
+### Changed
+- `origins-of-yahweh` is scheduled for 12 December 2026, 21:00 site time (`inc/data/schedule.json`, owner's instruction). The `schedule` step gives a draft its date on every run.
+- Site Setup 191 runs `schedule`.
+
 ## [3.0.306]
 
 ### Added

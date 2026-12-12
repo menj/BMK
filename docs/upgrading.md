@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.308
+
+Site Setup 192 runs `article_fixes`. One sentence in the article on Elohim in the Hebrew Qur'an changes. Clear the cache afterwards.
+
+## 3.0.307
+
+Site Setup 191 runs `schedule`. The draft "Origins of Yahweh" is dated 12 December 2026, 21:00, and WordPress publishes it then.
+
 ## 3.0.306
 
 Site Setup 190 runs `revisions`, `articles`, `photos`, `salutations` and `god_honorifics`. The article at /allah-and-yahweh/ is replaced by the rewritten version (the earlier text stays in the article's revisions), and the draft "Origins of Yahweh" is added with its featured picture. Clear the cache afterwards.
