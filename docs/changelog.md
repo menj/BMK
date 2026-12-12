@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.309]
+
+### Changed
+- Guest articles `we-hear-and-disobey` (eight places), `mary-the-sister-of-aaron` (one) and `case-of-jerusalem-the-holy-city` ("Allah (YHWH)" becomes "Allah") no longer write Yahweh for God (`article-fixes.json`; the owner's instruction is the exception to leaving guest articles as written).
+- Site Setup 193 runs `article_fixes`.
+
 ## [3.0.308]
 
 ### Changed
