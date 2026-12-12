@@ -101,6 +101,12 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - Guest articles get focus keywords only; their text stays as written.
 - New and revised articles meet the rule before they are finalised; existing ones are brought to it through `inc/data/keyword-density.json` and the `keyword_density` step.
 
+## Footnotes (owner's rule, set 2026-12-12)
+
+- **One statement, one footnote number.** Numbers that stand together ("1, 2", "12") are one number, with the notes' texts joined in that one note. A grading or similar detail of a source goes in the note, not in the sentence.
+- **Footnotes run 1, 2, 3, 4 ... in the order they appear in the text**, and the notes list follows the same order; never 1, 3, 4, 2.
+- Applies to ALL articles and pages, guest articles included. The `footnote_order` step enforces it on the live site; list it in `BISMIKA_SETUP_ADDED` for any Setup version that writes text. Before finalising content, run `python3 .claude/tools/footnote_fix.py`; it must report 0 posts needing a fix.
+
 ## Writing skills (owner's rule, set 2026-12-04)
 
 - **Three skills in `.claude/skills/` are binding on all English content** (articles, sections, preambles, notes, FAQs, captions, excerpts, changelog and readme prose): `anti-ai-writing-style` (banned words, no "not X but Y" reframes, no contractions, no em dashes), `menj-voice-profile` (refuse the opponent's frame, evidence stack to verdict, citation integrity) and `academic-research` (source verification, claim faithfulness, citation format). Read each before drafting or revising, and apply every hard rule in it.

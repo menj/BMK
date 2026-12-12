@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.312
+
+Site Setup 196 runs `footnote_order` and `salutations`. Footnotes are renumbered in the order they appear on every article and page.
+
 ## 3.0.311
 
 Site Setup 195 runs `articles`, `photos`, `faq_new`, `salutations` and `god_honorifics`. The op-ed on the Milwaukee mosque shooting is added as a draft with its featured picture.

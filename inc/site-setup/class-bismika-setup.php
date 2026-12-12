@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'footnote_order' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2848,6 +2848,41 @@ class Bismika_Setup {
 	private static function wp_generate_uuid4_from_( $seed ) {
 		$h = md5( (string) $seed );
 		return substr( $h, 0, 8 ) . '-' . substr( $h, 8, 4 ) . '-5' . substr( $h, 13, 3 ) . '-a' . substr( $h, 17, 3 ) . '-' . substr( $h, 20, 12 );
+	}
+
+	/**
+	 * 3.0.312: footnote numbers in order, one per statement (owner's rule,
+	 * 2026-12-12), in every article and page, guest articles included.
+	 * Numbers that stand together become one number with the notes joined;
+	 * the numbers run 1, 2, 3 ... as they appear and the notes list follows.
+	 * Journaled.
+	 */
+	private static function footnote_order() {
+		global $wpdb;
+		$ids    = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%<sup data-fn=%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$fixed  = 0;
+		$merged = 0;
+		foreach ( array_map( 'intval', $ids ) as $id ) {
+			$c     = (string) get_post_field( 'post_content', $id, 'raw' );
+			$raw   = (string) get_post_meta( $id, 'footnotes', true );
+			$notes = json_decode( $raw, true );
+			$notes = is_array( $notes ) ? $notes : array();
+			list( $n2, $notes2, $m ) = bismika_footnote_order( $c, $notes );
+			$new_raw = wp_json_encode( $notes2, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+			if ( $n2 === $c && $notes2 === $notes ) {
+				continue;
+			}
+			self::$journal->record_post_raw( $id, array( 'post_content' ) );
+			self::$journal->record_meta( $id, 'footnotes' );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $n2 ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			update_post_meta( $id, 'footnotes', wp_slash( $new_raw ) );
+			clean_post_cache( $id );
+			$fixed++;
+			$merged += $m;
+		}
+		if ( $fixed ) {
+			self::row( 'Articles', __( 'Footnotes', 'bismika' ), sprintf( '%d articles renumbered in order; %d joined numbers merged', $fixed, $merged ) );
+		}
 	}
 
 	/**
