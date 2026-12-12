@@ -10,6 +10,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 - `muhammad-cross-dressing`: the Arabic of the sentence in al-Bukhari, no. 3775, "Do not hurt me regarding ʿĀʾisha…", set in the text before the transliteration of the decisive phrase (`inc/data/article-fixes.json`, owner's request). The wording was checked against the Sultaniyya edition and the critics' own page.
+- `muhammad-cross-dressing`: a section "What the classical dictionaries say" cites the 15 dictionaries that define the *liḥāf* (al-Jawharī, al-Rāzī, al-Zabīdī, Ibn Manẓūr, al-Fayyūmī, al-Muṭarrizī, al-Rāghib, al-Fattinī, al-Zamakhsharī, Ibn Sīda, al-Ṣāḥib ibn ʿAbbād, al-Ṣaghānī, Lane, Salmoné and Dozy), each with its entry linked and the Arabic given, and explains the wording of Ibn Sīda, Ibn Manẓūr and al-Ṣaghānī and the later senses recorded by Dozy (owner's request).
 - Site Setup 199 runs `article_fixes` and `salutations`.
 
 ## [3.0.314]

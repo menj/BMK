@@ -1119,7 +1119,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.315 =
-* Added: the Arabic text of al-Bukhari, no. 3775, in the article on the charge of cross-dressing.
+* Added: the Arabic text of al-Bukhari, no. 3775, and the classical dictionary entries for the word liḥāf, in the article on the charge of cross-dressing.
 
 = 3.0.314 =
 * Added: the op-ed on the Milwaukee mosque shooting is published.
