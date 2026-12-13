@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.328
+Stable tag: 3.0.329
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.329 =
+The Botros reply now cites the saying about ʿĀʾisha's cover in both wordings (Bukhari 2442 and 3775). Site Setup version 211.
 
 = 3.0.328 =
 Printing and Save as PDF no longer show blank boxes at the foot of each page. No Site Setup step.
@@ -1156,6 +1159,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.329 =
+* Fixed: the reply `botros-prophet-morality` named only al-Bukhari no. 3775 for the saying that Ibrahim cites as 2/911; both wordings (no. 2442, *thawb*, and no. 3775, *liḥāf*) are now given.
 
 = 3.0.328 =
 * Fixed: print and Save as PDF showed a blank box with a fold-away arrow at the foot of every page (a fixed anchor ad or panel); such elements are now hidden while printing.

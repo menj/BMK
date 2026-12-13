@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.329]
+
+### Fixed
+- `botros-prophet-morality`: Ibrahim's "2/911" is al-Bukhari no. 2442 (al-Bugha edition), worded *thawb imraʾa*; the same saying in no. 3775 is worded *liḥāf*. The text and the FAQ now say so.
+- Site Setup 211 runs `articles`, `footnote_order` and `salutations`.
+
 ## [3.0.328]
 
 ### Fixed
