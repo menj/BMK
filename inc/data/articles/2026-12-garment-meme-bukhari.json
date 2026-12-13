@@ -1,12 +1,12 @@
 {
- "label": "Case study: the garment meme (3.0.331)",
+ "label": "Case study: the garment meme (3.0.332)",
  "posts": [
   {
    "slug": "garment-meme-bukhari",
    "own_slug": true,
    "title": "The Garment Meme: What Bukhari 2442 and 3775 Say",
    "excerpt": "A meme prints one translated line of al-Bukhari and leaves the Arabic out. The two wordings, nos. 2442 and 3775, read thawb and liḥāf, and the occasion is a quarrel about gifts.",
-   "status": "draft",
+   "status": "publish",
    "terms": {
     "category": [
      "polemical-rebuttals",

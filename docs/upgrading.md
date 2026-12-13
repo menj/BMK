@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.332
+
+Site Setup 214 runs `articles`, `footnote_order` and `salutations`: the case study on the garment meme goes live. Clear the cache afterwards.
+
 ## 3.0.331
 
 Site Setup 213 runs `articles`, `footnote_order` and `salutations`: the case study on the garment meme is created as a draft and the picture on `muhammad-cross-dressing` is refreshed. Clear the cache afterwards.
