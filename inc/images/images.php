@@ -582,10 +582,12 @@ add_filter( 'sanitize_file_name', function ( $name ) {
 	return ( '' !== $stem ? $stem : 'image' ) . ( $ext ? '.' . strtolower( $ext ) : '' );
 }, 20 );
 
-/** Sizes of JPEG and PNG uploads are written as WebP. */
+/** Sizes of JPEG, PNG and WebP uploads are written as AVIF (3.0.322), as WebP where the server cannot encode AVIF. */
 add_filter( 'image_editor_output_format', function ( $formats ) {
-	$formats['image/jpeg'] = 'image/webp';
-	$formats['image/png']  = 'image/webp';
+	$to = bismika_avif_encodable() ? 'image/avif' : 'image/webp';
+	$formats['image/jpeg'] = $to;
+	$formats['image/png']  = $to;
+	$formats['image/webp'] = $to;
 	return $formats;
 } );
 
