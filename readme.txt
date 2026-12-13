@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.317
+Stable tag: 3.0.318
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.318 =
+41 old addresses that returned 404 redirect again, Wood Chopped Down is published and the sitemap lists current addresses. Site Setup version 202.
 
 = 3.0.317 =
 Every page follows Google's search guide: a title of 60 characters or fewer, a description of 155 or fewer, alt text on content pictures, search pages out of the crawl. Rank Math decides wherever it holds a value. Site Setup version 201.
@@ -1123,6 +1126,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.318 =
+* Fixed: 41 old article addresses that returned 404 redirect again; Rank Math records left to an editor or deleted are made again when no redirect answers their addresses.
+* Fixed: Rank Math's sitemap is emptied after Site Setup changes addresses, so it lists the current ones.
+* Fixed: a seed marked publish publishes the draft it finds; Wood Chopped Down is published at /wood-chopped-down/.
 
 = 3.0.317 =
 * Added: search defaults after Google's Search Engine Optimization Starter Guide (`inc/seo-defaults.php`): a brief page title, a description of 155 characters or fewer on every page, alt text on content pictures, search-result pages disallowed in robots.txt. Rank Math decides wherever it holds a value.

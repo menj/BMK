@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.318
+
+Site Setup 202 runs `slugs`, `own_addresses`, `articles`, `schedule`, `redirects`, `footnote_order` and `salutations`. Old addresses that returned 404 redirect again and Rank Math's sitemap is rebuilt with the current addresses. Resubmit sitemap_index.xml in Search Console and clear the cache.
+
 ## 3.0.317
 
 Site Setup 201 runs `seo_titles` and `salutations`. Page titles, descriptions and alt text follow Google's search guide. Clear the cache afterwards and ask Rank Math to rebuild its sitemaps.

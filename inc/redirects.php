@@ -15,8 +15,10 @@
  * (Site Setup step "redirects", and again whenever the list changes), and
  * the theme and WordPress stop redirecting by themselves: WordPress's
  * old-slug redirect and its guess at a missing address are switched off.
- * A redirect an editor deletes in Rank Math stays deleted; one an editor
- * already made for the same address is left as it is.
+ * A redirect an editor deletes in Rank Math stays deleted, and one an editor
+ * already made for the same address is left as it is, while Rank Math
+ * still answers the address; an address no redirect answers is redirected
+ * again (3.0.310).
  *
  * With Rank Math or the module off, the theme serves the same list itself
  * and says so on the dashboard, so no address breaks in between.
@@ -226,6 +228,18 @@ function bismika_redirect_rules() {
 	return apply_filters( 'bismika_redirect_rules', $rules );
 }
 
+/**
+ * 3.0.310: empty Rank Math's sitemap cache. Site Setup writes addresses and
+ * statuses straight into the posts table, which Rank Math does not see, so
+ * its sitemap went on listing 114 old addresses (73 redirects, 41 pages not
+ * found) and none of the new ones.
+ */
+function bismika_rm_sitemap_flush() {
+	if ( class_exists( '\RankMath\Sitemap\Cache' ) && method_exists( '\RankMath\Sitemap\Cache', 'invalidate_storage' ) ) {
+		\RankMath\Sitemap\Cache::invalidate_storage();
+	}
+}
+
 /** The rules, kept for twelve hours and rebuilt when articles, videos or subjects change. */
 function bismika_redirect_rules_cached() {
 	$rules = get_transient( 'bismika_redirect_rules' );
@@ -248,7 +262,7 @@ function bismika_redirects_sync( $journal = null ) {
 	}
 	$rules = bismika_redirect_rules();
 	$owned = (array) get_option( 'bismika_rm_redirects', array() );
-	$count = array( 'added' => 0, 'updated' => 0, 'kept' => 0, 'removed' => 0 );
+	$count = array( 'added' => 0, 'updated' => 0, 'kept' => 0, 'removed' => 0, 'restored' => 0 );
 	if ( $journal ) {
 		$journal->record_option( 'bismika_rm_redirects' );
 	}
@@ -266,8 +280,44 @@ function bismika_redirects_sync( $journal = null ) {
 			if ( $owned[ $key ] && \RankMath\Redirections\DB::get_redirection_by_id( (int) $owned[ $key ] ) ) {
 				\RankMath\Redirections\Redirection::from( array( 'id' => (int) $owned[ $key ] ) + $data )->save();
 				$count['updated']++;
+				continue;
 			}
-			continue; // Deleted in Rank Math by an editor: stays deleted.
+			/*
+			 * 3.0.310: a rule left to an editor's redirect, or deleted in Rank
+			 * Math, stays as the editor left it only while Rank Math still
+			 * answers its addresses. An exact address that no redirect matches
+			 * any more (41 renamed articles' old slugs returned 404 on the live
+			 * site) is redirected again, with its comment-page form.
+			 */
+			$lost = array();
+			foreach ( $data['sources'] as $s ) {
+				if ( 'exact' === $s['comparison'] && ! \RankMath\Redirections\DB::match_redirections_source( $s['pattern'] ) ) {
+					$lost[] = $s['pattern'];
+				}
+			}
+			if ( ! $lost ) {
+				continue;
+			}
+			$data['sources'] = array_values( array_filter( $data['sources'], static function ( $s ) use ( $lost ) {
+				if ( 'exact' === $s['comparison'] ) {
+					return in_array( $s['pattern'], $lost, true );
+				}
+				foreach ( $lost as $l ) {
+					if ( 0 === strpos( $s['pattern'], '^' . preg_quote( trim( $l, '/' ), '~' ) . '/comment-page' ) ) {
+						return true;
+					}
+				}
+				return false;
+			} ) );
+			$id = (int) \RankMath\Redirections\Redirection::from( $data )->save();
+			if ( $id ) {
+				$owned[ $key ] = $id;
+				$count['restored']++;
+				if ( $journal ) {
+					$journal->created_rm_redirect( $id );
+				}
+			}
+			continue;
 		}
 		$first = $data['sources'][0];
 		if ( 'exact' === $first['comparison'] && \RankMath\Redirections\DB::match_redirections_source( $first['pattern'] ) ) {
