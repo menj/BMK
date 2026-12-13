@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.332]
+
+### Changed
+- `garment-meme-bukhari` is published (owner's instruction); a draft already on the site is published by Site Setup 214, which runs `articles`, `footnote_order` and `salutations`.
+
+---
+
 ## [3.0.331]
 
 ### Added
