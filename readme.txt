@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.325
+Stable tag: 3.0.326
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.326 =
+Two photographs of the gunman added to the Milwaukee op-ed. Site Setup version 209.
 
 = 3.0.325 =
 Eight more glossary entries (Church Fathers, Propitiation, Gospel, Grace, Heresy, Hell and Purgatory, Sanctification, Predestination and Calvinism). Site Setup version 208.
@@ -1147,6 +1150,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.326 =
+* Added: two photographs of the Milwaukee gunman (the swastika-marked armour and the entrance of the centre) in the op-ed `milwaukee-mosque-shooting`.
 
 = 3.0.325 =
 * Added: eight glossary entries, each with six FAQ questions and a reading list of BMK articles.

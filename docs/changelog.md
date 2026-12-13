@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.326]
+
+### Added
+- Two photographs of the Milwaukee gunman in the op-ed `milwaukee-mosque-shooting`, after the paragraph on the armour recovered at the scene: the gunman in ballistic armour marked with a swastika, and the gunman on the ground at the entrance of the centre. Files in `media/images/op-ed/` (WebP with AVIF beside them); captions say only what the pictures show and that they circulated after the attack.
+- Site Setup 209 runs `articles`, `footnote_order` and `salutations`.
+
 ## [3.0.325]
 
 ### Added
