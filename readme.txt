@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.319
+Stable tag: 3.0.320
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.320 =
+The glossary entry for the dhimmi is written out at length, with a FAQ and a link to the article on jizya. Site Setup version 204.
 
 = 3.0.319 =
 One title tag per page; six search titles and descriptions follow the names people search for. Site Setup version 203.
@@ -1129,6 +1132,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.320 =
+* Added: the glossary entry for the dhimmi in full (meaning, the dhimmah in the Qur'an and the Sunnah, rights and duties, jizya, the "dhimmitude" claim) with six FAQ questions, linked to the article on jizya.
+* Added: the `glossary_expand` step and `inc/data/glossary-expand.json`.
 
 = 3.0.319 =
 * Fixed: every page printed two title tags; with Rank Math printing, the second is removed.

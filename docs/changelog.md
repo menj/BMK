@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.320]
+
+### Added
+- `/glossary/dhimmi/` written out at length (about 930 words with the FAQ): the meaning of dhimmi and *dhimmah*, the covenant in the Qur'an (9:8, 9:10, 2:256, 22:40, 60:8) and the Sunnah (al-Bukhari, nos. 3052 and 3166; Abu Dawud, no. 3052, graded ṣaḥīḥ by al-Albani and ḍaʿīf by Zubayr ʿAlī Zaʾī, the chain named), rights and duties, the jizya with a link to `/jizya-in-islam/`, and the "dhimmitude" claim, followed by a Rank Math FAQ block of six Socratic questions. Search title "Dhimmi: Meaning and Status in Islam", focus keywords `dhimmi,dhimmi meaning,dhimmis`. The hadith texts were checked against the Arabic editions.
+- Step `glossary_expand` and `inc/data/glossary-expand.json`: an entry that still holds the first words of its short form is replaced once, with its FAQ and search data; an entry an editor changed is kept.
+- Site Setup 204 runs `glossary_expand` and `salutations`.
+
 ## [3.0.319]
 
 ### Fixed
