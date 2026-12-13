@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.321
+Stable tag: 3.0.322
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.322 =
+New image copies are written as AVIF, not JPEG or WebP. No Site Setup change.
 
 = 3.0.321 =
 Darker section labels, smaller card pictures made in the background. Site Setup version 205.
@@ -1135,6 +1138,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.322 =
+* Changed: new copies of JPEG, PNG and WebP uploads are written as AVIF (WebP where the server cannot encode AVIF).
 
 = 3.0.321 =
 * Changed: section and subject labels reach 4.5:1 contrast; labels and dates over cover pictures carry a shadow.

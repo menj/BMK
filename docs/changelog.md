@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.322]
+
+### Changed
+- `image_editor_output_format` writes the copies of JPEG, PNG and WebP uploads as AVIF; WebP stays the fallback where the server cannot encode AVIF. The theme ships no JPEG for the site library.
+
 ## [3.0.321]
 
 ### Changed
