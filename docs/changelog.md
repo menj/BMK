@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.319]
+
+### Fixed
+- Every page printed two `<title>` tags, Rank Math's and WordPress core's. With Rank Math printing, `inc/seo-defaults.php` takes core's off at `wp_head` priority 0.
+- `death-of-muhammad` lost its question title: revisions batches 05, 07 and 08 set "Why The Poison Argument Fails" and the revision title is the one that went live. The batches now carry "Death of Muhammad: How Did Muhammad Die?" and `seo-titles.json` replaces the old one.
+
+### Changed
+- Search titles (41 characters or fewer before the site name) and descriptions (155 or fewer) for `death-of-muhammad`, `marriage-of-aisha`, `black-stone-kaaba`, `dar-al-islam-dar-al-harb` and the response indexes `responses/sam-shamoun` and `responses/david-wood`, after the keywords people search. `seo_titles` finds a page by its path when the key holds a slash.
+- Site Setup 203 runs `seo_titles` and `salutations`.
+
 ## [3.0.318]
 
 ### Fixed

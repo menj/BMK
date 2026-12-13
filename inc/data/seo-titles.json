@@ -162,9 +162,12 @@
 		},
 		"marriage-of-aisha": {
 			"from": [
-				"Marriage Of Aisha: The Honest Historical And Moral Answer %sep% %sitename%"
+				"Marriage Of Aisha: The Honest Historical And Moral Answer %sep% %sitename%",
+				"The Young Marriage of Aisha %sep% %sitename%",
+				"The Young Marriage of Aisha",
+				"Marriage Of Aisha: The Honest Historical And Moral Answer"
 			],
-			"to": "The Young Marriage of Aisha %sep% %sitename%"
+			"to": "Muhammad and Aisha: The Marriage of Aisha %sep% %sitename%"
 		},
 		"safiyyah-jewish-wife": {
 			"from": [
@@ -494,9 +497,12 @@
 		},
 		"black-stone-kaaba": {
 			"from": [
-				"Black Stone Of The Kaaba: Do Muslims Worship It? Clear Answer %sep% %sitename%"
+				"Black Stone Of The Kaaba: Do Muslims Worship It? Clear Answer %sep% %sitename%",
+				"Do Muslims Worship the Black Stone of the Kaaba? %sep% %sitename%",
+				"Do Muslims Worship the Black Stone of the Kaaba?",
+				"Black Stone Of The Kaaba: Do Muslims Worship It? Clear Answer"
 			],
-			"to": "Do Muslims Worship the Black Stone of the Kaaba? %sep% %sitename%"
+			"to": "Hajar al-Aswad: Do Muslims Worship It? %sep% %sitename%"
 		},
 		"the-position-of-jerusalem-and-haram-as-shareef-in-islam": {
 			"from": [
@@ -731,9 +737,13 @@
 		"death-of-muhammad": {
 			"from": [
 				"Death Of Muhammad: Why The Poison Argument Fails %sep% %sitename%",
-				"The Death of Muhammad (P) %sep% %sitename%"
+				"The Death of Muhammad (P) %sep% %sitename%",
+				"How Did Muhammad Die? %sep% %sitename%",
+				"Death of Muhammad: How Did Muhammad Die? %sep% %sitename%",
+				"Death Of Muhammad: Why The Poison Argument Fails",
+				"Death of Muhammad: How Did Muhammad Die?"
 			],
-			"to": "How Did Muhammad Die? %sep% %sitename%"
+			"to": "Death of Muhammad: How Did Muhammad Die? %sep% %sitename%"
 		},
 		"quran-abraham-and-the-idols": {
 			"from": [
@@ -927,6 +937,31 @@
 				"Who Wrote Hebrews? What the Early Church Said %sep% %sitename%"
 			],
 			"to": "Who Wrote Hebrews? The Early Church %sep% %sitename%"
+		},
+		"dar-al-islam-dar-al-harb": {
+			"from": [
+				"Dar Al-Islam And Dar Al-Harb: Its Definition And Significance %sep% %sitename%",
+				"Dar Al-Islam And Dar Al-Harb: Its Definition And Significance"
+			],
+			"to": "What Is Dar al-Islam and Dar al-Harb? %sep% %sitename%"
+		},
+		"responses/sam-shamoun": {
+			"from": [
+				"Replies To Sam Shamoun %sep% %sitename%",
+				"Replies to Sam Shamoun %sep% %sitename%",
+				"Replies To Sam Shamoun",
+				"Replies to Sam Shamoun"
+			],
+			"to": "Sam Shamoun: His Claims and Our Replies %sep% %sitename%"
+		},
+		"responses/david-wood": {
+			"from": [
+				"Replies To David Wood %sep% %sitename%",
+				"Replies to David Wood %sep% %sitename%",
+				"Replies To David Wood",
+				"Replies to David Wood"
+			],
+			"to": "David Wood: His Claims and Our Replies %sep% %sitename%"
 		}
 	},
 	"descriptions": {
@@ -971,6 +1006,30 @@
 				"Origins of Yahweh: the finds at Kuntillet Ajrud, Tel Dan and Timna and the Hebrew text show a regional god, distinct from Elohim. Yahweh is Satan, not Allah."
 			],
 			"to": "The finds at Kuntillet Ajrud, Tel Dan and Timna and the Hebrew text show a regional god, distinct from Elohim. Yahweh is Satan, not Allah."
+		},
+		"death-of-muhammad": {
+			"from": [],
+			"to": "How did Muhammad die? A fever in Madinah in 632, as the hadith record. The Khaybar poison claim checked against Qur'an 69:44-47."
+		},
+		"marriage-of-aisha": {
+			"from": [],
+			"to": "Muhammad and Aisha: the marriage examined through history, law and morality, against the charge of presentism. Read the full study."
+		},
+		"black-stone-kaaba": {
+			"from": [],
+			"to": "Hajar al-Aswad, the Black Stone of the Kaaba: do Muslims worship it? Umar, the idols of Makkah and the graded reports answer it."
+		},
+		"dar-al-islam-dar-al-harb": {
+			"from": [],
+			"to": "What is Dar al-Islam? Dar al-Islam and Dar al-Harb are legal categories of the jurists, with Dar al-'Ahd and Dar al-Sulh beside them."
+		},
+		"responses/sam-shamoun": {
+			"from": [],
+			"to": "Sam Shamoun's claims about Islam, with every reply on this site to his articles, debates and videos gathered in one place."
+		},
+		"responses/david-wood": {
+			"from": [],
+			"to": "David Wood's claims about Islam, with every reply on this site to his articles, debates and videos gathered in one place."
 		}
 	}
 }

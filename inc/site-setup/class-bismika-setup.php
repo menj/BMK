@@ -1491,8 +1491,12 @@ class Bismika_Setup {
 		};
 		$done = 0;
 		$kept = array();
+		/* 3.0.319: "responses/sam-shamoun" names a page by its path (the response indexes). */
+		$find = static function ( $slug ) {
+			return false !== strpos( (string) $slug, '/' ) ? get_page_by_path( (string) $slug ) : bismika_post_by_slug( (string) $slug );
+		};
 		foreach ( $data['titles'] as $slug => $r ) {
-			$post = bismika_post_by_slug( (string) $slug );
+			$post = $find( $slug );
 			if ( ! $post || empty( $r['to'] ) ) {
 				continue;
 			}
@@ -1519,7 +1523,7 @@ class Bismika_Setup {
 		/* 3.0.317: descriptions cut to a results line (155 characters); same rule, an edit made on the site is kept. */
 		$described = 0;
 		foreach ( (array) ( $data['descriptions'] ?? array() ) as $slug => $r ) {
-			$post = bismika_post_by_slug( (string) $slug );
+			$post = $find( $slug );
 			if ( ! $post || empty( $r['to'] ) ) {
 				continue;
 			}

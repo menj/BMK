@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.318
+Stable tag: 3.0.319
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.319 =
+One title tag per page; six search titles and descriptions follow the names people search for. Site Setup version 203.
 
 = 3.0.318 =
 41 old addresses that returned 404 redirect again, Wood Chopped Down is published and the sitemap lists current addresses. Site Setup version 202.
@@ -1126,6 +1129,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.319 =
+* Fixed: every page printed two title tags; with Rank Math printing, the second is removed.
+* Fixed: the death of Muhammad article keeps its question title; revisions batches 05, 07 and 08 no longer set the old one.
+* Changed: search titles and descriptions for the death of Muhammad, Aisha, Black Stone and Dar al-Islam articles and the Sam Shamoun and David Wood response indexes.
 
 = 3.0.318 =
 * Fixed: 41 old article addresses that returned 404 redirect again; Rank Math records left to an editor or deleted are made again when no redirect answers their addresses.

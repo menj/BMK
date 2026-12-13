@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.319
+
+Site Setup 203 runs `seo_titles` and `salutations`. Pages print one title tag. Clear the cache afterwards.
+
 ## 3.0.318
 
 Site Setup 202 runs `slugs`, `own_addresses`, `articles`, `schedule`, `redirects`, `footnote_order` and `salutations`. Old addresses that returned 404 redirect again and Rank Math's sitemap is rebuilt with the current addresses. Resubmit sitemap_index.xml in Search Console and clear the cache.
