@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.323]
+
+### Added
+- Glossary entries at `/glossary/torah/`, `/glossary/talmud/`, `/glossary/tanakh/`, `/glossary/messiah/` and `/glossary/sheol-hades-and-gehenna/`, each with sourced text (Qur'an by number, Bible references linked, Pirkei Avot, Bava Batra, Eruvin and Maimonides linked to their pages, al-Bukhari no. 3448) and a Rank Math FAQ block of six Socratic questions. Chosen from the SEMrush glossary study in `docs/glossary-super-list.md`.
+
+### Changed
+- The `glossary_expand` step creates an entry that does not exist yet when the data names its title and group.
+- Site Setup 206 runs `glossary_expand` and `salutations`.
+
 ## [3.0.322]
 
 ### Changed

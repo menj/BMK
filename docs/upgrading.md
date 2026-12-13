@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.323
+
+Site Setup 206 runs `glossary_expand` and `salutations`: five glossary entries are created. Clear the cache afterwards.
+
 ## 3.0.322
 
 No Site Setup change. Clear the cache afterwards.
