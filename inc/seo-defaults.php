@@ -227,3 +227,14 @@ add_filter( 'robots_txt', static function ( $output, $public ) {
 	$base = function_exists( 'bismika_search_base' ) ? bismika_search_base() : 'search';
 	return $output . "\n# Search results\nDisallow: /" . $base . "/\nDisallow: /*?s=\nDisallow: /*&s=\n";
 }, 20, 2 );
+
+/*
+ * One <title>. Rank Math prints the page title in its own block; WordPress
+ * core prints a second one at priority 1 of wp_head. With Rank Math
+ * printing, core's is taken off (Google: one unique title per page).
+ */
+add_action( 'wp_head', static function () {
+	if ( function_exists( 'bismika_rank_math_prints' ) && bismika_rank_math_prints() && has_action( 'wp_head', '_wp_render_title_tag' ) ) {
+		remove_action( 'wp_head', '_wp_render_title_tag', 1 );
+	}
+}, 0 );
