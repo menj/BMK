@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.331]
+
+### Added
+- Case study `garment-meme-bukhari` (draft): the Arabic of al-Bukhari, nos. 2442 and 3775, the chain through Hisham ibn ʿUrwa, the occasion and the two words *thawb* and *liḥāf*.
+- Site Setup 213 runs `articles`, `footnote_order` and `salutations`.
+
+### Fixed
+- The picture on `muhammad-cross-dressing` translated *lam yaʾtinī* with the present tense; it now reads "did not come".
+
+---
+
 ## [3.0.330]
 
 ### Added
