@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'footnote_order' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'footnote_order' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -2941,6 +2941,60 @@ class Bismika_Setup {
 		}
 		if ( $fixed ) {
 			self::row( 'Articles', __( 'Footnotes', 'bismika' ), sprintf( '%d articles renumbered in order; %d joined numbers merged', $fixed, $merged ) );
+		}
+	}
+
+	/**
+	 * 3.0.320: glossary entries written out at length (inc/data/glossary-expand.json):
+	 * the entry's text, a Rank Math FAQ block of 6 to 8 questions, the search
+	 * title, description and focus keywords. An entry still holding the first
+	 * words of its short form is replaced once; an entry an editor changed is
+	 * kept. Journaled.
+	 */
+	private static function glossary_expand() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/glossary-expand.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['terms'] ) || ! post_type_exists( 'glossary' ) ) {
+			return;
+		}
+		$done = 0;
+		foreach ( $data['terms'] as $slug => $t ) {
+			$post = get_page_by_path( (string) $slug, OBJECT, 'glossary' );
+			if ( ! $post || get_post_meta( $post->ID, '_bismika_gloss_expanded', true ) ) {
+				continue;
+			}
+			$raw = (string) get_post_field( 'post_content', $post->ID, 'raw' );
+			if ( false === strpos( wp_strip_all_tags( $raw ), (string) $t['guard'] ) ) {
+				continue;
+			}
+			$faq   = array_values( (array) ( $t['faq'] ?? array() ) );
+			$block = '';
+			if ( count( $faq ) >= 6 && count( $faq ) <= 8 ) {
+				$attrs = array();
+				$html  = '';
+				foreach ( $faq as $i => $qa ) {
+					$id      = 'faq-question-' . sanitize_title( (string) $slug ) . '-' . ( $i + 1 );
+					$attrs[] = array( 'id' => $id, 'title' => (string) $qa[0], 'content' => (string) $qa[1], 'visible' => true );
+					$html   .= '<div id="' . esc_attr( $id ) . '" class="rank-math-faq-item"><h3 class="rank-math-question">' . esc_html( (string) $qa[0] ) . '</h3><div class="rank-math-answer">' . wp_kses_post( (string) $qa[1] ) . '</div></div>';
+				}
+				$block = "\n\n<!-- wp:heading {\"anchor\":\"frequently-asked-questions\"} -->\n<h2 class=\"wp-block-heading\" id=\"frequently-asked-questions\">Frequently asked questions</h2>\n<!-- /wp:heading -->\n\n"
+					. '<!-- wp:rank-math/faq-block ' . wp_json_encode( array( 'questions' => $attrs ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . " -->\n"
+					. '<div class="wp-block-rank-math-faq-block">' . $html . "</div>\n<!-- /wp:rank-math/faq-block -->";
+			}
+			self::$journal->record_post_raw( (int) $post->ID, array( 'post_content', 'post_excerpt' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => (string) $t['content'] . $block, 'post_excerpt' => (string) ( $t['excerpt'] ?? $post->post_excerpt ) ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			foreach ( (array) ( $t['meta'] ?? array() ) as $key => $value ) {
+				self::$journal->record_meta( (int) $post->ID, (string) $key );
+				update_post_meta( (int) $post->ID, (string) $key, wp_slash( (string) $value ) );
+			}
+			update_post_meta( (int) $post->ID, '_bismika_gloss_expanded', BISMIKA_VERSION );
+			clean_post_cache( (int) $post->ID );
+			$done++;
+		}
+		if ( $done ) {
+			delete_transient( defined( 'BISMIKA_GLOSSARY_CACHE_KEY' ) ? BISMIKA_GLOSSARY_CACHE_KEY : 'bismika_glossary_terms_v1' );
+			self::row( 'Glossary', __( 'Entries', 'bismika' ), sprintf( '%d entries written out at length, with a FAQ', $done ) );
 		}
 	}
 

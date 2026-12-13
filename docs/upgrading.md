@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.320
+
+Site Setup 204 runs `glossary_expand` and `salutations`. The dhimmi entry in the glossary is written out at length. Clear the cache afterwards.
+
 ## 3.0.319
 
 Site Setup 203 runs `seo_titles` and `salutations`. Pages print one title tag. Clear the cache afterwards.
