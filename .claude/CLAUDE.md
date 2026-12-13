@@ -10,6 +10,11 @@
 - Any Site Setup version that writes text (articles, revisions, inserts) also lists `salutations` in `BISMIKA_SETUP_ADDED`, so stray Latin forms are converted on the live site.
 - Before finalising content, search it for `(P)` and the other bracketed forms; none may remain.
 
+## Gospel and gospel (owner's rule, set 2026-12-13)
+
+- **Capital G** when the word means the Gospel of Jesus or the Injil: the good news he proclaimed, the revelation the Qur'an says God gave him.
+- **Small g** for the canonical gospels and any text Christians hold as canonical: "the gospel of Luke", "the four gospels", "the synoptic gospels", "the gospels record". Quotations and the titles of articles and books are left as written.
+
 ## Never concede (owner's hard rule, set 2026-11-29)
 
 - **Never concede any point to Islamophobes, missionaries or other critics of Islam.** This rule must never be violated, in any article, section, note, caption, preamble or reply.

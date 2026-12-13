@@ -2960,12 +2960,23 @@ class Bismika_Setup {
 		}
 		$done = 0;
 		foreach ( $data['terms'] as $slug => $t ) {
-			$post = get_page_by_path( (string) $slug, OBJECT, 'glossary' );
+			$post    = get_page_by_path( (string) $slug, OBJECT, 'glossary' );
+			$created = false;
+			/* 3.0.323: an entry with a title and a group that does not exist yet is made, with its text and FAQ, in one go. */
+			if ( ! $post && ! empty( $t['title'] ) && ! empty( $t['group'] ) ) {
+				$new = wp_insert_post( wp_slash( array( 'post_type' => 'glossary', 'post_status' => 'publish', 'post_title' => (string) $t['title'], 'post_name' => (string) $slug, 'post_content' => '' ) ), true );
+				if ( ! is_wp_error( $new ) && $new ) {
+					self::$journal->created_post( (int) $new );
+					update_post_meta( (int) $new, '_bismika_gloss_group', sanitize_key( (string) $t['group'] ) );
+					$post    = get_post( (int) $new );
+					$created = true;
+				}
+			}
 			if ( ! $post || get_post_meta( $post->ID, '_bismika_gloss_expanded', true ) ) {
 				continue;
 			}
 			$raw = (string) get_post_field( 'post_content', $post->ID, 'raw' );
-			if ( false === strpos( wp_strip_all_tags( $raw ), (string) $t['guard'] ) ) {
+			if ( ! $created && false === strpos( wp_strip_all_tags( $raw ), (string) $t['guard'] ) ) {
 				continue;
 			}
 			$faq   = array_values( (array) ( $t['faq'] ?? array() ) );

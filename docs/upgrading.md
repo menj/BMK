@@ -8,6 +8,22 @@ version changes.
 
 ---
 
+## 3.0.326
+
+Site Setup 209 runs `articles`, `footnote_order` and `salutations`: two pictures are added to the Milwaukee op-ed. Clear the cache afterwards.
+
+## 3.0.325
+
+Site Setup 208 runs `glossary_expand` and `salutations`: eight glossary entries are created. Clear the cache afterwards.
+
+## 3.0.324
+
+Site Setup 207 runs `glossary_expand` and `salutations`: six glossary entries are created and five gain a reading list. Clear the cache afterwards.
+
+## 3.0.323
+
+Site Setup 206 runs `glossary_expand` and `salutations`: five glossary entries are created. Clear the cache afterwards.
+
 ## 3.0.322
 
 No Site Setup change. Clear the cache afterwards.

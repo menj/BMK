@@ -6,6 +6,35 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.326]
+
+### Added
+- Two photographs of the Milwaukee gunman in the op-ed `milwaukee-mosque-shooting`, after the paragraph on the armour recovered at the scene: the gunman in ballistic armour marked with a swastika, and the gunman on the ground at the entrance of the centre. Files in `media/images/op-ed/` (WebP with AVIF beside them); captions say only what the pictures show and that they circulated after the attack.
+- Site Setup 209 runs `articles`, `footnote_order` and `salutations`.
+
+## [3.0.325]
+
+### Added
+- Glossary entries `/glossary/church-fathers/`, `/glossary/propitiation/`, `/glossary/gospel/`, `/glossary/grace/`, `/glossary/heresy/`, `/glossary/hell-and-purgatory/`, `/glossary/sanctification/` and `/glossary/predestination-and-calvinism/`. Each has sourced text (Qur'an by number, Bible verses linked, al-Bukhari nos. 3208 and 5673, patristic works linked to their pages), six Socratic FAQ questions and a reading list of existing BMK articles.
+- Site Setup 208 runs `glossary_expand` and `salutations`.
+- Owner's rule (13 December 2026): Gospel with a capital for the Gospel of Jesus or the Injil, gospel with a small g for the canonical gospels; the glossary entries follow it.
+
+## [3.0.324]
+
+### Added
+- Glossary entries `/glossary/pharisees/`, `/glossary/shema/`, `/glossary/tetragrammaton-and-yhwh/`, `/glossary/gnosticism/`, `/glossary/arianism/` and `/glossary/nicene-creed/`, each with sourced text, six Socratic FAQ questions and a reading list of existing BMK articles. The Torah, Talmud, Tanakh, Messiah and Sheol entries gain the same reading list.
+- `docs/glossary-article-gaps.md`: the new articles each entry needs where no BMK article exists (owner's rule, 2026-12-13).
+- Site Setup 207 runs `glossary_expand` and `salutations`.
+
+## [3.0.323]
+
+### Added
+- Glossary entries at `/glossary/torah/`, `/glossary/talmud/`, `/glossary/tanakh/`, `/glossary/messiah/` and `/glossary/sheol-hades-and-gehenna/`, each with sourced text (Qur'an by number, Bible references linked, Pirkei Avot, Bava Batra, Eruvin and Maimonides linked to their pages, al-Bukhari no. 3448) and a Rank Math FAQ block of six Socratic questions. Chosen from the SEMrush glossary study in `docs/glossary-super-list.md`.
+
+### Changed
+- The `glossary_expand` step creates an entry that does not exist yet when the data names its title and group.
+- Site Setup 206 runs `glossary_expand` and `salutations`.
+
 ## [3.0.322]
 
 ### Changed

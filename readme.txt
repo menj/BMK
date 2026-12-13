@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.322
+Stable tag: 3.0.326
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,18 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.326 =
+Two photographs of the gunman added to the Milwaukee op-ed. Site Setup version 209.
+
+= 3.0.325 =
+Eight more glossary entries (Church Fathers, Propitiation, Gospel, Grace, Heresy, Hell and Purgatory, Sanctification, Predestination and Calvinism). Site Setup version 208.
+
+= 3.0.324 =
+Six more glossary entries (Pharisees, Shema, Tetragrammaton and YHWH, Gnosticism, Arianism, Nicene Creed). Site Setup version 207.
+
+= 3.0.323 =
+Five new glossary entries (Torah, Talmud, Tanakh, Messiah, Sheol, Hades and Gehenna), each with a FAQ. Site Setup version 206.
 
 = 3.0.322 =
 New image copies are written as AVIF, not JPEG or WebP. No Site Setup change.
@@ -1138,6 +1150,19 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.326 =
+* Added: two photographs of the Milwaukee gunman (the swastika-marked armour and the entrance of the centre) in the op-ed `milwaukee-mosque-shooting`.
+
+= 3.0.325 =
+* Added: eight glossary entries, each with six FAQ questions and a reading list of BMK articles.
+
+= 3.0.324 =
+* Added: glossary entries for the Pharisees, the Shema, the Tetragrammaton, Gnosticism, Arianism and the Nicene Creed, each with six FAQ questions and a reading list of BMK articles.
+
+= 3.0.323 =
+* Added: glossary entries for the Torah, the Talmud, the Tanakh, the Messiah, and Sheol, Hades and Gehenna, each with six FAQ questions.
+* Changed: the `glossary_expand` step makes an entry that does not exist yet.
 
 = 3.0.322 =
 * Changed: new copies of JPEG, PNG and WebP uploads are written as AVIF (WebP where the server cannot encode AVIF).
