@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.328
+
+No Site Setup step. Clear the cache so the new print script loads.
+
 ## 3.0.327
 
 Site Setup 210 runs `articles`, `footnote_order` and `salutations`: the reply article to Zakaria Botros is created as a draft. Clear the cache afterwards.

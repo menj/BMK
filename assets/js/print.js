@@ -64,6 +64,27 @@
 		prose.insertBefore( box, cite || null );
 	}
 
+	/* 3.0.328: anything fixed or sticky to the window (an anchor ad with its fold-away tab, a chat or consent panel) printed as a blank box at the foot of every page. Each is hidden for the print and shown again afterwards. */
+	var hidden = [];
+	function hideFixed() {
+		hidden = [];
+		document.querySelectorAll( 'body *' ).forEach( function ( el ) {
+			if ( el.closest( '.bismika-prose, .bismika-article, .bismika-print-head, script, style' ) ) { return; }
+			var pos = window.getComputedStyle( el ).position;
+			if ( ( 'fixed' === pos || 'sticky' === pos ) && 'none' !== window.getComputedStyle( el ).display ) {
+				hidden.push( [ el, el.style.getPropertyValue( 'display' ), el.style.getPropertyPriority( 'display' ) ] );
+				el.style.setProperty( 'display', 'none', 'important' );
+			}
+		} );
+	}
+	function showFixed() {
+		hidden.forEach( function ( h ) {
+			if ( h[1] ) { h[0].style.setProperty( 'display', h[1], h[2] ); } else { h[0].style.removeProperty( 'display' ); }
+		} );
+		hidden = [];
+	}
+	window.addEventListener( 'beforeprint', hideFixed );
+	window.addEventListener( 'afterprint', showFixed );
 	window.addEventListener( 'beforeprint', prepare );
 	/* The Print button in the share bar (inc/article.php): the browser's dialog offers Save as PDF. */
 	document.addEventListener( 'click', function ( e ) {
