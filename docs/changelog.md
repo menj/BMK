@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.327]
+
+### Added
+- Reply article `botros-prophet-morality` to Fr Zakaria Botros and Raymond Ibrahim, "The Perverse Sexual Habits of the Prophet" (3 April 2009). Each report named in the five parts is set against its collection: al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi, al-Nasaʾi, the *Musnad* of Ahmad, with the critics' gradings in the notes, Bible references linked, a six-question FAQ block and a featured picture in `media/images/hadith/`. Saved as a draft.
+- Site Setup 210 runs `articles`, `footnote_order` and `salutations`.
+
 ## [3.0.326]
 
 ### Added
