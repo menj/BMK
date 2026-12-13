@@ -864,3 +864,11 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 .bismika-head > * { position: relative; z-index: 1; }
 .bismika-picks .bismika-head__kicker::before { color: #fff; opacity: .08; }
 @media (max-width: 700px) { .bismika-head__kicker::before { top: -20px; font-size: 84px; } }
+
+/* 3.0.321: contrast (PageSpeed, 13 December 2026). Section labels and subject labels reach 4.5:1 on light grounds; the dark Picks band keeps the gold. */
+.bismika-head__kicker { color: #7a5c14; }
+.bismika-picks .bismika-head__kicker { color: var(--bm-gold, #b8913a); }
+.wp-block-post-terms.is-style-primary a { color: var(--bm-link); }
+.wp-block-cover .wp-block-post-terms.is-style-primary a,
+.wp-block-cover .wp-block-post-date,
+.wp-block-cover .wp-block-post-date a { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }

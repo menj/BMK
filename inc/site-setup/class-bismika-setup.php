@@ -3719,7 +3719,7 @@ class Bismika_Setup {
 	private static function image_sizes() {
 		if ( function_exists( 'bismika_resize_queue' ) ) {
 			$n = bismika_resize_queue();
-			self::row( 'Images', __( 'Smaller copies', 'bismika' ), sprintf( '%d images queued for 600, 900 and 1,200-pixel copies and their AVIF copies, made a few each minute', $n ) );
+			self::row( 'Images', __( 'Smaller copies', 'bismika' ), sprintf( '%d images queued for 400, 600, 900 and 1,200-pixel copies, card and thumbnail crops and their AVIF copies, made a few each minute', $n ) );
 		}
 	}
 

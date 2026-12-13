@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.321
+
+Site Setup 205 runs `image_sizes`: missing smaller copies are made in the background, a few images each minute. Clear the cache afterwards.
+
 ## 3.0.320
 
 Site Setup 204 runs `glossary_expand` and `salutations`. The dhimmi entry in the glossary is written out at length. Clear the cache afterwards.
