@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.329
+Stable tag: 3.0.330
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.330 =
+The article on the Prophet and his wife's cover now carries a picture that sets the Arabic of al-Bukhari, nos. 2442 and 3775, beside the skit that mistranslates it. Site Setup version 212.
 
 = 3.0.329 =
 The Botros reply now cites the saying about ʿĀʾisha's cover in both wordings (Bukhari 2442 and 3775). Site Setup version 211.
@@ -1159,6 +1162,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.330 =
+* Added: `muhammad-cross-dressing` carries a picture of the Arabic of al-Bukhari, nos. 2442 (*thawb*) and 3775 (*liḥāf*), with English translations and the chain that explains the two words.
 
 = 3.0.329 =
 * Fixed: the reply `botros-prophet-morality` named only al-Bukhari no. 3775 for the saying that Ibrahim cites as 2/911; both wordings (no. 2442, *thawb*, and no. 3775, *liḥāf*) are now given.
