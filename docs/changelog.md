@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.328]
+
+### Fixed
+- Print and Save as PDF: a blank box with a fold-away arrow printed at the foot of every page. It was an element fixed to the window (an anchor ad or chat panel). `assets/js/print.js` now hides every fixed or sticky element outside the article before printing and restores it afterwards, and `assets/css/print.css` lists more anchor-ad selectors.
+
 ## [3.0.327]
 
 ### Added

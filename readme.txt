@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.327
+Stable tag: 3.0.328
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.328 =
+Printing and Save as PDF no longer show blank boxes at the foot of each page. No Site Setup step.
 
 = 3.0.327 =
 New reply article to Zakaria Botros on the Prophet, saved as a draft. Site Setup version 210.
@@ -1153,6 +1156,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.328 =
+* Fixed: print and Save as PDF showed a blank box with a fold-away arrow at the foot of every page (a fixed anchor ad or panel); such elements are now hidden while printing.
 
 = 3.0.327 =
 * Added: the reply article `botros-prophet-morality` to Zakaria Botros and Raymond Ibrahim, with every report checked against its collection and its grading, as a draft.
