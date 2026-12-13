@@ -1514,6 +1514,26 @@ class Bismika_Setup {
 		if ( $kept ) {
 			self::row( 'Rank Math', __( 'Titles', 'bismika' ), sprintf( 'Kept as edited on the site: %s', implode( '; ', $kept ) ) );
 		}
+
+		/* 3.0.317: descriptions cut to a results line (155 characters); same rule, an edit made on the site is kept. */
+		$described = 0;
+		foreach ( (array) ( $data['descriptions'] ?? array() ) as $slug => $r ) {
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post || empty( $r['to'] ) ) {
+				continue;
+			}
+			$now = (string) get_post_meta( $post->ID, 'rank_math_description', true );
+			$to  = $norm( $r['to'] );
+			if ( $norm( $now ) === $to || ( '' !== $now && ! in_array( $norm( $now ), array_map( $norm, (array) $r['from'] ), true ) ) ) {
+				continue;
+			}
+			self::$journal->record_meta( (int) $post->ID, 'rank_math_description' );
+			update_post_meta( (int) $post->ID, 'rank_math_description', wp_slash( $to ) );
+			$described++;
+		}
+		if ( $described ) {
+			self::row( 'Rank Math', __( 'Descriptions', 'bismika' ), sprintf( '%d search descriptions cut to one results line', $described ) );
+		}
 	}
 
 	private static function retitles() {

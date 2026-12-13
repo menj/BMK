@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.317]
+
+### Added
+- `inc/seo-defaults.php`: the theme's search defaults after Google's Search Engine Optimization Starter Guide. A page title of 60 characters or fewer (cut at the colon, then at a word, with the site name kept), a description of 155 characters or fewer taken from the excerpt or the first paragraph on every page that has none, alt text on every content picture that lacks it, and `Disallow` rules for search-result pages in robots.txt. Rank Math decides wherever it holds a value: its `rank_math/frontend/title` and `rank_math/frontend/description` filters apply the defaults only when the article or term has no Rank Math title or description of its own.
+- `.claude/tools/seo_check.py`: checks article seeds for title and description length, slug length, heading order, alt text and generic anchor text.
+
+### Changed
+- 23 Rank Math titles cut to 41 characters or fewer before the site name, and 7 descriptions cut to 155 characters or fewer, in the seeds and through `inc/data/seo-titles.json` (`descriptions` is new). An edit made on the site is kept.
+- The description printed without an SEO plugin is cut at a word to 155 characters.
+- Site Setup 201 runs `seo_titles` and `salutations`.
+
 ## [3.0.316]
 
 ### Added

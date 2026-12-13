@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.316
+Stable tag: 3.0.317
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.317 =
+Every page follows Google's search guide: a title of 60 characters or fewer, a description of 155 or fewer, alt text on content pictures, search pages out of the crawl. Rank Math decides wherever it holds a value. Site Setup version 201.
 
 = 3.0.316 =
 The article on the charge of cross-dressing shows the video still of David Wood in the nightgown. Site Setup version 200.
@@ -1120,6 +1123,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.317 =
+* Added: search defaults after Google's Search Engine Optimization Starter Guide (`inc/seo-defaults.php`): a brief page title, a description of 155 characters or fewer on every page, alt text on content pictures, search-result pages disallowed in robots.txt. Rank Math decides wherever it holds a value.
+* Changed: 23 search titles and 7 descriptions cut to a results line.
 
 = 3.0.316 =
 * Added: a still of David Wood in a woman's nightgown in the article on the charge of cross-dressing.
