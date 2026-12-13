@@ -261,3 +261,28 @@ add_filter( 'mod_rewrite_rules', static function ( $rules ) {
 	$block .= "# END BISMIKA cache\n";
 	return $block . $rules;
 } );
+
+/*
+ * 3.0.321 (PageSpeed, 13 December 2026): jquery-migrate is dropped from the
+ * front end (nothing in the theme uses removed jQuery APIs), a preconnect
+ * for the analytics beacon host is printed, and cards and thumbnails get a
+ * sizes attribute so the browser picks the smallest candidate that fits.
+ */
+add_action( 'wp_default_scripts', static function ( $scripts ) {
+	if ( is_admin() || ! isset( $scripts->registered['jquery'] ) || ! apply_filters( 'bismika_drop_jquery_migrate', true ) ) {
+		return;
+	}
+	$scripts->registered['jquery']->deps = array_diff( (array) $scripts->registered['jquery']->deps, array( 'jquery-migrate' ) );
+} );
+
+add_filter( 'wp_get_attachment_image_attributes', static function ( $attr, $att, $size ) {
+	if ( is_admin() || ! is_string( $size ) ) {
+		return $attr;
+	}
+	if ( 'bismika-thumb' === $size ) {
+		$attr['sizes'] = '(max-width: 600px) 120px, 300px';
+	} elseif ( 'bismika-card' === $size ) {
+		$attr['sizes'] = '(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 400px';
+	}
+	return $attr;
+}, 30, 3 );

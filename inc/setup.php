@@ -31,6 +31,7 @@ function bismika_setup() {
 	add_image_size( 'bismika-featured-large', 1920, 0, false );
 	add_image_size( 'bismika-card', 800, 450, true );
 	add_image_size( 'bismika-thumb', 300, 200, true );
+	add_image_size( 'bismika-card-small', 400, 225, true );
 
 	add_editor_style( 'assets/css/editor.css' );
 }

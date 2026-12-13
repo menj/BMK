@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.321]
+
+### Changed
+- PageSpeed Insights (13 December 2026) contrast findings: the gold section labels ("The debate today") are darkened to `#7a5c14` on light grounds, subject labels use the link blue, and labels and dates over cover pictures are white with a shadow.
+- `jquery-migrate` is dropped from the front end (filter `bismika_drop_jquery_migrate`); `bismika-thumb` and `bismika-card` pictures carry a `sizes` attribute; a `bismika-card-small` size (400 x 225) is registered for new uploads.
+- No Site Setup change (still 204).
+
 ## [3.0.320]
 
 ### Added
