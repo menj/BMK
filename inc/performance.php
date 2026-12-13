@@ -168,7 +168,7 @@ function bismika_resize_batch() {
 		wp_clear_scheduled_hook( BISMIKA_RESIZE_HOOK );
 		return;
 	}
-	$widths = array( 'bismika-w600' => 600, 'bismika-w900' => 900, 'bismika-w1200' => 1200 );
+	$widths = array( 'bismika-w400' => 400, 'bismika-w600' => 600, 'bismika-w900' => 900, 'bismika-w1200' => 1200 );
 	$start  = microtime( true );
 	while ( $queue && microtime( true ) - $start < 20 ) {
 		$id   = (int) array_shift( $queue );
@@ -184,7 +184,15 @@ function bismika_resize_batch() {
 				$need[ $name ] = $w;
 			}
 		}
-		if ( ! $need ) {
+		/* 3.0.321: the cropped card and thumbnail copies, where an image has none (the home-page pictures were served whole). */
+		$crops = array( 'bismika-card' => array( 800, 450 ), 'bismika-thumb' => array( 300, 200 ) );
+		$cneed = array();
+		foreach ( $crops as $name => $wh ) {
+			if ( empty( $meta['sizes'][ $name ] ) && (int) $meta['width'] > $wh[0] && (int) $meta['height'] > $wh[1] ) {
+				$cneed[ $name ] = array( 'width' => $wh[0], 'height' => $wh[1], 'crop' => true );
+			}
+		}
+		if ( ! $need && ! $cneed ) {
 			/* 3.0.145: sizes already made still need their AVIF copies. */
 			if ( function_exists( 'bismika_avif_siblings' ) ) {
 				bismika_avif_siblings( $meta, $id );
@@ -195,9 +203,9 @@ function bismika_resize_batch() {
 		if ( is_wp_error( $editor ) ) {
 			continue;
 		}
-		$made = $editor->multi_resize( array_map( static function ( $w ) {
+		$made = $editor->multi_resize( array_merge( array_map( static function ( $w ) {
 			return array( 'width' => $w, 'height' => 0, 'crop' => false );
-		}, $need ) );
+		}, $need ), $cneed ) );
 		if ( is_array( $made ) ) {
 			foreach ( $made as $name => $info ) {
 				$meta['sizes'][ $name ] = $info;

@@ -10,7 +10,7 @@ version changes.
 
 ## 3.0.321
 
-No Site Setup change. Clear the cache afterwards.
+Site Setup 205 runs `image_sizes`: missing smaller copies are made in the background, a few images each minute. Clear the cache afterwards.
 
 ## 3.0.320
 
