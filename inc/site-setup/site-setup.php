@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BISMIKA_SETUP_VERSION = '207';
+const BISMIKA_SETUP_VERSION = '208';
 
 /* Steps added after a version, run alone on sites that already ran that version. */
 const BISMIKA_SETUP_ADDED = array(
@@ -206,6 +206,7 @@ const BISMIKA_SETUP_ADDED = array(
 	'192' => array( 'article_fixes' ),
 	'193' => array( 'revisions', 'faq_new', 'salutations', 'god_honorifics' ),
 	'194' => array( 'articles', 'photos', 'faq_new', 'salutations', 'god_honorifics' ),
+	'207' => array( 'glossary_expand', 'salutations' ),
 	'206' => array( 'glossary_expand', 'salutations' ),
 	'205' => array( 'glossary_expand', 'salutations' ),
 	'204' => array( 'image_sizes' ),
