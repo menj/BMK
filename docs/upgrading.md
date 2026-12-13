@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.330
+
+Site Setup 212 runs `articles`, `footnote_order` and `salutations`: the article `muhammad-cross-dressing` gains a picture. Clear the cache afterwards.
+
+## 3.0.329
+
+Site Setup 211 runs `articles`, `footnote_order` and `salutations`. Clear the cache afterwards.
+
 ## 3.0.328
 
 No Site Setup step. Clear the cache so the new print script loads.
