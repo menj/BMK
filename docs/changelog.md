@@ -11,6 +11,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Added
 - Glossary entries `/glossary/church-fathers/`, `/glossary/propitiation/`, `/glossary/gospel/`, `/glossary/grace/`, `/glossary/heresy/`, `/glossary/hell-and-purgatory/`, `/glossary/sanctification/` and `/glossary/predestination-and-calvinism/`. Each has sourced text (Qur'an by number, Bible verses linked, al-Bukhari nos. 3208 and 5673, patristic works linked to their pages), six Socratic FAQ questions and a reading list of existing BMK articles.
 - Site Setup 208 runs `glossary_expand` and `salutations`.
+- Owner's rule (13 December 2026): Gospel with a capital for the Gospel of Jesus or the Injil, gospel with a small g for the canonical gospels; the glossary entries follow it.
 
 ## [3.0.324]
 
