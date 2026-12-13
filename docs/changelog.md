@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.324]
+
+### Added
+- Glossary entries `/glossary/pharisees/`, `/glossary/shema/`, `/glossary/tetragrammaton-and-yhwh/`, `/glossary/gnosticism/`, `/glossary/arianism/` and `/glossary/nicene-creed/`, each with sourced text, six Socratic FAQ questions and a reading list of existing BMK articles. The Torah, Talmud, Tanakh, Messiah and Sheol entries gain the same reading list.
+- `docs/glossary-article-gaps.md`: the new articles each entry needs where no BMK article exists (owner's rule, 2026-12-13).
+- Site Setup 207 runs `glossary_expand` and `salutations`.
+
 ## [3.0.323]
 
 ### Added
