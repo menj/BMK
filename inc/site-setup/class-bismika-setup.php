@@ -1539,6 +1539,40 @@ class Bismika_Setup {
 		if ( $described ) {
 			self::row( 'Rank Math', __( 'Descriptions', 'bismika' ), sprintf( '%d search descriptions cut to one results line', $described ) );
 		}
+		/* Search-intent answers use the existing excerpt immediately after the H1.
+		 * Preserve custom editorial changes and keep every write undoable. */
+		global $wpdb;
+		$answered = 0;
+		$review = array();
+		foreach ( (array) ( $data['answers'] ?? array() ) as $slug => $r ) {
+			$post = $find( $slug );
+			if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status || empty( $r['to'] ) ) {
+				$review[] = (string) $slug;
+				continue;
+			}
+			$now = $norm( $post->post_excerpt );
+			$to = $norm( $r['to'] );
+			if ( $now === $to ) {
+				continue;
+			}
+			if ( '' !== $now && ! in_array( $now, array_map( $norm, (array) ( $r['from'] ?? array() ) ), true ) ) {
+				$review[] = $post->post_title;
+				continue;
+			}
+			self::$journal->record_post_raw( (int) $post->ID, array( 'post_excerpt' ) );
+			if ( false !== $wpdb->update( $wpdb->posts, array( 'post_excerpt' => $to ), array( 'ID' => (int) $post->ID ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				clean_post_cache( (int) $post->ID );
+				$answered++;
+			} else {
+				$review[] = $post->post_title;
+			}
+		}
+		if ( $answered ) {
+			self::row( 'Articles', __( 'Direct answers', 'bismika' ), sprintf( '%d article summaries updated', $answered ) );
+		}
+		if ( $review ) {
+			self::row( 'Articles', __( 'Direct answers: review', 'bismika' ), implode( '; ', $review ) );
+		}
 	}
 
 	private static function retitles() {

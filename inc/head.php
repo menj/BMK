@@ -119,7 +119,11 @@ add_action( 'wp_head', function() {
     }
 
     if ( is_singular() ) {
-        $canonical = get_permalink();
+        // Core already prints a canonical for singular content, including split pages.
+        if ( false !== has_action( 'wp_head', 'rel_canonical' ) ) {
+            return;
+        }
+        $canonical = wp_get_canonical_url( get_queried_object_id() );
     } elseif ( is_category() ) {
         $canonical = get_category_link( get_queried_object_id() );
     } elseif ( is_tag() ) {
@@ -136,6 +140,10 @@ add_action( 'wp_head', function() {
         return; // Let date/archive/tax pages go without rather than guess.
     }
 
+    if ( ! $canonical || is_wp_error( $canonical ) ) {
+        return;
+    }
+
     // On paginated pages point to the paginated URL, not page 1, to avoid
     // consolidating paginated archives into a single thin page.
     $paged = get_query_var( 'paged' );
@@ -145,6 +153,27 @@ add_action( 'wp_head', function() {
 
     echo '<link rel="canonical" href="' . esc_url( $canonical ) . '">' . "\n";
 }, 5 );
+
+/**
+ * Keep the known Answering Islam referral out of canonical URLs only.
+ * Do not redirect visits or strip unrelated query arguments.
+ */
+function bismika_clean_referral_canonical( $canonical ) {
+    if ( ! is_string( $canonical ) || '' === $canonical ) {
+        return $canonical;
+    }
+    $query = wp_parse_url( $canonical, PHP_URL_QUERY );
+    if ( ! is_string( $query ) ) {
+        return $canonical;
+    }
+    parse_str( $query, $args );
+    if ( isset( $args['ref'] ) && 'answeringislam.blog' === $args['ref'] ) {
+        return remove_query_arg( 'ref', $canonical );
+    }
+    return $canonical;
+}
+add_filter( 'rank_math/frontend/canonical', 'bismika_clean_referral_canonical', 20 );
+add_filter( 'get_canonical_url', 'bismika_clean_referral_canonical', 20 );
 
 /*
  * Meta Description + Open Graph & Twitter Card meta tags
