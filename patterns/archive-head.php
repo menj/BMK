@@ -42,6 +42,7 @@ $total = (int) $wp_query->found_posts;
 <?php else : ?>
 <!-- wp:query-title {"type":"archive","showPrefix":false,"className":"bismika-archive-head__title"} /-->
 <!-- wp:term-description {"className":"bismika-archive-head__desc"} /-->
+<!-- wp:shortcode -->[bismika_seo_hub_links]<!-- /wp:shortcode -->
 <?php endif; ?>
 <?php if ( $children ) : ?>
 <!-- wp:list {"className":"bismika-chips bismika-chips--light"} --><ul class="wp-block-list bismika-chips bismika-chips--light"><?php echo $children; // phpcs:ignore WordPress.Security.EscapeOutput ?></ul><!-- /wp:list -->
