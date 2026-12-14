@@ -4,9 +4,10 @@
 		"mustafa-kemal-ataturk": {
 			"from": [
 				"Did Mustafa Kemal Atatürk Hate Islam?",
-				"Mustafa Kemal Atatürk And Islam: The Honest Historical Record %sep% %sitename%"
+				"Mustafa Kemal Atatürk And Islam: The Honest Historical Record %sep% %sitename%",
+				"Did Mustafa Kemal Atatürk Hate Islam? %sep% %sitename%"
 			],
-			"to": "Did Mustafa Kemal Atatürk Hate Islam? %sep% %sitename%"
+			"to": "Did Mustafa Kemal Ataturk Hate Islam?"
 		},
 		"jewish-acceptance-of-muhammad": {
 			"from": [
@@ -90,9 +91,10 @@
 		"al-zutt-riding-allegation": {
 			"from": [
 				"Al-Zuṭṭ Hadith and Muhammad: Critical Philological Analysis",
-				"Al-Zuṭṭ Hadith: A Clear Philological Answer To A Modern Polemic %sep% %sitename%"
+				"Al-Zuṭṭ Hadith: A Clear Philological Answer To A Modern Polemic %sep% %sitename%",
+				"Did al-Zuṭṭ Ride Muhammad? %sep% %sitename%"
 			],
-			"to": "Did al-Zuṭṭ Ride Muhammad? %sep% %sitename%"
+			"to": "Al-Zutt Hadith: Did Al-Zutt Ride Muhammad?"
 		},
 		"islamic-dilemma": {
 			"from": [
@@ -292,9 +294,10 @@
 		},
 		"epimenides-paradox-was-paul-inspired": {
 			"from": [
-				"Epimenides Paradox: Was Paul Truly Inspired? Titus 1:12 %sep% %sitename%"
+				"Epimenides Paradox: Was Paul Truly Inspired? Titus 1:12 %sep% %sitename%",
+				"Epimenides Paradox: Was Paul \"Inspired\"? %sep% %sitename%"
 			],
-			"to": "Epimenides Paradox: Was Paul \"Inspired\"? %sep% %sitename%"
+			"to": "Epimenides Paradox: Was Paul Inspired in Titus 1:12?"
 		},
 		"epimenides-paradox-revisited": {
 			"from": [
@@ -334,9 +337,15 @@
 		},
 		"crescent-moon-in-islam": {
 			"from": [
-				"Crescent Moon In Islam: The Honest Truth About The Symbol %sep% %sitename%"
+				"Crescent Moon In Islam: The Honest Truth About The Symbol %sep% %sitename%",
+				"What Is the Significance of the Crescent Moon in Islam? %sep% %sitename%",
+				"What Is the Significance of the Crescent Moon in Islam? A Symbol, Not a Deity",
+				"What Is the Significance of the Crescent Moon in Islam? A Symbol, Not a Deity %sep% %sitename%",
+				"What is the Significance of the Crescent Moon in Islam?",
+				"What is the Significance of the Crescent Moon in Islam? %sep% %sitename%",
+				"What Is the Significance of the Crescent Moon in Islam?"
 			],
-			"to": "What Is the Significance of the Crescent Moon in Islam? %sep% %sitename%"
+			"to": "Crescent Moon and Star in Islam: What They Mean"
 		},
 		"lying-in-christianity": {
 			"from": [
@@ -454,9 +463,15 @@
 		},
 		"egypt-or-nazareth": {
 			"from": [
-				"Egypt Or Nazareth? The Honest Answer On Jesus' Infancy %sep% %sitename%"
+				"Egypt Or Nazareth? The Honest Answer On Jesus' Infancy %sep% %sitename%",
+				"Did Jesus, Mary and Joseph Go to Egypt or to Nazareth? %sep% %sitename%",
+				"Did Jesus, Mary and Joseph Go to Egypt or to Nazareth? Matthew 2:14 Against Luke 2:39",
+				"Did Jesus, Mary and Joseph Go to Egypt or to Nazareth? Matthew 2:14 Against Luke 2:39 %sep% %sitename%",
+				"Did Jesus, Mary and Joseph go to Egypt or to Nazareth?",
+				"Did Jesus, Mary and Joseph go to Egypt or to Nazareth? %sep% %sitename%",
+				"Did Jesus, Mary and Joseph Go to Egypt or to Nazareth?"
 			],
-			"to": "Did Jesus, Mary and Joseph Go to Egypt or to Nazareth? %sep% %sitename%"
+			"to": "Did Jesus Go to Egypt or Nazareth? Matthew and Luke"
 		},
 		"jesus-birth-narratives": {
 			"from": [
@@ -472,9 +487,15 @@
 		},
 		"revolt-of-theudas": {
 			"from": [
-				"Theudas: Gamaliel And The Revolt, A Clear Problem In Acts 5 %sep% %sitename%"
+				"Theudas: Gamaliel And The Revolt, A Clear Problem In Acts 5 %sep% %sitename%",
+				"Gamaliel and the Revolt of Theudas %sep% %sitename%",
+				"Gamaliel and the Revolt of Theudas: An Anachronism in Acts 5:36",
+				"Gamaliel and the Revolt of Theudas: An Anachronism in Acts 5:36 %sep% %sitename%",
+				"Gamaliel And The Revolt of Theudas",
+				"Gamaliel And The Revolt of Theudas %sep% %sitename%",
+				"Gamaliel and the Revolt of Theudas"
 			],
-			"to": "Gamaliel and the Revolt of Theudas %sep% %sitename%"
+			"to": "The Revolt of Theudas: Acts 5:36 and Josephus"
 		},
 		"census-of-quirinius": {
 			"from": [
@@ -500,9 +521,14 @@
 				"Black Stone Of The Kaaba: Do Muslims Worship It? Clear Answer %sep% %sitename%",
 				"Do Muslims Worship the Black Stone of the Kaaba? %sep% %sitename%",
 				"Do Muslims Worship the Black Stone of the Kaaba?",
-				"Black Stone Of The Kaaba: Do Muslims Worship It? Clear Answer"
+				"Black Stone Of The Kaaba: Do Muslims Worship It? Clear Answer",
+				"Hajar al-Aswad: Do Muslims Worship It? %sep% %sitename%",
+				"Do Muslims Worship the Black Stone of the Kaaba? What al-Hajar al-Aswad Is and Why It Is Kissed",
+				"Do Muslims Worship the Black Stone of the Kaaba? What al-Hajar al-Aswad Is and Why It Is Kissed %sep% %sitename%",
+				"Do Muslims Worship The Black Stone of the Kaaba?",
+				"Do Muslims Worship The Black Stone of the Kaaba? %sep% %sitename%"
 			],
-			"to": "Hajar al-Aswad: Do Muslims Worship It? %sep% %sitename%"
+			"to": "Black Stone of the Kaaba: Why Muslims Touch and Kiss It"
 		},
 		"the-position-of-jerusalem-and-haram-as-shareef-in-islam": {
 			"from": [
@@ -524,9 +550,13 @@
 		},
 		"myths-facts-about-the-banu-qurayzah": {
 			"from": [
-				"Banu Qurayzah: The Honest Facts Behind The Myths %sep% %sitename%"
+				"Banu Qurayzah: The Honest Facts Behind The Myths %sep% %sitename%",
+				"Myths and Facts About the Banu Qurayzah %sep% %sitename%",
+				"Myths and Facts About the Banu Qurayzah: Treason, Siege and Judgement",
+				"Myths and Facts About the Banu Qurayzah: Treason, Siege and Judgement %sep% %sitename%",
+				"Myths and Facts About the Banu Qurayzah"
 			],
-			"to": "Myths and Facts About the Banu Qurayzah %sep% %sitename%"
+			"to": "Banu Qurayza: Myths and Facts About the Tribe and Its Fate"
 		},
 		"wood-chopped-down": {
 			"from": [
@@ -676,9 +706,15 @@
 		},
 		"sister-of-abraham": {
 			"from": [
-				"Sister Of Abraham: Was Sarah Truly His Sister? Honest Answer %sep% %sitename%"
+				"Sister Of Abraham: Was Sarah Truly His Sister? Honest Answer %sep% %sitename%",
+				"Was Sarah the Sister of Abraham? Ibn Hazm on Genesis 20:12 %sep% %sitename%",
+				"Was Sarah the Sister of Abraham? Ibn Hazm on Genesis 20:12",
+				"Was Sarah The Sister of Abraham?",
+				"Was Sarah The Sister of Abraham? %sep% %sitename%",
+				"Was Sarah the Sister of Abraham?",
+				"Was Sarah the Sister of Abraham? %sep% %sitename%"
 			],
-			"to": "Was Sarah the Sister of Abraham? Ibn Hazm on Genesis 20:12 %sep% %sitename%"
+			"to": "Was Sarah the Sister of Abraham? Genesis 20:12 Explained"
 		},
 		"contradictions-jesus-alleged-trials-death-resurrection": {
 			"from": [
@@ -743,14 +779,21 @@
 				"Death Of Muhammad: Why The Poison Argument Fails",
 				"Death of Muhammad: How Did Muhammad Die?"
 			],
-			"to": "Death of Muhammad: How Did Muhammad Die? %sep% %sitename%"
+			"to": "How Did Muhammad Die? The Sources on His Death"
 		},
 		"quran-abraham-and-the-idols": {
 			"from": [
 				"Abraham and the Idols: Did the Qur'an Borrow It? %sep% %sitename%",
-				"Did the Qur'an Copy the Story of Abraham and the Idols? %sep% %sitename%"
+				"Did the Qur'an Copy the Story of Abraham and the Idols? %sep% %sitename%",
+				"Abraham and the Idols in the Qur'an %sep% %sitename%",
+				"Did the Qur'an Plagiarise the Story of Abraham and the Idols? The Qur'an and Genesis Rabbah",
+				"Did the Qur'an Plagiarise the Story of Abraham and the Idols? The Qur'an and Genesis Rabbah %sep% %sitename%",
+				"Did The Qur'an Plagiarise the Story of Abraham and the Idols?",
+				"Did The Qur'an Plagiarise the Story of Abraham and the Idols? %sep% %sitename%",
+				"Did the Qur'an Plagiarise the Story of Abraham and the Idols?",
+				"Did the Qur'an Plagiarise the Story of Abraham and the Idols? %sep% %sitename%"
 			],
-			"to": "Abraham and the Idols in the Qur'an %sep% %sitename%"
+			"to": "Abraham and the Idols: Did the Qur'an Borrow the Story?"
 		},
 		"before-you-convert-to-islam-list-answered": {
 			"from": [
@@ -780,9 +823,14 @@
 		"can-god-die": {
 			"from": [
 				"Can God Die? The Bible, the Cross and the Qur'an %sep% %sitename%",
-				"Can God Die? %sep% %sitename%"
+				"Can God Die? %sep% %sitename%",
+				"Can God Die? The Bible and the Cross %sep% %sitename%",
+				"Can God Die? The Immortal God of the Bible and the Missionary Paradox of the Cross",
+				"Can God Die? The Immortal God of the Bible and the Missionary Paradox of the Cross %sep% %sitename%",
+				"Can God Die? The Immortal God Of The Bible And The Missionary Paradox Of The Cross",
+				"Can God Die? The Immortal God Of The Bible And The Missionary Paradox Of The Cross %sep% %sitename%"
 			],
-			"to": "Can God Die? The Bible and the Cross %sep% %sitename%"
+			"to": "Can God Die? The Bible, the Cross and Islam"
 		},
 		"paul-meat-sacrificed-to-idols": {
 			"from": [
@@ -808,9 +856,13 @@
 		"deuteronomy-22-28-29": {
 			"from": [
 				"Deuteronomy 22:28-29: Rape, Marriage and the Bible %sep% %sitename%",
-				"Deuteronomy 22:28-29: Must a Raped Virgin Marry Her Rapist? %sep% %sitename%"
+				"Deuteronomy 22:28-29: Must a Raped Virgin Marry Her Rapist? %sep% %sitename%",
+				"Deuteronomy 22:28-29 on Rape and Marriage %sep% %sitename%",
+				"Deuteronomy 22:28-29: Must a Raped Virgin Marry Her Rapist?",
+				"Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?",
+				"Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist? %sep% %sitename%"
 			],
-			"to": "Deuteronomy 22:28-29 on Rape and Marriage %sep% %sitename%"
+			"to": "Deuteronomy 22:28-29: Must a Rape Victim Marry Her Rapist?"
 		},
 		"deuteronomy-21-10-14": {
 			"from": [
@@ -962,6 +1014,64 @@
 				"Replies to David Wood"
 			],
 			"to": "David Wood: His Claims and Our Replies %sep% %sitename%"
+		},
+		"five-pillars-of-islam": {
+			"from": [
+				"The Pillars of Islam: The Five Duties on Which Islam Is Built",
+				"The Pillars of Islam: The Five Duties on Which Islam Is Built %sep% %sitename%",
+				"The Pillars of Islam",
+				"The Pillars of Islam %sep% %sitename%"
+			],
+			"to": "The 5 Pillars of Islam: Shahada, Salah, Zakat, Sawm, Hajj"
+		},
+		"story-of-creation": {
+			"from": [
+				"Story of Creation in the Qur'an and Old Testament: Genesis and the Qur'anic Narrative Compared",
+				"Story of Creation in the Qur'an and Old Testament: Genesis and the Qur'anic Narrative Compared %sep% %sitename%",
+				"Story of Creation in the Qur'an and Old Testament",
+				"Story of Creation in the Qur'an and Old Testament %sep% %sitename%"
+			],
+			"to": "The Story of Creation in Islam: What the Qur'an Says"
+		},
+		"qadi-iyad-on-the-story-of-zayd-and-zaynab": {
+			"from": [
+				"Qadi Iyad on the Story of Zayd and Zaynab: The Prophet's Innocence in al-Shifa",
+				"Qadi Iyad on the Story of Zayd and Zaynab: The Prophet's Innocence in al-Shifa %sep% %sitename%",
+				"Qadi Iyad on the Story of Zayd and Zaynab",
+				"Qadi Iyad on the Story of Zayd and Zaynab %sep% %sitename%"
+			],
+			"to": "Zayd and Zaynab: What Qadi Iyad Says About the Story"
+		},
+		"diatessaron-and-the-gospels": {
+			"from": [
+				"The Diatessaron and Its Conflict With the New Testament Gospels: Tatian's Harmony",
+				"The Diatessaron and Its Conflict With the New Testament Gospels: Tatian's Harmony %sep% %sitename%",
+				"The Diatessaron And Its Conflict With The New Testament Gospels",
+				"The Diatessaron And Its Conflict With The New Testament Gospels %sep% %sitename%",
+				"The Diatessaron and Its Conflict With the New Testament Gospels",
+				"The Diatessaron and Its Conflict With the New Testament Gospels %sep% %sitename%"
+			],
+			"to": "The Diatessaron: Tatian's Gospel Harmony Explained"
+		},
+		"o-christ-worshippers": {
+			"from": [
+				"\"O' Christ-Worshippers!\" A Qasidah Which Refutes Christianity: Ibn al-Qayyim's Poem",
+				"\"O' Christ-Worshippers!\" A Qasidah Which Refutes Christianity: Ibn al-Qayyim's Poem %sep% %sitename%",
+				"\"O' Christ-Worshippers!\" A Qasidah Which Refutes Christianity",
+				"\"O' Christ-Worshippers!\" A Qasidah Which Refutes Christianity %sep% %sitename%"
+			],
+			"to": "O Christ-Worshippers: Ibn al-Qayyim's Qasidah"
+		},
+		"hymns-on-paradise": {
+			"from": [
+				"St. Ephrem the Syrian, \"Hymns on Paradise\": The Seventh Hymn",
+				"St. Ephrem the Syrian, \"Hymns on Paradise\": The Seventh Hymn %sep% %sitename%",
+				"St. Ephrem The Syrian, \"Hymns on Paradise\"",
+				"St. Ephrem The Syrian, \"Hymns on Paradise\" %sep% %sitename%",
+				"St. Ephrem the Syrian, \"Hymns on Paradise\"",
+				"St. Ephrem the Syrian, \"Hymns on Paradise\" %sep% %sitename%"
+			],
+			"to": "Hymns on Paradise: St. Ephrem's Seventh Hymn"
 		}
 	},
 	"descriptions": {
@@ -1008,16 +1118,22 @@
 			"to": "The finds at Kuntillet Ajrud, Tel Dan and Timna and the Hebrew text show a regional god, distinct from Elohim. Yahweh is Satan, not Allah."
 		},
 		"death-of-muhammad": {
-			"from": [],
-			"to": "How did Muhammad die? A fever in Madinah in 632, as the hadith record. The Khaybar poison claim checked against Qur'an 69:44-47."
+			"from": [
+				"How did Muhammad die? A fever in Madinah in 632, as the hadith record. The Khaybar poison claim checked against Qur'an 69:44-47.",
+				"The death of Muhammad (P) and the Khaybar poison, checked against Qur'an 69:44-47 and the hadith. Read the evidence."
+			],
+			"to": "How Muhammad died according to the hadith, the Khaybar poison allegation, and the Qur'an verses cited in the debate."
 		},
 		"marriage-of-aisha": {
 			"from": [],
 			"to": "Muhammad and Aisha: the marriage examined through history, law and morality, against the charge of presentism. Read the full study."
 		},
 		"black-stone-kaaba": {
-			"from": [],
-			"to": "Hajar al-Aswad, the Black Stone of the Kaaba: do Muslims worship it? Umar, the idols of Makkah and the graded reports answer it."
+			"from": [
+				"Hajar al-Aswad, the Black Stone of the Kaaba: do Muslims worship it? Umar, the idols of Makkah and the graded reports answer it.",
+				"Do Muslims worship the Black Stone? Umar, the idols of Makkah and the graded reports answer it. Read the evidence."
+			],
+			"to": "Can pilgrims touch or kiss the Black Stone (Hajar al-Aswad)? The article explains its place in the Kaaba and why Muslims do not worship it."
 		},
 		"dar-al-islam-dar-al-harb": {
 			"from": [],
@@ -1030,6 +1146,172 @@
 		"responses/david-wood": {
 			"from": [],
 			"to": "David Wood's claims about Islam, with every reply on this site to his articles, debates and videos gathered in one place."
+		},
+		"al-zutt-riding-allegation": {
+			"from": [],
+			"to": "What the al-Zutt (al Zoot, Yarkabun) hadith says in Arabic, how the report is transmitted, and whether the sexual allegation follows from its wording."
+		},
+		"crescent-moon-in-islam": {
+			"from": [],
+			"to": "What the crescent moon means in Islam, its role in the lunar calendar, and why a symbol is not an object of worship."
+		},
+		"mustafa-kemal-ataturk": {
+			"from": [],
+			"to": "Mustafa Kemal Atatürk and Islam: his secular reforms, historical statements, and evidence concerning his attitude towards religion."
+		},
+		"deuteronomy-22-28-29": {
+			"from": [
+				"Deuteronomy 22:28-29 makes a man who seizes a virgin pay her father and marry her. Rape or seduction? We read the Hebrew, the rabbis and the Qur'an."
+			],
+			"to": "What Deuteronomy 22:28-29 says in Hebrew, how the passage has been interpreted, and how it compares with verses 25-27."
+		},
+		"five-pillars-of-islam": {
+			"from": [],
+			"to": "The five pillars of Islam in order: the declaration of faith, prayer, almsgiving, fasting in Ramadan and pilgrimage to Makkah."
+		},
+		"egypt-or-nazareth": {
+			"from": [],
+			"to": "Matthew 2 describes the flight to Egypt; Luke 2 describes a return to Nazareth. Compare the two accounts and the proposed explanations."
+		},
+		"epimenides-paradox-was-paul-inspired": {
+			"from": [],
+			"to": "Paul quotes a Cretan saying in Titus 1:12. Explore the Epimenides paradox, its logical implications and the question of inspiration."
+		},
+		"myths-facts-about-the-banu-qurayzah": {
+			"from": [],
+			"to": "The Banu Qurayza (Qurayzah, Quraizah) episode: the siege, the judgement and how the article evaluates the historical reports."
+		},
+		"story-of-creation": {
+			"from": [],
+			"to": "How the Qur'an describes creation and the six days, and how its account compares with creation in Genesis."
+		},
+		"qadi-iyad-on-the-story-of-zayd-and-zaynab": {
+			"from": [],
+			"to": "Qadi Iyad's treatment of Zayd and Zaynab, the disputed reports and his assessment of the popular story."
+		},
+		"sister-of-abraham": {
+			"from": [],
+			"to": "Genesis 20:12 presents Sarah as Abraham's half-sister. Read Ibn Hazm's discussion of the verse and the question of sibling marriage."
+		},
+		"diatessaron-and-the-gospels": {
+			"from": [],
+			"to": "What Tatian's Diatessaron is, how it combines the four Gospels, and what the article argues about their textual differences."
+		},
+		"o-christ-worshippers": {
+			"from": [],
+			"to": "Read Ibn al-Qayyim's qasidah addressing Christian beliefs about Jesus and the theological questions raised in the poem."
+		},
+		"hymns-on-paradise": {
+			"from": [],
+			"to": "Read the seventh Hymn on Paradise by St. Ephrem the Syrian, with the poem's imagery of Paradise and its theological significance."
+		},
+		"revolt-of-theudas": {
+			"from": [],
+			"to": "Acts 5:36 mentions Theudas. Compare Gamaliel's speech with Josephus's account of the revolt and its chronological implications."
+		},
+		"quran-abraham-and-the-idols": {
+			"from": [
+				"Did the Qur'an take Abraham and the idols from Genesis Rabbah? The story is older than the rabbis, and the Qur'an's account differs. The evidence."
+			],
+			"to": "Compare Abraham and the idols in the Qur'an and Genesis Rabbah, including the earlier traditions cited in the article."
+		},
+		"can-god-die": {
+			"from": [],
+			"to": "Can God die? The article compares divine immortality in the Bible with Christian accounts of the cross and Islamic theology."
+		}
+	},
+	"answers": {
+		"al-zutt-riding-allegation": {
+			"from": [
+				"This study dismantles the al-zuṭṭ hadith polemic through close reading, lexicography, and narrative control. By restoring context to yarkabūn, examining transmission variants, and comparing Semitic parallels, it shows how innuendo translation exploits polysemy, suppresses closure, and manufactures scandal without historical warrant within disciplined philology and sober methodological limits alone here"
+			],
+			"to": "The al-Zutt (الزطّ; al Zoot, Zutt, al Zitt) allegation turns on the verb yarkabūn (يركبون; Yarkabun, Yarkaboun). This study examines the narration, its transmission, context and alternative readings, and argues that its wording does not establish a sexual act."
+		},
+		"death-of-muhammad": {
+			"from": [],
+			"to": "Muhammad ﷺ died in Madinah in 632 after an illness accompanied by fever. This article examines the accounts of the Khaybar poisoning and argues that they do not establish the cause of his final illness."
+		},
+		"crescent-moon-in-islam": {
+			"from": [],
+			"to": "The crescent moon marks the lunar calendar in Islamic practice. The crescent and star are familiar symbols, but they are not objects of worship. This article examines the distinction between a symbol and a deity."
+		},
+		"mustafa-kemal-ataturk": {
+			"from": [],
+			"to": "Atatürk abolished the caliphate and enacted secular reforms in Turkey. This article considers whether the historical record justifies the claim that he hated Islam."
+		},
+		"deuteronomy-22-28-29": {
+			"from": [],
+			"to": "Deuteronomy 22:28-29 requires a man who seizes an unmarried virgin to pay her father and marry her. This article examines the Hebrew wording, its interpretation, and the distinction from the preceding passage."
+		},
+		"five-pillars-of-islam": {
+			"from": [],
+			"to": "The five pillars of Islam are the declaration of faith (shahada), prayer (salah), almsgiving (zakat), fasting in Ramadan (sawm) and pilgrimage to Makkah (hajj) for those able to undertake it."
+		},
+		"black-stone-kaaba": {
+			"from": [],
+			"to": "Muslims may touch or kiss the Black Stone of the Kaaba in imitation of the Prophet ﷺ. The stone itself has no power to benefit or harm, as the report from Umar makes clear."
+		},
+		"egypt-or-nazareth": {
+			"from": [
+				"Matthew says Joseph took Mary and the child to Egypt. Luke says that once the rites of the law were done, they returned to Nazareth. The missionaries' harmonisation, and why it fails."
+			],
+			"to": "Matthew 2 describes Joseph taking Mary and Jesus to Egypt. Luke 2 describes their return to Nazareth after the prescribed rites. This article examines the apparent tension between the accounts and proposed harmonisations."
+		},
+		"epimenides-paradox-was-paul-inspired": {
+			"from": [
+				"In Titus 1:12 Paul quotes the Cretan Epimenides, \"Cretans are always liars\", calls him a prophet and says the testimony is true. The logicians' paradox it creates sits badly with the claim that Paul wrote by inspiration."
+			],
+			"to": "Paul quotes a statement about Cretans in Titus 1:12 and declares the testimony true in the following verse. This article examines whether the saying creates a logical paradox and what it implies for claims of inspiration."
+		},
+		"myths-facts-about-the-banu-qurayzah": {
+			"from": [
+				"Missionaries say the Banu Qurayzah were innocent victims. The sources record a tribe that broke its treaty during the siege of Madinah, and a judgement given by an arbiter they chose themselves."
+			],
+			"to": "The Banu Qurayza (Qurayzah, Quraizah) episode concerns the siege of Madinah and the subsequent judgement against the tribe. This article examines the historical reports and the disputed claims surrounding them."
+		},
+		"story-of-creation": {
+			"from": [
+				"Genesis opens the Old Testament with the story of creation, told in order like a narrative. The Qur'an speaks of creation across many suras, al-Baqarah, al-Sajdah and Ya Sin among them. The two compared."
+			],
+			"to": "This article compares the creation accounts in the Qur'an and Genesis, examining the descriptions of creation and the differences between the two texts."
+		},
+		"qadi-iyad-on-the-story-of-zayd-and-zaynab": {
+			"from": [
+				"Qadi 'Iyad, the Andalusian jurist, sets out in al-Shifa the soundest account of the story of Zayd and Zaynab, and shows that the Prophet ﷺ is innocent of what his critics read into Qur'an 33:37."
+			],
+			"to": "Qadi Iyad discusses the story of Zayd and Zaynab and evaluates the reports associated with it. This article presents his treatment of the disputed narrative."
+		},
+		"sister-of-abraham": {
+			"from": [],
+			"to": "Genesis 20:12 presents Sarah as Abraham's paternal half-sister. Ibn Hazm questions the account in light of the biblical prohibition on sibling marriage."
+		},
+		"diatessaron-and-the-gospels": {
+			"from": [],
+			"to": "The Diatessaron is a second-century Gospel harmony attributed to Tatian. This article compares readings in the harmony with the individual Gospels and discusses their textual differences."
+		},
+		"o-christ-worshippers": {
+			"from": [],
+			"to": "O Christ-Worshippers is a qasidah attributed to Ibn al-Qayyim addressing Christian beliefs about Jesus. The poem raises questions about divinity and the crucifixion."
+		},
+		"hymns-on-paradise": {
+			"from": [
+				"Stanzas from the seventh of the Hymns on Paradise by St. Ephrem the Syrian, the fourth-century Syriac poet, with the original page and strophe numbers. The background is in our article on virgins of paradise in Christianity."
+			],
+			"to": "St. Ephrem the Syrian's seventh Hymn on Paradise uses imagery to describe the blessed state of those who enter Paradise. This article reproduces the hymn for readers examining early Christian descriptions of Paradise."
+		},
+		"revolt-of-theudas": {
+			"from": [
+				"In Acts 5:36 Gamaliel speaks of the revolt of Theudas, which Josephus dates some ten years after the speech. The anachronism, and the commentators' attempts to explain it away."
+			],
+			"to": "Acts 5:36 places a revolt by Theudas before Gamaliel's speech. Josephus describes a revolt led by a man of that name at a later date. This article examines the chronological problem and proposed explanations."
+		},
+		"quran-abraham-and-the-idols": {
+			"from": [],
+			"to": "The Qur'an describes Abraham confronting idol worship. A similar story appears in Genesis Rabbah. This article compares the accounts and examines whether the earlier traditions establish literary borrowing."
+		},
+		"can-god-die": {
+			"from": [],
+			"to": "In Islamic theology, God cannot die. This article examines the tension it sees between biblical statements of divine immortality and Christian accounts of the crucifixion."
 		}
 	}
 }

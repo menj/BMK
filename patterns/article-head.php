@@ -20,6 +20,7 @@ function bismika_article_cell( $label, $inner ) {
 <?php echo bismika_p_pill( 'bismika-pill-dark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:post-title {"level":1,"className":"bismika-article__title"} /-->
 <!-- wp:post-excerpt {"className":"bismika-article__dek","excerptLength":60} /-->
+<!-- wp:shortcode -->[bismika_seo_related_links]<!-- /wp:shortcode -->
 <!-- wp:group {"className":"bismika-metabar","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-metabar">
 <?php

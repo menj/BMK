@@ -1475,8 +1475,11 @@
   "to": "The Expulsion of Banu al-Qurayzah: The Siege and the Judgement of Sa'd ibn Mu'adh"
  },
  "myths-facts-about-the-banu-qurayzah": {
-  "from": "Myths and Facts About the Banu Qurayzah",
-  "to": "Myths and Facts About the Banu Qurayzah: Treason, Siege and Judgement"
+  "from": [
+   "Myths and Facts About the Banu Qurayzah",
+   "Myths and Facts About the Banu Qurayzah: Treason, Siege and Judgement"
+  ],
+  "to": "Banu Qurayza: Myths and Facts About the Tribe"
  },
  "modern-science-finds-god": {
   "from": "Modern Science Finds God",
