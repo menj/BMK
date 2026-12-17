@@ -10,7 +10,7 @@ version changes.
 
 ## 3.0.336
 
-Upload the release as a whole, replacing the theme folder: the garment meme seed is removed, and a copy left behind would keep its address from redirecting. Site Setup 218 moves "The Garment Meme" to the Trash, sends /garment-meme-bukhari/ to /muhammad-cross-dressing/ with a 301 in Rank Math, points links at the main article, adds the garment meme paragraph to it, and applies the revised *Origins of Yahweh* with its notes and pictures, and the revised notes and title of *Ahmed Deedat* and the notes of *Council of Nicaea*. Footnotes are numbered in order on every article from the upload on, whatever the old "One entry for identical notes" setting held. Clear the cache afterwards.
+Upload the release as a whole, replacing the theme folder: the garment meme seed is removed, and a copy left behind would keep its address from redirecting. Site Setup 218 moves "The Garment Meme" to the Trash, sends /garment-meme-bukhari/ to /muhammad-cross-dressing/ with a 301 in Rank Math, points links at the main article, adds the garment meme paragraph to it, and applies the revised *Origins of Yahweh* with its notes and pictures, and the revised notes and title of *Ahmed Deedat* and the notes of *Council of Nicaea*, and sets the notes of 59 more of the owner's articles in MLA form (`note_style`, the notes alone). Footnotes are numbered in order on every article from the upload on, whatever the old "One entry for identical notes" setting held. Clear the cache afterwards.
 
 ## 3.0.335
 

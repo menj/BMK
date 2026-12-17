@@ -110,6 +110,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 
 - **One statement, one footnote number.** Numbers that stand together ("1, 2", "12") are one number, with the notes' texts joined in that one note. A grading or similar detail of a source goes in the note, not in the sentence.
 - **Footnotes run 1, 2, 3, 4 ... in the order they appear in the text**, and the notes list follows the same order; never 1, 3, 4, 2.
+- **Notes are in MLA form** (owner's rule, 2026-12-17): the first citation of a source in full ("Surname, Given. *Title*. Publisher, Year, loc."), the short form after it ("Surname, *Short Title*, loc."), never before it. The owner's articles are brought to it through `inc/data/note-style.json` and the `note_style` step, which changes the notes alone; guest articles keep their notes as written.
 - Applies to ALL articles and pages, guest articles included. The `footnote_order` step enforces it on the live site; list it in `BISMIKA_SETUP_ADDED` for any Setup version that writes text. Before finalising content, run `python3 .claude/tools/footnote_fix.py`; it must report 0 posts needing a fix.
 
 ## Search defaults (owner's rule, set 2026-12-12)

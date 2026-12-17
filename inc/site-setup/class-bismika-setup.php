@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'footnote_order' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'note_style', 'footnote_order' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -3017,6 +3017,107 @@ class Bismika_Setup {
 	private static function wp_generate_uuid4_from_( $seed ) {
 		$h = md5( (string) $seed );
 		return substr( $h, 0, 8 ) . '-' . substr( $h, 8, 4 ) . '-5' . substr( $h, 13, 3 ) . '-a' . substr( $h, 17, 3 ) . '-' . substr( $h, 20, 12 );
+	}
+
+	/**
+	 * 3.0.336: notes in the owner's articles set in MLA form (inc/data/note-style.json).
+	 * Only the notes change: a block note or a <footnote> whose text still reads as
+	 * the old form takes the new one; a note edited since is left alone. Guest
+	 * articles are not listed. Journaled.
+	 */
+	private static function note_style() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/note-style.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['posts'] ) ) {
+			return;
+		}
+		$norm  = static function ( $t ) {
+			$t = html_entity_decode( (string) $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			$t = str_replace( array( "\u{2018}", "\u{2019}", "\u{201C}", "\u{201D}", "\u{00A0}" ), array( "'", "'", '"', '"', ' ' ), $t );
+			return trim( (string) preg_replace( '~\s+~u', ' ', $t ) );
+		};
+		$posts = 0;
+		$notes = 0;
+		foreach ( $data['posts'] as $slug => $set ) {
+			$post = get_page_by_path( (string) $slug, OBJECT, 'post' );
+			if ( ! $post ) {
+				$id   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$post = $id ? get_post( $id ) : null;
+			}
+			if ( ! $post ) {
+				continue;
+			}
+			/* The same old note may stand twice: the first takes the full citation, later ones the short form. */
+			$map = array();
+			foreach ( (array) ( $set['notes'] ?? array() ) as $pair ) {
+				$map[ $norm( $pair[0] ) ][] = (string) $pair[1];
+			}
+			$take = static function ( $k ) use ( &$map ) {
+				if ( ! isset( $map[ $k ] ) ) {
+					return null;
+				}
+				return count( $map[ $k ] ) > 1 ? array_shift( $map[ $k ] ) : $map[ $k ][0];
+			};
+			$id      = (int) $post->ID;
+			$c       = (string) get_post_field( 'post_content', $id, 'raw' );
+			$c2      = $c;
+			$changed = 0;
+			foreach ( (array) ( $set['fixes'] ?? array() ) as $fix ) {
+				$c2 = str_replace( (string) $fix[0], (string) $fix[1], $c2 );
+			}
+			$c2 = (string) preg_replace_callback(
+				'~<footnote>(.*?)</footnote>~s',
+				static function ( $m ) use ( $take, $norm, &$changed ) {
+					$new = $take( $norm( $m[1] ) );
+					if ( null === $new ) {
+						return $m[0];
+					}
+					$changed++;
+					return '<footnote>' . $new . '</footnote>';
+				},
+				$c2
+			);
+			$raw   = (string) get_post_meta( $id, 'footnotes', true );
+			$list  = json_decode( $raw, true );
+			$meta  = false;
+			if ( is_array( $list ) ) {
+				/* Block notes are taken in the order their numbers stand in the text. */
+				preg_match_all( '~data-fn="([^"]+)"~', $c2, $refs );
+				$at = array_flip( array_unique( $refs[1] ) );
+				$ix = array_keys( $list );
+				usort(
+					$ix,
+					static function ( $a, $b ) use ( $list, $at ) {
+						return ( $at[ $list[ $a ]['id'] ?? '' ] ?? PHP_INT_MAX ) <=> ( $at[ $list[ $b ]['id'] ?? '' ] ?? PHP_INT_MAX );
+					}
+				);
+				foreach ( $ix as $i ) {
+					$new = $take( $norm( $list[ $i ]['content'] ?? '' ) );
+					if ( null !== $new ) {
+						$list[ $i ]['content'] = $new;
+						$meta                  = true;
+						$changed++;
+					}
+				}
+			}
+			if ( $c2 !== $c ) {
+				self::$journal->record_post_raw( $id, array( 'post_content' ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $c2 ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			}
+			if ( $meta ) {
+				self::$journal->record_meta( $id, 'footnotes' );
+				update_post_meta( $id, 'footnotes', wp_slash( wp_json_encode( $list, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+			}
+			if ( $c2 !== $c || $meta ) {
+				clean_post_cache( $id );
+				$posts++;
+				$notes += $changed;
+			}
+		}
+		if ( $posts ) {
+			self::row( 'Articles', __( 'Notes', 'bismika' ), sprintf( '%d notes set in MLA form in %d articles', $notes, $posts ) );
+		}
 	}
 
 	/**
