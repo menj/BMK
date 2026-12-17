@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.338]
+
+### Fixed
+- Honorifics: nine November article seeds carried 61 "(P)" and 357 ligatures in brackets, "(ﷺ)"; they are the ligatures alone, chosen by the theme's converter (`bismika_honorifics_convert()`), and "the Noble Prophets of God" takes ﵈. The titles, search titles and replacement text that `retitles`, `seo_titles`, `article_fixes` and `link_wording` write no longer carry "(P)" or "(RA)" (15 values). The text these steps search for is left as it is, since it must match the old wording. The live site already showed all of them as ligatures through `salutations`.
+- Addresses: the seeds of *Before You Convert to Islam* and *The New Testament Canon*, and the data keyed by their slugs, use the short addresses the `slugs` step gave them on the site (`before-you-convert`, `how-new-testament-became-scripture`), with the 301s from the long ones unchanged.
+
+---
+
 ## [3.0.337]
 
 ### Changed

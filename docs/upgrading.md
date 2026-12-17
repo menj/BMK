@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.338
+
+Nothing runs on the site, and Site Setup stays at 219: the site already shows these honorifics as ligatures and these two articles at their short addresses. Upload the release as a whole.
+
 ## 3.0.337
 
 Site Setup 219 runs `note_style`, `salutations` and `footnote_order`: every note that linked a work's title names the work in plain text and links its address at the end of the citation (226 notes in 62 articles, guest articles included). A note edited by hand since is left alone. Clear the cache afterwards.
