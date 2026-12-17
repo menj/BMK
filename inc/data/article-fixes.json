@@ -554,6 +554,17 @@
     "before": "How revelation came to him",
     "marker": "bm:cd-wood-photo",
     "html": "<!-- bm:cd-wood-photo -->\n<!-- wp:image {\"width\":\"640px\",\"align\":\"center\",\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image aligncenter size-full is-resized\"><picture><source srcset=\"{{theme_uri}}/media/images/muhammad/david-wood-debatecon-2025.avif\" type=\"image/avif\"><img src=\"{{theme_uri}}/media/images/muhammad/david-wood-debatecon-2025.webp\" alt=\"David Wood in glasses and a grey jacket, seated at a microphone in front of a Modern-Day Debate backdrop\" width=\"640\" height=\"646\" style=\"width:640px\" loading=\"lazy\"/></picture><figcaption class=\"wp-element-caption\">David Wood at Debatecon 5, February 2025. Image: Modern-Day Debate, <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"noopener\">CC BY 3.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:David_Wood_Debatecon_2025.png\" rel=\"noopener\">via Wikimedia Commons</a>.</figcaption></figure>\n<!-- /wp:image -->\n\n"
+   },
+   {
+    "before": "Conclusion</h2>",
+    "marker": "bm:cd-garment-meme",
+    "html": "<!-- bm:cd-garment-meme -->\n<!-- wp:paragraph -->\n<p>The same charge now circulates as the garment meme: one translated line of al-Bukhārī, with <em>thawb</em> rendered “garment”, the second wording with <em>liḥāf</em> left out, and the quarrel about gifts dropped. In al-Bukhārī’s own usage a <em>thawb</em> is any piece of cloth. Asked about praying in a single <em>thawb</em>, the Prophet ﷺ answered: “Does each of you have two garments?”<sup data-fn=\"5f76a016-4605-526e-a018-8598135e638e\" class=\"fn\"><a href=\"#5f76a016-4605-526e-a018-8598135e638e\" id=\"5f76a016-4605-526e-a018-8598135e638e-link\">0</a></sup> A word used for the one cloth a man prays in names no woman’s dress.</p>\n<!-- /wp:paragraph -->\n\n",
+    "notes": [
+     {
+      "id": "5f76a016-4605-526e-a018-8598135e638e",
+      "content": "<a href=\"https://sunnah.com/bukhari:358\" rel=\"noopener\">al-Bukhārī, no. 358</a>."
+     }
+    ]
    }
   ]
  },

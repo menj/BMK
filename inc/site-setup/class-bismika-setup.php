@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'footnote_order' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'footnote_order' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1100,6 +1100,55 @@ class Bismika_Setup {
 	}
 
 	/** The theme's redirects, written into Rank Math's Redirections (inc/redirects.php). */
+	/**
+	 * 3.0.336: an article merged into another (inc/data/merges.json). The
+	 * merged post goes to the Trash, its address becomes an old slug of the
+	 * main article, which the redirects step (run next) sends there with a
+	 * 301, and links to it in other posts point to the main article. Journaled.
+	 */
+	private static function merges() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/merges.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$done = 0;
+		$links = 0;
+		foreach ( (array) ( $data['posts'] ?? array() ) as $from => $to ) {
+			$from   = sanitize_title( (string) $from );
+			$target = bismika_post_by_slug( (string) $to );
+			if ( '' === $from || ! $target || 'publish' !== $target->post_status ) {
+				continue;
+			}
+			$source = get_page_by_path( $from, OBJECT, 'post' );
+			if ( $source && (int) $source->ID !== (int) $target->ID && 'trash' !== $source->post_status ) {
+				self::$journal->record_post( $source->ID );
+				self::$journal->record_post_raw( $source->ID, array( 'post_name', 'post_status' ) );
+				wp_trash_post( $source->ID );
+				$done++;
+			}
+			if ( ! in_array( $from, (array) get_post_meta( $target->ID, '_wp_old_slug' ), true ) ) {
+				self::$journal->record_meta( $target->ID, '_wp_old_slug' );
+				add_post_meta( $target->ID, '_wp_old_slug', $from );
+			}
+			$new  = wp_make_link_relative( get_permalink( $target ) );
+			$q    = preg_quote( $from, '#' );
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status <> 'trash' AND post_content LIKE %s", '%' . $wpdb->esc_like( '/' . $from . '/' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			foreach ( $rows as $r ) {
+				$c = (string) preg_replace( '#href=(\\\\?["\'])(?:https?://[^"\'/]+)?/' . $q . '/(\#[^"\']*)?\1#', 'href=$1' . $new . '$2$1', (string) $r->post_content );
+				if ( $c !== $r->post_content ) {
+					self::$journal->record_post_raw( (int) $r->ID, array( 'post_content' ) );
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $c ), array( 'ID' => (int) $r->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					clean_post_cache( (int) $r->ID );
+					$links++;
+				}
+			}
+		}
+		if ( $done || $links ) {
+			delete_transient( 'bismika_redirect_rules' );
+			update_option( 'bismika_series_rev', (string) time(), false );
+			self::row( 'Articles', __( 'Merged', 'bismika' ), sprintf( '%1$d merged into the main article and moved to the Trash; links in %2$d posts point to the main article', $done, $links ) );
+		}
+	}
+
 	private static function redirects() {
 		if ( ! function_exists( 'bismika_redirects_sync' ) ) {
 			return;
@@ -1923,6 +1972,36 @@ class Bismika_Setup {
 	 * @param int   $parent Post a new record is attached to.
 	 * @return int Attachment ID; 0 when the file is missing.
 	 */
+	/**
+	 * 3.0.336: an article's text with its pictures in place. Each picture
+	 * names the placeholder id its image block carries ("id":N, wp-image-N);
+	 * the block is pointed at the attachment made for it from media/, and its
+	 * address at the site's uploads folder. Used for a new article and for a
+	 * refreshed one, so the refresh compares like with like.
+	 */
+	private static function with_pictures( $content, array $r, $post_id ) {
+		if ( empty( $r['pictures'] ) ) {
+			return (string) $content;
+		}
+		$baseurl = trailingslashit( wp_get_upload_dir()['baseurl'] );
+		foreach ( (array) $r['pictures'] as $w ) {
+			if ( empty( $w['file'] ) || empty( $w['id'] ) ) {
+				continue;
+			}
+			$att = self::picture( $w, (int) $post_id );
+			if ( ! $att ) {
+				continue;
+			}
+			$old     = (int) $w['id'];
+			$content = str_replace(
+				array( '"id":' . $old . ',', 'wp-image-' . $old . '"', '/wp-content/uploads/' . $w['file'] ),
+				array( '"id":' . $att . ',', 'wp-image-' . $att . '"', $baseurl . $w['file'] ),
+				(string) $content
+			);
+		}
+		return (string) $content;
+	}
+
 	private static function picture( array $w, $parent ) {
 		global $wpdb;
 		$base = trailingslashit( wp_get_upload_dir()['basedir'] );
@@ -2260,9 +2339,11 @@ class Bismika_Setup {
 				}
 				/* 3.0.229: a post marked 'refresh' takes the file's revised text, title and meta, whatever its status. */
 				if ( $found && $own_slug && ! empty( $r['refresh'] ) && 'trash' !== get_post_status( $found ) ) {
-					if ( $found->post_content !== $r['content'] || $found->post_title !== $r['title'] ) {
+					/* 3.0.336: the refreshed text carries its pictures too, as a new article's does. */
+					$text = self::with_pictures( (string) $r['content'], $r, $found->ID );
+					if ( $found->post_content !== $text || $found->post_title !== $r['title'] ) {
 						self::$journal->record_post( $found->ID );
-						wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_title' => $r['title'], 'post_content' => $r['content'], 'post_excerpt' => (string) ( $r['excerpt'] ?? '' ) ) ) );
+						wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_title' => $r['title'], 'post_content' => $text, 'post_excerpt' => (string) ( $r['excerpt'] ?? '' ) ) ) );
 						self::row( 'Articles', $r['title'], 'Revised text applied' );
 					}
 					/*
@@ -2406,23 +2487,7 @@ class Bismika_Setup {
 				 * for it, and its address at the site's uploads folder.
 				 */
 				if ( ! empty( $r['pictures'] ) ) {
-					$content = (string) get_post_field( 'post_content', $id );
-					$baseurl = trailingslashit( wp_get_upload_dir()['baseurl'] );
-					foreach ( (array) $r['pictures'] as $w ) {
-						if ( empty( $w['file'] ) || empty( $w['id'] ) ) {
-							continue;
-						}
-						$att = self::picture( $w, (int) $id );
-						if ( ! $att ) {
-							continue;
-						}
-						$old     = (int) $w['id'];
-						$content = str_replace(
-							array( '"id":' . $old . ',', 'wp-image-' . $old . '"', '/wp-content/uploads/' . $w['file'] ),
-							array( '"id":' . $att . ',', 'wp-image-' . $att . '"', $baseurl . $w['file'] ),
-							$content
-						);
-					}
+					$content = self::with_pictures( (string) get_post_field( 'post_content', $id ), $r, $id );
 					$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 					clean_post_cache( $id );
 				}

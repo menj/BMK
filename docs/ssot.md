@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.335. This file records how the theme is built and the decisions
+Version 3.0.336. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -315,7 +315,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs once per `BISMIKA_SETUP_VERSION` (now "217"; `BISMIKA_SETUP_ADDED`
+Runs once per `BISMIKA_SETUP_VERSION` (now "218"; `BISMIKA_SETUP_ADDED`
 lists the steps a site at an older version runs alone), for a user with
 `manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
 inside the admin request: while a version is pending, `inc/site-setup/progress.php`
@@ -1386,6 +1386,7 @@ Site Setup at 3.0.2 (version 11):
 | `modern_years` | (code) | "CE" removed from modern years (2000 to 2099) in text and footnotes; ancient years keep it |
 | `schedule` | `inc/data/schedule.json` | articles redated once each; a past date stays published, a date ahead is Scheduled |
 | `slugs` | `inc/data/slugs.json` | addresses kept short and keyword-led (3.0.104 undid the long 3.0.76 ones); old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |
+| `merges` | `inc/data/merges.json` | an article merged into another (3.0.336): the merged post to the Trash, its address an old slug of the main article (Rank Math 301 via `redirects`), links to it pointed at the main article; journaled |
 | `own_addresses` | `inc/data/articles/` (two seeds) | Wood Chopped Down at /wood-chopped-down/ and Missionary Belligerence at /missionary-belligerence/, both published; found by title, restored from the Trash, neither keeping the other's address as an old slug (3.0.299) |
 | `keyword_density` | `inc/data/keyword-density.json` | Rank Math focus keywords set on the listed articles, and their text raised to a keyword share of 1–3% by the listed replacements, outside quotations, stopping at 1% and passing over any that would exceed 3%; guest articles get keywords only (3.0.301) |
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |

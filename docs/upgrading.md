@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.336
+
+Upload the release as a whole, replacing the theme folder: the garment meme seed is removed, and a copy left behind would keep its address from redirecting. Site Setup 218 moves "The Garment Meme" to the Trash, sends /garment-meme-bukhari/ to /muhammad-cross-dressing/ with a 301 in Rank Math, points links at the main article, adds the garment meme paragraph to it, and applies the revised *Origins of Yahweh* with its notes and pictures. Clear the cache afterwards.
+
 ## 3.0.335
 
 Site Setup 217 runs `series`, which makes and publishes the Charlie Kirk response index at /responses/charlie-kirk/; Kirk then appears under "Critics answered" on /responses/ and in the footer's list of critics. Clear the cache afterwards.

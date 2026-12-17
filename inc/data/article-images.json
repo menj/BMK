@@ -1354,17 +1354,5 @@
 		"width": 1280,
 		"height": 1024,
 		"photo_id": 16214620
-	},
-	"garment-meme-bukhari": {
-		"file": "images/hadith/garment-meme-photo.webp",
-		"title": "A close-up of a patchwork quilt",
-		"alt": "A close-up of a patchwork quilt in many patterns and colours",
-		"credit": "Photo by Erik Mclean on Pexels",
-		"creator": "Erik Mclean",
-		"source": "https://www.pexels.com/photo/handmade-patchwork-quilt-8266834/",
-		"license": "https://www.pexels.com/license/",
-		"width": 1280,
-		"height": 854,
-		"photo_id": 8266834
 	}
 }
