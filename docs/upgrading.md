@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.340
+
+Nothing runs on the site, and Site Setup stays at 219. Upload the release as a whole.
+
 ## 3.0.339
 
 Nothing runs on the site, and Site Setup stays at 219. Keep Rank Math's Redirections module on: every 301 goes through it, and while it is off the site's redirects are paused (the theme no longer serves them, and WordPress no longer sends old addresses on by itself). A feed address Rank Math does not redirect answers 410 Gone. Clear the cache afterwards, so pages load the new search script.
