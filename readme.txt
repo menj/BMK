@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.337
+Stable tag: 3.0.338
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.338 =
+No bracketed honorific is left in the article seeds or in the text the steps write; two seeds take the short addresses the site already uses. Nothing runs on the site; Site Setup stays at version 219.
 
 = 3.0.337 =
 Every note that linked a work's title now links its address: 226 notes in 62 articles, guest articles included. Site Setup version 219.
@@ -1183,6 +1186,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.338 =
+* Fixed: bracketed honorifics in nine article seeds and in the titles and text the steps write are their ligatures; the Before You Convert and New Testament Canon seeds use the addresses the site already has.
 
 = 3.0.337 =
 * Changed: notes link on the address, never on the title (226 notes in 62 articles, guest articles included); Bible references, works read in online libraries, Wikipedia reference links and the site's own cross-references keep their links.
