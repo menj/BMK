@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.336. This file records how the theme is built and the decisions
+Version 3.0.337. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1137,6 +1137,8 @@ writer's Person. Editor panel, classic meta box, list column.
 (markers configurable) and `<footnote>note</footnote>` become numbered
 links and a Notes list before Further reading; `{{ref:N}}`,
 `<!--startnum=N-->`, per-article `footnote_style`.
+
+**Note style** (`note_style`, `inc/data/note-style.json`, 3.0.336; 3.0.337). Notes are in MLA form, the full citation first and the short form after, in every article, guest articles included. A note links on the address, never on the title: the title stands in plain text and the address, linked, ends that citation (226 notes in 62 articles moved in 3.0.337). Bible references, works read in online libraries (linked as the whole reference, the library never named), Wikipedia reference links and the site's own cross-references keep their links. The step changes the notes alone and leaves a note edited since.
 
 **Notes numbered by hand** (`inc/footnotes/hand-notes.php`, 3.0.162). A run of five or more plain numbered paragraphs at the foot of an article ("382 as-Suyootee, vol. 1, p. 45.") whose numbers are typed into the text becomes `<footnote>` notes (the Ahruf and Qira'aat chapters, 33 and 51 notes). Nothing changes unless every number is found in order (up to three the source never printed are joined to the note before), and the line "Notes and References" that headed the list goes with it. A typed superscript number right before a `<footnote>` is dropped (three in "New Testament Versions"). Priority 11.
 
