@@ -915,8 +915,11 @@
   "to": "How Is Tafsir Performed? Ibn Taymiyyah on Explaining the Qur'an by the Qur'an"
  },
  "whaling-a-taqiyyah": {
-  "from": "Whaling A Taqiya",
-  "to": "Whaling a Taqiya"
+  "from": [
+   "Whaling A Taqiya",
+   "Whaling a Taqiya"
+  ],
+  "to": "Whaling a Taqiya, Ibn Kathir and Qur'an 2:256"
  },
  "islam-require-witnesses-rape": {
   "from": [
