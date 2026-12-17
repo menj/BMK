@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.337]
+
+### Changed
+- Notes link on the address, never on the title (owner's ruling, 2026-12-17): a note that linked a work's title, or the whole citation, now gives the title in plain text and the address, linked, at the end of that citation, after any page or time; a link on "this article", "here" or "Source" becomes the address itself. 226 notes in 62 articles, guest articles included, through `note_style` (`inc/data/note-style.json`) and the seeds. Each link keeps its `rel`, `nofollow` included.
+- Kept as they are, under the standing rules: Bible references, linked on the reference; hadith, tafsir and classical works read in online libraries, linked as the whole reference so the library is never named; Wikipedia links on a term, which are reference links and never a source; the site's own cross-references, which keep descriptive anchor text.
+
+### Fixed
+- *Documentary Hypothesis* (Campbell) and *The Passover and the Date of the Crucifixion* (Smith): link text over 100 characters; both notes are in MLA form and link on the address, on sites that ran 3.0.336 as on new ones.
+
+---
+
 ## [3.0.336]
 
 ### Fixed
