@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.340]
+
+### Fixed
+- Feeds (`inc/feed-redirector.php`): when another plugin had already started output, the 410 handler returned early and WordPress then showed the feed. It now always stops before the feed is shown; the 410 status is set whenever headers can still be sent.
+- Site Setup: the `redirects` row said the theme serves the redirects while Rank Math is off, the opposite of the dashboard notice. It now says they are paused until Rank Math's Redirections module is on, as every 301 goes through Rank Math.
+
+---
+
 ## [3.0.339]
 
 ### Changed

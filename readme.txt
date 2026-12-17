@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.339
+Stable tag: 3.0.340
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.340 =
+A feed is never shown when another plugin has started output; the Site Setup report says the redirects pause while Rank Math is off. Site Setup stays at version 219.
 
 = 3.0.339 =
 Every 301 goes through Rank Math: the theme and WordPress no longer redirect on their own, and the search form opens /search/term/ itself. Keep Rank Math's Redirections module on. Site Setup stays at version 219.
@@ -1189,6 +1192,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.340 =
+* Fixed: a feed answering 410 is never shown, even after another plugin has started output; the Site Setup redirects row says the redirects pause while Rank Math is off.
 
 = 3.0.339 =
 * Changed: every 301 goes through Rank Math; the theme no longer serves the redirect list while Rank Math is off, WordPress's old-slug redirect and 404 guess are always off, feeds Rank Math cannot redirect answer 410, and the search form opens /search/term/ without a redirect.

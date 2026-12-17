@@ -1156,7 +1156,7 @@ class Bismika_Setup {
 		delete_transient( 'bismika_redirect_rules' );
 		$n = bismika_redirects_sync( self::$journal );
 		if ( null === $n ) {
-			self::row( 'Rank Math', 'Redirects', sprintf( 'Rank Math or its Redirections module is off: the theme serves the %d redirects until it is on', count( bismika_redirect_rules() ) ) );
+			self::row( 'Rank Math', 'Redirects', sprintf( 'Rank Math or its Redirections module is off: the %d redirects are paused until it is on, as every 301 goes through Rank Math', count( bismika_redirect_rules() ) ) );
 			return;
 		}
 		self::row( 'Rank Math', 'Redirects', sprintf( '%1$d added, %2$d updated, %3$d left to redirects an editor made, %4$d removed, %5$d restored', $n['added'], $n['updated'], $n['kept'], $n['removed'], $n['restored'] ) );
