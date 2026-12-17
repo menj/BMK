@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.335]
+
+### Fixed
+- The Charlie Kirk response index (/responses/charlie-kirk/) was never made on the live site. Step `series` makes an index page only when its third article is live, and the schedule step runs it again after publishing. The last three Kirk replies were dated 12 Dec, after Setup had run, so WordPress published them by cron and nothing made the page; the hub lists only published index pages, so Kirk was missing from "Critics answered" too. Setup 217 runs `series`, which makes the page. An article published on its date now schedules `bismika_series_pages`, which makes any complete index page still missing, and `series` publishes an index page left as a draft or pending.
+- The footer's About text names Charlie Kirk among the critics answered and links him to his index, in the default and in a text saved with the earlier list.
+- Site Setup 217 runs `series`.
+
 ## [3.0.334]
 
 ### Fixed

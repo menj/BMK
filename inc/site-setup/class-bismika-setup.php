@@ -1716,7 +1716,8 @@ class Bismika_Setup {
 	/**
 	 * Response indexes (inc/series/series.php): a hub page at /responses/
 	 * and, under it, one page per argument or critic with at least three
-	 * responses. A page that already exists is left as the editor keeps it.
+	 * responses. A page that already exists keeps the editor's wording; one
+	 * left as a draft is published once its index is complete (3.0.335).
 	 */
 	private static function series() {
 		if ( ! function_exists( 'bismika_series_defs' ) ) {
@@ -1742,7 +1743,17 @@ class Bismika_Setup {
 		}
 		$made = array();
 		foreach ( bismika_series_defs() as $key => $def ) {
-			if ( get_page_by_path( 'responses/' . $key ) || count( bismika_series_posts( $key ) ) < ( $def['min'] ?? 3 ) ) {
+			if ( count( bismika_series_posts( $key ) ) < ( $def['min'] ?? 3 ) ) {
+				continue;
+			}
+			$page = get_page_by_path( 'responses/' . $key );
+			if ( $page ) {
+				/* 3.0.335: a complete index left unpublished (draft, pending) is published; one in the bin or private stays. */
+				if ( in_array( $page->post_status, array( 'draft', 'pending', 'auto-draft' ), true ) ) {
+					self::$journal->record_post( $page->ID );
+					wp_update_post( array( 'ID' => $page->ID, 'post_status' => 'publish', 'post_parent' => $hub->ID ) );
+					$made[] = $def['title'];
+				}
 				continue;
 			}
 			$id = wp_insert_post( wp_slash( array(
@@ -1761,7 +1772,7 @@ class Bismika_Setup {
 			}
 		}
 		if ( $made ) {
-			self::row( 'Pages', __( 'Response indexes', 'bismika' ), sprintf( 'Created at %1$s: %2$s', wp_make_link_relative( get_permalink( $hub ) ), implode( '; ', $made ) ) );
+			self::row( 'Pages', __( 'Response indexes', 'bismika' ), sprintf( 'Published at %1$s: %2$s', wp_make_link_relative( get_permalink( $hub ) ), implode( '; ', $made ) ) );
 		}
 	}
 

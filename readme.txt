@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.334
+Stable tag: 3.0.335
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.335 =
+The Charlie Kirk response index is published and listed among the critics answered. Site Setup version 217.
 
 = 3.0.334 =
 The security scan checks the theme's own files again; one article's FAQ data repaired. Site Setup version 216.
@@ -1174,6 +1177,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.335 =
+* Fixed: the Charlie Kirk response index is made and published; Charlie Kirk is named in the footer list of critics.
 
 = 3.0.334 =
 * Fixed: the security scan checks the theme's own files; FAQ data of one article repaired.

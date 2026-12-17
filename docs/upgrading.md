@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.335
+
+Site Setup 217 runs `series`, which makes and publishes the Charlie Kirk response index at /responses/charlie-kirk/; Kirk then appears under "Critics answered" on /responses/ and in the footer's list of critics. Clear the cache afterwards.
+
 ## 3.0.334
 
 Site Setup 216 runs `article_fixes`, which repairs the FAQ data of "Is Allah the Best of Deceivers?" so that its seven questions are read again. The security scan now also checks the theme's own files against `integrity.json`: upload the release as a whole, and if Appearance, Site Setup or Site Health reports a theme file, compare it with the repository before anything else. Clear the cache afterwards.

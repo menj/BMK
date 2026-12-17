@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.334. This file records how the theme is built and the decisions
+Version 3.0.335. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -315,7 +315,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs once per `BISMIKA_SETUP_VERSION` (now "216"; `BISMIKA_SETUP_ADDED`
+Runs once per `BISMIKA_SETUP_VERSION` (now "217"; `BISMIKA_SETUP_ADDED`
 lists the steps a site at an older version runs alone), for a user with
 `manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
 inside the admin request: while a version is pending, `inc/site-setup/progress.php`
@@ -1267,7 +1267,11 @@ indexes by category slug (with child categories), critic indexes by names
 `[bismika_series key]` draws header, count, filter, jump links and groups
 (child category, or top category for critics); `[bismika_series_hub]` the
 cards (indexes with fewer than their minimum stay off). Step `series`
-creates /responses/ and its children; existing pages are kept. Lists are
+creates /responses/ and its children; existing pages keep their wording,
+and one left as a draft or pending is published once its index is complete
+(3.0.335). An article WordPress publishes on its date (cron, after Setup
+has run) schedules `bismika_series_pages`, which makes any complete index
+page still missing (3.0.335). Lists are
 cached in transients keyed to `bismika_series_rev`, bumped on save_post
 and at the start of step `series`.
 

@@ -104,7 +104,7 @@ function bismika_option_fields() {
 	$f['bismika_masthead_more']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'checkbox', __( 'Show CONTRIBUTE and CONTACT below DONATE', 'bismika' ), 1, __( 'Stacked in the masthead on wide screens, side by side in the menu bar on smaller ones.', 'bismika' ) );
 	$f['bismika_contribute_url']     = array( 'general', __( 'Masthead and footer', 'bismika' ), 'url', __( 'CONTRIBUTE button link', 'bismika' ), '', __( 'Leave empty to use the Contribute and Donate page. CONTACT uses the “Write to the Editor” link below.', 'bismika' ) );
 	$f['bismika_seasonal_icon']      = array( 'general', __( 'Masthead and footer', 'bismika' ), 'select', __( 'Seasonal icon beside the site name', 'bismika' ), '', '', array( '' => __( 'None', 'bismika' ), 'ramadan' => __( 'Ramadan lantern', 'bismika' ), 'eid-fitri' => __( 'Eid al-Fitr', 'bismika' ), 'hijri' => __( 'Hijri New Year', 'bismika' ) ) );
-	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses to Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi and Robert Spencer, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
+	$f['bismika_footer_description'] = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: About text', 'bismika' ), '<strong>Bismika Allahuma: Muslim Responses to Anti-Islam Polemics</strong> is dedicated to Muslim apologetics and responses to Christian missionary efforts. We address common misrepresentations of Islam through scholarly analysis and well-reasoned arguments. We respond to attacks on Islam by figures such as David Wood, Sam Shamoun, Nabeel Qureshi, Robert Spencer and Charlie Kirk, along with anti-Islamic platforms like Answering Islam, Ali Sina and Jihad Watch.', '' );
 	$f['bismika_copyright']          = array( 'general', __( 'Masthead and footer', 'bismika' ), 'html', __( 'Footer: copyright line', 'bismika' ), '&copy; Muslim Responses to Anti-Islam Polemics, all rights reserved.', '' );
 	$f['bismika_editor_name']        = array( 'general', __( 'The editor', 'bismika' ), 'text', __( 'Editor’s name', 'bismika' ), 'Mohd Elfie Nieshaem Juferi', __( 'Shown on the home page editor card.', 'bismika' ) );
 	$gp = __( 'Google preferred source', 'bismika' );
@@ -833,6 +833,12 @@ function bismika_site_name_case( $text ) {
 }
 add_filter( 'theme_mod_bismika_footer_description', 'bismika_site_name_case' );
 
+/* 3.0.335: Charlie Kirk joins the critics the About text names, in a text saved with the earlier list too. */
+add_filter( 'theme_mod_bismika_footer_description', static function ( $text ) {
+	$text = (string) $text;
+	return false === strpos( $text, 'Charlie Kirk' ) ? str_replace( 'Nabeel Qureshi and Robert Spencer', 'Nabeel Qureshi, Robert Spencer and Charlie Kirk', $text ) : $text;
+}, 5 );
+
 add_filter( 'theme_mod_bismika_copyright', static function ( $text ) {
 	$text  = bismika_site_name_case( $text );
 	$years = '2003–' . wp_date( 'Y' );
@@ -886,6 +892,7 @@ add_filter( 'theme_mod_bismika_footer_description', function ( $html ) {
 		'Answering Islam' => 'answering-islam',
 		'Ali Sina'        => 'ali-sina',
 		'Jihad Watch'     => 'robert-spencer',
+		'Charlie Kirk'    => 'charlie-kirk',
 	);
 	$used = array();
 	foreach ( $names as $name => $key ) {
