@@ -43,7 +43,8 @@
 	text-transform: none;
 	color: var(--bm-navy, #15274c);
 }
-.bismika-consent__text { margin: 0; color: var(--bm-text, #4a5570); }
+/* Keep the panel still while the policy text changes from fallback to Montserrat. */
+.bismika-consent__text { margin: 0; min-block-size: 3lh; color: var(--bm-text, #4a5570); }
 .bismika-consent__text a { color: var(--bm-link, var(--bm-accent)); text-decoration: underline; text-underline-offset: 2px; }
 
 .bismika-consent__panel {

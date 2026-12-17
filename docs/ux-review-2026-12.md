@@ -35,6 +35,29 @@ The figures below compare the same captured content in Chromium. They measure la
 | Width of the Bible archive on a 320 px screen | 382 px | 320 px |
 | Article text after two presses of A+ at 390 px | 18 px | 22 px |
 
+## Largest Contentful Paint
+
+The reported 3.1 seconds is 600 ms above the [good LCP threshold](https://web.dev/articles/lcp) of 2.5 seconds. LCP records when the largest visible image or text block appears. The supplied figure did not specify a URL, device class or reporting period. Use the same scope and the 75th percentile of real visits to assess the release.
+
+Chromium identified the lead Op-Ed photo on the live homepage at 390 and 1440 px. The Ahmed Deedat article showed a different pattern. Its excerpt was the largest element on the phone and its featured image was the largest on desktop.
+
+- The homepage photo already had high priority. WordPress now preloads the image selected by the rendered cover block, ahead of the masthead fonts. A new lead story automatically changes the hint. The logo still loads eagerly. Article image preloads apply at 1100 px and wider.
+- The masthead keeps both Bell MT preloads. Letting CSS request Montserrat and EB Garamond on demand drops forced font requests from seven to two and their combined size from 302,944 to 93,444 bytes. The full page may still use all seven fonts. The cookie panel reserves three lines for its introductory text so it stays in place when Montserrat loads.
+- A single large AVIF source could take precedence over several smaller WebP files. Preserve those responsive choices and prevent repeated image wrapping. In the phone sample the first supporting thumbnail went from 218,200 to 99,448 bytes. The article photo went from 26,965 to 9,304 bytes.
+
+### Local comparison
+
+| Page and viewport | Previous PR | Revised | Median reduction |
+| --- | ---: | ---: | ---: |
+| Homepage, 390 × 844 | 3,580 ms | 3,000 ms | 580 ms |
+| Homepage, 1440 × 900 | 1,096 ms | 776 ms | 320 ms |
+| Ahmed Deedat, 390 × 844 | 2,240 ms | 1,556 ms | 684 ms |
+| Ahmed Deedat, 1440 × 900 | 948 ms | 736 ms | 212 ms |
+
+These are medians of five fresh browser contexts per case. The [baseline](https://github.com/remotive-man/BMK/commit/b3de16cf21c83696d64cb801f1070f2c9a12042f) already included the layout changes. The test replayed the same captured content locally over HTTP/2 in Chromium with first-party assets and simulated network conditions. The phone used 2× pixel density, 1.6 Mbps and 150 ms latency. Desktop used 1×, 5 Mbps and 50 ms. The revised preview used preload tags generated with WordPress 7.2 core functions and the updated theme filters. Each lead image transferred once. The test excluded production server time, external services and real ad delivery.
+
+**The phone homepage still needs attention.** After deployment, check the [LCP breakdown](https://web.dev/articles/optimize-lcp) on the reported URL with a cold cache. Verify the preload matches the selected image after publishing a new story. The sampled lead had just one 1280 px image. Check the media library for missing intermediate sizes and generate smaller versions where needed. Compare the time to first byte, image transfer and render delay with ads and translation enabled before changing caching or script order. Track field LCP by device over a full reporting window.
+
 ## Further recommendations
 
 1. **Make guide addresses predictable.** The [For Muslims link](https://bismikaallahuma.org/for-muslims/) redirects to a URL about contributions. The page itself is the correct guide. Check the page ID, canonical URL, existing redirects and inbound links before changing that address. Keep the donation and contribution destinations separate.
@@ -46,7 +69,7 @@ The figures below compare the same captured content in Chromium. They measure la
 
 The review used public WordPress pages and local previews with the proposed CSS, JavaScript and pattern changes. The samples covered the homepage, an article, the Bible archive, the [Christian reader guide](https://bismikaallahuma.org/for-christians/), [search results](https://bismikaallahuma.org/search/jesus/), an empty result and the sitemap. The width sweep covered 26 sizes from 320 to 1920 px. The revised pages fit without horizontal page scrolling.
 
-Keyboard checks covered forward and reverse tab order in search, Escape and focus return. Other checks covered section links, language selection, scrolling to the last menu entry, saving individual cookie choices and retaining the article size after a reload. Targeted axe checks covered sample pages and open menus, search and consent states. PHP 8.4 lint and JavaScript syntax checks passed. The WordPress block parser read the front-page template and seven changed patterns rendered with test data.
+Keyboard checks covered forward and reverse tab order in search, Escape and focus return. Other checks covered section links, language selection, scrolling to the last menu entry, saving individual cookie choices and retaining the article size after a reload. Targeted axe checks covered sample pages and open menus, search and consent states. PHP 8.4 lint and JavaScript syntax checks passed. The WordPress block parser read the front-page template and eight changed patterns rendered with test data.
 
 The site and the updated GitHub base both identify the theme as **3.0.335**. The original 11 stylesheets matched their live bundle entries after minification, and the three original scripts matched the live files. This branch makes no database changes and leaves release numbers alone.
 
