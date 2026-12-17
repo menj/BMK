@@ -16,6 +16,7 @@
 	margin: 0 !important;
 	padding: 24px clamp(16px, 2.8vw, 40px) 48px;
 	overflow-y: auto;
+	overscroll-behavior: contain;
 	background: rgba(21, 39, 76, .94); /* Before color-mix. */
 	background: color-mix(in srgb, var(--bm-navy) 90%, transparent);
 	-webkit-backdrop-filter: blur(10px);
@@ -124,9 +125,15 @@
 	.bismika-overlay__brand img { width: 40px; height: 40px; }
 	.bismika-overlay__close { width: 44px; height: 44px; }
 	.bismika-overlay__body { margin-top: 32px !important; }
-	.bismika-overlay__search .wp-block-search__input { height: 48px; font-size: 17px; padding: 0 14px; }
-	.bismika-overlay__search .wp-block-search__button { min-height: 46px; padding: 0 16px; }
-	.bismika-overlay__hint { margin-left: 8px !important; }
+	.bismika-overlay__search .wp-block-search__input { height: 48px; font-size: 17px; padding: 0 9px; }
+	.bismika-overlay__search .wp-block-search__button { min-height: 46px; padding: 0 12px; }
+	.bismika-overlay__hint { margin: 12px 0 20px !important; }
+	.bismika-overlay__title { font-size: clamp(24px, 7vw, 34px); line-height: 1.1; margin-bottom: 16px !important; }
 	.bismika-overlay__grid { grid-template-columns: minmax(0, 1fr); }
 	.bismika-overlay__grid > li:nth-child(n+4) { display: none; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+	.bismika-overlay__hint { display: none; }
+	.bismika-overlay__search { margin-bottom: 24px !important; }
 }

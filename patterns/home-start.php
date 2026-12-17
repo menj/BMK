@@ -50,8 +50,8 @@ $paths = array(
 );
 $portrait = get_theme_file_uri( 'assets/images/editor-portrait.webp' );
 ?>
-<!-- wp:group {"tagName":"section","className":"bismika-section bismika-start","layout":{"type":"default"}} -->
-<section class="wp-block-group bismika-section bismika-start">
+<!-- wp:group {"tagName":"section","anchor":"bismika-start","className":"bismika-section bismika-start","layout":{"type":"default"}} -->
+<section id="bismika-start" class="wp-block-group bismika-section bismika-start">
 <?php echo bismika_p_head( array( '07', __( 'Your way in', 'bismika' ) ), __( 'New Here? Start Here.', 'bismika' ), __( 'The archive is large. Pick the path that fits you.', 'bismika' )); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-start__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-start__grid">

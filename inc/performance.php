@@ -14,20 +14,74 @@
 defined( 'ABSPATH' ) || exit;
 
 /*
- * 3.0.100: the first cover image of a page is its largest picture; it loads at
- * once and first, never lazily (PageSpeed, 27 November 2026: LCP 11.4 s on a
- * lazy cover image).
+ * Block themes render the template before wp_head. Use the selected story's
+ * actual source, including responsive candidates, without a second query.
+ * Preload only one format. Browsers without AVIF use the normal img fallback.
  */
+function bismika_preload_lead_image( $html, $media = '' ) {
+	if ( did_action( 'wp_head' ) ) {
+		return;
+	}
+	$tags = new WP_HTML_Tag_Processor( $html );
+	$hint = array( 'as' => 'image', 'fetchpriority' => 'high' );
+	if ( $media ) {
+		$hint['media'] = $media;
+	}
+	if ( $tags->next_tag( 'PICTURE' ) ) {
+		if ( ! $tags->has_class( 'bismika-picture' ) || ! $tags->next_tag( 'SOURCE' ) || 'image/avif' !== $tags->get_attribute( 'type' ) ) {
+			return;
+		}
+		$hint['type'] = 'image/avif';
+	} else {
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( ! $tags->next_tag( 'IMG' ) ) {
+			return;
+		}
+	}
+
+	$set = $tags->get_attribute( 'srcset' );
+	if ( $set ) {
+		$hint['imagesrcset'] = $set;
+		$sizes = $tags->get_attribute( 'sizes' );
+		if ( $sizes ) {
+			$hint['imagesizes'] = preg_replace( '/^auto\s*,\s*/i', '', $sizes );
+		}
+	} elseif ( $tags->get_attribute( 'src' ) ) {
+		$hint['href'] = $tags->get_attribute( 'src' );
+	} else {
+		return;
+	}
+	add_filter( 'wp_preload_resources', static function ( $resources ) use ( $hint ) {
+		$resources[] = $hint;
+		return $resources;
+	} );
+}
+
 add_filter( 'render_block_core/cover', static function ( $html ) {
 	static $done = false;
 	if ( $done || is_admin() || false === strpos( (string) $html, '<img' ) ) {
 		return $html;
 	}
+	$tags = new WP_HTML_Tag_Processor( $html );
+	if ( ! $tags->next_tag( array( 'tag_name' => 'IMG', 'class_name' => 'wp-block-cover__image-background' ) ) ) {
+		return $html;
+	}
 	$done = true;
-	return (string) preg_replace_callback( '~<img\b[^>]*>~', static function ( $m ) {
-		$tag = str_replace( array( ' loading="lazy"', " loading='lazy'" ), '', $m[0] );
-		return false === strpos( $tag, 'fetchpriority' ) ? str_replace( '<img ', '<img fetchpriority="high" ', $tag ) : $tag;
-	}, (string) $html, 1 );
+	$tags->set_attribute( 'loading', 'eager' );
+	$tags->set_attribute( 'fetchpriority', 'high' );
+	$html = $tags->get_updated_html();
+	if ( is_front_page() && false !== strpos( $html, 'bismika-hero' ) ) {
+		bismika_preload_lead_image( $html );
+	}
+	return $html;
+}, 20 );
+
+// On a phone the article summary usually fills the first screen.
+add_filter( 'render_block_core/post-featured-image', static function ( $html ) {
+	if ( ! is_admin() && is_singular( 'post' ) && false !== strpos( $html, 'bismika-article__image' ) ) {
+		bismika_preload_lead_image( $html, '(min-width: 1100px)' );
+	}
+	return $html;
 }, 20 );
 
 /* ------------------------------------------------------------------ */

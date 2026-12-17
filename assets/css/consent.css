@@ -18,6 +18,10 @@
 	box-sizing: border-box;
 	width: 100%;
 	max-width: 720px;
+	max-height: calc(100vh - 32px);
+	max-height: calc(100dvh - 32px - env(safe-area-inset-bottom, 0px));
+	overflow-y: auto;
+	overscroll-behavior: contain;
 	padding: 20px 24px;
 	border: 1px solid var(--bm-border, #d9dfeb);
 	border-top: 3px solid var(--bm-gold, #b8913a);
@@ -39,8 +43,9 @@
 	text-transform: none;
 	color: var(--bm-navy, #15274c);
 }
-.bismika-consent__text { margin: 0; color: var(--bm-meta, #5b6478); }
-.bismika-consent__text a { color: var(--bm-link, var(--bm-accent)); text-underline-offset: 2px; }
+/* Keep the panel still while the policy text changes from fallback to Montserrat. */
+.bismika-consent__text { margin: 0; min-block-size: 3lh; color: var(--bm-text, #4a5570); }
+.bismika-consent__text a { color: var(--bm-link, var(--bm-accent)); text-decoration: underline; text-underline-offset: 2px; }
 
 .bismika-consent__panel {
 	display: grid;
@@ -73,7 +78,7 @@
 	margin-top: 16px;
 }
 .bismika-consent__btn {
-	min-height: 40px;
+	min-height: 44px;
 	padding: 8px 18px;
 	border: 1px solid var(--bm-navy, #15274c);
 	border-radius: 999px;
@@ -92,15 +97,16 @@
 .bismika-consent__btn.is-primary:focus-visible { border-color: var(--bm-navy, #15274c); background: var(--bm-navy, #15274c); }
 .bismika-consent__btn:focus-visible { outline: 2px solid var(--bm-accent, #4267b2); outline-offset: 2px; }
 
-/* Equal choice: on phones the three buttons share the row. */
+/* Keep all three choices in keyboard order, even on short screens. */
 @media (max-width: 560px) {
-	.bismika-consent { inset: auto 8px 8px; }
-	.bismika-consent__card { padding: 16px; }
-	.bismika-consent__actions { display: grid; grid-template-columns: 1fr 1fr; }
-	.bismika-consent__btn.is-primary { grid-column: 1 / -1; order: -1; }
+	.bismika-consent { inset: auto 8px calc(8px + env(safe-area-inset-bottom, 0px)); }
+	.bismika-consent__card { padding: 13px 14px; font-size: 13px; line-height: 1.45; }
+	.bismika-consent__actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; }
+	.bismika-consent__btn { font-size: 11px; padding-inline: 8px; }
+	.bismika-consent__btn.is-primary { grid-column: 1 / -1; }
 }
 
-.bismika-consent-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.bismika-consent-link { color: inherit; text-decoration: underline; text-decoration: underline; text-underline-offset: 2px; }
 .bismika-footer__sep { margin: 0 6px; opacity: .6; }
 
 html[data-theme="dark"] .bismika-consent__btn.is-quiet { border-color: currentColor; }
