@@ -394,7 +394,8 @@
 .bismika-prose sup.bismika-fn a:hover,
 .bismika-prose sup a[href^="#"]:hover,
 .bismika-prose sup.fn a:focus-visible,
-.bismika-prose sup.bismika-fn a:focus-visible { background: var(--bm-accent); color: #fff; }
+.bismika-prose sup.bismika-fn a:focus-visible,
+.bismika-prose a.bismika-fn-ref.is-open { background: var(--bm-accent); color: #fff; }
 
 /*
  * The list of notes (3.0.40): one design for every article, whichever way

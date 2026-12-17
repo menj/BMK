@@ -75,7 +75,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **Every hadith cited is checked against its collection and its grading is stated.** Al-Bukhari and Muslim are cited by number. Every other report (Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah, Ahmad, al-Hakim, al-Tabarani and the rest) carries the judgment of the critics as the editions record it: the compiler's own grading where he gives one (al-Tirmidhi's *hasan*, *gharib*), al-Albani's, and the *Musnad* editors' for Ahmad, each linked to its page.
 - Where the chain is disputed, name the narrator at issue and what the critics said of him (for example Bashir ibn al-Muhajir: Ibn Ma'in "reliable", Ahmad "*munkar al-hadith*"), and give the verdicts on both sides.
 - A weak report is said to be weak as a fact of the hadith science, never hidden and never presented as sound.
-- Gradings go in `inc/data/hadith-grades.json` (step `hadith_grades`). **Guest articles are never touched** (owner's rule): a post whose writer is anyone but Mohd Elfie Nieshaem Juferi or the Bismika Allahuma Team stays as written, except that bracketed honorifics are replaced by ligatures in every article.
+- Gradings go in `inc/data/hadith-grades.json` (step `hadith_grades`). **Guest articles are never touched** (owner's rule): a post whose writer is anyone but Mohd Elfie Nieshaem Juferi or the Bismika Allahuma Team stays as written, except that bracketed honorifics are replaced by ligatures and the notes are set in MLA form and numbered in order in every article.
 
 ## FAQ sections (owner's rule, set 2026-12-04)
 
@@ -110,7 +110,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 
 - **One statement, one footnote number.** Numbers that stand together ("1, 2", "12") are one number, with the notes' texts joined in that one note. A grading or similar detail of a source goes in the note, not in the sentence.
 - **Footnotes run 1, 2, 3, 4 ... in the order they appear in the text**, and the notes list follows the same order; never 1, 3, 4, 2.
-- **Notes are in MLA form** (owner's rule, 2026-12-17): the first citation of a source in full ("Surname, Given. *Title*. Publisher, Year, loc."), the short form after it ("Surname, *Short Title*, loc."), never before it. The owner's articles are brought to it through `inc/data/note-style.json` and the `note_style` step, which changes the notes alone; guest articles keep their notes as written.
+- **Notes are in MLA form** (owner's rule, 2026-12-17): the first citation of a source in full ("Surname, Given. *Title*. Publisher, Year, loc."), the short form after it ("Surname, *Short Title*, loc."), never before it. Every article is brought to it, guest articles included (owner's ruling, 2026-12-17), through `inc/data/note-style.json` and the `note_style` step, which changes the notes alone. A source is never cited in the sentence by a linked title: name it in plain words and give it a footnote, linked on the address.
 - Applies to ALL articles and pages, guest articles included. The `footnote_order` step enforces it on the live site; list it in `BISMIKA_SETUP_ADDED` for any Setup version that writes text. Before finalising content, run `python3 .claude/tools/footnote_fix.py`; it must report 0 posts needing a fix.
 
 ## Search defaults (owner's rule, set 2026-12-12)

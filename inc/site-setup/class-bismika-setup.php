@@ -3020,10 +3020,12 @@ class Bismika_Setup {
 	}
 
 	/**
-	 * 3.0.336: notes in the owner's articles set in MLA form (inc/data/note-style.json).
+	 * 3.0.336: notes in every article set in MLA form (inc/data/note-style.json).
 	 * Only the notes change: a block note or a <footnote> whose text still reads as
 	 * the old form takes the new one; a note edited since is left alone. Guest
-	 * articles are not listed. Journaled.
+	 * articles are included (owner's ruling, 2026-12-17). A 'fixes' pair repairs
+	 * the text, and an 'add' note joins the list once its number is in the text,
+	 * so a source named in a sentence becomes a footnote. Journaled.
 	 */
 	private static function note_style() {
 		global $wpdb;
@@ -3081,6 +3083,15 @@ class Bismika_Setup {
 			$raw   = (string) get_post_meta( $id, 'footnotes', true );
 			$list  = json_decode( $raw, true );
 			$meta  = false;
+			/* A note whose number a fix has put in the text joins the list (footnote_order then numbers it). */
+			foreach ( (array) ( $set['add'] ?? array() ) as $add ) {
+				$list = is_array( $list ) ? $list : array();
+				if ( false !== strpos( $c2, 'data-fn="' . $add['id'] . '"' ) && ! in_array( (string) $add['id'], array_column( $list, 'id' ), true ) ) {
+					$list[] = array( 'content' => (string) $add['content'], 'id' => (string) $add['id'] );
+					$meta   = true;
+					$changed++;
+				}
+			}
 			if ( is_array( $list ) ) {
 				/* Block notes are taken in the order their numbers stand in the text. */
 				preg_match_all( '~data-fn="([^"]+)"~', $c2, $refs );

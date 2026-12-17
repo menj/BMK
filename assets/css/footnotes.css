@@ -1,5 +1,5 @@
 /**
- * assets/css/footnotes.css: note numbers, the list of notes, the preview (3.0.1).
+ * assets/css/footnotes.css: note numbers, the list of notes, the note card (3.0.1; 3.0.336).
  *
  * @package Bismika_Allahuma
  * @since   3.0.1
@@ -33,28 +33,110 @@ sup.bismika-fn {
 	color: var(--bm-meta, #6b7280);
 }
 
-/* The preview of a note, over its number. */
-.bismika-fn-tip {
+/* The note in a card under its number (3.0.336): opens on a tap, a click or hover. */
+.bismika-fn-pop {
+	--bm-fn-pop-bg: #fff;
 	position: absolute;
 	z-index: 1000;
-	max-width: min(22rem, calc(100vw - 32px));
-	padding: .7rem .9rem;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(26rem, calc(100vw - 24px));
+	padding: .85rem 1.2rem 1rem;
+	border: 1px solid var(--bm-border, #dce3f1);
 	border-radius: var(--bm-r-card, 12px);
-	background: #fff;
-	color: var(--bm-text, #333);
-	box-shadow: var(--bm-shadow-lift, 0 10px 24px rgba(0, 0, 0, .16));
-	border: 1px solid var(--bm-border, #d9dee8);
-	font-size: .85rem;
-	line-height: 1.5;
-	pointer-events: none;
+	background: var(--bm-fn-pop-bg);
+	color: var(--bm-ink, #1f2a44);
+	box-shadow: var(--bm-shadow-lift, 0 14px 34px rgba(21, 39, 76, .24));
+	font-family: var(--bm-serif, Georgia, serif);
+	font-size: .95rem;
+	line-height: 1.55;
+	animation: bismika-fn-in .14s ease-out;
 }
 
-.bismika-fn-tip[hidden] {
+.bismika-fn-pop[hidden] {
 	display: none;
 }
 
+/* The pointer to the number: a square turned on its corner, edged like the card. */
+.bismika-fn-pop::before {
+	content: "";
+	position: absolute;
+	top: -7px;
+	left: var(--bm-fn-caret, 50%);
+	width: 12px;
+	height: 12px;
+	margin-left: -6px;
+	background: var(--bm-fn-pop-bg);
+	border-top: 1px solid var(--bm-border, #dce3f1);
+	border-left: 1px solid var(--bm-border, #dce3f1);
+	transform: rotate(45deg);
+}
+
+.bismika-fn-pop.is-above::before {
+	top: auto;
+	bottom: -7px;
+	transform: rotate(225deg);
+}
+
+.bismika-fn-pop__label {
+	position: relative;
+	margin: 0 0 .55rem;
+	padding: 0 0 .4rem;
+	border-bottom: 1px solid var(--bm-border, #dce3f1);
+	color: var(--bm-accent, #4267b2);
+	font-family: var(--bm-serif, Georgia, serif);
+	font-size: 1.05rem;
+	font-weight: 700;
+	font-variant-caps: all-small-caps;
+	letter-spacing: .06em;
+	line-height: 1.1;
+}
+
+.bismika-fn-pop__body {
+	hyphens: auto;
+	text-wrap: pretty;
+	position: relative;
+	max-height: min(18rem, 60vh);
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.bismika-fn-pop__body a {
+	color: var(--bm-link, #2c4a8a);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 2px;
+}
+
+.bismika-fn-pop__body em {
+	font-style: italic;
+}
+
+.bismika-fn-pop__body p {
+	margin: 0 0 .5em;
+}
+
+.bismika-fn-pop__body p:last-child {
+	margin-bottom: 0;
+}
+
+html[data-theme="dark"] .bismika-fn-pop {
+	--bm-fn-pop-bg: #1b2338;
+	color: #e8ecf5;
+	border-color: #34405e;
+}
+
+@keyframes bismika-fn-in {
+	from { opacity: 0; transform: translateY(-3px); }
+	to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bismika-fn-pop { animation: none; }
+}
+
 @media print {
-	.bismika-fn-tip {
+	.bismika-fn-pop {
 		display: none !important;
 	}
 }

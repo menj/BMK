@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.336 =
-The garment meme case study is merged into the article on the Prophet and his wife’s cover; Origins of Yahweh revised with notes and pictures; footnotes numbered in order, never folded; the notes of the owner's articles in MLA form; small-caps section labels, a hairline under the article title and a darker footer bar. Site Setup version 218.
+The garment meme case study is merged into the article on the Prophet and his wife’s cover; Origins of Yahweh revised with notes and pictures; footnotes numbered in order, never folded; every article's notes in MLA form; on a desktop a note opens in a card at its number; small-caps section labels, a hairline under the article title and a darker footer bar. Site Setup version 218.
 
 = 3.0.335 =
 The Charlie Kirk response index is published and listed among the critics answered. Site Setup version 217.
@@ -1182,7 +1182,8 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.336 =
-* Fixed: identical footnotes no longer folded into one number; Ahmed Deedat (with Vahed's biography), Council of Nicaea and 59 other articles' notes in MLA form (new step note_style); Ahmed Deedat retitled.
+* Fixed: identical footnotes no longer folded into one number; Ahmed Deedat (with Vahed's biography), Council of Nicaea and 63 other articles' notes, guest articles included, in MLA form (new step note_style); Wood Chopped Down's video titles moved into footnotes; Ahmed Deedat retitled.
+* Changed: on a desktop a note number opens the note in a card; phones and tablets keep the link to the list.
 * Changed: the garment meme case study merged into muhammad-cross-dressing, with a 301; Origins of Yahweh revised with numbered notes and a picture for each section; small-caps section labels, a hairline under the article title, a darker footer bar.
 
 = 3.0.335 =

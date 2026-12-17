@@ -1,5 +1,5 @@
 {
-	"_comment": "3.0.336: notes in the owner's articles set in MLA form (full citation first, short form after). Each pair is [old, new]; a note is changed only while it still reads as old. 'fixes' are raw text repairs in the article.",
+	"_comment": "3.0.336: notes in every article, guest articles included (owner's ruling, 2026-12-17), set in MLA form (full citation first, short form after). Each pair is [old, new]; a note is changed only while it still reads as old. 'fixes' are raw text repairs in the article.",
 	"posts": {
 		"abraham-and-the-fatherhood-of-god": {
 			"notes": [
@@ -18,6 +18,10 @@
 				[
 					"<em>Jubilees</em> 12:1–14, in R. H. Charles, ed., <em>The Apocrypha and Pseudepigrapha of the Old Testament in English</em>, vol. 2 (Oxford: Clarendon Press, 1913); <em>Genesis Rabbah</em> 38:13.",
 					"<em>Jubilees</em> 12:1–14, in R. H. Charles, ed., <em>The Apocrypha and Pseudepigrapha of the Old Testament in English</em>, vol. 2, Clarendon Press, 1913; <em>Genesis Rabbah</em> 38:13."
+				],
+				[
+					"James Barr, “‘Abbā Isn't ‘Daddy’”, <em>Journal of Theological Studies</em>, new series, 39 (1988): 28–47.",
+					"Barr, James. “‘Abbā Isn't ‘Daddy’.” <em>Journal of Theological Studies</em>, new series, vol. 39, 1988, pp. 28–47."
 				]
 			]
 		},
@@ -543,11 +547,27 @@
 				],
 				[
 					"F. V. Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars: Contemporary Polemical Discourses of Bible Versus Quran on the Internet</a>”, <em>Comparative Islamic Studies</em> 6, nos. 1–2 (2011): 23–65, <a href=\"https://doi.org/10.1558/cis.v6i1-2.23\" rel=\"noopener\">doi:10.1558/cis.v6i1-2.23</a>, section “Example three”. Uri Rubin, “<a href=\"https://doi.org/10.1515/islm.1984.61.2.197\" rel=\"noopener\">Al-Samad and the High God: An Interpretation of Sura CXII</a>”, <em>Der Islam</em> 61 (1984): 197–217.",
-					"F. V. Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars: Contemporary Polemical Discourses of Bible Versus Quran on the Internet</a>”, <em>Comparative Islamic Studies</em> 6, nos. 1–2 (2011): 23–65, <a href=\"https://doi.org/10.1558/cis.v6i1-2.23\" rel=\"noopener\">doi:10.1558/cis.v6i1-2.23</a>, section “Example three”. Rubin, Uri. “<a href=\"https://doi.org/10.1515/islm.1984.61.2.197\" rel=\"noopener\">Al-Samad and the High God: An Interpretation of Sura CXII</a>.” <em>Der Islam</em>, vol. 61, 1984, pp. 197–217."
+					"Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars</a>,” section “Example three”. Rubin, Uri. “<a href=\"https://doi.org/10.1515/islm.1984.61.2.197\" rel=\"noopener\">Al-Samad and the High God: An Interpretation of Sura CXII</a>.” <em>Der Islam</em>, vol. 61, 1984, pp. 197–217."
 				],
 				[
 					"A. Yusuf Ali, <em>The Holy Qur'an: Text, Translation and Commentary</em> (Lahore, 1934–1937). Only the Arabic is the Qur'an; a translation is an aid to it.",
 					"Qur’an quotations: Ali, A. Yusuf, translator. <em>The Holy Qur’an: Text, Translation and Commentary</em>. 1934–1937."
+				],
+				[
+					"F. V. Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars: Contemporary Polemical Discourses of Bible Versus Quran on the Internet</a>”, <em>Comparative Islamic Studies</em> 6, nos. 1–2 (2011): 23–65, <a href=\"https://doi.org/10.1558/cis.v6i1-2.23\" rel=\"noopener\">doi:10.1558/cis.v6i1-2.23</a>, section “Example three: Surat al-Ikhlās”. For the record, Juferi is this author's father. This author's given name is Mohd Elfie Nieshaem. The name is patronymic: Malays, like Arabs, carry the father's name after their own. A professor of Islamic studies who has not learnt that might go easy on calling other people ill-qualified.",
+					"Greifenhagen, F. V. “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars: Contemporary Polemical Discourses of Bible Versus Quran on the Internet</a>.” <em>Comparative Islamic Studies</em>, vol. 6, nos. 1–2, 2011, pp. 23–65, <a href=\"https://doi.org/10.1558/cis.v6i1-2.23\" rel=\"noopener\">doi:10.1558/cis.v6i1-2.23</a>, section “Example three: Surat al-Ikhlās”. For the record, Juferi is this author's father. This author's given name is Mohd Elfie Nieshaem. The name is patronymic: Malays, like Arabs, carry the father's name after their own. A professor of Islamic studies who has not learnt that might go easy on calling other people ill-qualified."
+				],
+				[
+					"F. V. Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars: Contemporary Polemical Discourses of Bible Versus Quran on the Internet</a>”, <em>Comparative Islamic Studies</em> 6, nos. 1–2 (2011): 23–65, <a href=\"https://doi.org/10.1558/cis.v6i1-2.23\" rel=\"noopener\">doi:10.1558/cis.v6i1-2.23</a>, note 61 and the text it annotates.",
+					"Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars</a>,” note 61 and the text it annotates."
+				],
+				[
+					"F. V. Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars: Contemporary Polemical Discourses of Bible Versus Quran on the Internet</a>”, <em>Comparative Islamic Studies</em> 6, nos. 1–2 (2011): 23–65, <a href=\"https://doi.org/10.1558/cis.v6i1-2.23\" rel=\"noopener\">doi:10.1558/cis.v6i1-2.23</a>, note 56.",
+					"Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars</a>,” note 56."
+				],
+				[
+					"F. V. Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars: Contemporary Polemical Discourses of Bible Versus Quran on the Internet</a>”, <em>Comparative Islamic Studies</em> 6, nos. 1–2 (2011): 23–65, <a href=\"https://doi.org/10.1558/cis.v6i1-2.23\" rel=\"noopener\">doi:10.1558/cis.v6i1-2.23</a>, section “Patterns of interpretation”.",
+					"Greifenhagen, “<a href=\"https://journal.equinoxpub.com/CC/article/view/35173\" rel=\"noopener\">Scripture Wars</a>,” section “Patterns of interpretation”."
 				]
 			]
 		},
@@ -687,7 +707,7 @@
 				],
 				[
 					"Bible quotations are from the English Standard Version (Wheaton: Crossway, 2001), which renders <em>paraklētos</em> as “Helper”. Older versions have “Comforter” (King James Version), “Counselor” (New International Version, 1984) or “Advocate” (New Revised Standard Version).",
-					"Bible quotations: <em>The Holy Bible: English Standard Version</em>. Crossway, 2001, which renders <em>paraklētos</em> as “Helper”. Older versions have “Comforter” (King James Version), “Counselor” (New International Version, 1984) or “Advocate” (New Revised Standard Version)."
+					"Bible quotations: <em>The Holy Bible: English Standard Version</em>. Crossway, 2001. It renders <em>paraklētos</em> as “Helper”; older versions have “Comforter” (King James Version), “Counselor” (New International Version, 1984) or “Advocate” (New Revised Standard Version)."
 				],
 				[
 					"Ibn Ishaq, <em>The Life of Muhammad: A Translation of Ishaq's Sirat Rasul Allah</em>, trans. A. Guillaume (Oxford: Oxford University Press, 1955), pp. 103–104. Guillaume notes that the passage follows the Palestinian Syriac lectionary, not the Peshitta.",
@@ -816,6 +836,10 @@
 				[
 					"A. Yusuf Ali, <em>The Holy Qur'an: Text, Translation and Commentary</em> (Lahore, 1934–1937). Only the Arabic is the Qur'an; a translation is an aid to it.",
 					"Qur’an quotations: Ali, A. Yusuf, translator. <em>The Holy Qur’an: Text, Translation and Commentary</em>. 1934–1937."
+				],
+				[
+					"The Greek text is that of the SBL Greek New Testament (Atlanta and Bellingham, 2010), with the morphological tagging of the MorphGNT project.",
+					"Greek text: <em>The Greek New Testament: SBL Edition</em>. Society of Biblical Literature and Logos Bible Software, 2010, with the morphological tagging of the MorphGNT project."
 				]
 			]
 		},
@@ -1068,6 +1092,10 @@
 				[
 					"A. Yusuf Ali, <em>The Holy Qur'an: Text, Translation and Commentary</em> (Lahore, 1934–1937). Only the Arabic is the Qur'an; a translation is an aid to it.",
 					"Qur’an quotations: Ali, A. Yusuf, translator. <em>The Holy Qur’an: Text, Translation and Commentary</em>. 1934–1937."
+				],
+				[
+					"The Greek text is that of the SBL Greek New Testament (Atlanta and Bellingham, 2010), with the morphological tagging of the MorphGNT project.",
+					"Greek text: <em>The Greek New Testament: SBL Edition</em>. Society of Biblical Literature and Logos Bible Software, 2010, with the morphological tagging of the MorphGNT project."
 				]
 			]
 		},
@@ -1331,7 +1359,7 @@
 				],
 				[
 					"\"A Wave of Unbelief? Conservative Muslims and the Challenge of Ilḥād in the Post-2013 Arab World\", <em>Religions</em> 16, no. 6 (2025): 670. <a href=\"https://www.mdpi.com/2077-1444/16/6/670\" rel=\"noopener\">https://www.mdpi.com/2077-1444/16/6/670</a>",
-					"“A Wave of Unbelief? Conservative Muslims and the Challenge of Ilḥād in the Post-2013 Arab World”, <em>Religions</em> 16, no. 6 (2025): 670. <a href=\"https://www.mdpi.com/2077-1444/16/6/670\" rel=\"noopener\">https://www.mdpi.com/2077-1444/16/6/670</a>"
+					"“A Wave of Unbelief? Conservative Muslims and the Challenge of Ilḥād in the Post-2013 Arab World.” <em>Religions</em>, vol. 16, no. 6, 2025, article 670, <a href=\"https://www.mdpi.com/2077-1444/16/6/670\" rel=\"noopener\">mdpi.com/2077-1444/16/6/670</a>."
 				],
 				[
 					"Jonathan Scourfield, Chris Taylor, Graham Moore and Sophie Gilliat-Ray, \"The Intergenerational Transmission of Islam in England and Wales: Evidence from the Citizenship Survey\", <em>Sociology</em> 46, no. 1 (2012): 91–108. doi:10.1177/0038038511419189. <a href=\"https://orca.cardiff.ac.uk/id/eprint/30799/\" rel=\"noopener\">https://orca.cardiff.ac.uk/id/eprint/30799/</a>",
@@ -1359,7 +1387,7 @@
 				],
 				[
 					"Ammar Maleki and Pooyan Tamimi Arab, \"Iranians' Attitudes Toward Religion: A 2020 Survey Report\" (GAMAAN, 2020). <a href=\"https://gamaan.org/wp-content/uploads/2020/09/GAMAAN-Iran-Religion-Survey-2020-English.pdf\" rel=\"noopener\">https://gamaan.org/wp-content/uploads/2020/09/GAMAAN-Iran-Religion-Survey-2020-English.pdf</a>",
-					"Ammar Maleki and Pooyan Tamimi Arab, “Iranians' Attitudes Toward Religion: A 2020 Survey Report” (GAMAAN, 2020). <a href=\"https://gamaan.org/wp-content/uploads/2020/09/GAMAAN-Iran-Religion-Survey-2020-English.pdf\" rel=\"noopener\">https://gamaan.org/wp-content/uploads/2020/09/GAMAAN-Iran-Religion-Survey-2020-English.pdf</a>"
+					"Maleki, Ammar, and Pooyan Tamimi Arab. <a href=\"https://gamaan.org/wp-content/uploads/2020/09/GAMAAN-Iran-Religion-Survey-2020-English.pdf\" rel=\"noopener\"><em>Iranians' Attitudes Toward Religion: A 2020 Survey Report</em></a>. GAMAAN, 2020."
 				],
 				[
 					"Hackett, \"Islam Will Soon Be the World's Largest Religion\".",
@@ -1508,6 +1536,10 @@
 				[
 					"On the Gospels, Bruce M. Metzger and Bart D. Ehrman, <em>The Text of the New Testament: Its Transmission, Corruption, and Restoration</em>, 4th ed. (New York: Oxford University Press, 2005), chapter 7; see also our article <a href=\"/on-the-integrity-of-the-bible/\">On the Integrity of the Bible</a>.",
 					"On the Gospels, Bruce M. Metzger and Bart D. Ehrman, <em>The Text of the New Testament: Its Transmission, Corruption, and Restoration</em>, 4th ed., Oxford University Press, 2005, chapter 7; see also our article <a href=\"/on-the-integrity-of-the-bible/\">On the Integrity of the Bible</a>."
+				],
+				[
+					"University of Birmingham, “Birmingham Qur'an manuscript dated among the oldest in the world,” 22 July 2015, reporting the analysis by the Oxford Radiocarbon Accelerator Unit; Alba Fedeli, “Early Qur'anic Manuscripts, their Text, and the Alphonse Mingana Papers Held in the Department of Special Collections of the University of Birmingham” (PhD thesis, University of Birmingham, 2014).",
+					"“Birmingham Qur'an Manuscript Dated among the Oldest in the World.” <em>University of Birmingham</em>, 22 July 2015, reporting the analysis by the Oxford Radiocarbon Accelerator Unit; Fedeli, Alba. <em>Early Qur'anic Manuscripts, their Text, and the Alphonse Mingana Papers Held in the Department of Special Collections of the University of Birmingham</em>. 2014. University of Birmingham, PhD dissertation."
 				]
 			]
 		},
@@ -1811,7 +1843,7 @@
 				],
 				[
 					"Bible quotations are from the English Standard Version (Wheaton: Crossway, 2001), which renders <em>paraklētos</em> as “Helper”. Older versions have “Comforter” (King James Version), “Counselor” (New International Version, 1984) or “Advocate” (New Revised Standard Version).",
-					"Bible quotations: <em>The Holy Bible: English Standard Version</em>. Crossway, 2001, which renders <em>paraklētos</em> as “Helper”. Older versions have “Comforter” (King James Version), “Counselor” (New International Version, 1984) or “Advocate” (New Revised Standard Version)."
+					"Bible quotations: <em>The Holy Bible: English Standard Version</em>. Crossway, 2001. It renders <em>paraklētos</em> as “Helper”; older versions have “Comforter” (King James Version), “Counselor” (New International Version, 1984) or “Advocate” (New Revised Standard Version)."
 				],
 				[
 					"The Greek text as adopted at the Council of Chalcedon in 451 CE, in J. N. D. Kelly, <em>Early Christian Creeds</em>, 3rd ed. (London: Longman, 1972), pp. 297–298; English in the traditional form used by the Eastern Orthodox churches. On whether the Council of Constantinople in 381 CE itself issued the text, Kelly, chapter 10.",
@@ -2035,7 +2067,7 @@
 				],
 				[
 					"Ibn Ishaq, <em>Sirat Rasul Allah</em>, tr. A. Guillaume, <em>The Life of Muhammad</em> (Oxford: Oxford University Press, 1978), pp. 363–366.",
-					"Ibn Ishaq, <em>Sirat Rasul Allah</em>, tr. A. Guillaume, <em>The Life of Muhammad</em>, Oxford University Press, 1978, pp. 363–366."
+					"Ibn Ishaq. <em>The Life of Muhammad: A Translation of Ishaq's Sirat Rasul Allah</em>. Translated by A. Guillaume, Oxford University Press, 1978, pp. 363–366."
 				],
 				[
 					"Zakaria Bashier, <em>The Meccan Crucible</em> (Leicester: The Islamic Foundation, 1991), p. 185.",
@@ -2048,6 +2080,186 @@
 				[
 					"Marianna Klar, “Qur’anic Exempla and Late Antique Narratives”, in Mustafa Shah and M. A. S. Abdel Haleem (eds), <em>The Oxford Handbook of Qur’anic Studies</em> (Oxford: Oxford University Press, 2020), ch. 8, pp. 128–139. The reading of 18:22 is on p. 131.",
 					"Klar, “Qur’anic Exempla,” 131, on 18:22."
+				]
+			],
+			"fixes": [
+				[
+					"<p>The claims since 2023 came in Wood’s talk <a href=\"https://www.youtube.com/watch?v=vbgU6YWhdbs\" rel=\"nofollow noopener\">“The Quran’s Biggest Blunder: Dhul-Qarnayn”</a> (Apologetics Roadshow, 24 September 2026) and the live stream <a href=\"https://www.youtube.com/watch?v=mEPirxUkypE\" rel=\"nofollow noopener\">“Farid Responds to the Quran’s Alexander the Great Blunder!”</a> (Apologetics Roadshow, 29 November 2026). They are taken here in their place among the older ones, by subject.</p>",
+					"<p>The claims since 2023 came in Wood’s talk on Dhul-Qarnayn of 24 September 2026<sup data-fn=\"c77d1563-8210-5f79-b8e4-a0a97697408a\" class=\"fn\"><a href=\"#c77d1563-8210-5f79-b8e4-a0a97697408a\" id=\"c77d1563-8210-5f79-b8e4-a0a97697408a-link\">0</a></sup> and in his live stream of 29 November 2026 on the same charge.<sup data-fn=\"db54d93b-a8d7-5f8b-80e2-71bc116de946\" class=\"fn\"><a href=\"#db54d93b-a8d7-5f8b-80e2-71bc116de946\" id=\"db54d93b-a8d7-5f8b-80e2-71bc116de946-link\">0</a></sup> They are taken here in their place among the older ones, by subject.</p>"
+				]
+			],
+			"add": [
+				{
+					"id": "c77d1563-8210-5f79-b8e4-a0a97697408a",
+					"content": "Wood, David. “The Quran’s Biggest Blunder: Dhul-Qarnayn.” <em>YouTube</em>, uploaded by Apologetics Roadshow, 24 Sept. 2026, <a href=\"https://www.youtube.com/watch?v=vbgU6YWhdbs\" rel=\"nofollow noopener\">youtube.com/watch?v=vbgU6YWhdbs</a>."
+				},
+				{
+					"id": "db54d93b-a8d7-5f8b-80e2-71bc116de946",
+					"content": "Wood, David. “Farid Responds to the Quran’s Alexander the Great Blunder!” <em>YouTube</em>, uploaded by Apologetics Roadshow, 29 Nov. 2026, <a href=\"https://www.youtube.com/watch?v=mEPirxUkypE\" rel=\"nofollow noopener\">youtube.com/watch?v=mEPirxUkypE</a>."
+				}
+			]
+		},
+		"miracles-of-the-prophet-muhammad-al-nawawi": {
+			"notes": [
+				[
+					"A. Yusuf Ali, <em>The Holy Qur'an: Text, Translation and Commentary</em> (Lahore, 1934–1937). Only the Arabic is the Qur'an; a translation is an aid to it.",
+					"Qur’an quotations: Ali, A. Yusuf, translator. <em>The Holy Qur’an: Text, Translation and Commentary</em>. 1934–1937."
+				],
+				[
+					"Abu Nu'aym al-Isbahani, <em>Dala'il al-Nubuwwah</em>; Abu Bakr al-Bayhaqi, <em>Dala'il al-Nubuwwah wa Ma'rifat Ahwal Sahib al-Shari'ah</em>, ed. 'Abd al-Mu'ti Qal'aji, 7 vols. (Beirut: Dar al-Kutub al-'Ilmiyyah, 1985); al-Qadi 'Iyad, <em>al-Shifa</em>, part 1, chapter 4; Ibn Kathir, <em>al-Bidayah wa'l-Nihayah</em>, the section on the proofs of prophethood.",
+					"Abu Nu'aym al-Isbahani, <em>Dala'il al-Nubuwwah</em>; Abu Bakr al-Bayhaqi. <em>Dala'il al-Nubuwwah wa Ma'rifat Ahwal Sahib al-Shari'ah</em>. Edited by 'Abd al-Mu'ti Qal'aji, 7 vols., Dar al-Kutub al-'Ilmiyyah, 1985; al-Qadi 'Iyad, <em>al-Shifa</em>, part 1, chapter 4; Ibn Kathir, <em>al-Bidayah wa'l-Nihayah</em>, the section on the proofs of prophethood."
+				],
+				[
+					"al-Bayhaqi, <em>Dala'il al-Nubuwwah</em>; Ibn Ishaq, <em>Life</em>, trans. Guillaume, on Uhud.",
+					"al-Bayhaqi, <em>Dala'il al-Nubuwwah</em>; Ibn Ishaq, <em>Life</em>, translated by Guillaume, on Uhud."
+				],
+				[
+					"Ibn Ishaq, <em>Life</em>, trans. Guillaume, on Uhud, where Ubayy was wounded by the Prophet ﷺ and died on the way back to Makkah.",
+					"Ibn Ishaq, <em>Life</em>, translated by Guillaume, on Uhud, where Ubayy was wounded by the Prophet ﷺ and died on the way back to Makkah."
+				],
+				[
+					"Ibn Ishaq, <em>Life</em>, trans. Guillaume, on the Hijrah; Qur'an 36:9, which he recited: “And We have put a bar in front of them and a bar behind them, and further, We have covered them up; so that they cannot see.”",
+					"Ibn Ishaq, <em>Life</em>, translated by Guillaume, on the Hijrah; Qur'an 36:9, which he recited: “And We have put a bar in front of them and a bar behind them, and further, We have covered them up; so that they cannot see.”"
+				]
+			]
+		},
+		"they-say-your-bible-has-not-been-corrupted-really": {
+			"notes": [
+				[
+					"Hilki Berisha, “A ishte Bibla ndryshuar?” [Was the Bible Changed?], <em>Letra e Gjallë</em> 4:2 (November 2001 to January 2002). In Albanian.",
+					"Hilki Berisha, “A ishte Bibla ndryshuar?” [Was the Bible Changed?], <em>Letra e Gjallë</em> 4:2 (Nov. 2001 to Jan. 2002). In Albanian."
+				],
+				[
+					"Russell R. Standish and Colin D. Standish, <em>Modern Bible Translations Unmasked</em> (Hartland Publications, 1993), ch. 7.",
+					"Standish, Russell R., and Colin D. Standish. <em>Modern Bible Translations Unmasked</em>. Hartland Publications, 1993, ch. 7."
+				],
+				[
+					"Ernest Cadman Colwell, <em>What Is the Best New Testament?</em> (Chicago: University of Chicago Press, 1952), pp. 99–100.",
+					"Colwell, Ernest Cadman. <em>What Is the Best New Testament?</em> University of Chicago Press, 1952, pp. 99–100."
+				],
+				[
+					"Edward F. Hills, <em>The King James Version Defended</em>, 4th ed. (Christian Research Press, 1984), ch. 9.",
+					"Hills, Edward F. <em>The King James Version Defended</em>. 4th ed., Christian Research Press, 1984, ch. 9."
+				],
+				[
+					"Bruce M. Metzger, <em>Manuscripts of the Greek Bible</em> (Oxford: Oxford University Press, 1981), p. 77.",
+					"Metzger, Bruce M. <em>Manuscripts of the Greek Bible</em>. Oxford University Press, 1981, p. 77."
+				],
+				[
+					"F. H. A. Scrivener, <em>A Full Collation of the Codex Sinaiticus</em> (Cambridge: Deighton, Bell and Co., 1864), as summarised in John William Burgon, <em>The Revision Revised</em> (London: John Murray, 1883).",
+					"F. H. A. Scrivener, <em>A Full Collation of the Codex Sinaiticus</em>, Deighton, Bell and Co., 1864, as summarised in John William Burgon, <em>The Revision Revised</em>, John Murray, 1883."
+				],
+				[
+					"Bart D. Ehrman, <em>Misquoting Jesus</em> (San Francisco: HarperSanFrancisco, 2005), pp. 52–55, 208–211.",
+					"Ehrman, Bart D. <em>Misquoting Jesus</em>. HarperSanFrancisco, 2005, pp. 52–55, 208–211."
+				],
+				[
+					"Compiled from the comparative data in Michael Marlowe (ed.), <em>Bible Research: Textual Criticism</em>, 2004; Adam Clarke, <em>The Holy Bible … with a Commentary and Critical Notes</em>, vol. 5 (London: Butterworth and Son, 1817), on Matthew 17:21 and 27:35.",
+					"Compiled from the comparative data in Michael Marlowe (ed.), <em>Bible Research: Textual Criticism</em>, 2004; Clarke, Adam. <em>The Holy Bible … with a Commentary and Critical Notes</em>. Vol. 5, Butterworth and Son, 1817, on Matthew 17:21 and 27:35."
+				],
+				[
+					"Anthony John Maas, “Codex Bezae”, <em>The Catholic Encyclopedia</em>, vol. 4 (New York: Robert Appleton Company, 1908).",
+					"Anthony John Maas, “Codex Bezae”, <em>The Catholic Encyclopedia</em>, vol. 4, Robert Appleton Company, 1908."
+				],
+				[
+					"Thomas Holland, <em>Crowned with Glory</em> (Writers Club Press, 2000), ch. 1, citing George D. Kilpatrick, <em>The Principles and Practice of New Testament Textual Criticism</em> (Leuven: Leuven University Press, 1990), p. 34, and Bruce M. Metzger, <em>A Textual Commentary on the Greek New Testament</em>, 2nd ed. (Stuttgart: Deutsche Bibelgesellschaft / United Bible Societies, 1994), pp. 102–106.",
+					"Thomas Holland, <em>Crowned with Glory</em>, Writers Club Press, 2000, ch. 1, citing George D. Kilpatrick, <em>The Principles and Practice of New Testament Textual Criticism</em>, Leuven University Press, 1990, p. 34, and Bruce M. Metzger, <em>A Textual Commentary on the Greek New Testament</em>, 2nd ed., Deutsche Bibelgesellschaft / United Bible Societies, 1994, pp. 102–106."
+				],
+				[
+					"W. Edward Glenny, “The Preservation of Scripture”, in Roy E. Beacham and Kevin T. Bauder (eds), <em>The Bible Version Debate</em> (Minneapolis: Central Baptist Theological Seminary, 1997), pp. 93, 95, 99.",
+					"W. Edward Glenny, “The Preservation of Scripture”, in Roy E. Beacham and Kevin T. Bauder (eds), <em>The Bible Version Debate</em>, Central Baptist Theological Seminary, 1997, pp. 93, 95, 99."
+				],
+				[
+					"John Bright, <em>Jeremiah</em>, Anchor Bible 21 (Garden City: Doubleday, 1965).",
+					"Bright, John. <em>Jeremiah</em>. Anchor Bible 21, Doubleday, 1965."
+				],
+				[
+					"Martin Abegg Jr., Peter Flint and Eugene Ulrich, <em>The Dead Sea Scrolls Bible</em> (San Francisco: HarperSanFrancisco, 1999), pp. 119, 224–225.",
+					"Abegg, Martin, Jr., et al. <em>The Dead Sea Scrolls Bible</em>. HarperSanFrancisco, 1999, pp. 119, 224–225."
+				],
+				[
+					"Israel Antiquities Authority, “New Dead Sea Scroll Fragments Found in Judean Desert Cave”, press release, 16 March 2021; Harriet Sherwood, “Dozens of New Dead Sea Scroll Fragments Discovered in Desert Cave”, <em>The Guardian</em>, 16 March 2021.",
+					"Israel Antiquities Authority, “New Dead Sea Scroll Fragments Found in Judean Desert Cave”, press release, 16 Mar. 2021; Sherwood, Harriet. “Dozens of New Dead Sea Scroll Fragments Discovered in Desert Cave.” <em>The Guardian</em>, 16 Mar. 2021."
+				],
+				[
+					"Colette Loll, <em>Museum of the Bible Dead Sea Scroll Fragment Investigation: Final Report</em> (Art Fraud Insights, November 2019); Michael Greshko, “‘Dead Sea Scrolls’ at the Museum of the Bible Are All Forgeries”, <em>National Geographic</em>, 13 March 2020.",
+					"Loll, Colette. <em>Museum of the Bible Dead Sea Scroll Fragment Investigation: Final Report</em>. Art Fraud Insights, Nov. 2019; Greshko, Michael. “‘Dead Sea Scrolls’ at the Museum of the Bible Are All Forgeries.” <em>National Geographic</em>, 13 Mar. 2020."
+				],
+				[
+					"Dionysius of Corinth, in Eusebius, <em>Ecclesiastical History</em> 4.23, tr. Kirsopp Lake, Loeb Classical Library (Cambridge, MA: Harvard University Press, 1926).",
+					"Dionysius of Corinth, in Eusebius, <em>Ecclesiastical History</em> 4.23, translated by Kirsopp Lake, Loeb Classical Library, Harvard University Press, 1926."
+				],
+				[
+					"Augustine, <em>On Christian Doctrine</em> 2.14, tr. D. W. Robertson Jr. (Indianapolis: Bobbs-Merrill, 1958).",
+					"Augustine. <em>On Christian Doctrine</em>. Translated by D. W. Robertson Jr., Bobbs-Merrill, 1958, 2.14."
+				],
+				[
+					"Bible quotations are from the English Standard Version (Wheaton: Crossway, 2001).",
+					"Bible quotations: <em>The Holy Bible: English Standard Version</em>. Crossway, 2001."
+				],
+				[
+					"James Barr, <em>Escaping from Fundamentalism</em> (London: SCM Press, 1984), pp. 142–143.",
+					"Barr, James. <em>Escaping from Fundamentalism</em>. SCM Press, 1984, pp. 142–143."
+				],
+				[
+					"Bruce M. Metzger, <em>A Textual Commentary on the Greek New Testament</em>, 2nd ed. (Stuttgart: Deutsche Bibelgesellschaft / United Bible Societies, 1994), pp. 647–649; Ehrman, <em>Misquoting Jesus</em>, pp. 81–83; Peter Katz, “The Johannine Comma”, <em>Vigiliae Christianae</em> 1 (1947), pp. 102–108.",
+					"Metzger, Bruce M. <em>A Textual Commentary on the Greek New Testament</em>. 2nd ed., Deutsche Bibelgesellschaft / United Bible Societies, 1994, pp. 647–649; Ehrman, <em>Misquoting Jesus</em>, pp. 81–83; Peter Katz, “The Johannine Comma”, <em>Vigiliae Christianae</em> 1 (1947), pp. 102–108."
+				],
+				[
+					"Martine Conti, “Priscillian of Avila”, in Everett Ferguson (ed.), <em>Encyclopedia of Early Christianity</em>, 2nd ed. (New York: Garland, 1997).",
+					"Martine Conti, “Priscillian of Avila”, in Everett Ferguson (ed.), <em>Encyclopedia of Early Christianity</em>, 2nd ed., Garland, 1997."
+				],
+				[
+					"Isaac Newton, <em>An Historical Account of Two Notable Corruptions of Scripture</em> (London, 1754), in Samuel Horsley (ed.), <em>Isaaci Newtoni Opera</em>, vol. 5 (London: J. Nichols, 1785), pp. 493–561.",
+					"Isaac Newton, <em>An Historical Account of Two Notable Corruptions of Scripture</em>, 1754, in Samuel Horsley (ed.), <em>Isaaci Newtoni Opera</em>, vol. 5, J. Nichols, 1785, pp. 493–561."
+				],
+				[
+					"Bart D. Ehrman, <em>The Orthodox Corruption of Scripture</em> (Oxford: Oxford University Press, 1993; 2nd ed. 2011), pp. 47–118.",
+					"Ehrman, Bart D. <em>The Orthodox Corruption of Scripture</em>. Oxford University Press, 1993; 2nd ed. 2011, pp. 47–118."
+				],
+				[
+					"Bruce M. Metzger, <em>A Textual Commentary on the Greek New Testament</em>, 2nd ed. (Stuttgart: Deutsche Bibelgesellschaft / United Bible Societies, 1994), pp. 102–106.",
+					"Metzger, <em>A Textual Commentary on the Greek New Testament</em>, pp. 102–106."
+				],
+				[
+					"Bruce M. Metzger, <em>A Textual Commentary on the Greek New Testament</em>, 2nd ed. (Stuttgart: Deutsche Bibelgesellschaft / United Bible Societies, 1994), p. 555.",
+					"Metzger, <em>A Textual Commentary on the Greek New Testament</em>, p. 555."
+				]
+			]
+		},
+		"reply-to-shamoun-paul-of-tarsus": {
+			"notes": [
+				[
+					"A. Yusuf Ali, <em>The Holy Qur'an: Text, Translation and Commentary</em> (Lahore, 1934–1937). Only the Arabic is the Qur'an; a translation is an aid to it.",
+					"Qur’an quotations: Ali, A. Yusuf, translator. <em>The Holy Qur’an: Text, Translation and Commentary</em>. 1934–1937."
+				],
+				[
+					"Bible quotations are from the English Standard Version (Wheaton: Crossway, 2001).",
+					"Bible quotations: <em>The Holy Bible: English Standard Version</em>. Crossway, 2001."
+				],
+				[
+					"Muhammad ibn Idris al-Shafi'i, <em>al-Risalah</em>, trans. Majid Khadduri as <em>Islamic Jurisprudence: Shafi'i's Risala</em> (Baltimore: Johns Hopkins, 1961), chapters on the Sunnah.",
+					"Muhammad ibn Idris al-Shafi'i, <em>al-Risalah</em>, translated by Majid Khadduri as <em>Islamic Jurisprudence: Shafi'i's Risala</em>, Johns Hopkins, 1961, chapters on the Sunnah."
+				],
+				[
+					"al-Khatib al-Baghdadi, <em>Tarikh Baghdad</em>, the entry on Muhammad ibn Ishaq; al-Dhahabi, <em>Siyar A'lam al-Nubala'</em> and <em>Mizan al-I'tidal</em>, the entry on Ibn Ishaq; Ibn Hajar al-'Asqalani, <em>Taqrib al-Tahdhib</em>, the entry on Ibn Ishaq. On his method, A. Guillaume, introduction to <em>The Life of Muhammad</em> (Oxford: Oxford University Press, 1955), pp. xiii–xli.",
+					"al-Khatib al-Baghdadi, <em>Tarikh Baghdad</em>, the entry on Muhammad ibn Ishaq; al-Dhahabi, <em>Siyar A'lam al-Nubala'</em> and <em>Mizan al-I'tidal</em>, the entry on Ibn Ishaq; Ibn Hajar al-'Asqalani, <em>Taqrib al-Tahdhib</em>, the entry on Ibn Ishaq. On his method, A. Guillaume, introduction to <em>The Life of Muhammad</em>, Oxford University Press, 1955, pp. xiii–xli."
+				],
+				[
+					"Ibn Ishaq, <em>Life</em>, trans. Guillaume, p. 653.",
+					"Ibn Ishaq, <em>Life</em>, translated by Guillaume, p. 653."
+				],
+				[
+					"P. S. van Koningsveld, “The Islamic Image of Paul and the Origin of the Gospel of Barnabas,” <em>Jerusalem Studies in Arabic and Islam</em> 20 (1996): 200–228.",
+					"van Koningsveld, P. S. “The Islamic Image of Paul and the Origin of the Gospel of Barnabas.” <em>Jerusalem Studies in Arabic and Islam</em>, vol. 20, 1996, pp. 200–228."
+				],
+				[
+					"'Abd al-Jabbar, <em>Tathbit Dala'il al-Nubuwwah</em>; S. M. Stern, “‘Abd al-Jabbar's Account of How Christ's Religion Was Falsified by the Adoption of Roman Customs,” <em>Journal of Theological Studies</em> n.s. 19 (1968): 128–185; Gabriel Said Reynolds, <em>A Muslim Theologian in the Sectarian Milieu: 'Abd al-Jabbar and the Critique of Christian Origins</em> (Leiden: Brill, 2004).",
+					"'Abd al-Jabbar, <em>Tathbit Dala'il al-Nubuwwah</em>; Stern, S. M. “‘Abd al-Jabbar's Account of How Christ's Religion Was Falsified by the Adoption of Roman Customs.” <em>Journal of Theological Studies</em>, n.s., vol. 19, 1968, pp. 128–185; Reynolds, Gabriel Said. <em>A Muslim Theologian in the Sectarian Milieu: 'Abd al-Jabbar and the Critique of Christian Origins</em>. Brill, 2004."
+				],
+				[
+					"Ibn Taymiyyah, <em>al-Jawab al-Sahih li-man Baddala Din al-Masih</em>, partial trans. Thomas F. Michel as <em>A Muslim Theologian's Response to Christianity</em> (Delmar: Caravan Books, 1984).",
+					"Ibn Taymiyyah, <em>al-Jawab al-Sahih li-man Baddala Din al-Masih</em>, partially translated by Thomas F. Michel as <em>A Muslim Theologian's Response to Christianity</em>, Caravan Books, 1984."
 				]
 			]
 		}
