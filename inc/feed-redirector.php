@@ -190,11 +190,12 @@ class Bismika_Feed_Redirector {
             return;
         }
         add_action( 'template_redirect', static function () {
-            if ( headers_sent() ) {
-                return;
+            // Output already started (a faulty plugin): the status cannot be
+            // set, but the feed is still not served.
+            if ( ! headers_sent() ) {
+                status_header( 410 );
+                header( 'X-Robots-Tag: noindex, nofollow', true );
             }
-            status_header( 410 );
-            header( 'X-Robots-Tag: noindex, nofollow', true );
             exit;
         }, 0 );
     }
