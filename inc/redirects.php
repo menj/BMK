@@ -24,6 +24,8 @@
  * Math or its module off, no one redirects: the theme serves none of the
  * list itself, WordPress's own old-slug redirect and its guess at a missing
  * address stay off, and the dashboard says the redirects are paused (3.0.339).
+ * The one exception (owner's ruling, 2026-12-17): WordPress core's canonical
+ * redirects (the trailing slash, ?p=N, the host) stay on.
  *
  * Spam addresses are not redirected: a request that finds nothing and
  * looks like the 2026 casino spam answers 410 Gone, which clears it from

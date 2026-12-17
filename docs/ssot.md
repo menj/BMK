@@ -1069,7 +1069,9 @@ its own. The feed redirector leaves feed addresses to Rank Math and answers
 not served by anyone, and a dashboard notice says the redirects are paused.
 The search form opens `/search/term/` itself (`assets/js/search-address.js`),
 so `?s=term` is answered where it is, never redirected. WordPress core's
-canonical redirects (the trailing slash, the host) are left to WordPress.
+canonical redirects (the trailing slash, `?p=N`, the host) are the one
+exception the owner allows (2026-12-17) and stay on; with Rank Math off,
+every other 301 does not exist.
 
 **410 Gone.** A request that ends in 404 answers 410 when
 `bismika_is_spam_address()` matches: /items/ or /shop/ paths, casino and
