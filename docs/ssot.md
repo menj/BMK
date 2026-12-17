@@ -1516,12 +1516,24 @@ also drops tags named or slugged in `bismika_trending_hide`;
 assets/js/trending.js hides tags that would wrap past the first row on wide
 screens; phones scroll the row sideways.
 
-**Print** (`inc/print.php`, `assets/js/print.js`, print.css): running head,
-title block, two justified columns (`bismika_print_columns`, Articles,
-Print: 2 or 1), numbered figures, notes in small type, the outside links
-numbered and listed at the end, "Cite this article"; page numbers and the
-site name in the page margins; mirrored margins on double-sided printing;
-abbreviations expanded, table headers repeated (rules adapted from Hartija
+**Print** (`inc/print.php`, `assets/js/print.js`, print.css; 3.0.336): the
+house journal format of the monograph rules, set in the site's own colours
+(accent, navy, ink, meta and border variables) and body serif, for every
+article. A title page (category eyebrow, title and subtitle, a short accent
+rule, the writer, the site and address, and a control line of publication,
+revision and citation style: `.bismika-print-front`); the Abstract with a
+lowercase Keywords line from Rank Math's focus keywords; sections numbered
+"1." and "1.1" by print.js unless a heading already carries a number; one
+justified column, A4, paragraphs indented; the title alone as running head
+(`@page @top-center`, written per article in `wp_head`) and the page number
+at the foot, neither on the title page; Notes, Links in this article (Bible
+references and the site's own links left out), Cite this article (MLA,
+`bismika_print_mla_writers()`) and About the Author for the owner's
+articles, each under a small-caps label with an accent rule. The FAQ, the
+picture at the head, further reading, the metabar and the share bar are
+left out; Verdict lines print as a ruled finding; honorific pictures print
+through `content: url()`, needing no background graphics. Abbreviations
+print with their meaning and table headers repeat (adapted from Hartija
 and web2print, MIT). The share bar's Print button (`[data-bismika-print]`,
 inc/article.php) calls `window.print()`; the browser's dialog saves a PDF.
 Server-side PDF (PhpChromeToPdf) was considered and refused: it needs

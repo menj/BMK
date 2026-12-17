@@ -1722,8 +1722,12 @@
   "to": "The Preserved Authenticity of the Qur'an: From the Prophet to the Copies of 'Uthman"
  },
  "greifenhagen-ahad": {
-  "from": "Greifenhagen on Aḥad: His Own Footnote Answers Him",
-  "to": "Aḥad in Qur'an 112:1: A Response to Greifenhagen's “Ill-Qualified”"
+  "from": [
+   "Greifenhagen on Aḥad: His Own Footnote Answers Him",
+   "Aḥad in Qur'an 112:1: A Response to Greifenhagen's “Ill-Qualified”",
+   "Aḥad in Qur’an 112:1: A Response to Greifenhagen’s “Ill-Qualified”"
+  ],
+  "to": "The Meaning of Aḥad in Sūrat al-Ikhlāṣ: The Lexicons, Qur’anic Usage and F. V. Greifenhagen’s Critique"
  },
  "dawah-dialogue": {
   "from": [
