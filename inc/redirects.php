@@ -20,8 +20,10 @@
  * still answers the address; an address no redirect answers is redirected
  * again (3.0.310).
  *
- * With Rank Math or the module off, the theme serves the same list itself
- * and says so on the dashboard, so no address breaks in between.
+ * Every 301 goes through Rank Math (owner's rule, 2026-12-17). With Rank
+ * Math or its module off, no one redirects: the theme serves none of the
+ * list itself, WordPress's own old-slug redirect and its guess at a missing
+ * address stay off, and the dashboard says the redirects are paused (3.0.339).
  *
  * Spam addresses are not redirected: a request that finds nothing and
  * looks like the 2026 casino spam answers 410 Gone, which clears it from
@@ -370,42 +372,13 @@ foreach ( array( 'save_post_post', 'save_post_bismika_video', 'created_category'
 }
 unset( $bismika_hook );
 
-/* With Rank Math serving the list, WordPress does not redirect on its own. */
+/* WordPress never redirects an old or missing address on its own: Rank Math holds every 301 (3.0.339). */
 add_action( 'init', static function () {
-	if ( bismika_rm_redirects_on() ) {
-		remove_action( 'template_redirect', 'wp_old_slug_redirect' );
-		add_filter( 'do_redirect_guess_404_permalink', '__return_false' );
-	}
+	remove_action( 'template_redirect', 'wp_old_slug_redirect' );
+	add_filter( 'do_redirect_guess_404_permalink', '__return_false' );
 } );
 
-/* Without Rank Math: the theme serves the same list until it is back. */
-add_action( 'template_redirect', static function () {
-	if ( bismika_rm_redirects_on() || is_admin() ) {
-		return;
-	}
-	$path = bismika_request_path();
-	if ( '' === $path ) {
-		return;
-	}
-	foreach ( bismika_redirect_rules_cached() as $rule ) {
-		foreach ( $rule['sources'] as $s ) {
-			if ( 'exact' === $s[1] ? $path === trim( $s[0], '/' ) : (bool) @preg_match( '@' . $s[0] . '@', $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
-				$to = 'regex' === $s[1] ? preg_replace( '@' . $s[0] . '@', $rule['to'], $path ) : $rule['to'];
-				if ( in_array( (int) $rule['code'], array( 410, 451 ), true ) ) {
-					status_header( 410 );
-					return;
-				}
-				$to = home_url( '/' . ltrim( (string) $to, '/' ) );
-				if ( untrailingslashit( $to ) !== untrailingslashit( home_url( '/' . $path ) ) ) {
-					wp_safe_redirect( $to, (int) $rule['code'] );
-					exit;
-				}
-			}
-		}
-	}
-}, 1 );
-
-/* Dashboard notice while the theme serves the redirects itself. */
+/* Dashboard notice while Rank Math's redirects are off. */
 add_action( 'admin_notices', static function () {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'appearance_page_bismika-site-setup' ), true ) || ! current_user_can( 'manage_options' ) || bismika_rm_redirects_on() ) {
@@ -415,7 +388,7 @@ add_action( 'admin_notices', static function () {
 		'<div class="notice notice-warning"><p>%s</p></div>',
 		esc_html( sprintf(
 			/* translators: %d: number of redirects */
-			__( 'Rank Math, or its Redirections module, is off. Its redirects belong in Rank Math: until it is on, the theme serves the site\'s %d redirects itself.', 'bismika' ),
+			__( 'Rank Math, or its Redirections module, is off, so the site\'s %d redirects are paused: every 301 goes through Rank Math. Turn the module on to restore them.', 'bismika' ),
 			count( bismika_redirect_rules_cached() )
 		) )
 	);

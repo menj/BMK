@@ -4,7 +4,7 @@
  *
  *  1. Application passwords are off unless Theme Options, Advanced turns them on.
  *  2. A reading progress bar and text-size buttons on articles (assets/js/reader.js).
- *  3. Search addresses read /search/term/ ; the old ?s=term redirects there.
+ *  3. Search addresses read /search/term/: the search form goes there itself (3.0.339).
  *  4. [bismika_contributors]: every writer named in the Writer field, with the articles.
  *  5. [bismika_whats_new]: articles an editor changed, from their own updated date,
  *     so a Site Setup bulk edit never fills the list.
@@ -36,19 +36,22 @@ add_action( 'wp_enqueue_scripts', static function () {
 	) );
 }, 26 );
 
-/* 3. Search addresses */
-add_action( 'template_redirect', static function () {
-	if ( ! is_search() || is_paged() || empty( $_GET['s'] ) || ! is_string( $_GET['s'] ) || count( $_GET ) > 1 ) { // phpcs:ignore WordPress.Security.NonceVerification
-		return;
-	}
-	$term = trim( wp_unslash( $_GET['s'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
-	if ( '' === $term || false !== strpos( $term, '/' ) || ! get_option( 'permalink_structure' ) ) {
+/*
+ * 3. Search addresses. The search form goes straight to /search/term/
+ * (assets/js/search-address.js), so no redirect is needed: every 301 goes
+ * through Rank Math (owner's rule, 2026-12-17; 3.0.339). Without the script,
+ * ?s=term still answers with the results.
+ */
+add_action( 'wp_enqueue_scripts', static function () {
+	if ( ! get_option( 'permalink_structure' ) ) {
 		return;
 	}
 	global $wp_rewrite;
-	wp_safe_redirect( home_url( user_trailingslashit( $wp_rewrite->search_base . '/' . rawurlencode( $term ) ) ), 301 );
-	exit;
-}, 1 );
+	wp_enqueue_script( 'bismika-search-address', BISMIKA_URI . '/assets/js/search-address.js', array(), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_localize_script( 'bismika-search-address', 'bismikaSearch', array(
+		'base' => trailingslashit( home_url( '/' . $wp_rewrite->search_base ) ),
+	) );
+} );
 
 /* 5. The editors' updated date */
 add_action( 'save_post_post', static function ( $id, $post ) {

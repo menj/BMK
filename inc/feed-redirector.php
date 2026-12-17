@@ -5,7 +5,7 @@
  * FeedRedirector
  *
  * - Removes feed autodiscovery links from <head>
- * - 301-redirects all feed URLs to their canonical equivalents
+ * - Leaves feed addresses to Rank Math's redirects; a feed it cannot match answers 410 Gone
  * - Excludes feeds from the WordPress sitemap (only if no SEO plugin is active)
  * - Disallows feed URLs via robots.txt
  * - Sends noindex header on any feed URL that is accessed
@@ -168,99 +168,35 @@ class Bismika_Feed_Redirector {
     }
 
     /**
-     * 301-redirect feed requests to the canonical page URL.
+     * Feed requests: Rank Math redirects every feed address (inc/redirects.php,
+     * rules feed:home and feed:path); the theme never sends a 301 itself
+     * (owner's rule, 2026-12-17; 3.0.339).
      *
-     * Handles:
-     * - Standard feed URLs:       /feed/, /feed/rss/, /feed/atom/, /feed/rdf/
-     * - Nested feed URLs:         /category/news/feed/
-     * - Author feed URLs:         /author/name/feed/
-     * - Comment feed URLs:        /post-name/feed/
-     * - Query string feed URLs:   ?feed=rss2, ?feed=atom
-     * - Search feed URLs:         /?s=term&feed=rss2
-     * - Custom post type feeds:   /cpt-name/feed/
-     * - Redirect loop prevention: checks canonical is not itself a feed
-     * - Multisite:                uses home_url() which is network-aware
-     * - Password protected posts: redirects safely without exposing content
-     *
-     * Uses wp_safe_redirect() (not wp_redirect()) per Bismika Allahuma
-     * security conventions — prevents open redirect vulnerabilities.
+     * - A feed address (/feed/, /slug/feed/, /category/x/feed/atom/) is left
+     *   to Rank Math while its Redirections module is on.
+     * - A feed asked for by query string (?feed=rss2), which has no address
+     *   of its own for Rank Math to match, answers 410 Gone, as feeds are off.
+     * - With Rank Math's module off, every feed request answers 410 Gone
+     *   until it is back, so no feed is served and nothing is redirected.
      *
      * @param WP_Query $query
      */
     public function redirect_feed_requests( WP_Query $query ): void {
-        // Only act on feed requests
-        if ( ! $query->is_feed() ) {
+        if ( ! $query->is_feed() || ! $query->is_main_query() ) {
             return;
         }
-
-        // Only act on the main query, not secondary queries from plugins
-        if ( ! $query->is_main_query() ) {
+        $rank_math = function_exists( 'bismika_rm_redirects_on' ) && bismika_rm_redirects_on();
+        if ( $rank_math && ! isset( $_GET['feed'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             return;
         }
-
-        // Rank Math redirects feed addresses (inc/redirects.php). A feed asked
-        // for by query string (?feed=rss2) has no address of its own to
-        // redirect: it answers 410 Gone, as feeds are switched off.
-        if ( function_exists( 'bismika_rm_redirects_on' ) && bismika_rm_redirects_on() ) {
-            if ( isset( $_GET['feed'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                add_action( 'template_redirect', static function () {
-                    status_header( 410 );
-                    header( 'X-Robots-Tag: noindex, nofollow', true );
-                    exit;
-                }, 0 );
+        add_action( 'template_redirect', static function () {
+            if ( headers_sent() ) {
+                return;
             }
-            return;
-        }
-
-        global $wp;
-
-        $request_uri = isset( $_SERVER['REQUEST_URI'] )
-            ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) )
-            : '';
-
-        // Build the canonical URL from the WordPress request path
-        $current_url = home_url( '/' . ltrim( $wp->request, '/' ) );
-
-        // Strip /feed/ and any trailing feed format variant
-        // Covers: /feed/, /feed/rss/, /feed/rss2/, /feed/atom/, /feed/rdf/
-        $canonical_url = preg_replace( '#/feed(/[^/]*)?/?$#i', '', $current_url );
-
-        // Ensure trailing slash matches WordPress canonical format before
-        // restoring non-feed query vars.
-        $canonical_url = trailingslashit( $canonical_url );
-
-        // Handle query string feed params e.g. ?feed=rss2&s=term.
-        // Parse REQUEST_URI, not $current_url: $wp->request intentionally
-        // excludes the query string, so parsing it would lose search/filter vars.
-        $request_parts = wp_parse_url( $request_uri );
-        if ( ! empty( $request_parts['query'] ) ) {
-            parse_str( $request_parts['query'], $query_vars );
-            unset( $query_vars['feed'] );
-
-            if ( ! empty( $query_vars ) ) {
-                $canonical_url = add_query_arg( map_deep( $query_vars, 'sanitize_text_field' ), $canonical_url );
-            }
-        }
-
-        // Fallback to homepage if canonical is empty or malformed
-        if ( empty( $canonical_url ) || ! filter_var( $canonical_url, FILTER_VALIDATE_URL ) ) {
-            $canonical_url = home_url( '/' );
-        }
-
-        // Redirect loop prevention:
-        // If the canonical URL still contains /feed/, abort to homepage
-        if ( strpos( $canonical_url, '/feed/' ) !== false ) {
-            $canonical_url = home_url( '/' );
-        }
-
-        // Do not redirect if headers have already been sent
-        if ( headers_sent() ) {
-            return;
-        }
-
-        // wp_safe_redirect() per theme security conventions — prevents open redirects
-        wp_safe_redirect( $canonical_url, 301 );
-        exit;
+            status_header( 410 );
+            header( 'X-Robots-Tag: noindex, nofollow', true );
+            exit;
+        }, 0 );
     }
 
     /**

@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.338. This file records how the theme is built and the decisions
+Version 3.0.339. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -139,7 +139,7 @@ BMK/
                        wiki-preview.js, wiki-preview-editor.js, vendor/ (the Wikipedia Preview
                        library), consent.js, languages-admin.js, unlisted-admin.js,
                        sitemap.js (3.0.2), contact.js and print.js (3.0.15), parallax.js (3.0.16),
-                       preferred-source.js and trending.js (3.0.17)
+                       preferred-source.js and trending.js (3.0.17), search-address.js (3.0.339)
   assets/images/social/  brand marks for the social links (3.0.15; README: licence)
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
@@ -1061,12 +1061,15 @@ and keeps key to id in `bismika_rm_redirects` (0 where an editor's own
 redirect for the address was found); a record an editor deletes is not made
 again. It runs in step `redirects` (journal `rm_redirect_created`, deleted
 on Undo) and on `admin_init` once an hour when the list's hash
-(`bismika_rm_redirects_sig`) changes. With the module on, WordPress's
-`wp_old_slug_redirect` and `redirect_guess_404_permalink` are off, and the
-feed redirector leaves path feeds to Rank Math and answers `?feed=` with 410.
-With it off, the theme serves the cached list (`bismika_redirect_rules`
-transient, 12 hours, cleared on saves) at `template_redirect` priority 1
-and shows a dashboard notice.
+(`bismika_rm_redirects_sig`) changes. Every 301 goes through Rank Math
+(owner's rule, 2026-12-17; 3.0.339): WordPress's `wp_old_slug_redirect` and
+`redirect_guess_404_permalink` are always off, and the theme sends no 301 of
+its own. The feed redirector leaves feed addresses to Rank Math and answers
+`?feed=` with 410; with the module off, every feed answers 410, the list is
+not served by anyone, and a dashboard notice says the redirects are paused.
+The search form opens `/search/term/` itself (`assets/js/search-address.js`),
+so `?s=term` is answered where it is, never redirected. WordPress core's
+canonical redirects (the trailing slash, the host) are left to WordPress.
 
 **410 Gone.** A request that ends in 404 answers 410 when
 `bismika_is_spam_address()` matches: /items/ or /shop/ paths, casino and
