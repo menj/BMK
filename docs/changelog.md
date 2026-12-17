@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.334]
+
+### Fixed
+- The security scan never checked the theme's own files. `inc/integrity.php` read the manifest only under a `files` key, while `integrity.json` has been a flat map of path to hash since the repository began, so the step that reports a PHP file the release did not ship, or one that differs from it, never ran. It now reads both forms. The theme writes no PHP into its own folder, so an upload made from the repository raises no alert; an upload from a stale manifest will.
+- `best-of-planners`: the FAQ block's stored questions were invalid JSON since 3.0.263 (three Bible links written into the answers with bare quotes), so WordPress read none of the seven questions and the FAQ's search markup was lost; the answers shown to readers were unaffected. The seed is repaired, and `article-fixes.json` (`replace`) repairs the live post. Checked: 0 questions read before, 7 after, nothing more on a second run.
+- `integrity.json` listed five files short; regenerated. `bible_compliance.py` reads markup escaped inside block attributes as markup. A compiled Python cache file committed under `.claude/tools/__pycache__/` is removed, and `.gitignore` keeps such files out.
+- Version files and documents brought to 3.0.334; 3.0.333 had raised the version in `functions.php` and `style.css` only.
+- Site Setup 216 runs `article_fixes`.
+
+## [3.0.333]
+
+### Added
+- December search worklist (`docs/seo-worklist-2026-12.md`): guarded search titles, descriptions and direct-answer excerpts for the priority articles (`seo-titles.json`, `answers`; an excerpt changed by an editor is reported, not overwritten), retitles for Banu Qurayza and others (`retitles.json`), a curated list of Muhammad articles on the first page of that subject (`[bismika_seo_hub_links]`, `inc/seo-worklist.php`) and related-reading links under the title of the listed articles (`[bismika_seo_related_links]`). Links resolve only published, listed, indexable posts.
+
+### Fixed
+- Canonical: the `answeringislam.blog` referral is removed from canonical values only, and the theme no longer prints a second canonical on singular pages where core prints one (`inc/head.php`).
+- Site Setup 215 runs `retitles`, `seo_titles`, `salutations`, `footnote_order` and `redirects`.
+
 ## [3.0.332]
 
 ### Changed

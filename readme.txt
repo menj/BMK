@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.332
+Stable tag: 3.0.334
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,12 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.334 =
+The security scan checks the theme's own files again; one article's FAQ data repaired. Site Setup version 216.
+
+= 3.0.333 =
+December search worklist: titles, descriptions, summaries and subject links. Site Setup version 215.
 
 = 3.0.332 =
 The case study on the garment meme is published. Site Setup version 214.
@@ -1168,6 +1174,12 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.334 =
+* Fixed: the security scan checks the theme's own files; FAQ data of one article repaired.
+
+= 3.0.333 =
+* Added: search titles, descriptions, summaries and subject links from the December worklist.
 
 = 3.0.332 =
 * Changed: `garment-meme-bukhari` is published (owner's instruction); a draft already on the site is published by Site Setup 214.

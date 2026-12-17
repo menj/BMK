@@ -8,6 +8,14 @@ version changes.
 
 ---
 
+## 3.0.334
+
+Site Setup 216 runs `article_fixes`, which repairs the FAQ data of "Is Allah the Best of Deceivers?" so that its seven questions are read again. The security scan now also checks the theme's own files against `integrity.json`: upload the release as a whole, and if Appearance, Site Setup or Site Health reports a theme file, compare it with the repository before anything else. Clear the cache afterwards.
+
+## 3.0.333
+
+Site Setup 215 runs `retitles`, `seo_titles`, `salutations`, `footnote_order` and `redirects`: new search titles, descriptions and summaries for the priority articles in the December worklist, with a report of any summary an editor had changed. The Muhammad subject page lists its main articles, and those articles link to each other. Check titles, canonicals and redirects on the live site afterwards (see `docs/seo-worklist-2026-12.md`).
+
 ## 3.0.332
 
 Site Setup 214 runs `articles`, `footnote_order` and `salutations`: the case study on the garment meme goes live. Clear the cache afterwards.

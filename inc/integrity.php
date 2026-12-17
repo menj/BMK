@@ -109,6 +109,17 @@ function bismika_security_scan() {
 	/* 1. This theme against its release manifest. */
 	$manifest_file = BISMIKA_DIR . '/integrity.json';
 	$manifest      = is_readable( $manifest_file ) ? json_decode( (string) file_get_contents( $manifest_file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	/*
+	 * 3.0.334: the manifest is a flat map of path to sha256 (as every release since 3.0.240
+	 * wrote it); the older form under 'files' is still read. Without this the check never ran.
+	 */
+	if ( is_array( $manifest ) && isset( $manifest['files'] ) && is_array( $manifest['files'] ) ) {
+		$manifest = array( 'files' => $manifest['files'] );
+	} elseif ( is_array( $manifest ) ) {
+		$manifest = array( 'files' => array_filter( $manifest, static function ( $h ) {
+			return is_string( $h ) && 1 === preg_match( '/^[0-9a-f]{64}$/', $h );
+		} ) );
+	}
 	if ( is_array( $manifest ) && ! empty( $manifest['files'] ) ) {
 		$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( BISMIKA_DIR, FilesystemIterator::SKIP_DOTS ) );
 		foreach ( $it as $file ) {
