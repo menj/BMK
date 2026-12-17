@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.336 =
-The garment meme case study is merged into the article on the Prophet and his wife’s cover; Origins of Yahweh revised with notes and pictures; small-caps section labels, a hairline under the article title and a darker footer bar. Site Setup version 218.
+The garment meme case study is merged into the article on the Prophet and his wife’s cover; Origins of Yahweh revised with notes and pictures; footnotes numbered in order, never folded; Ahmed Deedat and Council of Nicaea notes in MLA form; small-caps section labels, a hairline under the article title and a darker footer bar. Site Setup version 218.
 
 = 3.0.335 =
 The Charlie Kirk response index is published and listed among the critics answered. Site Setup version 217.
@@ -1182,6 +1182,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.336 =
+* Fixed: identical footnotes no longer folded into one number; Ahmed Deedat (with Vahed's biography) and Council of Nicaea notes in MLA form; Ahmed Deedat retitled.
 * Changed: the garment meme case study merged into muhammad-cross-dressing, with a 301; Origins of Yahweh revised with numbered notes and a picture for each section; small-caps section labels, a hairline under the article title, a darker footer bar.
 
 = 3.0.335 =

@@ -116,7 +116,8 @@ function bismika_footnotes( $html ) {
 	$styles  = array( 'decimal', 'decimal-leading-zero', 'lower-alpha', 'upper-alpha', 'lower-roman', 'upper-roman', 'symbol' );
 	$style   = in_array( $style, $styles, true ) ? $style : (string) bismika_opt( 'bismika_fn_style' );
 	$start   = preg_match( '~<!--startnum=(\d+)-->~', $html, $sn ) ? max( 1, (int) $sn[1] ) : 1;
-	$combine = (bool) bismika_opt( 'bismika_fn_combine' );
+	/* Every note takes its own number, in text order (owner's rule, 2026-12-12): identical notes are never folded into one. */
+	$combine = false;
 	$show    = bismika_fn_display( $post );
 	$sup     = (bool) bismika_opt( 'bismika_fn_superscript' );
 	$pid     = (int) $post->ID;

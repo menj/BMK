@@ -264,7 +264,6 @@ function bismika_option_fields() {
 	$f['bismika_fn_superscript'] = array( 'footnotes', $fn, 'checkbox', __( 'Raise the numbers', 'bismika' ), 1, __( 'Off: numbers sit on the line, in brackets.', 'bismika' ) );
 	$f['bismika_fn_style']       = array( 'footnotes', $fn, 'select', __( 'Numbering', 'bismika' ), 'decimal', __( 'An article’s footnote_style field can choose its own.', 'bismika' ), array( 'decimal' => '1, 2, 3', 'lower-roman' => 'i, ii, iii', 'lower-alpha' => 'a, b, c', 'symbol' => '*, †, ‡' ) );
 	$f['bismika_fn_tooltips']    = array( 'footnotes', $fn, 'checkbox', __( 'Show the note over its number', 'bismika' ), 1, __( 'With a mouse or the keyboard; on a phone the number leads to the list.', 'bismika' ) );
-	$f['bismika_fn_combine']     = array( 'footnotes', $fn, 'checkbox', __( 'One entry for identical notes', 'bismika' ), 0, '' );
 	$f['bismika_fn_heading']     = array( 'footnotes', $fnl, 'text', __( 'Heading', 'bismika' ), 'Notes', __( 'Empty: no heading.', 'bismika' ) );
 	$f['bismika_fn_backlink']    = array( 'footnotes', $fnl, 'text', __( 'Link back to the text', 'bismika' ), '⤶', __( 'Empty: no link back.', 'bismika' ) );
 	$f['bismika_fn_brackets']    = array( 'footnotes', $fnl, 'checkbox', __( 'In square brackets', 'bismika' ), 1, '' );
