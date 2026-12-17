@@ -322,7 +322,6 @@ function bismika_absorbed_copy_settings( $key ) {
 		};
 		$map = array(
 			'superscript'             => array( 'bismika_fn_superscript', 'bool' ),
-			'combine_identical_notes' => array( 'bismika_fn_combine', 'bool' ),
 			'pretty_tooltips'         => array( 'bismika_fn_tooltips', 'bool' ),
 			'pre_footnotes'           => array( 'bismika_fn_heading', 'text' ),
 			'backlink'                => array( 'bismika_fn_backlink', 'text' ),

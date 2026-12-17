@@ -27,6 +27,9 @@
 	line-height: 1.1;
 	letter-spacing: -.003em;
 	color: var(--bm-navy);
+	/* 3.0.336: a hairline under the title, as on the title page of a paper. */
+	padding-bottom: .26em;
+	border-bottom: 1px solid var(--bm-border);
 }
 .bismika-article__dek p,
 .bismika-article__dek .wp-block-post-excerpt__excerpt {
@@ -391,7 +394,8 @@
 .bismika-prose sup.bismika-fn a:hover,
 .bismika-prose sup a[href^="#"]:hover,
 .bismika-prose sup.fn a:focus-visible,
-.bismika-prose sup.bismika-fn a:focus-visible { background: var(--bm-accent); color: #fff; }
+.bismika-prose sup.bismika-fn a:focus-visible,
+.bismika-prose a.bismika-fn-ref.is-open { background: var(--bm-accent); color: #fff; }
 
 /*
  * The list of notes (3.0.40): one design for every article, whichever way
@@ -1092,3 +1096,32 @@ button.bm-index__figure.bm-gloss__kind { border: 0; cursor: pointer; text-align:
 }
 .bismika-article__caption:not(:has(.bismika-fig__text)) .bismika-fig__credit { margin-left: 0; }
 .bismika-article__caption a { color: inherit; text-decoration-color: var(--bm-border); }
+
+/*
+ * 3.0.336: the headings around an article (Notes, Further reading, the FAQ,
+ * Discussion, Latest Articles) in small capitals of the serif, in the
+ * accent colour, set apart from the article's own headings.
+ */
+.bismika-prose .bismika-notes__title,
+.bismika-prose h2.bismika-further,
+.bismika-prose h2:has(+ .rank-math-block),
+.bismika-prose h2:has(+ .wp-block-rank-math-faq-block),
+.bismika-discussion__title,
+.bismika-is-single .bismika-related .bismika-head__title {
+	font-family: var(--bm-serif);
+	font-size: 32px !important;
+	font-weight: 700;
+	font-variant-caps: all-small-caps;
+	letter-spacing: .06em;
+	line-height: 1.1;
+	text-transform: none;
+	color: var(--bm-accent);
+}
+@media (max-width: 699px) {
+	.bismika-prose .bismika-notes__title,
+	.bismika-prose h2.bismika-further,
+	.bismika-prose h2:has(+ .rank-math-block),
+	.bismika-prose h2:has(+ .wp-block-rank-math-faq-block),
+	.bismika-discussion__title,
+	.bismika-is-single .bismika-related .bismika-head__title { font-size: 26px !important; }
+}

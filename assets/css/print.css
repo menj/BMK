@@ -1,41 +1,54 @@
 /**
- * Bismika Allahuma: print.css (3.0.15)
+ * Bismika Allahuma: print.css (3.0.15; 3.0.336)
  *
- * An article printed like a journal article. Paper gets a running head
- * (site and address), the title block (subject, title, standfirst, a
- * byline line), the text in two justified, hyphenated columns (one column
- * through Theme Options, Articles, Print), numbered figures, notes in small
- * type, the links of the text listed at the end, and "Cite this article".
- * Page numbers and the site's name go in the page margins where the browser
- * supports it. Menus, buttons, sharing, ads, the table of contents, related
- * articles, the discussion and the footer are left out.
+ * Every article prints in the house journal format, the owner's monograph
+ * rules adapted to A4 and the web (3.0.336). Three colours: the accent for the
+ * structure, ink for the text, grey for the page furniture, and a
+ * hairline for rules, taken from the site's own colours (navy titles, the
+ * accent for numbers and labels) and its serif, so paper matches the screen.
  *
- * The parts only paper needs come from inc/print.php and
- * assets/js/print.js; .bismika-print-only is hidden on screen (base.css).
+ *   - Title page: the subject as an eyebrow, the title and its subtitle
+ *     centred, a short accent rule, the writer, the site and the address,
+ *     and a control line with the dates and the citation style. No running
+ *     head or folio on it.
+ *   - Abstract under a short rule, with a Keywords line.
+ *   - The text in one justified column, first lines indented; sections
+ *     numbered in the accent colour with a hairline under each (assets/js/print.js).
+ *   - Notes in 10pt, the links of the text, "Cite this article" in MLA and,
+ *     for the owner's articles, "About the Author".
+ *   - The running head carries the title alone, the folio sits at the foot.
+ *
+ * Menus, buttons, sharing, ads, the table of contents, the FAQ, related
+ * articles, the discussion and the footer are left out. The parts only paper
+ * needs come from inc/print.php and assets/js/print.js; .bismika-print-only
+ * is hidden on screen (base.css).
  *
  * @package Bismika_Allahuma
  * @since   3.0.0
- * @since   3.0.15 Rebuilt as a journal page.
+ * @since   3.0.15  Rebuilt as a journal page.
+ * @since   3.0.336 The house journal format: one column, title page, numbered sections.
  */
 
 @page {
 	size: A4;
-	margin: 20mm 18mm 22mm;
-	@bottom-center {
-		content: counter(page) " / " counter(pages);
-		font: 8pt "Montserrat", "Helvetica Neue", Arial, sans-serif;
-		letter-spacing: .08em;
-		color: #666;
+	margin: 25mm 25mm 24mm;
+	@top-center {
+		font: italic 9pt "Bell MT", "EB Garamond", Georgia, serif;
+		color: #5d6983;
+		border-bottom: .3pt solid #dce3f1;
+		vertical-align: bottom;
+		padding-bottom: 2mm;
+		margin-bottom: 6mm;
 	}
-	@top-right {
-		content: "BISMIKA ALLAHUMA";
-		font: 700 7pt "Montserrat", "Helvetica Neue", Arial, sans-serif;
-		letter-spacing: .2em;
-		color: #8a6d2b;
+	@bottom-center {
+		content: counter(page);
+		font: 9pt "Bell MT", "EB Garamond", Georgia, serif;
+		color: #5d6983;
 	}
 }
 @page :first {
-	@top-right { content: none; }
+	@top-center { content: none; border: 0; }
+	@bottom-center { content: none; }
 }
 
 /* ---------------------------------------------------------------
@@ -96,13 +109,44 @@ div[class*="grecaptcha-badge"],
 .bismika-prose .wp-block-embed,
 .bismika-prose .wp-block-buttons,
 .bismika-prose .bismika-further-line,
+/* 3.0.336: the FAQ is an accordion for the screen; on paper it printed as closed boxes with nothing in them. It and its heading are left out. */
+.bismika-prose .wp-block-rank-math-faq-block,
+.bismika-prose .rank-math-block,
+.bismika-prose [class*="rank-math-faq"],
+.bismika-prose .bm-faq,
+.bismika-prose h2#frequently-asked-questions,
+.bismika-prose h2:has(+ .wp-block-rank-math-faq-block),
+.bismika-prose h2:has(+ .rank-math-block),
+.bismika-fn-pop,
+/* 3.0.336: the title page carries no picture, as in a journal; the running head comes from @page. */
+.bismika-article__image,
+/* Further reading points to other pages of the site; on paper it is left out. */
+.bismika-prose h2.bismika-further,
+.bismika-prose .bismika-further-list,
+.bismika-article__caption,
+.bismika-print-head,
+.bismika-metabar,
+.bismika-metafacts,
+.bismika-metapills,
 #wpadminbar { display: none !important; }
+
+
+:root {
+	/* The site's own colours and serif (base.css), so paper matches the screen. */
+	--pr-accent: var(--bm-accent, #4267b2);
+	--pr-head: var(--bm-navy, #15274c);
+	--pr-ink: var(--bm-ink, #1f2a44);
+	--pr-mute: var(--bm-meta, #5d6983);
+	--pr-rule: var(--bm-border, #dce3f1);
+	--pr-serif: var(--bm-serif, "Bell MT", "EB Garamond", Georgia, serif);
+	--pr-sans: var(--bm-sans, Montserrat, Arial, sans-serif);
+}
 
 html { margin-top: 0 !important; }
 html, body {
 	background: #fff !important;
-	color: #111 !important;
-	font-size: 10.5pt;
+	color: var(--pr-ink) !important;
+	font-size: 11.5pt;
 	-webkit-print-color-adjust: exact;
 	print-color-adjust: exact;
 }
@@ -110,91 +154,114 @@ body * { box-shadow: none !important; text-shadow: none !important; }
 .bismika-main, .bismika-article, .bismika-reading { margin: 0 !important; padding: 0 !important; max-width: none !important; }
 .bismika-reading > .bismika-prose { max-width: none !important; }
 a { color: inherit !important; text-decoration: none !important; }
-
-/* ---------------------------------------------------------------
-   Running head (inc/print.php)
-   --------------------------------------------------------------- */
 .bismika-print-only { display: block !important; }
-.bismika-print-head {
-	display: flex !important;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: 6mm;
-	margin: 0 0 7mm;
-	padding-bottom: 2.2mm;
-	border-bottom: .6pt solid #111;
-	font: 400 7.5pt/1.3 var(--bm-sans);
-	letter-spacing: .04em;
-	color: #444;
-}
-.bismika-print-head__site strong { margin-right: .6em; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #111; }
-.bismika-print-head__site { font-style: normal; }
-.bismika-print-head__url { white-space: nowrap; }
 
 /* ---------------------------------------------------------------
-   Title block
+   Title page
    --------------------------------------------------------------- */
-.bismika-article__head { margin: 0 0 6mm !important; padding: 0 !important; border: 0 !important; background: none !important; }
+.bismika-article__head {
+	display: block !important;
+	margin: 0 !important;
+	padding: 38mm 6mm 0 !important;
+	border: 0 !important;
+	background: none !important;
+	text-align: center !important;
+	break-after: page;
+	page-break-after: always;
+}
 .bismika-article__head .wp-block-post-terms,
 .bismika-article__head .bismika-pill-dark {
 	display: block !important;
-	margin: 0 0 3mm !important;
+	margin: 0 0 9mm !important;
 	padding: 0 !important;
 	background: none !important;
-	color: #8a6d2b !important;
-	font: 700 7.5pt/1 var(--bm-sans) !important;
-	letter-spacing: .2em !important;
-	text-transform: uppercase;
-}
-.bismika-article__head .wp-block-post-terms a { color: inherit !important; }
-.bismika-article__title {
-	margin: 0 0 3mm !important;
-	font-family: var(--bm-serif) !important;
-	font-size: 23pt !important;
-	line-height: 1.1 !important;
-	font-weight: 700 !important;
-	color: #111 !important;
-	text-wrap: balance;
-}
-.bismika-title__sub { display: block; margin-top: 1.5mm; font-size: .62em; font-weight: 400; font-style: italic; }
-.bismika-title__colon { display: none; }
-.bismika-article__dek, .bismika-article__dek p {
-	margin: 0 0 4mm !important;
-	font: italic 11.5pt/1.4 var(--bm-serif) !important;
-	color: #333 !important;
-	max-width: 150mm;
-}
-.bismika-metabar {
-	display: flex !important;
-	flex-wrap: wrap;
-	gap: 0 !important;
-	margin: 0 !important;
-	padding: 2mm 0 !important;
 	border: 0 !important;
-	border-top: .6pt solid #111 !important;
-	border-bottom: .3pt solid #999 !important;
-	background: none !important;
+	color: var(--pr-accent) !important;
+	font: 700 9pt/1.3 var(--pr-serif) !important;
+	letter-spacing: .25em !important;
+	text-transform: uppercase;
+	text-align: center !important;
 }
-.bismika-metabar__cell { padding: 0 4mm 0 0 !important; margin: 0 4mm 0 0 !important; border: 0 !important; border-right: .3pt solid #bbb !important; }
-.bismika-metabar__cell:last-child { border-right: 0 !important; }
-.bismika-metabar__label { display: inline !important; margin-right: 1.5mm; font: 700 6.5pt/1 var(--bm-sans) !important; letter-spacing: .14em; text-transform: uppercase; color: #777 !important; }
-.bismika-metabar__value, .bismika-metabar__value a { display: inline !important; font: 400 8.5pt/1.3 var(--bm-sans) !important; color: #111 !important; }
+.bismika-article__head .wp-block-post-terms a,
+.bismika-article__head .wp-block-post-terms * { color: inherit !important; font: inherit !important; letter-spacing: inherit !important; }
 
-.bismika-article__image { margin: 0 0 6mm !important; max-height: 85mm; overflow: hidden; border-radius: 0 !important; }
-.bismika-article__image img { width: 100%; max-height: 85mm; object-fit: cover; border-radius: 0 !important; }
+.bismika-article__title {
+	margin: 0 auto !important;
+	max-width: 140mm;
+	font: 700 24pt/1.15 var(--pr-serif) !important;
+	color: var(--pr-head) !important;
+	text-align: center !important;
+	text-wrap: balance;
+	padding: 0 !important;
+	border: 0 !important;
+}
+.bismika-title__sub {
+	display: block;
+	margin-top: 4mm;
+	font-size: .64em;
+	font-weight: 400;
+	font-style: italic;
+	line-height: 1.3;
+	color: var(--pr-ink) !important;
+}
+.bismika-title__colon { display: none; }
+/* The short accent rule under the title. */
+.bismika-article__title::after {
+	content: "";
+	display: block;
+	width: 32mm;
+	margin: 9mm auto 0;
+	border-top: 1pt solid var(--pr-accent);
+}
+.bismika-article__dek, .bismika-article__dek p {
+	margin: 8mm auto 0 !important;
+	max-width: 125mm;
+	font: italic 11.5pt/1.45 var(--pr-serif) !important;
+	color: var(--pr-ink) !important;
+	text-align: center !important;
+}
+/* An abstract says it at length: the standfirst is left off the title page. */
+body:has(.bismika-abstract) .bismika-article__dek { display: none !important; }
+.bismika-print-front { margin: 10mm 0 0 !important; text-align: center; }
+.bismika-print-front p { margin: 0 0 1.8mm !important; text-indent: 0 !important; text-align: center !important; }
+.bismika-print-front__author { font: 13pt/1.3 var(--pr-serif) !important; color: var(--pr-ink) !important; }
+.bismika-print-front__site { font: 10.5pt/1.3 var(--pr-serif) !important; color: var(--pr-mute) !important; }
+.bismika-print-front__control { margin-top: 6mm !important; font: 9pt/1.3 var(--pr-serif) !important; letter-spacing: .02em; color: var(--pr-mute) !important; }
 
 /* ---------------------------------------------------------------
-   The text: two justified columns
+   Abstract and keywords
+   --------------------------------------------------------------- */
+.bismika-prose .bismika-abstract {
+	margin: 0 0 9mm !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+	color: var(--pr-ink) !important;
+}
+.bismika-prose .bismika-abstract::before {
+	content: "";
+	display: block;
+	width: 22mm;
+	margin: 0 0 3mm;
+	border-top: 1pt solid var(--pr-accent);
+}
+.bismika-prose .bismika-abstract__title::before,
+.bismika-prose .bismika-abstract__title::after { display: none !important; content: none !important; }
+.bismika-prose .bismika-abstract__content,
+.bismika-prose .bismika-abstract__content p { font-family: var(--pr-serif) !important; color: var(--pr-ink) !important; font-size: 11pt !important; line-height: 1.45 !important; text-indent: 0 !important; text-align: justify; }
+.bismika-print-keywords { margin: 3mm 0 0 !important; padding: 0 0 4mm !important; border-bottom: .3pt solid var(--pr-rule); text-indent: 0 !important; text-align: left !important; font: 11pt/1.4 var(--pr-serif) !important; color: var(--pr-ink) !important; }
+.bismika-print-keywords__label { margin-right: 2mm; font: 700 9.5pt/1 var(--pr-serif); letter-spacing: .15em; text-transform: uppercase; color: var(--pr-accent); }
+
+/* ---------------------------------------------------------------
+   The text: one justified column
    --------------------------------------------------------------- */
 .bismika-prose {
-	column-count: 2;
-	column-gap: 7mm;
-	column-rule: .3pt solid #c9c9c9;
-	column-fill: balance;
-	font-family: var(--bm-serif) !important;
-	font-size: 10.5pt !important;
+	column-count: 1 !important;
+	font-family: var(--pr-serif) !important;
+	font-size: 11.5pt !important;
 	line-height: 1.42 !important;
-	color: #111 !important;
+	color: var(--pr-ink) !important;
 	text-align: justify;
 	hyphens: auto;
 	-webkit-hyphens: auto;
@@ -202,35 +269,42 @@ a { color: inherit !important; text-decoration: none !important; }
 	widows: 3;
 }
 .bismika-prose > * { margin-top: 0 !important; }
-.bismika-prose p { margin: 0 0 .55em !important; text-indent: 0; }
-.bismika-prose p + p { text-indent: 1.2em; }
+.bismika-prose p { margin: 0 0 1.5mm !important; text-indent: 0; color: var(--pr-ink) !important; }
+.bismika-prose p + p { text-indent: 6mm; }
 .bismika-prose :is(h2, h3, h4) + p,
 .bismika-prose blockquote + p,
-.bismika-prose figure + p { text-indent: 0; }
+.bismika-prose figure + p,
+.bismika-prose ul + p,
+.bismika-prose ol + p { text-indent: 0; }
 .bismika-prose h2,
 .bismika-prose h3,
 .bismika-prose h4 {
-	margin: 1.1em 0 .45em !important;
-	font-family: var(--bm-serif) !important;
-	color: #111 !important;
+	font-family: var(--pr-serif) !important;
+	color: var(--pr-head) !important;
 	text-align: left;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	font-variant-caps: normal !important;
 	hyphens: manual;
 	break-after: avoid;
 	page-break-after: avoid;
 }
-.bismika-prose h2 { font-size: 12.5pt !important; font-weight: 700; }
-.bismika-prose h3 { font-size: 11pt !important; font-weight: 700; font-style: italic; }
-.bismika-prose h4 { font-size: 10pt !important; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.bismika-prose h2 {
+	margin: 9mm 0 3mm !important;
+	padding: 0 0 1.6mm !important;
+	border-bottom: .45pt solid var(--pr-rule) !important;
+	font-size: 15pt !important;
+	line-height: 1.25 !important;
+	font-weight: 700;
+}
+.bismika-prose h3 { margin: 6mm 0 2mm !important; font-size: 13pt !important; line-height: 1.3 !important; font-weight: 700; font-style: normal; }
+.bismika-prose h4 { margin: 4.5mm 0 1.5mm !important; font-size: 12pt !important; font-weight: 700; font-style: italic; color: var(--pr-accent) !important; }
 .bismika-prose h2::before, .bismika-prose h2::after, .bismika-prose h3::before { display: none !important; }
+.bismika-print-num { display: inline !important; margin-right: .55em; color: var(--pr-accent); }
 
 .bismika-prose .bismika-dropcap__letter,
-.bismika-prose p.bismika-dropcap::first-letter { color: #111 !important; }
-/*
- * 3.0.43: on paper the large first letter is a plain initial, two lines
- * deep, in the text's colour. The star or diamond frame is left out: in
- * two columns its floated box was carried into the next column or over
- * the heading above, with the letter falling out of it.
- */
+.bismika-prose p.bismika-dropcap:not(.has-letter)::first-letter { color: var(--pr-head) !important; }
+/* The large first letter is a plain initial, two lines deep, in navy; its frame is left out. */
 .bismika-prose .bismika-dropcap__letter {
 	display: block !important;
 	float: left !important;
@@ -244,155 +318,143 @@ a { color: inherit !important; text-decoration: none !important; }
 .bismika-prose .bismika-dropcap__letter::before,
 .bismika-prose .bismika-dropcap__letter::after { display: none !important; content: none !important; }
 .bismika-prose p.bismika-dropcap:not(.has-letter)::first-letter { float: left; margin: .06em .1em 0 0; font-size: 2.9em; line-height: .82; }
+.bismika-prose p.bismika-dropcap { text-indent: 0 !important; }
 
-.bismika-prose ul, .bismika-prose ol { margin: 0 0 .6em !important; padding-left: 1.2em !important; text-align: left; }
-.bismika-prose li { margin: 0 0 .2em !important; }
+.bismika-prose ul, .bismika-prose ol { margin: 0 0 2mm !important; padding-left: 7mm !important; text-align: left; }
+.bismika-prose li { margin: 0 0 1mm !important; }
 
+/* Quotations stand indented on both sides, as the monograph's translation block. */
 .bismika-prose blockquote,
 .bismika-prose .wp-block-quote,
 .bismika-prose .wp-block-pullquote,
 .bismika-prose .bismika-polemical,
 .bismika-prose .bismika-quran-verse {
-	margin: .5em 0 .8em !important;
-	padding: 0 0 0 3.5mm !important;
+	margin: 2.5mm 8.5mm 3.5mm !important;
+	padding: 0 !important;
 	border: 0 !important;
-	border-left: 1.2pt solid #8a6d2b !important;
 	border-radius: 0 !important;
 	background: none !important;
-	color: #222 !important;
-	font-size: 9.5pt !important;
-	line-height: 1.4 !important;
-	text-align: left;
+	color: var(--pr-ink) !important;
+	font-size: 10.5pt !important;
+	line-height: 1.38 !important;
+	text-align: justify;
 	break-inside: avoid;
 }
 .bismika-prose blockquote p { text-indent: 0 !important; color: inherit !important; }
-.bismika-prose blockquote cite, .bismika-prose .wp-block-quote cite { display: block; margin-top: 1mm; font: 400 7.5pt/1.3 var(--bm-sans); letter-spacing: .08em; text-transform: uppercase; color: #666 !important; }
-.bismika-prose [dir="rtl"], .bismika-prose .bismika-quran-verse__text { text-align: right; }
+.bismika-prose blockquote cite, .bismika-prose .wp-block-quote cite { display: block; margin-top: 1mm; font: italic 9.5pt/1.3 var(--pr-serif); letter-spacing: 0; text-transform: none; color: var(--pr-mute) !important; text-align: right; }
+.bismika-prose [dir="rtl"], .bismika-prose .bismika-quran-verse__text { text-align: right; font-size: 13pt; line-height: 1.6; }
 
 .bismika-prose img { max-width: 100% !important; height: auto !important; border-radius: 0 !important; }
-.bismika-prose figure, .bismika-prose .wp-caption { margin: .6em auto .9em !important; break-inside: avoid; page-break-inside: avoid; }
+.bismika-prose figure, .bismika-prose .wp-caption { margin: 4mm auto 5mm !important; max-width: 130mm; break-inside: avoid; page-break-inside: avoid; }
+.bismika-prose figure img { max-height: 95mm; width: auto !important; margin: 0 auto; display: block; }
 .bismika-prose figcaption,
-.bismika-prose .wp-caption-text { font-size: 8.5pt !important; line-height: 1.35 !important; color: #222 !important; text-align: left !important; border-top-color: #999 !important; }
+.bismika-prose .wp-caption-text { margin-top: 1.5mm !important; font: italic 9.5pt/1.35 var(--pr-serif) !important; color: var(--pr-ink) !important; text-align: left !important; border-top: 0 !important; }
 .bismika-prose figcaption::before,
-.bismika-prose .wp-caption-text::before { color: #8a6d2b !important; }
-.bismika-prose .bismika-fig__credit { font-size: 6.5pt !important; color: #666 !important; }
+.bismika-prose .wp-caption-text::before { color: var(--pr-accent) !important; font-style: normal; font-weight: 700; }
+.bismika-prose .bismika-fig__credit { font: 8pt/1.3 var(--pr-serif) !important; font-style: normal !important; color: var(--pr-mute) !important; }
 
-.bismika-prose table { width: 100%; border-collapse: collapse; font-size: 8.5pt; break-inside: avoid; text-align: left; }
-.bismika-prose th, .bismika-prose td { padding: 1mm 1.5mm !important; border: 0 !important; border-bottom: .3pt solid #aaa !important; background: none !important; }
-.bismika-prose th { border-bottom: .8pt solid #111 !important; }
+.bismika-prose table { width: 100%; border-collapse: collapse; font-size: 10pt; break-inside: avoid; text-align: left; }
+.bismika-prose th, .bismika-prose td { padding: 1.2mm 1.8mm !important; border: 0 !important; border-bottom: .3pt solid var(--pr-rule) !important; background: none !important; color: var(--pr-ink) !important; }
+.bismika-prose th { border-bottom: .8pt solid var(--pr-accent) !important; color: var(--pr-accent) !important; font-weight: 700; }
 
-/* Spans the columns: the abstract, the source note, the closing material.
-   3.0.46: the notes section and the print-only wrapper span too. Only an
-   element whose parent is the column box can span; the list inside the notes
-   and the Cite block inside its wrapper could not, so the column rule ran
-   through them. */
+.bismika-prose .bismika-note-card { margin: 4mm 0 !important; padding: 2.5mm 0 !important; border: 0 !important; border-top: .3pt solid var(--pr-rule) !important; border-bottom: .3pt solid var(--pr-rule) !important; border-radius: 0 !important; background: none !important; break-inside: avoid; }
+.bismika-prose .bismika-note-card__label { color: var(--pr-accent) !important; font: 700 9pt/1.2 var(--pr-serif) !important; letter-spacing: .12em; text-transform: uppercase; }
+.bismika-prose .bismika-note-card__text { font-size: 10pt !important; line-height: 1.4 !important; color: var(--pr-ink) !important; text-align: left; }
+
+/* ---------------------------------------------------------------
+   Back matter: notes, links, citation, about the author
+   --------------------------------------------------------------- */
 .bismika-prose .bismika-notes,
-.bismika-prose > .bismika-print-only,
-.bismika-prose .bismika-abstract,
-.bismika-prose .bismika-note-card--source,
-.bismika-prose .wp-block-footnotes,
-.bismika-prose .footnotes,
+.bismika-prose > .wp-block-footnotes,
+.bismika-prose > .footnotes,
 .bismika-print-links,
-.bismika-print-cite { column-span: all; }
-.bismika-prose .bismika-abstract {
-	margin: 0 0 5mm !important;
-	padding: 3mm 0 !important;
-	border: 0 !important;
-	border-top: .6pt solid #111 !important;
-	border-bottom: .3pt solid #999 !important;
-	border-radius: 0 !important;
-	background: none !important;
-	color: #111 !important;
-}
-.bismika-prose .bismika-abstract__title { font: 700 7.5pt/1 var(--bm-sans) !important; letter-spacing: .2em; text-transform: uppercase; color: #8a6d2b !important; }
-.bismika-prose .bismika-abstract__content p { font-size: 9.5pt !important; line-height: 1.45 !important; text-indent: 0 !important; }
-
-.bismika-prose .bismika-note-card { margin: 4mm 0 !important; padding: 2.5mm 0 !important; border: 0 !important; border-top: .3pt solid #999 !important; border-radius: 0 !important; background: none !important; break-inside: avoid; }
-.bismika-prose .bismika-note-card__label { color: #8a6d2b !important; font-size: 6.5pt !important; }
-.bismika-prose .bismika-note-card__text { font-size: 8.5pt !important; line-height: 1.4 !important; color: #222 !important; text-align: left; }
-
-/* Notes, links and citation: small type in two columns of their own. */
-.bismika-prose .bismika-notes {
-	margin: 6mm 0 0 !important;
-	padding: 3mm 0 0 !important;
-	border-top: .6pt solid #111 !important;
-	break-before: auto;
-}
+.bismika-print-cite { margin: 10mm 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
 .bismika-prose .bismika-notes::before { display: none !important; }
 .bismika-prose .bismika-notes .footnotes { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
-.bismika-prose .wp-block-footnotes,
-.bismika-prose .footnotes {
-	margin: 6mm 0 0 !important;
-	padding: 3mm 0 0 !important;
-	border: 0 !important;
-	border-top: .6pt solid #111 !important;
-	background: none !important;
-	columns: 2;
-	column-gap: 7mm;
-	font-size: 7.8pt !important;
-	line-height: 1.38 !important;
-	text-align: left;
-}
-.bismika-prose .wp-block-footnotes li,
-.bismika-prose .footnotes li { margin: 0 0 1.2mm !important; padding: 0 !important; border: 0 !important; background: none !important; break-inside: avoid; }
-.bismika-prose .wp-block-footnotes li a[href^="#"],
-.bismika-prose .footnotes a[href^="#"] { display: none; }
-.bismika-prose sup.fn a, .bismika-prose sup a { padding: 0 !important; background: none !important; color: #111 !important; font-size: 6.5pt; }
-.bismika-prose a[href^="http"]::after { content: none !important; }
 
-.bismika-print-ref { display: inline !important; margin-left: .1em; font: 6pt/0 var(--bm-sans); color: #8a6d2b; vertical-align: super; }
-.bismika-print-links { margin: 5mm 0 0; padding-top: 2.5mm; border-top: .3pt solid #999; text-align: left; }
-.bismika-print-links__label,
-.bismika-print-cite__label { margin: 0 0 1.5mm !important; font: 700 6.8pt/1 var(--bm-sans) !important; letter-spacing: .18em; text-transform: uppercase; color: #8a6d2b; text-indent: 0 !important; }
-.bismika-print-links ol { columns: 2; column-gap: 7mm; margin: 0 !important; padding-left: 5mm !important; font: 7pt/1.35 var(--bm-sans); color: #333; word-break: break-all; }
-.bismika-print-links li { margin: 0 0 .8mm !important; break-inside: avoid; }
-.bismika-print-cite { margin: 5mm 0 0; padding: 2.5mm 0 0; border-top: .6pt solid #111; break-inside: avoid; text-align: left; }
-.bismika-print-cite p:not(.bismika-print-cite__label) { margin: 0 !important; font: 400 8.5pt/1.4 var(--bm-serif); text-indent: 0 !important; color: #111; word-break: break-word; }
-
-/* The closing mark stays, small, as a journal's end sign. */
-.bismika-prose .bismika-mark svg { width: 9pt !important; height: 9pt !important; color: #8a6d2b !important; }
-
-/* The notes' heading and numbers in the journal palette; closing text set ragged. */
+/* Each back-matter section opens with a short accent rule and its label, in small capitals as on screen. */
+.bismika-prose .bismika-notes__title,
 .bismika-prose .wp-block-footnotes::before,
-.bismika-prose .bismika-notes__title {
-	content: "Notes";
+.bismika-print-links .bismika-print-links__label,
+.bismika-print-cite .bismika-print-cite__label,
+.bismika-prose .bismika-abstract .bismika-abstract__title {
 	display: block !important;
-	column-span: all;
-	margin: 0 0 2.5mm !important;
+	margin: 0 0 3.5mm !important;
 	padding: 0 !important;
 	border: 0 !important;
 	background: none !important;
-	font: 700 6.8pt/1 var(--bm-sans) !important;
-	letter-spacing: .18em !important;
-	text-transform: uppercase;
-	color: #8a6d2b !important;
+	font: 700 15pt/1.2 var(--pr-serif) !important;
+	letter-spacing: .06em !important;
+	text-transform: none !important;
+	font-variant-caps: all-small-caps !important;
+	text-indent: 0 !important;
+	text-align: left !important;
+	color: var(--pr-accent) !important;
 }
-.bismika-prose .bismika-notes__title::before { display: none !important; }
+.bismika-prose .bismika-notes__title::before,
+.bismika-print-links__label::before,
+.bismika-print-cite__label::before {
+	content: "" !important;
+	display: block !important;
+	width: 22mm;
+	margin: 0 0 3mm;
+	border-top: 1pt solid var(--pr-accent);
+}
+.bismika-prose .wp-block-footnotes::before { content: "Notes"; }
+.bismika-prose .bismika-notes__title::after { display: none !important; content: none !important; }
+
+.bismika-prose .wp-block-footnotes,
+.bismika-prose .footnotes,
+.bismika-prose .bismika-notes__list {
+	columns: 1 !important;
+	margin: 0 !important;
+	padding: 0 0 0 6mm !important;
+	font-size: 10pt !important;
+	line-height: 1.38 !important;
+	color: var(--pr-ink) !important;
+	text-align: left;
+}
+.bismika-prose .wp-block-footnotes li,
+.bismika-prose .footnotes li,
+.bismika-prose .bismika-notes__list li { margin: 0 0 1.4mm !important; padding: 0 0 0 1mm !important; border: 0 !important; background: none !important; break-inside: avoid; color: var(--pr-ink) !important; }
 .bismika-prose .wp-block-footnotes > li::marker,
 .bismika-prose ol.footnotes > li::marker,
-.bismika-prose .bismika-notes__list li::marker { color: #8a6d2b !important; font: 700 7pt var(--bm-sans) !important; }
+.bismika-prose .bismika-notes__list li::marker { color: var(--pr-accent) !important; font: 700 10pt var(--pr-serif) !important; }
+.bismika-prose .wp-block-footnotes li a[href^="#"],
+.bismika-prose .footnotes a[href^="#"],
+.bismika-prose .bismika-fn-back-wrap { display: none !important; }
+.bismika-prose sup.fn a, .bismika-prose sup a { display: inline !important; text-indent: 0 !important; padding: 0 !important; margin: 0 !important; min-width: 0 !important; border-radius: 0 !important; background: none !important; color: var(--pr-accent) !important; font: 700 7.5pt/0 var(--pr-serif) !important; vertical-align: super; }
+.bismika-prose a[href^="http"]::after { content: none !important; }
+
+.bismika-print-ref { display: inline !important; margin-left: .1em; font: 7pt/0 var(--pr-serif); color: var(--pr-mute); vertical-align: super; }
+.bismika-print-links ol { margin: 0 !important; padding-left: 7mm !important; font: 9pt/1.35 var(--pr-serif); color: var(--pr-ink); word-break: break-all; }
+.bismika-print-links li { margin: 0 0 .8mm !important; break-inside: avoid; }
+.bismika-print-cite { break-inside: avoid; text-align: left; }
+.bismika-print-cite p:not(.bismika-print-cite__label) { margin: 0 !important; font: 11pt/1.45 var(--pr-serif); text-indent: 0 !important; color: var(--pr-ink); word-break: break-word; }
+.bismika-print-cite + .bismika-print-cite,
+.bismika-print-links + .bismika-print-cite { margin-top: 8mm !important; }
+
+/* The closing mark stays, small, as a journal's end sign. */
+.bismika-prose .bismika-mark svg { width: 9pt !important; height: 9pt !important; color: var(--pr-accent) !important; }
+
 .bismika-prose .wp-block-footnotes li,
 .bismika-prose .footnotes li,
 .bismika-print-cite p,
 .bismika-print-links li { text-align: left !important; text-indent: 0 !important; hyphens: manual; }
-.bismika-metabar__cell:has(.bismika-share),
-.bismika-metabar__cell:empty { display: none !important; }
-
-/* The caption under the article's own picture. */
-.bismika-article__caption { margin: -4mm 0 6mm !important; font: italic 8.5pt/1.35 var(--bm-serif) !important; color: #333 !important; }
-.bismika-article__caption .bismika-fig__credit { font: 600 6.5pt/1.4 var(--bm-sans) !important; letter-spacing: .1em; text-transform: uppercase; color: #666 !important; font-style: normal !important; }
 
 /* From Hartija (Vladimir Carrer, MIT) and web2print (Jonathan Lurie, MIT),
    adapted (3.0.15): abbreviations print with their meaning; a long table
    repeats its header on each page and never splits a row; code is set in a
-   typewriter face and wraps; on double-sided printing the inner margin is
-   the wider one, for binding. */
+   typewriter face and wraps. */
 .bismika-prose abbr[title]::after { content: " (" attr(title) ")"; font-size: .9em; }
 .bismika-prose thead { display: table-header-group; }
 .bismika-prose tfoot { display: table-footer-group; font-style: italic; }
 .bismika-prose tr, .bismika-prose img { break-inside: avoid; page-break-inside: avoid; }
-.bismika-prose code, .bismika-prose pre, .bismika-prose kbd { font: 8.5pt/1.4 "Courier New", Courier, monospace; }
-.bismika-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 2mm 0; border-top: .3pt solid #999; border-bottom: .3pt solid #999; background: none !important; }
-@page :left { margin-left: 16mm; margin-right: 20mm; }
-@page :right { margin-left: 20mm; margin-right: 16mm; }
-.bismika-metabar__cell:has(+ .bismika-metabar__cell .bismika-share) { border-right: 0 !important; margin-right: 0 !important; }
+.bismika-prose code, .bismika-prose pre, .bismika-prose kbd { font: 9.5pt/1.4 "Courier New", Courier, monospace; }
+.bismika-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 2mm 0; border-top: .3pt solid var(--pr-rule); border-bottom: .3pt solid var(--pr-rule); background: none !important; }
+
+/* Verdict lines: the label in small caps, the finding in the serif, a hairline at the left; no fill. */
+.bismika-prose p.bm-verdict { display: block !important; margin: 3mm 0 4mm !important; padding: 0 0 0 4mm !important; border: 0 !important; border-left: 1pt solid var(--pr-accent) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-indent: 0 !important; text-align: left !important; break-inside: avoid; }
+.bismika-prose p.bm-verdict .bm-verdict__label { display: inline !important; margin: 0 2mm 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; color: var(--pr-accent) !important; font: 700 9pt var(--pr-serif) !important; font-variant: all-small-caps !important; letter-spacing: .08em !important; }
+.bismika-prose p.bm-verdict .bm-verdict__value { display: inline !important; padding: 0 !important; background: none !important; border: 0 !important; color: var(--pr-head) !important; font: 700 11pt var(--pr-serif) !important; }
+.bismika-prose p.bm-verdict::before, .bismika-prose p.bm-verdict::after, .bismika-prose p.bm-verdict span::before { content: none !important; }

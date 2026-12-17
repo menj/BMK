@@ -5,10 +5,70 @@
  * as a journal lists its references, instead of printing every address in
  * the middle of a sentence; and loads every picture, so none prints blank.
  * Runs once; the list is shown only in print (assets/css/print.css).
+ *
+ * 3.0.336: on load it also sets out the page for the house journal format:
+ * the writer, the site and the dates go under the title, the keywords under
+ * the abstract, and the sections take numbers (1., 1.1) unless the writer
+ * numbered them already. All of it shows in print only.
  */
 ( function () {
 	'use strict';
 	var done = false;
+
+	function layout() {
+		var prose = document.querySelector( '.bismika-prose' );
+		if ( ! prose ) {
+			return;
+		}
+		var front = prose.querySelector( '.bismika-print-front' );
+		var head = document.querySelector( '.bismika-article__head' );
+		if ( front && head ) {
+			var after = head.querySelector( '.bismika-article__dek' ) || head.querySelector( '.bismika-article__title' );
+			if ( after && after.parentNode ) {
+				after.parentNode.insertBefore( front, after.nextSibling );
+			}
+		}
+		var keys = prose.querySelector( '.bismika-print-keywords' );
+		var abs = prose.querySelector( '.bismika-abstract' );
+		if ( keys && abs ) {
+			abs.appendChild( keys );
+		}
+		var skip = '.bismika-further, .no-toc, #frequently-asked-questions, .bismika-notes__title';
+		var heads = Array.prototype.filter.call( prose.querySelectorAll( ':scope > h2, :scope > h3' ), function ( h ) {
+			return ! h.matches( skip ) && ! ( h.nextElementSibling && h.nextElementSibling.matches( '.wp-block-rank-math-faq-block, .rank-math-block' ) );
+		} );
+		var numbered = heads.some( function ( h ) {
+			return /^\s*(?:[IVXLCDM]+|\d+)[.:)]\s/.test( h.textContent );
+		} );
+		if ( numbered ) {
+			return;
+		}
+		var n = 0;
+		var m = 0;
+		heads.forEach( function ( h ) {
+			var label;
+			if ( 'H2' === h.tagName ) {
+				n++;
+				m = 0;
+				label = n + '.';
+			} else if ( n ) {
+				m++;
+				label = n + '.' + m;
+			}
+			if ( label ) {
+				var s = document.createElement( 'span' );
+				s.className = 'bismika-print-only bismika-print-num';
+				s.setAttribute( 'aria-hidden', 'true' );
+				s.textContent = label;
+				h.insertBefore( s, h.firstChild );
+			}
+		} );
+	}
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', layout );
+	} else {
+		layout();
+	}
 
 	function prepare() {
 		document.querySelectorAll( 'img[loading="lazy"]' ).forEach( function ( img ) {
@@ -26,12 +86,14 @@
 		var seen = {};
 		var list = [];
 		prose.querySelectorAll( 'a[href^="http"]' ).forEach( function ( a ) {
-			if ( a.closest( '.wp-block-footnotes, .footnotes, .bismika-print-cite, sup, .bismika-fig__credit, .bismika-note-card' ) ) {
+			if ( a.closest( '.wp-block-footnotes, .footnotes, .bismika-notes, .bismika-print-cite, sup, figure, figcaption, .wp-caption, .bismika-fig__credit, .bismika-note-card, .wp-block-rank-math-faq-block, .rank-math-block, .bm-faq' ) ) {
 				return;
 			}
 			var host = a.hostname.replace( /^www\./, '' );
 			var text = a.textContent.trim();
-			if ( host === here || ! text || /^https?:\/\//.test( text ) ) {
+			// Bible references print as their chapter and verse alone: the site
+			// they link to is never named in visible text (owner's rule).
+			if ( host === here || host === 'thebible.exposed' || ! text || /^https?:\/\//.test( text ) ) {
 				return;
 			}
 			var href = a.href;

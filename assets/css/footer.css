@@ -101,8 +101,9 @@
 	justify-content: space-between;
 	gap: 12px 24px;
 	position: relative;
-	padding: 12px max(clamp(16px, 2.8vw, 40px), calc((100% - 1280px) / 2));
-	background: var(--bm-navy);
+	padding: 18px max(clamp(16px, 2.8vw, 40px), calc((100% - 1280px) / 2)) 16px;
+	/* 3.0.336: a darker base bar, from the navy of the colour scheme. */
+	background: color-mix(in srgb, var(--bm-navy) 72%, #000);
 }
 /* The blue band ends in the same scalloped fringe as the menu band
    (3.0.30), instead of a straight edge on the navy bar. */

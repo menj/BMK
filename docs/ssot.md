@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.335. This file records how the theme is built and the decisions
+Version 3.0.336. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -315,7 +315,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs once per `BISMIKA_SETUP_VERSION` (now "217"; `BISMIKA_SETUP_ADDED`
+Runs once per `BISMIKA_SETUP_VERSION` (now "218"; `BISMIKA_SETUP_ADDED`
 lists the steps a site at an older version runs alone), for a user with
 `manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
 inside the admin request: while a version is pending, `inc/site-setup/progress.php`
@@ -1386,6 +1386,7 @@ Site Setup at 3.0.2 (version 11):
 | `modern_years` | (code) | "CE" removed from modern years (2000 to 2099) in text and footnotes; ancient years keep it |
 | `schedule` | `inc/data/schedule.json` | articles redated once each; a past date stays published, a date ahead is Scheduled |
 | `slugs` | `inc/data/slugs.json` | addresses kept short and keyword-led (3.0.104 undid the long 3.0.76 ones); old ones kept as `_wp_old_slug` for the Rank Math 301s; internal links updated |
+| `merges` | `inc/data/merges.json` | an article merged into another (3.0.336): the merged post to the Trash, its address an old slug of the main article (Rank Math 301 via `redirects`), links to it pointed at the main article; journaled |
 | `own_addresses` | `inc/data/articles/` (two seeds) | Wood Chopped Down at /wood-chopped-down/ and Missionary Belligerence at /missionary-belligerence/, both published; found by title, restored from the Trash, neither keeping the other's address as an old slug (3.0.299) |
 | `keyword_density` | `inc/data/keyword-density.json` | Rank Math focus keywords set on the listed articles, and their text raised to a keyword share of 1–3% by the listed replacements, outside quotations, stopping at 1% and passing over any that would exceed 3%; guest articles get keywords only (3.0.301) |
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
@@ -1515,12 +1516,24 @@ also drops tags named or slugged in `bismika_trending_hide`;
 assets/js/trending.js hides tags that would wrap past the first row on wide
 screens; phones scroll the row sideways.
 
-**Print** (`inc/print.php`, `assets/js/print.js`, print.css): running head,
-title block, two justified columns (`bismika_print_columns`, Articles,
-Print: 2 or 1), numbered figures, notes in small type, the outside links
-numbered and listed at the end, "Cite this article"; page numbers and the
-site name in the page margins; mirrored margins on double-sided printing;
-abbreviations expanded, table headers repeated (rules adapted from Hartija
+**Print** (`inc/print.php`, `assets/js/print.js`, print.css; 3.0.336): the
+house journal format of the monograph rules, set in the site's own colours
+(accent, navy, ink, meta and border variables) and body serif, for every
+article. A title page (category eyebrow, title and subtitle, a short accent
+rule, the writer, the site and address, and a control line of publication,
+revision and citation style: `.bismika-print-front`); the Abstract with a
+lowercase Keywords line from Rank Math's focus keywords; sections numbered
+"1." and "1.1" by print.js unless a heading already carries a number; one
+justified column, A4, paragraphs indented; the title alone as running head
+(`@page @top-center`, written per article in `wp_head`) and the page number
+at the foot, neither on the title page; Notes, Links in this article (Bible
+references and the site's own links left out), Cite this article (MLA,
+`bismika_print_mla_writers()`) and About the Author for the owner's
+articles, each under a small-caps label with an accent rule. The FAQ, the
+picture at the head, further reading, the metabar and the share bar are
+left out; Verdict lines print as a ruled finding; honorific pictures print
+through `content: url()`, needing no background graphics. Abbreviations
+print with their meaning and table headers repeat (adapted from Hartija
 and web2print, MIT). The share bar's Print button (`[data-bismika-print]`,
 inc/article.php) calls `window.print()`; the browser's dialog saves a PDF.
 Server-side PDF (PhpChromeToPdf) was considered and refused: it needs
