@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.339]
+
+### Changed
+- Every 301 goes through Rank Math (owner's rule, 2026-12-17). The theme no longer serves its redirect list itself while Rank Math or its Redirections module is off: the redirects pause, and the dashboard notice says so (`inc/redirects.php`). WordPress's `wp_old_slug_redirect` and its guess at a missing address are always off, not only while Rank Math is on.
+- Feeds (`inc/feed-redirector.php`): the theme sends no 301. Feed addresses are redirected by Rank Math (rules `feed:home`, `feed:path`); a feed asked for by query string (`?feed=rss2`), and any feed while the module is off, answers 410 Gone.
+- Search: the search form opens `/search/term/` itself (new `assets/js/search-address.js`), so `?s=term` is no longer redirected; a plain `?s=term` link still shows its results. WordPress core's canonical redirects (the trailing slash, the host) are left to WordPress.
+
+---
+
 ## [3.0.338]
 
 ### Fixed
