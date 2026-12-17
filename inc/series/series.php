@@ -525,3 +525,39 @@ add_action( 'wp_enqueue_scripts', static function () {
 add_action( 'save_post_post', static function () {
 	update_option( 'bismika_series_rev', (string) time(), false );
 } );
+
+/*
+ * 3.0.335: an article WordPress publishes on its date (a scheduled post, by
+ * cron) can complete an index after Site Setup has run, as the last three
+ * Charlie Kirk replies did on 12 Dec. The missing index page is made then.
+ */
+add_action( 'transition_post_status', static function ( $new, $old, $post ) {
+	if ( 'publish' === $new && 'publish' !== $old && $post instanceof WP_Post && 'post' === $post->post_type && ! wp_next_scheduled( 'bismika_series_pages' ) ) {
+		wp_schedule_single_event( time() + 60, 'bismika_series_pages' );
+	}
+}, 10, 3 );
+
+/** Make the index pages that are complete and missing, under the hub. */
+function bismika_series_make_pages() {
+	$hub = get_page_by_path( 'responses' );
+	if ( ! $hub || 'publish' !== $hub->post_status ) {
+		return;
+	}
+	update_option( 'bismika_series_rev', (string) time(), false );
+	foreach ( bismika_series_defs() as $key => $def ) {
+		if ( get_page_by_path( 'responses/' . $key ) || count( bismika_series_posts( $key ) ) < ( $def['min'] ?? 3 ) ) {
+			continue;
+		}
+		wp_insert_post( wp_slash( array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_parent'  => $hub->ID,
+			'post_title'   => $def['title'],
+			'post_name'    => $key,
+			'post_excerpt' => $def['intro'],
+			'post_content' => "<!-- wp:shortcode -->\n[bismika_series key=\"" . $key . "\"]\n<!-- /wp:shortcode -->",
+			'post_author'  => (int) $hub->post_author,
+		) ) );
+	}
+}
+add_action( 'bismika_series_pages', 'bismika_series_make_pages' );

@@ -1,6 +1,6 @@
 # Bismika Allahuma UI and reading experience
 
-17 December 2026 · [Public site](https://bismikaallahuma.org/) · [Repository baseline](https://github.com/remotive-man/BMK/commit/c20087f2eaeb1c9d02563e5c2b404354dbe9d97a)
+17 December 2026 · [Public site](https://bismikaallahuma.org/) · [Repository baseline](https://github.com/remotive-man/BMK/commit/7572c9dca839343b843efa2b2a19577b6aedb734)
 
 ## What matters most
 
@@ -48,6 +48,6 @@ The review used public WordPress pages and local previews with the proposed CSS,
 
 Keyboard checks covered forward and reverse tab order in search, Escape and focus return. Other checks covered section links, language selection, scrolling to the last menu entry, saving individual cookie choices and retaining the article size after a reload. Targeted axe checks covered sample pages and open menus, search and consent states. PHP 8.4 lint and JavaScript syntax checks passed. The WordPress block parser read the front-page template and seven changed patterns rendered with test data.
 
-The site served assets marked **3.0.335**. GitHub main identified the theme as **3.0.333**. The original 11 stylesheets matched their live bundle entries after minification, and the three original scripts matched the live files. The server-side theme files still need comparison. This branch makes no database changes and leaves release numbers alone.
+The site and the updated GitHub base both identify the theme as **3.0.335**. The original 11 stylesheets matched their live bundle entries after minification, and the three original scripts matched the live files. This branch makes no database changes and leaves release numbers alone.
 
-Before deployment, reconcile the production theme with GitHub, check any Site Editor overrides and preview the updated patterns on WordPress staging. Test iOS Safari and Android Chrome with the keyboard open. Use a fresh asset version for the release, refresh the integrity manifest after integration and purge the page cache. Production remains unchanged. Reader testing is still pending.
+Before deployment, check any Site Editor overrides and preview the updated patterns on WordPress staging. Test iOS Safari and Android Chrome with the keyboard open. Use a fresh asset version for the release, refresh the integrity manifest after integration and purge the page cache. Production remains unchanged. Reader testing is still pending.

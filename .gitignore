@@ -1,0 +1,3 @@
+# Python bytecode from the .claude/tools scripts.
+__pycache__/
+*.pyc

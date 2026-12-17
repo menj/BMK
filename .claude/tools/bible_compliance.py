@@ -28,6 +28,8 @@ def strings(o):
         for v in o: yield from strings(v)
 
 def visible(s):
+    # Markup escaped inside block attributes (\u003ca href=\u0022...) is markup too (3.0.334).
+    s = s.replace('\\u003c', '<').replace('\\u003e', '>').replace('\\u0022', '"')
     s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
     return html.unescape(re.sub(r'<[^>]+>', ' ', s))
 
