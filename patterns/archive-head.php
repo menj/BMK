@@ -39,6 +39,14 @@ $total = (int) $wp_query->found_posts;
 <?php if ( is_search() ) : ?>
 <!-- wp:query-title {"type":"search","showSearchTerm":true,"className":"bismika-archive-head__title"} /-->
 <!-- wp:search {"label":"<?php esc_attr_e( 'Search the archive', 'bismika' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search by claim, verse, title or critic…', 'bismika' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'bismika' ); ?>","className":"bismika-search-pill"} /-->
+<?php
+if ( ! $total ) {
+	$browse = bismika_page_url( 'sitemap' );
+	if ( $browse ) {
+		echo bismika_p_button( __( 'View all articles', 'bismika' ), $browse, 'is-style-view-all' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+}
+?>
 <?php else : ?>
 <!-- wp:query-title {"type":"archive","showPrefix":false,"className":"bismika-archive-head__title"} /-->
 <!-- wp:term-description {"className":"bismika-archive-head__desc"} /-->

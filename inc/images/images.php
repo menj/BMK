@@ -705,14 +705,22 @@ function bismika_picture( $img ) {
 	if ( false !== stripos( $img, 'data-bismika-picture' ) || ! preg_match( '~\bsrc\s*=\s*\\\\?(["\'])(.*?)\\\\?\1~is', $img, $s ) ) {
 		return $img;
 	}
+	if ( preg_match( '/\.avif(?:[?#]|$)/i', $s[2] ) ) {
+		return $img;
+	}
 	$set = array();
 	if ( preg_match( '~\bsrcset\s*=\s*(["\'])(.*?)\1~is', $img, $ss ) ) {
-		foreach ( explode( ',', $ss[2] ) as $cand ) {
+		$candidates = explode( ',', $ss[2] );
+		foreach ( $candidates as $cand ) {
 			$parts = preg_split( '/\s+/', trim( $cand ), 2 );
-			$avif  = bismika_avif_for( $parts[0] );
+			$avif  = preg_match( '/\.avif(?:[?#]|$)/i', $parts[0] ) ? $parts[0] : bismika_avif_for( $parts[0] );
 			if ( $avif ) {
 				$set[] = $avif . ( isset( $parts[1] ) ? ' ' . $parts[1] : '' );
 			}
+		}
+		// A lone full-size AVIF would hide the smaller sizes in the img's srcset.
+		if ( count( $candidates ) > 1 && count( $set ) < 2 ) {
+			return $img;
 		}
 	}
 	if ( ! $set ) {
@@ -723,6 +731,8 @@ function bismika_picture( $img ) {
 		$set[] = $avif;
 	}
 	$sizes = preg_match( '~\bsizes\s*=\s*(["\'])(.*?)\1~is', $img, $sz ) ? ' sizes="' . esc_attr( $sz[2] ) . '"' : '';
+	// The final template pass filters the inner img alone. Keep the guard on it too.
+	$img = preg_replace( '~<img\b~i', '<img data-bismika-picture', $img, 1 );
 	return '<picture class="bismika-picture" data-bismika-picture><source type="image/avif" srcset="' . esc_attr( implode( ', ', $set ) ) . '"' . $sizes . '>' . $img . '</picture>';
 }
 
