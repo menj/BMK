@@ -173,11 +173,12 @@
 		if ( lastFocus && lastFocus.focus ) {
 			lastFocus.focus();
 		}
+		lastFocus = null;
 	}
 
 	function open( withPanel ) {
 		close();
-		lastFocus = document.activeElement;
+		lastFocus = withPanel ? document.activeElement : null;
 		root = el( 'section', 'bismika-consent' + ( withPanel ? ' is-open' : '' ) );
 		root.setAttribute( 'role', 'dialog' );
 		root.setAttribute( 'aria-labelledby', 'bismika-consent-title' );
@@ -237,6 +238,7 @@
 				panel.hidden = false;
 				root.classList.add( 'is-open' );
 				choose.textContent = ui.save;
+				panel.querySelector( 'input:not([disabled])' ).focus();
 				return;
 			}
 			var v = {};
@@ -251,7 +253,10 @@
 				close();
 			}
 		} );
-		( withPanel ? panel.querySelector( 'input:not([disabled])' ) : accept ).focus( { preventScroll: true } );
+		// A first visit should start at the top of the page, not on Accept.
+		if ( withPanel ) {
+			panel.querySelector( 'input:not([disabled])' ).focus();
+		}
 	}
 
 	document.addEventListener( 'click', function ( e ) {

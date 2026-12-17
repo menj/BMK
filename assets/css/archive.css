@@ -24,6 +24,7 @@
 .bismika-archive-head > * { margin: 0 !important; }
 .bismika-archive-head__title {
 	max-width: calc(100% - 140px);
+	overflow-wrap: anywhere;
 	font-size: clamp(36px, 5vw, 64px);
 	line-height: .95;
 	text-transform: uppercase;
@@ -196,3 +197,13 @@
 .bismika-topic-rows > *,
 .bismika-topic-row__list > li,
 .bismika-stats > * { margin: 0 !important; }
+
+/* Search ranks matches by relevance. Let the subject identify the first result. */
+.search .bismika-archive-grid > li:first-child .bismika-card__lead-kicker { display: none; }
+.search .bismika-archive-grid > li:first-child .bismika-card__pill { display: block; }
+.search .bismika-archive-head__title { line-height: 1.12; text-transform: none; font-size: clamp(28px, 3.3vw, 46px); }
+.search .bismika-crumbs { overflow-wrap: anywhere; }
+@media (max-width: 699px) {
+	.search .bismika-search-pill .wp-block-search__button { padding-inline: 14px; }
+	.search .bismika-search-pill .wp-block-search__input { padding-inline: 10px; }
+}

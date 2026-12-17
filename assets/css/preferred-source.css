@@ -57,7 +57,7 @@
 	font: 700 10.5px/1.2 var(--bm-sans);
 	letter-spacing: .14em;
 	text-transform: uppercase;
-	color: var(--bm-gold, #b8913a);
+	color: #7a5c14;
 }
 .bismika-gps__title { font: 700 19px/1.25 var(--bm-serif); color: var(--bm-navy); }
 .bismika-gps__desc { margin-top: 4px !important; font: 400 15px/1.45 var(--bm-serif); color: var(--bm-text); }

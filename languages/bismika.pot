@@ -2799,7 +2799,6 @@ msgstr ""
 
 #: patterns/archive-head.php:38
 #: patterns/notice.php:45
-#: patterns/search-overlay.php:36
 msgid "Search by claim, verse, title or critic…"
 msgstr ""
 
@@ -2941,6 +2940,7 @@ msgid "First response"
 msgstr ""
 
 #: patterns/guide-head.php:22
+#: patterns/home-links.php:11
 msgid "Start here"
 msgstr ""
 
@@ -3047,8 +3047,23 @@ msgctxt "Pattern description"
 msgid "The newest articles across every subject, skipping those already shown above."
 msgstr ""
 
+#: patterns/archive-head.php:46
 #: patterns/home-latest.php:17
+#: patterns/home-topics.php:23
 msgid "View all articles"
+msgstr ""
+
+#: patterns/home-links.php
+msgctxt "Pattern title"
+msgid "Home page links"
+msgstr ""
+
+#: patterns/home-links.php:17
+msgid "On this page"
+msgstr ""
+
+#: patterns/search-overlay.php:36
+msgid "Claim, verse or name"
 msgstr ""
 
 #: patterns/home-oped.php
@@ -3068,10 +3083,6 @@ msgstr ""
 
 #: patterns/home-oped.php:28
 msgid "Read the Article"
-msgstr ""
-
-#: patterns/home-oped.php:29
-msgid "More Opinions"
 msgstr ""
 
 #: patterns/home-oped.php:45
@@ -3198,10 +3209,6 @@ msgstr ""
 
 #: patterns/home-topics.php:16
 msgid "Eight"
-msgstr ""
-
-#: patterns/home-topics.php:24
-msgid "Browse subjects"
 msgstr ""
 
 #: patterns/home-topics.php:38

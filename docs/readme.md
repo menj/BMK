@@ -97,6 +97,7 @@ wp bismika start-here --apply --rebuild
 
 ## Documentation
 
+- [UI and reading experience review](ux-review-2026-12.md) (17 December 2026)
 - `changelog.md`: every release
 - `upgrading.md`: upgrade steps, what Site Setup changes, Undo
 - `ssot.md`: architecture, decisions, option keys, filters, ads rules,

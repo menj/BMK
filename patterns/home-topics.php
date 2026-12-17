@@ -18,9 +18,9 @@ $desc  = sprintf(
 );
 $browse = bismika_page_url( 'sitemap' );
 ?>
-<!-- wp:group {"tagName":"section","className":"bismika-section bismika-topics","layout":{"type":"default"}} -->
-<section class="wp-block-group bismika-section bismika-topics">
-<?php echo bismika_p_head( array( '05', __( 'The whole map', 'bismika' ) ), bismika_section_title( 'topics' ), $desc, $browse ? __( 'Browse subjects', 'bismika' ) : '', $browse ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<!-- wp:group {"tagName":"section","anchor":"bismika-topics","className":"bismika-section bismika-topics","layout":{"type":"default"}} -->
+<section id="bismika-topics" class="wp-block-group bismika-section bismika-topics">
+<?php echo bismika_p_head( array( '05', __( 'The whole map', 'bismika' ) ), bismika_section_title( 'topics' ), $desc, $browse ? __( 'View all articles', 'bismika' ) : '', $browse ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- wp:group {"className":"bismika-topics__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-topics__grid">
 <?php
