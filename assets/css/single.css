@@ -82,7 +82,7 @@
    --------------------------------------------------------------- */
 .bismika-prose {
 	margin-block-start: 36px !important;
-	font-size: var(--bismika-article-size, 20px);
+	font-size: var(--bismika-reader-size, var(--bismika-article-size, 20px));
 	line-height: 1.7;
 	color: var(--bm-ink);
 	overflow-wrap: break-word;
@@ -794,7 +794,7 @@
 	.bismika-metabar__value,
 	.bismika-metabar__value a { font-size: 16px; }
 	.bismika-article__image { margin-block-start: 22px !important; }
-	.bismika-prose { margin-block-start: 26px !important; font-size: 18px; }
+	.bismika-prose { margin-block-start: 26px !important; font-size: var(--bismika-reader-size, 18px); }
 	.bismika-prose blockquote,
 	.bismika-prose .wp-block-quote { padding: 16px 18px; }
 	.bismika-prose .alignleft,

@@ -6,7 +6,8 @@
  *    click on the backdrop close it. Focus moves to the field on open, is
  *    trapped inside while open, and returns to the opener on close.
  *    Without JavaScript the button is a link to the search page.
- * 2. Back to top. Smooth scroll unless the reader prefers reduced motion.
+ * 2. The language switcher on phones and tablets.
+ * 3. Back to top. Smooth scroll unless the reader prefers reduced motion.
  *
  * @package Bismika_Allahuma
  * @since   3.0.0
@@ -18,7 +19,10 @@
 	var opener = null;
 
 	function focusables() {
-		return overlay.querySelectorAll( 'a[href], button:not([disabled]), input:not([disabled])' );
+		var items = overlay.querySelectorAll( 'a[href], button:enabled, input:enabled' );
+		return Array.prototype.filter.call( items, function ( el ) {
+			return el.tabIndex >= 0 && el.getClientRects().length && window.getComputedStyle( el ).visibility !== 'hidden';
+		} );
 	}
 
 	function setExpanded( value ) {
@@ -40,7 +44,8 @@
 		setExpanded( true );
 		var field = overlay.querySelector( 'input[type="search"]' );
 		if ( field ) {
-			window.setTimeout( function () { field.focus(); }, 30 );
+			overlay.scrollTop = 0;
+			field.focus();
 		}
 	}
 
@@ -74,7 +79,7 @@
 			var tag = ( e.target.tagName || '' ).toLowerCase();
 			var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
 
-			if ( e.key === '/' && ! typing && ! e.metaKey && ! e.ctrlKey && ! e.altKey ) {
+			if ( e.key === '/' && ! typing && ! document.querySelector( '.is-menu-open, dialog[open]' ) && ! e.metaKey && ! e.ctrlKey && ! e.altKey ) {
 				e.preventDefault();
 				open( null );
 				return;
@@ -143,6 +148,62 @@
 			}
 		} ).observe( document.documentElement, { childList: true, subtree: true } );
 		fixAds( document );
+	}
+
+	/* Put the floating language control in the menu on narrow screens.
+	 * Keep the plugin's own links and its original placement on desktop. */
+	var switcher = document.querySelector( 'body > universally-switcher' );
+	var menuContent = document.querySelector( '.bismika-nav-primary .wp-block-navigation__responsive-container-content' );
+	if ( switcher && menuContent && window.matchMedia ) {
+		var narrow = window.matchMedia( '(max-width: 1099px)' );
+		var marker = document.createComment( 'Language switcher' );
+		switcher.parentNode.insertBefore( marker, switcher );
+		/* Some pages have a flag alone. Use the language names supplied by
+		 * the plugin for unnamed controls, including after it reconnects. */
+		var nameFlags = function () {
+			var root = switcher.shadowRoot;
+			if ( ! root ) {
+				return;
+			}
+			var languages;
+			try {
+				languages = JSON.parse( switcher.getAttribute( 'data-config' ) ).languages;
+			} catch ( err ) {
+				return;
+			}
+			if ( ! Array.isArray( languages ) ) {
+				return;
+			}
+			root.querySelectorAll( 'button, a[hreflang]' ).forEach( function ( control ) {
+				if ( control.textContent.trim() || control.hasAttribute( 'aria-label' ) || control.hasAttribute( 'aria-labelledby' ) ) {
+					return;
+				}
+				var code = control.getAttribute( 'hreflang' );
+				var lang = languages.find( function ( item ) {
+					return code ? ( item.hreflang || item.region || item.variant ) === code : item.isCurrent;
+				} );
+				if ( lang && ( lang.originalName || lang.name ) ) {
+					control.setAttribute( 'aria-label', lang.originalName || lang.name );
+				}
+			} );
+		};
+		var placeSwitcher = function () {
+			if ( narrow.matches ) {
+				menuContent.before( switcher );
+			} else if ( switcher.parentNode !== marker.parentNode ) {
+				marker.after( switcher );
+			}
+			nameFlags();
+		};
+		placeSwitcher();
+		if ( ! switcher.shadowRoot && window.customElements ) {
+			window.customElements.whenDefined( 'universally-switcher' ).then( nameFlags );
+		}
+		if ( narrow.addEventListener ) {
+			narrow.addEventListener( 'change', placeSwitcher );
+		} else {
+			narrow.addListener( placeSwitcher );
+		}
 	}
 
 	/* Back to top */

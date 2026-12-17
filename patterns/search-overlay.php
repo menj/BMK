@@ -33,7 +33,7 @@ $card .= '</article><!-- /wp:group -->';
 <!-- wp:group {"className":"bismika-overlay__body","layout":{"type":"default"}} -->
 <div class="wp-block-group bismika-overlay__body">
 <!-- wp:heading {"className":"bismika-overlay__title"} --><h2 class="wp-block-heading bismika-overlay__title"><?php esc_html_e( 'Search the Archive', 'bismika' ); ?></h2><!-- /wp:heading -->
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search the archive', 'bismika' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search by claim, verse, title or critic…', 'bismika' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'bismika' ); ?>","className":"bismika-search-pill bismika-overlay__search"} /-->
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search the archive', 'bismika' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Claim, verse or name', 'bismika' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'bismika' ); ?>","className":"bismika-search-pill bismika-overlay__search"} /-->
 <!-- wp:paragraph {"className":"bismika-overlay__hint"} --><p class="bismika-overlay__hint"><?php esc_html_e( 'Press Esc to close. Press / to open search from any page.', 'bismika' ); ?></p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bismika-overlay__label"} --><p class="bismika-overlay__label"><?php esc_html_e( 'Browse a subject', 'bismika' ); ?></p><!-- /wp:paragraph -->
 <!-- wp:list {"className":"bismika-chips"} --><ul class="wp-block-list bismika-chips"><?php echo $chips; // phpcs:ignore WordPress.Security.EscapeOutput ?></ul><!-- /wp:list -->

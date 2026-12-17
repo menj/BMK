@@ -37,6 +37,13 @@
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iOS keeps type at its set size when turned sideways. */
 html.bismika-noscroll { overflow: hidden; }
+/* The floating language control otherwise sits above dialogs, even over their buttons. */
+body > universally-switcher { z-index: 35; }
+html.bismika-noscroll body > universally-switcher,
+html.has-modal-open body > universally-switcher,
+body:has(.bismika-consent) > universally-switcher { visibility: hidden; }
+html.bismika-noscroll .bismika-consent,
+html.has-modal-open .bismika-consent { display: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -107,6 +114,9 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 /* Subject labels (3.0.1): set like the section rules, a short gold bar and small capitals, no pill. */
 .wp-block-post-terms.is-style-primary a {
 	display: inline-flex;
+	max-width: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
 	align-items: center;
 	gap: 8px;
 	padding: 0;
@@ -153,7 +163,7 @@ a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
 	color: var(--bm-meta);
 }
 .bismika-byline > * { margin: 0 !important; font-size: inherit; color: inherit; }
-.bismika-byline > *:not(:last-child)::after { content: ",\00a0"; }
+.bismika-byline > *:not(:last-child)::after { content: ","; margin-inline-end: .35em; }
 .bismika-byline a { color: inherit; }
 .bismika-byline .wp-block-post-terms a { padding: 0; background: none; color: inherit; font: inherit; letter-spacing: 0; text-transform: none; }
 
