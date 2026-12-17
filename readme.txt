@@ -1185,7 +1185,7 @@ See docs/changelog.md for the full version history.
 * Fixed: identical footnotes no longer folded into one number; Ahmed Deedat (with Vahed's biography), Council of Nicaea and 63 other articles' notes, guest articles included, in MLA form (new step note_style); Wood Chopped Down's video titles moved into footnotes; Ahmed Deedat retitled.
 * Changed: on a desktop a note number opens the note in a card; phones and tablets keep the link to the list.
 * Changed: print in the house journal format, in the site's colours: title page, abstract with keywords, numbered sections, running head, notes, links, MLA citation and About the Author; FAQ left out; the print-columns option removed.
-* Changed: video notes in MLA form, linked on the address (61 notes); the owner's 64 articles and 48 archive articles retitled in a scholarly form, guest articles unchanged.
+* Changed: video notes in MLA form, linked on the address (61 notes); the owner's 64 articles and 47 archive articles retitled in a scholarly form, guest articles unchanged.
 * Changed: the garment meme case study merged into muhammad-cross-dressing, with a 301; Origins of Yahweh revised with numbered notes and a picture for each section; small-caps section labels, a hairline under the article title, a darker footer bar.
 
 = 3.0.335 =
