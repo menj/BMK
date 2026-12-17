@@ -1076,52 +1076,80 @@
  "islamic-dilemma": {
   "from": [
    "Is The \"Islamic Dilemma\" Really A Dilemma?",
-   "Is the \"Islamic Dilemma\" Really a Dilemma?"
+   "Is the \"Islamic Dilemma\" Really a Dilemma?",
+   "Is the \"Islamic Dilemma\" Really a Dilemma? Four Premises Tested on the Qur'an's Own Terms",
+   "The Islamic Dilemma: Apostate Prophet and the Earlier Books"
   ],
-  "to": "Is the \"Islamic Dilemma\" Really a Dilemma? Four Premises Tested on the Qur'an's Own Terms"
+  "to": "The Islamic Dilemma: Qur'an 5:48, the Earlier Scriptures and the Understanding of the First Generation"
  },
  "quran-abraham-and-the-idols": {
   "from": [
    "Did The Qur'an Plagiarise the Story of Abraham and the Idols?",
-   "Did the Qur'an Plagiarise the Story of Abraham and the Idols?"
+   "Did the Qur'an Plagiarise the Story of Abraham and the Idols?",
+   "Did the Qur'an Plagiarise the Story of Abraham and the Idols? The Qur'an and Genesis Rabbah",
+   "Did The Qur’an Plagiarise the Story of Abraham and the Idols?"
   ],
-  "to": "Did the Qur'an Plagiarise the Story of Abraham and the Idols? The Qur'an and Genesis Rabbah"
+  "to": "Abraham and the Idols in the Qur'an and Genesis Rabbah: The Antiquity of the Story and the Charge of Borrowing"
  },
  "can-god-die": {
-  "from": "Can God Die? The Immortal God Of The Bible And The Missionary Paradox Of The Cross",
-  "to": "Can God Die? The Immortal God of the Bible and the Missionary Paradox of the Cross"
+  "from": [
+   "Can God Die? The Immortal God Of The Bible And The Missionary Paradox Of The Cross",
+   "Can God Die? The Immortal God of the Bible and the Missionary Paradox of the Cross"
+  ],
+  "to": "Can God Die? Divine Immortality in the Bible, the Creeds and the Qur'an"
  },
  "paul-meat-sacrificed-to-idols": {
-  "from": "Paul, Jesus And Meat Sacrificed To Idols: Whose Ruling Stands?",
-  "to": "Paul, Jesus and Meat Sacrificed to Idols: Whose Ruling Stands?"
+  "from": [
+   "Paul, Jesus And Meat Sacrificed To Idols: Whose Ruling Stands?",
+   "Paul, Jesus and Meat Sacrificed to Idols: Whose Ruling Stands?"
+  ],
+  "to": "Meat Sacrificed to Idols: The Jerusalem Decree, Revelation 2 and Paul's Ruling in 1 Corinthians"
  },
  "haman-in-the-quran": {
-  "from": "Haman In The Qur'an: A Persian Courtier In Pharaoh's Egypt?",
-  "to": "Haman in the Qur'an: A Persian Courtier in Pharaoh's Egypt?"
+  "from": [
+   "Haman In The Qur'an: A Persian Courtier In Pharaoh's Egypt?",
+   "Haman in the Qur'an: A Persian Courtier in Pharaoh's Egypt?",
+   "Haman In The Qur’an: A Persian Courtier In Pharaoh’s Egypt?"
+  ],
+  "to": "Haman in the Qur'an: Pharaoh's Minister, the Book of Esther and the Charge of Anachronism"
  },
  "abraham-and-the-fatherhood-of-god": {
-  "from": "Did Abraham Call God \"Father\"? The Fatherhood Of God In The Bible And The Qur'an",
-  "to": "Did Abraham Call God \"Father\"? The Fatherhood of God in the Bible and the Qur'an"
+  "from": [
+   "Did Abraham Call God \"Father\"? The Fatherhood Of God In The Bible And The Qur'an",
+   "Did Abraham Call God \"Father\"? The Fatherhood of God in the Bible and the Qur'an",
+   "Did Abraham Call God \"Father\"? The Fatherhood Of God In The Bible And The Qur’an"
+  ],
+  "to": "Abraham and the Fatherhood of God: The Hebrew Bible, the Sayings of Jesus and the Qur'an"
  },
  "deuteronomy-22-28-29": {
-  "from": "Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?",
-  "to": "Deuteronomy 22:28-29: Must a Raped Virgin Marry Her Rapist?"
+  "from": [
+   "Deuteronomy 22:28-29: Must A Raped Virgin Marry Her Rapist?",
+   "Deuteronomy 22:28-29: Must a Raped Virgin Marry Her Rapist?"
+  ],
+  "to": "Deuteronomy 22:28-29 and the Seized Virgin: The Hebrew Text, Rabbinic Practice and the Islamic Law of Rape"
  },
  "deuteronomy-21-10-14": {
-  "from": "Deuteronomy 21:10-14: Was The Captive Bride Law Humane?",
-  "to": "Deuteronomy 21:10-14: Was the Captive Bride Law Humane?"
+  "from": [
+   "Deuteronomy 21:10-14: Was The Captive Bride Law Humane?",
+   "Deuteronomy 21:10-14: Was the Captive Bride Law Humane?"
+  ],
+  "to": "Deuteronomy 21:10-14 and the Captive Woman: The Hebrew Text, the Rabbis and the Islamic Law of Captives"
  },
  "al-faruqi-christian-ethics": {
   "from": [
    "Al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism",
    "al-Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism",
-   "al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism"
+   "al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism",
+   "Ismail al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism"
   ],
-  "to": "Ismail al Faruqi on Christian Ethics: The Ethic of Jesus Against Peccatism and Saviourism"
+  "to": "Isma’il Raji al Faruqi on Christian Ethics: The Ethic of Jesus, Peccatism and Saviourism"
  },
  "mariyah-al-qibtiyyah": {
-  "from": "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?",
-  "to": "Mariyah al-Qibtiyyah: Was She the Wife or the Concubine of Muhammad?"
+  "from": [
+   "Mariyah al-Qibtiyyah: Was She The Wife Or The Concubine Of Muhammad?",
+   "Mariyah al-Qibtiyyah: Was She the Wife or the Concubine of Muhammad?"
+  ],
+  "to": "Mariyah al-Qibtiyyah: Her Status in the Early Sources, Surat al-Tahrim and the Prophets' Households in the Bible"
  },
  "basic-beliefs": {
   "from": "The Religion of Islam",
@@ -1694,20 +1722,32 @@
   "to": "Two Conquests of Jerusalem and the Myth of the Whitewashed Chronicle: What al-Ṭabarī Recorded"
  },
  "is-the-comforter-the-holy-spirit": {
-  "from": "Is the Comforter the Holy Spirit?",
-  "to": "Is the Comforter the Holy Spirit? The Paraclete in John 14 to 16"
+  "from": [
+   "Is the Comforter the Holy Spirit?",
+   "Is the Comforter the Holy Spirit? The Paraclete in John 14 to 16"
+  ],
+  "to": "The Paraclete in John 14–16: Paraklētos, the Five Sayings and the Identity of the Comforter"
  },
  "the-creed-of-islam": {
-  "from": "The Creed of Islam",
-  "to": "The Creed of Islam: The Shahadah and the Creed of Nicaea"
+  "from": [
+   "The Creed of Islam",
+   "The Creed of Islam: The Shahadah and the Creed of Nicaea"
+  ],
+  "to": "The Shahadah and the Nicene Creed: The Creed of Islam Beside the Creed of Nicaea and Constantinople"
  },
  "the-cross-and-ancient-paganism": {
-  "from": "The Cross and Ancient Paganism",
-  "to": "The Cross and Ancient Paganism: The Sign Before Christianity"
+  "from": [
+   "The Cross and Ancient Paganism",
+   "The Cross and Ancient Paganism: The Sign Before Christianity"
+  ],
+  "to": "The Pagan Origins of the Cross: The Sign in the Ancient Religions and Its Adoption by the Church"
  },
  "disparaging-depictions-of-the-prophets-in-the-bible": {
-  "from": "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible",
-  "to": "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible: The Qur'an Clears Them"
+  "from": [
+   "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible",
+   "Some Thoughts on the Disparaging Depictions of the Noble Prophets of God (P) in the Bible: The Qur'an Clears Them"
+  ],
+  "to": "The Prophets in the Bible and the Qur'an: Noah, Lot, David and the Doctrine of ʿIṣmah"
  },
  "miracles-of-the-prophet-muhammad-al-nawawi": {
   "from": "The Prophet Muhammad's Miracles",
@@ -1718,8 +1758,12 @@
   "to": "A Reader's Reply to Sam Shamoun's “Response to Paul of Tarsus”: Paul in the Qur'an and the Sunnah"
  },
  "preserved-authenticity-of-the-quran": {
-  "from": "The Preserved Authenticity of the Qur'an",
-  "to": "The Preserved Authenticity of the Qur'an: From the Prophet to the Copies of 'Uthman"
+  "from": [
+   "The Preserved Authenticity of the Qur'an",
+   "The Preserved Authenticity of the Qur'an: From the Prophet to the Copies of 'Uthman",
+   "The Preserved Authenticity of the Qur’an"
+  ],
+  "to": "The Preservation of the Qur'an: Its Writing, the Collections of Abu Bakr and ʿUthman, and the Earliest Manuscripts"
  },
  "greifenhagen-ahad": {
   "from": [
@@ -1750,5 +1794,314 @@
    "Contrasting the Prophet Jesus and the Prophet Muhammad: A Muslim Viewpoint"
   ],
   "to": "Jesus vs Muhammad: Contrasting the Prophet Jesus and the Prophet Muhammad"
+ },
+ "abrogation": {
+  "from": [
+   "Abrogation in the Qur'an: What Naskh Is, and What It Is Not",
+   "Abrogation in the Qur’an: What Naskh Is, and What It Is Not"
+  ],
+  "to": "Abrogation in the Qur'an: Naskh in the Classical Sciences, the Agreed Cases and Change in the Bible"
+ },
+ "allah-forgives-all-sins": {
+  "from": [
+   "Does Allah Forgive All Sins? Repentance, Shirk and the Cross"
+  ],
+  "to": "Does Allah Forgive All Sins? Repentance and Shirk in Qur'an 39:53 and 4:48, and the Doctrine of the Cross"
+ },
+ "allah-and-yahweh": {
+  "from": [
+   "Is Allah the Same God as Yahweh? Language, History and the Qur'an",
+   "Is Allah the Same God as Yahweh? Language, History and the Qur’an"
+  ],
+  "to": "Is Allah the Same God as Yahweh? The Name of God in Arabic, Hebrew and Aramaic, and the Witness of the Qur'an"
+ },
+ "before-you-convert-to-islam-list-answered": {
+  "from": [
+   "“Before You Convert to Islam”: A Viral List of Rules Set Against the Qur'an and Sunnah",
+   "“Before You Convert to Islam”: A Viral List of Rules Set Against the Qur’an and Sunnah"
+  ],
+  "to": "“Before You Convert to Islam”: A Viral List of Rules Examined Against the Qur'an and the Hadith"
+ },
+ "did-muhammad-kill": {
+  "from": [
+   "Did Muhammad Kill Anyone? The Record and Its Sources"
+  ],
+  "to": "Did Muhammad Kill Anyone? The Battles, the Judgments and the Reports the Hadith Critics Rejected"
+ },
+ "muhammad-in-the-bible": {
+  "from": [
+   "Is Muhammad in the Bible? The Prophecies and the Objections"
+  ],
+  "to": "Is Muhammad in the Bible? Deuteronomy 18, Isaiah 42, Paran and the Paraclete Examined"
+ },
+ "muslims-not-leaving-islam-pew-2026": {
+  "from": [
+   "Muslims Are Not Leaving Islam: What Pew's 2026 Data Really Say About Conversion",
+   "Muslims Are Not Leaving Islam: What Pew’s 2026 Data Really Say About Conversion"
+  ],
+  "to": "Are Muslims Leaving Islam? Religious Switching in the Pew Research Center's 2026 Projections"
+ },
+ "how-the-new-testament-became-scripture": {
+  "from": [
+   "How the New Testament Became Scripture: What Christian Scholars Record"
+  ],
+  "to": "The New Testament Canon: How Letters and Memoirs Became Scripture, in the Record of Christian Scholars"
+ },
+ "quran-contradictions": {
+  "from": [
+   "Contradictions in the Qur'an? The Cases Most Often Cited, Answered",
+   "Contradictions in the Qur’an? The Cases Most Often Cited, Answered"
+  ],
+  "to": "Alleged Contradictions in the Qur'an: The Cases Most Often Cited, Read with the Classical Commentators"
+ },
+ "muhammad-and-slavery": {
+  "from": [
+   "Did Muhammad Have Slaves? Slavery in the Qur'an, the Sunnah and the Bible",
+   "Did Muhammad Have Slaves? Slavery in the Qur’an, the Sunnah and the Bible"
+  ],
+  "to": "Did Muhammad Have Slaves? Slavery and Manumission in the Qur'an, the Sunnah and the Bible"
+ },
+ "talut-and-saul": {
+  "from": [
+   "Who Is Saul in the Qur'an? Talut, Goliath and the River Test",
+   "Who Is Saul in the Qur’an? Talut, Goliath and the River Test"
+  ],
+  "to": "Saul in the Qur'an: Talut, the River Test and the Charge of Confusion with Gideon"
+ },
+ "taqiyya": {
+  "from": [
+   "What Is Taqiyya? The Doctrine, the Sources and the Myth"
+  ],
+  "to": "Taqiyya in Islam: Qur'an 3:28 and 16:106, the Hadith and the Commentators, and Deception in the Bible"
+ },
+ "versions-of-the-quran": {
+  "from": [
+   "How Many Versions of the Qur'an Are There? Ahruf, Qira'at and One Text",
+   "How Many Versions of the Qur’an Are There? Ahruf, Qira’at and One Text"
+  ],
+  "to": "How Many Versions of the Qur'an? The Seven Ahruf, the Qira'at and the One ʿUthmanic Text"
+ },
+ "violent-verses-quran": {
+  "from": [
+   "Violent Verses in the Qur'an? The Passages Read in Full",
+   "Violent Verses in the Qur’an? The Passages Read in Full"
+  ],
+  "to": "Violent Verses in the Qur'an? 2:191, 8:12, 9:5 and 9:29 in Context, with the Prophet's Rules of War"
+ },
+ "muhammad-cross-dressing": {
+  "from": [
+   "Did Muhammad Wear Women’s Clothes? The Hadith of the Blanket",
+   "Did Muhammad Wear Women's Clothes? The Hadith of the Blanket"
+  ],
+  "to": "Did Muhammad Wear Women’s Clothes? The Hadith of the Blanket, the Meaning of Liḥāf and the Ruling on Imitation"
+ },
+ "rahim-and-samad": {
+  "from": [
+   "The Womb and al-Ṣamad: Two Texts the Missionaries Mock"
+  ],
+  "to": "The Meaning of al-Ṣamad and the Hadith of Kinship: Raḥim, Raḥmah and the Early Commentators"
+ },
+ "cousin-marriage": {
+  "from": [
+   "Cousin Marriage in Islam and the Bible"
+  ],
+  "to": "Cousin Marriage in Islam and the Bible: The Qur'anic Prohibitions, the Patriarchs and the Daughters of Zelophehad"
+ },
+ "ahmed-deedat": {
+  "from": [
+   "Ahmed Deedat, the Shopkeeper Who Cross-Examined the Bible"
+  ],
+  "to": "Ahmed Deedat (1918–2005): His Life, the Islamic Propagation Centre International and His Method"
+ },
+ "apostasy-in-islam": {
+  "from": [
+   "Apostasy in Islam: Apostate Prophet and the Law of Ridda"
+  ],
+  "to": "Apostasy in Islam: The Qur'an, the Hadith of Ridda and the Jurists, with a Reply to Apostate Prophet"
+ },
+ "armenian-genocide-islam": {
+  "from": [
+   "The Armenian Genocide and Islam: Apostate Prophet's Charge",
+   "The Armenian Genocide and Islam: Apostate Prophet’s Charge"
+  ],
+  "to": "The Armenian Genocide and Islam: The Young Turks, the Muslims Who Refused and Apostate Prophet's Charge"
+ },
+ "botros-prophet-morality": {
+  "from": [
+   "Zakaria Botros and the Prophet: What the Hadith Collections Say"
+  ],
+  "to": "Zakaria Botros and the Prophet: Five Episodes Checked Against the Hadith Collections and Their Gradings"
+ },
+ "captives-slavery": {
+  "from": [
+   "Captives and Slavery: Apostate Prophet's Three Texts",
+   "Captives and Slavery: Apostate Prophet’s Three Texts"
+  ],
+  "to": "Slavery in Islam: Qur'an 4:24, Muslim 1456 and al-Bukhari 2542 on Captives, Read in Full"
+ },
+ "charlie-kirk-islam": {
+  "from": [
+   "Charlie Kirk on Islam: A Reply"
+  ],
+  "to": "Charlie Kirk on Islam: His Claims on the Qur'an, the Prophet and the West Examined"
+ },
+ "council-of-nicaea": {
+  "from": [
+   "Council of Nicaea: What the Bishops Decided in 325, and Who Decided It"
+  ],
+  "to": "The Council of Nicaea (325 CE): The Dispute with Arius, the Emperor's Homoousios and the Nicene Creed"
+ },
+ "crusades-conquest": {
+  "from": [
+   "The Crusades and Conquest: Apostate Prophet's History",
+   "The Crusades and Conquest: Apostate Prophet’s History"
+  ],
+  "to": "The Crusades and the Islamic Conquests: The Rules of War, Jerusalem and the Sack of Constantinople"
+ },
+ "documentary-hypothesis": {
+  "from": [
+   "Documentary Hypothesis: Who Wrote the Torah, and Why Muslims Do Not Need Wellhausen"
+  ],
+  "to": "The Documentary Hypothesis and the Authorship of the Torah: Wellhausen, the Talmud and Ibn Ezra"
+ },
+ "gharqad-hadith": {
+  "from": [
+   "The Gharqad Hadith: Apostate Prophet and the Stones and Trees"
+  ],
+  "to": "The Gharqad Hadith: The Report of the Stones and Trees as a Prophecy of the Last Days"
+ },
+ "simon-of-cyrene": {
+  "from": [
+   "Simon of Cyrene and the Cross: Who Carried It?"
+  ],
+  "to": "Simon of Cyrene and the Cross: The Synoptic Accounts, John 19:17 and the Reading Irenaeus Records"
+ },
+ "pilate-jesus-death": {
+  "from": [
+   "Pilate Was Surprised: Mark 15:44 and the Death of Jesus"
+  ],
+  "to": "Pilate Was Surprised: Mark 15:44, the Hours of the Crucifixion and Qur'an 4:157"
+ },
+ "crucifixion-passover-date": {
+  "from": [
+   "Crucifixion Date: Passover or the Eve of Passover?"
+  ],
+  "to": "The Crucifixion Date: The Passover Meal in Mark and Luke and the Day of Preparation in John"
+ },
+ "john-14-28": {
+  "from": [
+   "John 14:28: “The Father Is Greater Than I”"
+  ],
+  "to": "John 14:28 and “The Father Is Greater Than I”: The Greek Text, the Church Fathers and the Distinction of Position"
+ },
+ "kirk-911-muslims": {
+  "from": [
+   "9/11 and the Muslim Mayor: Charlie Kirk's Collective Guilt",
+   "9/11 and the Muslim Mayor: Charlie Kirk’s Collective Guilt"
+  ],
+  "to": "Charlie Kirk, 9/11 and Collective Guilt: The Qur'an on the Burden of Another and the Muslims Who Died"
+ },
+ "kirk-europe-conquered": {
+  "from": [
+   "“A Conquered Continent”: Charlie Kirk on Muslims in Europe"
+  ],
+  "to": "Charlie Kirk on Europe as “a Conquered Continent”: No-Go Zones, Pew's Figures and the Qur'anic Law of War"
+ },
+ "kirk-islam-western-civilisation": {
+  "from": [
+   "Is Islam Compatible with the West? Charlie Kirk's Charge Answered",
+   "Is Islam Compatible with the West? Charlie Kirk’s Charge Answered"
+  ],
+  "to": "Charlie Kirk on Islam and the West: Muslim Learning, the American Founding and Western Civilisation"
+ },
+ "kirk-muslim-mayors": {
+  "from": [
+   "“Doesn't Feel Right”: Charlie Kirk and Muslims in Public Office",
+   "“Doesn’t Feel Right”: Charlie Kirk and Muslims in Public Office"
+  ],
+  "to": "Charlie Kirk and Muslim Mayors: The Religious Test Clause, Muslims in American Office and the Voters"
+ },
+ "kirk-sharia-birth-rates": {
+  "from": [
+   "Sharia by Birth Rate? Charlie Kirk and the Replacement Myth"
+  ],
+  "to": "Charlie Kirk on Sharia and Muslim Birth Rates: EPIC City, the Fertility Figures and the Replacement Myth"
+ },
+ "luke-14-26": {
+  "from": [
+   "Luke 14:26: Hating Father and Mother, and the Claim to Deity"
+  ],
+  "to": "Luke 14:26 and Hating Father and Mother: The Greek Idiom, Matthew 10:37 and the Claim to Deity"
+ },
+ "matthew-10-34": {
+  "from": [
+   "Matthew 10:34: “Not Peace, but a Sword” and the Double Standard"
+  ],
+  "to": "Matthew 10:34, “Not Peace, but a Sword”: The Contextual Reading and Its Application to Qur'an 9:5"
+ },
+ "milwaukee-mosque-shooting": {
+  "from": [
+   "A 21-Year-Old Guard Met a Gunman in Swastika Armour at the Door of a Mosque: The Milwaukee Mosque Shooting and the Rhetoric Behind It"
+  ],
+  "to": "The Milwaukee Mosque Shooting: The Death of Dawud Alston, Anti-Muslim Hate and the Rhetoric Behind It"
+ },
+ "missionary-belligerence": {
+  "from": [
+   "Missionary Belligerence: Provocation, the Gospel and the Qur'an",
+   "Missionary Belligerence: Provocation, the Gospel and the Qur’an"
+  ],
+  "to": "Missionary Belligerence: Provocation Judged by the New Testament, the 2011 Code of Conduct and the Qur'anic Method"
+ },
+ "origins-of-yahweh": {
+  "from": [
+   "Origins of Yahweh: What Archaeology and the Hebrew Text Say of the God of Israel"
+  ],
+  "to": "The Origins of Yahweh: Kuntillet Ajrud, Tel Dan and the Yahwist Source of the Hebrew Bible"
+ },
+ "proverbs-30-4": {
+  "from": [
+   "Proverbs 30:4: “What Is His Name, and What Is His Son’s Name?”",
+   "Proverbs 30:4: “What Is His Name, and What Is His Son's Name?”"
+  ],
+  "to": "Proverbs 30:4 and “His Son’s Name”: Agur's Riddle, Job 38, Rashi and the Sons of God in the Hebrew Bible"
+ },
+ "quran-intercession-hadith": {
+  "from": [
+   "Does the Qur'an Intercede? The Clouds, the Pale Man and the Ransom Hadith",
+   "Does the Qur’an Intercede? The Clouds, the Pale Man and the Ransom Hadith"
+  ],
+  "to": "Does the Qur'an Intercede? The Hadith of the Clouds, the Pale Man and the Ransom in the Commentaries"
+ },
+ "who-wrote-hebrews": {
+  "from": [
+   "Who Wrote Hebrews? The Anonymous Letter in the Canon"
+  ],
+  "to": "Who Wrote Hebrews? Origen, Tertullian, the Roman Church and the Council of Trent on the Authorship of the Epistle"
+ },
+ "wood-chopped-down": {
+  "from": [
+   "Wood Chopped Down: The Information Superhighway and the Nonsense of Christian Missionary Belligerence"
+  ],
+  "to": "Wood Chopped Down: Thirteen Charges of David Wood Read Against Their Sources"
+ },
+ "spirit-and-angels": {
+  "from": [
+   "The Spirit and the Angels: Is the Holy Spirit Gabriel in the Qur'an?",
+   "The Spirit and the Angels: Is the Holy Spirit Gabriel in the Qur’an?"
+  ],
+  "to": "The Holy Spirit as Gabriel in the Qur'an: “The Angels and the Spirit” in 97:4 and 78:38, with the Commentators"
+ },
+ "jewish-plurality-trinity": {
+  "from": [
+   "Which Jew Believed in the Trinity? Plurality in God Before Jesus"
+  ],
+  "to": "A Jewish Trinity Before Jesus? The Angel of the LORD, Philo's Logos, the Two Powers and the Shekhinah"
+ },
+ "best-of-planners": {
+  "from": [
+   "Is Allah the Best of Deceivers? Khayr al-Makirin in Qur'an 3:54 and 8:30",
+   "Is Allah the Best of Deceivers? Khayr al-Makirin in Qur’an 3:54 and 8:30"
+  ],
+  "to": "Is Allah the Best of Deceivers? Khayr al-Makirin in Qur'an 3:54 and 8:30, the Commentators and the Creed"
  }
 }
