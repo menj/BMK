@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.341
+
+Run Site Setup once (version 220). It adds the draft Charlie Kirk on Jews Under Muslim Rule with its featured photograph, converts any stray honorifics and orders the notes. Nothing published changes.
+
 ## 3.0.340
 
 Nothing runs on the site, and Site Setup stays at 219. Upload the release as a whole.

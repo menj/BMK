@@ -96,7 +96,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 
 - **Slugs are short and keyword-led**: a few words naming the subject a reader searches for (`mary-in-the-trinity`, `marriage-of-aisha`, `jizya-in-islam`), never a sentence or the full title. Aim for 35 characters or fewer. A slug never begins with "a", "an" or "the"; the `slugs` step drops it from any live address (3.0.258).
 - Never lengthen an existing address for SEO. Change one only when it is vague, misspelt or long-winded, through `inc/data/slugs.json` and the `slugs` step.
-- **Every 301 MUST go through Rank Math** (owner's rule, restated 2026-12-17). Every permanent redirect, of any kind, is a Rank Math redirection: the old slug stays as `_wp_old_slug` and the `redirects` step writes the redirect into Rank Math. Never send a 301 from .htaccess, another plugin, WordPress itself or theme code, alone or as a stand-in.
+- **Every 301 MUST go through Rank Math** (owner's rule, restated 2026-12-17). Every permanent redirect, of any kind, is a Rank Math redirection: the old slug stays as `_wp_old_slug` and the `redirects` step writes the redirect into Rank Math. Never send a 301 from .htaccess, another plugin, WordPress itself (its old-slug redirect and its guess at a missing address are off) or theme code, alone or as a stand-in. **If Rank Math is off, a 301 just does not exist** (owner's words, 2026-12-17): nothing takes its place. **The one exception is WordPress core's own canonical redirects** (owner's ruling, 2026-12-17): the trailing slash, `?p=N` to the address, the host; they stay on.
 
 ## Keyword share (owner's rule, set 2026-12-11)
 

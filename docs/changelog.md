@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.341]
+
+### Added
+- A draft in the Charlie Kirk series, Charlie Kirk on Jews Under Muslim Rule (`kirk-jews-muslim-rule`). It answers what he said in two videos (GoFsc62V2Qo, S9FD7jMD3Gs) and in his exchange with Apostate Prophet on killing Jews (2qhzwYUxeb4): that Jews never lived peacefully under Muslim rule, that the golden age of al-Andalus was when the Jews were "in Babylonia", that the Ottoman Empire was no example of peace, that Palestine is "a non-existent place", and that Islam means "to make those submit". It cites the Jewish Encyclopedia, al-Baladhuri on the Jews of Hims and on Ramla, Herodotus, the 1922 Mandate and the JTA, in 25 MLA notes, with a 7-question FAQ block and a featured photograph from Pixabay (182842). Site Setup 220 runs `articles`, `photos`, `salutations` and `footnote_order`.
+
+### Changed
+- Rules (CLAUDE.md, SSOT §9q, `inc/redirects.php`): with Rank Math off no 301 exists; WordPress core's own canonical redirects (the trailing slash, `?p=N`, the host) are the one exception and stay on.
+
+---
+
 ## [3.0.340]
 
 ### Fixed

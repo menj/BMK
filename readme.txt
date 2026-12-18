@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.340
+Stable tag: 3.0.341
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.341 =
+A new draft in the Charlie Kirk series answers his claims about Jews under Muslim rule. Site Setup runs as version 220.
 
 = 3.0.340 =
 A feed is never shown when another plugin has started output; the Site Setup report says the redirects pause while Rank Math is off. Site Setup stays at version 219.
@@ -1192,6 +1195,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.341 =
+* Added: a draft, Charlie Kirk on Jews Under Muslim Rule (kirk-jews-muslim-rule), with 25 notes, a 7-question FAQ block and its own featured photograph.
+* Changed: the rules record that WordPress core's canonical redirects are the one exception to every 301 going through Rank Math.
 
 = 3.0.340 =
 * Fixed: a feed answering 410 is never shown, even after another plugin has started output; the Site Setup redirects row says the redirects pause while Rank Math is off.
