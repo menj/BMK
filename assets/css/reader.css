@@ -16,15 +16,7 @@
 	white-space: nowrap;
 }
 .bismika-textsize__label { margin-right: 4px; }
-.bismika-textsize output {
-	min-width: 3.2ch;
-	font: 700 13px/1 var(--bm-serif);
-	letter-spacing: 0;
-	text-transform: none;
-	font-variant-numeric: tabular-nums;
-	text-align: center;
-	color: var(--bm-ink);
-}
+.bismika-textsize .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .bismika-textsize button {
 	position: relative;
 	display: inline-grid;

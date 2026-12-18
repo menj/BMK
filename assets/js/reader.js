@@ -47,6 +47,9 @@
 		label.textContent = cfg.label || 'Text size';
 		wrap.appendChild( label );
 		var value = document.createElement( 'output' );
+		/* 3.0.345: the size is not shown; it is spoken to screen readers as it changes. */
+		value.className = 'screen-reader-text';
+		value.setAttribute( 'aria-live', 'polite' );
 
 		function currentSize() {
 			return parseFloat( window.getComputedStyle( prose ).fontSize );
@@ -54,9 +57,8 @@
 
 		function update() {
 			var size = currentSize();
-			if ( value.textContent !== String( size ) ) {
-				value.textContent = String( size );
-				value.setAttribute( 'aria-label', size + 'px' );
+			if ( value.textContent !== size + 'px' ) {
+				value.textContent = size + 'px';
 			}
 			smaller.disabled = size <= min;
 			larger.disabled = size >= max;
