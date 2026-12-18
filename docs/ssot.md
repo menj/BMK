@@ -606,7 +606,7 @@ post_title.
 ## 9e-ii. Featured photographs (3.0.26)
 
 `inc/data/featured-images.json`, keyed by article slug: `file` (uploads-relative,
-`images/{subject}/{slug}-photo.webp`, AVIF beside it where smaller), `title`,
+`images/{subject}/{slug}-photo.webp`, AVIF beside it only for a photograph where it is at least a tenth smaller, never for text, charts or logos), `title`,
 `alt`, `credit` ("Photo by {name} on Pexels|Pixabay"), `creator`, `source` (the
 photo's page), `license` (the Pexels or Pixabay licence page), `width`,
 `height`, `photo_id`. 229 entries: every published article the seed of 20
