@@ -1,27 +1,61 @@
 /* Reader tools (3.0.282) */
 .bismika-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;background:var(--wp--preset--color--accent-1,#8a6d1d);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+/* Text size (3.0.345): the last item of the facts line under the metadata
+   bar, pushed to its right end, in the bar's small capitals; the buttons
+   are the round outline buttons of the share row. */
 .bismika-textsize {
-	display: flex;
-	flex-wrap: wrap;
+	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	font: 600 13px/1.4 var(--bm-sans);
-	color: var(--bm-navy);
+	gap: 6px;
+	margin-left: auto;
+	padding-left: 18px;
+	font: 700 11px/1 var(--bm-sans);
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--bm-meta);
+	white-space: nowrap;
 }
-.bismika-textsize output { min-width: 4ch; font-variant-numeric: tabular-nums; text-align: center; }
-.bismika-textsize button:disabled { opacity: .45; cursor: default; }
+.bismika-textsize__label { margin-right: 4px; }
+.bismika-textsize output {
+	min-width: 3.2ch;
+	font: 700 13px/1 var(--bm-serif);
+	letter-spacing: 0;
+	text-transform: none;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	color: var(--bm-ink);
+}
 .bismika-textsize button {
-	font: inherit;
-	font-size: 15px;
-	min-width: 44px;
-	min-height: 44px;
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	box-sizing: border-box;
+	padding: 0;
 	border: 1px solid var(--bm-border);
-	border-radius: 8px;
+	border-radius: 50%;
 	background: transparent;
-	color: inherit;
+	color: var(--bm-navy);
+	font: 600 12px/1 var(--bm-sans);
+	letter-spacing: 0;
 	cursor: pointer;
+	transition: background-color .15s, border-color .15s, color .15s;
 }
-.bismika-textsize button:enabled:hover,.bismika-textsize button:focus-visible{background:rgba(128,128,128,.15)}
+.bismika-textsize button:enabled:hover,
+.bismika-textsize button:focus-visible { border-color: var(--bm-accent); background: var(--bm-accent); color: #fff; }
+.bismika-textsize button:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 2px; }
+.bismika-textsize button:disabled { opacity: .4; cursor: default; }
+/* A finger needs 44 pixels: the hit area grows, the circle does not. */
+@media (pointer: coarse) {
+	.bismika-textsize { gap: 10px; }
+	.bismika-textsize button::after { content: ""; position: absolute; inset: -7px; }
+}
+/* With no facts line, the control stands alone under the bar. */
+.bismika-textsize--alone { display: flex; margin: 0 !important; padding: 12px 0; border-bottom: 1px solid var(--bm-border); }
+@media (max-width: 699px) {
+	.bismika-metafacts .bismika-textsize { flex-basis: 100%; margin-left: 0; padding-left: 0; padding-top: 4px; }
+}
 .bismika-new__date{font-size:.85em;opacity:.7;margin-left:.4em}
 .bismika-new ul,.bismika-contributors ul{padding-left:1.2rem}
 .bismika-contributors details{margin:.6rem 0;padding:.4rem 0;border-bottom:1px solid rgba(128,128,128,.25)}
