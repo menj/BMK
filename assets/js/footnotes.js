@@ -1,10 +1,10 @@
 /**
  * assets/js/footnotes.js: a note opens in a card under its number (3.0.1; 3.0.336).
  *
- * On a desktop, a click on a note number opens the note, with its links, in a card
- * that points at the number; a second click, Escape or a click elsewhere closes
- * it. The card also opens on hover and stays while the pointer is on it. Phones
- * and tablets keep the number as a link to the list. The note is read from the list of notes, so the card and the list always
+ * On a desktop, hovering over a note number opens the note, with its links, in a
+ * card that points at the number; it stays while the pointer is on it, and Escape
+ * or a click elsewhere closes it. A click on the number goes to the note in the
+ * list, on every screen (3.0.346). The note is read from the list of notes, so the card and the list always
  * agree; the number still leads to the list when scripts are off.
  *
  * @package Bismika_Allahuma
@@ -138,14 +138,9 @@
 	}
 
 	document.addEventListener( 'click', function ( e ) {
-		var a = refFrom( e.target );
-		if ( a ) {
-			e.preventDefault();
-			if ( current === a && pinned ) {
-				close();
-			} else {
-				open( a, true );
-			}
+		/* A click on a number goes to its note in the list (owner's ruling, 2026-12-18); the card is for hovering. */
+		if ( refFrom( e.target ) ) {
+			close();
 			return;
 		}
 		if ( pop && ! pop.hidden && ! pop.contains( e.target ) ) {

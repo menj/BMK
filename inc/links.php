@@ -139,3 +139,71 @@ add_filter( 'the_content', 'bismika_category_base_links', 20 );
 add_filter( 'widget_text', 'bismika_category_base_links', 20 );
 add_filter( 'the_content', 'bismika_pretty_links', 20 );
 add_filter( 'widget_text', 'bismika_pretty_links', 20 );
+
+/**
+ * Polemical links carry rel="nofollow" (owner's rule, 2026-12-04), as pages
+ * are shown (3.0.346): links to the sites in inc/data/source-links.json
+ * (nofollow.patterns, and slug_patterns for one article), in the text and its
+ * notes, written by hand or by Site Setup. The stored text is left alone.
+ *
+ * @param string $html Content.
+ * @return string
+ */
+function bismika_polemical_nofollow( $html ) {
+	static $cfg = null;
+	if ( false === stripos( (string) $html, 'href="http' ) ) {
+		return $html;
+	}
+	if ( null === $cfg ) {
+		$file = BISMIKA_DIR . '/inc/data/source-links.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$cfg  = is_array( $data['nofollow'] ?? null ) ? $data['nofollow'] : array();
+	}
+	$patterns = array_map( 'strtolower', (array) ( $cfg['patterns'] ?? array() ) );
+	$slug     = in_the_loop() || is_singular() ? (string) get_post_field( 'post_name', get_the_ID() ) : '';
+	if ( '' !== $slug && ! empty( $cfg['slug_patterns'][ $slug ] ) ) {
+		$patterns = array_merge( $patterns, array_map( 'strtolower', (array) $cfg['slug_patterns'][ $slug ] ) );
+	}
+	$patterns = array_filter( $patterns );
+	if ( ! $patterns ) {
+		return $html;
+	}
+	return (string) preg_replace_callback(
+		'~<a\s[^>]*\bhref="(https?://[^"]+)"[^>]*>~i',
+		static function ( $m ) use ( $patterns ) {
+			$href = strtolower( html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' ) );
+			/* An archive copy is judged by the page it copies. */
+			if ( preg_match( '~^https?://(?:web\.)?archive\.(?:org|today|ph|is)/(?:web/)?[^/]*/?(https?://.+)$~', $href, $inner ) ) {
+				$href = $inner[1];
+			}
+			$host = (string) wp_parse_url( $href, PHP_URL_HOST );
+			$hit  = false;
+			foreach ( $patterns as $p ) {
+				/* A site's name matches it and its subdomains; any other pattern matches anywhere in the address. */
+				if ( preg_match( '~^[a-z0-9.-]+\.[a-z]{2,}$~', $p ) ? ( $host === $p || substr( $host, -strlen( '.' . $p ) ) === '.' . $p ) : false !== strpos( $href, $p ) ) {
+					$hit = true;
+					break;
+				}
+			}
+			if ( ! $hit ) {
+				return $m[0];
+			}
+			$tag = (string) preg_replace( '~\bnofol{2,}ow\b~i', 'nofollow', $m[0] );
+			if ( preg_match( '~\brel="([^"]*)"~i', $tag, $r ) ) {
+				if ( preg_match( '~\bnofollow\b~i', $r[1] ) ) {
+					return $tag;
+				}
+				$rel = trim( 'nofollow ' . $r[1] );
+				if ( ! preg_match( '~\bnoopener\b~i', $rel ) ) {
+					$rel .= ' noopener';
+				}
+				return str_replace( $r[0], 'rel="' . esc_attr( $rel ) . '"', $tag );
+			}
+			return preg_replace( '~^<a\s~i', '<a rel="nofollow noopener" ', $tag, 1 );
+		},
+		(string) $html
+	);
+}
+add_filter( 'the_content', 'bismika_polemical_nofollow', 1000 );
+add_filter( 'the_excerpt', 'bismika_polemical_nofollow', 1000 );
+add_filter( 'widget_text', 'bismika_polemical_nofollow', 1000 );
