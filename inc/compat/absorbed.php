@@ -4,7 +4,8 @@
  * the theme now does itself (citations, justified text, closing mark,
  * Wikipedia previews, the contact form, the abstract box, writers' names,
  * footnotes; and from 3.0.2 translations (hreflang), unlisted articles,
- * cookie consent and the private sign-in address).
+ * cookie consent and the private sign-in address; from 3.0.345 the order
+ * of articles within a subject).
  *
  * This is the only file that knows the add-ons' own names, options and
  * table. It does three things:
@@ -169,6 +170,17 @@ function bismika_absorbed_definitions() {
 			'table'    => '',
 			'cron'     => '',
 		),
+		'postorder'    => array(
+			'label'    => __( 'Order in subjects', 'bismika' ),
+			'basename' => 'reorder-post-within-categories.php',
+			'loaded'   => static function () {
+				return defined( 'REORDER_POST_WITHIN_CATEGORIES_VERSION' ) || class_exists( 'Reorder_Post_Within_Categories', false );
+			},
+			'options'  => array( '_rpwc2_sort_options', '_rpwc2_settings', 'deefuse_ReOrderSettingAdminOptions', 'deefuse_ReOrderOrderedCategoriesOptions' ),
+			'prefix'   => '_rpwc2',
+			'table'    => '',
+			'cron'     => '',
+		),
 		'signin'       => array(
 			'label'    => __( 'Sign-in address', 'bismika' ),
 			'basename' => 'wps-hide-login.php',
@@ -254,6 +266,19 @@ function bismika_absorbed_copy_settings( $key ) {
 				set_theme_mod( 'bismika_alt_front', implode( "\n", $lines ) );
 				$n++;
 			}
+		}
+		return $n;
+	}
+	if ( 'postorder' === $key ) {
+		/* The kinds of term it ordered for articles become the theme's (3.0.345). */
+		$old = get_option( 'deefuse_ReOrderSettingAdminOptions', array() );
+		$tax = is_array( $old ) && isset( $old['categories_checked']['post'] ) ? array_map( 'sanitize_key', (array) $old['categories_checked']['post'] ) : array();
+		$tax = array_values( array_intersect( $tax, array_keys( bismika_order_available_taxonomies() ) ) );
+		if ( $tax ) {
+			$settings    = bismika_order_settings();
+			$settings['taxonomies'] = array_values( array_unique( array_merge( $settings['taxonomies'], $tax ) ) );
+			update_option( BISMIKA_ORDER_OPTION, $settings, false );
+			$n++;
 		}
 		return $n;
 	}
@@ -592,6 +617,35 @@ function bismika_absorbed_content( $key, $journal ) {
 		}
 		return $n;
 	}
+	if ( 'postorder' === $key ) {
+		/*
+		 * Each ordered term: the plugin kept one _rpwc2 row per article and
+		 * term, in order of the row's ID. The order becomes the term's
+		 * _bismika_order, shown if the plugin showed it. The plugin's rows
+		 * stay, so Undo and the plugin switched on again find them.
+		 */
+		$opts = get_option( '_rpwc2_sort_options', array() );
+		$on   = is_array( $opts ) && isset( $opts['post'] ) && is_array( $opts['post'] ) ? $opts['post'] : array();
+		$n    = 0;
+		$rows = $wpdb->get_results( "SELECT pm.meta_value AS term, pm.post_id AS id FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = '_rpwc2' AND p.post_type = 'post' ORDER BY pm.meta_id ASC" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$by   = array();
+		foreach ( $rows as $r ) {
+			$by[ (int) $r->term ][] = (int) $r->id;
+		}
+		foreach ( $by as $term_id => $ids ) {
+			if ( ! $term_id || ! get_term( $term_id ) instanceof WP_Term || bismika_order_ids( $term_id ) ) {
+				continue;
+			}
+			$journal->record_term_meta( $term_id, BISMIKA_ORDER_META );
+			$journal->record_term_meta( $term_id, BISMIKA_ORDER_ON );
+			bismika_order_store( $term_id, $ids );
+			if ( ! empty( $on[ $term_id ]['order'] ) ) {
+				update_term_meta( $term_id, BISMIKA_ORDER_ON, 1 );
+			}
+			$n++;
+		}
+		return $n;
+	}
 	if ( 'unlisted' === $key ) {
 		/* The add-on kept one list of IDs; each item gets the theme's field. */
 		$ids = array_filter( array_map( 'absint', (array) maybe_unserialize( get_option( 'unlist_posts', array() ) ) ) );
@@ -694,6 +748,9 @@ function bismika_absorbed_take_over( $journal ) {
 
 		/* 1. Settings into Theme Options. */
 		$journal->record_option( 'theme_mods_' . get_stylesheet() );
+		if ( 'postorder' === $key ) {
+			$journal->record_option( BISMIKA_ORDER_OPTION );
+		}
 		$copied = bismika_absorbed_copy_settings( $key );
 
 		/* 1b. Articles that name the add-on. */
@@ -749,7 +806,7 @@ function bismika_absorbed_take_over( $journal ) {
 			$parts[] = 'statistics kept';
 		}
 		if ( $edited ) {
-			$parts[] = sprintf( '%d articles updated', $edited );
+			$parts[] = sprintf( 'postorder' === $key ? '%d subject orders copied' : '%d articles updated', $edited );
 		}
 		if ( $files ) {
 			$parts[] = 'the separate plugin switched off';

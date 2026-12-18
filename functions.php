@@ -99,6 +99,7 @@ require BISMIKA_DIR . '/inc/images/images.php';         // Images in WebP and AV
 require BISMIKA_DIR . '/inc/lightbox.php';              // Pictures in articles open full size over the page (3.0.1).
 require BISMIKA_DIR . '/inc/languages/languages.php';     // Translations told to search engines, hreflang (3.0.2).
 require BISMIKA_DIR . '/inc/unlisted/unlisted.php';       // Articles kept off every list, open by link (3.0.2).
+require BISMIKA_DIR . '/inc/post-order/post-order.php';   // Articles in a hand-set order within a subject (3.0.345).
 require BISMIKA_DIR . '/inc/consent/consent.php';         // Cookie consent: the shared consent interface and the reader's bar (3.0.2).
 require BISMIKA_DIR . '/inc/sign-in/sign-in.php';         // A private sign-in address (3.0.2).
 require BISMIKA_DIR . '/inc/ads-delay.php';            // Google's ad scripts load on the first interaction (3.0.146).

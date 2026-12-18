@@ -132,7 +132,8 @@ BMK/
                        admin-options, login, icons, notice, toc, closing-mark, citations,
                        citations-editor, abstract, abstract-editor, footnotes, contact, series,
                        videos, lightbox, wiki-preview, wiki-preview-editor,
-                       consent, languages-admin, unlisted-admin (3.0.2), preferred-source (3.0.17)
+                       consent, languages-admin, unlisted-admin (3.0.2), preferred-source (3.0.17),
+                       post-order-admin (3.0.345)
   assets/js/           theme.js, ads.js, admin-options.js, blocks-arabic.js, citations.js,
                        citations-block.js, closing-mark-block.js, notice.js, abstract-editor.js,
                        authors-editor.js, footnotes.js, series.js, videos.js, lightbox.js,
@@ -140,7 +141,8 @@ BMK/
                        library), consent.js, languages-admin.js, unlisted-admin.js,
                        sitemap.js (3.0.2), contact.js and print.js (3.0.15), parallax.js (3.0.16),
                        preferred-source.js and trending.js (3.0.17), search-address.js (3.0.339),
-                       ads-delay.js (3.0.344, the AdSense loader, formerly inline)
+                       ads-delay.js (3.0.344, the AdSense loader, formerly inline),
+                       post-order-admin.js (3.0.345, Posts, Order in subjects)
   assets/images/social/  brand marks for the social links (3.0.15; README: licence)
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
@@ -1352,6 +1354,7 @@ passed over). Step `captions` writes the captions file into the library.
 |---|---|---|---|
 | Translations (hreflang) | `inc/languages/languages.php`, `assets/js/languages-admin.js`, `assets/css/languages-admin.css` | `_bismika_alternates` (code => URL) on posts and terms; `_bismika_html_lang` on posts | Languages |
 | Unlisted articles | `inc/unlisted/unlisted.php`, `assets/js/unlisted-admin.js`, `assets/css/unlisted-admin.css` | `_bismika_unlisted`; ID list in `bismika_unlisted_ids` | Articles (the list) |
+| Order in subjects (3.0.345, replaces ReOrder Posts within Categories) | `inc/post-order/post-order.php`, `inc/post-order/screen.php`, `assets/js/post-order-admin.js`, `assets/css/post-order-admin.css` | term meta `_bismika_order` (article IDs in order) and `_bismika_order_on`; option `bismika_post_order` (taxonomies, new articles first or last). Take-over in `inc/compat/absorbed.php` (`postorder`) reads the plugin's `_rpwc2` rows and leaves them | Posts, Order in subjects (Order, Subjects, Settings tabs) |
 | Cookie consent | `inc/consent/consent.php`, `assets/js/consent.js`, `assets/css/consent.css` | the standard `wp_consent_{category}` and `wp_consent_consented_services` cookies | Privacy |
 | Private sign-in address | `inc/sign-in/sign-in.php` | theme mods `bismika_signin_slug`, `bismika_signin_away` | Sign-in |
 | Wikipedia preview button | `assets/js/wiki-preview-editor.js`, `assets/css/wiki-preview-editor.css` | `<span class="bismika-wiki-word" data-wikipedia-preview data-wp-title data-wp-lang>` | Articles |
