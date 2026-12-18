@@ -437,7 +437,11 @@ add_filter( 'render_block_core/post-navigation-link', function ( $html, $block )
 	$post    = get_queried_object();
 	$primary = bismika_primary_category( $post->ID );
 	$next    = null;
-	if ( $primary ) {
+	if ( $primary && function_exists( 'bismika_order_next' ) ) {
+		/* A subject in a hand-set order: the next article in that order (3.0.345). */
+		$next = bismika_order_next( $post->ID, $primary );
+	}
+	if ( $primary && ! $next ) {
 		$older = get_posts( array(
 			'post_type'      => 'post',
 			'posts_per_page' => 1,

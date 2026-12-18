@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.345]
+
+### Added
+- Order in subjects (`inc/post-order/`, `assets/js/post-order-admin.js`, `assets/css/post-order-admin.css`): the work of the ReOrder Posts within Categories plugin done by the theme. Posts, Order in subjects has three tabs: Order (drag, arrow buttons, ticked articles to the top or bottom, newest first, title A to Z, a switch for readers), Subjects (every term with an order) and Settings (taxonomies, new articles first or last, clear every order). The order is term meta `_bismika_order`, shown when `_bismika_order_on` is set. Subject and tag pages list ordered articles first and the rest newest first; the Next in panel follows the order; the page links read Previous and Next. A reader's `?sort=`, feeds and search keep their own order. New articles join an ordered subject at the top or bottom; deleted ones leave it.
+- `postorder` in `inc/compat/absorbed.php`: the plugin's `_rpwc2` rows become the term orders, its settings the theme's, its options are removed and it is switched off, journaled for Undo. Its rows stay. Site Setup 224 runs `absorbed`.
+
+### Changed
+- The text-size control (`assets/js/reader.js`, `assets/css/reader.css`) sits at the end of the article's facts line, with round A− and A+ buttons; the size is told to screen readers only.
+
+---
+
 ## [3.0.344]
 
 ### Changed

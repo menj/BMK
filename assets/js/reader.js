@@ -43,9 +43,13 @@
 		wrap.setAttribute( 'role', 'group' );
 		wrap.setAttribute( 'aria-label', cfg.label || 'Text size' );
 		var label = document.createElement( 'span' );
+		label.className = 'bismika-textsize__label';
 		label.textContent = cfg.label || 'Text size';
 		wrap.appendChild( label );
 		var value = document.createElement( 'output' );
+		/* 3.0.345: the size is not shown; it is spoken to screen readers as it changes. */
+		value.className = 'screen-reader-text';
+		value.setAttribute( 'aria-live', 'polite' );
 
 		function currentSize() {
 			return parseFloat( window.getComputedStyle( prose ).fontSize );
@@ -82,7 +86,14 @@
 		var smaller = button( -2, 'A−', cfg.smaller );
 		wrap.appendChild( value );
 		var larger = button( 2, 'A+', cfg.larger );
-		head.parentNode.insertBefore( wrap, head.nextSibling );
+		/* 3.0.345: the end of the facts line under the bar; alone under the bar where there is none. */
+		var facts = head.parentNode.querySelector( '.bismika-metafacts' );
+		if ( facts ) {
+			facts.appendChild( wrap );
+		} else {
+			wrap.className += ' bismika-textsize--alone';
+			head.parentNode.insertBefore( wrap, head.nextSibling );
+		}
 		update();
 		window.addEventListener( 'resize', update );
 	}
