@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'note_style', 'footnote_order' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'note_style', 'footnote_order', 'avif_prune' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -3138,6 +3138,36 @@ class Bismika_Setup {
 	 * the numbers run 1, 2, 3 ... as they appear and the notes list follows.
 	 * Journaled.
 	 */
+	/**
+	 * 3.0.343: AVIF copies that are no smaller than their WebP are taken out
+	 * of uploads, so the browser is given the WebP (inc/data/avif-prune.json,
+	 * paths relative to uploads). The WebP stays, and an editor's own files
+	 * elsewhere are never touched.
+	 */
+	private static function avif_prune() {
+		$path = BISMIKA_DIR . '/inc/data/avif-prune.json';
+		$list = file_exists( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $list ) || ! $list ) {
+			return;
+		}
+		$base = trailingslashit( wp_get_upload_dir()['basedir'] );
+		$gone = 0;
+		foreach ( $list as $rel ) {
+			$rel = ltrim( (string) $rel, '/' );
+			if ( ! preg_match( '~^images/[a-z0-9/_-]+\.avif$~', $rel ) ) {
+				continue;
+			}
+			$webp = $base . substr( $rel, 0, -5 ) . '.webp';
+			if ( file_exists( $base . $rel ) && file_exists( $webp ) ) {
+				wp_delete_file( $base . $rel );
+				$gone += file_exists( $base . $rel ) ? 0 : 1;
+			}
+		}
+		if ( $gone ) {
+			self::row( 'Images', __( 'AVIF copies', 'bismika' ), sprintf( '%d AVIF copies no smaller than their WebP removed; the WebP is served', $gone ) );
+		}
+	}
+
 	private static function footnote_order() {
 		global $wpdb;
 		$ids    = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','future','draft','private') AND post_content LIKE '%<sup data-fn=%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
