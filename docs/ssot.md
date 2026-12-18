@@ -139,7 +139,8 @@ BMK/
                        wiki-preview.js, wiki-preview-editor.js, vendor/ (the Wikipedia Preview
                        library), consent.js, languages-admin.js, unlisted-admin.js,
                        sitemap.js (3.0.2), contact.js and print.js (3.0.15), parallax.js (3.0.16),
-                       preferred-source.js and trending.js (3.0.17), search-address.js (3.0.339)
+                       preferred-source.js and trending.js (3.0.17), search-address.js (3.0.339),
+                       ads-delay.js (3.0.344, the AdSense loader, formerly inline)
   assets/images/social/  brand marks for the social links (3.0.15; README: licence)
   assets/fonts/        Bell MT, Montserrat, EB Garamond, Special Elite, KFGQPC Hafs, Noto Naskh
                        Arabic, Adobe Arabic, Noto Serif Hebrew (subset), Gentium Plus Greek (subset)
