@@ -88,7 +88,7 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 ## Images (owner's fixed rule, set 2026-11-27)
 
 - **Every article has a featured image**, published, scheduled or draft, new or revised. None is released without one; see SSOT §9e-ii.
-- Sources: Wikimedia Commons (no key), Pexels and Pixabay (their APIs), Flickr only where the photo's page shows a reusable Creative Commons licence. Record creator, source page and licence in `inc/data/featured-images.json`; 1280 px wide, WebP with AVIF beside it, in `media/images/<subject>/`.
+- Sources: Wikimedia Commons (no key), Pexels and Pixabay (their APIs), Flickr only where the photo's page shows a reusable Creative Commons licence. Record creator, source page and licence in `inc/data/featured-images.json`; 1280 px wide, in `media/images/<subject>/`. One format chosen for the picture: WebP always (social cards and older browsers need it), and an AVIF copy beside it only for a photograph where the AVIF is at least a tenth smaller; never for pictures of text, script, charts or logos.
 - One photograph per article across the site (`photo_id` unique). No picture of a prophet, no devotional figure, nothing immodest, no alcohol.
 - The Pexels and Pixabay keys are in SSOT §9e-ii (owner's order). `docs/.htaccess` keeps that folder off the web; check it still returns 403 after each upload.
 

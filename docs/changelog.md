@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.343]
+
+### Added
+- AVIF copies for 12 photographs in `media/images/` where AVIF is at least a tenth smaller than the WebP.
+
+### Fixed
+- Three AVIF copies larger than their WebP (`spirit-and-angels-photo`, `muhammad-in-the-bible-photo`, `when-the-evangelist-becomes-a-shaikh-the-angels-become-worsh-photo`) are removed from the theme, and from uploads by the new Site Setup step `avif_prune` (list in `inc/data/avif-prune.json`). Site Setup 222.
+
+### Changed
+- Image rule (CLAUDE.md, SSOT): WebP for every picture, since share cards and older browsers need it; an AVIF copy only for a photograph where it is at least a tenth smaller, never for pictures of text, script, charts or logos.
+
+---
+
 ## [3.0.342]
 
 ### Added

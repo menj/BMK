@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.342
+Stable tag: 3.0.343
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.343 =
+AVIF copies are kept only for photographs where they are smaller. Site Setup runs as version 222.
 
 = 3.0.342 =
 A new draft in the Apostate Prophet and Charlie Kirk series answers Apostate Prophet's claims in his talk with Kirk. Site Setup runs as version 221.
@@ -1198,6 +1201,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.343 =
+* Added: AVIF copies for 12 photographs where AVIF is at least a tenth smaller than the WebP.
+* Fixed: three AVIF copies larger than their WebP are removed from the theme and from uploads (Site Setup step avif_prune).
+* Changed: the image rule keeps WebP for every picture and an AVIF copy only for a photograph where it is at least a tenth smaller, never for text, script, charts or logos.
 
 = 3.0.342 =
 * Added: a draft, Apostate Prophet and Charlie Kirk on Islam (apostate-prophet-kirk), with 21 notes, a 7-question FAQ block and its own featured photograph.
