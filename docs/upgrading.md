@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.346
+
+No Site Setup run. Clear the cache, so articles load the new note script and show the nofollow links.
+
 ## 3.0.345
 
 Run Site Setup once (version 224). If ReOrder Posts within Categories is installed, or has left its data behind, its orders and settings move to Posts, Order in subjects and the plugin is switched off; its own data stays in place, so Undo restores it. Clear the cache afterwards, so subject pages show the order and article pages load the new text-size styles.

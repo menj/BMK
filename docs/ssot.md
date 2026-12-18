@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.345. This file records how the theme is built and the decisions
+Version 3.0.346. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1390,7 +1390,7 @@ Site Setup at 3.0.2 (version 11):
 | `domains` | `inc/data/domains.json` | links to moved sites rewritten in posts, fields, terms, comments, Theme Options |
 | `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
 | `source_names` | (code) | source sites linked from the cited words, never named, in text and footnotes |
-| `source_links` | `source-links.json` | links to polemical material (answering-islam, Faithfreedom, Freethought Mecca and the like, and the missionary sources of the Qureshi article) get `rel="nofollow"`; links to dead hosts point to their archive copy; regex edits to a note. Own articles only, content and notes |
+| `source_links` | `source-links.json` | links to polemical material (answering-islam, Faithfreedom, Freethought Mecca and the like, and the missionary sources of the Qureshi article) get `rel="nofollow"`; links to dead hosts point to their archive copy; regex edits to a note. Own articles only, content and notes. From 3.0.346 `bismika_polemical_nofollow()` in `inc/links.php` also applies the same list as every page is shown (all articles, notes, excerpts and widgets; an archive copy is judged by the page it copies) |
 | `hadith_grades` | `hadith-grades.json` | the critics' grading written once after each hadith cited outside al-Bukhari and Muslim (al-Tirmidhi's own, al-Albani's, the *Musnad* editors'), in text and footnotes; `from`/`to` entries rewrite a note graded in words; guest articles skipped |
 | `faq_blocks` | `faq-blocks.php` | a plain FAQ section (heading, then a bold question and its answer per paragraph) becomes Rank Math's FAQ block, shown as the theme's accordion; `faq-edits.json` adds or removes questions so each block holds 6 to 8, and links phrases in answers to the site's own articles; guest articles skipped |
 | (front end) | `inc/faq-accordion.php` | FAQ blocks defer to Convert Rank Math FAQ to Accordion; a tainted plugin script (over 4 KB or the loader's marks) is blocked with an admin notice and the theme's accordion stands in |
