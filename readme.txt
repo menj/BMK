@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.341
+Stable tag: 3.0.342
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.342 =
+A new draft in the Apostate Prophet and Charlie Kirk series answers Apostate Prophet's claims in his talk with Kirk. Site Setup runs as version 221.
 
 = 3.0.341 =
 A new draft in the Charlie Kirk series answers his claims about Jews under Muslim rule. Site Setup runs as version 220.
@@ -1195,6 +1198,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.342 =
+* Added: a draft, Apostate Prophet and Charlie Kirk on Islam (apostate-prophet-kirk), with 21 notes, a 7-question FAQ block and its own featured photograph.
 
 = 3.0.341 =
 * Added: a draft, Charlie Kirk on Jews Under Muslim Rule (kirk-jews-muslim-rule), with 25 notes, a 7-question FAQ block and its own featured photograph.

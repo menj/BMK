@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.342]
+
+### Added
+- A draft in the Apostate Prophet and Charlie Kirk series, Apostate Prophet and Charlie Kirk on Islam (`apostate-prophet-kirk`). It answers what Apostate Prophet said in his talk with Kirk (2qhzwYUxeb4) that the site had not yet answered: the name ʿIsa, the return of Jesus (al-Bukhari 2222), the Qur'an as "penance" (Carlyle, 1840), the pagan-origin theory, Paul and the disciples (Galatians 1–2), Kirk's claim that Luke wrote most of the New Testament (27.5% of the SBL Greek text), the compilation (al-Bukhari 4986, 4987, 4998), the woman in the green veil (al-Bukhari 5825, Abu Dawud 2146), taqiyya, Abyssinia and the peace of Najran (al-Baladhuri, p. 72). 21 MLA notes, a 7-question FAQ block and a featured photograph from Pixabay (2615744). Site Setup 221 runs `articles`, `photos`, `salutations` and `footnote_order`.
+
+---
+
 ## [3.0.341]
 
 ### Added
