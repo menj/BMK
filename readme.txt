@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.343
+Stable tag: 3.0.344
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.344 =
+Two articles move to shorter addresses, each with a Rank Math 301 from the old ones. Site Setup runs as version 223.
 
 = 3.0.343 =
 AVIF copies are kept only for photographs where they are smaller. Site Setup runs as version 222.
@@ -1201,6 +1204,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.344 =
+* Changed: the addresses bible-has-not-been-corrupted and miracles-of-the-prophet-muhammad, with 301s through Rank Math from the old ones and the links in other articles updated.
+* Changed: the ad loader is its own file, assets/js/ads-delay.js, in place of an inline script.
 
 = 3.0.343 =
 * Added: AVIF copies for 12 photographs where AVIF is at least a tenth smaller than the WebP.
