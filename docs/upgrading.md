@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.345
+
+Run Site Setup once (version 224). If ReOrder Posts within Categories is installed, or has left its data behind, its orders and settings move to Posts, Order in subjects and the plugin is switched off; its own data stays in place, so Undo restores it. Clear the cache afterwards, so subject pages show the order and article pages load the new text-size styles.
+
 ## 3.0.344
 
 Run Site Setup once (version 223), with Rank Math's Redirections module on. It moves They Say: “Your Bible Has Not Been Corrupted” to /bible-has-not-been-corrupted/ and The Prophet Muhammad's Miracles to /miracles-of-the-prophet-muhammad/, writes the 301s from the old addresses into Rank Math and updates the links to them. Clear the cache afterwards, so pages load the new ad loader file.

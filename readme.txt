@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.344
+Stable tag: 3.0.345
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.345 =
+Articles can be set in a hand-set order within a subject, under Posts, Order in subjects; the ReOrder Posts within Categories plugin is taken over and switched off. Site Setup runs as version 224.
 
 = 3.0.344 =
 Two articles move to shorter addresses, each with a Rank Math 301 from the old ones. Site Setup runs as version 223.
@@ -1204,6 +1207,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.345 =
+* Added: Posts, Order in subjects, with Order, Subjects and Settings tabs: a hand-set order of articles for a subject or tag, followed by its page and the Next in panel.
+* Added: the take-over of ReOrder Posts within Categories: its orders and settings are copied and the plugin switched off.
+* Changed: the text-size control sits on the article's facts line, with round A− and A+ buttons and no number shown.
 
 = 3.0.344 =
 * Changed: the addresses bible-has-not-been-corrupted and miracles-of-the-prophet-muhammad, with 301s through Rank Math from the old ones and the links in other articles updated.
