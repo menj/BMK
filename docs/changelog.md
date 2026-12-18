@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.346]
+
+### Fixed
+- Note numbers (`assets/js/footnotes.js`): a click goes to the note in the list on every screen (owner's ruling, 2026-12-18); on a desktop the card opens on hover only. The Theme Options hint says so.
+
+### Changed
+- `bismika_polemical_nofollow()` in `inc/links.php` gives links to polemical sites `rel="nofollow noopener"` as pages are shown (content, excerpts, widgets), from `nofollow.patterns` and `slug_patterns` in `inc/data/source-links.json`. A site name matches the site and its subdomains; an archive copy is judged by the page it copies; a misspelt `nofolllow` is corrected. The list grows from 9 to 50 sites; `examinethetruth.com`, a Muslim reply site, is not on it.
+
+---
+
 ## [3.0.345]
 
 ### Added

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.345
+Stable tag: 3.0.346
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.346 =
+A click on a note number goes to the note; links to polemical sites are nofollow on every page. No Site Setup run is needed.
 
 = 3.0.345 =
 Articles can be set in a hand-set order within a subject, under Posts, Order in subjects; the ReOrder Posts within Categories plugin is taken over and switched off. Site Setup runs as version 224.
@@ -1207,6 +1210,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.346 =
+* Fixed: a click on a note number goes to the note in the list on every screen; on a desktop the card opens on hover.
+* Changed: links to polemical sites carry rel="nofollow noopener" as pages are shown, from a list of 50 sites; an archive copy is judged by the page it copies.
 
 = 3.0.345 =
 * Added: Posts, Order in subjects, with Order, Subjects and Settings tabs: a hand-set order of articles for a subject or tag, followed by its page and the Next in panel.
