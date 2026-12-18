@@ -3,37 +3,37 @@
  "_note": "Each entry: the article slug, the collection as the article names it, the number, and the grading added after the citation. Applied once to article text and footnotes by the hadith_grades step; a citation already followed by a grading is left alone.",
  "grades": [
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "Abu Dawud",
    "num": "4510",
    "grade": "al-Albani grades 4510 weak, 4511 and 4512 <em>hasan sahih</em>"
   },
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "Abu Dawud",
    "num": "2483",
    "grade": "al-Albani: <em>sahih</em>"
   },
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "Abu Dawud",
    "num": "36",
    "grade": "al-Albani: <em>sahih</em>"
   },
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "Abu Dawud",
    "num": "4596",
    "grade": "al-Albani: <em>hasan sahih</em>"
   },
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "Ahmad, Musnad",
    "num": "2333",
    "grade": "the <em>Musnad</em> editors: chain <em>sahih</em> on the condition of al-Bukhari and Muslim"
   },
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "al-Nasa'i",
    "num": "1891",
    "grade": "al-Albani: <em>sahih</em>, also in al-Bukhari and Muslim"
@@ -171,13 +171,13 @@
    "grade": "al-Albani: <em>ḥasan</em>"
   },
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "al-Tirmidhi",
    "num": "2640",
    "grade": "al-Albani: <em>hasan sahih</em>"
   },
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "al-Tirmidhi",
    "num": "3681",
    "grade": "al-Tirmidhi: <em>hasan sahih gharib</em>; al-Albani: <em>sahih</em>"
@@ -197,7 +197,7 @@
    "to": "al-Tirmidhi grades it <em>gharib</em>, al-Albani <em>hasan</em>. Ibn Kathir"
   },
   {
-   "slug": "miracles-of-the-prophet-muhammad-al-nawawi",
+   "slug": "miracles-of-the-prophet-muhammad",
    "coll": "Ibn Majah",
    "num": "117",
    "from": "; Ahmad, <em>Musnad</em>.",

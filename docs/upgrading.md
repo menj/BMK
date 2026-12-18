@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.344
+
+Run Site Setup once (version 223), with Rank Math's Redirections module on. It moves They Say: “Your Bible Has Not Been Corrupted” to /bible-has-not-been-corrupted/ and The Prophet Muhammad's Miracles to /miracles-of-the-prophet-muhammad/, writes the 301s from the old addresses into Rank Math and updates the links to them. Clear the cache afterwards, so pages load the new ad loader file.
+
 ## 3.0.343
 
 Run Site Setup once (version 222). It removes three AVIF copies that were larger than their WebP from the uploads folder, so those pictures are served as WebP. Clear the cache afterwards.

@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.344]
+
+### Changed
+- Addresses (owner's choice): `they-say-your-bible-has-not-been-corrupted-really` and the unapplied `bible-not-corrupted-really` go to `bible-has-not-been-corrupted`; `miracles-of-the-prophet-muhammad-al-nawawi` and `nawawi-miracles` go to `miracles-of-the-prophet-muhammad`. The seeds, the data keyed by slug (16 files) and the internal links follow; the old addresses stay as `_wp_old_slug` for the Rank Math 301s. `disparaging-depictions-of-the-prophets-in-the-bible` keeps its address. Site Setup 223 runs `slugs`, `own_addresses`, `articles`, `redirects`, `salutations` and `footnote_order`.
+- The AdSense loader moves from an inline script in the footer to `assets/js/ads-delay.js`, enqueued in the footer.
+
+---
+
 ## [3.0.343]
 
 ### Added

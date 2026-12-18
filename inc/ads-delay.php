@@ -65,33 +65,10 @@ function bismika_ads_delay_html( $html ) {
 	return $html;
 }
 
-/* The loader: one small inline script before the end of the page. */
-add_action( 'wp_footer', static function () {
+/* The loader: assets/js/ads-delay.js, in the footer. */
+add_action( 'wp_enqueue_scripts', static function () {
 	if ( ! bismika_ads_delay_on() ) {
 		return;
 	}
-	?>
-<script id="bismika-ads-delay">
-( function () {
-	var done = false, events = [ 'scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown', 'mousemove' ];
-	function go() {
-		if ( done ) { return; }
-		done = true;
-		events.forEach( function ( e ) { window.removeEventListener( e, go, true ); } );
-		Array.prototype.forEach.call( document.querySelectorAll( 'script[type="text/bm-delayed"]' ), function ( old ) {
-			var s = document.createElement( 'script' );
-			Array.prototype.forEach.call( old.attributes, function ( a ) {
-				if ( 'type' !== a.name && 'data-bm-src' !== a.name ) { s.setAttribute( a.name, a.value ); }
-			} );
-			s.src = old.getAttribute( 'data-bm-src' );
-			s.async = true;
-			old.parentNode.replaceChild( s, old );
-		} );
-	}
-	events.forEach( function ( e ) { window.addEventListener( e, go, { capture: true, passive: true } ); } );
-	window.bismikaAdsStart = go;
-	setTimeout( go, 20000 );
-}() );
-</script>
-	<?php
+	wp_enqueue_script( 'bismika-ads-delay', BISMIKA_URI . '/assets/js/ads-delay.js', array(), BISMIKA_VERSION, array( 'in_footer' => true ) );
 }, 100 );
