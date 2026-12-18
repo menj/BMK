@@ -3286,5 +3286,17 @@
 		"width": 1280,
 		"height": 860,
 		"photo_id": 900000001
+	},
+	"kirk-jews-muslim-rule": {
+		"file": "images/polemical-rebuttals/kirk-jews-muslim-rule-photo.webp",
+		"title": "A carved wooden lattice in Córdoba",
+		"alt": "A carved wooden lattice of interlaced stars in Córdoba, from the centuries of the Jews under Muslim rule in al-Andalus",
+		"credit": "Photo by charlemagne on Pixabay",
+		"creator": "charlemagne",
+		"source": "https://pixabay.com/photos/cordoba-andalusia-182842/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 720,
+		"photo_id": 182842
 	}
 }
