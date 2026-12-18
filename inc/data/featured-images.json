@@ -3298,5 +3298,17 @@
 		"width": 1280,
 		"height": 720,
 		"photo_id": 182842
+	},
+	"apostate-prophet-kirk": {
+		"file": "images/polemical-rebuttals/apostate-prophet-kirk-photo.webp",
+		"title": "A church and a mosque side by side in Limassol",
+		"alt": "The bell tower of an Orthodox church and the minaret of a mosque side by side in Limassol, Cyprus, for the reply to Apostate Prophet and Charlie Kirk",
+		"credit": "Photo by dimitrisvetsikas1969 on Pixabay",
+		"creator": "dimitrisvetsikas1969",
+		"source": "https://pixabay.com/photos/church-mosque-christianity-islam-2615744/",
+		"license": "https://pixabay.com/service/license-summary/",
+		"width": 1280,
+		"height": 720,
+		"photo_id": 2615744
 	}
 }
