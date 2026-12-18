@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.347]
+
+### Changed
+- The picture on `muhammad-cross-dressing` (al-Bukhari, nos. 2442 and 3775) is renamed `media/images/hadith/bukhari-2442-3775-thawb-lihaf` (was `counter-meme-thawb-lihaf`): a file name that says what the picture shows, with the hadith numbers and the two terms. Site Setup 225 runs `articles`, `footnote_order` and `salutations`.
+
+---
+
 ## [3.0.346]
 
 ### Fixed
