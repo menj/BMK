@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.343
+
+Run Site Setup once (version 222). It removes three AVIF copies that were larger than their WebP from the uploads folder, so those pictures are served as WebP. Clear the cache afterwards.
+
 ## 3.0.342
 
 Run Site Setup once (version 221). It adds the draft Apostate Prophet and Charlie Kirk on Islam with its featured photograph, converts any stray honorifics and orders the notes. Nothing published changes.
