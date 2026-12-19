@@ -31,8 +31,6 @@ add_action( 'wp_enqueue_scripts', static function () {
 		'progress' => (bool) bismika_opt( 'bismika_reader_progress' ),
 		'size'     => (bool) bismika_opt( 'bismika_reader_size' ),
 		'top'      => (bool) bismika_opt( 'bismika_reader_top' ),
-		'toc'      => (bool) bismika_opt( 'bismika_toc_float' ),
-		'tocLabel' => __( 'Contents', 'bismika' ),
 		'topLabel' => __( 'Back to top', 'bismika' ),
 		'smaller'  => __( 'Smaller text', 'bismika' ),
 		'larger'   => __( 'Larger text', 'bismika' ),

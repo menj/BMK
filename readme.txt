@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.357 =
-The table of contents now follows the reader: a round button opens the same list in a card. Turn it off in Theme Options, Single Posts. Clear the cache afterwards.
+The table of contents takes a card look: title bar, dividers and a gold marker under the pointer. Clear the cache afterwards.
 
 = 3.0.356 =
 A back-to-top button and a short list of more articles by the same writer under each article. Both can be turned off in Theme Options, Single Posts. Clear the cache afterwards.
@@ -1245,7 +1245,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.357 =
-* Added: a contents button that follows the reader past the table of contents and opens the same list in a card, marking the section being read (`bismika_toc_float`). No Site Setup step.
+* Changed: the table of contents (`assets/css/toc.css`) is restyled as a card with a title bar, dividers and a gold marker on the row under the pointer. No Site Setup step.
 
 = 3.0.356 =
 * Added: a back-to-top button on articles (Theme Options, Single Posts, Reading) and a `[bismika_more_writer]` list of up to three other articles by the writer named in the Writer field, set under the article before Latest Articles. No Site Setup step.

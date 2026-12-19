@@ -216,7 +216,6 @@ function bismika_option_fields() {
 	/* Articles: table of contents (WP TOC, built in; needs PHP 8.4) */
 	$toc = __( 'Table of contents', 'bismika' );
 	$f['bismika_toc_on']          = array( 'single', $toc, 'checkbox', __( 'Add a table of contents to long articles', 'bismika' ), 1, __( 'Built from the article’s headings, with a link to each section. A [toc] or [wp_toc] in an article puts it there instead. Needs PHP 8.4 or later.', 'bismika' ) );
-	$f['bismika_toc_float']       = array( 'single', $toc, 'checkbox', __( 'Contents button that follows the reader', 'bismika' ), 1, __( 'Once the reader has scrolled past the table of contents, a round button opens the same list in a card, with the section being read marked.', 'bismika' ) );
 	$f['bismika_toc_min']         = array( 'single', $toc, 'number', __( 'Only when an article has at least this many headings', 'bismika' ), 3, '', array( 2, 20 ) );
 	$f['bismika_toc_position']    = array( 'single', $toc, 'select', __( 'Position', 'bismika' ), 'before_first_heading', '', array( 'before_first_heading' => __( 'Before the first heading', 'bismika' ), 'after_first_paragraph' => __( 'After the first paragraph', 'bismika' ), 'top' => __( 'At the top of the article', 'bismika' ) ) );
 	$f['bismika_toc_title']       = array( 'single', $toc, 'text', __( 'Title', 'bismika' ), 'Contents', '' );

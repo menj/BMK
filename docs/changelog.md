@@ -8,8 +8,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [3.0.357]
 
-### Added
-- Table of contents: a round contents button (`bismika_toc_float`, `assets/js/reader.js`) appears at the top left once the reader scrolls past the list and opens the same links in a card, with the section being read marked. Hidden in print; no Site Setup step.
+### Changed
+- Table of contents: restyled as a card (`assets/css/toc.css`) with a title bar, dividers and a gold marker on the row under the pointer. Hidden in print; no Site Setup step.
 
 ---
 

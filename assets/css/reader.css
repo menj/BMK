@@ -65,19 +65,4 @@
 .bismika-morewriter__list li:first-child { border-top: 0; }
 .bismika-morewriter__list a { font-weight: 600; text-decoration: none; }
 .bismika-morewriter__list a:hover { text-decoration: underline; }
-/* 3.0.357: the contents button and card */
-.bismika-tocbtn { position: fixed; left: 18px; top: 18px; z-index: 41; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--bm-navy); color: #fff; box-shadow: var(--bm-shadow-lift, 0 6px 18px rgba(21,39,76,.16)); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s, background .2s; }
-.admin-bar .bismika-tocbtn { top: 50px; }
-.bismika-tocbtn.is-on, .bismika-tocbtn.is-open { opacity: 1; visibility: visible; transform: none; }
-.bismika-tocbtn:hover, .bismika-tocbtn.is-open, .bismika-tocbtn:focus-visible { background: var(--bm-accent); }
-.bismika-tocbtn:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 2px; }
-.bismika-tocpanel { position: fixed; left: 18px; top: 72px; z-index: 41; width: min(320px, calc(100vw - 36px)); max-height: min(60vh, 460px); overflow: auto; background: #fff; border: 1px solid var(--bm-border); border-radius: 12px; box-shadow: 0 10px 30px rgba(21,39,76,.2); font-family: var(--bm-sans, system-ui, sans-serif); font-size: .95rem; }
-.admin-bar .bismika-tocpanel { top: 104px; }
-.bismika-tocpanel[hidden] { display: none; }
-.bismika-tocpanel__title { padding: 10px 16px; background: var(--bm-light); color: var(--bm-accent); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
-.bismika-tocpanel a { display: block; padding: 10px 16px; border-top: 1px solid var(--bm-border); border-left: 3px solid transparent; color: var(--bm-navy); text-decoration: none; }
-.bismika-tocpanel a.is-sub { padding-left: 30px; font-size: .9em; }
-.bismika-tocpanel a:hover, .bismika-tocpanel a:focus-visible { background: var(--bm-light); }
-.bismika-tocpanel a.is-current { border-left-color: var(--bm-gold, #b8913a); background: var(--bm-light); font-weight: 600; }
-@media (prefers-reduced-motion: reduce) { .bismika-tocbtn { transition: none; } }
-@media print{.bismika-progress,.bismika-textsize,.bismika-top,.bismika-morewriter,.bismika-tocbtn,.bismika-tocpanel{display:none}}
+@media print{.bismika-progress,.bismika-textsize,.bismika-top,.bismika-morewriter{display:none}}
