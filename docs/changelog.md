@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.351]
+
+### Changed
+- Tags: 45 seeded articles carry six tags at most, in lowercase, with the search term first (`inc/data/article-tags.json`); two articles that had none now have six. New step `article_tags` applies the list to articles already on the site, keeps the start-here tags, and cuts any other article over six to its six most used tags. Journaled. Site Setup 229.
+
+---
+
 ## [3.0.350]
 
 ### Added

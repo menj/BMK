@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.351
+
+Site Setup 229 runs `article_tags`. Clear the cache afterwards.
+
 ## 3.0.350
 
 Site Setup 228 runs `glossary_expand` and `salutations`. Clear the cache afterwards.

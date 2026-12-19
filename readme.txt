@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.350
+Stable tag: 3.0.351
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.351 =
+Articles carry six tags at most, all in lowercase and keyword first. Site Setup version 229.
 
 = 3.0.350 =
 Four new glossary entries: Sabbath, Covenant, Nephilim and Gospel of John. Site Setup version 228.
@@ -1222,6 +1225,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.351 =
+* Changed: 45 articles take a set of six tags at most, lowercase and keyword first, from `inc/data/article-tags.json` (seeds updated); any other article over six keeps its six most used tags. New step `article_tags`; Site Setup 229.
 
 = 3.0.350 =
 * Added: four glossary entries with sources and six questions each: Sabbath, Covenant, Nephilim and Gospel of John (Irenaeus, *Against Heresies* 3.1.1). Site Setup 228 runs `glossary_expand` and `salutations`.
