@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.361]
+
+### Added
+- Glossary: `paraclete`, `shahadah`, `documentary-hypothesis` and `ahruf`, each tied to an existing article and carrying six questions. Site Setup 236 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.360]
 
 ### Fixed

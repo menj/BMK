@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.360
+Stable tag: 3.0.361
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.361 =
+Four new glossary entries: Paraclete, Shahadah, Documentary Hypothesis and Ahruf, each tied to an article on the site. Site Setup version 236.
 
 = 3.0.360 =
 One sentence removed from the Baptism glossary entry. Site Setup version 235.
@@ -1252,6 +1255,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.361 =
+* Added: four glossary entries with six questions each, drawn from the site's own articles: Paraclete (*The Paraclete in John 14 to 16*), Shahadah (*The Shahadah and the Nicene Creed*), Documentary Hypothesis and Ahruf (*How Many Versions of the Qur'an?*). Site Setup 236 runs `glossary_expand` and `salutations`.
 
 = 3.0.360 =
 * Fixed: the Baptism glossary entry no longer carries a sentence the source does not support. Site Setup 235 runs `glossary_fixes` and `salutations`.
