@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.364]
+
+### Added
+- Glossary: `makr`, `haman`, `talut`, `passover` and `pontius-pilate`, each tied to an existing article and carrying six questions. This brings the glossary to 100 entries. Site Setup 239 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.363]
 
 ### Added
