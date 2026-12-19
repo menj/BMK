@@ -51,6 +51,61 @@
 		watch();
 	}
 
+	/* 3.0.357: the table of contents follows the reader, as a button that opens the same list. */
+	var box = cfg.toc ? document.querySelector( '.wp-toc' ) : null;
+	if ( box ) {
+		var links = [].slice.call( box.querySelectorAll( 'a[href^="#"]' ) );
+		if ( links.length ) {
+			var label = cfg.tocLabel || 'Contents';
+			var btn = document.createElement( 'button' );
+			btn.type = 'button';
+			btn.className = 'bismika-tocbtn';
+			btn.setAttribute( 'aria-label', label );
+			btn.setAttribute( 'aria-expanded', 'false' );
+			btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+			var panel = document.createElement( 'nav' );
+			panel.className = 'bismika-tocpanel';
+			panel.hidden = true;
+			panel.setAttribute( 'aria-label', label );
+			var ttl = document.createElement( 'div' );
+			ttl.className = 'bismika-tocpanel__title';
+			ttl.textContent = label;
+			panel.appendChild( ttl );
+			var items = [];
+			links.forEach( function ( a ) {
+				var c = document.createElement( 'a' );
+				c.href = a.getAttribute( 'href' );
+				c.textContent = a.textContent;
+				if ( a.closest( 'ul ul, ol ol, ul ol, ol ul' ) ) { c.className = 'is-sub'; }
+				panel.appendChild( c );
+				var t = document.getElementById( decodeURIComponent( c.hash.slice( 1 ) ) );
+				if ( t ) { items.push( { el: t, link: c } ); }
+			} );
+			document.body.appendChild( panel );
+			document.body.appendChild( btn );
+			document.body.classList.add( 'bismika-has-toc' );
+			var open = function ( on ) {
+				panel.hidden = ! on;
+				btn.classList.toggle( 'is-open', on );
+				btn.setAttribute( 'aria-expanded', on ? 'true' : 'false' );
+			};
+			var mark = function () {
+				var past = box.getBoundingClientRect().bottom < 0;
+				btn.classList.toggle( 'is-on', past );
+				if ( ! past && ! panel.hidden ) { open( false ); }
+				var cur = null;
+				items.forEach( function ( it ) { if ( it.el.getBoundingClientRect().top < 140 ) { cur = it; } } );
+				items.forEach( function ( it ) { it.link.classList.toggle( 'is-current', it === cur ); } );
+			};
+			window.addEventListener( 'scroll', mark, { passive: true } );
+			btn.addEventListener( 'click', function () { open( panel.hidden ); } );
+			panel.addEventListener( 'click', function ( e ) { if ( e.target.tagName === 'A' ) { open( false ); } } );
+			document.addEventListener( 'keydown', function ( e ) { if ( e.key === 'Escape' && ! panel.hidden ) { open( false ); btn.focus(); } } );
+			document.addEventListener( 'click', function ( e ) { if ( ! panel.hidden && ! panel.contains( e.target ) && ! btn.contains( e.target ) ) { open( false ); } } );
+			mark();
+		}
+	}
+
 	if ( cfg.size ) {
 		var head = document.querySelector( '.bismika-metabar' );
 		if ( ! head ) { return; }

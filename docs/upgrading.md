@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.357
+
+No Site Setup step. Clear the cache afterwards; the option is in Theme Options, Single Posts, Table of contents.
+
+---
+
 ## 3.0.356
 
 No Site Setup step. Clear the cache afterwards; the two new options are in Theme Options, Single Posts, Reading.

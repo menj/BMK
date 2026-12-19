@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.356
+Stable tag: 3.0.357
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.357 =
+The table of contents now follows the reader: a round button opens the same list in a card. Turn it off in Theme Options, Single Posts. Clear the cache afterwards.
 
 = 3.0.356 =
 A back-to-top button and a short list of more articles by the same writer under each article. Both can be turned off in Theme Options, Single Posts. Clear the cache afterwards.
@@ -1240,6 +1243,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.357 =
+* Added: a contents button that follows the reader past the table of contents and opens the same list in a card, marking the section being read (`bismika_toc_float`). No Site Setup step.
 
 = 3.0.356 =
 * Added: a back-to-top button on articles (Theme Options, Single Posts, Reading) and a `[bismika_more_writer]` list of up to three other articles by the writer named in the Writer field, set under the article before Latest Articles. No Site Setup step.
