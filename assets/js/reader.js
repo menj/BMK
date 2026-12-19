@@ -31,6 +31,26 @@
 		req();
 	}
 
+	if ( cfg.top ) {
+		var up = document.createElement( 'button' );
+		up.type = 'button';
+		up.className = 'bismika-top';
+		up.setAttribute( 'aria-label', cfg.topLabel || 'Back to top' );
+		up.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+		document.body.appendChild( up );
+		var shown = false;
+		var watch = function () {
+			var on = window.pageYOffset > window.innerHeight;
+			if ( on !== shown ) { shown = on; up.classList.toggle( 'is-on', on ); }
+		};
+		window.addEventListener( 'scroll', watch, { passive: true } );
+		up.addEventListener( 'click', function () {
+			var calm = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+			window.scrollTo( { top: 0, behavior: calm ? 'auto' : 'smooth' } );
+		} );
+		watch();
+	}
+
 	if ( cfg.size ) {
 		var head = document.querySelector( '.bismika-metabar' );
 		if ( ! head ) { return; }

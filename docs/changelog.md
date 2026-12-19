@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.356]
+
+### Added
+- Articles: a back-to-top button (`bismika_reader_top`, `assets/js/reader.js`) and `[bismika_more_writer]` (`inc/reader.php`), up to three other articles by the writer in the Writer field, shown above Latest Articles (`bismika_more_writer`). Both are on by default, hidden in print and need no Site Setup step.
+
+---
+
+## [3.0.355]
+
+### Added
+- Glossary: `docetism`, `ebionites`, `marcionism` and `virgin-birth`, each with a reading list and six questions, from Ignatius, Irenaeus, the gospels, 1 and 2 John and the Qur'an. Site Setup 233 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.354]
 
 ### Added
