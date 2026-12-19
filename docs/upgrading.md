@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.347
+
+Site Setup 225 runs `articles`, `footnote_order` and `salutations`: the article `muhammad-cross-dressing` points to the renamed picture. Clear the cache afterwards.
+
 ## 3.0.346
 
 No Site Setup run. Clear the cache, so articles load the new note script and show the nofollow links.
