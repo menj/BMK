@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.349]
+
+### Added
+- Glossary: three entries written from the primary sources, each with a reading list and six questions: `immaculate-conception` (Pius IX, *Ineffabilis Deus*; Aquinas, *Summa* III q. 27; Luke 1; Qur'an 3:35-42; al-Bukhari 3431 and Muslim 2366), `filioque` (the creed of 381, Toledo 589, Ephesus 431, Tertullian against Praxeas; focus keywords Filioque, Theotokos, Modalism) and `apostle` (Luke 6:13, Acts 1:21-22, Galatians 1:1, Qur'an 3:52). Site Setup 227 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.348]
 
 ### Fixed
