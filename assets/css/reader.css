@@ -52,4 +52,17 @@
 .bismika-new ul,.bismika-contributors ul{padding-left:1.2rem}
 .bismika-contributors details{margin:.6rem 0;padding:.4rem 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .bismika-contributors summary{cursor:pointer}
-@media print{.bismika-progress,.bismika-textsize{display:none}}
+/* 3.0.356: back to top, and more from the writer */
+.bismika-top { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--bm-border); border-radius: 50%; background: #fff; color: var(--bm-navy); box-shadow: var(--bm-shadow-lift, 0 6px 18px rgba(21,39,76,.16)); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s, background .2s, color .2s; }
+.bismika-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.bismika-top:hover, .bismika-top:focus-visible { background: var(--bm-accent); border-color: var(--bm-accent); color: #fff; }
+.bismika-top:focus-visible { outline: 2px solid var(--bm-gold, #b8913a); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bismika-top { transition: none; } }
+.bismika-morewriter { margin-top: 2.5rem; padding: 1.25rem 1.5rem; background: var(--bm-light); border: 1px solid var(--bm-border); border-radius: 16px; }
+.bismika-morewriter__title { margin: 0 0 .6rem; font-size: 1.15rem; color: var(--bm-navy); }
+.bismika-morewriter__list { margin: 0; padding: 0; list-style: none; }
+.bismika-morewriter__list li { padding: .5rem 0; border-top: 1px solid var(--bm-border); }
+.bismika-morewriter__list li:first-child { border-top: 0; }
+.bismika-morewriter__list a { font-weight: 600; text-decoration: none; }
+.bismika-morewriter__list a:hover { text-decoration: underline; }
+@media print{.bismika-progress,.bismika-textsize,.bismika-top,.bismika-morewriter{display:none}}

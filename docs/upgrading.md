@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.356
+
+No Site Setup step. Clear the cache afterwards; the two new options are in Theme Options, Single Posts, Reading.
+
+---
+
 ## 3.0.355
 
 Site Setup 233 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
