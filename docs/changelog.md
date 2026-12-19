@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.355]
+
+### Added
+- Glossary: `docetism`, `ebionites`, `marcionism` and `virgin-birth`, each with a reading list and six questions, from Ignatius, Irenaeus, the gospels, 1 and 2 John and the Qur'an. Site Setup 233 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.354]
 
 ### Added
