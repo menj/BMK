@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.358
+Stable tag: 3.0.359
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.359 =
+Four new glossary entries: Nestorianism, Second Coming, Antichrist and Baptism. Site Setup version 234.
 
 = 3.0.358 =
 Structured data now covers FAQ pages, the abstract, tables, the Glossary and the response indexes; Rank Math's own nodes still win. Clear the cache afterwards.
@@ -1246,6 +1249,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.359 =
+* Added: four glossary entries with sources and six questions each: Nestorianism (Cyril of Alexandria at Ephesus), Second Coming (Acts, Paul, al-Bukhari no. 3448), Antichrist (1 John, 2 Thessalonians, al-Bukhari nos. 7131, 7123, 3441) and Baptism (Matthew 28:19, Acts 2:38, *Didache* 7). Site Setup 234 runs `glossary_expand` and `salutations`.
 
 = 3.0.358 =
 * Added: structured data the graph lacked, in `inc/schema-more.php`: FAQPage, the article's abstract, Table, DefinedTerm and DefinedTermSet for the Glossary, an ItemList for each response index, and a ContactPoint on the Organization. Rank Math's node of the same type is kept and the theme's dropped. No Site Setup step.
