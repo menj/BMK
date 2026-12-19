@@ -61,9 +61,14 @@
 .wp-toc-list a {
 	color: var(--bm-text, inherit);
 }
+.wp-toc-list a {
+	border-bottom: 0;
+	text-decoration: none;
+}
 .wp-toc-list a:hover,
 .wp-toc-list a:focus-visible {
-	border-bottom-color: var(--bm-accent, currentColor);
+	border-bottom: 0;
+	text-decoration: none;
 	color: var(--bm-link, inherit);
 }
 
