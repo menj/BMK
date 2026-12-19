@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.352
+
+Site Setup 230 runs `article_fixes`, `faq_blocks`, `footnote_order` and `salutations`. Clear the cache afterwards.
+
 ## 3.0.351
 
 Site Setup 229 runs `article_tags`. Clear the cache afterwards.
