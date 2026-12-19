@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.354]
+
+### Added
+- Draft article `isaiah-7-14`: "Isaiah 7:14 and Matthew 1:23: Does ʿAlmah Mean Virgin?" (about 2,100 words with notes), a reply to Alexander E. Stewart's Crossway chapter on the virgin birth. It uses Isaiah 7 to 9, Matthew 1, Irenaeus (*Against Heresies* 3.21.1) and Qur'an 3:47 and 3:59, with six questions and six tags. The Crossway page is cited with `rel="nofollow noopener"`.
+- Featured image `images/christianity/isaiah-7-14-almah-hebrew-script.webp`: a crop of Crossway's collage (the Hebrew lettering and starburst; the figure drawing is cropped out), used with the owner's permission; recorded in `featured-images.json`. Site Setup 232.
+
+---
+
+## [3.0.353]
+
+### Added
+- `al-zutt-riding-allegation`: the footnote for the historical sentence in "Who were the al-Zuṭṭ?" (Bosworth, "al-Zuṭṭ", *Encyclopaedia of Islam*, Second Edition, Brill, 2012, doi 10.1163/1573-3912_islam_sim_8217), in MLA form and linked on the DOI. The insert is `bm:zutt-who-2`, which replaces `bm:zutt-who`. Site Setup 231.
+
+---
+
 ## [3.0.352]
 
 ### Added

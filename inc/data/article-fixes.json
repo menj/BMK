@@ -445,8 +445,18 @@
    },
    {
     "before": ">Polemical weapon</h2>",
-    "marker": "bm:zutt-who",
-    "html": "<!-- bm:zutt-who -->\n<!-- wp:heading {\"anchor\":\"who-were-the-al-zutt\"} -->\n<h2 class=\"wp-block-heading\" id=\"who-were-the-al-zutt\">Who were the al-Zuṭṭ?</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The al-Zuṭṭ (الزطّ; also al-Zutt, alzutt, al-Zoot and al-Zitt) were Jat communities of the Indian subcontinent, many of them settled in lower Iraq in the early Islamic centuries. In the narration the name stands in a comparison (“as though they were al-Zuṭṭ”), so it names a people and describes no act. The allegation rests on another word, the verb يركبون (<em>yarkabūn</em>), and its Arabic usage settles the question.</p>\n<!-- /wp:paragraph -->\n\n"
+    "marker": "bm:zutt-who-2",
+    "supersedes": [
+     "bm:zutt-who"
+    ],
+    "supersedes_until": ">Polemical weapon</h2>",
+    "html": "<!-- bm:zutt-who-2 -->\n<!-- wp:heading {\"anchor\":\"who-were-the-al-zutt\"} -->\n<h2 class=\"wp-block-heading\" id=\"who-were-the-al-zutt\">Who were the al-Zuṭṭ?</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The al-Zuṭṭ (الزطّ; also al-Zutt, alzutt, al-Zoot and al-Zitt) were Jat communities of the Indian subcontinent, many of them settled in lower Iraq in the early Islamic centuries.<sup data-fn=\"d5218e2b-2914-57bc-a6dc-907780918fb2\" class=\"fn\"><a href=\"#d5218e2b-2914-57bc-a6dc-907780918fb2\" id=\"d5218e2b-2914-57bc-a6dc-907780918fb2-link\">0</a></sup> In the narration the name stands in a comparison (“as though they were al-Zuṭṭ”), so it names a people and describes no act. The allegation rests on another word, the verb يركبون (<em>yarkabūn</em>), and its Arabic usage settles the question.</p>\n<!-- /wp:paragraph -->\n\n",
+    "notes": [
+     {
+      "id": "d5218e2b-2914-57bc-a6dc-907780918fb2",
+      "content": "Bosworth, C. E. “al-Zuṭṭ.” <em>Encyclopaedia of Islam</em>, Second Edition, Brill, 2012, <a href=\"https://doi.org/10.1163/1573-3912_islam_sim_8217\" rel=\"noopener\">doi.org/10.1163/1573-3912_islam_sim_8217</a>."
+     }
+    ]
    }
   ],
   "before-prophethood": {

@@ -3310,5 +3310,17 @@
 		"width": 1280,
 		"height": 720,
 		"photo_id": 2615744
+	},
+	"isaiah-7-14": {
+		"file": "images/christianity/isaiah-7-14-almah-hebrew-script.webp",
+		"title": "Hebrew lettering and a starburst",
+		"alt": "Dark Hebrew lettering over a gold and red patterned page, beside a torn paper starburst of rays and stars, for the study of Isaiah 7:14",
+		"credit": "Collage by Crossway, used with the owner's permission",
+		"creator": "Crossway",
+		"source": "https://www.crossway.org/articles/is-the-virgin-birth-actually-fulfilling-scripture/",
+		"license": "Used with the permission of the site owner",
+		"width": 1280,
+		"height": 813,
+		"photo_id": "crossway-virgin-birth-collage"
 	}
 }
