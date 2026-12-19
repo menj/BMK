@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.363]
+
+### Added
+- Glossary: `epistle-to-the-hebrews`, `angel-of-the-lord`, `shafaa`, `mujizat` and `jerusalem-decree`, each tied to an existing article and carrying six questions. Site Setup 238 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.362]
 
 ### Added
