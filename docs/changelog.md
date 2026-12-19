@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.359]
+
+### Added
+- Glossary: `nestorianism`, `second-coming`, `antichrist` and `baptism`, each with a reading list and six questions, from Cyril of Alexandria, the New Testament, the *Didache*, al-Bukhari and the Qur'an. Site Setup 234 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.358]
 
 ### Added
