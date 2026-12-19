@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.353]
+
+### Added
+- `al-zutt-riding-allegation`: the footnote for the historical sentence in "Who were the al-Zuṭṭ?" (Bosworth, "al-Zuṭṭ", *Encyclopaedia of Islam*, Second Edition, Brill, 2012, doi 10.1163/1573-3912_islam_sim_8217), in MLA form and linked on the DOI. The insert is `bm:zutt-who-2`, which replaces `bm:zutt-who`. Site Setup 231.
+
+---
+
 ## [3.0.352]
 
 ### Added

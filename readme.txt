@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.352
+Stable tag: 3.0.353
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.353 =
+The al-Zutt section on the al-Zuṭṭ carries its note (Bosworth, Encyclopaedia of Islam). Site Setup version 231.
 
 = 3.0.352 =
 The al-Zutt article gains a section on who the al-Zuṭṭ were and a FAQ question on the name. Site Setup version 230.
@@ -1228,6 +1231,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.353 =
+* Added: the note for "Who were the al-Zuṭṭ?": Bosworth, "al-Zuṭṭ", *Encyclopaedia of Islam*, Second Edition, Brill, 2012, linked on its DOI (insert `bm:zutt-who-2` replaces `bm:zutt-who`). Site Setup 231.
 
 = 3.0.352 =
 * Added: al-Zutt article: section "Who were the al-Zuṭṭ?" before "Polemical weapon" (`inserts`, marker `bm:zutt-who`) and a seventh FAQ question on the name (`faq-edits.json`). Site Setup 230 runs `article_fixes`, `faq_blocks`, `footnote_order` and `salutations`.
