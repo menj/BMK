@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.350]
+
+### Added
+- Glossary: `sabbath`, `covenant`, `nephilim` and `gospel-of-john`, each with a reading list and six questions, from Genesis, Exodus, Jeremiah, Hebrews, Mark, Romans, Colossians, John, Irenaeus and the Qur'an. Site Setup 228 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.349]
 
 ### Added
