@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.348]
+
+### Fixed
+- Glossary entries: the canonical gospels are written with a small g (`crucifixion`, `resurrection`, `ego-eimi`, `council-of-nicaea`, `paul-of-tarsus`, `injil`); `ʿĪsā` and `Mūsā` in the short entries become `Isa ﵇` and `Musa ﵇`, the form the articles use; 17 Bible references in prose are linked to the verse. Reading-list titles, quotations and FAQ questions are left as written.
+- New step `glossary_fixes` (`inc/data/glossary-fixes.json`) applies the same corrections to entries already on the site, since `glossary` and `glossary_expand` write an entry only once. Site Setup 226 runs `glossary_fixes` and `salutations`.
+
+---
+
 ## [3.0.347]
 
 ### Changed
