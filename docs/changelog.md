@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.362]
+
+### Added
+- Glossary: `ridda`, `dawah`, `milk-al-yamin` and `ahad`, each tied to an existing article and carrying six questions. Site Setup 237 runs `glossary_expand` and `salutations`.
+
+---
+
 ## [3.0.361]
 
 ### Added
