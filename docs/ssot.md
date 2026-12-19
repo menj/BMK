@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.350. This file records how the theme is built and the decisions
+Version 3.0.352. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -318,7 +318,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs once per `BISMIKA_SETUP_VERSION` (now "228"; `BISMIKA_SETUP_ADDED`
+Runs once per `BISMIKA_SETUP_VERSION` (now "230"; `BISMIKA_SETUP_ADDED`
 lists the steps a site at an older version runs alone), for a user with
 `manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
 inside the admin request: while a version is pending, `inc/site-setup/progress.php`
@@ -1389,6 +1389,7 @@ Site Setup at 3.0.2 (version 11):
 | `privacy` | `inc/data/pages/privacy-policy.json` | publishes the Privacy Policy unless one is published; sets Settings, Privacy |
 | `domains` | `inc/data/domains.json` | links to moved sites rewritten in posts, fields, terms, comments, Theme Options |
 | `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
+| `article_tags` | `inc/data/article-tags.json` | six tags at most per article, lowercase, keyword first; articles in the file take exactly those tags, others over six keep the six most used; start-here tags stay (3.0.351) |
 | `glossary_fixes` | `inc/data/glossary-fixes.json` | corrects glossary entries already on the site by exact phrase (canonical gospels, Isa and Musa, linked Bible references); excerpts take the plain words (3.0.348) |
 | `source_names` | (code) | source sites linked from the cited words, never named, in text and footnotes |
 | `source_links` | `source-links.json` | links to polemical material (answering-islam, Faithfreedom, Freethought Mecca and the like, and the missionary sources of the Qureshi article) get `rel="nofollow"`; links to dead hosts point to their archive copy; regex edits to a note. Own articles only, content and notes. From 3.0.346 `bismika_polemical_nofollow()` in `inc/links.php` also applies the same list as every page is shown (all articles, notes, excerpts and widgets; an archive copy is judged by the page it copies) |

@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.352]
+
+### Added
+- `al-zutt-riding-allegation`: the section "Who were the al-Zuṭṭ?" before "Polemical weapon", and a seventh FAQ question, "What does al-Zutt mean, and what does the name prove about the allegation?". The historical sentence carries no note yet; the citation (Bosworth, "Zuṭṭ", *Encyclopaedia of Islam*, 2nd ed.) awaits its volume, year and pages. Site Setup 230.
+
+---
+
+## [3.0.351]
+
+### Changed
+- Tags: 45 seeded articles carry six tags at most, in lowercase, with the search term first (`inc/data/article-tags.json`); two articles that had none now have six. New step `article_tags` applies the list to articles already on the site, keeps the start-here tags, and cuts any other article over six to its six most used tags. Journaled. Site Setup 229.
+
+---
+
 ## [3.0.350]
 
 ### Added
