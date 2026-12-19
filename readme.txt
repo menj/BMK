@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.348
+Stable tag: 3.0.349
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.349 =
+Three new glossary entries: Immaculate Conception, Filioque, Theotokos and Modalism, and Apostle. Site Setup version 227.
 
 = 3.0.348 =
 Glossary entries are corrected: canonical gospels in lower case, Isa and Musa as elsewhere on the site, and Bible references linked to the verse. Site Setup version 226.
@@ -1216,6 +1219,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.349 =
+* Added: three glossary entries with sources and six questions each: Immaculate Conception (Ineffabilis Deus, Aquinas, Luke 1, 3:35-36, al-Bukhari 3431), Filioque, Theotokos and Modalism (the creed of 381, Ephesus 431, Tertullian against Praxeas), and Apostle (Acts 1:21-22, Paul, 3:52). Site Setup 227 runs `glossary_expand` and `salutations`.
 
 = 3.0.348 =
 * Fixed: glossary entries (seed and live) write the canonical gospels in lower case (owner's rule, 2026-12-13), name Isa and Musa with the ligature as the articles do, and link 17 Bible references to the verse. New step `glossary_fixes` (`inc/data/glossary-fixes.json`) corrects entries already on the site.
