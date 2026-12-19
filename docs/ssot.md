@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.356. This file records how the theme is built and the decisions
+Version 3.0.358. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -89,6 +89,7 @@ BMK/
                        attributes, a link, a heading, code or a script (3.0.42)
     ads.php            AdSense slots (section 7)
     schema.php         schema.org graph, merged into Rank Math's (sections 9f, 9h)
+    schema-more.php    FAQPage, abstract, Table, DefinedTerm, glossary and index lists (3.0.358)
     head.php           analytics, head code, canonical, meta description, Open Graph
     links.php          internal links on the site's permalinks
     content-fixes.php  repairs as articles are drawn: BCE/CE, stored tags, ʿayn backticks, code as
@@ -668,6 +669,14 @@ Article-typed node) and skips WebSite, Organization, WebPage types,
 BreadcrumbList and Person when Rank Math has them. `bismika_rank_math_prints()`
 is false for an unconnected install (`\RankMath\Helper::is_invalid_registration()`);
 `bismika_seo_plugin_prints()` gates the theme's own head tags and graph.
+3.0.358: every type is one-of-a-kind (Rank Math's stands) except the repeating
+ImageObject, Quotation, VideoObject, Comment, DefinedTerm, ListItem, Question,
+Answer, WebPageElement, Table and Person. `inc/schema-more.php` adds, through
+`bismika_schema_nodes`: FAQPage (`#faq`, from the Rank Math FAQ blocks), the
+Article `abstract` property (the Abstract box), Table nodes (`#table-N`, also in
+the article's `hasPart`), DefinedTerm (`#term`) and DefinedTermSet (`#termset`)
+for the Glossary, an ItemList for response indexes, and a ContactPoint on the
+Organization.
 Image credit fields read attachment meta `_bismika_credit`, `_bismika_license`,
 `_bismika_source`, `_bismika_creator`.
 

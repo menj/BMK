@@ -6,6 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.358]
+
+### Added
+- Structured data (`inc/schema-more.php`): FAQPage from the Rank Math FAQ blocks, the Abstract box as the article's `abstract`, Table nodes, DefinedTerm and DefinedTermSet for the Glossary, an ItemList for each response index and a ContactPoint on the Organization.
+
+### Changed
+- `inc/schema.php`: Rank Math's node wins for every type except the repeating ones (images, quotations, videos, comments, terms, tables, people). No Site Setup step.
+
+---
+
+## [3.0.357]
+
+### Changed
+- Table of contents: restyled as a card (`assets/css/toc.css`) with a title bar, dividers and a gold marker on the row under the pointer. Hidden in print; no Site Setup step.
+
+---
+
 ## [3.0.356]
 
 ### Added

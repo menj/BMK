@@ -664,12 +664,14 @@ add_filter( 'rank_math/json_ld', function ( $data, $jsonld = null ) {
 			}
 		}
 	}
-	$singletons = array( 'WebSite', 'Organization', 'NewsMediaOrganization', 'BreadcrumbList', 'WebPage', 'CollectionPage', 'ProfilePage', 'SearchResultsPage', 'AboutPage', 'ContactPage', 'WPHeader', 'WPFooter', 'Book' );
+	// Every type is one-of-a-kind except these, which a page repeats (3.0.358):
+	// where Rank Math prints a node of any other type, Rank Math's stands.
+	$repeats = array( 'ImageObject', 'Quotation', 'VideoObject', 'Comment', 'DefinedTerm', 'ListItem', 'Question', 'Answer', 'WebPageElement', 'Table', 'Person' );
 	foreach ( $ours as $role => $node ) {
 		$types = (array) $node['@type'];
 		$dupe  = false;
 		foreach ( $types as $t ) {
-			if ( in_array( $t, $singletons, true ) && isset( $have[ $t ] ) ) {
+			if ( ! in_array( $t, $repeats, true ) && isset( $have[ $t ] ) ) {
 				$dupe = true;
 			}
 		}
