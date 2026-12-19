@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.349
+Stable tag: 3.0.350
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.350 =
+Four new glossary entries: Sabbath, Covenant, Nephilim and Gospel of John. Site Setup version 228.
 
 = 3.0.349 =
 Three new glossary entries: Immaculate Conception, Filioque, Theotokos and Modalism, and Apostle. Site Setup version 227.
@@ -1219,6 +1222,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.350 =
+* Added: four glossary entries with sources and six questions each: Sabbath, Covenant, Nephilim and Gospel of John (Irenaeus, *Against Heresies* 3.1.1). Site Setup 228 runs `glossary_expand` and `salutations`.
 
 = 3.0.349 =
 * Added: three glossary entries with sources and six questions each: Immaculate Conception (Ineffabilis Deus, Aquinas, Luke 1, 3:35-36, al-Bukhari 3431), Filioque, Theotokos and Modalism (the creed of 381, Ephesus 431, Tertullian against Praxeas), and Apostle (Acts 1:21-22, Paul, 3:52). Site Setup 227 runs `glossary_expand` and `salutations`.
