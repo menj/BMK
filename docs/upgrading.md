@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.348
+
+Site Setup 226 runs `glossary_fixes` and `salutations`. Clear the cache afterwards.
+
 ## 3.0.347
 
 Site Setup 225 runs `articles`, `footnote_order` and `salutations`: the article `muhammad-cross-dressing` points to the renamed picture. Clear the cache afterwards.
