@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.358
+
+No Site Setup step. Clear the cache afterwards.
+
+---
+
 ## 3.0.357
 
 No Site Setup step. Clear the cache afterwards.

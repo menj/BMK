@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.357
+Stable tag: 3.0.358
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.358 =
+Structured data now covers FAQ pages, the abstract, tables, the Glossary and the response indexes; Rank Math's own nodes still win. Clear the cache afterwards.
 
 = 3.0.357 =
 The table of contents takes a card look: title bar, dividers and a gold marker under the pointer. Clear the cache afterwards.
@@ -1243,6 +1246,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.358 =
+* Added: structured data the graph lacked, in `inc/schema-more.php`: FAQPage, the article's abstract, Table, DefinedTerm and DefinedTermSet for the Glossary, an ItemList for each response index, and a ContactPoint on the Organization. Rank Math's node of the same type is kept and the theme's dropped. No Site Setup step.
+* Changed: the merge with Rank Math now treats every type as one-of-a-kind except those a page repeats (images, quotations, videos, comments, terms, tables).
 
 = 3.0.357 =
 * Changed: the table of contents (`assets/css/toc.css`) is restyled as a card with a title bar, dividers and a gold marker on the row under the pointer. No Site Setup step.
