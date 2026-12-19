@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.354
+
+Site Setup 232 runs `articles`, `footnote_order` and `salutations`. Clear the cache afterwards.
+
 ## 3.0.353
 
 Site Setup 231 runs `article_fixes`, `footnote_order`, `note_style` and `salutations`. Clear the cache afterwards.

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.353
+Stable tag: 3.0.354
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.354 =
+New draft article: Isaiah 7:14 and Matthew 1:23, a reply to the Crossway chapter on the virgin birth, with its featured image. Site Setup version 232.
 
 = 3.0.353 =
 The al-Zutt section on the al-Zuṭṭ carries its note (Bosworth, Encyclopaedia of Islam). Site Setup version 231.
@@ -1231,6 +1234,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.354 =
+* Added: draft article `isaiah-7-14` ("Isaiah 7:14 and Matthew 1:23: Does ʿAlmah Mean Virgin?"), a reply to Stewart's Crossway chapter from Isaiah 7 to 9, Matthew 1, Irenaeus 3.21.1 and the Qur'an, with six questions, six tags and a featured image used with the owner's permission. Site Setup 232 runs `articles`, `footnote_order` and `salutations`.
 
 = 3.0.353 =
 * Added: the note for "Who were the al-Zuṭṭ?": Bosworth, "al-Zuṭṭ", *Encyclopaedia of Islam*, Second Edition, Brill, 2012, linked on its DOI (insert `bm:zutt-who-2` replaces `bm:zutt-who`). Site Setup 231.
