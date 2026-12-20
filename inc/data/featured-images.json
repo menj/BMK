@@ -3322,5 +3322,17 @@
 		"width": 1280,
 		"height": 813,
 		"photo_id": "crossway-virgin-birth-collage"
+	},
+	"mubahala": {
+		"file": "images/history/mubahala-photo.webp",
+		"title": "A camel caravan crossing dunes in the desert",
+		"alt": "A camel caravan crossing dunes, like the delegation of Najran that came to the Prophet for the mubahala",
+		"credit": "Photo by Sergey Pesterev on Pexels",
+		"creator": "Sergey Pesterev",
+		"source": "https://www.pexels.com/photo/a-camels-walking-on-the-desert-8357638/",
+		"license": "https://www.pexels.com/license/",
+		"width": 1280,
+		"height": 853,
+		"photo_id": 8357638
 	}
 }

@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.367
+
+Site Setup 242 publishes the Mubahala article and glossary entry. Clear the cache afterwards.
+
+---
+
 ## 3.0.366
 
 Site Setup 241 runs `schedule`. Clear the cache afterwards.
