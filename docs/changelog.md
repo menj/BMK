@@ -9,7 +9,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ## [3.0.366]
 
 ### Fixed
-- Schedule: `missionary-belligerence` (now Wood Chopped Down) is in the `redate` list, so its date moves from 15 January 2027 to 8 December 2026 and the article no longer shows a future date. Site Setup 241 runs `schedule`.
+- Schedule: `missionary-belligerence` (now Wood Chopped Down) is in the `redate` list, so its date moves from 15 January 2027 to 27 November 2026 and the article no longer shows a future date. Site Setup 241 runs `schedule`.
 
 ---
 
