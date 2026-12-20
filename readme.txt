@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.365
+Stable tag: 3.0.366
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.366 =
+Wood Chopped Down no longer shows 15 January 2027: its date is reset to 8 December 2026. Site Setup version 241.
 
 = 3.0.365 =
 The Taqiyya, Dhimmi and Injil glossary entries now link to the matching entries in the Best of Islam glossary. Site Setup version 240.
@@ -1267,6 +1270,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.366 =
+* Fixed: Wood Chopped Down (once Christian Missionary Belligerence) kept its first date of 15 January 2027 on the live site, because the redate of 8 December 2026 was skipped for an article already redated. It is now in the `redate` list. Site Setup 241 runs `schedule`.
 
 = 3.0.365 =
 * Added: a link from each of the Taqiyya, Dhimmi and Injil glossary entries to the matching entry in the Best of Islam glossary. Site Setup 240 runs `glossary_fixes` and `salutations`.
