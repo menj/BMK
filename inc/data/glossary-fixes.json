@@ -55,6 +55,10 @@
 			[
 				"gave to ʿĪsā (Qur",
 				"gave to Isa ﵇ (Qur"
+			],
+			[
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"/the-authentic-gospel-of-jesus/\"",
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"https://bestofislam.org/glossary/injil/\" rel=\"noopener\">Injil in the Best of Islam glossary</a></li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li><a href=\"/the-authentic-gospel-of-jesus/\""
 			]
 		],
 		"incarnation": [
@@ -181,6 +185,18 @@
 			[
 				" The word chosen for the verse draws on the same picture as the rite.",
 				""
+			]
+		],
+		"taqiyya": [
+			[
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"/taqiyya/\"",
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"https://bestofislam.org/glossary/taqiyya/\" rel=\"noopener\">Taqiyya in the Best of Islam glossary</a></li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li><a href=\"/taqiyya/\""
+			]
+		],
+		"dhimmi": [
+			[
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"/jizya-in-islam/\"",
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"https://bestofislam.org/glossary/dhimmi/\" rel=\"noopener\">Dhimmi in the Best of Islam glossary</a></li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li><a href=\"/jizya-in-islam/\""
 			]
 		]
 	}

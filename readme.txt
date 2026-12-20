@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.364
+Stable tag: 3.0.365
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.365 =
+The Taqiyya, Dhimmi and Injil glossary entries now link to the matching entries in the Best of Islam glossary. Site Setup version 240.
 
 = 3.0.364 =
 Five new glossary entries: Makr, Haman, Talut, Passover and Pontius Pilate, each tied to an article on the site. Site Setup version 239.
@@ -1264,6 +1267,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.365 =
+* Added: a link from each of the Taqiyya, Dhimmi and Injil glossary entries to the matching entry in the Best of Islam glossary. Site Setup 240 runs `glossary_fixes` and `salutations`.
 
 = 3.0.364 =
 * Added: five glossary entries with six questions each, drawn from the site's own articles: Makr (*Best of Planners*), Haman (*Haman in the Qur'an*), Talut (*Talut and Saul*), Passover (*The Crucifixion and the Passover Date*) and Pontius Pilate (*Pilate and the Death of Jesus*). Site Setup 239 runs `glossary_expand` and `salutations`.
