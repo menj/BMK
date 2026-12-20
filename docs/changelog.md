@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.365]
+
+### Added
+- Glossary: `taqiyya`, `dhimmi` and `injil` each link to the matching entry in the Best of Islam glossary (`bestofislam.org`). Site Setup 240 runs `glossary_fixes` and `salutations`.
+
+---
+
 ## [3.0.364]
 
 ### Added

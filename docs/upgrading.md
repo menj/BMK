@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.365
+
+Site Setup 240 runs `glossary_fixes` and `salutations`. Clear the cache afterwards.
+
+---
+
 ## 3.0.364
 
 Site Setup 239 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
