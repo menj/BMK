@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.367]
+
+### Added
+- Article `mubahala` (`inc/data/articles/2026-11-mubahala.json`), with a featured photograph in `media/images/history/` and six tags.
+- Glossary: `mubahala`, tied to the article, with six questions. Site Setup 242 runs `articles`, `photos`, `article_tags`, `glossary_expand`, `footnote_order` and `salutations`.
+
+---
+
 ## [3.0.366]
 
 ### Fixed

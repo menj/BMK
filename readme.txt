@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.366
+Stable tag: 3.0.367
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.367 =
+A new article, Mubahala: The Curse of Allah on the Liars in Qur'an 3:61, with a Mubahala glossary entry. Site Setup version 242.
 
 = 3.0.366 =
 Wood Chopped Down no longer shows 15 January 2027: its date is reset to 27 November 2026. Site Setup version 241.
@@ -1270,6 +1273,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.367 =
+* Added: the article *Mubahala* (Qur'an 3:61, Ibn Kathir, al-Tabari, al-Bukhari no. 4380, Muslim no. 2404) with a featured photograph and six tags, and a Mubahala glossary entry with six questions. Site Setup 242 runs `articles`, `photos`, `article_tags`, `glossary_expand`, `footnote_order` and `salutations`.
 
 = 3.0.366 =
 * Fixed: Wood Chopped Down (once Christian Missionary Belligerence) kept its first date of 15 January 2027 on the live site, because the redate to an earlier date was skipped for an article already redated. It is now in the `redate` list. Site Setup 241 runs `schedule`.
