@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.366
+
+Site Setup 241 runs `schedule`. Clear the cache afterwards.
+
+---
+
 ## 3.0.365
 
 Site Setup 240 runs `glossary_fixes` and `salutations`. Clear the cache afterwards.
