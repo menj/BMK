@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.378
+
+Run Site Setup once (244): it restores the missing notes, corrects dead links in notes and adds the Footnotes block where an article lacks it. Then clear the page cache.
+
 ## 3.0.377
 
 No Site Setup run. Clear the page cache, so the Apostate Prophet series page shows its portrait.
