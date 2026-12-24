@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.373]
+
+### Changed
+- `assets/css/series.css`: the series-preamble portrait is unboxed and larger. The white card, hairline, shadow and caption rule (3.0.371) are gone; the picture is 260px wide (from 172px) with 6px corners, and the caption sits under it on the page background, the name in the serif at 17px and the date in the sans at 13px. Phones place it above the text at the picture's own width, 320px at most, in place of the 84px row.
+- `inc/data/series-preambles/sam-shamoun.html`: the picture's width and height attributes give its real size, 320 by 320.
+
+---
+
 ## [3.0.372]
 
 ### Changed

@@ -130,22 +130,19 @@
 	border-bottom: 1px solid var(--bm-border);
 }
 .bismika-series-preamble::after { content: ""; display: block; clear: both; }
-/* 3.0.371: the portrait as a small subject card: the picture square at the
-   top, the name in the serif and the date of the photograph in the sans,
-   normal case (3.0.372), under it, in a white card with the theme's hairline, radius and
-   card shadow.
-   Phones set it as a row, picture beside the name. */
+/* 3.0.373: the portrait unboxed and larger: the picture square with
+   softly rounded corners, 260px wide beside the text, the name in the serif
+   and the date of the photograph in the sans, normal case, under it. Phones
+   set it above the text at the picture's own width, 320px at most. */
 .bismika-series-preamble .bismika-series-preamble__portrait {
 	float: right;
 	box-sizing: border-box;
-	width: 172px;
-	margin: .3em 0 1.2em 1.8em;
+	width: 260px;
+	margin: .3em 0 1.2em 2em;
 	padding: 0;
-	overflow: hidden;
-	border: 1px solid var(--bm-border);
-	border-radius: var(--bm-r-card, 12px);
-	background: #fff;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, .08);
+	border: 0;
+	background: none;
+	box-shadow: none;
 }
 .bismika-series-preamble .bismika-series-preamble__portrait img {
 	display: block;
@@ -153,30 +150,29 @@
 	height: auto;
 	aspect-ratio: 1;
 	margin: 0;
-	border-radius: 0;
+	border-radius: 6px;
 	object-fit: cover;
 	filter: grayscale(.2) contrast(1.04);
 }
 .bismika-series-preamble .bismika-series-preamble__portrait figcaption {
 	display: flex;
 	flex-direction: column;
-	gap: 3px;
+	gap: 2px;
 	max-width: none;
-	margin: 0;
-	padding: 10px 12px 12px;
-	border-top: 1px solid var(--bm-border);
+	margin: 10px 0 0;
+	padding: 0;
+	border: 0;
 	text-align: left;
 	text-wrap: pretty;
 }
 .bismika-series-preamble .bismika-series-preamble__portrait figcaption::before { content: none; }
 .bismika-series-preamble__name {
-	font: 700 15px/1.25 var(--bm-serif);
+	font: 700 17px/1.25 var(--bm-serif);
 	color: var(--bm-navy);
 }
 .bismika-series-preamble__when {
-	font: 400 12px/1.4 var(--bm-sans);
+	font: 400 13px/1.4 var(--bm-sans);
 	color: var(--bm-meta);
-	text-wrap: balance;
 }
 .bismika-series-preamble__title { margin: 0 0 .6em; color: var(--bm-navy); }
 .bismika-series-preamble__sub { margin: 1.4em 0 .5em; color: var(--bm-navy); }
@@ -194,13 +190,9 @@
 @media (max-width: 600px) {
 	.bismika-series-preamble .bismika-series-preamble__portrait {
 		float: none;
-		display: grid;
-		grid-template-columns: 84px minmax(0, 1fr);
-		align-items: center;
-		width: 100%;
-		margin: 0 0 1.2em;
+		width: min(100%, 320px);
+		margin: 0 0 1.4em;
 	}
-	.bismika-series-preamble .bismika-series-preamble__portrait figcaption { border-top: 0; padding: 10px 14px; }
 }
 @media print {
 	.bismika-series-preamble__portrait img { filter: none; }
