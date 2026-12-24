@@ -3981,6 +3981,10 @@ class Bismika_Setup {
 			if ( ! $is_draft && ( in_array( $slug . '|' . $when, $done, true ) || ( in_array( $slug, $done, true ) && ! in_array( $slug, (array) ( $data['redate'] ?? array() ), true ) ) ) ) {
 				continue;
 			}
+			// 3.0.381: these are dated only while a draft; one published or scheduled by hand keeps its date.
+			if ( ! $is_draft && in_array( $slug, (array) ( $data['drafts'] ?? array() ), true ) ) {
+				continue;
+			}
 			$gmt = get_gmt_from_date( (string) $when );
 			self::$journal->record_post( $post->ID );
 			wp_update_post( array(
