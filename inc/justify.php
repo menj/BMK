@@ -45,7 +45,7 @@ function bismika_justify_css() {
 	}
 
 	/* Quotations, captions, tables and Arabic text keep their own alignment. */
-	$keep = array( '.bismika-prose blockquote p', '.bismika-prose .wp-block-pullquote p', '.bismika-prose figcaption', '.bismika-prose td', '.bismika-prose th', '.bismika-prose [lang="ar"]', '.bismika-prose [dir="rtl"]', '.bismika-cite-citation-box p', '.bismika-cite-citation-box li' );
+	$keep = array( '.bismika-prose blockquote p', '.bismika-prose .wp-block-pullquote p', '.bismika-prose .bismika-pullquote p', '.bismika-prose figcaption', '.bismika-prose td', '.bismika-prose th', '.bismika-prose [lang="ar"]', '.bismika-prose [dir="rtl"]', '.bismika-cite-citation-box p', '.bismika-cite-citation-box li' );
 	$own  = trim( (string) bismika_opt( 'bismika_justify_exclude' ) );
 	if ( '' !== $own ) {
 		foreach ( array_map( 'trim', explode( ',', $own ) ) as $sel ) {

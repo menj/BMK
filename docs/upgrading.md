@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.384
+
+Nothing to run from 3.0.383: upload the theme and clear the page cache. From 3.0.382 or earlier, run Site Setup once (248), which dates `wood-chopped-down`.
+
 ## 3.0.383
 
 Run Site Setup once (248): it dates `wood-chopped-down` 12 December 2026. Then clear the page cache.

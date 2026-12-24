@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.383
+Stable tag: 3.0.384
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.384 =
+Every article shows a pull quote, in a new design. No Site Setup is needed from 3.0.383; clear the page cache.
 
 = 3.0.383 =
 The date on Wood Chopped Down is corrected. Run Site Setup 248 once (Appearance, Site Setup), then clear the page cache.
@@ -1321,6 +1324,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.384 =
+* Added: every article shows a pull quote drawn from its own text.
+* Changed: the pull quote is a gold cartouche with the theme's scalloped corners and eight-point star.
 
 = 3.0.383 =
 * Fixed: Wood Chopped Down was public with a date in January 2027. It is dated 12 December 2026.

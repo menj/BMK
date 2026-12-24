@@ -14,7 +14,97 @@
 .editor-styles-wrapper .wp-block-quote.is-style-polemical { border-left: 5px solid var(--bm-red); background: #fbf3f2; font-family: var(--wp--preset--font-family--critic, "Special Elite", "Courier New", monospace); font-size: .84em; padding: 20px 26px; border-radius: 12px; }
 .editor-styles-wrapper .wp-block-quote:not(.is-style-polemical),
 .editor-styles-wrapper blockquote:not(.is-style-polemical) { border-left: 5px solid var(--bm-accent); background: var(--bm-light); padding: 20px 26px; border-radius: 12px; }
-.editor-styles-wrapper .wp-block-pullquote { background: var(--bm-navy); color: #fff; border-radius: 16px; padding: 26px 32px; text-align: left; }
+/* The pull quote as single.css draws it on the site (kapitan.css, which holds the star, is not loaded here). */
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) {
+	--bm-motif-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0.5L15.37 3.87L20.13 3.87L20.13 8.63L23.5 12L20.13 15.37L20.13 20.13L15.37 20.13L12 23.5L8.63 20.13L3.87 20.13L3.87 15.37L0.5 12L3.87 8.63L3.87 3.87L8.63 3.87Z'/%3E%3C/svg%3E");
+	--bm-pq-line: var(--bm-gold, #b8913a);
+	--bm-pq-mark: var(--bm-gold, #b8913a);
+	--bm-pq-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' d='M20 .5A19.5 19.5 0 0 1 .5 20'/%3E%3C/svg%3E") 0 0 / 20px 20px,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' d='M0 .5A19.5 19.5 0 0 0 19.5 20'/%3E%3C/svg%3E") 100% 0 / 20px 20px,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' d='M20 19.5A19.5 19.5 0 0 0 .5 0'/%3E%3C/svg%3E") 0 100% / 20px 20px,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' d='M0 19.5A19.5 19.5 0 0 1 19.5 0'/%3E%3C/svg%3E") 100% 100% / 20px 20px,
+		linear-gradient(#000, #000) 20px 0 / calc(50% - 46px) 1px,
+		linear-gradient(#000, #000) calc(100% - 20px) 0 / calc(50% - 46px) 1px,
+		linear-gradient(#000, #000) 50% 100% / calc(100% - 40px) 1px,
+		linear-gradient(#000, #000) 0 50% / 1px calc(100% - 40px),
+		linear-gradient(#000, #000) 100% 50% / 1px calc(100% - 40px);
+	position: relative;
+	display: flow-root;
+	clear: both;
+	box-sizing: border-box;
+	max-width: 860px;
+	margin: 2.6em auto;
+	padding: 50px 64px 46px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--bm-navy);
+	font-size: 1em;
+	text-align: center;
+}
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote)::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--bm-pq-line);
+	-webkit-mask: var(--bm-pq-frame);
+	mask: var(--bm-pq-frame);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	pointer-events: none;
+}
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote)::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 20px;
+	height: 20px;
+	background: var(--bm-pq-mark);
+	-webkit-mask: var(--bm-motif-star) center / contain no-repeat;
+	mask: var(--bm-motif-star) center / contain no-repeat;
+	transform: translate(-50%, -50%);
+}
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) blockquote:not(.is-style-polemical) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font-size: 1em;
+	color: inherit;
+}
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) p {
+	margin: 0;
+	font-family: var(--bm-serif);
+	font-size: 1.4em;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.42;
+	text-align: center;
+	text-wrap: balance;
+	-webkit-hyphens: none;
+	hyphens: none;
+}
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) p + p { margin-top: .7em; }
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) strong { font-weight: 700; }
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) p:first-of-type::before,
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) p:last-of-type::after { color: var(--bm-pq-mark); font-weight: 700; }
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) p:first-of-type::before { content: "\201C"; margin-right: .06em; }
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) p:last-of-type::after { content: "\201D"; margin-left: .06em; }
+.editor-styles-wrapper :is(.wp-block-pullquote, .bismika-pullquote) :is(cite, figcaption) {
+	display: block;
+	margin-top: 16px;
+	font-family: var(--bm-sans);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--bm-link);
+}
 .editor-styles-wrapper .is-style-panel { padding: 24px; border-radius: 16px; background: var(--bm-light); }
 .editor-styles-wrapper .is-style-card { padding: 16px; border-radius: 12px; background: #fff; box-shadow: var(--bm-shadow); }
 
