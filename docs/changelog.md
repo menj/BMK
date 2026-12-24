@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.379]
+
+### Fixed
+- Twelve old article addresses returned 404. Before writing a redirect, the theme asked Rank Math whether one existed, and Rank Math's look-up finds any redirect whose sources contain the text, so `archives/2006/old-slug` passed for `old-slug`. `bismika_rm_answers()` in `inc/redirects.php` compares the exact address.
+- An article with one address already redirected by an editor has its other old addresses redirected in the same run.
+
+### Changed
+- Earlier names in `inc/data/slugs.json` are redirected as well as those in `_wp_old_slug`.
+- Site Setup 245 runs the `redirects` step.
+
+---
+
 ## [3.0.378]
 
 ### Added

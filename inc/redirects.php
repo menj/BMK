@@ -143,6 +143,23 @@ function bismika_redirect_rules() {
 	$old = $wpdb->get_results( "SELECT m.post_id, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_wp_old_slug' AND p.post_status = 'publish' AND p.post_type IN ('post','page','bismika_video')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$by      = array();
 	$claimed = function_exists( 'bismika_claimed_slugs' ) ? bismika_claimed_slugs() : array();
+	/* 3.0.379: every earlier name in slugs.json too, so an address never depends on _wp_old_slug alone. */
+	$ids  = array();
+	foreach ( $wpdb->get_results( "SELECT ID, post_name FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ('post','page')" ) as $row ) {
+		$ids[ $row->post_name ] = (int) $row->ID;
+	}
+	$have = array_map( static function ( $o ) {
+		return $o->post_id . '|' . sanitize_title( (string) $o->meta_value );
+	}, (array) $old );
+	$map = json_decode( (string) file_get_contents( BISMIKA_DIR . '/inc/data/slugs.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	foreach ( array_keys( (array) ( $map['slugs'] ?? array() ) ) as $from ) {
+		$from = sanitize_title( (string) $from );
+		$now  = bismika_slug_now( $from );
+		$id   = $ids[ $now ] ?? 0;
+		if ( $id && $now !== $from && ! in_array( $id . '|' . $from, $have, true ) ) {
+			$old[] = (object) array( 'post_id' => $id, 'meta_value' => $from );
+		}
+	}
 	foreach ( $old as $o ) {
 		$slug = sanitize_title( (string) $o->meta_value );
 		$own = '' === $slug ? null : get_page_by_path( $slug, OBJECT, array( 'post', 'page', 'bismika_video' ) );
@@ -255,6 +272,28 @@ function bismika_redirect_rules_cached() {
 }
 
 /**
+ * Whether an active Rank Math redirect answers this exact address. Rank
+ * Math's own look-up finds any redirect whose sources contain the text, so
+ * "archives/2006/old-slug" passed for "old-slug" and the redirect was never
+ * written (12 old addresses returned 404; 3.0.379).
+ *
+ * @param string $pattern Address, without the site's own.
+ */
+function bismika_rm_answers( $pattern ) {
+	global $wpdb;
+	$want = strtolower( trim( (string) $pattern, '/' ) );
+	$rows = $wpdb->get_col( $wpdb->prepare( "SELECT sources FROM {$wpdb->prefix}rank_math_redirections WHERE status = 'active' AND sources LIKE %s", '%' . $wpdb->esc_like( $want ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $rows as $row ) {
+		foreach ( (array) maybe_unserialize( $row ) as $s ) {
+			if ( 'exact' === ( $s['comparison'] ?? '' ) && strtolower( trim( (string) ( $s['pattern'] ?? '' ), '/' ) ) === $want ) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+/**
  * Write the rules into Rank Math. Returns counts, or null when the module is off.
  *
  * @param Bismika_Journal|null $journal Records what a Site Setup run creates.
@@ -280,6 +319,11 @@ function bismika_redirects_sync( $journal = null ) {
 			'header_code' => (string) $rule['code'],
 			'status'      => 'active',
 		);
+		$first = $data['sources'][0];
+		if ( ! isset( $owned[ $key ] ) && 'exact' === $first['comparison'] && bismika_rm_answers( $first['pattern'] ) ) {
+			$owned[ $key ] = 0; // An editor's own redirect for this address: left as it is. The article's other old addresses are written below.
+			$count['kept']++;
+		}
 		if ( isset( $owned[ $key ] ) ) {
 			if ( $owned[ $key ] && \RankMath\Redirections\DB::get_redirection_by_id( (int) $owned[ $key ] ) ) {
 				\RankMath\Redirections\Redirection::from( array( 'id' => (int) $owned[ $key ] ) + $data )->save();
@@ -295,7 +339,7 @@ function bismika_redirects_sync( $journal = null ) {
 			 */
 			$lost = array();
 			foreach ( $data['sources'] as $s ) {
-				if ( 'exact' === $s['comparison'] && ! \RankMath\Redirections\DB::match_redirections_source( $s['pattern'] ) ) {
+				if ( 'exact' === $s['comparison'] && ! bismika_rm_answers( $s['pattern'] ) ) {
 					$lost[] = $s['pattern'];
 				}
 			}
@@ -321,12 +365,6 @@ function bismika_redirects_sync( $journal = null ) {
 					$journal->created_rm_redirect( $id );
 				}
 			}
-			continue;
-		}
-		$first = $data['sources'][0];
-		if ( 'exact' === $first['comparison'] && \RankMath\Redirections\DB::match_redirections_source( $first['pattern'] ) ) {
-			$owned[ $key ] = 0; // An editor's own redirect for this address: left as it is.
-			$count['kept']++;
 			continue;
 		}
 		$id = (int) \RankMath\Redirections\Redirection::from( $data )->save();
