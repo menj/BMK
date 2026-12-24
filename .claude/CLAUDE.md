@@ -85,6 +85,12 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **FAQ questions are Socratic**: each asks for clarification, probes an assumption, asks for the evidence, or draws out what follows if the critic were right ("If X, why Y?"). Never a bare yes/no prompt; the answer starts with its argument, not "Yes." or "No." alone.
 - **FAQ answers carry internal links** where most relevant: one link per answer at most, on natural words, to the site's own article on that subject; Bible references in answers are linked like any other (`links` in `inc/data/faq-edits.json`).
 
+## Pull quotes (owner's rule, set 2026-12-24)
+
+- **Every article shows at least one pull quote.** One without a Pullquote block of its own shows a sentence of its own text, drawn as the page is shown (`inc/pullquotes.php`); the stored article, guest articles included, is never changed.
+- Choose the sentence for each new article in `inc/data/pull-quotes.json`, word for word from its text, with `**bold**` on the key phrase where the closing clause is not it. Never a critic's claim, never a concession.
+- The design is the theme's own (gold hairline, scalloped corners, eight-point star, the headings' serif); keep to it.
+
 ## Images (owner's fixed rule, set 2026-11-27)
 
 - **Every article has a featured image**, published, scheduled or draft, new or revised. None is released without one; see SSOT §9e-ii.

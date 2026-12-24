@@ -45,6 +45,7 @@ require BISMIKA_DIR . '/inc/feed-redirector.php';   // Feed suppression and robo
 require BISMIKA_DIR . '/inc/arabic-fonts.php';      // Qur'an and hadith blocks and shortcodes.
 require BISMIKA_DIR . '/inc/honorifics.php';        // Salutations and honorifics as ligatures, shown as WebP (3.0.26).
 require BISMIKA_DIR . '/inc/shortcodes.php';        // pullquote, polemical, bismika_ad.
+require BISMIKA_DIR . '/inc/pullquotes.php';        // a pull quote in every article.
 require BISMIKA_DIR . '/inc/glossary-linker.php';   // Opt-in glossary linking.
 require BISMIKA_DIR . '/inc/ads.php';               // Fixed AdSense slots.
 require BISMIKA_DIR . '/inc/schema.php';            // schema.org graph, with or without Rank Math (3.0.1).

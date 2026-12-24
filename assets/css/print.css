@@ -323,10 +323,16 @@ body:has(.bismika-abstract) .bismika-article__dek { display: none !important; }
 .bismika-prose ul, .bismika-prose ol { margin: 0 0 2mm !important; padding-left: 7mm !important; text-align: left; }
 .bismika-prose li { margin: 0 0 1mm !important; }
 
+/* The quote drawn from the article's own text repeats it, so paper leaves it out; the frame and star go too. */
+.bismika-prose .bismika-pullquote--auto { display: none !important; }
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote)::before,
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote)::after { content: none !important; }
+
 /* Quotations stand indented on both sides, as the monograph's translation block. */
 .bismika-prose blockquote,
 .bismika-prose .wp-block-quote,
 .bismika-prose .wp-block-pullquote,
+.bismika-prose .bismika-pullquote,
 .bismika-prose .bismika-polemical,
 .bismika-prose .bismika-quran-verse {
 	margin: 2.5mm 8.5mm 3.5mm !important;

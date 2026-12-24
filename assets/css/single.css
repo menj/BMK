@@ -340,23 +340,112 @@
 .bismika-prose .blockquote-polemical cite,
 .bismika-prose .bismika-polemical blockquote cite { font-family: var(--bm-sans); }
 
-/* Pull quote: the navy panel */
-.bismika-prose .wp-block-pullquote,
-.bismika-prose .bismika-pullquote {
-	margin: 1.8em 0;
-	padding: 26px 32px;
+/*
+ * Pull quote (3.0.384): a cartouche of the theme's own parts. A gold hairline
+ * with the header's scallop turned into each corner, opened at the top by the
+ * eight-point star of the section rules; the words in the headings' serif,
+ * the key phrase in bold. Used by the Pullquote block, [pullquote] and the
+ * quote every article shows (inc/pullquotes.php). --bm-pq-line and
+ * --bm-pq-mark change its colours on their own.
+ */
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) {
+	--bm-pq-line: var(--bm-gold, #b8913a);
+	--bm-pq-mark: var(--bm-gold, #b8913a);
+	--bm-pq-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' d='M20 .5A19.5 19.5 0 0 1 .5 20'/%3E%3C/svg%3E") 0 0 / 20px 20px,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' d='M0 .5A19.5 19.5 0 0 0 19.5 20'/%3E%3C/svg%3E") 100% 0 / 20px 20px,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' d='M20 19.5A19.5 19.5 0 0 0 .5 0'/%3E%3C/svg%3E") 0 100% / 20px 20px,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' d='M0 19.5A19.5 19.5 0 0 1 19.5 0'/%3E%3C/svg%3E") 100% 100% / 20px 20px,
+		linear-gradient(#000, #000) 20px 0 / calc(50% - 46px) 1px,
+		linear-gradient(#000, #000) calc(100% - 20px) 0 / calc(50% - 46px) 1px,
+		linear-gradient(#000, #000) 50% 100% / calc(100% - 40px) 1px,
+		linear-gradient(#000, #000) 0 50% / 1px calc(100% - 40px),
+		linear-gradient(#000, #000) 100% 50% / 1px calc(100% - 40px);
+	position: relative;
+	display: flow-root;
+	clear: both;
+	box-sizing: border-box;
+	max-width: 860px;
+	margin: 2.6em auto;
+	padding: 50px 64px 46px;
 	border: 0;
-	border-radius: var(--bm-r-panel);
-	background: var(--bm-navy);
-	color: #fff;
-	text-align: left;
+	border-radius: 0;
+	background: none;
+	color: var(--bm-navy);
+	font-size: 1em;
+	text-align: center;
 }
-.bismika-prose .wp-block-pullquote blockquote,
-.bismika-prose .bismika-pullquote blockquote { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: #fff; }
-.bismika-prose .wp-block-pullquote p,
-.bismika-prose .bismika-pullquote p { margin: 0; font-size: 1.35em; font-style: italic; line-height: 1.35; }
-.bismika-prose .wp-block-pullquote cite,
-.bismika-prose .bismika-pullquote figcaption { color: rgba(255, 255, 255, .75); }
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote)::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--bm-pq-line);
+	-webkit-mask: var(--bm-pq-frame);
+	mask: var(--bm-pq-frame);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	pointer-events: none;
+}
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote)::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 20px;
+	height: 20px;
+	background: var(--bm-pq-mark);
+	-webkit-mask: var(--bm-motif-star) center / contain no-repeat;
+	mask: var(--bm-motif-star) center / contain no-repeat;
+	transform: translate(-50%, -50%);
+}
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) blockquote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font-size: 1em;
+	color: inherit;
+}
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) p {
+	margin: 0;
+	font-family: var(--bm-serif);
+	font-size: 1.4em;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.42;
+	text-align: center;
+	text-wrap: balance;
+	-webkit-hyphens: none;
+	hyphens: none;
+}
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) p + p { margin-top: .7em; }
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) strong { font-weight: 700; }
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) p:first-of-type::before,
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) p:last-of-type::after { color: var(--bm-pq-mark); font-weight: 700; }
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) p:first-of-type::before { content: "\201C"; margin-right: .06em; }
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) p:last-of-type::after { content: "\201D"; margin-left: .06em; }
+.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) :is(cite, figcaption) {
+	display: block;
+	margin-top: 16px;
+	font-family: var(--bm-sans);
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--bm-link);
+}
+/* Beside the text: [pullquote align="left"] and the block's own alignment. */
+.bismika-prose :is(.wp-block-pullquote:is(.alignleft, .alignright), .bismika-pullquote--left, .bismika-pullquote--right) {
+	clear: none;
+	width: 44%;
+	padding: 38px 30px 34px;
+	font-size: .82em;
+}
+.bismika-prose .bismika-pullquote--left { float: left; margin: .6em 1.8em 1em 0; }
+.bismika-prose .bismika-pullquote--right { float: right; margin: .6em 0 1em 1.8em; }
 
 /*
  * Notes (3.0.2): one design for the theme's notes, WordPress's footnotes
@@ -800,6 +889,16 @@
 	.bismika-prose .wp-block-quote { padding: 16px 18px; }
 	.bismika-prose .alignleft,
 	.bismika-prose .alignright { float: none; margin: 1em 0; }
+	.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote),
+	.bismika-prose :is(.wp-block-pullquote:is(.alignleft, .alignright), .bismika-pullquote--left, .bismika-pullquote--right) {
+		float: none;
+		width: auto;
+		margin: 2.2em 0;
+		padding: 36px 26px 32px;
+		font-size: 1em;
+	}
+	.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) blockquote { padding: 0; }
+	.bismika-prose :is(.wp-block-pullquote, .bismika-pullquote) p { font-size: 1.24em; }
 	.bismika-next { grid-template-columns: minmax(0, 1fr); padding: 22px; }
 	.bismika-next__media { order: -1; }
 	.bismika-discussion__title { font-size: 36px; }
