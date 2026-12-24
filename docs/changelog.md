@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.382]
+
+### Changed
+- `islamic-dilemma`: the FAQ question on 5:48 now asks "If the Islamic dilemma is a good argument, why does it leave out half of 5:48?", and the opening line links to the page that sets the argument out.
+- Site Setup 247 (`articles`, `article_images`, `note_style`, `footnote_order`, `salutations`, `god_honorifics`) applies the revised text and keeps the article's date and picture.
+
+### Fixed
+- `islamic-dilemma`: "gospel" takes a small g in three places where it means the canonical gospels.
+
+---
+
 ## [3.0.381]
 
 ### Added
