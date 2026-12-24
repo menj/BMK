@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.383
+
+Run Site Setup once (248): it dates `wood-chopped-down` 12 December 2026. Then clear the page cache.
+
 ## 3.0.382
 
 Run Site Setup once (247): it applies the revised text of `islamic-dilemma` and keeps its date. From 3.0.380 or earlier the same run schedules the twelve drafts of 3.0.381. Then clear the page cache.

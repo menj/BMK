@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.383]
+
+### Fixed
+- `wood-chopped-down` was public with the date 15 January 2027. Site Setup 248 (`schedule`) dates it 12 December 2026, 09:00 site time.
+
+---
+
 ## [3.0.382]
 
 ### Changed
