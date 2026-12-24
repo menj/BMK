@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.376]
+
+### Added
+- Portraits in the David Wood and Charlie Kirk series preambles, set as Sam Shamoun's (3.0.374 and 3.0.375). `assets/images/critics/david-wood.webp`: Debatecon 5, 15 February 2025, a frame by Modern-Day Debate, CC BY 3.0 (Wikimedia Commons, `File:David_Wood_Debatecon_2025.png`). `assets/images/critics/charlie-kirk.webp`: Glendale, Arizona, 23 August 2024, by Gage Skidmore, CC BY-SA 2.0 (Wikimedia Commons, `File:Charlie_Kirk_(53952923573)_(headshot_cropped).jpg`). Both cropped square, 640 by 640.
+- `assets/css/series.css`: `__credit`, a third caption line ("Photo: …", 11.5px sans) that names the photographer and licence and links to the source page, as those licences require.
+
+---
+
 ## [3.0.375]
 
 ### Changed
