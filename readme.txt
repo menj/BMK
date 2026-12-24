@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.347
+Stable tag: 3.0.368
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,8 +146,71 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
 
-= 3.0.347 =
+= 3.0.368 =
 A trashed or unpublished article leaves the Next in panel at once. No Site Setup run is needed.
+
+= 3.0.367 =
+A new article, Mubahala: The Curse of Allah on the Liars in Qur'an 3:61, with a Mubahala glossary entry. Site Setup version 242.
+
+= 3.0.366 =
+Wood Chopped Down no longer shows 15 January 2027: its date is reset to 27 November 2026. Site Setup version 241.
+
+= 3.0.365 =
+The Taqiyya, Dhimmi and Injil glossary entries now link to the matching entries in the Best of Islam glossary. Site Setup version 240.
+
+= 3.0.364 =
+Five new glossary entries: Makr, Haman, Talut, Passover and Pontius Pilate, each tied to an article on the site. Site Setup version 239.
+
+= 3.0.363 =
+Five new glossary entries: Epistle to the Hebrews, Angel of the LORD, Shafa'a, Mu'jizat and Jerusalem Decree, each tied to an article on the site. Site Setup version 238.
+
+= 3.0.362 =
+Four new glossary entries: Ridda, Da'wah, Milk al-Yamin and Ahad, each tied to an article on the site. Site Setup version 237.
+
+= 3.0.361 =
+Four new glossary entries: Paraclete, Shahadah, Documentary Hypothesis and Ahruf, each tied to an article on the site. Site Setup version 236.
+
+= 3.0.360 =
+One sentence removed from the Baptism glossary entry. Site Setup version 235.
+
+= 3.0.359 =
+Four new glossary entries: Nestorianism, Second Coming, Antichrist and Baptism. Site Setup version 234.
+
+= 3.0.358 =
+Structured data now covers FAQ pages, the abstract, tables, the Glossary and the response indexes; Rank Math's own nodes still win. Clear the cache afterwards.
+
+= 3.0.357 =
+The table of contents takes a card look: title bar, dividers and a gold marker under the pointer. Clear the cache afterwards.
+
+= 3.0.356 =
+A back-to-top button and a short list of more articles by the same writer under each article. Both can be turned off in Theme Options, Single Posts. Clear the cache afterwards.
+
+= 3.0.355 =
+Four new glossary entries: Docetism, Ebionites, Marcionism and Virgin Birth. Site Setup version 233.
+
+= 3.0.354 =
+New draft article: Isaiah 7:14 and Matthew 1:23, a reply to the Crossway chapter on the virgin birth, with its featured image. Site Setup version 232.
+
+= 3.0.353 =
+The al-Zutt section on the al-Zuṭṭ carries its note (Bosworth, Encyclopaedia of Islam). Site Setup version 231.
+
+= 3.0.352 =
+The al-Zutt article gains a section on who the al-Zuṭṭ were and a FAQ question on the name. Site Setup version 230.
+
+= 3.0.351 =
+Articles carry six tags at most, all in lowercase and keyword first. Site Setup version 229.
+
+= 3.0.350 =
+Four new glossary entries: Sabbath, Covenant, Nephilim and Gospel of John. Site Setup version 228.
+
+= 3.0.349 =
+Three new glossary entries: Immaculate Conception, Filioque, Theotokos and Modalism, and Apostle. Site Setup version 227.
+
+= 3.0.348 =
+Glossary entries are corrected: canonical gospels in lower case, Isa and Musa as elsewhere on the site, and Bible references linked to the verse. Site Setup version 226.
+
+= 3.0.347 =
+The picture of the Arabic of al-Bukhari, nos. 2442 and 3775, on the article about the Prophet and his wife's cover has a descriptive file name. Site Setup version 225.
 
 = 3.0.346 =
 A click on a note number goes to the note; links to polemical sites are nofollow on every page. No Site Setup run is needed.
@@ -1214,8 +1277,72 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 
 See docs/changelog.md for the full version history.
 
-= 3.0.347 =
+= 3.0.368 =
 * Fixed: Order in subjects refreshes a subject's cached list when an article's status changes, so a trashed or unpublished article leaves the Next in panel at once.
+
+= 3.0.367 =
+* Added: the article *Mubahala* (Qur'an 3:61, Ibn Kathir, al-Tabari, al-Bukhari no. 4380, Muslim no. 2404) with a featured photograph and six tags, and a Mubahala glossary entry with six questions. Site Setup 242 runs `articles`, `photos`, `article_tags`, `glossary_expand`, `footnote_order` and `salutations`.
+
+= 3.0.366 =
+* Fixed: Wood Chopped Down (once Christian Missionary Belligerence) kept its first date of 15 January 2027 on the live site, because the redate to an earlier date was skipped for an article already redated. It is now in the `redate` list. Site Setup 241 runs `schedule`.
+
+= 3.0.365 =
+* Added: a link from each of the Taqiyya, Dhimmi and Injil glossary entries to the matching entry in the Best of Islam glossary. Site Setup 240 runs `glossary_fixes` and `salutations`.
+
+= 3.0.364 =
+* Added: five glossary entries with six questions each, drawn from the site's own articles: Makr (*Best of Planners*), Haman (*Haman in the Qur'an*), Talut (*Talut and Saul*), Passover (*The Crucifixion and the Passover Date*) and Pontius Pilate (*Pilate and the Death of Jesus*). Site Setup 239 runs `glossary_expand` and `salutations`.
+
+= 3.0.363 =
+* Added: five glossary entries with six questions each, drawn from the site's own articles: Epistle to the Hebrews (*Who Wrote Hebrews?*), Angel of the LORD (*A Jewish Trinity Before Jesus?*), Shafa'a (*Does the Qur'an Intercede?*), Mu'jizat (*The Prophet Muhammad's Miracles*) and Jerusalem Decree (*Meat Sacrificed to Idols*). Site Setup 238 runs `glossary_expand` and `salutations`.
+
+= 3.0.362 =
+* Added: four glossary entries with six questions each, drawn from the site's own articles: Ridda (*Apostasy in Islam*), Da'wah (*On the Nature of Islamic Da'wah*), Milk al-Yamin (*Slavery in Islam*) and Ahad (*The Meaning of Aḥad in Sūrat al-Ikhlāṣ*). Site Setup 237 runs `glossary_expand` and `salutations`.
+
+= 3.0.361 =
+* Added: four glossary entries with six questions each, drawn from the site's own articles: Paraclete (*The Paraclete in John 14 to 16*), Shahadah (*The Shahadah and the Nicene Creed*), Documentary Hypothesis and Ahruf (*How Many Versions of the Qur'an?*). Site Setup 236 runs `glossary_expand` and `salutations`.
+
+= 3.0.360 =
+* Fixed: the Baptism glossary entry no longer carries a sentence the source does not support. Site Setup 235 runs `glossary_fixes` and `salutations`.
+
+= 3.0.359 =
+* Added: four glossary entries with sources and six questions each: Nestorianism (Cyril of Alexandria at Ephesus), Second Coming (Acts, Paul, al-Bukhari no. 3448), Antichrist (1 John, 2 Thessalonians, al-Bukhari nos. 7131, 7123, 3441) and Baptism (Matthew 28:19, Acts 2:38, *Didache* 7). Site Setup 234 runs `glossary_expand` and `salutations`.
+
+= 3.0.358 =
+* Added: structured data the graph lacked, in `inc/schema-more.php`: FAQPage, the article's abstract, Table, DefinedTerm and DefinedTermSet for the Glossary, an ItemList for each response index, and a ContactPoint on the Organization. Rank Math's node of the same type is kept and the theme's dropped. No Site Setup step.
+* Changed: the merge with Rank Math now treats every type as one-of-a-kind except those a page repeats (images, quotations, videos, comments, terms, tables).
+
+= 3.0.357 =
+* Changed: the table of contents (`assets/css/toc.css`) is restyled as a card with a title bar, dividers and a gold marker on the row under the pointer. No Site Setup step.
+
+= 3.0.356 =
+* Added: a back-to-top button on articles (Theme Options, Single Posts, Reading) and a `[bismika_more_writer]` list of up to three other articles by the writer named in the Writer field, set under the article before Latest Articles. No Site Setup step.
+
+= 3.0.355 =
+* Added: four glossary entries with sources and six questions each: Docetism (Ignatius, *Trallians* 10 and *Smyrnaeans* 2), Ebionites (Irenaeus 1.26.2), Marcionism (Irenaeus 1.27.2) and Virgin Birth (Matthew 1, Luke 1, Irenaeus 3.21.1, Qur'an 3:47 and 3:59). Site Setup 233 runs `glossary_expand` and `salutations`.
+
+= 3.0.354 =
+* Added: draft article `isaiah-7-14` ("Isaiah 7:14 and Matthew 1:23: Does ʿAlmah Mean Virgin?"), a reply to Stewart's Crossway chapter from Isaiah 7 to 9, Matthew 1, Irenaeus 3.21.1 and the Qur'an, with six questions, six tags and a featured image used with the owner's permission. Site Setup 232 runs `articles`, `footnote_order` and `salutations`.
+
+= 3.0.353 =
+* Added: the note for "Who were the al-Zuṭṭ?": Bosworth, "al-Zuṭṭ", *Encyclopaedia of Islam*, Second Edition, Brill, 2012, linked on its DOI (insert `bm:zutt-who-2` replaces `bm:zutt-who`). Site Setup 231.
+
+= 3.0.352 =
+* Added: al-Zutt article: section "Who were the al-Zuṭṭ?" before "Polemical weapon" (`inserts`, marker `bm:zutt-who`) and a seventh FAQ question on the name (`faq-edits.json`). Site Setup 230 runs `article_fixes`, `faq_blocks`, `footnote_order` and `salutations`.
+
+= 3.0.351 =
+* Changed: 45 articles take a set of six tags at most, lowercase and keyword first, from `inc/data/article-tags.json` (seeds updated); any other article over six keeps its six most used tags. New step `article_tags`; Site Setup 229.
+
+= 3.0.350 =
+* Added: four glossary entries with sources and six questions each: Sabbath, Covenant, Nephilim and Gospel of John (Irenaeus, *Against Heresies* 3.1.1). Site Setup 228 runs `glossary_expand` and `salutations`.
+
+= 3.0.349 =
+* Added: three glossary entries with sources and six questions each: Immaculate Conception (Ineffabilis Deus, Aquinas, Luke 1, 3:35-36, al-Bukhari 3431), Filioque, Theotokos and Modalism (the creed of 381, Ephesus 431, Tertullian against Praxeas), and Apostle (Acts 1:21-22, Paul, 3:52). Site Setup 227 runs `glossary_expand` and `salutations`.
+
+= 3.0.348 =
+* Fixed: glossary entries (seed and live) write the canonical gospels in lower case (owner's rule, 2026-12-13), name Isa and Musa with the ligature as the articles do, and link 17 Bible references to the verse. New step `glossary_fixes` (`inc/data/glossary-fixes.json`) corrects entries already on the site.
+
+= 3.0.347 =
+* Changed: the picture on `muhammad-cross-dressing` is renamed `bukhari-2442-3775-thawb-lihaf` (was `counter-meme-thawb-lihaf`), so the file name carries the hadith and the two terms; the article text points to it.
 
 = 3.0.346 =
 * Fixed: a click on a note number goes to the note in the list on every screen; on a desktop the card opens on hover.

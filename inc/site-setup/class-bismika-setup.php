@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'note_style', 'footnote_order', 'avif_prune' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'glossary_fixes', 'article_tags', 'note_style', 'footnote_order', 'avif_prune' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -3258,6 +3258,144 @@ class Bismika_Setup {
 		if ( $done ) {
 			delete_transient( defined( 'BISMIKA_GLOSSARY_CACHE_KEY' ) ? BISMIKA_GLOSSARY_CACHE_KEY : 'bismika_glossary_terms_v1' );
 			self::row( 'Glossary', __( 'Entries', 'bismika' ), sprintf( '%d entries written out at length, with a FAQ', $done ) );
+		}
+	}
+
+	/**
+	 * 3.0.351: an article carries six tags at most, all in lowercase, keyword
+	 * first (owner's rule, 2026-12-19). The articles named in
+	 * inc/data/article-tags.json take exactly those tags, and the tag set the
+	 * start-here pages add stays. Any other article over six keeps the six
+	 * tags that already hold the most articles. Journaled.
+	 */
+	private static function article_tags() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/article-tags.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$data = is_array( $data ) ? $data : array();
+		$sh   = array();
+		foreach ( bismika_sh_tags() as $slug => $info ) {
+			$sh[ $slug ] = true;
+		}
+		$set  = 0;
+		$cut  = 0;
+		$ids  = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status IN ('publish','future','draft','pending','private')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( (array) $ids as $id ) {
+			$id   = (int) $id;
+			$post = get_post( $id );
+			$have = wp_get_object_terms( $id, 'post_tag' );
+			if ( is_wp_error( $have ) ) {
+				continue;
+			}
+			$keep = array();
+			foreach ( $have as $t ) {
+				if ( isset( $sh[ $t->slug ] ) ) {
+					$keep[] = (int) $t->term_id;
+				}
+			}
+			if ( isset( $data[ $post->post_name ] ) ) {
+				$want = array();
+				foreach ( (array) $data[ $post->post_name ] as $name ) {
+					$name = bismika_tag_name( $name );
+					$term = get_term_by( 'name', $name, 'post_tag' );
+					if ( ! $term ) {
+						$made = wp_insert_term( $name, 'post_tag' );
+						if ( is_wp_error( $made ) ) {
+							$term = 'term_exists' === $made->get_error_code() ? get_term( (int) $made->get_error_data(), 'post_tag' ) : null;
+						} else {
+							self::$journal->created_term( (int) $made['term_id'], 'post_tag' );
+							$term = get_term( (int) $made['term_id'], 'post_tag' );
+						}
+					}
+					if ( $term && ! is_wp_error( $term ) && ! in_array( (int) $term->term_id, $keep, true ) ) {
+						$want[] = (int) $term->term_id;
+					}
+				}
+				$want = array_slice( $want, 0, max( 0, 6 - count( $keep ) ) );
+				$all  = array_merge( $keep, $want );
+				$cur  = wp_list_pluck( $have, 'term_id' );
+				sort( $cur );
+				$cmp = $all;
+				sort( $cmp );
+				if ( $all && $cur !== $cmp ) {
+					self::$journal->record_post_terms( $id, array( 'post_tag' ) );
+					wp_set_object_terms( $id, $all, 'post_tag' );
+					$set++;
+				}
+			} elseif ( count( $have ) > 6 ) {
+				usort( $have, static function ( $a, $b ) {
+					return (int) $b->count <=> (int) $a->count;
+				} );
+				$all = $keep;
+				foreach ( $have as $t ) {
+					if ( count( $all ) >= 6 ) {
+						break;
+					}
+					if ( ! in_array( (int) $t->term_id, $all, true ) ) {
+						$all[] = (int) $t->term_id;
+					}
+				}
+				self::$journal->record_post_terms( $id, array( 'post_tag' ) );
+				wp_set_object_terms( $id, $all, 'post_tag' );
+				$cut++;
+			}
+		}
+		if ( $set || $cut ) {
+			self::row( 'Tags', __( 'Six tags at most', 'bismika' ), sprintf( '%1$d articles set from the list, %2$d others cut to six', $set, $cut ) );
+		}
+	}
+
+	/**
+	 * 3.0.348: glossary entries already on the live site are corrected from
+	 * inc/data/glossary-fixes.json: exact phrases, each replaced wherever the
+	 * entry still holds it (in the text and in the FAQ block's stored copy).
+	 * The excerpt takes the plain words, never the link. An entry an editor
+	 * changed past recognition simply keeps its text. Journaled.
+	 */
+	private static function glossary_fixes() {
+		global $wpdb;
+		$file = BISMIKA_DIR . '/inc/data/glossary-fixes.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( empty( $data['entries'] ) || ! post_type_exists( 'glossary' ) ) {
+			return;
+		}
+		$flags   = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
+		$entries = 0;
+		$phrases = 0;
+		foreach ( (array) $data['entries'] as $slug => $pairs ) {
+			$post = get_page_by_path( (string) $slug, OBJECT, 'glossary' );
+			if ( ! $post ) {
+				continue;
+			}
+			$content = (string) get_post_field( 'post_content', $post->ID, 'raw' );
+			$excerpt = (string) get_post_field( 'post_excerpt', $post->ID, 'raw' );
+			$c0      = $content;
+			$e0      = $excerpt;
+			foreach ( (array) $pairs as $pair ) {
+				if ( ! is_array( $pair ) || 2 !== count( $pair ) || '' === (string) $pair[0] || $pair[0] === $pair[1] ) {
+					continue;
+				}
+				$forms = array(
+					array( (string) $pair[0], (string) $pair[1] ),
+					array( substr( wp_json_encode( (string) $pair[0], $flags ), 1, -1 ), substr( wp_json_encode( (string) $pair[1], $flags ), 1, -1 ) ),
+				);
+				foreach ( $forms as $f ) {
+					$content = str_replace( $f[0], $f[1], $content, $hit );
+					$phrases += $hit;
+				}
+				$excerpt = str_replace( (string) $pair[0], wp_strip_all_tags( (string) $pair[1] ), $excerpt );
+			}
+			if ( $content === $c0 && $excerpt === $e0 ) {
+				continue;
+			}
+			self::$journal->record_post_raw( (int) $post->ID, array( 'post_content', 'post_excerpt' ) );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $content, 'post_excerpt' => $excerpt ), array( 'ID' => (int) $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $post->ID );
+			$entries++;
+		}
+		if ( $entries ) {
+			delete_transient( defined( 'BISMIKA_GLOSSARY_CACHE_KEY' ) ? BISMIKA_GLOSSARY_CACHE_KEY : 'bismika_glossary_terms_v1' );
+			self::row( 'Glossary', __( 'Corrections', 'bismika' ), sprintf( '%d entries corrected (%d phrases)', $entries, $phrases ) );
 		}
 	}
 

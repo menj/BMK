@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.347. This file records how the theme is built and the decisions
+Version 3.0.368. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -89,6 +89,7 @@ BMK/
                        attributes, a link, a heading, code or a script (3.0.42)
     ads.php            AdSense slots (section 7)
     schema.php         schema.org graph, merged into Rank Math's (sections 9f, 9h)
+    schema-more.php    FAQPage, abstract, Table, DefinedTerm, glossary and index lists (3.0.358)
     head.php           analytics, head code, canonical, meta description, Open Graph
     links.php          internal links on the site's permalinks
     content-fixes.php  repairs as articles are drawn: BCE/CE, stored tags, ʿayn backticks, code as
@@ -318,7 +319,7 @@ christianity, history, bible, muhammad, quran, hadith, jesus.
 
 ## 9. Site Setup
 
-Runs once per `BISMIKA_SETUP_VERSION` (now "218"; `BISMIKA_SETUP_ADDED`
+Runs once per `BISMIKA_SETUP_VERSION` (now "242"; `BISMIKA_SETUP_ADDED`
 lists the steps a site at an older version runs alone), for a user with
 `manage_options`, behind a ten-minute lock. Since 3.0.192 it no longer runs
 inside the admin request: while a version is pending, `inc/site-setup/progress.php`
@@ -668,6 +669,14 @@ Article-typed node) and skips WebSite, Organization, WebPage types,
 BreadcrumbList and Person when Rank Math has them. `bismika_rank_math_prints()`
 is false for an unconnected install (`\RankMath\Helper::is_invalid_registration()`);
 `bismika_seo_plugin_prints()` gates the theme's own head tags and graph.
+3.0.358: every type is one-of-a-kind (Rank Math's stands) except the repeating
+ImageObject, Quotation, VideoObject, Comment, DefinedTerm, ListItem, Question,
+Answer, WebPageElement, Table and Person. `inc/schema-more.php` adds, through
+`bismika_schema_nodes`: FAQPage (`#faq`, from the Rank Math FAQ blocks), the
+Article `abstract` property (the Abstract box), Table nodes (`#table-N`, also in
+the article's `hasPart`), DefinedTerm (`#term`) and DefinedTermSet (`#termset`)
+for the Glossary, an ItemList for response indexes, and a ContactPoint on the
+Organization.
 Image credit fields read attachment meta `_bismika_credit`, `_bismika_license`,
 `_bismika_source`, `_bismika_creator`.
 
@@ -1389,6 +1398,8 @@ Site Setup at 3.0.2 (version 11):
 | `privacy` | `inc/data/pages/privacy-policy.json` | publishes the Privacy Policy unless one is published; sets Settings, Privacy |
 | `domains` | `inc/data/domains.json` | links to moved sites rewritten in posts, fields, terms, comments, Theme Options |
 | `glossary` | `inc/data/glossary.json` | publishes the glossary terms the site lacks |
+| `article_tags` | `inc/data/article-tags.json` | six tags at most per article, lowercase, keyword first; articles in the file take exactly those tags, others over six keep the six most used; start-here tags stay (3.0.351) |
+| `glossary_fixes` | `inc/data/glossary-fixes.json` | corrects glossary entries already on the site by exact phrase (canonical gospels, Isa and Musa, linked Bible references); excerpts take the plain words (3.0.348) |
 | `source_names` | (code) | source sites linked from the cited words, never named, in text and footnotes |
 | `source_links` | `source-links.json` | links to polemical material (answering-islam, Faithfreedom, Freethought Mecca and the like, and the missionary sources of the Qureshi article) get `rel="nofollow"`; links to dead hosts point to their archive copy; regex edits to a note. Own articles only, content and notes. From 3.0.346 `bismika_polemical_nofollow()` in `inc/links.php` also applies the same list as every page is shown (all articles, notes, excerpts and widgets; an archive copy is judged by the page it copies) |
 | `hadith_grades` | `hadith-grades.json` | the critics' grading written once after each hadith cited outside al-Bukhari and Muslim (al-Tirmidhi's own, al-Albani's, the *Musnad* editors'), in text and footnotes; `from`/`to` entries rewrite a note graded in words; guest articles skipped |

@@ -63,5 +63,6 @@ $live   = '404' === $code && ! bismika_notice_capturing();
 </section>
 <!-- /wp:html -->
 <?php if ( $live ) : ?>
+<!-- wp:shortcode -->[bismika_more_writer]<!-- /wp:shortcode -->
 <!-- wp:pattern {"slug":"bismika/related"} /-->
 <?php endif; ?>

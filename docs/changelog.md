@@ -6,10 +6,163 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.347]
+## [3.0.368]
 
 ### Fixed
 - Order in subjects: `bismika_order_forget()` clears the cached list (`bismika_order_seq_{term}`) of every ordered term an article is filed under whenever its status changes. With a persistent object cache, a trashed or unpublished article could stay in the Next in panel for up to an hour.
+
+---
+
+## [3.0.367]
+
+### Added
+- Article `mubahala` (`inc/data/articles/2026-11-mubahala.json`), with a featured photograph in `media/images/history/` and six tags.
+- Glossary: `mubahala`, tied to the article, with six questions. Site Setup 242 runs `articles`, `photos`, `article_tags`, `glossary_expand`, `footnote_order` and `salutations`.
+
+---
+
+## [3.0.366]
+
+### Fixed
+- Schedule: `missionary-belligerence` (now Wood Chopped Down) is in the `redate` list, so its date moves from 15 January 2027 to 27 November 2026 and the article no longer shows a future date. Site Setup 241 runs `schedule`.
+
+---
+
+## [3.0.365]
+
+### Added
+- Glossary: `taqiyya`, `dhimmi` and `injil` each link to the matching entry in the Best of Islam glossary (`bestofislam.org`). Site Setup 240 runs `glossary_fixes` and `salutations`.
+
+---
+
+## [3.0.364]
+
+### Added
+- Glossary: `makr`, `haman`, `talut`, `passover` and `pontius-pilate`, each tied to an existing article and carrying six questions. This brings the glossary to 100 entries. Site Setup 239 runs `glossary_expand` and `salutations`.
+
+---
+
+## [3.0.363]
+
+### Added
+- Glossary: `epistle-to-the-hebrews`, `angel-of-the-lord`, `shafaa`, `mujizat` and `jerusalem-decree`, each tied to an existing article and carrying six questions. Site Setup 238 runs `glossary_expand` and `salutations`.
+
+---
+
+## [3.0.362]
+
+### Added
+- Glossary: `ridda`, `dawah`, `milk-al-yamin` and `ahad`, each tied to an existing article and carrying six questions. Site Setup 237 runs `glossary_expand` and `salutations`.
+
+---
+
+## [3.0.361]
+
+### Added
+- Glossary: `paraclete`, `shahadah`, `documentary-hypothesis` and `ahruf`, each tied to an existing article and carrying six questions. Site Setup 236 runs `glossary_expand` and `salutations`.
+
+---
+
+## [3.0.360]
+
+### Fixed
+- Glossary: a sentence in `baptism` that the source does not support is removed, in the seed and on the live entry through `glossary_fixes`. Site Setup 235 runs `glossary_fixes` and `salutations`.
+
+---
+
+## [3.0.359]
+
+### Added
+- Glossary: `nestorianism`, `second-coming`, `antichrist` and `baptism`, each with a reading list and six questions, from Cyril of Alexandria, the New Testament, the *Didache*, al-Bukhari and the Qur'an. Site Setup 234 runs `glossary_expand` and `salutations`.
+
+---
+
+## [3.0.358]
+
+### Added
+- Structured data (`inc/schema-more.php`): FAQPage from the Rank Math FAQ blocks, the Abstract box as the article's `abstract`, Table nodes, DefinedTerm and DefinedTermSet for the Glossary, an ItemList for each response index and a ContactPoint on the Organization.
+
+### Changed
+- `inc/schema.php`: Rank Math's node wins for every type except the repeating ones (images, quotations, videos, comments, terms, tables, people). No Site Setup step.
+
+---
+
+## [3.0.357]
+
+### Changed
+- Table of contents: restyled as a card (`assets/css/toc.css`) with a title bar, dividers and a gold marker on the row under the pointer. Hidden in print; no Site Setup step.
+
+---
+
+## [3.0.356]
+
+### Added
+- Articles: a back-to-top button (`bismika_reader_top`, `assets/js/reader.js`) and `[bismika_more_writer]` (`inc/reader.php`), up to three other articles by the writer in the Writer field, shown above Latest Articles (`bismika_more_writer`). Both are on by default, hidden in print and need no Site Setup step.
+
+---
+
+## [3.0.355]
+
+### Added
+- Glossary: `docetism`, `ebionites`, `marcionism` and `virgin-birth`, each with a reading list and six questions, from Ignatius, Irenaeus, the gospels, 1 and 2 John and the Qur'an. Site Setup 233 runs `glossary_expand` and `salutations`.
+
+---
+
+## [3.0.354]
+
+### Added
+- Draft article `isaiah-7-14`: "Isaiah 7:14 and Matthew 1:23: Does ʿAlmah Mean Virgin?" (about 2,100 words with notes), a reply to Alexander E. Stewart's Crossway chapter on the virgin birth. It uses Isaiah 7 to 9, Matthew 1, Irenaeus (*Against Heresies* 3.21.1) and Qur'an 3:47 and 3:59, with six questions and six tags. The Crossway page is cited with `rel="nofollow noopener"`.
+- Featured image `images/christianity/isaiah-7-14-almah-hebrew-script.webp`: a crop of Crossway's collage (the Hebrew lettering and starburst; the figure drawing is cropped out), used with the owner's permission; recorded in `featured-images.json`. Site Setup 232.
+
+---
+
+## [3.0.353]
+
+### Added
+- `al-zutt-riding-allegation`: the footnote for the historical sentence in "Who were the al-Zuṭṭ?" (Bosworth, "al-Zuṭṭ", *Encyclopaedia of Islam*, Second Edition, Brill, 2012, doi 10.1163/1573-3912_islam_sim_8217), in MLA form and linked on the DOI. The insert is `bm:zutt-who-2`, which replaces `bm:zutt-who`. Site Setup 231.
+
+---
+
+## [3.0.352]
+
+### Added
+- `al-zutt-riding-allegation`: the section "Who were the al-Zuṭṭ?" before "Polemical weapon", and a seventh FAQ question, "What does al-Zutt mean, and what does the name prove about the allegation?". The historical sentence carries no note yet; the citation (Bosworth, "Zuṭṭ", *Encyclopaedia of Islam*, 2nd ed.) awaits its volume, year and pages. Site Setup 230.
+
+---
+
+## [3.0.351]
+
+### Changed
+- Tags: 45 seeded articles carry six tags at most, in lowercase, with the search term first (`inc/data/article-tags.json`); two articles that had none now have six. New step `article_tags` applies the list to articles already on the site, keeps the start-here tags, and cuts any other article over six to its six most used tags. Journaled. Site Setup 229.
+
+---
+
+## [3.0.350]
+
+### Added
+- Glossary: `sabbath`, `covenant`, `nephilim` and `gospel-of-john`, each with a reading list and six questions, from Genesis, Exodus, Jeremiah, Hebrews, Mark, Romans, Colossians, John, Irenaeus and the Qur'an. Site Setup 228 runs `glossary_expand` and `salutations`.
+
+---
+
+## [3.0.349]
+
+### Added
+- Glossary: three entries written from the primary sources, each with a reading list and six questions: `immaculate-conception` (Pius IX, *Ineffabilis Deus*; Aquinas, *Summa* III q. 27; Luke 1; Qur'an 3:35-42; al-Bukhari 3431 and Muslim 2366), `filioque` (the creed of 381, Toledo 589, Ephesus 431, Tertullian against Praxeas; focus keywords Filioque, Theotokos, Modalism) and `apostle` (Luke 6:13, Acts 1:21-22, Galatians 1:1, Qur'an 3:52). Site Setup 227 runs `glossary_expand` and `salutations`.
+
+---
+
+## [3.0.348]
+
+### Fixed
+- Glossary entries: the canonical gospels are written with a small g (`crucifixion`, `resurrection`, `ego-eimi`, `council-of-nicaea`, `paul-of-tarsus`, `injil`); `ʿĪsā` and `Mūsā` in the short entries become `Isa ﵇` and `Musa ﵇`, the form the articles use; 17 Bible references in prose are linked to the verse. Reading-list titles, quotations and FAQ questions are left as written.
+- New step `glossary_fixes` (`inc/data/glossary-fixes.json`) applies the same corrections to entries already on the site, since `glossary` and `glossary_expand` write an entry only once. Site Setup 226 runs `glossary_fixes` and `salutations`.
+
+---
+
+## [3.0.347]
+
+### Changed
+- The picture on `muhammad-cross-dressing` (al-Bukhari, nos. 2442 and 3775) is renamed `media/images/hadith/bukhari-2442-3775-thawb-lihaf` (was `counter-meme-thawb-lihaf`): a file name that says what the picture shows, with the hadith numbers and the two terms. Site Setup 225 runs `articles`, `footnote_order` and `salutations`.
 
 ---
 

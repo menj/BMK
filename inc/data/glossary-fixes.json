@@ -1,0 +1,203 @@
+{
+	"note": "3.0.348: glossary entries already on the live site are corrected: canonical gospels in lower case, Isa and Musa with the ligature, Bible references linked to the verse. Exact phrases, each replaced wherever the live text still holds it; the same corrections are made in glossary.json and glossary-expand.json.",
+	"entries": {
+		"crucifixion": [
+			[
+				"The Gospel accounts",
+				"The gospel accounts"
+			]
+		],
+		"resurrection": [
+			[
+				"The earliest Gospel, Mark",
+				"The earliest gospel, Mark"
+			]
+		],
+		"ego-eimi": [
+			[
+				"used by others in the Gospels",
+				"used by others in the gospels"
+			],
+			[
+				"(John 8:58)",
+				"(<a href=\"https://thebible.exposed/bible/john/8/#v58\" rel=\"noopener\" target=\"_blank\">John 8:58</a>)"
+			],
+			[
+				"name of Exodus 3:14.",
+				"name of <a href=\"https://thebible.exposed/bible/exodus/3/#v14\" rel=\"noopener\" target=\"_blank\">Exodus 3:14</a>."
+			],
+			[
+				"(John 9:9)",
+				"(<a href=\"https://thebible.exposed/bible/john/9/#v9\" rel=\"noopener\" target=\"_blank\">John 9:9</a>)"
+			]
+		],
+		"council-of-nicaea": [
+			[
+				"not the Gospels,",
+				"not the gospels,"
+			]
+		],
+		"paul-of-tarsus": [
+			[
+				"rather than from the Gospels",
+				"rather than from the gospels"
+			],
+			[
+				"followers of ʿĪsā,",
+				"followers of Isa ﵇,"
+			]
+		],
+		"injil": [
+			[
+				"the four Gospels,",
+				"the four gospels,"
+			],
+			[
+				"gave to ʿĪsā (Qur",
+				"gave to Isa ﵇ (Qur"
+			],
+			[
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"/the-authentic-gospel-of-jesus/\"",
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"https://bestofislam.org/glossary/injil/\" rel=\"noopener\">Injil in the Best of Islam glossary</a></li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li><a href=\"/the-authentic-gospel-of-jesus/\""
+			]
+		],
+		"incarnation": [
+			[
+				"ʿĪsā ibn Maryam was",
+				"Isa ibn Maryam ﵇ was"
+			]
+		],
+		"atonement": [
+			[
+				"Prophets, ʿĪsā among them",
+				"Prophets, Isa ﵇ among them"
+			]
+		],
+		"holy-spirit": [
+			[
+				"Prophets, ʿĪsā among them",
+				"Prophets, Isa ﵇ among them"
+			]
+		],
+		"logos": [
+			[
+				"calls ʿĪsā a word",
+				"calls Isa ﵇ a word"
+			],
+			[
+				"John 1:1 calls the Word",
+				"<a href=\"https://thebible.exposed/bible/john/1/#v1\" rel=\"noopener\" target=\"_blank\">John 1:1</a> calls the Word"
+			]
+		],
+		"jerusalem-council": [
+			[
+				"law of Mūsā",
+				"law of Musa ﵇"
+			]
+		],
+		"camel-method": [
+			[
+				"verses about ʿĪsā (",
+				"verses about Isa ﵇ ("
+			]
+		],
+		"tawrat": [
+			[
+				"given to Mūsā.",
+				"given to Musa ﵇."
+			]
+		],
+		"hawariyyun": [
+			[
+				"disciples of ʿĪsā in",
+				"disciples of Isa ﵇ in"
+			]
+		],
+		"original-sin": [
+			[
+				"Paul (Romans 5:12)",
+				"Paul (<a href=\"https://thebible.exposed/bible/romans/5/#v12\" rel=\"noopener\" target=\"_blank\">Romans 5:12</a>)"
+			]
+		],
+		"immanuel": [
+			[
+				"child in Isaiah 7:14, which Matthew 1:23 applies",
+				"child in <a href=\"https://thebible.exposed/bible/isaiah/7/#v14\" rel=\"noopener\" target=\"_blank\">Isaiah 7:14</a>, which <a href=\"https://thebible.exposed/bible/matthew/1/#v23\" rel=\"noopener\" target=\"_blank\">Matthew 1:23</a> applies"
+			]
+		],
+		"lamb-of-god": [
+			[
+				"(John 1:29)",
+				"(<a href=\"https://thebible.exposed/bible/john/1/#v29\" rel=\"noopener\" target=\"_blank\">John 1:29</a>)"
+			]
+		],
+		"justification-by-faith": [
+			[
+				"(Galatians 2:16)",
+				"(<a href=\"https://thebible.exposed/bible/galatians/2/#v16\" rel=\"noopener\" target=\"_blank\">Galatians 2:16</a>)"
+			],
+			[
+				"(James 2:26)",
+				"(<a href=\"https://thebible.exposed/bible/james/2/#v26\" rel=\"noopener\" target=\"_blank\">James 2:26</a>)"
+			]
+		],
+		"septuagint": [
+			[
+				"as in Isaiah 7:14's",
+				"as in <a href=\"https://thebible.exposed/bible/isaiah/7/#v14\" rel=\"noopener\" target=\"_blank\">Isaiah 7:14</a>'s"
+			]
+		],
+		"textual-criticism": [
+			[
+				"(John 8:1–11)",
+				"(<a href=\"https://thebible.exposed/bible/john/8/#v1\" rel=\"noopener\" target=\"_blank\">John 8:1–11</a>)"
+			]
+		],
+		"shema": [
+			[
+				"is Deuteronomy 6:4-9, with",
+				"is <a href=\"https://thebible.exposed/bible/deuteronomy/6/#v4\" rel=\"noopener\" target=\"_blank\">Deuteronomy 6:4-9</a>, with"
+			],
+			[
+				"(Deuteronomy 11:13-21 and Numbers 15:37-41)",
+				"(<a href=\"https://thebible.exposed/bible/deuteronomy/11/#v13\" rel=\"noopener\" target=\"_blank\">Deuteronomy 11:13-21</a> and <a href=\"https://thebible.exposed/bible/numbers/15/#v37\" rel=\"noopener\" target=\"_blank\">Numbers 15:37-41</a>)"
+			]
+		],
+		"tetragrammaton-and-yhwh": [
+			[
+				"Exodus 6:3 adds",
+				"<a href=\"https://thebible.exposed/bible/exodus/6/#v3\" rel=\"noopener\" target=\"_blank\">Exodus 6:3</a> adds"
+			]
+		],
+		"sheol-hades-and-gehenna": [
+			[
+				"and Matthew 5:22 has Gehenna",
+				"and <a href=\"https://thebible.exposed/bible/matthew/5/#v22\" rel=\"noopener\" target=\"_blank\">Matthew 5:22</a> has Gehenna"
+			]
+		],
+		"hell-and-purgatory": [
+			[
+				"from Revelation 20:14. The waiting",
+				"from <a href=\"https://thebible.exposed/bible/revelation/20/#v14\" rel=\"noopener\" target=\"_blank\">Revelation 20:14</a>. The waiting"
+			]
+		],
+		"baptism": [
+			[
+				" The word chosen for the verse draws on the same picture as the rite.",
+				""
+			]
+		],
+		"taqiyya": [
+			[
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"/taqiyya/\"",
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"https://bestofislam.org/glossary/taqiyya/\" rel=\"noopener\">Taqiyya in the Best of Islam glossary</a></li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li><a href=\"/taqiyya/\""
+			]
+		],
+		"dhimmi": [
+			[
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"/jizya-in-islam/\"",
+				"<ul class=\"wp-block-list bismika-gloss__read\"><!-- wp:list-item -->\n<li><a href=\"https://bestofislam.org/glossary/dhimmi/\" rel=\"noopener\">Dhimmi in the Best of Islam glossary</a></li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li><a href=\"/jizya-in-islam/\""
+			]
+		]
+	}
+}

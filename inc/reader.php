@@ -30,6 +30,8 @@ add_action( 'wp_enqueue_scripts', static function () {
 	wp_localize_script( 'bismika-reader', 'bismikaReader', array(
 		'progress' => (bool) bismika_opt( 'bismika_reader_progress' ),
 		'size'     => (bool) bismika_opt( 'bismika_reader_size' ),
+		'top'      => (bool) bismika_opt( 'bismika_reader_top' ),
+		'topLabel' => __( 'Back to top', 'bismika' ),
 		'smaller'  => __( 'Smaller text', 'bismika' ),
 		'larger'   => __( 'Larger text', 'bismika' ),
 		'label'    => __( 'Text size', 'bismika' ),
@@ -120,6 +122,43 @@ add_shortcode( 'bismika_contributors', static function () {
 		$out .= '</ul></details>';
 	}
 	return $out . '</div>';
+} );
+
+/*
+ * 8. [bismika_more_writer]: up to three other articles by the writer of this one (3.0.356).
+ * Shown only where the Writer field names someone; the heading names the writer.
+ */
+add_shortcode( 'bismika_more_writer', static function () {
+	if ( ! is_singular( 'post' ) || ! bismika_opt( 'bismika_more_writer' ) ) {
+		return '';
+	}
+	$id    = (int) get_the_ID();
+	$names = bismika_byline_names( $id );
+	if ( ! $names ) {
+		return '';
+	}
+	$name  = $names[0];
+	$found = array();
+	foreach ( get_posts( array(
+		'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 12, 'post__not_in' => array( $id ),
+		'ignore_sticky_posts' => true, 'no_found_rows' => true,
+		'meta_query' => array( array( 'key' => BISMIKA_AUTHOR_META, 'value' => $name, 'compare' => 'LIKE' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_query
+	) ) as $p ) {
+		if ( in_array( $name, bismika_byline_names( $p ), true ) ) {
+			$found[] = $p;
+		}
+		if ( count( $found ) >= 3 ) {
+			break;
+		}
+	}
+	if ( ! $found ) {
+		return '';
+	}
+	$out = '<section class="bismika-section bismika-morewriter"><h2 class="bismika-morewriter__title">' . esc_html( sprintf( /* translators: %s: writer */ __( 'More from %s', 'bismika' ), $name ) ) . '</h2><ul class="bismika-morewriter__list">';
+	foreach ( $found as $p ) {
+		$out .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a><span class="bismika-new__date">' . esc_html( get_the_date( '', $p ) ) . '</span></li>';
+	}
+	return $out . '</ul></section>';
 } );
 
 /* 6. The search address word (Theme Options, Advanced); the permalinks refresh once when it changes */

@@ -8,9 +8,117 @@ version changes.
 
 ---
 
-## 3.0.347
+## 3.0.368
 
 No Site Setup run. Nothing to do after updating.
+
+## 3.0.367
+
+Site Setup 242 publishes the Mubahala article and glossary entry. Clear the cache afterwards.
+
+---
+
+## 3.0.366
+
+Site Setup 241 runs `schedule`. Clear the cache afterwards.
+
+---
+
+## 3.0.365
+
+Site Setup 240 runs `glossary_fixes` and `salutations`. Clear the cache afterwards.
+
+---
+
+## 3.0.364
+
+Site Setup 239 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
+
+---
+
+## 3.0.363
+
+Site Setup 238 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
+
+---
+
+## 3.0.362
+
+Site Setup 237 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
+
+---
+
+## 3.0.361
+
+Site Setup 236 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
+
+---
+
+## 3.0.360
+
+Site Setup 235 runs `glossary_fixes` and `salutations`. Clear the cache afterwards.
+
+---
+
+## 3.0.359
+
+Site Setup 234 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
+
+---
+
+## 3.0.358
+
+No Site Setup step. Clear the cache afterwards.
+
+---
+
+## 3.0.357
+
+No Site Setup step. Clear the cache afterwards.
+
+---
+
+## 3.0.356
+
+No Site Setup step. Clear the cache afterwards; the two new options are in Theme Options, Single Posts, Reading.
+
+---
+
+## 3.0.355
+
+Site Setup 233 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
+
+## 3.0.354
+
+Site Setup 232 runs `articles`, `footnote_order` and `salutations`. Clear the cache afterwards.
+
+## 3.0.353
+
+Site Setup 231 runs `article_fixes`, `footnote_order`, `note_style` and `salutations`. Clear the cache afterwards.
+
+## 3.0.352
+
+Site Setup 230 runs `article_fixes`, `faq_blocks`, `footnote_order` and `salutations`. Clear the cache afterwards.
+
+## 3.0.351
+
+Site Setup 229 runs `article_tags`. Clear the cache afterwards.
+
+## 3.0.350
+
+Site Setup 228 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
+
+## 3.0.349
+
+Site Setup 227 runs `glossary_expand` and `salutations`. Clear the cache afterwards.
+
+## 3.0.348
+
+Site Setup 226 runs `glossary_fixes` and `salutations`. Clear the cache afterwards.
+
+## 3.0.347
+
+Site Setup 225 runs `articles`, `footnote_order` and `salutations`: the article `muhammad-cross-dressing` points to the renamed picture. Clear the cache afterwards.
 
 ## 3.0.346
 
