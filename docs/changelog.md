@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.374]
+
+### Changed
+- `assets/css/series.css`: the series-preamble portrait is set like a magazine portrait. The picture has square corners and sits over a block of pale gold (26% of `--bm-gold`) offset 12px down and to the right; the caption stands 24px under it, hung from a 2px gold rule on its left, the name in the serif and the date in the sans.
+
+---
+
 ## [3.0.373]
 
 ### Changed

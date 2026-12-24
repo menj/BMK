@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.374
+
+No Site Setup run. Clear the page cache, so the series preamble shows the new portrait.
+
 ## 3.0.373
 
 No Site Setup run. Clear the page cache, so the series preamble shows the larger portrait.

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.373
+Stable tag: 3.0.374
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.374 =
+The preamble portrait is set like a magazine portrait. No Site Setup run is needed.
 
 = 3.0.373 =
 The preamble portrait is larger and no longer boxed. No Site Setup run is needed.
@@ -1291,6 +1294,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.374 =
+* Changed: the portrait beside a series preamble has square corners over an offset block of pale gold, and its caption hangs from a short gold rule.
 
 = 3.0.373 =
 * Changed: the portrait beside a series preamble (Sam Shamoun) loses its card: the picture is 260px wide with softly rounded corners, the name and the date of the photograph under it on the page background. On phones it sits above the text at up to 320px.

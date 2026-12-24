@@ -130,16 +130,17 @@
 	border-bottom: 1px solid var(--bm-border);
 }
 .bismika-series-preamble::after { content: ""; display: block; clear: both; }
-/* 3.0.373: the portrait unboxed and larger: the picture square with
-   softly rounded corners, 260px wide beside the text, the name in the serif
-   and the date of the photograph in the sans, normal case, under it. Phones
-   set it above the text at the picture's own width, 320px at most. */
+/* 3.0.373: the portrait unboxed and larger, 260px wide beside the text;
+   3.0.374 sets it like a magazine's: square corners over an offset block of
+   pale gold, and under it a caption hung from a short gold rule, the name in
+   the serif and the date of the photograph in the sans. Phones set it above
+   the text at the picture's own width, 320px at most. */
 .bismika-series-preamble .bismika-series-preamble__portrait {
 	float: right;
 	box-sizing: border-box;
 	width: 260px;
-	margin: .3em 0 1.2em 2em;
-	padding: 0;
+	margin: .3em 0 1.2em 2.2em;
+	padding: 0 12px 0 0;
 	border: 0;
 	background: none;
 	box-shadow: none;
@@ -150,18 +151,20 @@
 	height: auto;
 	aspect-ratio: 1;
 	margin: 0;
-	border-radius: 6px;
+	border-radius: 0;
 	object-fit: cover;
+	box-shadow: 12px 12px 0 0 color-mix(in srgb, var(--bm-gold, #b8913a) 26%, transparent);
 	filter: grayscale(.2) contrast(1.04);
 }
 .bismika-series-preamble .bismika-series-preamble__portrait figcaption {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 3px;
 	max-width: none;
-	margin: 10px 0 0;
-	padding: 0;
+	margin: 24px 0 0;
+	padding: 1px 0 1px 12px;
 	border: 0;
+	border-left: 2px solid var(--bm-gold, #b8913a);
 	text-align: left;
 	text-wrap: pretty;
 }
