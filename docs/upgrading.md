@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.381
+
+Run Site Setup once (246): it schedules twelve drafts, two a day from 25 December 2026. An article whose time has passed when it runs is published at once; one already published or scheduled by hand keeps its date. Then clear the page cache.
+
 ## 3.0.380
 
 No Site Setup run. Clear the page cache.

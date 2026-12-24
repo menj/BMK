@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.380
+Stable tag: 3.0.381
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.381 =
+Twelve draft articles are scheduled, two a day from 25 December 2026. Run Site Setup 246 once (Appearance, Site Setup), then clear the page cache.
 
 = 3.0.380 =
 A footnote number that did not show in one article shows again. No Site Setup run is needed; clear the page cache.
@@ -1312,6 +1315,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.381 =
+* Changed: twelve draft articles are scheduled, two a day from 25 to 31 December 2026.
 
 = 3.0.380 =
 * Fixed: the first footnote number of the article on Sam Shamoun and Christian missionaries shows and leads to its note.

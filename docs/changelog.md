@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.381]
+
+### Added
+- `drafts` in `inc/data/schedule.json`: articles given their date only while they are a draft or pending. One already published or scheduled on the site is left as it is.
+
+### Changed
+- Site Setup 246 (`schedule`): twelve drafts dated two a day, 09:00 and 15:00 site time, from 25 to 31 December 2026, around `gharqad-hadith` (25 December) and `apostasy-in-islam` (1 January), which keep their dates.
+
+---
+
 ## [3.0.380]
 
 ### Fixed
