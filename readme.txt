@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.370
+Stable tag: 3.0.371
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.371 =
+The portrait in a series preamble is set as a small card with the name and the date of the photograph. No Site Setup run is needed.
 
 = 3.0.370 =
 Corrections to the Mubahala article and eight glossary entries. Site Setup 243 runs once after updating.
@@ -1282,6 +1285,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.371 =
+* Changed: the portrait beside a series preamble (Sam Shamoun) is a white card: the picture square at the top, the name in the serif and "Photographed about 1999" in small capitals under it. On phones it is a row, the picture beside the name. The gold dash of prose captions no longer shows there.
 
 = 3.0.370 =
 * Fixed: sentences, a heading and two FAQ questions in the Mubahala article that said the mubahala took place, or repeated the word.

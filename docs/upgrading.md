@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.371
+
+No Site Setup run. Clear the page cache, so the series preamble shows the new portrait card.
+
 ## 3.0.370
 
 Site Setup 243 runs once: `article_fixes`, `glossary_fixes`, `note_style`, `footnote_order` and `salutations`. Clear the page cache afterwards.
