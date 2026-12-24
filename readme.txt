@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.369
+Stable tag: 3.0.370
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.370 =
+Corrections to the Mubahala article and eight glossary entries. Site Setup 243 runs once after updating.
 
 = 3.0.369 =
 Three friendly sites are followed again, and a subject's order refreshes with any change to its articles. No Site Setup run is needed.
@@ -1279,6 +1282,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.370 =
+* Fixed: sentences, a heading and two FAQ questions in the Mubahala article that said the mubahala took place, or repeated the word.
+* Fixed: the canonical gospels are in lower case in seven glossary entries.
 
 = 3.0.369 =
 * Fixed: links to apostleofdoom.com, islamicdilemma.info and injil.help no longer carry nofollow; they are not polemical sites.
