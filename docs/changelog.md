@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.369]
+
+### Fixed
+- `inc/data/source-links.json`: `apostleofdoom.com`, `apostleofdoom.org`, `islamicdilemma.info` and `injil.help` come off the nofollow list; the articles cite them as our own exposition or as companion sites. `christianityexplored.com` replaces the wrong `.org`, and the missionary posting answered in `response-claims-eloquence-quran` is added.
+- Order in subjects: the cached list is keyed on the stored order and WordPress's change stamps for articles and terms, in place of `bismika_order_forget()` (3.0.368), which missed the parent subject and an article's former subjects.
+
+---
+
 ## [3.0.368]
 
 ### Fixed
