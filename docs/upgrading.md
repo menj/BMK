@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.377
+
+No Site Setup run. Clear the page cache, so the Apostate Prophet series page shows its portrait.
+
 ## 3.0.376
 
 No Site Setup run. Clear the page cache, so the David Wood and Charlie Kirk series pages show their portraits.

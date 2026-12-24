@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.376
+Stable tag: 3.0.377
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.377 =
+The Apostate Prophet series page carries a portrait in the preamble, like the other three. No Site Setup run is needed.
 
 = 3.0.376 =
 The David Wood and Charlie Kirk series pages carry a portrait in the preamble, set like the Sam Shamoun one. No Site Setup run is needed.
@@ -1300,6 +1303,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.377 =
+* Added: a portrait of Ridvan Aydemir in the Apostate Prophet series preamble, so all four critics' pages carry one.
 
 = 3.0.376 =
 * Added: portraits in the David Wood and Charlie Kirk series preambles, in the same magazine setting as Sam Shamoun's, each with a credit line for its Creative Commons licence.
