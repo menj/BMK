@@ -1,6 +1,6 @@
 <?php
 /**
- * inc/footnotes/notes-merge.php: one list of notes per article, numbered in reading order (3.0.371).
+ * inc/footnotes/notes-merge.php: one list of notes per article, numbered in reading order (3.0.378).
  *
  * The archive's articles hold notes in several forms, and some hold two at
  * once: WordPress's Footnotes block beside {{note}}, or "[5] ..." paragraphs
@@ -20,7 +20,7 @@
  * Stored articles, guest articles included, are not changed.
  *
  * @package Bismika_Allahuma
- * @since   3.0.371
+ * @since   3.0.378
  */
 
 defined( 'ABSPATH' ) || exit;

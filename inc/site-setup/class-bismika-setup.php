@@ -3179,7 +3179,7 @@ class Bismika_Setup {
 			$notes = json_decode( $raw, true );
 			$notes = is_array( $notes ) ? $notes : array();
 			list( $n2, $notes2, $m ) = bismika_footnote_order( $c, $notes );
-			/* 3.0.371: notes with no Footnotes block had no list on the page. */
+			/* 3.0.378: notes with no Footnotes block had no list on the page. */
 			if ( $notes2 && false === strpos( $n2, '<!-- wp:footnotes' ) ) {
 				$n2 = rtrim( $n2 ) . "\n\n<!-- wp:footnotes /-->";
 			}
