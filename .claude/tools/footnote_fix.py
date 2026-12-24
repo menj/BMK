@@ -126,7 +126,10 @@ def main():
             is_str = isinstance(raw, str)
             notes = json.loads(raw) if is_str else (raw or [])
             c, n, merged, renum = fix(p.get('content', ''), notes)
-            if merged or renum or n != notes:
+            if n and 'data-fn="' in c and '<!-- wp:footnotes' not in c:
+                c = c.rstrip() + '\n\n<!-- wp:footnotes /-->'  # Without the block the page has no list.
+                print(f"{p.get('slug')}: no Footnotes block")
+            if merged or renum or n != notes or c != p.get('content', ''):
                 hits += 1
                 print(f"{f.split('/')[-1]} {p.get('slug')}: {merged} merged, {renum} renumbered")
                 if apply:

@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.378]
+
+### Added
+- `inc/footnotes/notes-merge.php`: as an article is shown, its notes are brought to one form and one list, numbered 1, 2, 3 in reading order. Plain "[n]" numbers with a list of "[n]" paragraphs become linked notes, whatever number the list starts from. Stored articles are not changed.
+- `.claude/tools/footnote_fix.py` reports an article that has notes and no Footnotes block.
+
+### Fixed
+- About 20 articles with note numbers that were plain text (Constitution of Madinah, Conquest of Khaybar, Allah and Rimmon and others).
+- Articles with two lists that both began at 1 (al-Zutt, the Michaelides article).
+- Note numbers that stand together are joined into one note.
+- A note cited twice no longer puts the same `id` on the page twice. A list of sources that nothing cites is shown without numbers.
+- About 60 classic articles had lost their paragraph breaks, because WordPress skips `wpautop` once an article holds a block. Classic text beside blocks has its paragraphs again.
+
+### Changed
+- Site Setup 244 (`note_style`, `footnote_order`, `salutations`): restores eight notes of `cousin-marriage`, corrects dead links in six notes, repairs two broken notes, and adds the Footnotes block where an article has notes and no list.
+
+---
+
 ## [3.0.377]
 
 ### Added
