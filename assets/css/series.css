@@ -132,7 +132,8 @@
 .bismika-series-preamble::after { content: ""; display: block; clear: both; }
 /* 3.0.373: the portrait unboxed and larger, 260px wide beside the text;
    3.0.374 sets it like a magazine's: square corners over an offset block of
-   pale gold, and under it a caption hung from a short gold rule, the name in
+   pale gold, and under it a caption set under a short gold rule (3.0.375; a rule
+   down its side read as a quotation), the name in
    the serif and the date of the photograph in the sans. Phones set it above
    the text at the picture's own width, 320px at most. */
 .bismika-series-preamble .bismika-series-preamble__portrait {
@@ -161,14 +162,20 @@
 	flex-direction: column;
 	gap: 3px;
 	max-width: none;
-	margin: 24px 0 0;
-	padding: 1px 0 1px 12px;
+	margin: 22px 0 0;
+	padding: 0;
 	border: 0;
-	border-left: 2px solid var(--bm-gold, #b8913a);
 	text-align: left;
 	text-wrap: pretty;
 }
-.bismika-series-preamble .bismika-series-preamble__portrait figcaption::before { content: none; }
+.bismika-series-preamble .bismika-series-preamble__portrait figcaption::before {
+	content: "";
+	display: block;
+	width: 32px;
+	height: 2px;
+	margin: 0 0 9px;
+	background: var(--bm-gold, #b8913a);
+}
 .bismika-series-preamble__name {
 	font: 700 17px/1.25 var(--bm-serif);
 	color: var(--bm-navy);

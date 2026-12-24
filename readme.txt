@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.374
+Stable tag: 3.0.375
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.375 =
+The preamble portrait caption sits under a short gold rule. No Site Setup run is needed.
 
 = 3.0.374 =
 The preamble portrait is set like a magazine portrait. No Site Setup run is needed.
@@ -1294,6 +1297,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.375 =
+* Changed: the gold rule down the left of the preamble portrait caption, which could pass for a quotation, becomes a short gold rule above it.
 
 = 3.0.374 =
 * Changed: the portrait beside a series preamble has square corners over an offset block of pale gold, and its caption hangs from a short gold rule.

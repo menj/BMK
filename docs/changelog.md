@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.375]
+
+### Changed
+- `assets/css/series.css`: the preamble portrait caption loses the gold rule down its left (3.0.374), which read as a quotation mark; a 32px gold rule stands above the name in its place, and the caption is flush with the picture.
+
+---
+
 ## [3.0.374]
 
 ### Changed
