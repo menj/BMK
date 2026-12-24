@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.384]
+
+### Added
+- Every article shows at least one pull quote (`inc/pullquotes.php`). An article without a Pullquote block of its own shows the sentence chosen for it in `inc/data/pull-quotes.json`, or the best sentence of its text. It is drawn as the page is shown, so the stored article is unchanged, and it is hidden from print, screen readers and search snippets.
+
+### Changed
+- The pull quote (the Pullquote block and `[pullquote]`) is a gold hairline with the header's scallop in each corner and the eight-point star at the top, in the headings' serif. It replaces the navy panel.
+
+---
+
 ## [3.0.383]
 
 ### Fixed
