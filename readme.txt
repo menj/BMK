@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.378
+Stable tag: 3.0.379
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.379 =
+Twelve old article addresses that returned 404 redirect again, through Rank Math. Run Site Setup 245 once (Appearance, Site Setup), then clear the page cache.
 
 = 3.0.378 =
 Footnotes run 1, 2, 3 in one list per article, and every number leads to its note. Run Site Setup 244 once (Appearance, Site Setup), then clear the page cache.
@@ -1306,6 +1309,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.379 =
+* Fixed: twelve old article addresses that returned 404 redirect to their articles, through Rank Math.
 
 = 3.0.378 =
 * Fixed: plain "[5]" numbers in about 20 older articles are linked notes; articles with two lists of notes have one, numbered in reading order.
