@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.347
+
+No Site Setup run. Nothing to do after updating.
+
 ## 3.0.346
 
 No Site Setup run. Clear the cache, so articles load the new note script and show the nofollow links.

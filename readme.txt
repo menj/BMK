@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.346
+Stable tag: 3.0.347
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.347 =
+A trashed or unpublished article leaves the Next in panel at once. No Site Setup run is needed.
 
 = 3.0.346 =
 A click on a note number goes to the note; links to polemical sites are nofollow on every page. No Site Setup run is needed.
@@ -1210,6 +1213,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.347 =
+* Fixed: Order in subjects refreshes a subject's cached list when an article's status changes, so a trashed or unpublished article leaves the Next in panel at once.
 
 = 3.0.346 =
 * Fixed: a click on a note number goes to the note in the list on every screen; on a desktop the card opens on hover.

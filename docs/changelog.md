@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.347]
+
+### Fixed
+- Order in subjects: `bismika_order_forget()` clears the cached list (`bismika_order_seq_{term}`) of every ordered term an article is filed under whenever its status changes. With a persistent object cache, a trashed or unpublished article could stay in the Next in panel for up to an hour.
+
+---
+
 ## [3.0.346]
 
 ### Fixed
