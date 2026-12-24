@@ -44,11 +44,13 @@
 		"taqiyya": "2026-12-28 09:00:00",
 		"botros-prophet-morality": "2026-12-29 09:00:00",
 		"kirk-jews-muslim-rule": "2026-12-30 15:00:00",
-		"apostate-prophet-kirk": "2026-12-31 09:00:00"
+		"apostate-prophet-kirk": "2026-12-31 09:00:00",
+		"wood-chopped-down": "2026-12-12 09:00:00"
 	},
 	"redate": [
 		"greifenhagen-ahad",
-		"missionary-belligerence"
+		"missionary-belligerence",
+		"wood-chopped-down"
 	],
 	"drafts": [
 		"islamic-dilemma",
