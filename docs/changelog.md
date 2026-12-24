@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.370]
+
+### Changed
+- `assets/css/series.css`: the series-preamble portrait is a subject card. The picture runs square across the top of a white card (the theme's hairline, card radius and shadow, 172px wide); under it the name in the serif and the date of the photograph in small capitals, left-aligned. The prose rules for captions (centred text, gold dash) and pictures (rounded corners) no longer reach it. Phones set the card as a row, an 84px picture beside the name.
+- `inc/data/series-preambles/sam-shamoun.html`: the caption is split into `__name` ("Sam Shamoun") and `__when` ("Photographed about 1999").
+
+---
+
 ## [3.0.369]
 
 ### Fixed
