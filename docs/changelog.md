@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.370]
+
+### Fixed
+- `mubahala`: wording broken by keyword insertion. The mubahala came after the delegation refused the call to Islam and the recitation; the treaty was accepted in place of the mubahala, which never took place; two FAQ questions reworded; the note on Qur'an 3:64 names its translator; a space before two honorifics.
+- Glossary: the canonical gospels in lower case in `filioque`, `sabbath`, `gospel-of-john`, `ebionites`, `paraclete`, `passover` and `pontius-pilate`; "al Faruqi" in a heading of `dawah`.
+- Site Setup 243 runs `article_fixes`, `glossary_fixes`, `note_style`, `footnote_order` and `salutations`.
+
+---
+
 ## [3.0.369]
 
 ### Fixed
