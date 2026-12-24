@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.377]
+
+### Added
+- Portrait in the Apostate Prophet series preamble, set as the others: `assets/images/critics/apostate-prophet.webp`, 340 by 340, cropped from a frame of one of his videos supplied by the owner. Caption: "Ridvan Aydemir", "Apostate Prophet, in one of his videos". All four critics' series pages now carry a portrait.
+
+---
+
 ## [3.0.376]
 
 ### Added
