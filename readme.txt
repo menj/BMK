@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.371
+Stable tag: 3.0.372
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.372 =
+Captions are set in normal case: the figure label, the photo credit and the date under the preamble portrait. No Site Setup run is needed.
 
 = 3.0.371 =
 The portrait in a series preamble is set as a small card with the name and the date of the photograph. No Site Setup run is needed.
@@ -1285,6 +1288,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.372 =
+* Changed: captions drop their capitals. "Figure 1", the photo credit under a picture and "Photographed about 1999" under the preamble portrait are in normal case, in the sans.
 
 = 3.0.371 =
 * Changed: the portrait beside a series preamble (Sam Shamoun) is a white card: the picture square at the top, the name in the serif and "Photographed about 1999" in small capitals under it. On phones it is a row, the picture beside the name. The gold dash of prose captions no longer shows there.

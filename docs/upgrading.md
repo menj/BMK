@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.372
+
+No Site Setup run. Clear the page cache, so captions show in normal case.
+
 ## 3.0.371
 
 No Site Setup run. Clear the page cache, so the series preamble shows the new portrait card.

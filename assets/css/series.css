@@ -130,9 +130,9 @@
 	border-bottom: 1px solid var(--bm-border);
 }
 .bismika-series-preamble::after { content: ""; display: block; clear: both; }
-/* 3.0.370: the portrait as a small subject card: the picture square at the
-   top, the name in the serif and the date of the photograph in small
-   capitals under it, in a white card with the theme's hairline, radius and
+/* 3.0.371: the portrait as a small subject card: the picture square at the
+   top, the name in the serif and the date of the photograph in the sans,
+   normal case (3.0.372), under it, in a white card with the theme's hairline, radius and
    card shadow.
    Phones set it as a row, picture beside the name. */
 .bismika-series-preamble .bismika-series-preamble__portrait {
@@ -174,10 +174,9 @@
 	color: var(--bm-navy);
 }
 .bismika-series-preamble__when {
-	font: 700 10px/1.4 var(--bm-sans);
-	letter-spacing: .1em;
-	text-transform: uppercase;
+	font: 400 12px/1.4 var(--bm-sans);
 	color: var(--bm-meta);
+	text-wrap: balance;
 }
 .bismika-series-preamble__title { margin: 0 0 .6em; color: var(--bm-navy); }
 .bismika-series-preamble__sub { margin: 1.4em 0 .5em; color: var(--bm-navy); }

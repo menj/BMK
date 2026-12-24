@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.372]
+
+### Changed
+- Captions in normal case. `single.css`: the "Figure N" label (12.5px sans, gold) and the photo credit (`.bismika-fig__credit`, 12.5px sans, meta colour) under figures and under an article's own picture lose `text-transform: uppercase` and their wide letter-spacing. `series.css`: the date under the preamble portrait (`__when`) is 12px sans in normal case, balanced over two lines in the card.
+
+---
+
 ## [3.0.371]
 
 ### Changed
