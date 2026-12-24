@@ -1,6 +1,6 @@
 {
-	"label": "Recent articles live, dates staggered weekly (3.0.107); December drafts weekly from 11 Dec (3.0.202); eight new articles two a day from 14 Dec (3.0.302)",
-	"_note": "Article slug => publication date (site time). Each is redated once and stays published (a date still ahead would make it Scheduled). What Is Taqiyya? is dated in its own file, the first article of 2027.",
+	"label": "Recent articles live, dates staggered weekly (3.0.107); December drafts weekly from 11 Dec (3.0.202); eight new articles two a day from 14 Dec (3.0.302); twelve drafts two a day from 25 Dec (3.0.381)",
+	"_note": "Article slug => publication date (site time). Each is redated once and stays published (a date still ahead would make it Scheduled). \"drafts\" names articles given their date only while they are a draft or pending: one already published or scheduled on the site is left as it is.",
 	"posts": {
 		"origins-of-yahweh": "2026-12-12 21:00:00",
 		"can-god-die": "2026-09-18 09:00:00",
@@ -17,16 +17,16 @@
 		"before-you-convert": "2026-12-18 09:00:00",
 		"gharqad-hadith": "2026-12-25 09:00:00",
 		"apostasy-in-islam": "2027-01-01 09:00:00",
-		"islamic-dilemma": "2026-12-08 00:00:00",
+		"islamic-dilemma": "2026-12-25 15:00:00",
 		"missionary-belligerence": "2026-11-27 09:00:00",
-		"captives-slavery": "2026-12-08 00:00:00",
-		"crusades-conquest": "2026-12-08 00:00:00",
-		"armenian-genocide-islam": "2026-12-08 00:00:00",
+		"captives-slavery": "2026-12-26 15:00:00",
+		"crusades-conquest": "2026-12-27 09:00:00",
+		"armenian-genocide-islam": "2026-12-30 09:00:00",
 		"kirk-911-muslims": "2026-12-08 00:00:00",
 		"kirk-islam-western-civilisation": "2026-12-08 00:00:00",
-		"kirk-europe-conquered": "2026-12-12 00:00:00",
-		"kirk-sharia-birth-rates": "2026-12-12 00:00:00",
-		"kirk-muslim-mayors": "2026-12-12 00:00:00",
+		"kirk-europe-conquered": "2026-12-27 15:00:00",
+		"kirk-sharia-birth-rates": "2026-12-28 15:00:00",
+		"kirk-muslim-mayors": "2026-12-29 15:00:00",
 		"greifenhagen-ahad": "2026-12-04 00:00:00",
 		"simon-of-cyrene": "2026-12-14 09:00:00",
 		"pilate-jesus-death": "2026-12-16 09:00:00",
@@ -39,10 +39,29 @@
 		"proverbs-30-4": "2026-12-19 09:00:00",
 		"luke-14-26": "2026-12-19 15:00:00",
 		"documentary-hypothesis": "2026-12-20 09:00:00",
-		"milwaukee-mosque-shooting": "2026-12-12 20:00:00"
+		"milwaukee-mosque-shooting": "2026-12-12 20:00:00",
+		"isaiah-7-14": "2026-12-26 09:00:00",
+		"taqiyya": "2026-12-28 09:00:00",
+		"botros-prophet-morality": "2026-12-29 09:00:00",
+		"kirk-jews-muslim-rule": "2026-12-30 15:00:00",
+		"apostate-prophet-kirk": "2026-12-31 09:00:00"
 	},
 	"redate": [
 		"greifenhagen-ahad",
 		"missionary-belligerence"
+	],
+	"drafts": [
+		"islamic-dilemma",
+		"isaiah-7-14",
+		"captives-slavery",
+		"crusades-conquest",
+		"kirk-europe-conquered",
+		"taqiyya",
+		"kirk-sharia-birth-rates",
+		"botros-prophet-morality",
+		"kirk-muslim-mayors",
+		"armenian-genocide-islam",
+		"kirk-jews-muslim-rule",
+		"apostate-prophet-kirk"
 	]
 }
