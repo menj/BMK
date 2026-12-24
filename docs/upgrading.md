@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.380
+
+No Site Setup run. Clear the page cache.
+
 ## 3.0.379
 
 Run Site Setup once (245), with Rank Math and its Redirections module on: it writes the missing redirects. Then clear the page cache. A site still before 3.0.378 can go straight to this version; the one run does both.

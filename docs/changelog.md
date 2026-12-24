@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.380]
+
+### Fixed
+- The first footnote number of `sam-shamoun-christian-missionaries` did not show. Its note holds a tag written as text, and `bismika_unescape_inline()` (`inc/content-fixes.php`) turned it into a real tag inside the link's `data-note`, which broke the link. The function now changes text only, never the inside of a tag.
+
+---
+
 ## [3.0.379]
 
 ### Fixed

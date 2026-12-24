@@ -71,7 +71,14 @@ function bismika_unescape_inline( $html ) {
 	if ( false === strpos( (string) $html, '&lt;' ) ) {
 		return $html;
 	}
-	return preg_replace( '~&lt;(/?)(em|strong|i|b|u|sup|sub)&gt;~i', '<$1$2>', (string) $html );
+	/* 3.0.380: in the text only. Inside a tag (a note kept in data-note) it broke the tag, and the note's number vanished. */
+	$parts = preg_split( '~(<[^>]+>)~', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	foreach ( $parts as $i => $part ) {
+		if ( 0 === $i % 2 ) {
+			$parts[ $i ] = preg_replace( '~&lt;(/?)(em|strong|i|b|u|sup|sub)&gt;~i', '<$1$2>', $part );
+		}
+	}
+	return implode( '', $parts );
 }
 
 /**
