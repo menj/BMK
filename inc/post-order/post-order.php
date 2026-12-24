@@ -299,10 +299,30 @@ function bismika_order_place( $post_id ) {
 	return $n;
 }
 
-/* Published (or scheduled) for the first time. */
+/**
+ * Forget the cached lists of every ordered term an article is filed under.
+ *
+ * @param int $post_id Article.
+ */
+function bismika_order_forget( $post_id ) {
+	foreach ( bismika_order_taxonomies() as $tax ) {
+		$terms = wp_get_object_terms( (int) $post_id, $tax, array( 'fields' => 'ids' ) );
+		foreach ( is_wp_error( $terms ) ? array() : $terms as $term_id ) {
+			wp_cache_delete( 'bismika_order_seq_' . (int) $term_id, 'bismika' );
+		}
+	}
+}
+
+/* Published (or scheduled) for the first time; any change of status refreshes the lists, so a trashed article leaves the Next in panel at once. */
 add_action( 'transition_post_status', static function ( $new, $old, $post ) {
-	if ( 'post' === $post->post_type && in_array( $new, bismika_order_statuses(), true ) && ! in_array( $old, bismika_order_statuses(), true ) ) {
+	if ( 'post' !== $post->post_type ) {
+		return;
+	}
+	if ( in_array( $new, bismika_order_statuses(), true ) && ! in_array( $old, bismika_order_statuses(), true ) ) {
 		bismika_order_place( $post->ID );
+	}
+	if ( $new !== $old ) {
+		bismika_order_forget( $post->ID );
 	}
 }, 10, 3 );
 
