@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.375
+Stable tag: 3.0.376
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.376 =
+The David Wood and Charlie Kirk series pages carry a portrait in the preamble, set like the Sam Shamoun one. No Site Setup run is needed.
 
 = 3.0.375 =
 The preamble portrait caption sits under a short gold rule. No Site Setup run is needed.
@@ -1297,6 +1300,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.376 =
+* Added: portraits in the David Wood and Charlie Kirk series preambles, in the same magazine setting as Sam Shamoun's, each with a credit line for its Creative Commons licence.
 
 = 3.0.375 =
 * Changed: the gold rule down the left of the preamble portrait caption, which could pass for a quotation, becomes a short gold rule above it.

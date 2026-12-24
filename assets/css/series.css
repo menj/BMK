@@ -184,6 +184,13 @@
 	font: 400 13px/1.4 var(--bm-sans);
 	color: var(--bm-meta);
 }
+.bismika-series-preamble__credit {
+	margin-top: 2px;
+	font: 400 11.5px/1.4 var(--bm-sans);
+	color: var(--bm-meta);
+}
+.bismika-series-preamble__credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--bm-border); text-underline-offset: 2px; }
+.bismika-series-preamble__credit a:hover { text-decoration-color: currentColor; }
 .bismika-series-preamble__title { margin: 0 0 .6em; color: var(--bm-navy); }
 .bismika-series-preamble__sub { margin: 1.4em 0 .5em; color: var(--bm-navy); }
 .bismika-series-preamble__claim { margin: 1.2em 0 .4em; color: var(--bm-navy); font-size: 1.05em; }
