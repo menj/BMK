@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.368
+Stable tag: 3.0.369
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.369 =
+Three friendly sites are followed again, and a subject's order refreshes with any change to its articles. No Site Setup run is needed.
 
 = 3.0.368 =
 A trashed or unpublished article leaves the Next in panel at once. No Site Setup run is needed.
@@ -1276,6 +1279,10 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.369 =
+* Fixed: links to apostleofdoom.com, islamicdilemma.info and injil.help no longer carry nofollow; they are not polemical sites.
+* Fixed: Order in subjects refreshes the lists of a subject and its parent when an article is trashed, restored or moved.
 
 = 3.0.368 =
 * Fixed: Order in subjects refreshes a subject's cached list when an article's status changes, so a trashed or unpublished article leaves the Next in panel at once.

@@ -100,7 +100,6 @@ function bismika_order_store( $term_id, array $ids ) {
 	} else {
 		delete_term_meta( (int) $term_id, BISMIKA_ORDER_META );
 	}
-	wp_cache_delete( 'bismika_order_seq_' . (int) $term_id, 'bismika' );
 }
 
 /** Whether readers see a term's order. */
@@ -140,11 +139,12 @@ function bismika_order_statuses() {
  * @return int[]
  */
 function bismika_order_sequence( WP_Term $term, array $statuses = array( 'publish' ) ) {
-	$key    = 'bismika_order_seq_' . $term->term_id;
+	/* The key carries WordPress's own change stamps and the stored order, so any change to an article, its subjects or the order starts a new list, in parent subjects too (3.0.369). */
+	$order  = bismika_order_ids( $term->term_id );
+	$key    = 'bismika_order_seq_' . $term->term_id . '_' . md5( implode( ',', $statuses ) . '|' . implode( ',', $order ) . '|' . wp_cache_get_last_changed( 'posts' ) . '|' . wp_cache_get_last_changed( 'terms' ) );
 	$cached = wp_cache_get( $key, 'bismika' );
-	$sig    = implode( ',', $statuses );
-	if ( is_array( $cached ) && isset( $cached[ $sig ] ) ) {
-		return $cached[ $sig ];
+	if ( is_array( $cached ) ) {
+		return $cached;
 	}
 	$all = get_posts( array(
 		'post_type'        => 'post',
@@ -158,11 +158,9 @@ function bismika_order_sequence( WP_Term $term, array $statuses = array( 'publis
 		'tax_query'        => array( array( 'taxonomy' => $term->taxonomy, 'terms' => array( $term->term_id ), 'include_children' => is_taxonomy_hierarchical( $term->taxonomy ) ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 	) );
 	$all    = array_map( 'intval', $all );
-	$ranked = array_values( array_intersect( bismika_order_ids( $term->term_id ), $all ) );
+	$ranked = array_values( array_intersect( $order, $all ) );
 	$seq    = array_values( array_merge( $ranked, array_diff( $all, $ranked ) ) );
-	$cached = is_array( $cached ) ? $cached : array();
-	$cached[ $sig ] = $seq;
-	wp_cache_set( $key, $cached, 'bismika', HOUR_IN_SECONDS );
+	wp_cache_set( $key, $seq, 'bismika', HOUR_IN_SECONDS );
 	return $seq;
 }
 
@@ -299,21 +297,7 @@ function bismika_order_place( $post_id ) {
 	return $n;
 }
 
-/**
- * Forget the cached lists of every ordered term an article is filed under.
- *
- * @param int $post_id Article.
- */
-function bismika_order_forget( $post_id ) {
-	foreach ( bismika_order_taxonomies() as $tax ) {
-		$terms = wp_get_object_terms( (int) $post_id, $tax, array( 'fields' => 'ids' ) );
-		foreach ( is_wp_error( $terms ) ? array() : $terms as $term_id ) {
-			wp_cache_delete( 'bismika_order_seq_' . (int) $term_id, 'bismika' );
-		}
-	}
-}
-
-/* Published (or scheduled) for the first time; any change of status refreshes the lists, so a trashed article leaves the Next in panel at once. */
+/* Published (or scheduled) for the first time. */
 add_action( 'transition_post_status', static function ( $new, $old, $post ) {
 	if ( 'post' !== $post->post_type ) {
 		return;
@@ -321,20 +305,12 @@ add_action( 'transition_post_status', static function ( $new, $old, $post ) {
 	if ( in_array( $new, bismika_order_statuses(), true ) && ! in_array( $old, bismika_order_statuses(), true ) ) {
 		bismika_order_place( $post->ID );
 	}
-	if ( $new !== $old ) {
-		bismika_order_forget( $post->ID );
-	}
 }, 10, 3 );
 
 /* Filed under an ordered subject after publication. */
 add_action( 'set_object_terms', static function ( $object_id, $terms, $tt_ids, $taxonomy, $append, $old_tt_ids ) {
 	if ( in_array( $taxonomy, bismika_order_taxonomies(), true ) && array_diff( array_map( 'intval', (array) $tt_ids ), array_map( 'intval', (array) $old_tt_ids ) ) ) {
 		bismika_order_place( (int) $object_id );
-	}
-	foreach ( (array) $terms as $t ) {
-		if ( is_numeric( $t ) ) {
-			wp_cache_delete( 'bismika_order_seq_' . (int) $t, 'bismika' );
-		}
 	}
 }, 10, 6 );
 

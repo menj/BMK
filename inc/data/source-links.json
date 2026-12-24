@@ -11,8 +11,6 @@
 			"christianitytoday.com",
 			"wnd.com",
 			"answeringislam.org",
-			"apostleofdoom.org",
-			"apostleofdoom.com",
 			"raymondibrahim.com",
 			"infidels.org",
 			"secularislam.net",
@@ -24,12 +22,10 @@
 			"calebproject.org",
 			"30-days.net",
 			"carm.org",
-			"christianityexplored.org",
+			"christianityexplored.com",
 			"freerepublic.com",
 			"the10commandments.blogspot.com",
 			"biblestudymanuals.net",
-			"islamicdilemma.info",
-			"injil.help",
 			"thebereans.net",
 			"bibleandquran.org",
 			"nabeelqureshi.com",
@@ -50,7 +46,6 @@
 			"meforum.org",
 			"gatestoneinstitute.org",
 			"islam-watch.org",
-			"mukto-mona.com",
 			"answering-islam.org.uk"
 		],
 		"slug_patterns": {
@@ -67,6 +62,9 @@
 				"christiantoday.com",
 				"christiantimes.com",
 				"youtube.com"
+			],
+			"response-claims-eloquence-quran": [
+				"groups.yahoo.com/group/bibleandquran/message/12544"
 			]
 		}
 	},

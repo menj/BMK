@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.369
+
+No Site Setup run. Clear the page cache, so articles show the corrected links.
+
 ## 3.0.368
 
 No Site Setup run. Nothing to do after updating.
