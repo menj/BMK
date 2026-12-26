@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.386]
+
+### Changed
+- The reading page's original layout is back: the text width, the two-column notes list with its round return buttons, and justification on by default. The EB Garamond text and the plain note numbers stay.
+
+---
+
 ## [3.0.385]
 
 ### Changed

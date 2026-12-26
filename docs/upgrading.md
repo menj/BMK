@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.386
+
+Upload the theme and clear the page cache; there is nothing to run in Site Setup.
+
+---
+
 ## 3.0.385
 
 Upload the theme and clear the page cache; there is nothing to run in Site Setup. If article text is still justified, untick "Justify article text" in Theme Options.
