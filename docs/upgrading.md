@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.385
+
+Upload the theme and clear the page cache; there is nothing to run in Site Setup. If article text is still justified, untick "Justify article text" in Theme Options.
+
+---
+
 ## 3.0.384
 
 Nothing to run from 3.0.383: upload the theme and clear the page cache. From 3.0.382 or earlier, run Site Setup once (248), which dates `wood-chopped-down`.

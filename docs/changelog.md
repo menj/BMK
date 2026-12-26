@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.385]
+
+### Changed
+- The reading page is set as a critical edition (`assets/css/edition.css`): article text in EB Garamond on a line of about 70 characters, note numbers as fine oxblood figures, the notes in one column with a return link, three kinds of link, and quotations without panels. Text justification is now off by default.
+
+---
+
 ## [3.0.384]
 
 ### Added

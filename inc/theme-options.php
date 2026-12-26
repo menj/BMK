@@ -206,7 +206,7 @@ function bismika_option_fields() {
 
 	/* Articles: text alignment */
 	$ta = __( 'Text alignment', 'bismika' );
-	$f['bismika_justify_on']           = array( 'single', $ta, 'checkbox', __( 'Justify article text', 'bismika' ), 1, __( 'Paragraphs and list items line up on both edges; the last line of each paragraph stays ragged. Quotations, captions, tables and Arabic keep their own alignment.', 'bismika' ) );
+	$f['bismika_justify_on']           = array( 'single', $ta, 'checkbox', __( 'Justify article text', 'bismika' ), 0, __( 'Paragraphs and list items line up on both edges; the last line of each paragraph stays ragged. Quotations, captions, tables and Arabic keep their own alignment.', 'bismika' ) );
 	$f['bismika_justify_scope']        = array( 'single', $ta, 'select', __( 'Where', 'bismika' ), 'articles', '', array( 'articles' => __( 'Articles only', 'bismika' ), 'site' => __( 'Articles and pages', 'bismika' ) ) );
 	$f['bismika_justify_hyphens']      = array( 'single', $ta, 'checkbox', __( 'Hyphenate long words', 'bismika' ), 1, __( 'Keeps the spacing between words even.', 'bismika' ) );
 	$f['bismika_justify_desktop_only'] = array( 'single', $ta, 'checkbox', __( 'Justify on tablets and desktops only', 'bismika' ), 0, __( 'Narrow phone columns stay left-aligned.', 'bismika' ) );
