@@ -20,6 +20,18 @@ body .bismika-prose {
 body .bismika-prose :is(h2, h3, h4, h5, h6) { font-family: var(--bm-read); }
 body .bismika-prose table { font-variant-numeric: lining-nums tabular-nums; }
 
+/* Links in the article: a dotted underline in the theme's own colour, solid under the pointer (3.0.387). */
+body .bismika-prose :is(p, li, blockquote, td, figcaption, cite) a:not(sup a, .bismika-fn-back, .wp-block-button__link) {
+	text-decoration-line: underline;
+	text-decoration-style: dotted;
+	text-decoration-color: currentColor;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: .2em;
+}
+body .bismika-prose :is(p, li, blockquote, td, figcaption, cite) a:not(sup a, .bismika-fn-back, .wp-block-button__link):is(:hover, :focus-visible) {
+	text-decoration-style: solid;
+}
+
 /* Note numbers: a fine superior in the accent blue, no box, with a tap area around it. */
 body .bismika-prose sup:is(.fn, .bismika-fn) a,
 body .bismika-prose sup a[href^="#"],

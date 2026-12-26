@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.387]
+
+### Changed
+- Links in the article and its notes have a dotted underline, solid under the pointer.
+
+---
+
 ## [3.0.386]
 
 ### Changed
