@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.394]
+
+### Changed
+- The joined article by Bheria is now two expanded drafts: the covenant in the Bible and the Qur’an, and David and the two litigants.
+
+---
+
 ## [3.0.393]
 
 ### Added
