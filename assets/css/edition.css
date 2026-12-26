@@ -1,0 +1,118 @@
+/**
+ * assets/css/edition.css: the reading page set as a critical edition (3.0.385).
+ * Type, measure, note numbers and the notes, in the theme's own colours.
+ * Screen only; print.css keeps its own setting.
+ *
+ * @package Bismika_Allahuma
+ * @since   3.0.385
+ */
+
+:root {
+	--bm-read: "EB Garamond", "Noto Naskh Arabic", Georgia, "Times New Roman", serif;
+}
+
+/* Type and measure: EB Garamond, with its own italic, small capitals and old-style figures. */
+body .bismika-prose {
+	font-family: var(--bm-read);
+	font-variant-numeric: oldstyle-nums;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+body .bismika-reading > .bismika-prose,
+body .bismika-reading.is-fill > .bismika-prose,
+body .bismika-reading.has-rail.is-fill > .bismika-prose {
+	width: 100%;
+	max-width: 33em;
+	margin-inline: auto;
+}
+body .bismika-reading.has-rail > .bismika-prose { justify-self: center; }
+body .bismika-prose :is(h2, h3, h4, h5, h6) { font-family: var(--bm-read); }
+body .bismika-prose table { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Note numbers: a fine superior in the accent blue, no box, with a tap area around it. */
+body .bismika-prose sup:is(.fn, .bismika-fn) a,
+body .bismika-prose sup a[href^="#"],
+body .bismika-prose a.footnote-link,
+body .bismika-prose .easy-footnote a {
+	position: relative;
+	margin: 0;
+	padding: 0 .06em;
+	border-bottom: 1px solid transparent;
+	border-radius: 0;
+	background: none;
+	color: var(--bm-accent);
+	font-family: var(--bm-read);
+	font-size: .68em;
+	font-weight: 600;
+	font-variant-numeric: lining-nums;
+	line-height: 1;
+	text-decoration: none;
+	vertical-align: .55em;
+	transition: border-color .18s;
+}
+body .bismika-prose sup a[href^="#"]::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 26px;
+	height: 28px;
+	transform: translate(-50%, -50%);
+}
+body .bismika-prose sup:is(.fn, .bismika-fn) a:is(:hover, :focus-visible),
+body .bismika-prose sup a[href^="#"]:is(:hover, :focus-visible),
+body .bismika-prose a.bismika-fn-ref.is-open { background: none; color: var(--bm-accent); border-bottom-color: var(--bm-accent); }
+
+/* The list of notes: one column, figures hanging, citations quiet until pointed at. */
+body .bismika-prose .bismika-notes { font-size: .875em; }
+body .bismika-prose .bismika-notes__list,
+body .bismika-prose .bismika-notes__list:has(> li:nth-child(6)) { column-count: 1; }
+body .bismika-prose .bismika-notes__list > li {
+	margin-left: 2.6em !important;
+	padding: .65em 0;
+	border-top: 1px solid var(--bm-border);
+}
+body .bismika-prose .bismika-notes__list > li::marker {
+	color: var(--bm-accent);
+	font-family: var(--bm-read);
+	font-size: 1.35em;
+	font-weight: 400;
+}
+body .bismika-prose .bismika-notes__list > li:target { border-radius: 0; background: color-mix(in srgb, var(--bm-gold, #b8913a) 14%, transparent); }
+body .bismika-prose .bismika-notes__list > li a:not(.bismika-fn-back) { text-decoration-color: transparent; }
+body .bismika-prose .bismika-notes__list > li a:not(.bismika-fn-back):hover { text-decoration-color: var(--bm-accent); }
+/* Return links: "↑ text" for the first, the arrow alone for any more. */
+body .bismika-prose a.bismika-fn-back,
+body .bismika-prose .bismika-fn-back-wrap a.bismika-fn-back {
+	display: inline-block;
+	width: auto;
+	height: auto;
+	min-height: 24px;
+	margin-left: .3em;
+	border-radius: 0;
+	background: none;
+	color: var(--bm-accent);
+	font-size: 0;
+	text-decoration: none;
+}
+body .bismika-prose a.bismika-fn-back::before { content: none; }
+body .bismika-prose a.bismika-fn-back::after {
+	content: "\2191\00a0text" !important;
+	font-family: var(--bm-read);
+	font-size: 15px;
+	font-variant-caps: all-small-caps;
+	letter-spacing: .07em;
+}
+body .bismika-prose .bismika-fn-back-wrap ~ .bismika-fn-back-wrap a.bismika-fn-back::after { content: "\2191"; }
+body .bismika-prose a.bismika-fn-back:hover { background: none; color: var(--bm-accent); text-decoration: underline; }
+
+/* The note card shown on hover (a tap or click goes to the note, footnotes.js). */
+body .bismika-fn-pop {
+	font-family: var(--bm-read);
+	font-size: 17px;
+}
+body .bismika-fn-pop__label { font-family: var(--bm-read); }
+
+@media (prefers-reduced-motion: reduce) {
+	body .bismika-prose sup a { transition: none; }
+}
