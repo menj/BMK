@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.388
+Stable tag: 3.0.389
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.389 =
+Upload the theme and clear the page cache. No Site Setup run is needed.
 
 = 3.0.388 =
 Upload the theme and clear the page cache. No Site Setup run is needed.
@@ -1336,6 +1339,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.389 =
+* Web Vitals is a feature of its own: it keeps the latest 500 figures for each measure on phones and computers, shows them under Appearance, Web Vitals, and has its own switches in Theme Options, General. Google Analytics is optional. No address, visitor or time is kept; signed-in editors are not counted.
 
 = 3.0.388 =
 * Core Web Vitals from real visits (web-vitals 6.2.3, Apache 2.0) are sent to Google Analytics as the events CLS, INP, LCP, FCP and TTFB, only where an Analytics ID is set or Site Kit runs Analytics. With Tag Manager the figures go to the data layer, and a tag in Tag Manager has to pick them up.

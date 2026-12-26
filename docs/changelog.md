@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.389]
+
+### Changed
+- Web Vitals is a feature of its own: it keeps the latest 500 figures for each measure on phones and computers, shows them under Appearance, Web Vitals, and has its own switches in Theme Options, General. Google Analytics is optional. No address, visitor or time is kept; signed-in editors are not counted.
+
+---
+
 ## [3.0.388]
 
 ### Added

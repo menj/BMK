@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.388. This file records how the theme is built and the decisions
+Version 3.0.389. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -510,9 +510,9 @@ back as PHP literals: WPS 1.4.163 quarantined the whole theme over one.
 
 Code blocks are coloured by Prism 1.30.0 (markup, CSS, JavaScript, PHP, Bash, JSON, SQL, Python), loaded only on a post or page that holds code. Give a code block the class `language-php` (or `language-css` and so on) under Advanced, Additional CSS class. Files: `assets/js/vendor/prism.js`, `assets/css/prism.css`; loader in `inc/assets.php`.
 
-## Page speed figures (3.0.388)
+## Web Vitals (3.0.389)
 
-Core Web Vitals from real visits (web-vitals 6.2.3, Apache 2.0) are sent to Google Analytics as the events CLS, INP, LCP, FCP and TTFB, only where an Analytics ID is set or Site Kit runs Analytics. With Tag Manager the figures go to the data layer, and a tag in Tag Manager has to pick them up. Files: `assets/js/vendor/web-vitals.js`, `assets/js/vitals.js`; loader in `inc/assets.php`.
+Web Vitals is a feature of its own: it keeps the latest 500 figures for each measure on phones and computers, shows them under Appearance, Web Vitals, and has its own switches in Theme Options, General. Google Analytics is optional. No address, visitor or time is kept; signed-in editors are not counted. Endpoint: POST `bismika/v1/vitals`; option `bismika_web_vitals` (not autoloaded). Files: `inc/web-vitals/web-vitals.php`, `assets/js/vitals.js`, `assets/js/vendor/web-vitals.js`.
 
 ## Reading page (3.0.385)
 

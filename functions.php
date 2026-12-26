@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.388' );
+define( 'BISMIKA_VERSION', '3.0.389' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -94,6 +94,7 @@ require BISMIKA_DIR . '/inc/credits.php';                   // Credit and byline
 require BISMIKA_DIR . '/inc/videos/videos.php';             // Videos section: hub, topic pages, video pages (3.0.1).
 require BISMIKA_DIR . '/inc/series/series.php';             // Response indexes: one page per argument or critic (3.0.1).
 require BISMIKA_DIR . '/inc/wiki-preview/wiki-preview.php'; // Wikipedia previews in articles (3.0.1).
+require BISMIKA_DIR . '/inc/web-vitals/web-vitals.php';       // Web Vitals: measures real visits, report under Appearance (3.0.389).
 require BISMIKA_DIR . '/inc/preferred-source.php';         // Add as a preferred source on Google (3.0.17).
 require BISMIKA_DIR . '/inc/print.php';                    // An article printed like a journal article (3.0.15).
 require BISMIKA_DIR . '/inc/contact/contact.php';           // Contact form and Messages (3.0.1).
