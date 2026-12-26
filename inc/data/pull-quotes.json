@@ -1,6 +1,7 @@
 {
  "_note": "The pull quote of each article (inc/pullquotes.php), by slug: a sentence of the article's own text, word for word. **Bold** marks the key phrase; unmarked, the closing clause is bold. Never a critic's claim, never a concession. An article not listed shows the best sentence the theme can find.",
  "quotes": {
+  "covenant-and-david-in-quran": "The Qur’anic story contains its meaning within itself.",
     "curses-in-the-quran": "Curses in the Qur’an are few and aimed at conduct.",
     "two-powers-in-heaven-jesus": "In each case the honour is real and the giver is God.",
     "sanhedrin-38b-thrones-daniel-7": "It gives the second throne to David in one answer and removes any second sitter in the others.",

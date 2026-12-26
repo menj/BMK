@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.392
+Stable tag: 3.0.393
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.393 =
+Upload the theme, open the Dashboard so Site Setup 250 runs, and clear the page cache. One new article arrives as a draft.
 
 = 3.0.392 =
 Upload the theme, open the Dashboard so Site Setup 249 runs, and clear the page cache. Three new articles arrive as drafts.
@@ -1348,6 +1351,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.393 =
+* A new draft article by Bheria, joining the covenant argument and the ex-Muslim argument from David.
 
 = 3.0.392 =
 * Three new draft articles: a reply to five complaints against the Qur’an, “Two powers in heaven and the divinity of Jesus”, and Sanhedrin 38b on the thrones of Daniel 7. The article on Jewish plurality now tells the Mishnah’s “many authorities” apart from “two authorities”.

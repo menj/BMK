@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.393
+
+Upload the theme, open the Dashboard so Site Setup 250 runs, and clear the page cache. One new article arrives as a draft.
+
+---
+
 ## 3.0.392
 
 Upload the theme, open the Dashboard so Site Setup 249 runs, and clear the page cache. Three new articles arrive as drafts.
