@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.392
+
+Upload the theme, open the Dashboard so Site Setup 249 runs, and clear the page cache. Three new articles arrive as drafts.
+
+---
+
 ## 3.0.391
 
 Upload the theme and clear the page cache; this release alone needs nothing from Site Setup.

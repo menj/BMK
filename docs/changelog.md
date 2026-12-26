@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.392]
+
+### Added
+- Three new draft articles: a reply to five complaints against the Qur’an, “Two powers in heaven and the divinity of Jesus”, and Sanhedrin 38b on the thrones of Daniel 7. The article on Jewish plurality now tells the Mishnah’s “many authorities” apart from “two authorities”.
+
+---
+
 ## [3.0.391]
 
 ### Changed
