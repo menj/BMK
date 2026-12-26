@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.388
+
+Upload the theme and clear the page cache; there is nothing to run in Site Setup.
+
+---
+
 ## 3.0.387
 
 Upload the theme and clear the page cache; there is nothing to run in Site Setup.

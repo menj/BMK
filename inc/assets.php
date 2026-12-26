@@ -59,6 +59,11 @@ function bismika_enqueue_assets() {
 	if ( is_archive() || is_search() || ( is_home() && ! is_front_page() ) || is_404() || bismika_is_guide() ) {
 		bismika_style( 'archive', 'archive.css', array( 'bismika-base' ) );
 	}
+	/* Code highlighting (3.0.388): Prism, only on a post or page whose text holds code. */
+	if ( is_singular() && preg_match( '~<pre\b|<code\b~i', (string) get_post_field( 'post_content', get_queried_object_id() ) ) ) {
+		bismika_style( 'prism', 'prism.css', array( 'bismika-single' ) );
+		wp_enqueue_script( 'bismika-prism', BISMIKA_URI . '/assets/js/vendor/prism.js', array(), '1.30.0', array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 	bismika_style( 'print', 'print.css', array( 'bismika-base' ), 'print' );
 
 	/* Font sizes from Theme Options, Colours and Type. */

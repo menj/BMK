@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.387. This file records how the theme is built and the decisions
+Version 3.0.388. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -505,6 +505,10 @@ Dropper indicators for `inc/security.php` live in
 `inc/data/dropper-iocs.json` (`plugin_signature_sets`,
 `footer_fingerprints`), read by `bismika_security_iocs()`. Never put them
 back as PHP literals: WPS 1.4.163 quarantined the whole theme over one.
+
+## Code blocks (3.0.388)
+
+Code blocks are coloured by Prism 1.30.0 (markup, CSS, JavaScript, PHP, Bash, JSON, SQL, Python), loaded only on a post or page that holds code. Give a code block the class `language-php` (or `language-css` and so on) under Advanced, Additional CSS class. Files: `assets/js/vendor/prism.js`, `assets/css/prism.css`; loader in `inc/assets.php`.
 
 ## Reading page (3.0.385)
 
