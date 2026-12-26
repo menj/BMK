@@ -59,6 +59,11 @@ function bismika_enqueue_assets() {
 	if ( is_archive() || is_search() || ( is_home() && ! is_front_page() ) || is_404() || bismika_is_guide() ) {
 		bismika_style( 'archive', 'archive.css', array( 'bismika-base' ) );
 	}
+	/* Core Web Vitals to Analytics (3.0.388): only where Analytics is set, by the theme or Site Kit. */
+	if ( trim( (string) bismika_opt( 'bismika_analytics_id' ) ) || bismika_sitekit_analytics() ) {
+		wp_enqueue_script( 'bismika-web-vitals', BISMIKA_URI . '/assets/js/vendor/web-vitals.js', array(), '6.2.3', array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script( 'bismika-vitals', BISMIKA_URI . '/assets/js/vitals.js', array( 'bismika-web-vitals' ), BISMIKA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 	/* Code highlighting (3.0.388): Prism, only on a post or page whose text holds code. */
 	if ( is_singular() && preg_match( '~<pre\b|<code\b~i', (string) get_post_field( 'post_content', get_queried_object_id() ) ) ) {
 		bismika_style( 'prism', 'prism.css', array( 'bismika-single' ) );

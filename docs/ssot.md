@@ -510,6 +510,10 @@ back as PHP literals: WPS 1.4.163 quarantined the whole theme over one.
 
 Code blocks are coloured by Prism 1.30.0 (markup, CSS, JavaScript, PHP, Bash, JSON, SQL, Python), loaded only on a post or page that holds code. Give a code block the class `language-php` (or `language-css` and so on) under Advanced, Additional CSS class. Files: `assets/js/vendor/prism.js`, `assets/css/prism.css`; loader in `inc/assets.php`.
 
+## Page speed figures (3.0.388)
+
+Core Web Vitals from real visits (web-vitals 6.2.3, Apache 2.0) are sent to Google Analytics as the events CLS, INP, LCP, FCP and TTFB, only where an Analytics ID is set or Site Kit runs Analytics. With Tag Manager the figures go to the data layer, and a tag in Tag Manager has to pick them up. Files: `assets/js/vendor/web-vitals.js`, `assets/js/vitals.js`; loader in `inc/assets.php`.
+
 ## Reading page (3.0.385)
 
 `assets/css/edition.css` (screen only, after `single.css`) sets article text in EB Garamond, the note numbers and a dotted underline for links; layout, notes list, colours, links and quotations are the theme's own. `theme.json` gives EB Garamond its basic Latin range for this; headings outside the article and the masthead stay in Bell MT.
