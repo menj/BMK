@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.393
+Stable tag: 3.0.394
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.394 =
+Upload the theme, open the Dashboard so Site Setup 251 runs, and clear the page cache. Two articles arrive as drafts; if a draft of the joined article is on the site, delete it.
 
 = 3.0.393 =
 Upload the theme, open the Dashboard so Site Setup 250 runs, and clear the page cache. One new article arrives as a draft.
@@ -1351,6 +1354,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.394 =
+* The joined article by Bheria is now two expanded drafts: the covenant in the Bible and the Qur’an, and David and the two litigants.
 
 = 3.0.393 =
 * A new draft article by Bheria, joining the covenant argument and the ex-Muslim argument from David.
