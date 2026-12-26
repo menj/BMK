@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.390]
+
+### Fixed
+- Four faults fixed: every link in the phone menu is white; the cookie notice is a slim bar; a card without a picture of its own shows its text only; and the citation box offers MLA first.
+
+---
+
 ## [3.0.389]
 
 ### Changed

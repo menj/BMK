@@ -106,6 +106,23 @@
 	.bismika-consent__btn.is-primary { grid-column: 1 / -1; }
 }
 
+/* A slim bar at the foot (3.0.390): text beside the choices on wide screens, three in a row on phones. */
+@media (min-width: 900px) {
+	.bismika-consent__card { max-width: 1100px; padding: 12px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-content: start; }
+	.bismika-consent__card > * { grid-column: 1 / -1; }
+	.bismika-consent__card > .bismika-consent__title { grid-column: 1; }
+	.bismika-consent__card > .bismika-consent__text { grid-column: 1; min-block-size: 0; }
+	.bismika-consent__card > .bismika-consent__actions { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-top: 0; }
+}
+@media (max-width: 560px) {
+	.bismika-consent__card { padding: 10px 12px; font-size: 12px; line-height: 1.4; }
+	.bismika-consent__title { font-size: 16px; margin-bottom: 3px; }
+	.bismika-consent__text { min-block-size: 0; }
+	.bismika-consent__actions { grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
+	.bismika-consent__btn { font-size: 10.5px; letter-spacing: .04em; padding-inline: 4px; }
+	.bismika-consent__btn.is-primary { grid-column: auto; }
+}
+
 .bismika-consent-link { color: inherit; text-decoration: underline; text-decoration: underline; text-underline-offset: 2px; }
 .bismika-footer__sep { margin: 0 6px; opacity: .6; }
 

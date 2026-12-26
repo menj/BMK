@@ -17,7 +17,7 @@ if ( ! defined( 'BISMIKA_CITE_DB_VERSION' ) ) {
 
 /** Every style key, in display order. */
 function bismika_cite_style_keys() {
-	return array( 'apa', 'mla', 'ieee', 'harvard', 'chicago', 'vancouver', 'ama', 'asa', 'turabian', 'wikipedia', 'acs', 'aip', 'nlm', 'aaa', 'apsa', 'oscola', 'nature', 'acm', 'bluebook', 'iso690' );
+	return array( 'mla', 'apa', 'ieee', 'harvard', 'chicago', 'vancouver', 'ama', 'asa', 'turabian', 'wikipedia', 'acs', 'aip', 'nlm', 'aaa', 'apsa', 'oscola', 'nature', 'acm', 'bluebook', 'iso690' );
 }
 
 /** Export formats: key => label. */

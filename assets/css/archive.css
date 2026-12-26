@@ -48,6 +48,10 @@
 .bismika-card--archive { gap: 12px; }
 .bismika-card__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 10px; }
 .bismika-card__body > * { margin: 0 !important; }
+/* A card with no picture of its own is text only (3.0.390). */
+.bismika-card--archive > .bismika-card__img.is-fallback { display: none; }
+.bismika-archive-grid > li:first-child .bismika-card--archive > .bismika-card__img.is-fallback + .bismika-card__body { grid-column: 1 / -1; }
+.bismika-archive-grid > li:first-child .bismika-card--archive > .bismika-card__img.is-fallback + .bismika-card__body .bismika-card__byline { padding-top: 18px; }
 .bismika-card__lead-kicker { display: none; }
 .bismika-card--archive .bismika-card__byline { margin-top: auto !important; padding-top: 10px; border-top: 1px solid var(--bm-border); }
 
