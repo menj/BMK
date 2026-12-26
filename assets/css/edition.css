@@ -1,6 +1,6 @@
 /**
  * assets/css/edition.css: the reading page set as a critical edition (3.0.385).
- * Type, measure, note numbers, the list of notes, links and quotations.
+ * Type, measure, note numbers and the notes, in the theme's own colours.
  * Screen only; print.css keeps its own setting.
  *
  * @package Bismika_Allahuma
@@ -9,11 +9,6 @@
 
 :root {
 	--bm-read: "EB Garamond", "Noto Naskh Arabic", Georgia, "Times New Roman", serif;
-	--bm-ox: #7a2430;
-	--bm-verd: #2f5d54;
-	--bm-gold-ink: #7a5a14;
-	--bm-orn: #a8822f;
-	--bm-rule: #d9d0bd;
 }
 
 /* Type and measure: EB Garamond, with its own italic, small capitals and old-style figures. */
@@ -34,39 +29,7 @@ body .bismika-reading.has-rail > .bismika-prose { justify-self: center; }
 body .bismika-prose :is(h2, h3, h4, h5, h6) { font-family: var(--bm-read); }
 body .bismika-prose table { font-variant-numeric: lining-nums tabular-nums; }
 
-/* Links: our own pages in ink over a gold hairline. */
-body .bismika-prose :is(p, li, blockquote, td) a {
-	color: inherit;
-	text-decoration: underline;
-	text-decoration-color: var(--bm-orn);
-	text-decoration-thickness: 1px;
-	text-underline-offset: .2em;
-}
-body .bismika-prose :is(p, li, blockquote, td) a:hover { color: var(--bm-navy); text-decoration-thickness: 2px; }
-/* Outside sources: an oxblood hairline and a small arrow. */
-body .bismika-prose :is(p, li, blockquote, td) a[href^="http"]:not([href*="bismikaallahuma.org"]) {
-	text-decoration-color: color-mix(in srgb, var(--bm-ox) 55%, transparent);
-}
-body .bismika-prose :is(p, li, blockquote, td) a[href^="http"]:not([href*="bismikaallahuma.org"]):not(:has(img))::after {
-	content: "\2197" / "";
-	margin-left: .1em;
-	color: var(--bm-ox);
-	font-family: system-ui, sans-serif;
-	font-size: .65em;
-	vertical-align: .45em;
-}
-/* Scripture: small capitals in verdigris, no arrow. */
-body .bismika-prose :is(p, li, blockquote, td) a[href*="thebible.exposed/bible/"] {
-	color: var(--bm-verd);
-	font-variant-caps: small-caps;
-	letter-spacing: .02em;
-	text-decoration-color: currentColor;
-	text-decoration-style: dotted;
-}
-body .bismika-prose :is(p, li, blockquote, td) a[href*="thebible.exposed/bible/"]:hover { text-decoration-style: solid; }
-body .bismika-prose :is(p, li, blockquote, td) a[href*="thebible.exposed/bible/"]::after { content: none; }
-
-/* Note numbers: a fine oxblood superior, no box, with a tap area around it. */
+/* Note numbers: a fine superior in the accent blue, no box, with a tap area around it. */
 body .bismika-prose sup:is(.fn, .bismika-fn) a,
 body .bismika-prose sup a[href^="#"],
 body .bismika-prose a.footnote-link,
@@ -77,7 +40,7 @@ body .bismika-prose .easy-footnote a {
 	border-bottom: 1px solid transparent;
 	border-radius: 0;
 	background: none;
-	color: var(--bm-ox);
+	color: var(--bm-accent);
 	font-family: var(--bm-read);
 	font-size: .68em;
 	font-weight: 600;
@@ -98,28 +61,26 @@ body .bismika-prose sup a[href^="#"]::before {
 }
 body .bismika-prose sup:is(.fn, .bismika-fn) a:is(:hover, :focus-visible),
 body .bismika-prose sup a[href^="#"]:is(:hover, :focus-visible),
-body .bismika-prose a.bismika-fn-ref.is-open { background: none; color: var(--bm-ox); border-bottom-color: var(--bm-orn); }
+body .bismika-prose a.bismika-fn-ref.is-open { background: none; color: var(--bm-accent); border-bottom-color: var(--bm-accent); }
 
 /* The list of notes: one column, figures hanging, citations quiet until pointed at. */
-body .bismika-prose .bismika-notes { font-size: .875em; color: var(--bm-ink); }
+body .bismika-prose .bismika-notes { font-size: .875em; }
 body .bismika-prose .bismika-notes__list,
 body .bismika-prose .bismika-notes__list:has(> li:nth-child(6)) { column-count: 1; }
 body .bismika-prose .bismika-notes__list > li {
 	margin-left: 2.6em !important;
 	padding: .65em 0;
-	border-top: 1px solid var(--bm-rule);
-	color: var(--bm-ink);
+	border-top: 1px solid var(--bm-border);
 }
 body .bismika-prose .bismika-notes__list > li::marker {
-	color: var(--bm-ox);
+	color: var(--bm-accent);
 	font-family: var(--bm-read);
 	font-size: 1.35em;
 	font-weight: 400;
 }
-body .bismika-prose .bismika-notes__list > li:target { border-radius: 0; background: color-mix(in srgb, var(--bm-orn) 14%, transparent); }
-body .bismika-prose .bismika-notes__list > li a:not(.bismika-fn-back) { color: inherit; text-decoration-color: transparent; }
-body .bismika-prose .bismika-notes__list > li a:not(.bismika-fn-back):hover { color: var(--bm-ox); text-decoration-color: var(--bm-orn); }
-body .bismika-prose .bismika-notes__list > li a:not(.bismika-fn-back)::after { content: none !important; }
+body .bismika-prose .bismika-notes__list > li:target { border-radius: 0; background: color-mix(in srgb, var(--bm-gold, #b8913a) 14%, transparent); }
+body .bismika-prose .bismika-notes__list > li a:not(.bismika-fn-back) { text-decoration-color: transparent; }
+body .bismika-prose .bismika-notes__list > li a:not(.bismika-fn-back):hover { text-decoration-color: var(--bm-accent); }
 /* Return links: "↑ text" for the first, the arrow alone for any more. */
 body .bismika-prose a.bismika-fn-back,
 body .bismika-prose .bismika-fn-back-wrap a.bismika-fn-back {
@@ -130,7 +91,7 @@ body .bismika-prose .bismika-fn-back-wrap a.bismika-fn-back {
 	margin-left: .3em;
 	border-radius: 0;
 	background: none;
-	color: var(--bm-gold-ink);
+	color: var(--bm-accent);
 	font-size: 0;
 	text-decoration: none;
 }
@@ -143,72 +104,14 @@ body .bismika-prose a.bismika-fn-back::after {
 	letter-spacing: .07em;
 }
 body .bismika-prose .bismika-fn-back-wrap ~ .bismika-fn-back-wrap a.bismika-fn-back::after { content: "\2191"; }
-body .bismika-prose a.bismika-fn-back:hover { background: none; color: var(--bm-ox); text-decoration: underline; }
+body .bismika-prose a.bismika-fn-back:hover { background: none; color: var(--bm-accent); text-decoration: underline; }
 
 /* The note card shown on hover (a tap or click goes to the note, footnotes.js). */
 body .bismika-fn-pop {
-	border: 1px solid var(--bm-rule);
-	border-top: 3px solid var(--bm-ox);
-	border-radius: 0;
 	font-family: var(--bm-read);
 	font-size: 17px;
 }
-body .bismika-fn-pop__label { color: var(--bm-ox); font-family: var(--bm-read); }
-body .bismika-fn-pop__body a { color: inherit; text-decoration-color: var(--bm-orn); }
-
-/*
- * Quotations: a hanging quotation mark, no panel. A verse of the Qur'an stands
- * between double rules; a critic's words are a clipping in typewriter face.
- * The pull quote keeps its own design.
- */
-body .bismika-prose blockquote:not(.wp-block-pullquote blockquote, .bismika-pullquote blockquote) {
-	position: relative;
-	margin: 1.8em 0;
-	padding: .1em 0 .1em 2.2em;
-	border: 0;
-	border-radius: 0;
-	background: none;
-	box-shadow: none;
-	font-size: 1em;
-	line-height: 1.55;
-}
-body .bismika-prose blockquote:not(.wp-block-pullquote blockquote, .bismika-pullquote blockquote)::before {
-	content: "\201C" / "";
-	position: absolute;
-	left: 0;
-	top: -.1em;
-	color: var(--bm-orn);
-	font-family: var(--bm-read);
-	font-size: 3.6em;
-	line-height: 1;
-}
-body .bismika-prose blockquote cite {
-	font-family: var(--bm-read);
-	font-size: 16px;
-	font-weight: 400;
-	font-variant-caps: all-small-caps;
-	letter-spacing: .11em;
-	text-transform: none;
-	color: var(--bm-gold-ink);
-}
-body .bismika-prose blockquote:has(.bismika-quran-verse, .bismika-ayah):not(.is-style-polemical) {
-	padding: 1.1em 1em;
-	border-block: 3px double var(--bm-orn);
-	text-align: center;
-}
-body .bismika-prose blockquote:has(.bismika-quran-verse, .bismika-ayah):not(.is-style-polemical)::before { content: none; }
-body .bismika-prose blockquote:has(.bismika-ayah) p { text-align: center; }
-body .bismika-prose :is(blockquote.is-style-polemical, .is-style-polemical blockquote, blockquote.blockquote-polemical, .bismika-polemical blockquote) {
-	margin-inline: 6px;
-	padding: 20px 24px;
-	border: 1px solid var(--bm-rule);
-	background: #fffdf8;
-	box-shadow: 0 6px 18px rgba(0, 0, 0, .09);
-	transform: rotate(-.4deg);
-	font-family: var(--wp--preset--font-family--critic, "Special Elite", "Courier New", monospace);
-	font-size: .84em;
-}
-body .bismika-prose :is(blockquote.is-style-polemical, .is-style-polemical blockquote, blockquote.blockquote-polemical, .bismika-polemical blockquote)::before { content: none; }
+body .bismika-fn-pop__label { font-family: var(--bm-read); }
 
 @media (prefers-reduced-motion: reduce) {
 	body .bismika-prose sup a { transition: none; }

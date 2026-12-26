@@ -1329,7 +1329,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.385 =
-* The reading page is set as a critical edition (assets/css/edition.css): article text in EB Garamond on a line of about 70 characters, note numbers as fine oxblood figures, the notes in one column with a return link, three kinds of link, and quotations without panels. Text justification is now off by default.
+* The reading page is set as a critical edition (assets/css/edition.css): article text in EB Garamond on a line of about 70 characters, note numbers as fine superior figures, and the notes in one column with a return link, all in the theme's own colours. Text justification is now off by default.
 
 = 3.0.384 =
 * Added: every article shows a pull quote drawn from its own text.

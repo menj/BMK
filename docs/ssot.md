@@ -508,7 +508,7 @@ back as PHP literals: WPS 1.4.163 quarantined the whole theme over one.
 
 ## Reading page (3.0.385)
 
-`assets/css/edition.css` (screen only, after `single.css`) sets article text in EB Garamond on a 33em line, note numbers, the notes list, links and quotations. `theme.json` gives EB Garamond its basic Latin range for this; headings outside the article and the masthead stay in Bell MT.
+`assets/css/edition.css` (screen only, after `single.css`) sets article text in EB Garamond on a 33em line, note numbers, and the notes list; colours, links and quotations are the theme's own. `theme.json` gives EB Garamond its basic Latin range for this; headings outside the article and the masthead stay in Bell MT.
 
 ## 9e. Images (3.0.1)
 
