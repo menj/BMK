@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.386
+Stable tag: 3.0.387
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.387 =
+Upload the theme and clear the page cache. No Site Setup run is needed.
 
 = 3.0.386 =
 Upload the theme and clear the page cache. No Site Setup run is needed.
@@ -1330,6 +1333,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.387 =
+* Links in the article and its notes have a dotted underline, solid under the pointer.
 
 = 3.0.386 =
 * The reading page's original layout is back: the text width, the two-column notes list with its round return buttons, and justification on by default. The EB Garamond text and the plain note numbers stay.
