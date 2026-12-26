@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.388]
+
+### Added
+- Core Web Vitals from real visits (web-vitals 6.2.3, Apache 2.0) are sent to Google Analytics as the events CLS, INP, LCP, FCP and TTFB, only where an Analytics ID is set or Site Kit runs Analytics. With Tag Manager the figures go to the data layer, and a tag in Tag Manager has to pick them up.
+- Code blocks are coloured by Prism 1.30.0 (markup, CSS, JavaScript, PHP, Bash, JSON, SQL, Python), loaded only on a post or page that holds code. Give a code block the class `language-php` (or `language-css` and so on) under Advanced, Additional CSS class.
+
+---
+
 ## [3.0.387]
 
 ### Changed
