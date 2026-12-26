@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.393]
+
+### Added
+- A new draft article by Bheria, joining the covenant argument and the ex-Muslim argument from David.
+
+---
+
 ## [3.0.392]
 
 ### Added
