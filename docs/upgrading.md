@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.395
+
+Upload the theme and clear the page cache. Nothing new for Site Setup beyond 251.
+
+---
+
 ## 3.0.394
 
 Upload the theme, open the Dashboard so Site Setup 251 runs, and clear the page cache. Two articles arrive as drafts; if a draft of the joined article is on the site, delete it.

@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.395]
+
+### Fixed
+- Corrections in Bheria’s two drafts: the “excessive haste” defence is now cited to Sanhedrin 107a, a repeated quotation is gone, passages that had broken the flow are moved, and two wording errors are fixed.
+
+---
+
 ## [3.0.394]
 
 ### Changed
