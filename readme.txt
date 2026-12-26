@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.390
+Stable tag: 3.0.391
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.391 =
+Upload the theme and clear the page cache. No Site Setup run is needed for this release alone.
 
 = 3.0.390 =
 Upload the theme and clear the page cache. No Site Setup run is needed.
@@ -1342,6 +1345,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.391 =
+* Small labels are 12px or more; page titles are no longer set in all capitals; buttons and fields share one hover and focus ring, with firmer field edges; and on phones the contents start closed, with a button that returns to them.
 
 = 3.0.390 =
 * Four faults fixed: every link in the phone menu is white; the cookie notice is a slim bar; a card without a picture of its own shows its text only; and the citation box offers MLA first.

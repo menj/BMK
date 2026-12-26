@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.391]
+
+### Changed
+- Small labels are 12px or more; page titles are no longer set in all capitals; buttons and fields share one hover and focus ring, with firmer field edges; and on phones the contents start closed, with a button that returns to them.
+
+---
+
 ## [3.0.390]
 
 ### Fixed

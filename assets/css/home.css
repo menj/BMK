@@ -50,14 +50,14 @@
 	.bismika-home-main .bismika-oped { margin-block-start: 8px !important; padding-top: 16px; }
 	.bismika-home-main .bismika-head__kicker::before { display: none; }
 	.bismika-oped .bismika-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; margin-bottom: 16px; }
-	.bismika-oped .bismika-head__kicker { gap: 7px; font-size: 10px; letter-spacing: .09em; }
+	.bismika-oped .bismika-head__kicker { gap: 7px; font-size: 12px; letter-spacing: .09em; }
 	.bismika-oped .bismika-head__kicker::after { display: none; }
 	.bismika-oped .bismika-head__no { min-width: 22px; height: 28px; }
 	.bismika-oped .bismika-head__title { grid-column: 1 / -1; font-size: clamp(26px, 8.4vw, 36px); text-transform: none; }
 	.bismika-oped .bismika-head__aside { display: contents; }
 	.bismika-oped .bismika-head__desc { grid-column: 1 / -1; max-width: none; }
 	.bismika-oped .bismika-head__aside > .wp-block-buttons { grid-area: 1 / 2; }
-	.bismika-oped .is-style-view-all .wp-block-button__link { padding: 0 0 0 6px; min-height: 44px; font-size: 10px; gap: 5px; background: transparent; border: 0; }
+	.bismika-oped .is-style-view-all .wp-block-button__link { padding: 0 0 0 6px; min-height: 44px; font-size: 12px; gap: 5px; background: transparent; border: 0; }
 	.bismika-oped .is-style-view-all .wp-block-button__link::after { flex-basis: 25px; width: 25px; height: 25px; }
 }
 @media (max-width: 359px) {
@@ -83,7 +83,7 @@
 	align-items: center;
 	gap: 8px;
 	font-family: var(--bm-sans);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 700;
 	letter-spacing: .1em;
 	text-transform: uppercase;
@@ -279,7 +279,7 @@
 .bismika-path__cta { margin-top: auto !important; }
 .bismika-path__cta a {
 	font-family: var(--bm-sans);
-	font-size: 11.5px;
+	font-size: 12px;
 	font-weight: 700;
 	letter-spacing: .08em;
 	text-transform: uppercase;
@@ -340,7 +340,7 @@
 .bismika-pf .bismika-title__sub, .bismika-pf :hover .bismika-title__sub { text-decoration: none !important; background: none !important; }
 .bismika-pf .bismika-pf-tag { position: absolute; left: 0; bottom: 0; margin: 0 !important; line-height: 1; }
 .bismika-pf .bismika-pf-tag::before, .bismika-pf .bismika-pf-tag a::before { display: none !important; content: none !important; }
-.bismika-pf .bismika-pf-tag a { display: inline-block; border-radius: 0 var(--bm-r-card, 10px) 0 0; padding: 7px 12px !important; background: var(--bm-navy) !important; color: #fff !important; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bismika-pf .bismika-pf-tag a { display: inline-block; border-radius: 0 var(--bm-r-card, 10px) 0 0; padding: 7px 12px !important; background: var(--bm-navy) !important; color: #fff !important; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .bismika-pf .bismika-pf-tag .wp-block-post-terms__separator, .bismika-pf .bismika-pf-tag a + a { display: none; }
 .bismika-pf-lead__title { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.1; color: var(--bm-navy); }
 .bismika-pf-dek p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--bm-text); }
@@ -359,7 +359,7 @@
 .bismika-pf-row__text > * { margin: 0 !important; }
 .bismika-pf .bismika-pf-label { margin: 0 !important; line-height: 1; }
 .bismika-pf .bismika-pf-label::before, .bismika-pf .bismika-pf-label a::before { display: none !important; content: none !important; }
-.bismika-pf .bismika-pf-label a { padding: 0 !important; background: none !important; color: #7a5c14 !important; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bismika-pf .bismika-pf-label a { padding: 0 !important; background: none !important; color: #7a5c14 !important; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .bismika-pf .bismika-pf-label a + a, .bismika-pf .bismika-pf-label .wp-block-post-terms__separator { display: none; }
 .bismika-pf-row__title { font-size: 19px; line-height: 1.22; color: var(--bm-navy); }
 .bismika-pf-side, .bismika-pf-side > .wp-block-query { display: flex; flex-direction: column; height: 100%; }

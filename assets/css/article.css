@@ -110,7 +110,7 @@
 		background-size: 56px 56px;
 		background-position: center;
 		font-family: var(--bm-sans);
-		font-size: 11px;
+		font-size: 12px;
 		font-weight: 700;
 		letter-spacing: .14em;
 		color: #fff;
@@ -481,5 +481,5 @@ a.bismika-fact:hover .bismika-fact__arrow { transform: translateY(2px); }
 .bm-diagram .bm-d-top { font-size: 13px; font-weight: 700; fill: var(--bm-accent, #4267b2); }
 .bm-diagram .bm-d-title { font-size: 13px; font-weight: 700; }
 .bm-diagram .bm-d-line { font-size: 12px; opacity: .85; }
-.bm-diagram .bm-d-tag { font-size: 11px; opacity: .6; font-style: italic; }
+.bm-diagram .bm-d-tag { font-size: 12px; opacity: .6; font-style: italic; }
 @media (max-width: 700px) { .wp-block-post-content .wp-block-table table { font-size: .85em; } .wp-block-post-content .wp-block-table th, .wp-block-post-content .wp-block-table td { padding: 8px; } }

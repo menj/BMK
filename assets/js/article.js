@@ -176,3 +176,28 @@
 		init();
 	}
 }() );
+
+/* Phones (3.0.391): the contents start closed, and a button brings the reader back to them. */
+( function () {
+	'use strict';
+	var box = document.querySelector( '.bismika-prose .wp-toc details' );
+	if ( ! box || ! window.matchMedia( '(max-width: 699px)' ).matches || ! ( 'IntersectionObserver' in window ) ) {
+		return;
+	}
+	box.open = false;
+	var btn = document.createElement( 'button' );
+	btn.type = 'button';
+	btn.className = 'bismika-toc-back';
+	btn.textContent = ( box.querySelector( '.wp-toc-title' ) || {} ).textContent || 'Contents';
+	btn.hidden = true;
+	btn.addEventListener( 'click', function () {
+		box.open = true;
+		box.scrollIntoView( { block: 'start' } );
+		box.querySelector( 'summary' ).focus( { preventScroll: true } );
+	} );
+	document.body.appendChild( btn );
+	new IntersectionObserver( function ( entries ) {
+		var e = entries[ 0 ];
+		btn.hidden = e.isIntersecting || e.boundingClientRect.top > 0;
+	} ).observe( box );
+}() );

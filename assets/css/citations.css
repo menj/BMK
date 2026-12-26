@@ -428,7 +428,7 @@
 /* File extension badge rendered via data-ext attribute */
 .bismika-cite-citation-box .export-option::after {
     content: attr(data-ext);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: .04em;
     color: var(--bmc-text-muted);
@@ -655,7 +655,7 @@
     }
 
     .bismika-cite-citation-box .citation-title {
-        font-size: 11px;
+        font-size: 12px;
         gap: 6px;
     }
 
@@ -665,13 +665,13 @@
     }
 
     .bismika-cite-citation-box .citation-style-select {
-        font-size: 11px;
+        font-size: 12px;
         padding: 4px 24px 4px 8px;
     }
 
     .bismika-cite-citation-box .bismika-cite-style-tab,
     .bismika-cite-citation-box .bismika-cite-style-btn {
-        font-size: 11px;
+        font-size: 12px;
         padding: 3px 9px;
     }
 
