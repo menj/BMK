@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.394
+Stable tag: 3.0.395
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.395 =
+Upload the theme and clear the page cache. Nothing new for Site Setup beyond 251.
 
 = 3.0.394 =
 Upload the theme, open the Dashboard so Site Setup 251 runs, and clear the page cache. Two articles arrive as drafts; if a draft of the joined article is on the site, delete it.
@@ -1354,6 +1357,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.395 =
+* Corrections in Bheria’s two drafts: the “excessive haste” defence is now cited to Sanhedrin 107a, a repeated quotation is gone, passages that had broken the flow are moved, and two wording errors are fixed.
 
 = 3.0.394 =
 * The joined article by Bheria is now two expanded drafts: the covenant in the Bible and the Qur’an, and David and the two litigants.
