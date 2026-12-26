@@ -126,7 +126,7 @@
 	background: rgba(255, 255, 255, .06);
 }
 .bismika-stat strong { font-size: 36px; line-height: 1; }
-.bismika-stat span { font-family: var(--bm-sans); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.bismika-stat span { font-family: var(--bm-sans); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
 
 .bismika-guide__content { margin-block-start: 8px !important; }
 .bismika-guide__content > .bismika-section:first-child { margin-block-start: 28px !important; }

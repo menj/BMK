@@ -266,7 +266,7 @@
 .bm-vcard--list .bm-vcard__title { font-size: 14px; }
 .bm-vcard--list .bm-vcard__play { width: 26px; height: 26px; left: 6px; bottom: 6px; }
 .bm-vcard--list .bm-vcard__play svg { width: 13px; height: 13px; }
-.bm-vcard--list .bm-vcard__len { right: 6px; bottom: 6px; font-size: 11px; }
+.bm-vcard--list .bm-vcard__len { right: 6px; bottom: 6px; font-size: 12px; }
 .bm-vcard--list .bm-vcard__parts { display: none; }
 .bm-theatre .bm-vcard__title a { color: var(--bm-theatre-ink); }
 .bm-theatre .bm-vcard__meta { color: inherit; opacity: .7; }

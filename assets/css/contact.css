@@ -160,3 +160,6 @@
 	.bismika-contact__kind-box, .bismika-contact__drop-text { transition: none; }
 	.bismika-contact__kind:hover .bismika-contact__kind-box { transform: none; }
 }
+
+/* Firmer field edges (3.0.391). */
+.bismika-contact input:is([type="text"], [type="email"], [type="url"]), .bismika-contact select, .bismika-contact textarea { border-color: color-mix(in srgb, var(--bm-navy, #15274c) 34%, #fff); }
