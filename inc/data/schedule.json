@@ -1,5 +1,5 @@
 {
-	"label": "Recent articles live, dates staggered weekly (3.0.107); December drafts weekly from 11 Dec (3.0.202); eight new articles two a day from 14 Dec (3.0.302); twelve drafts two a day from 25 Dec (3.0.381)",
+	"label": "Recent articles live, dates staggered weekly (3.0.107); December drafts weekly from 11 Dec (3.0.202); eight new articles two a day from 14 Dec (3.0.302); twelve drafts two a day from 25 Dec (3.0.381); five drafts 1 to 3 Jan 2027 (3.0.396)",
 	"_note": "Article slug => publication date (site time). Each is redated once and stays published (a date still ahead would make it Scheduled). \"drafts\" names articles given their date only while they are a draft or pending: one already published or scheduled on the site is left as it is.",
 	"posts": {
 		"origins-of-yahweh": "2026-12-12 21:00:00",
@@ -45,7 +45,12 @@
 		"botros-prophet-morality": "2026-12-29 09:00:00",
 		"kirk-jews-muslim-rule": "2026-12-30 15:00:00",
 		"apostate-prophet-kirk": "2026-12-31 09:00:00",
-		"wood-chopped-down": "2026-12-12 09:00:00"
+		"wood-chopped-down": "2026-12-12 09:00:00",
+		"curses-in-the-quran": "2027-01-01 15:00:00",
+		"two-powers-in-heaven-jesus": "2027-01-02 09:00:00",
+		"sanhedrin-38b-thrones-daniel-7": "2027-01-02 15:00:00",
+		"covenant-in-bible-and-quran": "2027-01-03 09:00:00",
+		"david-and-the-two-litigants": "2027-01-03 15:00:00"
 	},
 	"redate": [
 		"greifenhagen-ahad",
@@ -64,6 +69,11 @@
 		"kirk-muslim-mayors",
 		"armenian-genocide-islam",
 		"kirk-jews-muslim-rule",
-		"apostate-prophet-kirk"
+		"apostate-prophet-kirk",
+		"curses-in-the-quran",
+		"two-powers-in-heaven-jesus",
+		"sanhedrin-38b-thrones-daniel-7",
+		"covenant-in-bible-and-quran",
+		"david-and-the-two-litigants"
 	]
 }

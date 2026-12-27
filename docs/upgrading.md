@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.396
+
+Upload the theme, open the Dashboard so Site Setup 252 runs, and clear the page cache. Five new articles are scheduled for 1 to 3 January 2027.
+
+---
+
 ## 3.0.395
 
 Upload the theme and clear the page cache. Nothing new for Site Setup beyond 251.
