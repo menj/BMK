@@ -4563,7 +4563,7 @@ class Bismika_Setup {
 				self::$journal->record_post_raw( $post->ID, array( 'post_content', 'post_excerpt' ) );
 				$wpdb->update( $wpdb->posts, array( 'post_content' => $content, 'post_excerpt' => $excerpt ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				clean_post_cache( $post->ID );
-				$done[] = get_the_title( $post ) . ' (' . implode( ', ', $changed ) . ')';
+				$done[] = get_the_title( $post ) . ' (' . implode( ', ', array_unique( $changed ) ) . ')';
 			}
 		}
 		if ( $done ) {

@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.399
+Stable tag: 3.0.400
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.400 =
+Revises the article on the al-Zutt hadith. Let Site Setup 255 run, then clear the page cache.
 
 = 3.0.399 =
 Pictures of the shooting of Charlie Kirk, opened by a button, in the eight articles and the index. No new Site Setup; clear the page cache.
@@ -1369,6 +1372,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.400 =
+* Changed: the al-Zutt article gives the hadith from the Musnad edition, explains the word hanin and states why the chain is judged weak.
 
 = 3.0.399 =
 * Added: pictures of the shooting, loaded only when the reader opens them, in the Charlie Kirk articles and index.
