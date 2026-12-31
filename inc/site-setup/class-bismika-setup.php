@@ -4012,23 +4012,53 @@ class Bismika_Setup {
 		update_option( 'bismika_schedule_applied', array_values( array_unique( $done ) ), false );
 		/* 3.0.397: articles WordPress left scheduled past their time, then any that are due and still not public. */
 		$missed = bismika_publish_missed();
+		/*
+		 * 3.0.398: "publish" names articles the owner has ordered public, whatever
+		 * status holds them back (Private included), once each and on their date.
+		 * One in the Trash stays there and is reported below.
+		 */
+		global $wpdb;
+		$ordered = (array) get_option( 'bismika_publish_ordered', array() );
+		self::$journal->record_option( 'bismika_publish_ordered' );
+		foreach ( (array) ( $data['publish'] ?? array() ) as $slug ) {
+			$when = (string) ( $data['posts'][ $slug ] ?? '' );
+			if ( '' === $when || in_array( $slug, $ordered, true ) || strtotime( get_gmt_from_date( $when ) . ' UTC' ) > time() ) {
+				continue;
+			}
+			$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_name = %s AND post_status NOT IN ('trash','inherit') ORDER BY post_status = 'publish' DESC, ID LIMIT 1", $slug ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( ! $id ) {
+				continue;
+			}
+			if ( 'publish' !== get_post_status( $id ) ) {
+				self::$journal->record_post( $id );
+				wp_clear_scheduled_hook( 'publish_future_post', array( $id ) );
+				$ok = wp_update_post( array( 'ID' => $id, 'post_status' => 'publish', 'post_date' => $when, 'post_date_gmt' => get_gmt_from_date( $when ), 'edit_date' => true ), true );
+				if ( is_wp_error( $ok ) ) {
+					self::row( 'Error', $slug, $ok->get_error_message() );
+					continue;
+				}
+				$missed[] = $id;
+			}
+			$ordered[] = $slug;
+		}
+		update_option( 'bismika_publish_ordered', array_values( array_unique( $ordered ) ), false );
 		if ( $missed ) {
-			self::row( 'Articles', __( 'Missed schedule', 'bismika' ), sprintf( '%1$d published: %2$s', count( $missed ), implode( '; ', array_map( 'get_the_title', $missed ) ) ) );
+			self::row( 'Articles', __( 'Due articles', 'bismika' ), sprintf( '%1$d published: %2$s', count( $missed ), implode( '; ', array_map( 'get_the_title', $missed ) ) ) );
 			self::series();
 			bismika_rm_sitemap_flush();
 		}
 		$late = array();
 		foreach ( $data['posts'] as $slug => $when ) {
-			if ( strtotime( get_gmt_from_date( (string) $when ) . ' UTC' ) > time() ) {
-				continue;
-			}
-			$post = bismika_post_by_slug( (string) $slug );
-			if ( ! $post || 'publish' !== $post->post_status ) {
-				$late[] = $slug . ' (' . ( $post ? $post->post_status : 'not found' ) . ')';
+			$post  = bismika_post_by_slug( (string) $slug );
+			$state = $post ? $post->post_status : 'not found';
+			$ahead = strtotime( get_gmt_from_date( (string) $when ) . ' UTC' ) > time();
+			/* 3.0.398: one dated ahead is named too when it is not in fact scheduled. */
+			if ( 'publish' !== $state && ! ( $ahead && 'future' === $state ) ) {
+				$late[] = $slug . ' (' . $state . ( $ahead ? ', due ' . mysql2date( 'j M', $when ) : '' ) . ')';
 			}
 		}
 		if ( $late ) {
-			self::row( 'Articles', __( 'Due but not public', 'bismika' ), 'ACTION NEEDED: ' . implode( ', ', $late ) );
+			self::row( 'Articles', __( 'Not public or not scheduled', 'bismika' ), 'ACTION NEEDED: ' . implode( ', ', $late ) );
 		}
 		if ( $set ) {
 			delete_transient( 'bismika_redirect_rules' );

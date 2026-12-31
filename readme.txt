@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.397
+Stable tag: 3.0.398
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.398 =
+Publishes eight articles that were due and not public. Let Site Setup 254 run, then clear the page cache.
 
 = 3.0.397 =
 Publishes scheduled articles that were missed and restores the notes of three articles. Let Site Setup 253 run, then clear the page cache.
@@ -1363,6 +1366,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.398 =
+* Fixed: eight due articles are published on their planned dates, Private ones included.
 
 = 3.0.397 =
 * Fixed: scheduled articles whose time has passed are published.
