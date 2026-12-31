@@ -1,0 +1,33 @@
+{
+	"_note": "Pictures shown only when the reader asks (inc/graphic-media.php). \"after\" is how the paragraph begins that the set follows; \"posts\" are article slugs, \"series\" are response indexes (after the preamble's first paragraph). Files are in assets/images/graphic/.",
+	"sets": {
+		"charlie-kirk-shooting": {
+			"after": "Charlie Kirk was shot on 10 September 2025",
+			"posts": ["charlie-kirk-islam", "kirk-911-muslims", "kirk-islam-western-civilisation", "kirk-europe-conquered", "kirk-sharia-birth-rates", "kirk-muslim-mayors", "kirk-jews-muslim-rule", "apostate-prophet-kirk"],
+			"series": ["charlie-kirk"],
+			"licence": "Public domain, as stated by the site owner, who supplied the files on 31 December 2026.",
+			"items": [
+				{
+					"show": "View the photograph of the shooting",
+					"hide": "Hide the photograph",
+					"webp": "charlie-kirk-bullet-in-the-neck.webp",
+					"fallback": "charlie-kirk-bullet-in-the-neck.png",
+					"width": 473,
+					"height": 473,
+					"alt": "Blurred still: Charlie Kirk, seated and holding a microphone, falls back with his head thrown to one side as he is shot",
+					"caption": "Charlie Kirk at the moment he was shot, Utah Valley University, Orem, Utah, 10 September 2025."
+				},
+				{
+					"show": "Play the footage of the shooting",
+					"hide": "Hide the footage",
+					"webp": "charlie-kirk-shot.webp",
+					"fallback": "charlie-kirk-shot.gif",
+					"width": 328,
+					"height": 678,
+					"alt": "Footage from the crowd: Charlie Kirk speaks into a microphone under a tent, is shot and falls back in his chair, and people in front move across the view",
+					"caption": "The shooting of Charlie Kirk, filmed from the crowd, Utah Valley University, 10 September 2025."
+				}
+			]
+		}
+	}
+}

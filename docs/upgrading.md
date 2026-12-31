@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.399
+
+No Site Setup of its own: upload the theme and clear the page cache. From 3.0.397 or earlier, open the Dashboard so Site Setup 254 runs, which publishes the eight due articles.
+
 ## 3.0.398
 
 Upload the theme, open the Dashboard so Site Setup 254 runs, and clear the page cache. Its report names any dated article that is still not public or not scheduled, with its status.

@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.399]
+
+### Added
+- A photograph and four seconds of footage of the shooting of Charlie Kirk, supplied by the owner as public domain, in the eight Charlie Kirk articles and on the index, under the paragraph that reports it (`inc/graphic-media.php`, `inc/data/graphic-media.json`). Each stands closed behind a button that names it. Nothing loads or plays until the reader opens an item, and closing it stops the footage.
+- The footage is WebP with a GIF fallback, trimmed only of the phone-shaped border around it. The stored articles are unchanged. The pictures are left out of print, search snippets and social cards.
+
+---
+
 ## [3.0.398]
 
 ### Fixed
