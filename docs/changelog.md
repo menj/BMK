@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.401]
+
+### Changed
+- `al-zutt-riding-allegation`: the angels are the men in white who come at the end, as al-Tirmidhī's version and al-Sindī say; the figures who crowded the Prophet ﷺ are no longer called angels. Eleven passages and two FAQ answers revised.
+- Site Setup 256 runs `article_fixes`, `footnote_order` and `salutations`.
+
+### Added
+- The same article cites al-Ṭabarī and Ibn Kathīr on Qurʾān 72:19, where *yarkabūna Rasūl Allāh* is said of the jinn who crowded the Prophet ﷺ to hear the Qurʾān.
+
+---
+
 ## [3.0.400]
 
 ### Added
