@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.400]
+
+### Added
+- `al-zutt-riding-allegation`: a section on the word *hanīn*, from Ibn al-Athīr's *Nihāyah* and al-Sindī's notes to the *Musnad*; al-Sindī's gloss on *yarkabūn* in this report; and the ground on which the *Musnad* editors judge the chain weak.
+
+### Fixed
+- The same article gives the hadith from the *Musnad* edition (6:332–34, no. 3788). The old copy had a misprint, “عندالله” for “عبد الله”, which the translation had made into an oath. The transliteration no longer has Arabic letters in it.
+
+### Changed
+- The address of a look-alike hadith site is no longer named in the text of that article (owner's instruction).
+- The Site Setup log names each kind of change to an article once.
+- Site Setup 255 runs `article_fixes`, `footnote_order` and `salutations`.
+
+---
+
 ## [3.0.399]
 
 ### Added
