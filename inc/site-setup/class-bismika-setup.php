@@ -93,6 +93,14 @@ class Bismika_Setup {
 		$resume['start'] = $begun;
 		/* 3.0.259: a fresh record at once, so the screen never shows the last run's 100%. */
 		update_option( 'bismika_setup_progress', array( 'v' => BISMIKA_SETUP_VERSION, 'i' => count( (array) $resume['done'] ), 'n' => count( $steps ), 'step' => '', 'steps' => array_map( 'bismika_setup_step_label', $steps ), 'sub' => 0, 'start' => $begun, 'rows' => count( self::$report ) ), false );
+		/*
+		 * 3.0.397: a run finished by cron has no signed-in user, so WordPress
+		 * filtered the theme's own articles as if a stranger had written them.
+		 */
+		$kses = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
+		if ( $kses ) {
+			kses_remove_filters();
+		}
 		foreach ( $steps as $i => $step ) {
 			if ( in_array( $step, (array) $resume['done'], true ) ) {
 				continue;
@@ -118,6 +126,9 @@ class Bismika_Setup {
 			$resume['report'] = self::$report;
 			update_option( 'bismika_setup_resume', $resume, false );
 			update_option( self::JOURNAL, self::$journal->entries(), false );
+		}
+		if ( $kses ) {
+			kses_init_filters();
 		}
 		delete_option( 'bismika_setup_resume' );
 
@@ -3999,6 +4010,26 @@ class Bismika_Setup {
 			$set[]  = html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) . ' (' . mysql2date( 'j M Y', $when ) . ')';
 		}
 		update_option( 'bismika_schedule_applied', array_values( array_unique( $done ) ), false );
+		/* 3.0.397: articles WordPress left scheduled past their time, then any that are due and still not public. */
+		$missed = bismika_publish_missed();
+		if ( $missed ) {
+			self::row( 'Articles', __( 'Missed schedule', 'bismika' ), sprintf( '%1$d published: %2$s', count( $missed ), implode( '; ', array_map( 'get_the_title', $missed ) ) ) );
+			self::series();
+			bismika_rm_sitemap_flush();
+		}
+		$late = array();
+		foreach ( $data['posts'] as $slug => $when ) {
+			if ( strtotime( get_gmt_from_date( (string) $when ) . ' UTC' ) > time() ) {
+				continue;
+			}
+			$post = bismika_post_by_slug( (string) $slug );
+			if ( ! $post || 'publish' !== $post->post_status ) {
+				$late[] = $slug . ' (' . ( $post ? $post->post_status : 'not found' ) . ')';
+			}
+		}
+		if ( $late ) {
+			self::row( 'Articles', __( 'Due but not public', 'bismika' ), 'ACTION NEEDED: ' . implode( ', ', $late ) );
+		}
 		if ( $set ) {
 			delete_transient( 'bismika_redirect_rules' );
 			self::row( 'Articles', __( 'Schedule', 'bismika' ), sprintf( '%1$d redated: %2$s', count( $set ), implode( '; ', $set ) ) );

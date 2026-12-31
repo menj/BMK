@@ -29,6 +29,11 @@
 
 .wp-toc-summary {
 	cursor: pointer;
+	list-style: none; /* The browser's own triangle stood above the heading. */
+}
+
+.wp-toc-summary::-webkit-details-marker {
+	display: none;
 }
 
 .wp-toc-summary .wp-toc-title {

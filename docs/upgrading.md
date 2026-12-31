@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.397
+
+Upload the theme, open the Dashboard so Site Setup 253 runs, and clear the page cache. Its report names the scheduled articles it published, and any that are due but still not public, with their status.
+
 ## 3.0.396
 
 Upload the theme, open the Dashboard so Site Setup 252 runs, and clear the page cache. Five new articles are scheduled for 1 to 3 January 2027.
