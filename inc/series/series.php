@@ -418,7 +418,7 @@ function bismika_series_preamble( $key ) {
 	}
 	$html = str_replace( '{theme}', esc_url( BISMIKA_URI ), (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	$html = wp_kses_post( $html );
-	/* 3.0.399: graphic pictures, closed behind a warning, under the paragraph that tells of the event. */
+	/* 3.0.399: graphic pictures, closed behind a button, under the paragraph that tells of the event. */
 	$set = bismika_graphic_set( 'series', $key );
 	$end = $set ? strpos( $html, '</p>' ) : false;
 	if ( false !== $end ) {

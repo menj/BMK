@@ -1,21 +1,13 @@
-/* Graphic pictures behind a content warning (inc/graphic-media.php, 3.0.399). */
+/* Graphic pictures behind a button (inc/graphic-media.php, 3.0.399). */
 .bismika-graphic {
+	display: flow-root; /* stands beside the index's floated portrait, not under it */
 	margin: 1.75em 0;
 	padding: 1.1em 1.25em 1.2em;
 	border: 1px solid var(--bm-border);
-	border-left: 3px solid var(--bm-graphic-accent, var(--bm-red));
 	border-radius: var(--bm-r-card);
 	background: var(--bm-light);
 	font-family: var(--bm-sans);
 }
-.bismika-graphic .bismika-graphic__warning {
-	margin: 0 0 .9em;
-	font-size: .84rem;
-	line-height: 1.55;
-	text-align: left;
-	color: var(--bm-ink);
-}
-.bismika-graphic__warning strong { margin-right: .35em; }
 .bismika-graphic__item + .bismika-graphic__item { margin-top: .6em; }
 .bismika-graphic__button {
 	display: inline-block;

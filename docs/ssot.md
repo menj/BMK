@@ -86,7 +86,7 @@ BMK/
     arabic-fonts.php   Qur'an and hadith blocks and shortcodes
     shortcodes.php     pullquote, polemical, bismika_ad
     pullquotes.php     a pull quote in every article, from inc/data/pull-quotes.json or the text
-    graphic-media.php  graphic pictures behind a content warning, from inc/data/graphic-media.json
+    graphic-media.php  graphic pictures behind a button, from inc/data/graphic-media.json
     missed-schedule.php  publishes scheduled articles whose time has passed
                        itself, as the page is drawn; hidden from print and screen readers (3.0.384)
     glossary-linker.php  opt-in linking of glossary terms in articles: text only, never in a tag's

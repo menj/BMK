@@ -3,7 +3,7 @@
  * Graphic pictures, shown only when the reader asks.
  *
  * A set from inc/data/graphic-media.json stands under the paragraph it
- * illustrates, closed, with a content warning. Nothing is loaded or played
+ * illustrates, closed, under a button that names it. Nothing is loaded or played
  * until the reader opens an item (assets/js/graphic-media.js); closing it stops
  * the footage. It is drawn as the page is shown, so the stored article is
  * unchanged. The pictures stay out of print, search snippets and social cards.
@@ -44,7 +44,6 @@ function bismika_graphic_set( $kind, $key ) {
 function bismika_graphic_html( array $set ) {
 	$base = BISMIKA_URI . '/assets/images/graphic/';
 	$out  = '<aside class="bismika-graphic" aria-label="' . esc_attr__( 'Graphic pictures', 'bismika' ) . '" data-nosnippet>';
-	$out .= '<p class="bismika-graphic__warning"><strong>' . esc_html__( 'Content warning', 'bismika' ) . '</strong> ' . esc_html( $set['warning'] ) . '</p>';
 	foreach ( (array) $set['items'] as $item ) {
 		$out .= '<details class="bismika-graphic__item" data-webp="' . esc_url( $base . $item['webp'] ) . '" data-fallback="' . esc_url( $base . $item['fallback'] ) . '" data-alt="' . esc_attr( $item['alt'] ) . '" data-width="' . (int) $item['width'] . '" data-height="' . (int) $item['height'] . '">';
 		$out .= '<summary class="bismika-graphic__button"><span class="bismika-graphic__show">' . esc_html( $item['show'] ) . '</span><span class="bismika-graphic__hide">' . esc_html( $item['hide'] ) . '</span></summary>';

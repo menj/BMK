@@ -147,7 +147,7 @@ Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 == Upgrade Notice ==
 
 = 3.0.399 =
-Pictures of the shooting of Charlie Kirk, behind a content warning, in the eight articles and the index. No new Site Setup; clear the page cache.
+Pictures of the shooting of Charlie Kirk, opened by a button, in the eight articles and the index. No new Site Setup; clear the page cache.
 
 = 3.0.398 =
 Publishes eight articles that were due and not public. Let Site Setup 254 run, then clear the page cache.
@@ -1371,7 +1371,7 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 See docs/changelog.md for the full version history.
 
 = 3.0.399 =
-* Added: pictures behind a content warning, loaded only when the reader opens them, in the Charlie Kirk articles and index.
+* Added: pictures of the shooting, loaded only when the reader opens them, in the Charlie Kirk articles and index.
 
 = 3.0.398 =
 * Fixed: eight due articles are published on their planned dates, Private ones included.
