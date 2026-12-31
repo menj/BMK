@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.401
+
+Upload the theme, open the Dashboard so Site Setup 256 runs, and clear the page cache. A site that skipped 3.0.400 gets both revisions of `al-zutt-riding-allegation` in one run.
+
 ## 3.0.400
 
 Upload the theme, open the Dashboard so Site Setup 255 runs, and clear the page cache. It revises one article, `al-zutt-riding-allegation`.
