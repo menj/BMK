@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.396' );
+define( 'BISMIKA_VERSION', '3.0.397' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -46,6 +46,7 @@ require BISMIKA_DIR . '/inc/arabic-fonts.php';      // Qur'an and hadith blocks 
 require BISMIKA_DIR . '/inc/honorifics.php';        // Salutations and honorifics as ligatures, shown as WebP (3.0.26).
 require BISMIKA_DIR . '/inc/shortcodes.php';        // pullquote, polemical, bismika_ad.
 require BISMIKA_DIR . '/inc/pullquotes.php';        // a pull quote in every article.
+require BISMIKA_DIR . '/inc/missed-schedule.php';   // scheduled articles WordPress missed (3.0.397).
 require BISMIKA_DIR . '/inc/glossary-linker.php';   // Opt-in glossary linking.
 require BISMIKA_DIR . '/inc/ads.php';               // Fixed AdSense slots.
 require BISMIKA_DIR . '/inc/schema.php';            // schema.org graph, with or without Rank Math (3.0.1).

@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.397]
+
+### Fixed
+- Scheduled articles that WordPress missed are published with their own dates (`inc/missed-schedule.php`), looked for every five minutes. Eight articles due from 25 to 30 December were not found on the site.
+- The notes of `ahmed-deedat`, `council-of-nicaea` and `isaiah-7-14` stood inside the sentences: WordPress's HTML filter took out the `<footnote>` tag. The tag now passes the filter, Site Setup runs without it, and Setup 253 restores the three articles.
+- The browser's triangle no longer shows above “Contents”.
+
+### Changed
+- Site Setup 253 runs `articles`, `schedule`, `note_style`, `footnote_order`, `salutations` and `god_honorifics`. The `schedule` step reports any article that is due but not public, with its status.
+
+---
+
 ## [3.0.396]
 
 ### Changed

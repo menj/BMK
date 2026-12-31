@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.396
+Stable tag: 3.0.397
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.397 =
+Publishes scheduled articles that were missed and restores the notes of three articles. Let Site Setup 253 run, then clear the page cache.
 
 = 3.0.396 =
 Upload the theme, open the Dashboard so Site Setup 252 runs, and clear the page cache. Five new articles are scheduled for 1 to 3 January 2027.
@@ -1360,6 +1363,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.397 =
+* Fixed: scheduled articles whose time has passed are published.
+* Fixed: notes no longer stand inside the sentences after a background Site Setup.
+* Fixed: no stray triangle above Contents.
 
 = 3.0.396 =
 * Five new articles are scheduled for 1 to 3 January 2027, after a last check that corrected quotations, references and the order of notes.

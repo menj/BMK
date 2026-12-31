@@ -76,6 +76,18 @@ function bismika_fn_label( $n, $style ) {
 	return (string) $n;
 }
 
+/*
+ * 3.0.397: <footnote> passes WordPress's HTML filter. Text saved without a
+ * signed-in administrator (Site Setup finishing in the background, an editor's
+ * save) lost the tag, and the note was left standing inside the sentence.
+ */
+add_filter( 'wp_kses_allowed_html', function ( $tags, $context ) {
+	if ( 'post' === $context && is_array( $tags ) ) {
+		$tags['footnote'] = array();
+	}
+	return $tags;
+}, 10, 2 );
+
 /**
  * Turn the notes in an article's HTML into footnotes.
  *
