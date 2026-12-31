@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.398]
+
+### Fixed
+- Eight articles due from 25 to 30 December are published on their planned dates, whatever status held them back (owner's instruction): `publish` in `inc/data/schedule.json`, applied once each. An article in the Trash is left there and reported.
+
+### Changed
+- The `schedule` step also reports an article dated ahead that is not in fact scheduled. Site Setup 254 runs `schedule`, `footnote_order` and `salutations`.
+
+---
+
 ## [3.0.397]
 
 ### Fixed

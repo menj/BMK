@@ -8,6 +8,10 @@ version changes.
 
 ---
 
+## 3.0.398
+
+Upload the theme, open the Dashboard so Site Setup 254 runs, and clear the page cache. Its report names any dated article that is still not public or not scheduled, with its status.
+
 ## 3.0.397
 
 Upload the theme, open the Dashboard so Site Setup 253 runs, and clear the page cache. Its report names the scheduled articles it published, and any that are due but still not public, with their status.
