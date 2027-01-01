@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.405
+
+Upload the theme, open the Dashboard so Site Setup 260 runs, and clear the page cache. It adds six sections to `two-powers-in-heaven-jesus`.
+
+---
+
 ## 3.0.404
 
 Upload the theme, open the Dashboard so Site Setup 259 runs, and clear the page cache. It corrects one reference in the FAQ of `jewish-plurality-trinity`.
