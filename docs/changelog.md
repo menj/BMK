@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.405]
+
+### Changed
+- `two-powers-in-heaven-jesus` is brought to full length with six sections: the angel who prays to the LORD, the name given to Jesus, worship as the dividing line, “my God and your God”, the road to Nicaea, and the Qur’an on two gods.
+
+---
+
 ## [3.0.404]
 
 ### Fixed
