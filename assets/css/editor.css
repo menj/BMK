@@ -214,3 +214,12 @@
 		transform: none;
 	}
 }
+
+/* Marked words, as article.css draws them on the site. A wash of the finial gold along the foot of the line, as gold leaf sits under a manuscript heading; the words keep their colour and weight. */
+.editor-styles-wrapper mark {
+	padding: 0 .08em;
+	color: inherit;
+	background: linear-gradient(transparent 56%, color-mix(in srgb, var(--bm-gold, #b8913a) 30%, transparent) 56%, color-mix(in srgb, var(--bm-gold, #b8913a) 30%, transparent) 94%, transparent 94%);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}

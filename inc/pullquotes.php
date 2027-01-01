@@ -86,15 +86,20 @@ function bismika_pullquote_candidates( array $paragraphs, $keywords = '' ) {
 	return $out;
 }
 
-/** The sentence chosen for an article, or the best its text offers. */
-function bismika_pullquote_text( WP_Post $post, array $paragraphs ) {
+/** The sentence chosen for an article in inc/data/pull-quotes.json, or nothing. */
+function bismika_pullquote_chosen( $slug ) {
 	static $chosen = null;
 	if ( null === $chosen ) {
 		$file   = BISMIKA_DIR . '/inc/data/pull-quotes.json';
 		$data   = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$chosen = (array) ( $data['quotes'] ?? array() );
 	}
-	$text = (string) ( $chosen[ $post->post_name ] ?? '' );
+	return (string) ( $chosen[ $slug ] ?? '' );
+}
+
+/** The sentence chosen for an article, or the best its text offers. */
+function bismika_pullquote_text( WP_Post $post, array $paragraphs ) {
+	$text = bismika_pullquote_chosen( $post->post_name );
 	if ( '' !== $text ) {
 		/* As stored, or as shown: a note's mark can stand in the middle of the stored sentence. */
 		$key = bismika_pullquote_key( $text );
