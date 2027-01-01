@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.403]
+
+### Changed
+- The six new articles are scheduled, one a day at 9:00, from 4 to 9 January 2027.
+
+---
+
 ## [3.0.402]
 
 ### Added
