@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.401
+Stable tag: 3.0.402
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.402 =
+Upload the theme, open the Dashboard so Site Setup 257 runs, and clear the page cache. Six new articles are added as drafts, and each article shows its key line marked in gold.
 
 = 3.0.401 =
 Revises the al-Zutt article on who the angels were. Let Site Setup 256 run, then clear the page cache.
@@ -1375,6 +1378,11 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.402 =
+* Six new articles, as drafts: Jesus as Word and Spirit, the flat earth claim, the prophet to all mankind, al-Rahman before Islam, Harut and Marut, and the punishment of the grave.
+* Marked words in articles have a style of their own, a wash of the theme’s gold along the line.
+* An article without a mark of its own shows its key line marked. The stored article is not changed.
 
 = 3.0.401 =
 * Changed: the al-Zutt article names the men in white as the angels, and cites the commentaries that use the same verb of the jinn who crowded to hear the Quran.

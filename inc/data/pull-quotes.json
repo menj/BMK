@@ -1,6 +1,12 @@
 {
  "_note": "The pull quote of each article (inc/pullquotes.php), by slug: a sentence of the article's own text, word for word. **Bold** marks the key phrase; unmarked, the closing clause is bold. Never a critic's claim, never a concession. An article not listed shows the best sentence the theme can find.",
  "quotes": {
+  "jesus-word-and-spirit": "The two titles stand in a verse written to forbid **the very conclusion drawn from them.**",
+  "flat-earth-quran": "The verse tells a traveller to look at **the ground that carries him.**",
+  "prophet-to-all-mankind": "The boundary of the mission is **the reach of the book.**",
+  "al-rahman-before-islam": "They knew the name well enough to **blame their idols on Him.**",
+  "harut-and-marut": "A verse accused of spreading sorcery **forbids it, limits it and condemns its buyer.**",
+  "punishment-of-the-grave": "A man who borrowed from his neighbours **would have had no need to wait.**",
   "david-and-the-two-litigants": "The Qur’anic story contains its meaning within itself.",
   "covenant-in-bible-and-quran": "They are all renewing the same covenant that mankind has repeatedly neglected.",
     "curses-in-the-quran": "Curses in the Qur’an are few and aimed at conduct.",

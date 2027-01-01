@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.401. This file records how the theme is built and the decisions
+Version 3.0.402. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -515,6 +515,12 @@ Code blocks are coloured by Prism 1.30.0 (markup, CSS, JavaScript, PHP, Bash, JS
 ## Web Vitals (3.0.389)
 
 Web Vitals is a feature of its own: it keeps the latest 500 figures for each measure on phones and computers, shows them under Appearance, Web Vitals, and has its own switches in Theme Options, General. Google Analytics is optional. No address, visitor or time is kept; signed-in editors are not counted. Endpoint: POST `bismika/v1/vitals`; option `bismika_web_vitals` (not autoloaded). Files: `inc/web-vitals/web-vitals.php`, `assets/js/vitals.js`, `assets/js/vendor/web-vitals.js`.
+
+## Marked words (3.0.402)
+
+- `<mark>` in an article is drawn as a wash of finial gold (`--bm-gold`) along the foot of the line, with the words' own colour and weight; "Marked words" in `assets/css/article.css`, repeated in `assets/css/editor.css`. Dark mode, forced colours and print have their own rules. The series preambles keep theirs in `series.css`.
+- An article with a `<mark>` of its own keeps its own. Any other shows its pull quote's chosen sentence (`inc/data/pull-quotes.json`) marked in its place, or only the key phrase when the sentence is longer than 22 words (`inc/marks.php`, `the_content` at 23). The stored article is never changed, guest articles included. An article with no chosen sentence shows no mark.
+- In a new article mark two to four lines that carry the argument. Never mark a critic's claim, a heading or a whole paragraph.
 
 ## Reading page (3.0.385)
 

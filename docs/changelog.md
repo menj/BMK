@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.402]
+
+### Added
+- Six new articles, as drafts: Jesus as Word and Spirit, the flat earth claim, the prophet to all mankind, al-Rahman before Islam, Harut and Marut, and the punishment of the grave.
+- An article without a mark of its own shows its key line marked. The stored article is not changed.
+
+### Changed
+- Marked words in articles have a style of their own, a wash of the theme’s gold along the line.
+
+---
+
 ## [3.0.401]
 
 ### Changed
