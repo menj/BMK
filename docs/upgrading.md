@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.404
+
+Upload the theme, open the Dashboard so Site Setup 259 runs, and clear the page cache. It corrects one reference in the FAQ of `jewish-plurality-trinity`.
+
+---
+
 ## 3.0.403
 
 Upload the theme, open the Dashboard so Site Setup 258 runs, and clear the page cache. The six new articles are scheduled, one a day at 9:00, from 4 to 9 January 2027.

@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.404]
+
+### Fixed
+- The FAQ of `jewish-plurality-trinity` no longer cites Mishnah Sanhedrin 4:5, which speaks of many authorities, for the “two powers” heresy.
+
+---
+
 ## [3.0.403]
 
 ### Changed
