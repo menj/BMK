@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.403
+Stable tag: 3.0.404
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.404 =
+Upload the theme, open the Dashboard so Site Setup 259 runs, and clear the page cache. It corrects one reference in the FAQ of `jewish-plurality-trinity`.
 
 = 3.0.403 =
 Upload the theme, open the Dashboard so Site Setup 258 runs, and clear the page cache. The six new articles are scheduled, one a day at 9:00, from 4 to 9 January 2027.
@@ -1381,6 +1384,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.404 =
+* The FAQ of `jewish-plurality-trinity` no longer cites Mishnah Sanhedrin 4:5, which speaks of many authorities, for the “two powers” heresy.
 
 = 3.0.403 =
 * The six new articles are scheduled, one a day at 9:00, from 4 to 9 January 2027.
