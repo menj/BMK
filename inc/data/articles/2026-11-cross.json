@@ -11,10 +11,7 @@
    "date_gmt": "2000-10-23 00:00:00",
    "modified": "now",
    "terms": {
-    "category": [
-     "christianity",
-     "christian-doctrines"
-    ],
+    "category": ["christian-doctrines", "christianity"],
     "post_tag": [
      "cross",
      "paganism",

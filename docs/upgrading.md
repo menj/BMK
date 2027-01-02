@@ -8,6 +8,18 @@ version changes.
 
 ---
 
+## 3.0.409
+
+Upload the theme, open the Dashboard so Site Setup 264 runs, and clear the page cache. All 445 articles have been reviewed and refiled. Polemical Rebuttals holds only articles which answer a charge against Islam, and it is their main category, so every card in the Polemics section of the home page carries that label.
+
+---
+
+## 3.0.408
+
+Upload the theme, open the Dashboard so Site Setup 263 runs, and clear the page cache. The old site’s AMP addresses (`/bible/luke-as-a-historian/amp/`) redirect to their article through Rank Math.
+
+---
+
 ## 3.0.407
 
 Upload the theme, open the Dashboard so Site Setup 262 runs, and clear the page cache. From this version on, visitors see the maintenance page while files are being uploaded.

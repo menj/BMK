@@ -4,8 +4,8 @@
  *
  * Scans single-post content and links the first occurrence of each
  * glossary CPT term to its glossary entry. Skips matches inside
- * existing <a> tags and headings (h1-h6) to avoid nested links and
- * visual noise in titles.
+ * existing <a> tags and headings (h1-h6), in the notes and in the
+ * titles of books.
  *
  * OPT-IN by design: disabled unless the Theme Options toggle
  * 'bismika_glossary_autolink' is enabled. Per-post opt-out via the
@@ -59,6 +59,10 @@ function bismika_glossary_link_terms( $content ) {
 	 */
 	$tokens = preg_split( '/(<!--.*?-->|<[^>]+>)/s', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$skip   = 0;
+	$notes  = 0;     // Open lists, counted from the Footnotes block down.
+	$list   = false; // Under a heading such as Notes or References.
+	$head   = null;  // The text of the heading being read.
+	$italic = 0;     // Inside italics: a book's title, or a foreign word.
 	$linked = [];
 	$todo   = count( $terms );
 
@@ -70,6 +74,29 @@ function bismika_glossary_link_terms( $content ) {
 			if ( preg_match( '/^<(\/?)(a|h[1-6]|script|style|code|pre|button|label|textarea|select)\b/i', $token, $m ) ) {
 				$skip = '/' === $m[1] ? max( 0, $skip - 1 ) : $skip + 1;
 			}
+			/* 3.0.409: never in the notes, and in italics only where the term is the whole phrase, so a word of a book's title is left alone. */
+			if ( preg_match( '/^<(\/?)h[1-6]\b/i', $token, $m ) ) {
+				if ( '/' !== $m[1] ) {
+					$head = '';
+				} elseif ( null !== $head ) {
+					$list = (bool) preg_match( '/^\s*(?:end|foot)?(?:notes|references|bibliography|works cited|sources)(?:\s+and\s+\p{L}+)?\s*:?\s*$/iu', $head );
+					$head = null;
+				}
+			} elseif ( preg_match( '/^<(\/?)[ou]l\b/i', $token, $m ) ) {
+				if ( '/' === $m[1] ) {
+					$notes = max( 0, $notes - 1 );
+				} elseif ( $notes || false !== strpos( $token, 'wp-block-footnotes' ) ) {
+					$notes++;
+				}
+			} elseif ( preg_match( '/^<(\/?)(?:em|i|cite)\b/i', $token, $m ) ) {
+				$italic = '/' === $m[1] ? max( 0, $italic - 1 ) : $italic + 1;
+			}
+			continue;
+		}
+		if ( null !== $head ) {
+			$head .= $token;
+		}
+		if ( $notes || $list ) {
 			continue;
 		}
 		if ( $skip > 0 || $todo <= 0 || ! preg_match( '/[\p{L}]/u', $token ) ) {
@@ -81,6 +108,9 @@ function bismika_glossary_link_terms( $content ) {
 			$best = null;
 			foreach ( $terms as $key => $term ) {
 				if ( isset( $linked[ $key ] ) ) {
+					continue;
+				}
+				if ( $italic && trim( $token ) !== $term['title'] ) {
 					continue;
 				}
 				$re = '/(?<![\p{L}\p{N}_])' . preg_quote( $term['title'], '/' ) . '(?![\p{L}\p{N}_])/u';

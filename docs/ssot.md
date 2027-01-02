@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.407. This file records how the theme is built and the decisions
+Version 3.0.409. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -1444,6 +1444,7 @@ Site Setup at 3.0.2 (version 11):
 | `own_addresses` | `inc/data/articles/` (two seeds) | Wood Chopped Down at /wood-chopped-down/ and Missionary Belligerence at /missionary-belligerence/, both published; found by title, restored from the Trash, neither keeping the other's address as an old slug (3.0.299) |
 | `keyword_density` | `inc/data/keyword-density.json` | Rank Math focus keywords set on the listed articles, and their text raised to a keyword share of 1–3% by the listed replacements, outside quotations, stopping at 1% and passing over any that would exceed 3%; guest articles get keywords only (3.0.301) |
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
+| `article_categories` | `inc/data/article-categories.json` | Each article’s categories, the main one first (Rank Math’s primary category, shown on cards); each entry applied once, so a later change in the editor stays (3.0.409) |
 | `title_case` | (Rank Math options) | Rank Math's Capitalize Titles off, so titles print as written (3.0.406) |
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |

@@ -9,10 +9,7 @@
    "date": "2027-05-14 09:00:00",
    "date_gmt": "2027-05-14 01:00:00",
    "terms": {
-    "category": [
-     "quran",
-     "polemical-rebuttals"
-    ],
+    "category": ["polemical-rebuttals", "quran"],
     "post_tag": [
      "talut",
      "saul",
