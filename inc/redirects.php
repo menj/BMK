@@ -206,7 +206,7 @@ function bismika_redirect_rules() {
 				}
 			}
 		}
-		$add( 'old-article-paths', array( array( '^' . ( $named ? '(?!(?:' . implode( '|', $named ) . ')$)' : '' ) . '(?:articles|archives/\d{4})/([a-z0-9-]{3,})(?:/(?:amp|feed|embed|[a-z]{2}))?$', 'regex' ) ), '/$1/' );
+		$add( 'old-article-paths', array( array( '^' . ( $named ? '(?!(?:' . implode( '|', $named ) . ')$)' : '' ) . '(?:articles|archives/[0-9]{4})/([a-z0-9-]{3,})(?:/(?:amp|feed|embed|[a-z]{2}))?$', 'regex' ) ), '/$1/' );
 	}
 
 	/* Yoast SEO Premium's redirects, saved when Yoast was removed. */
