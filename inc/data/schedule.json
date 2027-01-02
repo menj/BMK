@@ -47,7 +47,7 @@
 		"apostate-prophet-kirk": "2026-12-31 09:00:00",
 		"wood-chopped-down": "2026-12-12 09:00:00",
 		"curses-in-the-quran": "2027-01-01 15:00:00",
-		"two-powers-in-heaven-jesus": "2027-01-02 09:00:00",
+		"two-powers-in-heaven-jesus": "2027-01-02 15:00:00",
 		"sanhedrin-38b-thrones-daniel-7": "2027-01-02 15:00:00",
 		"covenant-in-bible-and-quran": "2027-01-03 09:00:00",
 		"david-and-the-two-litigants": "2027-01-03 15:00:00",
@@ -61,7 +61,8 @@
 	"redate": [
 		"greifenhagen-ahad",
 		"missionary-belligerence",
-		"wood-chopped-down"
+		"wood-chopped-down",
+		"two-powers-in-heaven-jesus"
 	],
 	"drafts": [
 		"islamic-dilemma",
@@ -77,7 +78,6 @@
 		"kirk-jews-muslim-rule",
 		"apostate-prophet-kirk",
 		"curses-in-the-quran",
-		"two-powers-in-heaven-jesus",
 		"sanhedrin-38b-thrones-daniel-7",
 		"covenant-in-bible-and-quran",
 		"david-and-the-two-litigants",
