@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.411]
+
+### Changed
+- All 445 articles are refiled after a full review: each has one main category, and every other category its subject belongs to. Polemical Rebuttals holds only articles that answer a charge against Islam, always as the main one.
+- Site Setup 266 runs `article_categories`.
+
+---
+
 ## [3.0.410]
 
 ### Fixed
