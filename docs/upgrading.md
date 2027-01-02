@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.410
+
+Upload the theme, open the Dashboard so Site Setup 265 runs, and clear the page cache. Three articles are filed under Op-Ed again: Nabeel Qureshi and Eid al-Adha, each written on an event, and the comment on Sam Shamoun’s e-mails.
+
+---
+
 ## 3.0.409
 
 Upload the theme, open the Dashboard so Site Setup 264 runs, and clear the page cache. All 445 articles have been reviewed and refiled. Polemical Rebuttals holds only articles which answer a charge against Islam, and it is their main category, so every card in the Polemics section of the home page carries that label.

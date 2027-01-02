@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.409
+Stable tag: 3.0.410
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.410 =
+Upload the theme, open the Dashboard so Site Setup 265 runs, and clear the page cache. Three articles are filed under Op-Ed again: Nabeel Qureshi and Eid al-Adha, each written on an event, and the comment on Sam Shamoun’s e-mails.
 
 = 3.0.409 =
 Upload the theme, open the Dashboard so Site Setup 264 runs, and clear the page cache. All 445 articles have been reviewed and refiled. Polemical Rebuttals holds only articles which answer a charge against Islam, and it is their main category, so every card in the Polemics section of the home page carries that label.
@@ -1399,6 +1402,9 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.410 =
+* Three articles are filed under Op-Ed again: Nabeel Qureshi and Eid al-Adha, each written on an event, and the comment on Sam Shamoun’s e-mails.
 
 = 3.0.409 =
 * All 445 articles have been reviewed and refiled. Polemical Rebuttals holds only articles which answer a charge against Islam, and it is their main category, so every card in the Polemics section of the home page carries that label.
