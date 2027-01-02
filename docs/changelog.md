@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.407]
+
+### Added
+- While a release is being uploaded over FTP the site shows its maintenance page, with status 503, and opens by itself once every file is in. Before, visitors met an error 500 until the upload was complete.
+- PHP files called in `upgrade`, `uploads` and similar folders are refused by the server with 403. The backdoors of the October 2026 infection were still being tried there.
+- Addresses that never existed, built by crawlers from another site’s links (`/history/quran/text/index.html`), answer 410 without waking WordPress.
+- `/articles/…` and `/archives/2005/…` addresses redirect to their article through Rank Math, whatever the article.
+- The security scan reports PHP files named with a time stamp.
+
+---
+
 ## [3.0.406]
 
 ### Fixed

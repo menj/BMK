@@ -191,6 +191,24 @@ function bismika_redirect_rules() {
 		}
 	}
 
+	/*
+	 * 3.0.407: every article of the first two sites, /articles/slug and
+	 * /archives/2005/slug, with or without an /amp or language ending, goes
+	 * to /slug/. A slug renamed since is carried on by its own rule. The
+	 * addresses named exactly above are left out.
+	 */
+	if ( '/%postname%/' === (string) get_option( 'permalink_structure' ) ) {
+		$named = array();
+		foreach ( $rules as $rule ) {
+			foreach ( $rule['sources'] as $src ) {
+				if ( 'exact' === $src[1] && preg_match( '@^/?(?:articles|archives/\d{4})/@', $src[0] ) ) {
+					$named[] = preg_quote( trim( $src[0], '/' ), '@' );
+				}
+			}
+		}
+		$add( 'old-article-paths', array( array( '^' . ( $named ? '(?!(?:' . implode( '|', $named ) . ')$)' : '' ) . '(?:articles|archives/\d{4})/([a-z0-9-]{3,})(?:/(?:amp|feed|embed|[a-z]{2}))?$', 'regex' ) ), '/$1/' );
+	}
+
 	/* Yoast SEO Premium's redirects, saved when Yoast was removed. */
 	foreach ( (array) get_option( 'bismika_yoast_redirects', array() ) as $r ) {
 		$gone = in_array( (int) ( $r['code'] ?? 301 ), array( 410, 451 ), true );

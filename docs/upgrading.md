@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.407
+
+Upload the theme, open the Dashboard so Site Setup 262 runs, and clear the page cache. From this version on, visitors see the maintenance page while files are being uploaded.
+
+---
+
 ## 3.0.406
 
 Upload the theme, open the Dashboard so Site Setup 261 runs, and clear the page cache. It corrects titles, notes, links and redirects found in the site audit.

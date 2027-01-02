@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.406
+Stable tag: 3.0.407
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.407 =
+Upload the theme, open the Dashboard so Site Setup 262 runs, and clear the page cache. From this version on, visitors see the maintenance page while files are being uploaded.
 
 = 3.0.406 =
 Upload the theme, open the Dashboard so Site Setup 261 runs, and clear the page cache. It corrects titles, notes, links and redirects found in the site audit.
@@ -1390,6 +1393,13 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.407 =
+* While a release is being uploaded over FTP the site shows its maintenance page, with status 503, and opens by itself once every file is in. Before, visitors met an error 500 until the upload was complete.
+* PHP files called in `upgrade`, `uploads` and similar folders are refused by the server with 403. The backdoors of the October 2026 infection were still being tried there.
+* Addresses that never existed, built by crawlers from another site’s links (`/history/quran/text/index.html`), answer 410 without waking WordPress.
+* `/articles/…` and `/archives/2005/…` addresses redirect to their article through Rank Math, whatever the article.
+* The security scan reports PHP files named with a time stamp.
 
 = 3.0.406 =
 * Each page has one title tag. WordPress printed a second beside Rank Math’s.
