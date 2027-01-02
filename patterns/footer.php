@@ -63,7 +63,7 @@ $donate = (string) bismika_opt( 'bismika_support_url' );
 <!-- wp:html -->
 <div class="bismika-footer__actions">
 <?php foreach ( bismika_action_links() as $a ) : /* The masthead's three buttons (3.0.16). */ ?><a class="bismika-footer__donate bismika-footer__action bismika-footer__action--<?php echo esc_attr( $a[2] ); ?>" href="<?php echo esc_url( $a[1] ); ?>"<?php echo 'donate' === $a[2] ? ' rel="noopener"' : ''; ?>><?php echo esc_html( $a[0] ); ?><?php echo bismika_icon( $a[2], 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a><?php endforeach; ?>
-<a class="bismika-totop" href="#wp--skip-link--target"><span class="screen-reader-text"><?php esc_html_e( 'Back to top', 'bismika' ); ?></span><?php echo bismika_icon( 'up', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+<a class="bismika-totop" href="#main"><span class="screen-reader-text"><?php esc_html_e( 'Back to top', 'bismika' ); ?></span><?php echo bismika_icon( 'up', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 </div>
 <!-- /wp:html -->
 </div>

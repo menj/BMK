@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.405
+Stable tag: 3.0.406
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,9 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
+
+= 3.0.406 =
+Upload the theme, open the Dashboard so Site Setup 261 runs, and clear the page cache. It corrects titles, notes, links and redirects found in the site audit.
 
 = 3.0.405 =
 Upload the theme, open the Dashboard so Site Setup 260 runs, and clear the page cache. It adds six sections to `two-powers-in-heaven-jesus`.
@@ -1387,6 +1390,17 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
+
+= 3.0.406 =
+* Each page has one title tag. WordPress printed a second beside Rank Math’s.
+* The references line under an article counts the notes the page shows and links to them. It pointed at a place that did not exist on 290 articles, and gave a wrong number on 59.
+* A link to an article that is still scheduled shows as plain text until the article is out, then becomes a link by itself. 41 pages held 93 such links.
+* Eleven old addresses (`/archives/2005/…`, `/archives/2006/…`, `/articles/…`) are written into Rank Math as redirects to the articles they named.
+* Rank Math’s Capitalize Titles is off, so titles print as written (“al Faruqi”, “in Islam”).
+* Three pairs of pages that shared a search title have titles of their own.
+* Bracketed honorifics in the notes, and in seven articles, are ligatures.
+* Two hadith quotations with a broken Arabic letter are repaired, and the Christian Deception link in `lying-in-christianity` is corrected.
+* The pages What’s New, Contributors and Sitemap have descriptions, and video pictures carry their width and height.
 
 = 3.0.405 =
 * `two-powers-in-heaven-jesus` is brought to full length with six sections: the angel who prays to the LORD, the name given to Jesus, worship as the dividing line, “my God and your God”, the road to Nicaea, and the Qur’an on two gods.

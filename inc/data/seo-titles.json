@@ -1,6 +1,24 @@
 {
 	"label": "3.0.78: Rank Math titles follow the article titles",
 	"titles": {
+		"responses/paul-of-tarsus": {
+			"from": [
+				"Paul of Tarsus %sep% %sitename%",
+				"Paul Of Tarsus %sep% %sitename%",
+				"Paul of Tarsus",
+				"Paul Of Tarsus"
+			],
+			"to": "Paul of Tarsus: Articles on His Letters and Claims"
+		},
+		"prophet-muhammads-miracles": {
+			"from": [
+				"The Prophet Muhammad's Miracles %sep% %sitename%",
+				"The Prophet Muhammad's Miracles",
+				"The Prophet Muhammad’s Miracles %sep% %sitename%",
+				"The Prophet Muhammad’s Miracles"
+			],
+			"to": "The Prophet Muhammad's Miracles: al-Nawawi's List"
+		},
 		"mustafa-kemal-ataturk": {
 			"from": [
 				"Did Mustafa Kemal Atatürk Hate Islam?",
@@ -938,9 +956,11 @@
 		},
 		"documentary-hypothesis": {
 			"from": [
-				"Documentary Hypothesis: Who Wrote the Torah? %sep% %sitename%"
+				"Documentary Hypothesis: Who Wrote the Torah? %sep% %sitename%",
+				"Documentary Hypothesis and the Torah %sep% %sitename%",
+				"Documentary Hypothesis and the Torah"
 			],
-			"to": "Documentary Hypothesis and the Torah %sep% %sitename%"
+			"to": "Documentary Hypothesis: Authorship of the Torah"
 		},
 		"nature-of-islamic-dawah": {
 			"from": [

@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.405' );
+define( 'BISMIKA_VERSION', '3.0.406' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -49,6 +49,7 @@ require BISMIKA_DIR . '/inc/pullquotes.php';        // a pull quote in every art
 require BISMIKA_DIR . '/inc/marks.php';             // the key line of each article, marked (3.0.402).
 require BISMIKA_DIR . '/inc/graphic-media.php';     // graphic pictures behind a button (3.0.399).
 require BISMIKA_DIR . '/inc/missed-schedule.php';   // scheduled articles WordPress missed (3.0.397).
+require BISMIKA_DIR . '/inc/pending-links.php';     // Links to articles not published yet shown as text until they are out (3.0.406).
 require BISMIKA_DIR . '/inc/glossary-linker.php';   // Opt-in glossary linking.
 require BISMIKA_DIR . '/inc/ads.php';               // Fixed AdSense slots.
 require BISMIKA_DIR . '/inc/schema.php';            // schema.org graph, with or without Rank Math (3.0.1).
