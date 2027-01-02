@@ -4,7 +4,7 @@
  *
  *  - difficulty_level taxonomy (Introductory, Intermediate, Technical)
  *  - scripture_verse and critic_addressed taxonomies
- *  - video_reply_url and references_count post meta
+ *  - video_reply_url and references_count post meta (the count shown comes from the notes, 3.0.406)
  *  - post_views_count, counted from the browser through a REST route, so a
  *    cached page still counts and bots do not
  *  - [bismika_meta part="updated|facts|pills"], placed in the article header
@@ -161,28 +161,41 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /* -------------------------------------------------------------- References */
 
-/** Number of footnotes or citations in the article, else the references_count field. */
-function bismika_references_count( $post_id ) {
-	$post = get_post( $post_id );
-	if ( ! $post ) {
-		return 0;
+/**
+ * 3.0.406: the references line takes its number from the notes the page in
+ * fact shows, once the article is built, and links to them. Counted from
+ * the stored text it took the [cite] box for a reference ("1 reference" on
+ * 37 articles with none), missed notes written by hand, and pointed at an
+ * address no page had. An article without notes shows no such line.
+ *
+ * @param string $html The article's <main>, header and text.
+ */
+function bismika_references_line( $html ) {
+	if ( ! is_string( $html ) || false === strpos( $html, 'bismika-metafacts' ) ) {
+		return $html;
 	}
-	$c  = (string) $post->post_content;
-	$n  = 0;
-	if ( preg_match_all( '/data-fn="([^"]+)"/', $c, $m ) ) {
-		$n = count( array_unique( $m[1] ) );
+	$n = 0;
+	if ( preg_match_all( '~<ol\b[^>]*\bbismika-notes__list\b[^>]*>(.*?)</ol>~s', $html, $lists ) ) {
+		foreach ( $lists[1] as $list ) {
+			$n += preg_match_all( '~<li\b~', $list );
+		}
 	}
-	$n = max( $n, preg_match_all( '/<footnote\b/i', $c ), preg_match_all( '/\[cite\b/i', $c ) );
-	if ( $n < 1 ) {
-		$n = (int) get_post_meta( $post->ID, 'references_count', true );
+	$line = $n ? bismika_references_link( $n ) : '';
+	$html = str_replace( '<!--bm-refs--><!--/bm-refs-->', $line, $html );
+	if ( $n && false === strpos( $html, 'id="footnotes"' ) ) {
+		$html = preg_replace( '~<(section|ol)(?=[^>]*\bclass="[^"]*\bbismika-notes)(?![^>]*\bid=)~', '<$1 id="footnotes"', $html, 1 ) ?? $html;
 	}
-	return (int) $n;
+	return str_replace( '<div class="bismika-metafacts"></div>', '', $html );
 }
+add_filter( 'render_block_core/group', static function ( $html, $block ) {
+	return false !== strpos( (string) ( $block['attrs']['className'] ?? '' ), 'bismika-main bismika-article' ) ? bismika_references_line( $html ) : $html;
+}, 20, 2 );
 
-/** Give the footnotes block the address #footnotes, unless it has one. */
-add_filter( 'render_block_core/footnotes', function ( $html ) {
-	return ( is_string( $html ) && false === strpos( $html, ' id="' ) ) ? preg_replace( '/^<ol\b/', '<ol id="footnotes"', ltrim( $html ), 1 ) : $html;
-} );
+/** "26 references", linked to the notes. */
+function bismika_references_link( $n ) {
+	/* translators: %s: number of references */
+	return '<a class="bismika-fact bismika-fact--refs" href="#footnotes"><b>' . esc_html( number_format_i18n( $n ) ) . '</b> ' . esc_html( _n( 'reference', 'references', $n, 'bismika' ) ) . '<span class="bismika-fact__arrow" aria-hidden="true">&darr;</span></a>';
+}
 
 /* ---------------------------------------------------------- Header rendering */
 
@@ -217,12 +230,8 @@ function bismika_meta_facts() {
 			. ( $n ? '<span class="bismika-fact__meter is-' . $n . '" aria-hidden="true"><i></i><i></i><i></i></span>' : '' )
 			. '<span class="screen-reader-text">' . esc_html__( 'Level:', 'bismika' ) . ' </span>' . esc_html( $t->name ) . '</a>';
 	}
-	$refs = bismika_references_count( $post->ID );
-	if ( $refs > 0 ) {
-		$target = ( false !== strpos( (string) $post->post_content, 'data-fn=' ) || false !== strpos( (string) $post->post_content, 'wp:footnotes' ) ) ? '#footnotes' : '#references';
-		/* translators: %s: number of references */
-		$out[] = '<a class="bismika-fact bismika-fact--refs" href="' . esc_attr( $target ) . '"><b>' . esc_html( number_format_i18n( $refs ) ) . '</b> ' . esc_html( _n( 'reference', 'references', $refs, 'bismika' ) ) . '<span class="bismika-fact__arrow" aria-hidden="true">&darr;</span></a>';
-	}
+	/* Filled in, or taken out, by bismika_references_line() once the notes are known. */
+	$out[] = '<!--bm-refs--><!--/bm-refs-->';
 	$views = (int) get_post_meta( $post->ID, 'post_views_count', true );
 	if ( $views >= BISMIKA_VIEWS_MIN ) {
 		$out[] = '<span class="bismika-fact bismika-fact--views"><b>' . esc_html( bismika_format_count( $views ) ) . '</b> ' . esc_html( _n( 'view', 'views', $views, 'bismika' ) ) . '</span>';

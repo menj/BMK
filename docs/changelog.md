@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.406]
+
+### Fixed
+- Each page has one title tag. WordPress printed a second beside Rank Math’s.
+- The references line under an article counts the notes the page shows and links to them. It pointed at a place that did not exist on 290 articles, and gave a wrong number on 59.
+- A link to an article that is still scheduled shows as plain text until the article is out, then becomes a link by itself. 41 pages held 93 such links.
+- Eleven old addresses (`/archives/2005/…`, `/archives/2006/…`, `/articles/…`) are written into Rank Math as redirects to the articles they named.
+- Rank Math’s Capitalize Titles is off, so titles print as written (“al Faruqi”, “in Islam”).
+- Three pairs of pages that shared a search title have titles of their own.
+- Bracketed honorifics in the notes, and in seven articles, are ligatures.
+- Two hadith quotations with a broken Arabic letter are repaired, and the Christian Deception link in `lying-in-christianity` is corrected.
+- The pages What’s New, Contributors and Sitemap have descriptions, and video pictures carry their width and height.
+
+---
+
 ## [3.0.405]
 
 ### Changed

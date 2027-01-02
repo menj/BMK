@@ -70,7 +70,17 @@ function bismika_seo_post_summary( $post ) {
 /** The description for the page being shown, or '' when there is nothing to say. */
 function bismika_seo_page_description() {
 	if ( is_singular() ) {
-		return bismika_seo_post_summary( get_queried_object() );
+		$own = bismika_seo_post_summary( get_queried_object() );
+		if ( '' === $own && is_page() ) {
+			/* 3.0.406: these pages are a shortcode alone, with no paragraph to take a summary from. */
+			$lists = array(
+				'whats-new'    => __( 'The newest and most recently revised articles on Bismika Allahuma, each with the date it was published or updated.', 'bismika' ),
+				'contributors' => __( 'The writers published on Bismika Allahuma, with the number of articles by each and a link to every one of them.', 'bismika' ),
+				'sitemap'      => __( 'The articles, pages and subjects of Bismika Allahuma on one page, for readers who want to browse the whole archive.', 'bismika' ),
+			);
+			$own = $lists[ (string) get_post_field( 'post_name', get_queried_object_id() ) ] ?? '';
+		}
+		return $own;
 	}
 	if ( is_category() || is_tag() || is_tax() ) {
 		$term = get_queried_object();
@@ -232,9 +242,12 @@ add_filter( 'robots_txt', static function ( $output, $public ) {
  * One <title>. Rank Math prints the page title in its own block; WordPress
  * core prints a second one at priority 1 of wp_head. With Rank Math
  * printing, core's is taken off (Google: one unique title per page).
+ * 3.0.406: on a block template core swaps its function for
+ * _block_template_render_title_tag(), so every page still had two.
  */
 add_action( 'wp_head', static function () {
-	if ( function_exists( 'bismika_rank_math_prints' ) && bismika_rank_math_prints() && has_action( 'wp_head', '_wp_render_title_tag' ) ) {
+	if ( function_exists( 'bismika_rank_math_prints' ) && bismika_rank_math_prints() ) {
 		remove_action( 'wp_head', '_wp_render_title_tag', 1 );
+		remove_action( 'wp_head', '_block_template_render_title_tag', 1 );
 	}
 }, 0 );

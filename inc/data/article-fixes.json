@@ -672,6 +672,33 @@
   ]
  },
  "replace": {
+  "miracles-of-the-prophet-muhammad": [
+   ["اللَّه��", "اللَّهِ"]
+  ],
+  "reply-to-shamoun-paul-of-tarsus": [
+   ["مِن��", "مِنْ"]
+  ],
+  "prophet-muhammads-miracles": [
+   ["exactly as he(P)", "exactly as he ﷺ"],
+   ["to ask him(P)", "to ask him ﷺ"],
+   ["upon which he(P)", "upon which he ﷺ"]
+  ],
+  "problem-of-paul-regarding-esau": [
+   ["Prophets of God (P)", "Prophets of God ﵈"]
+  ],
+  "glutton-and-drunkard": [
+   ["Prophets of God (P)", "Prophets of God ﵈"]
+  ],
+  "descent-of-jesus": [
+   ["indication that he (peace be upon him)", "indication that he ﵇"]
+  ],
+  "jewish-acceptance-of-muhammad": [
+   ["`Umar I<sup>(P)</sup>", "`Umar I ﵁"],
+   ["`Umar I(P)", "`Umar I ﵁"]
+  ],
+  "jesus-trial-contradictions": [
+   ["Jesus, peace be upon him)", "Jesus ﵇)"]
+  ],
   "al-faruqi-christian-ethics": [
    [
     "This study presents the argument of Isma'il Raji al Faruqi's <em>Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas</em> (Montreal: McGill University Press, 1967), one of the first systematic critiques of Christian doctrine by a Muslim scholar trained in Western theology. It sets out al Faruqi's criteria for judging a religion by its internal coherence and its correspondence with reality, his reading of the ethic of Jesus as a breakthrough to an ethic of inner intention, and his account of how the later doctrines he names “peccatism”, the belief that man is a sinner by birth, and “saviourism”, the belief that redemption has already been accomplished for him, departed from that ethic. It explains what he held Islam adds, an ethic of action in the world grounded in <em>tawhid</em>, and his call for a second Reformation, and it places the book in his later work on interfaith dialogue. It notes the criticisms his Christian readers made of it.",
@@ -1110,6 +1137,8 @@
    ]
   ],
   "ishmael-father-muhammad": [
+   ["Ibrāhīm al-Ḥanīf, peace be upon him)", "Ibrāhīm al-Ḥanīf ﵇)"],
+   ["Ismāʿīl, peace be upon him)", "Ismāʿīl ﵇)"],
    [
     "<p>In other words, if the ",
     "<p>That is, if the "
@@ -1598,6 +1627,8 @@
    ]
   ],
   "lying-in-christianity": [
+   ["org/christian-deception/\">Deception is the name of the game", "org/responses/christian-deception/\">Deception is the name of the game"],
+   ["=\"/christian-deception/\">Deception is the name of the game", "=\"/responses/christian-deception/\">Deception is the name of the game"],
    [
     "ri</em>). Moreover, he has spec",
     "ri</em>). He has spec"

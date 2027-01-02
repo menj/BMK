@@ -365,6 +365,12 @@ function bismika_video_poster( $post, $size = 'bismika-card' ) {
 	return $src && ! empty( $src['thumb'] ) ? $src['thumb'] : BISMIKA_URI . '/assets/images/placeholder.svg';
 }
 
+/** 3.0.406: the poster's width and height attributes, so its place is kept while it loads; '' when unknown. */
+function bismika_video_poster_dims( $post, $size = 'bismika-card' ) {
+	$img = has_post_thumbnail( $post ) ? wp_get_attachment_image_src( get_post_thumbnail_id( $post ), $size ) : false;
+	return $img && $img[1] && $img[2] ? sprintf( 'width="%d" height="%d" ', $img[1], $img[2] ) : '';
+}
+
 /* ------------------------------------------------------------------ */
 /* Player and cards                                                    */
 /* ------------------------------------------------------------------ */
@@ -384,7 +390,8 @@ function bismika_video_player( $post, array $args = array() ) {
 	}
 	$title  = wp_strip_all_tags( get_the_title( $post ) );
 	$len    = bismika_video_length( $post );
-	$poster = bismika_video_poster( $post, 'portrait' === $src['format'] ? 'bismika-card' : 'bismika-featured-large' );
+	$size   = 'portrait' === $src['format'] ? 'bismika-card' : 'bismika-featured-large';
+	$poster = bismika_video_poster( $post, $size );
 	$file   = 'File' === $src['provider'];
 	$embed  = $src['embed'];
 	if ( ! $file ) {
@@ -395,7 +402,7 @@ function bismika_video_player( $post, array $args = array() ) {
 
 	$out  = '<div class="bm-player bm-player--' . esc_attr( $src['format'] ) . '" data-bm-player data-kind="' . ( $file ? 'file' : 'frame' ) . '" data-src="' . esc_url( $embed ) . '" data-title="' . esc_attr( $title ) . '">';
 	$out .= '<button class="bm-player__poster" type="button" aria-label="' . esc_attr( $label ) . '">';
-	$out .= '<img src="' . esc_url( $poster ) . '" alt="" ' . ( empty( $args['eager'] ) ? 'loading="lazy" ' : 'fetchpriority="high" ' ) . 'decoding="async">';
+	$out .= '<img src="' . esc_url( $poster ) . '" alt="" ' . bismika_video_poster_dims( $post, $size ) . ( empty( $args['eager'] ) ? 'loading="lazy" ' : 'fetchpriority="high" ' ) . 'decoding="async">';
 	$out .= '<span class="bm-player__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
 	if ( $len ) {
 		$out .= '<span class="bm-player__len">' . esc_html( $len ) . '</span>';
@@ -438,7 +445,7 @@ function bismika_video_card( $post, $variant = 'landscape' ) {
 	}
 	$out  = '<article class="bm-vcard bm-vcard--' . esc_attr( $variant ) . '"' . $data . '>';
 	$out .= '<a class="bm-vcard__media" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">';
-	$out .= '<img src="' . esc_url( bismika_video_poster( $post ) ) . '" alt="" loading="lazy" decoding="async">';
+	$out .= '<img src="' . esc_url( bismika_video_poster( $post ) ) . '" alt="" ' . bismika_video_poster_dims( $post ) . 'loading="lazy" decoding="async">';
 	$out .= '<span class="bm-vcard__play"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
 	if ( $len ) {
 		$out .= '<span class="bm-vcard__len">' . esc_html( $len ) . '</span>';

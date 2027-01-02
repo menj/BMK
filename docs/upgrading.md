@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.406
+
+Upload the theme, open the Dashboard so Site Setup 261 runs, and clear the page cache. It corrects titles, notes, links and redirects found in the site audit.
+
+---
+
 ## 3.0.405
 
 Upload the theme, open the Dashboard so Site Setup 260 runs, and clear the page cache. It adds six sections to `two-powers-in-heaven-jesus`.

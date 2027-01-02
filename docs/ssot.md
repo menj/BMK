@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.405. This file records how the theme is built and the decisions
+Version 3.0.406. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -87,6 +87,7 @@ BMK/
     shortcodes.php     pullquote, polemical, bismika_ad
     pullquotes.php     a pull quote in every article, from inc/data/pull-quotes.json or the text
     graphic-media.php  graphic pictures behind a button, from inc/data/graphic-media.json
+    pending-links.php    links to articles not out yet shown as text until they are (3.0.406)
     missed-schedule.php  publishes scheduled articles whose time has passed
                        itself, as the page is drawn; hidden from print and screen readers (3.0.384)
     glossary-linker.php  opt-in linking of glossary terms in articles: text only, never in a tag's
@@ -360,7 +361,7 @@ after Sitemap), salutations (3.0.26: honorifics as Arabic ligatures),
 retitles (3.0.26: new titles for 21 articles, addresses kept), photos
 (3.0.26: a photograph for every article without one), nav_links,
 category_base (3.0.23: subject pages without /category/; see section 9 on
-redirects), yoast, staging, newspaper, html_sitemap, redirects. What each does
+redirects), yoast, staging, newspaper, html_sitemap, title_case, redirects. What each does
 is in `docs/upgrading.md`; the 3.0.2 steps are in section 9z.
 Step `spam` also deletes WordPress's samples: `hello-world` (post) and
 `sample-page` (page) when `post_modified_gmt` equals `post_date_gmt`, and
@@ -1441,6 +1442,7 @@ Site Setup at 3.0.2 (version 11):
 | `own_addresses` | `inc/data/articles/` (two seeds) | Wood Chopped Down at /wood-chopped-down/ and Missionary Belligerence at /missionary-belligerence/, both published; found by title, restored from the Trash, neither keeping the other's address as an old slug (3.0.299) |
 | `keyword_density` | `inc/data/keyword-density.json` | Rank Math focus keywords set on the listed articles, and their text raised to a keyword share of 1–3% by the listed replacements, outside quotations, stopping at 1% and passing over any that would exceed 3%; guest articles get keywords only (3.0.301) |
 | `articles` | `inc/data/articles/*.json` | new articles, once per file, with "Further reading" in related articles; from 3.0.12 an article may carry a `featured` picture from `media/` (`Bismika_Setup::picture()`, shared with `featured`) |
+| `title_case` | (Rank Math options) | Rank Math's Capitalize Titles off, so titles print as written (3.0.406) |
 | `html_sitemap` | (Rank Math options) | Rank Math's HTML sitemap on, its shortcode on the Sitemap page |
 | `revisions` batch 3 | `inc/data/revisions/2026-11-batch-03.json` | `only_if_status`: applied while the article is still a draft; the draft kept as a revision |
 | `revisions` batch 4 | `inc/data/revisions/2026-11-batch-04.json` | "The Death of Muhammad": al-Firuzabadi's al-abhar entry corrected (3.0.29, Site Setup version 27) |

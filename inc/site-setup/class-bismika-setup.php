@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'glossary_fixes', 'article_tags', 'note_style', 'footnote_order', 'avif_prune' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'title_case', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'glossary_fixes', 'article_tags', 'note_style', 'footnote_order', 'avif_prune' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -1360,6 +1360,29 @@ class Bismika_Setup {
 				self::$journal->record_post_raw( (int) $row->ID, array_keys( $new ) );
 				$wpdb->update( $wpdb->posts, $new, array( 'ID' => (int) $row->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				clean_post_cache( (int) $row->ID );
+				$posts++;
+			}
+		}
+		/* 3.0.406: the notes too; they are kept apart from the text, and "(P)" stayed in them. */
+		$metas = $wpdb->get_results( "SELECT m.post_id, m.meta_value FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = 'footnotes' AND m.meta_value LIKE '%(%' AND p.post_type IN ('post','page') AND p.post_status NOT IN ('trash','auto-draft','inherit')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $metas as $meta ) {
+			$notes = json_decode( (string) $meta->meta_value, true );
+			if ( ! is_array( $notes ) ) {
+				continue;
+			}
+			$hit = false;
+			foreach ( $notes as $i => $note ) {
+				$was = (string) ( $note['content'] ?? '' );
+				$now = '' !== $was ? bismika_honorifics_convert( str_replace( 'Prophets of God (P)', 'Prophets of God ﵈', $was ), $stats ) : '';
+				if ( '' !== $now && $now !== $was ) {
+					$notes[ $i ]['content'] = $now;
+					$hit                    = true;
+				}
+			}
+			if ( $hit ) {
+				self::$journal->record_meta( (int) $meta->post_id, 'footnotes' );
+				update_post_meta( (int) $meta->post_id, 'footnotes', wp_slash( wp_json_encode( $notes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+				clean_post_cache( (int) $meta->post_id );
 				$posts++;
 			}
 		}
@@ -4948,6 +4971,21 @@ class Bismika_Setup {
 		update_option( 'bismika_bible_esv_applied', array_values( array_unique( $done ) ), false );
 		if ( $changed ) {
 			self::row( 'Articles', __( 'Bible quotations', 'bismika' ), 'English Standard Version, each reference linked to its verse: ' . implode( '; ', array_unique( $changed ) ) );
+		}
+	}
+
+	/**
+	 * 3.0.406: Rank Math's "Capitalize Titles" is turned off. It put a capital
+	 * on every word of a page title as printed ("Apostasy In Islam", "Al
+	 * Faruqi"), over the titles as they are written. Journaled.
+	 */
+	private static function title_case() {
+		$opts = get_option( 'rank-math-options-titles', array() );
+		if ( is_array( $opts ) && 'on' === ( $opts['capitalize_titles'] ?? '' ) ) {
+			self::$journal->record_option( 'rank-math-options-titles' );
+			$opts['capitalize_titles'] = 'off';
+			update_option( 'rank-math-options-titles', $opts );
+			self::row( 'Rank Math', __( 'Titles', 'bismika' ), 'Capitalize Titles off: page titles print as written' );
 		}
 	}
 
