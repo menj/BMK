@@ -209,6 +209,11 @@ function bismika_redirect_rules() {
 		$add( 'old-article-paths', array( array( '^' . ( $named ? '(?!(?:' . implode( '|', $named ) . ')$)' : '' ) . '(?:articles|archives/[0-9]{4})/([a-z0-9-]{3,})(?:/(?:amp|feed|embed|[a-z]{2}))?$', 'regex' ) ), '/$1/' );
 	}
 
+	/* 3.0.408: the AMP copies of the old site (/bible/slug/amp, /slug/amp), gone for years, each to its article. */
+	if ( '/%postname%/' === (string) get_option( 'permalink_structure' ) ) {
+		$add( 'amp-paths', array( array( '^(?!(?:articles|archives|tag|category|glossary|videos|responses|ms|page|author)/)(?:[a-z0-9-]+/)*([a-z0-9-]{3,})/amp$', 'regex' ) ), '/$1/' );
+	}
+
 	/* Yoast SEO Premium's redirects, saved when Yoast was removed. */
 	foreach ( (array) get_option( 'bismika_yoast_redirects', array() ) as $r ) {
 		$gone = in_array( (int) ( $r['code'] ?? 301 ), array( 410, 451 ), true );

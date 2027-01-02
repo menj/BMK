@@ -8,6 +8,12 @@ version changes.
 
 ---
 
+## 3.0.408
+
+Upload the theme, open the Dashboard so Site Setup 263 runs, and clear the page cache. The old site’s AMP addresses (`/bible/luke-as-a-historian/amp/`) redirect to their article through Rank Math.
+
+---
+
 ## 3.0.407
 
 Upload the theme, open the Dashboard so Site Setup 262 runs, and clear the page cache. From this version on, visitors see the maintenance page while files are being uploaded.

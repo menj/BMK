@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.408]
+
+### Added
+- The old site’s AMP addresses (`/bible/luke-as-a-historian/amp/`) redirect to their article through Rank Math.
+
+---
+
 ## [3.0.407]
 
 ### Added
