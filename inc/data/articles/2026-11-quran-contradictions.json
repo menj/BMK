@@ -9,10 +9,7 @@
    "date": "2027-03-12 09:00:00",
    "date_gmt": "2027-03-12 01:00:00",
    "terms": {
-    "category": [
-     "quran",
-     "polemical-rebuttals"
-    ],
+    "category": ["polemical-rebuttals", "quran", "quran-contradictions"],
     "post_tag": [
      "contradictions in the quran",
      "mushkil al-quran",

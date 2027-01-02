@@ -10,10 +10,7 @@
    "date_gmt": "2002-06-15 00:00:00",
    "modified": "now",
    "terms": {
-    "category": [
-     "bible",
-     "bible-commentary"
-    ],
+    "category": ["bible-commentary", "bible"],
     "post_tag": [
      "prophets",
      "ismah",

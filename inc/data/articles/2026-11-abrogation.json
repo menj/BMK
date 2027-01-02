@@ -9,10 +9,7 @@
    "date": "2027-06-11 09:00:00",
    "date_gmt": "2027-06-11 01:00:00",
    "terms": {
-    "category": [
-     "quran",
-     "quran-commentary"
-    ],
+    "category": ["quran-commentary", "quran"],
     "post_tag": [
      "abrogation",
      "naskh",

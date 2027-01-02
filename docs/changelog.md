@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.0.409]
+
+### Changed
+- All 445 articles have been reviewed and refiled. Polemical Rebuttals holds only articles which answer a charge against Islam, and it is their main category, so every card in the Polemics section of the home page carries that label.
+- Opinions, Book Reviews, Christian Deception and the subjects of the Topic Index were sorted by the same test: what the article is about. The list is `inc/data/article-categories.json`; the seeds agree with it.
+- Site Setup 264 runs `article_categories`.
+
+### Fixed
+- The glossary linker no longer links words in the notes or in the titles of books.
+
+---
+
 ## [3.0.408]
 
 ### Added

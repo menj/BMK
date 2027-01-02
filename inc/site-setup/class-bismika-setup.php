@@ -40,7 +40,7 @@ class Bismika_Setup {
 	/** @var array[] */
 	private static $report = array();
 
-	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'title_case', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'glossary_fixes', 'article_tags', 'note_style', 'footnote_order', 'avif_prune' );
+	const STEPS = array( 'permalinks', 'seed', 'spam', 'absorbed', 'closing_marks', 'start_here', 'pages', 'menus', 'settings', 'site_icon', 'stored_templates', 'categories', 'tags', 'tag_case', 'links', 'documents', 'images', 'image_dupes', 'captions', 'garbled', 'bylines', 'revisions', 'dates', 'videos', 'posts', 'optimise', 'abstracts', 'series', 'featured', 'alts', 'privacy', 'domains', 'glossary', 'slugs', 'own_addresses', 'articles', 'writers', 'contribute_form', 'contact_pages', 'bible_esv', 'footer_glossary', 'salutations', 'retitles', 'seo_titles', 'link_wording', 'note_dupes', 'photos', 'nav_links', 'category_base', 'yoast', 'staging', 'newspaper', 'html_sitemap', 'title_case', 'merges', 'redirects', 'withdrawn', 'documents_page', 'difficulty', 'ledes', 'article_fixes', 'article_categories', 'bible_links', 'image_sizes', 'schedule', 'source_names', 'modern_years', 'cache_rules', 'stream_source', 'long_paragraphs', 'article_images', 'reference_links', 'heading_cues', 'source_links', 'hadith_grades', 'faq_blocks', 'faq_new', 'notes_repair', 'series_faqs', 'note_marks', 'god_honorifics', 'faq_last', 'keyword_density', 'glossary_expand', 'glossary_fixes', 'article_tags', 'note_style', 'footnote_order', 'avif_prune' );
 
 	/**
 	 * Run every step, or only the steps named.
@@ -4213,6 +4213,64 @@ class Bismika_Setup {
 		if ( function_exists( 'bismika_resize_queue' ) ) {
 			$n = bismika_resize_queue();
 			self::row( 'Images', __( 'Smaller copies', 'bismika' ), sprintf( '%d images queued for 400, 600, 900 and 1,200-pixel copies, card and thumbnail crops and their AVIF copies, made a few each minute', $n ) );
+		}
+	}
+
+	/**
+	 * 3.0.409: every article under its own subjects (inc/data/article-categories.json,
+	 * slug => category slugs, the main one first). An entry is applied once, so a
+	 * later change in the editor stays; a new entry is applied on its next run.
+	 */
+	private static function article_categories() {
+		$file = BISMIKA_DIR . '/inc/data/article-categories.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! is_array( $data ) ) {
+			return;
+		}
+		$terms = array();
+		foreach ( get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false ) ) as $term ) {
+			$terms[ $term->slug ] = (int) $term->term_id;
+		}
+		$applied = (array) get_option( 'bismika_article_categories', array() );
+		self::$journal->record_option( 'bismika_article_categories' );
+		$moved   = 0;
+		$missing = array();
+		foreach ( $data as $slug => $wanted ) {
+			$mark = implode( ',', (array) $wanted );
+			if ( ( $applied[ $slug ] ?? '' ) === $mark ) {
+				continue;
+			}
+			$post = bismika_post_by_slug( $slug );
+			if ( ! $post || 'trash' === $post->post_status ) {
+				continue;
+			}
+			$lost = array_diff( (array) $wanted, array_keys( $terms ) );
+			if ( $lost ) {
+				$missing = array_merge( $missing, $lost );
+				continue;
+			}
+			$ids = array_map( static function ( $s ) use ( $terms ) {
+				return $terms[ $s ];
+			}, array_values( (array) $wanted ) );
+			$now = array_map( 'intval', wp_get_object_terms( $post->ID, 'category', array( 'fields' => 'ids' ) ) );
+			if ( array_diff( $now, $ids ) || array_diff( $ids, $now ) ) {
+				self::$journal->record_post_terms( $post->ID, array( 'category' ) );
+				wp_set_object_terms( $post->ID, $ids, 'category' );
+				$moved++;
+			}
+			/* The main subject: the label on cards, the breadcrumb and Rank Math. */
+			if ( (int) get_post_meta( $post->ID, 'rank_math_primary_category', true ) !== $ids[0] ) {
+				self::$journal->record_meta( $post->ID, 'rank_math_primary_category' );
+				update_post_meta( $post->ID, 'rank_math_primary_category', $ids[0] );
+			}
+			$applied[ $slug ] = $mark;
+		}
+		update_option( 'bismika_article_categories', $applied, false );
+		if ( $moved ) {
+			self::row( 'Articles', __( 'Categories', 'bismika' ), sprintf( '%d articles refiled', $moved ) );
+		}
+		if ( $missing ) {
+			self::row( 'Articles', __( 'Categories', 'bismika' ), 'Error: no category ' . implode( ', ', array_unique( $missing ) ) );
 		}
 	}
 

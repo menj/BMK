@@ -85,6 +85,11 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 - **FAQ questions are Socratic**: each asks for clarification, probes an assumption, asks for the evidence, or draws out what follows if the critic were right ("If X, why Y?"). Never a bare yes/no prompt; the answer starts with its argument, not "Yes." or "No." alone.
 - **FAQ answers carry internal links** where most relevant: one link per answer at most, on natural words, to the site's own article on that subject; Bible references in answers are linked like any other (`links` in `inc/data/faq-edits.json`).
 
+## Categories (owner's rule, set 2027-01-02)
+
+- **The Polemics section shows only articles filed under Polemical Rebuttals**, and only an article that answers a charge against Islam is filed there, with that as its main category. Every other section of the home page likewise shows only articles that belong to its subject.
+- File each new article in `inc/data/article-categories.json` (category slugs, the main one first) as well as in its seed, by what it is about.
+
 ## Pull quotes (owner's rule, set 2026-12-24)
 
 - **Every article shows at least one pull quote.** One without a Pullquote block of its own shows a sentence of its own text, drawn as the page is shown (`inc/pullquotes.php`); the stored article, guest articles included, is never changed.
