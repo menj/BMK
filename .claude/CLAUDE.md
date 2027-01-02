@@ -87,7 +87,8 @@ These are permanent, mandatory, project-wide requirements unless the owner amend
 
 ## Categories (owner's rule, set 2027-01-02)
 
-- **The Polemics section shows only articles filed under Polemical Rebuttals**, and only an article that answers a charge against Islam is filed there, with that as its main category. Every other section of the home page likewise shows only articles that belong to its subject.
+- **The Polemics section shows only articles filed under Polemical Rebuttals**, and only an article that answers a charge against Islam is filed there, with that as its main category. An article about an event or an occasion (a death, an attack, a feast) is Op-Ed, whoever it concerns: `nabeel-qureshi` is Op-Ed (owner's ruling, 2027-01-02). Every other section of the home page likewise shows only articles that belong to its subject.
+- **Each article has exactly one main category and every other category its subject belongs to**, decided by reading it (owner's rule, 2027-01-02).
 - File each new article in `inc/data/article-categories.json` (category slugs, the main one first) as well as in its seed, by what it is about.
 
 ## Pull quotes (owner's rule, set 2026-12-24)
