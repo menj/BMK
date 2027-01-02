@@ -1,6 +1,6 @@
 # Bismika Allahuma Theme: Single Source of Truth
 
-Version 3.0.406. This file records how the theme is built and the decisions
+Version 3.0.407. This file records how the theme is built and the decisions
 behind it. When the code and this file disagree, fix one of them in the
 same release.
 
@@ -87,6 +87,8 @@ BMK/
     shortcodes.php     pullquote, polemical, bismika_ad
     pullquotes.php     a pull quote in every article, from inc/data/pull-quotes.json or the text
     graphic-media.php  graphic pictures behind a button, from inc/data/graphic-media.json
+    upload-guard.php     loaded before all else; maintenance page (503) while a release is arriving over FTP, read from integrity.json (3.0.407)
+    request-blocks.php   .htaccess rules: 403 for PHP called in upgrade, uploads and kin, 410 for addresses that never existed (3.0.407)
     pending-links.php    links to articles not out yet shown as text until they are (3.0.406)
     missed-schedule.php  publishes scheduled articles whose time has passed
                        itself, as the page is drawn; hidden from print and screen readers (3.0.384)

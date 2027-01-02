@@ -227,6 +227,10 @@ function bismika_security_scan() {
 				$add( 'file', $path, __( 'wp-config.php copy outside the site root', 'bismika' ) );
 				continue;
 			}
+			if ( preg_match( '/[._-]1[0-9]{9}\.php$/', $name ) ) {
+				$add( 'file', $path, __( 'PHP file named with a time stamp, as the 2026 backdoors were', 'bismika' ) );
+				continue;
+			}
 			if ( preg_match( '/^wp-[0-9a-f]{6}\.php$/', $name ) ) {
 				$add( 'file', $path, __( 'Planted loader named wp-xxxxxx.php', 'bismika' ) );
 				continue;

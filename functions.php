@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BISMIKA_VERSION', '3.0.406' );
+define( 'BISMIKA_VERSION', '3.0.407' );
 define( 'BISMIKA_URI', get_stylesheet_directory_uri() );
 define( 'BISMIKA_DIR', get_stylesheet_directory() );
 
@@ -28,6 +28,20 @@ define( 'BISMIKA_LOGO_CIRCLE_URL', BISMIKA_URI . '/assets/images/logo-circle-whi
 define( 'BISMIKA_LOGO_NAVY_URL', BISMIKA_URI . '/assets/images/logo-circle-navy.webp' );
 define( 'BISMIKA_HEADER_BG', BISMIKA_URI . '/assets/images/bg-site.avif' );
 define( 'BISMIKA_PLACEHOLDER', BISMIKA_URI . '/assets/images/placeholder.svg' );
+
+/* 3.0.407: nothing loads from a half-uploaded theme; visitors get the maintenance page until every file is in. */
+if ( ! is_readable( BISMIKA_DIR . '/inc/upload-guard.php' ) ) {
+	status_header( 503 );
+	nocache_headers();
+	header( 'Retry-After: 300' );
+	defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
+	if ( is_readable( WP_CONTENT_DIR . '/bismika-notices/503.html' ) ) {
+		readfile( WP_CONTENT_DIR . '/bismika-notices/503.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		exit;
+	}
+	exit( '<!DOCTYPE html><meta charset="utf-8"><title>Maintenance</title><h1>The site is being updated</h1><p>It will be back in a few minutes.</p>' );
+}
+require BISMIKA_DIR . '/inc/upload-guard.php';      // MUST be first: closes the site while files are arriving (3.0.407).
 
 /* Core modules carried from 2.16.0 */
 require BISMIKA_DIR . '/inc/security.php';          // Malware suppression. MUST be first.
@@ -49,6 +63,7 @@ require BISMIKA_DIR . '/inc/pullquotes.php';        // a pull quote in every art
 require BISMIKA_DIR . '/inc/marks.php';             // the key line of each article, marked (3.0.402).
 require BISMIKA_DIR . '/inc/graphic-media.php';     // graphic pictures behind a button (3.0.399).
 require BISMIKA_DIR . '/inc/missed-schedule.php';   // scheduled articles WordPress missed (3.0.397).
+require BISMIKA_DIR . '/inc/request-blocks.php';    // Junk requests refused in .htaccess (3.0.407).
 require BISMIKA_DIR . '/inc/pending-links.php';     // Links to articles not published yet shown as text until they are out (3.0.406).
 require BISMIKA_DIR . '/inc/glossary-linker.php';   // Opt-in glossary linking.
 require BISMIKA_DIR . '/inc/ads.php';               // Fixed AdSense slots.
