@@ -6,13 +6,6 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [3.0.406]
-
-### Changed
-- `two-powers-in-heaven-jesus` is dated 3:00 pm on 2 January 2027.
-
----
-
 ## [3.0.405]
 
 ### Changed

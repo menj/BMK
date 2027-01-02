@@ -4,7 +4,7 @@ Tags: blog, news, full-site-editing, block-patterns, custom-colors, editor-style
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.406
+Stable tag: 3.0.405
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,9 +145,6 @@ Follow "Recovering an infected site" in SECURITY.md, in its order.
 Appearance, Theme Options, Colours & Type, or Appearance, Editor, Styles.
 
 == Upgrade Notice ==
-
-= 3.0.406 =
-Upload the theme after 3:00 pm on 2 January 2027, open the Dashboard so Site Setup 261 runs, and clear the page cache. `two-powers-in-heaven-jesus` is dated 3:00 pm on 2 January 2027.
 
 = 3.0.405 =
 Upload the theme, open the Dashboard so Site Setup 260 runs, and clear the page cache. It adds six sections to `two-powers-in-heaven-jesus`.
@@ -1390,9 +1387,6 @@ pages from loading on PHP 8. Upgrade immediately if running those versions.
 == Changelog ==
 
 See docs/changelog.md for the full version history.
-
-= 3.0.406 =
-* `two-powers-in-heaven-jesus` is dated 3:00 pm on 2 January 2027.
 
 = 3.0.405 =
 * `two-powers-in-heaven-jesus` is brought to full length with six sections: the angel who prays to the LORD, the name given to Jesus, worship as the dividing line, “my God and your God”, the road to Nicaea, and the Qur’an on two gods.

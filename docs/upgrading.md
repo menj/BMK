@@ -8,12 +8,6 @@ version changes.
 
 ---
 
-## 3.0.406
-
-Upload the theme after 3:00 pm on 2 January 2027, open the Dashboard so Site Setup 261 runs, and clear the page cache. `two-powers-in-heaven-jesus` is dated 3:00 pm on 2 January 2027.
-
----
-
 ## 3.0.405
 
 Upload the theme, open the Dashboard so Site Setup 260 runs, and clear the page cache. It adds six sections to `two-powers-in-heaven-jesus`.
